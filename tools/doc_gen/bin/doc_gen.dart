@@ -820,7 +820,7 @@ String indexTable(List<Pkg> used, List<Pkg> unused, Map<String, Pkg> all) {
   b.writeln('<!-- doc_gen:index:begin -->');
   b.writeln();
   b.writeln(
-    'ライブラリ ${used.length} 件(使われていないライブラリ ${unused.length} 件は、文書を作らず、`issue/20261128_0001.md` に削除の対象として記録した)。',
+    'ライブラリ ${used.length} 件(使われていないライブラリ ${unused.length} 件は、文書を作らず、`issue/202611.md#20261128_0001` に削除の対象として記録した)。',
   );
   b.writeln();
   for (final layer in const [
