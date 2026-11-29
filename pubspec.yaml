@@ -25,7 +25,7 @@ workspace:
 #   core/        … baton_lib, feature_shared(機能とアプリの仲介)
 #   ui/ infra/   … UI基盤 / 通信・ログなどの基盤
 #   foundation/  … 画面を持たない汎用部品
-# workspace 対象外: legacy/(grid_lib など)、tools/(DB・Docker など)
+# workspace 対象外: tools/(DB・Docker など)
 
 dev_dependencies:
   melos: ^8.9.0
