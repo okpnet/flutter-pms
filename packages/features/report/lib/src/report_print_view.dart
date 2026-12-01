@@ -384,6 +384,13 @@ class _Preview extends StatelessWidget {
               labelKey: 'report.export',
               icon: Icons.picture_as_pdf_outlined,
             ),
+            if (vm.hasKeys)
+              ActionButton(
+                action: vm.actExportKeys,
+                labelKey: 'report.export_keys',
+                icon: Icons.key_outlined,
+                tooltipKey: 'report.export_keys_tooltip',
+              ),
             if (vm.canManage)
               ActionButton(
                 action: vm.actSetStandard,
@@ -485,6 +492,7 @@ class _Notice extends StatelessWidget {
       ReportNotice.printed,
       ReportNotice.directPrinted,
       ReportNotice.standardChanged,
+      ReportNotice.keysExported,
     };
     final failed = !ok.contains(n);
     final source =

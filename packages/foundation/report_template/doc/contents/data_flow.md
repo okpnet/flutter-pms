@@ -104,3 +104,9 @@ IReportSource ──▶ ReportBundle(template + ReportInput)
                                                 ├─ ダイレクト印刷(PrinterResolver ─▶ プリンタ)
                                                 └─ 書き出し(ファイル)
 ```
+
+## データのキー(画面が渡す変数名)
+帳票を作る人が、画面のデータのキー(JSON のキー)を知らずに値のパスを打ち間違えないよう、画面がキーの一覧を渡せる。
+1.  **「利用できるキー」のファイル**(`DataKeyCatalog`): `{"version":1,"dataKeys":[{"path":"supplier","label":"発注先","kind":"text"},{"path":"purdetail","label":"発注明細","kind":"list","children":[{"path":"item","label":"品目"}]}],"sampleData":{…}}`。`kind` は `text`・`number`・`list`(配列 = 表の行。子のキーが列)。`sampleData` は確認用の値(画面の 1 件・先頭の数行)。
+1.  **画面側**: データの提供元(`IReportDataProvider`)が `IReportDataCatalogProvider` も実装すると、帳票の出力の画面に「キーを書き出す」が出る。台帳・1 件から出す帳票(`entity_report`)は、台帳の列・子の台帳から自動で作る(リスト: `title`・`issuedAt`・行の配列 `rows`。レコード: `title`・`issuedAt`・1 件の項目・子の実体ごとの配列)。
+1.  **デザイナー側**: 「データ」タブで取り込むと、帳票(`dataKeys`)に保存され、値のパス・表の行・列をキーから選べる。検査 `unknownKey` が、一覧に無いパスを知らせる。

@@ -60,6 +60,7 @@ report: 帳票の出力(帳票の定義を選び、データを差し込んで�
 | `reportDestinationFor` | 関数 | 画面(アクセスパス)のレポートを出力する遷移先。 | `lib/report_api.dart` |
 | `ReportDataRequest` | クラス | データの提供元への要求。 | `lib/report_api.dart` |
 | `IReportDataProvider` | インターフェイス | 画面ごとの**データの提供元**。画面の検索結果などを、帳票の共通値 + 明細([ReportInput])にして返す。 | `lib/report_api.dart` |
+| `IReportDataCatalogProvider` | インターフェイス | データの提供元が、**帳票に差し込めるキー(画面が渡す変数名)**と確認用のデータを教える窓口(任意。[IReportDataProvider] と一緒に実装する)。 | `lib/report_api.dart` |
 | `ReportDataProviderRegistry` | クラス |  | `lib/report_api.dart` |
 
 ## 4. デザインパターン
@@ -91,7 +92,7 @@ report: 帳票の出力(帳票の定義を選び、データを差し込んで�
 
 ## 8. テスト方針
 
-テストファイル: `test/entity_report_test.dart`(5)、`test/report_master_test.dart`(12)、`test/report_test.dart`(15)
+テストファイル: `test/entity_report_test.dart`(9)、`test/report_master_test.dart`(12)、`test/report_test.dart`(15)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 

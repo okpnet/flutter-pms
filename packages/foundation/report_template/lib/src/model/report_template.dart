@@ -1,5 +1,6 @@
 import 'package:localized_values/localized_values.dart';
 
+import 'data_key.dart';
 import 'paper.dart';
 import 'report_element.dart';
 
@@ -24,6 +25,7 @@ class ReportTemplate {
     this.elements = const [],
     this.labels,
     this.sampleData = const {},
+    this.dataKeys = const [],
   });
 
   factory ReportTemplate.fromJson(Map<String, Object?> json) => ReportTemplate(
@@ -44,6 +46,7 @@ class ReportTemplate {
     sampleData: json['sampleData'] is Map
         ? Map<String, Object?>.from(json['sampleData'] as Map)
         : const {},
+    dataKeys: DataKey.listFromJson(json['dataKeys']),
   );
 
   /// 保存の形式の版。
@@ -67,6 +70,10 @@ class ReportTemplate {
 
   /// デザイナーの確認用のデータ(印刷では使わない。印刷のデータは呼び出し側が渡す)。
   final Map<String, Object?> sampleData;
+
+  /// この帳票に差し込めるデータのキー(画面が渡す変数名)。空のときは、キーを決めない(自由に書く)。
+  /// 持つときは、値のパス・表の行・列を、このキーの中から選ぶ(検査 `unknownKey` が、一覧に無いものを知らせる)。
+  final List<DataKey> dataKeys;
 
   LabelCatalog get labelCatalog => labels ?? LabelCatalog.empty;
 
@@ -101,6 +108,7 @@ class ReportTemplate {
     List<ReportElement>? elements,
     LabelCatalog? labels,
     Map<String, Object?>? sampleData,
+    List<DataKey>? dataKeys,
   }) => ReportTemplate(
     name: name ?? this.name,
     page: page ?? this.page,
@@ -110,6 +118,7 @@ class ReportTemplate {
     elements: elements ?? this.elements,
     labels: labels ?? this.labels,
     sampleData: sampleData ?? this.sampleData,
+    dataKeys: dataKeys ?? this.dataKeys,
   );
 
   ReportElement? elementById(String id) {
@@ -139,5 +148,6 @@ class ReportTemplate {
     'elements': [for (final e in elements) e.toJson()],
     'labels': labelCatalog.toJson(),
     'sampleData': sampleData,
+    if (dataKeys.isNotEmpty) 'dataKeys': [for (final k in dataKeys) k.toJson()],
   };
 }

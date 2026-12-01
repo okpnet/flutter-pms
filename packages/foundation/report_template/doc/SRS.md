@@ -47,22 +47,25 @@ report_template: 帳票の定義(用紙・要素・固定ラベルの多言語�
 | FR-05 | `DataPath` | クラス | データ(JSON の形の `Map`・`List`)の中の値を、パスで引く。 |
 | FR-06 | `ReportInput` | クラス | 帳票へ流し込むデータ。**共通値**(JSON の `Map`。ヘッダー部・フッター部・データ部の固定の値)と、 |
 | FR-07 | `ValueFormat` | クラス | 値を、書式で文字にする。 |
-| FR-08 | `PaperSize` | 列挙型 | 用紙の大きさ(縦置きの幅 × 高さ。mm)。 |
-| FR-09 | `PageSetup` | クラス | 用紙の設定(用紙・向き・余白)。値オブジェクト(Value Object)。 |
-| FR-10 | `ElementKind` | 列挙型 | 要素の種類。 |
-| FR-11 | `ReportSection` | 列挙型 | 要素が属する部。ヘッダー部・フッター部は全ページに同じものを出し、データ部(本体)は先頭ページだけ(表は行がページをまたいで流れる)。 |
-| FR-12 | `TextAlignment` | 列挙型 | 文字の位置。 |
-| FR-13 | `TableColumn` | クラス | 表の列。 |
-| FR-14 | `ReportElement` | クラス | 帳票の要素(用紙の上の 1 つの部品)。値オブジェクト(Value Object)。更新は [copyWith] で新しく作る。 |
-| FR-15 | `ReportTemplate` | クラス | 帳票の定義。値オブジェクト(Value Object)。JSON(`version: 1`)で保存・読み込みする。 |
-| FR-16 | `ReportFonts` | クラス | PDF に埋め込むフォント(TrueType のバイト列)。日本語を出すには、日本語を含むフォントを渡す |
-| FR-17 | `ReportRenderResult` | クラス | [ReportPdfRenderer.renderResult] の結果。 |
-| FR-18 | `ReportPdfRenderer` | クラス | 帳票の定義とデータから、PDF(全ページ)を作る。画面を持たない(Flutter に依存しない)。 |
-| FR-19 | `ReportResolver` | クラス | 帳票の中身(文字・表の行・ページ割り・各ページの要素)を、データ・言語・固定ラベルから決める。 |
-| FR-20 | `sampleInvoiceTemplate` | 関数 | 見本の帳票(請求書の形)。デザイナーの「見本から作る」とテストに使う。 |
-| FR-21 | `ReportProblemKind` | 列挙型 | 帳票の定義の問題の種類(画面が文字にする。ここでは文字を持たない)。 |
-| FR-22 | `ReportProblem` | クラス | 帳票の定義の問題 1 件。 |
-| FR-23 | `ReportValidator` | クラス | 帳票の定義を検査する(保存・印刷の前に、デザイナーが問題の一覧を出す)。失敗させず、問題の一覧を返す。 |
+| FR-08 | `DataKeyKind` | 列挙型 | データのキー(JSON のキー)の種類。 |
+| FR-09 | `DataKey` | クラス | 帳票に差し込める**データのキー**(画面が渡す変数名)1 件。値オブジェクト(Value Object)。 |
+| FR-10 | `DataKeyCatalog` | クラス | 「利用できるキー」のファイル(画面が書き出し、帳票作成アプリが取り込む)。キーの一覧と、確認用のデータ(サンプルの値)。 |
+| FR-11 | `PaperSize` | 列挙型 | 用紙の大きさ(縦置きの幅 × 高さ。mm)。 |
+| FR-12 | `PageSetup` | クラス | 用紙の設定(用紙・向き・余白)。値オブジェクト(Value Object)。 |
+| FR-13 | `ElementKind` | 列挙型 | 要素の種類。 |
+| FR-14 | `ReportSection` | 列挙型 | 要素が属する部。ヘッダー部・フッター部は全ページに同じものを出し、データ部(本体)は先頭ページだけ(表は行がページをまたいで流れる)。 |
+| FR-15 | `TextAlignment` | 列挙型 | 文字の位置。 |
+| FR-16 | `TableColumn` | クラス | 表の列。 |
+| FR-17 | `ReportElement` | クラス | 帳票の要素(用紙の上の 1 つの部品)。値オブジェクト(Value Object)。更新は [copyWith] で新しく作る。 |
+| FR-18 | `ReportTemplate` | クラス | 帳票の定義。値オブジェクト(Value Object)。JSON(`version: 1`)で保存・読み込みする。 |
+| FR-19 | `ReportFonts` | クラス | PDF に埋め込むフォント(TrueType のバイト列)。日本語を出すには、日本語を含むフォントを渡す |
+| FR-20 | `ReportRenderResult` | クラス | [ReportPdfRenderer.renderResult] の結果。 |
+| FR-21 | `ReportPdfRenderer` | クラス | 帳票の定義とデータから、PDF(全ページ)を作る。画面を持たない(Flutter に依存しない)。 |
+| FR-22 | `ReportResolver` | クラス | 帳票の中身(文字・表の行・ページ割り・各ページの要素)を、データ・言語・固定ラベルから決める。 |
+| FR-23 | `sampleInvoiceTemplate` | 関数 | 見本の帳票(請求書の形)。デザイナーの「見本から作る」とテストに使う。 |
+| FR-24 | `ReportProblemKind` | 列挙型 | 帳票の定義の問題の種類(画面が文字にする。ここでは文字を持たない)。 |
+| FR-25 | `ReportProblem` | クラス | 帳票の定義の問題 1 件。 |
+| FR-26 | `ReportValidator` | クラス | 帳票の定義を検査する(保存・印刷の前に、デザイナーが問題の一覧を出す)。失敗させず、問題の一覧を返す。 |
 
 ### 3.1 仕様の要点(`CLAUDE.md` より)
 
@@ -77,13 +80,13 @@ report_template: 帳票の定義(用紙・要素・固定ラベルの多言語�
 | NFR-02 | 多言語: 表示する文字列は言語ファイル(slang)に置き、`localeProvider` で選ぶ | 画面の文字列を持たない、または対象外 |
 | NFR-03 | バレルファイル: 使う側は 1 行の import で解決できる | `lib/report_template.dart` ほか |
 | NFR-04 | JSON 化: 公開するクラスのインスタンスを、エラー追跡のために JSON にできる(復元の目的では使わない) | 必要な型だけ(各型の `toJson`) |
-| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 31 件(5 節) |
+| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 35 件(5 節) |
 | NFR-06 | 依存の向き: 上から下への一方向だけ | 2.2 のとおり |
 | NFR-07 | 生成物は手で編集しない | 生成の入口(`gql/*.yaml`・`tools/entity_gen`・`dart run slang`)から再生成する |
 
 ## 5. 検証(テストが確かめている要求)
 
-テストファイル 3 件、テストケース 31 件。
+テストファイル 4 件、テストケース 35 件。
 
 - `test/barcode_test.dart`
   - 1 次元は、最大文字数が増えると幅が増え、高さは変わらない
@@ -96,6 +99,11 @@ report_template: 帳票の定義(用紙・要素・固定ラベルの多言語�
   - 主なバーコードがすべて描ける
   - JSON の往復と、検査(空・書き込めない・最大文字数超え・変数のパス)
   - PDF にできる(データを差し込む)。全種類の見本は REPORT_TEMPLATE_OUT に出す
+- `test/data_key_test.dart`
+  - キーは JSON に保存・復元できる(帳票に持つ。空のときは書かない)
+  - 「利用できるキー」のファイル: キー + 確認用のデータ。形の違う項目は読み飛ばす
+  - キー一覧の補助: 値に使えるもの・表の行に使えるもの・行の列
+  - 検査: キーの一覧に無い値のパス・表の行・列は unknownKey。一覧にあれば問題なし
 - `test/report_flow_test.dart`
   - ヘッダー部・フッター部は全ページ、データ部の表以外は先頭ページだけ。表は行が残るページ
   - データ部の表以外は先頭ページだけ。行が少ない(1 ページ)なら全部 1 ページ

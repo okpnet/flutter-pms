@@ -30,10 +30,13 @@ class ReportSummary {
 
 /// 帳票の定義と、差し込むデータ([ReportInput]。共通値 + 明細。明細はテキストのストリームでもよい)。
 class ReportBundle {
-  const ReportBundle({required this.template, required this.input});
+  const ReportBundle({required this.template, required this.input, this.catalog});
 
   final ReportTemplate template;
   final ReportInput input;
+
+  /// この帳票に差し込めるキーと確認用のデータ(提供元が教えるとき。無いときは null)。「キーを書き出す」に使う。
+  final DataKeyCatalog? catalog;
 }
 
 /// 帳票の取得元(定義とデータ)。画面は取得元を知らない(アプリが Provider で差し込む)。

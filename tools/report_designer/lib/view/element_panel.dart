@@ -5,6 +5,38 @@ import 'package:screen_mvvm/screen_mvvm.dart';
 import '../view_model/designer_view_model.dart';
 import 'commit_text_field.dart';
 
+/// 入力欄の右に、キーから選ぶボタンを付ける(キーが無い・複数選択のときは付けない)。
+/// 選ぶと [onPick] にキーのパスを渡す。表示は「表示名 (パス)」。
+Widget _withKeyPicker(
+  BuildContext context,
+  Widget field,
+  List<DataKey> options,
+  ValueChanged<String> onPick, {
+  required bool enabled,
+}) {
+  if (options.isEmpty) return field;
+  return Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Expanded(child: field),
+      PopupMenuButton<String>(
+        key: const ValueKey('pickKey'),
+        tooltip: context.label('f.pick_key'),
+        enabled: enabled,
+        icon: const Icon(Icons.key_outlined, size: 20),
+        onSelected: onPick,
+        itemBuilder: (_) => [
+          for (final k in options)
+            PopupMenuItem<String>(
+              value: k.path,
+              child: Text(k.label.isEmpty ? k.path : '${k.label} (${k.path})'),
+            ),
+        ],
+      ),
+    ],
+  );
+}
+
 Widget _pair(Widget a, Widget b, ScreenDesign d) => Row(
   children: [
     Expanded(child: a),
@@ -165,11 +197,17 @@ class ElementPanel extends ScreenView<DesignerViewModel> {
           gap,
         ],
         if (e.kind == ElementKind.field) ...[
-          CommitTextField(
-            value: e.binding,
-            label: context.label('f.binding'),
-            readOnly: multi,
-            onCommit: (v) => set((x) => x.copyWith(binding: v.trim())),
+          _withKeyPicker(
+            context,
+            CommitTextField(
+              value: e.binding,
+              label: context.label('f.binding'),
+              readOnly: multi,
+              onCommit: (v) => set((x) => x.copyWith(binding: v.trim())),
+            ),
+            DataKey.scalars(vm.dataKeys),
+            (path) => set((x) => x.copyWith(binding: path)),
+            enabled: !multi,
           ),
           gap,
           CommitTextField(
@@ -322,11 +360,17 @@ class ElementPanel extends ScreenView<DesignerViewModel> {
       ),
     );
     return [
-      CommitTextField(
-        value: e.rowsBinding,
-        label: context.label('f.rows_binding'),
-        readOnly: multi,
-        onCommit: (v) => set((x) => x.copyWith(rowsBinding: v.trim())),
+      _withKeyPicker(
+        context,
+        CommitTextField(
+          value: e.rowsBinding,
+          label: context.label('f.rows_binding'),
+          readOnly: multi,
+          onCommit: (v) => set((x) => x.copyWith(rowsBinding: v.trim())),
+        ),
+        DataKey.lists(vm.dataKeys),
+        (path) => set((x) => x.copyWith(rowsBinding: path)),
+        enabled: !multi,
       ),
       gap,
       _pair(
@@ -402,11 +446,17 @@ class ElementPanel extends ScreenView<DesignerViewModel> {
               ),
               SizedBox(height: d.gap),
               _pair(
-                CommitTextField(
-                  value: e.columns[i].field,
-                  label: context.label('f.col_field'),
-                  readOnly: multi,
-                  onCommit: (v) => setColumn(i, e.columns[i].copyWith(field: v.trim())),
+                _withKeyPicker(
+                  context,
+                  CommitTextField(
+                    value: e.columns[i].field,
+                    label: context.label('f.col_field'),
+                    readOnly: multi,
+                    onCommit: (v) => setColumn(i, e.columns[i].copyWith(field: v.trim())),
+                  ),
+                  DataKey.columnsOf(vm.dataKeys, e.rowsBinding),
+                  (path) => setColumn(i, e.columns[i].copyWith(field: path)),
+                  enabled: !multi,
                 ),
                 NumberField(
                   value: e.columns[i].widthMm,

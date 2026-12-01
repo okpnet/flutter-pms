@@ -17,6 +17,9 @@ enum DesignerNotice {
   exportFailed,
   invalidFile,
   labelsImported,
+
+  /// 「利用できるキー」を取り込んだ(キーの数は detail)。
+  keysImported,
 }
 
 /// 整列の向き。最初に選んだ要素(基準)に合わせる。
@@ -150,6 +153,8 @@ class DesignerViewModel extends ViewModel {
   late final actSaveAs = ViewAction(saveAs);
   late final actExport = ViewAction(exportPdf);
   late final actImportLabels = ViewAction(importLabels);
+  late final actImportKeys = ViewAction(importDataKeys);
+  late final actClearKeys = ViewAction.sync(clearDataKeys, canRun: () => _template.dataKeys.isNotEmpty);
   late final actUndo = ViewAction.sync(undo, canRun: () => canUndo);
   late final actRedo = ViewAction.sync(redo, canRun: () => canRedo);
   late final actDelete = ViewAction.sync(
@@ -187,6 +192,8 @@ class DesignerViewModel extends ViewModel {
     actSaveAs,
     actExport,
     actImportLabels,
+    actImportKeys,
+    actClearKeys,
     actUndo,
     actRedo,
     actDelete,
@@ -635,6 +642,45 @@ class DesignerViewModel extends ViewModel {
     noticeDetail = '';
     notifyListeners();
   }
+
+  // ---- データのキー(画面が渡す変数名) ----
+  /// この帳票に差し込めるキー。空のときは、キーを決めない(値のパスを自由に書く)。
+  List<DataKey> get dataKeys => _template.dataKeys;
+
+  /// 「利用できるキー」のファイル(画面が書き出した JSON。キー + 確認用のデータ)を取り込む。
+  /// 取り込むと、値のパス・表の行・列を、キーから選んで割り当てられる(検査が、一覧に無いパスを知らせる)。
+  Future<void> importDataKeys() async {
+    final path = await files.pickOpen();
+    if (path == null) return;
+    try {
+      final json = jsonDecode(await files.readText(path));
+      if (json is! Map) throw const FormatException('object');
+      final catalog = DataKeyCatalog.fromJson(Map<String, Object?>.from(json));
+      if (catalog.keys.isEmpty) throw const FormatException('no keys');
+      setDataKeys(catalog.keys, sampleData: catalog.sampleData);
+    } on FormatException {
+      _notify(DesignerNotice.invalidFile, path);
+    } on Object catch (e) {
+      _notify(DesignerNotice.openFailed, '$e');
+    }
+  }
+
+  /// キーを設定する(確認用のデータがあれば、それも入れ替える。1 件の Undo)。
+  void setDataKeys(List<DataKey> keys, {Map<String, Object?> sampleData = const {}}) {
+    final next = _template.copyWith(
+      dataKeys: keys,
+      sampleData: sampleData.isEmpty ? null : sampleData,
+    );
+    _commit(next);
+    _dataText = _pretty(next.sampleData);
+    _dataInvalid = false;
+    notice = DesignerNotice.keysImported;
+    noticeDetail = '${keys.length}';
+    notifyListeners();
+  }
+
+  /// キーを外す(値のパスを自由に書く状態へ戻す。要素の割り当ては変えない)。
+  void clearDataKeys() => _commit(_template.copyWith(dataKeys: const []));
 
   // ---- 確認用のデータ ----
   void setSampleDataText(String text) {

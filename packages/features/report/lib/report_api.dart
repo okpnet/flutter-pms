@@ -8,7 +8,7 @@ library;
 
 import 'package:feature_shared/feature_shared.dart' show ScreenFeatureDestination;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:report_template/report_template.dart' show ReportInput, ReportTemplate;
+import 'package:report_template/report_template.dart' show DataKeyCatalog, ReportInput, ReportTemplate;
 
 /// 帳票の出力の画面へ(画面を指定しない。組み込みの見本の一覧)。
 const ScreenFeatureDestination reportDestination = ScreenFeatureDestination(
@@ -74,6 +74,14 @@ class ReportDataRequest {
 /// (ページ送りで読みながら、1 行ずつ流す)。データの流し方は `report_template` の `doc/contents/data_flow.md`。
 abstract interface class IReportDataProvider {
   Future<ReportInput> input(ReportDataRequest request);
+}
+
+/// データの提供元が、**帳票に差し込めるキー(画面が渡す変数名)**と確認用のデータを教える窓口(任意。[IReportDataProvider] と一緒に実装する)。
+///
+/// 帳票を作る人は、このキーの一覧(「利用できるキー」のファイル)を帳票作成アプリへ取り込み、キーを選んで要素・表の列に
+/// 割り当てる。帳票の出力の画面の「キーを書き出す」が、このファイルを作る。
+abstract interface class IReportDataCatalogProvider {
+  Future<DataKeyCatalog> catalog(ReportDataRequest request);
 }
 
 /// 画面(アクセスパス)→ データの提供元 の登録簿。機能が、起動時に登録する。レコードレポートの提供元は、キーに `#record` を付ける

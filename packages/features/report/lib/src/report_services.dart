@@ -58,6 +58,11 @@ final reportSourceFactoryProvider =
               : (template, params) => provider.input(
                   ReportDataRequest(accessPath: accessPath, template: template, params: params, record: record),
                 ),
+          catalogBuilder: provider is! IReportDataCatalogProvider
+              ? null
+              : (template, params) => (provider as IReportDataCatalogProvider).catalog(
+                  ReportDataRequest(accessPath: accessPath, template: template, params: params, record: record),
+                ),
         );
       };
     });

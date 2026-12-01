@@ -254,6 +254,39 @@ class DataPanel extends ScreenView<DesignerViewModel> {
     children: [
       Text(context.label('data.hint'), style: d.caption),
       SizedBox(height: d.gap),
+      // データのキー(画面が渡す変数名)。取り込むと、値・表の行・列を、キーから選んで割り当てられる
+      Text(context.label('data.keys'), style: d.title),
+      SizedBox(height: d.gapS),
+      Text(context.label('data.keys_hint'), style: d.caption),
+      SizedBox(height: d.gap),
+      Wrap(
+        spacing: d.gap,
+        runSpacing: d.gapS,
+        children: [
+          ActionButton(action: vm.actImportKeys, labelKey: 'data.import_keys', icon: Icons.upload_file),
+          ActionButton(action: vm.actClearKeys, labelKey: 'data.clear_keys', icon: Icons.link_off),
+        ],
+      ),
+      SizedBox(height: d.gap),
+      if (vm.dataKeys.isEmpty)
+        Text(context.label('data.keys_empty'), style: d.caption)
+      else
+        for (final k in vm.dataKeys) ...[
+          Text(
+            '${k.label.isEmpty ? k.path : k.label}  ·  ${k.path}  ·  ${context.label('data.kind.${k.kind.name}')}',
+            key: ValueKey('key-${k.path}'),
+            style: d.caption,
+          ),
+          for (final c in k.children)
+            Padding(
+              padding: EdgeInsets.only(left: d.gap * 2),
+              child: Text(
+                '${c.label.isEmpty ? c.path : c.label}  ·  ${k.path}.${c.path}  ·  ${context.label('data.kind.${c.kind.name}')}',
+                style: d.caption,
+              ),
+            ),
+        ],
+      SizedBox(height: d.gap * 2),
       CommitTextField(
         value: vm.dataText,
         label: context.label('data.sample'),

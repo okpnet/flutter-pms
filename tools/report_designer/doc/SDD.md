@@ -21,6 +21,7 @@ DesignerViewModel ─ ReportFiles(ファイル) / loadFonts(フォント) / Repo
 | `DesignCanvas` | 用紙の WYSIWYG。`ReportResolver` の結果を描く | — |
 | `CommitTextField` | 確定のときだけ値を渡す(1 文字ごとに履歴を増やさない) | — |
 | `DesignerNotice` | 通知の種類(文字は画面が固定ラベルから引く) | — |
+| `DataKey` / `DataKeyCatalog`(`report_template`) | データのキー(変数名)とその一覧のファイル。帳票(`ReportTemplate.dataKeys`)に持つ | Value Object |
 
 ## 4. 設計上の決定
 1.  **Undo はスナップショット**: 帳票の定義は不変の値で、変更ごとに新しい定義を `UndoStack`(`undo_redo`)へ積む(`ValueUndoCommand`)。ドラッグは `beginGesture` ~ `endGesture` の間は積まず、終わりに 1 件(`isImmediately: false`)。ファイルを開く・新規で履歴を捨てる。
@@ -35,6 +36,8 @@ DesignerViewModel ─ ReportFiles(ファイル) / loadFonts(フォント) / Repo
 1.  **用紙の描画は `report_view`**: `DesignCanvas` は `ReportPageView` に、選択の枠・ドラッグを `elementBuilder` で差し込むだけ(文字・バーコードの形を持たない)。
 
 1.  **共通部・部**: 部の分け方・ページ割りは `ReportResolver.placedElements`(デザイナーの用紙・プレビュー・PDF が共通)。デザイナーは、部の帯(`showBands`)と、2 ページ目以降を見るだけにする制御(`isContinuationPreview`)を持つ。
+
+1.  **データのキーの割り当て**: 画面が書き出した「利用できるキー」(`DataKeyCatalog`)を `importDataKeys` が取り込み、`dataKeys`(帳票に保存)と確認用のデータに入れる(1 件の Undo)。要素の値のパス・表の行・列の入力欄に、キーから選ぶボタン(`_withKeyPicker`。値 = 配列以外、行 = 配列、列 = 選んだ配列の子)を付ける。入力欄の手入力も残す(キーに無いパスは検査 `unknownKey` が知らせる)。キーを持たない帳票は検査しない。
 
 ## 5. エラー処理とログ
 読めない・保存できない・PDF にできないは通知にする。ログは持たない(ツールのため)。

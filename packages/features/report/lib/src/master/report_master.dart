@@ -128,6 +128,10 @@ class BundledReportDefinition {
 typedef ReportInputBuilder =
     Future<ReportInput> Function(ReportTemplate template, Map<String, String> params);
 
+/// 画面ごとのデータのキー(帳票に差し込める変数名)と確認用のデータの窓口。契約は `report_api.dart`。
+typedef ReportCatalogBuilder =
+    Future<DataKeyCatalog> Function(ReportTemplate template, Map<String, String> params);
+
 /// 1 つの画面(アクセスパス)のレポートの取得元。**DB の標準 > 同梱の標準**、使えるレポートの一覧を返す。
 ///
 /// 一覧: DB のレポート(標準を先頭)+ 同梱の標準(DB に標準が無いとき、これが標準になる)。
@@ -139,6 +143,7 @@ class MasterReportSource implements IReportSource {
     required this.gateway,
     this.bundled,
     this.inputBuilder,
+    this.catalogBuilder,
     this.params = const {},
     this.record = false,
   });
@@ -147,6 +152,7 @@ class MasterReportSource implements IReportSource {
   final IReportMasterGateway gateway;
   final BundledReportDefinition? bundled;
   final ReportInputBuilder? inputBuilder;
+  final ReportCatalogBuilder? catalogBuilder;
   final Map<String, String> params;
 
   /// レコードレポート(1 件)の取得元か。false はリストレポート(一覧)。DB の一覧は、この種類のものだけを出す。
@@ -216,6 +222,11 @@ class MasterReportSource implements IReportSource {
     final input = builder == null
         ? ReportInput(common: template.sampleData)
         : await builder(template, params);
-    return ReportBundle(template: template, input: input);
+    final catalog = catalogBuilder;
+    return ReportBundle(
+      template: template,
+      input: input,
+      catalog: catalog == null ? null : await catalog(template, params),
+    );
   }
 }

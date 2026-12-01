@@ -14,8 +14,8 @@ report_template: 帳票の定義(用紙・要素・固定ラベルの多言語�
 | 項目 | 内容 |
 |---|---|
 | 場所 | `packages/foundation/report_template` |
-| Dart ファイル(生成物を除く) | 13 |
-| `lib/src` の分け方 | `barcode(2)`、`data(3)`、`model(3)`、`render(2)`、`sample(1)`、`validation(1)` |
+| Dart ファイル(生成物を除く) | 14 |
+| `lib/src` の分け方 | `barcode(2)`、`data(3)`、`model(4)`、`render(2)`、`sample(1)`、`validation(1)` |
 | 多言語(slang) | なし |
 | example(単体で画面を確認するアプリ) | なし |
 | 使い方・画面イメージ(`doc/contents`) | 2 件 |
@@ -33,6 +33,9 @@ report_template: 帳票の定義(用紙・要素・固定ラベルの多言語�
 | `DataPath` | クラス | データ(JSON の形の `Map`・`List`)の中の値を、パスで引く。 | `lib/src/data/data_path.dart` |
 | `ReportInput` | クラス | 帳票へ流し込むデータ。**共通値**(JSON の `Map`。ヘッダー部・フッター部・データ部の固定の値)と、 | `lib/src/data/report_input.dart` |
 | `ValueFormat` | クラス | 値を、書式で文字にする。 | `lib/src/data/value_format.dart` |
+| `DataKeyKind` | 列挙型 | データのキー(JSON のキー)の種類。 | `lib/src/model/data_key.dart` |
+| `DataKey` | クラス | 帳票に差し込める**データのキー**(画面が渡す変数名)1 件。値オブジェクト(Value Object)。 | `lib/src/model/data_key.dart` |
+| `DataKeyCatalog` | クラス | 「利用できるキー」のファイル(画面が書き出し、帳票作成アプリが取り込む)。キーの一覧と、確認用のデータ(サンプルの値)。 | `lib/src/model/data_key.dart` |
 | `PaperSize` | 列挙型 | 用紙の大きさ(縦置きの幅 × 高さ。mm)。 | `lib/src/model/paper.dart` |
 | `PageSetup` | クラス | 用紙の設定(用紙・向き・余白)。値オブジェクト(Value Object)。 | `lib/src/model/paper.dart` |
 | `ElementKind` | 列挙型 | 要素の種類。 | `lib/src/model/report_element.dart` |
@@ -72,7 +75,7 @@ report_template: 帳票の定義(用紙・要素・固定ラベルの多言語�
 
 ## 8. テスト方針
 
-テストファイル: `test/barcode_test.dart`(10)、`test/report_flow_test.dart`(11)、`test/report_template_test.dart`(10)
+テストファイル: `test/barcode_test.dart`(10)、`test/data_key_test.dart`(4)、`test/report_flow_test.dart`(11)、`test/report_template_test.dart`(10)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 

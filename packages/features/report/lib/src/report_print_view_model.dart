@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:report_print/report_print.dart';
@@ -34,6 +35,10 @@ enum ReportNotice {
   /// 画面の標準のレポートを切り替えた。
   standardChanged,
   standardFailed,
+
+  /// 「利用できるキー」のファイルを書き出した(保存先は detail)。
+  keysExported,
+  keysExportFailed,
 }
 
 /// 帳票の出力の ViewModel(MVVM の VM)。帳票を選び、データを差し込んだプレビュー・PDF の書き出し・
@@ -105,6 +110,10 @@ class ReportPrintViewModel extends ViewModel {
   String? selectedId;
   ReportTemplate? template;
   ReportResolver? _base;
+  DataKeyCatalog? _catalog;
+
+  /// 帳票に差し込めるキーがあるか(提供元が教えるとき)。
+  bool get hasKeys => _catalog != null;
   ReportResolver? _resolved;
   Uint8List? _pdf;
   int page = 1;
@@ -129,6 +138,9 @@ class ReportPrintViewModel extends ViewModel {
 
   late final actReload = ViewAction(reload);
   late final actExport = ViewAction(exportPdf, canRun: _ready);
+
+  /// 帳票に差し込めるキー(画面が渡す変数名)のファイルを書き出す。帳票作成アプリが取り込み、キーを選んで割り当てる。
+  late final actExportKeys = ViewAction(exportKeys, canRun: () => _catalog != null);
   late final actPreview = ViewAction(openPdfPreview, canRun: _ready);
   late final actPrint = ViewAction(printWithDialog, canRun: _ready);
   late final actDirectPrint = ViewAction(directPrint, canRun: _ready);
@@ -210,6 +222,7 @@ class ReportPrintViewModel extends ViewModel {
     selectedId = id;
     template = loaded.$1.template;
     _base = loaded.$2;
+    _catalog = loaded.$1.catalog;
     page = 1;
     previewPdf = null;
     _invalidate();
@@ -229,7 +242,7 @@ class ReportPrintViewModel extends ViewModel {
   }
 
   void _refreshActions() {
-    for (final a in [actExport, actPreview, actPrint, actDirectPrint, actSetStandard]) {
+    for (final a in [actExport, actExportKeys, actPreview, actPrint, actDirectPrint, actSetStandard]) {
       a.refresh();
     }
   }
@@ -317,6 +330,23 @@ class ReportPrintViewModel extends ViewModel {
     }
   }
 
+  /// 「利用できるキー」のファイル(JSON)を、保存先を選んで書く。
+  Future<void> exportKeys() async {
+    final catalog = _catalog;
+    if (catalog == null) return;
+    try {
+      final text = const JsonEncoder.withIndent('  ').convert(catalog.toJson());
+      final path = await saver.save(
+        fileName: 'keys_${_name.replaceAll(RegExp(r'[^A-Za-z0-9_.-]'), '_')}.json',
+        bytes: Uint8List.fromList(utf8.encode(text)),
+      );
+      if (path == null) return;
+      _set(ReportNotice.keysExported, path);
+    } on Object catch (e) {
+      _set(ReportNotice.keysExportFailed, '$e');
+    }
+  }
+
   /// 印刷プレビュー(PDF のページ表示)を開く。
   Future<void> openPdfPreview() async {
     if (template == null) return;
@@ -387,6 +417,7 @@ class ReportPrintViewModel extends ViewModel {
   void dispose() {
     actReload.dispose();
     actExport.dispose();
+    actExportKeys.dispose();
     actPreview.dispose();
     actPrint.dispose();
     actDirectPrint.dispose();

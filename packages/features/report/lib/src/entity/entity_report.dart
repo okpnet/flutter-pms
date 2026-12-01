@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:feature_shared/feature_shared.dart' show EntityReportRequest;
+import 'package:feature_shared/feature_shared.dart' show EntityReportColumn, EntityReportRequest;
 import 'package:localized_values/localized_values.dart';
 import 'package:report_template/report_template.dart';
 
@@ -90,12 +90,15 @@ ReportTemplate entityListReportTemplate(EntityReportRequest request) {
 ///
 /// リストレポートは、行を 1 行ずつ流す(JSON Lines。大容量でも、表の行をまとめて持たない)。
 /// レコードレポートは、選んだ 1 件の項目を共通値にし、子は共通値の中の配列(キーは子の実体のキー)にする。
-class EntityReportDataProvider implements IReportDataProvider {
+class EntityReportDataProvider implements IReportDataProvider, IReportDataCatalogProvider {
   EntityReportDataProvider(this.request, {DateTime Function()? clock})
     : _clock = clock ?? DateTime.now;
 
   final EntityReportRequest request;
   final DateTime Function() _clock;
+
+  @override
+  Future<DataKeyCatalog> catalog(ReportDataRequest request) => buildCatalog();
 
   @override
   Future<ReportInput> input(ReportDataRequest request) async {
@@ -118,6 +121,41 @@ class EntityReportDataProvider implements IReportDataProvider {
       // 1 行 = 1 件の JSON。行の終わりの改行で区切る
       jsonLines: Stream.fromIterable([for (final r in rows) '${jsonEncode(r)}\n']),
     );
+  }
+}
+
+DataKey _key(EntityReportColumn c) => DataKey(
+  path: c.key,
+  label: c.label,
+  kind: c.numeric ? DataKeyKind.number : DataKeyKind.text,
+);
+
+/// 台帳の帳票の**データのキー**(帳票を作る人が選ぶ変数名)と確認用のデータ。
+///
+/// リストレポート: `title`・`issuedAt` と、行の配列 `rows`(子のキー = 台帳の列)。ストリームの行は、データ部の表に流れる。
+/// レコードレポート: `title`・`issuedAt`・選んだ 1 件の項目のキー、子の実体ごとの配列(キー = 子の実体のキー、子のキー = 子の列)。
+/// 確認用のデータは、先頭の数行(帳票作成アプリのプレビュー用)。
+extension EntityReportCatalog on EntityReportDataProvider {
+  Future<DataKeyCatalog> buildCatalog() async {
+    const sampleRows = 3;
+    final rows = await request.loadRows();
+    final sample = <String, Object?>{'title': request.title, 'issuedAt': '2026/12/01'};
+    final keys = <DataKey>[
+      const DataKey(path: 'title', label: '題名'),
+      const DataKey(path: 'issuedAt', label: '日付'),
+    ];
+    if (request.record) {
+      keys.addAll([for (final c in request.columns) _key(c)]);
+      if (rows.isNotEmpty) sample.addAll(rows.first);
+      for (final child in request.children) {
+        keys.add(DataKey(path: child.key, label: child.title, kind: DataKeyKind.list, children: [for (final c in child.columns) _key(c)]));
+        sample[child.key] = (await child.loadRows()).take(sampleRows).toList();
+      }
+    } else {
+      keys.add(DataKey(path: 'rows', label: request.title, kind: DataKeyKind.list, children: [for (final c in request.columns) _key(c)]));
+      sample['rows'] = rows.take(sampleRows).toList();
+    }
+    return DataKeyCatalog(keys: keys, sampleData: sample);
   }
 }
 
