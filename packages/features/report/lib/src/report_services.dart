@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:feature_shared/feature_shared.dart' show entityReportRequestsProvider;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,6 +10,7 @@ import 'package:report_template/report_template.dart';
 import 'package:settings_keeper/settings_keeper.dart';
 
 import '../report_api.dart';
+import 'entity/entity_report.dart';
 import 'master/report_master.dart';
 import 'report_source.dart';
 
@@ -37,11 +39,17 @@ final reportSourceFactoryProvider =
     Provider<IReportSource Function(String? accessPath, Map<String, String> params)>((ref) {
       return (accessPath, params) {
         if (accessPath == null || accessPath.isEmpty) return ref.read(reportSourceProvider);
-        final provider = ref.read(reportDataProviderRegistryProvider)[accessPath];
+        // 台帳から出す帳票(台帳の「帳票」ボタンが入れた要求)は、台帳の列で作る同梱の標準と、台帳の行を提供元にする
+        final entity = ref.read(entityReportRequestsProvider)[accessPath];
+        final provider =
+            ref.read(reportDataProviderRegistryProvider)[accessPath] ??
+            (entity == null ? null : EntityReportDataProvider(entity));
         return MasterReportSource(
           accessPath: accessPath,
           gateway: ref.read(reportMasterGatewayProvider),
-          bundled: ref.read(reportBundledStandardsProvider)[accessPath],
+          bundled:
+              ref.read(reportBundledStandardsProvider)[accessPath] ??
+              (entity == null ? null : entityBundledReport(entity)),
           params: params,
           inputBuilder: provider == null
               ? null

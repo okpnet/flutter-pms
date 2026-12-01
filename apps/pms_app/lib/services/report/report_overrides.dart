@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:feature_shared/feature_shared.dart';
+import 'package:feature_shared/feature_shared.dart' show entityReportEnabledProvider, userSummaryProvider;
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:pbapi/pbapi.dart' show sharedFileServiceProvider;
 import 'package:report/report.dart'
@@ -21,6 +21,8 @@ import '../session/pocketbase_user_identity.dart';
 /// - 管理(画面の標準にする): 管理者だけ(DB は、レポートマスタの登録・更新を管理者だけに限る。`trg_00_admin_only_report`)。
 ///   PocketBase に接続しない環境(判定する元が無い)は、できる(画面の確認用)。
 List<Override> reportOverrides() => [
+  // 台帳(実体の一覧)の見出しに「帳票」ボタンを出す(アクセスパス `/e/<実体のキー>` のレポートマスタ)
+  entityReportEnabledProvider.overrideWithValue(true),
   reportMasterGatewayProvider.overrideWith((ref) {
     final client = ref.watch(graphqlClientProvider);
     if (client == null) return InMemoryReportMasterGateway();

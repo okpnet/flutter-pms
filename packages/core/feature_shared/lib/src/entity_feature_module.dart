@@ -1,5 +1,6 @@
 import 'package:baton_lib/baton_lib.dart';
 import 'package:entity_screens/entity_screens.dart';
+import 'package:flutter/material.dart' show Icons, OutlinedButton;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -8,8 +9,10 @@ import 'package:selection_result/selection_result.dart';
 import 'command_bus_provider.dart';
 import 'feature_module.dart';
 import 'entity_new_defaults_provider.dart';
+import 'entity_report_request.dart';
 import 'locale_provider.dart';
 import 'menu.dart';
+import 'screen_feature_module.dart' show ScreenFeatureDestination;
 import 'money_format_provider.dart';
 
 /// 実体の台帳へ。[entityKey] は実体のキー(例: `unit`)。
@@ -385,7 +388,10 @@ abstract class EntityFeatureModule implements FeatureModule, MenuContributor {
         showCreate: !definitions.any((d) => d.key == key && d.viewOnly),
         twoModes: true,
         onReparent: reparentHandler(ref, key),
-        headerActions: (context, reload) => listHeaderActions(ref, key, context, reload),
+        headerActions: (context, reload) => [
+          ...listHeaderActions(ref, key, context, reload),
+          if (ref.read(entityReportEnabledProvider)) _reportButton(ref, key, filter),
+        ],
         canEdit: listCanEdit(ref, key),
         onOpen: (r) => bus.execute(EntityEditDestination(key, id: r.id)),
         onCreate: () async {
@@ -519,6 +525,68 @@ abstract class EntityFeatureModule implements FeatureModule, MenuContributor {
       );
     },
   );
+
+  /// 台帳の見出しの「帳票」ボタン。いま見ている台帳(列・表示名・絞り込み)を帳票の要求にして、帳票の出力の画面へ進む。
+  /// 帳票の出力の機能は、アクセスパス(`/e/<実体のキー>`)のレポートマスタ(標準 + 使えるレポート)を使う。
+  Widget _reportButton(WidgetRef ref, String key, Map<String, String> filter) {
+    final ja = ref.watch(localeProvider).languageCode == 'ja';
+    return OutlinedButton.icon(
+      key: const ValueKey('entityReport'),
+      icon: const Icon(Icons.description_outlined, size: 18),
+      label: Text(ja ? '帳票' : 'Report'),
+      onPressed: () async {
+        final request = _reportRequest(ref, key, filter);
+        if (request == null) return;
+        ref.read(entityReportRequestsProvider.notifier).put(request);
+        await ref.read(commandBusProvider).execute(
+          ScreenFeatureDestination('report', query: {'path': request.accessPath}),
+        );
+      },
+    );
+  }
+
+  EntityReportRequest? _reportRequest(WidgetRef ref, String key, Map<String, String> filter) {
+    final definition = definitions.where((d) => d.key == key).firstOrNull;
+    if (definition == null) return null;
+    final labels = labelsOf(ref);
+    final catalog = ref.read(entityCatalogProvider);
+    // 画面に出す項目(複数行・ファイル・条件は、帳票の表に向かないため出さない)
+    final fields = [
+      for (final f in definition.fields)
+        if (f.kind != FieldKind.multiline && f.kind != FieldKind.file && f.kind != FieldKind.condition) f,
+    ];
+    return EntityReportRequest(
+      accessPath: '/e/$key',
+      title: labels.entity(key),
+      columns: [
+        for (final f in fields)
+          EntityReportColumn(key: f.key, label: labels.field(key, f.key), numeric: f.kind == FieldKind.number),
+      ],
+      loadRows: () async {
+        final repository = catalog.repository(key);
+        if (repository == null) return const [];
+        final records = await repository.find(take: 100000);
+        // 参照は、参照先の表示名にする(画面と同じ)
+        final options = <String, Map<String, String>>{};
+        for (final f in fields) {
+          if (f.kind != FieldKind.reference || f.reference == null) continue;
+          options[f.key] = {for (final o in await catalog.options(f.reference!)) o.id: o.label};
+        }
+        return [
+          for (final r in records)
+            if (filter.entries.every((e) => r.valueOf(e.key) == e.value))
+              {
+                for (final f in fields)
+                  f.key: switch (f.kind) {
+                    FieldKind.reference => options[f.key]?[r.valueOf(f.key)] ?? r.valueOf(f.key),
+                    FieldKind.flag => r.valueOf(f.key) == flagOn ? 'はい' : 'いいえ',
+                    _ => r.valueOf(f.key),
+                  },
+              },
+        ];
+      },
+    );
+  }
 
   EntityScope _scope(WidgetRef ref) => EntityScope(
     catalog: ref.watch(entityCatalogProvider),

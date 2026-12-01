@@ -14,7 +14,7 @@ feature_shared: 機能パッケージとアプリの共通の口(CommandBus の 
 | 項目 | 内容 |
 |---|---|
 | 場所 | `packages/core/feature_shared` |
-| Dart ファイル(生成物を除く) | 18 |
+| Dart ファイル(生成物を除く) | 19 |
 | `lib/src` の分け方 | (分けていない、または `lib/src` が無い) |
 | 多言語(slang) | なし |
 | example(単体で画面を確認するアプリ) | なし |
@@ -47,6 +47,10 @@ feature_shared: 機能パッケージとアプリの共通の口(CommandBus の 
 | `EntityScreenStringsNotifier` | クラス |  | `lib/src/entity_feature_module.dart` |
 | `EntityFeatureModule` | 抽象クラス | 実体の定義から台帳・編集の画面を提供する機能の土台。 | `lib/src/entity_feature_module.dart` |
 | `entityNewDefaultsProvider` | Riverpod プロバイダ | 実体の新規登録の画面で、項目の初期値にする値(実体のキー → {項目のキー: 値})。既定は何も入れない。 | `lib/src/entity_new_defaults_provider.dart` |
+| `EntityReportColumn` | クラス | 台帳の帳票の列(画面に出している項目)。 | `lib/src/entity_report_request.dart` |
+| `EntityReportRequest` | クラス | 台帳(実体の一覧)を帳票にするための要求。台帳の画面が作り、帳票の出力の機能が受け取る | `lib/src/entity_report_request.dart` |
+| `EntityReportRequestsNotifier` | クラス |  | `lib/src/entity_report_request.dart` |
+| `entityReportEnabledProvider` | Riverpod プロバイダ | 台帳に「帳票」ボタンを出すか。既定は false。帳票の出力の機能を組み込むアプリが true にする。 | `lib/src/entity_report_request.dart` |
 | `FeatureHostEntry` | クラス | 例題(example)の1行。押すと [destination] へ CommandBus 経由で遷移する。 | `lib/src/feature_host.dart` |
 | `FeatureHost` | クラス | 機能パッケージを単体で確認するための最小のアプリ(Windows 向けの example 用)。 | `lib/src/feature_host.dart` |
 | `FeatureModule` | インターフェイス | 機能パッケージがアプリへ提供する組み込み口。 | `lib/src/feature_module.dart` |
