@@ -3284,6 +3284,7 @@ input SharedAppellationFilter {
   mstrLicensesByNamesExist: Boolean
   infoAccessPathApprovalsByNamesExist: Boolean
   mstrCapabilitiesByNamesExist: Boolean
+  vReportForScreensByNamesExist: Boolean
   sharedDictionaryBySharedDictionaryNameId: SharedDictionaryFilter
   sharedDictionaryBySharedDictionaryPronunciationId: SharedDictionaryFilter
   sharedDictionaryBySharedDictionaryPronunciationIdExists: Boolean
@@ -3639,6 +3640,7 @@ input TransFileFilter {
   vFileComplaintFileCountByTransFileIdExists: Boolean
   vFileStaffIconCountByTransFileId: VFileStaffIconCountFilter
   vFileStaffIconCountByTransFileIdExists: Boolean
+  vReportForScreensByTransFileIdExist: Boolean
   historyInfoStaffByUpdateUserHistoryIdAndUpdateUserId: HistoryInfoStaffFilter
   historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
   and: [TransFileFilter!]
