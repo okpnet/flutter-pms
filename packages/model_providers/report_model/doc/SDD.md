@@ -62,7 +62,7 @@ report_model: 「帳票(レポートマスタ)」機能の GraphQL モデル(gql
 
 ## 8. テスト方針
 
-テストファイル: `test/report_call_test.dart`(2)、`test/server_read_test.dart`(6)
+テストファイル: `test/report_call_test.dart`(3)、`test/server_read_test.dart`(6)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 

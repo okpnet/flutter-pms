@@ -77,6 +77,7 @@ entity:
       f_accesspath: "画面(アクセスパス)"
       f_code: "コード"
       f_name: "名前"
+      f_is_record: "レコードレポート(1 件 + 子)"
       f_revision: "版"
       f_set_default: "この画面の標準にする"
       f_is_default: "デフォルト"

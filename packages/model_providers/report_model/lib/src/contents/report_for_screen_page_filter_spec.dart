@@ -11,6 +11,7 @@ abstract class ReportForScreenPageFilterSpec {
     'symbol': FlatFilterPath([], 'symbol'),
     'code': FlatFilterPath([], 'code'),
     'isDefault': FlatFilterPath([], 'isDefault'),
+    'isRecord': FlatFilterPath([], 'isRecord'),
     'revision': FlatFilterPath([], 'revision'),
     'infoAccessPathId': FlatFilterPath([], 'infoAccessPathId'),
     'usecasePath': FlatFilterPath([], 'usecasePath'),

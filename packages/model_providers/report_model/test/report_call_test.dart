@@ -43,4 +43,28 @@ void main() {
     expect(errors, isNotEmpty, reason: '失敗するはずの呼び出しが成功した: $result');
     expect(errors.first.message, contains('レポートが見つかりません'));
   });
+
+  serverTest('種類(is_record)で絞れる(レコードレポート・リストレポート)', (server) async {
+    for (final record in [true, false]) {
+      final result = await server.provider.query(
+        QueryOptions(
+          document: documentNodeQueryReportForScreenPageRead,
+          variables: Variables$Query$ReportForScreenPageRead(
+            first: 1,
+            languageCodeId: _zeroId,
+            filter: Input$VReportForScreenFilter(
+              isRecord: Input$BooleanFilter(equalTo: record),
+            ),
+          ).toJson(),
+        ),
+      );
+      expect(result, isA<Ok<Map<dynamic, dynamic>>>(), reason: '$result');
+      final data = Query$ReportForScreenPageRead.fromJson(
+        Map<String, dynamic>.from((result as Ok<Map<dynamic, dynamic>>).value),
+      );
+      for (final n in data.allVReportForScreens?.nodes ?? const []) {
+        expect(n?.isRecord, record);
+      }
+    }
+  });
 }

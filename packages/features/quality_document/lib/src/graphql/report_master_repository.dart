@@ -41,6 +41,7 @@ class ReportMasterRepository implements IEntityRepository {
       'names': 'UUID',
       'code': 'String',
       'infoAccessPathId': 'UUID',
+      'isRecord': 'Boolean',
       'revision': 'Int',
       'remarks': 'String',
     },
@@ -95,6 +96,7 @@ class ReportMasterRepository implements IEntityRepository {
         'name': LocalizedValues.fromDictionary(
           n.labels?.sharedDictionaryBySharedDictionaryNameId,
         ).resolve('ja'),
+        'is_record': n.isRecord == true ? flagOn : '',
         'revision': '${n.revision ?? 1}',
         'is_default': n.isDefault == true ? 'はい' : 'いいえ',
         'file': hasFile
@@ -203,6 +205,7 @@ class ReportMasterRepository implements IEntityRepository {
     final code = record.valueOf('code').trim();
     final path = record.valueOf('accesspath').trim();
     final remarks = record.valueOf('remarks').trim();
+    final isRecord = record.valueOf('is_record') == flagOn;
     final file = EntityFile.tryParse(record.valueOf('file'));
     final errors = <String, EntityFieldError>{
       if (name.isEmpty) 'name': EntityFieldError.required,
@@ -223,6 +226,7 @@ class ReportMasterRepository implements IEntityRepository {
               names: namesId,
               code: code,
               infoAccessPathId: path,
+              isRecord: isRecord,
               revision: 1,
               remarks: remarks.isEmpty ? null : remarks,
               updateUserId: au?.staffId,
@@ -249,6 +253,7 @@ class ReportMasterRepository implements IEntityRepository {
               'names': namesId,
               'code': code,
               'infoAccessPathId': path,
+              'isRecord': isRecord,
               'revision': 1,
               'remarks': remarks.isEmpty ? null : remarks,
             },
@@ -290,6 +295,7 @@ class ReportMasterRepository implements IEntityRepository {
           mstrReportId: record.id,
           code: code,
           infoAccessPathId: path,
+          isRecord: isRecord,
           revision: revision,
           remarks: remarks,
           updateUserId: au?.staffId,

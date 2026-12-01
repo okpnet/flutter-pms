@@ -16,6 +16,8 @@ const reportMasterDefinition = EntityDefinition(
     ),
     FieldDefinition(key: 'code'),
     FieldDefinition(key: 'name'),
+    // レコードレポート(1 件 + 子)か。オフはリストレポート(一覧)。標準は画面と種類ごとに 1 件
+    FieldDefinition(key: 'is_record', kind: FieldKind.flag, required: false),
     FieldDefinition(
       key: 'revision',
       kind: FieldKind.number,

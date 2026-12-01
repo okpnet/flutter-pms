@@ -6,6 +6,7 @@
 #   errcode: OPR00 担当者が無い / OPR01 レポートが無い / OPR03 削除済み。
 # 登録・更新・削除は管理者だけ(DB のトリガー trg_00_admin_only_report が ADM01 で止める)。読み取りは全員。
 # 標準(is_default)は、登録・更新では送らない(report_set_default だけで切り替える)。
+# 種類は is_record(true = レコードレポート = 1 件 + 子。false = リストレポート = 一覧)。標準は画面と種類ごとに 1 件。
 # 帳票の定義(JSON)のファイルは trans_file(名前・種類だけ。実体は PocketBase)。
 
 # 画面ごとのレポートの一覧(v_report_for_screen。1 行 = 画面に属するレポート 1 件)
@@ -20,6 +21,7 @@ ReportForScreenPage:
     - symbol
     - code
     - is_default
+    - is_record
     - revision
     - info_access_path_id
     - usecase_path
@@ -47,6 +49,7 @@ ReportSetDefaultPageCall:
     - symbol
     - code
     - is_default
+    - is_record
     - info_access_path_id
     - update_at
 
@@ -57,6 +60,7 @@ ReportMasterPageCreate:
   columns:
     - names
     - code
+    - is_record
     - info_access_path_id
     - trans_file_id
     - revision
@@ -76,6 +80,7 @@ ReportMasterPageEdit:
     - mstr_report_id
     - names
     - code
+    - is_record
     - info_access_path_id
     - trans_file_id
     - revision

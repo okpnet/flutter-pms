@@ -10,6 +10,7 @@
 -- R6 ビュー v_report_for_screen: 削除していないレポートだけ。画面のパス・標準・ファイルの有無
 -- R7 同じ画面の標準が、削除で 0 件になっても、別のレポートを標準にできる
 -- R8 一般ユーザー(pms_user のメンバーで、pms_admin でない)は、登録・更新・標準の切り替えができない(ADM01)。管理者はできる
+-- R9b 履歴(history_mstr_report)に is_record が入り、種類の変更が新しい版になる
 -- R9 レコードレポート(is_record): 標準は画面と種類ごとに 1 件。リストの標準とレコードの標準は同じ画面に並び、切り替えは同じ種類の中だけ
 -- ロールが無い環境・ロールを作る権限が無い環境では、R8 は省く(NOTICE を出す)。
 \getenv db_test_svr DB_TEST_SVR
@@ -147,6 +148,19 @@ BEGIN
     VALUES (v_p1, pg_temp.nm2('試験のレコード R1'), 'R1', true, true) RETURNING mstr_report_id INTO v_c;
     INSERT INTO tests.mstr_report (info_access_path_id, names, code, is_record)
     VALUES (v_p1, pg_temp.nm2('試験のレコード R2'), 'R2', true) RETURNING mstr_report_id INTO v_d;
+    -- R9b 履歴(history_mstr_report): is_record が履歴に入り、種類の変更は履歴の新しい版になる
+    IF (SELECT is_record FROM tests.history_mstr_report WHERE mstr_report_id = v_d ORDER BY revision DESC LIMIT 1) IS NOT TRUE THEN
+        RAISE EXCEPTION 'R9b 履歴に is_record が入っていない';
+    END IF;
+    SELECT count(*) INTO v_n FROM tests.history_mstr_report WHERE mstr_report_id = v_d;
+    UPDATE tests.mstr_report SET is_record = false WHERE mstr_report_id = v_d; -- 標準でないものの種類を変える
+    IF (SELECT count(*) FROM tests.history_mstr_report WHERE mstr_report_id = v_d) <> v_n + 1 THEN
+        RAISE EXCEPTION 'R9b 種類の変更が履歴の新しい版にならない';
+    END IF;
+    IF (SELECT is_record FROM tests.history_mstr_report WHERE mstr_report_id = v_d ORDER BY revision DESC LIMIT 1) IS NOT FALSE THEN
+        RAISE EXCEPTION 'R9b 履歴の is_record が更新されていない';
+    END IF;
+    UPDATE tests.mstr_report SET is_record = true WHERE mstr_report_id = v_d; -- 戻す
     -- リストの標準(v_a)と、レコードの標準(v_c)が、同じ画面に並ぶ
     IF (SELECT count(*) FROM tests.mstr_report WHERE info_access_path_id = v_p1 AND is_default AND remove IS FALSE) <> 2 THEN
         RAISE EXCEPTION 'R9 リストとレコードの標準が並ばない';

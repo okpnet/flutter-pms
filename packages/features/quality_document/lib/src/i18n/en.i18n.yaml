@@ -75,6 +75,7 @@ entity:
       f_accesspath: "Screen (access path)"
       f_code: "Code"
       f_name: "Name"
+      f_is_record: "Record report (one record + children)"
       f_revision: "Revision"
       f_set_default: "Make default for this screen"
       f_is_default: "Default"

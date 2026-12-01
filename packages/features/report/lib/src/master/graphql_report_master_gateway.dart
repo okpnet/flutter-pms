@@ -87,6 +87,7 @@ class GraphqlReportMasterGateway implements IReportMasterGateway {
     isDefault: n.isDefault ?? false,
     accessPath: n.usecasePath ?? accessPath,
     revision: n.revision ?? 1,
+    isRecord: n.isRecord ?? false,
     fileId: n.hasFile == true ? (n.transFileId ?? '') : '',
     fileName: n.fileName ?? '',
     fileMediaType: n.fileMediaType ?? '',

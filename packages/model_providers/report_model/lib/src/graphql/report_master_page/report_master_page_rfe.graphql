@@ -10,6 +10,7 @@ query ReportMasterPageRfe(
     mstrReportId
     names
     code
+    isRecord
     infoAccessPathId
     transFileId
     revision

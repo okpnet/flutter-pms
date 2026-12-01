@@ -221,6 +221,7 @@ class _QualityDocumentStrings$entity$report$fields$en extends QualityDocumentStr
 	@override String get f_accesspath => 'Screen (access path)';
 	@override String get f_code => 'Code';
 	@override String get f_name => 'Name';
+	@override String get f_is_record => 'Record report (one record + children)';
 	@override String get f_revision => 'Revision';
 	@override String get f_set_default => 'Make default for this screen';
 	@override String get f_is_default => 'Default';
@@ -299,6 +300,7 @@ extension on QualityDocumentStringsEn {
 			'entity.report.fields.f_accesspath' => 'Screen (access path)',
 			'entity.report.fields.f_code' => 'Code',
 			'entity.report.fields.f_name' => 'Name',
+			'entity.report.fields.f_is_record' => 'Record report (one record + children)',
 			'entity.report.fields.f_revision' => 'Revision',
 			'entity.report.fields.f_set_default' => 'Make default for this screen',
 			'entity.report.fields.f_is_default' => 'Default',

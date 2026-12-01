@@ -134,6 +134,8 @@ enum MstrReportsOrderBy {
   CODE_DESC
   IS_DEFAULT_ASC
   IS_DEFAULT_DESC
+  IS_RECORD_ASC
+  IS_RECORD_DESC
   INFO_ACCESS_PATH_ID_ASC
   INFO_ACCESS_PATH_ID_DESC
   REVISION_ASC
@@ -1105,6 +1107,7 @@ input MstrReportFilter {
   names: UUIDFilter
   code: StringFilter
   isDefault: BooleanFilter
+  isRecord: BooleanFilter
   infoAccessPathId: UUIDFilter
   revision: IntFilter
   symbol: StringFilter

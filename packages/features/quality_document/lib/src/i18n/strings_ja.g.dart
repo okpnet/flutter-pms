@@ -349,6 +349,9 @@ class QualityDocumentStrings$entity$report$fields$ja {
 	/// ja: '名前'
 	String get f_name => '名前';
 
+	/// ja: 'レコードレポート(1 件 + 子)'
+	String get f_is_record => 'レコードレポート(1 件 + 子)';
+
 	/// ja: '版'
 	String get f_revision => '版';
 
@@ -436,6 +439,7 @@ extension on QualityDocumentStrings {
 			'entity.report.fields.f_accesspath' => '画面(アクセスパス)',
 			'entity.report.fields.f_code' => 'コード',
 			'entity.report.fields.f_name' => '名前',
+			'entity.report.fields.f_is_record' => 'レコードレポート(1 件 + 子)',
 			'entity.report.fields.f_revision' => '版',
 			'entity.report.fields.f_set_default' => 'この画面の標準にする',
 			'entity.report.fields.f_is_default' => 'デフォルト',

@@ -26,6 +26,7 @@ query ReportForScreenPageRead(
       symbol
       code
       isDefault
+      isRecord
       revision
       infoAccessPathId
       usecasePath

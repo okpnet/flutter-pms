@@ -7,6 +7,7 @@ mutation ReportMasterPageEdit(
   $mstrReportId: UUID!
   $names: UUID
   $code: String
+  $isRecord: Boolean
   $infoAccessPathId: UUID
   $transFileId: UUID
   $revision: Int
@@ -20,6 +21,7 @@ mutation ReportMasterPageEdit(
       mstrReportPatch: {
         names: $names
         code: $code
+        isRecord: $isRecord
         infoAccessPathId: $infoAccessPathId
         transFileId: $transFileId
         revision: $revision
@@ -33,6 +35,7 @@ mutation ReportMasterPageEdit(
       mstrReportId
       names
       code
+      isRecord
       infoAccessPathId
       transFileId
       revision

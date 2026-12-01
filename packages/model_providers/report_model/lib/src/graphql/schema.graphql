@@ -24,6 +24,8 @@ enum VReportForScreensOrderBy {
   CODE_DESC
   IS_DEFAULT_ASC
   IS_DEFAULT_DESC
+  IS_RECORD_ASC
+  IS_RECORD_DESC
   REVISION_ASC
   REVISION_DESC
   INFO_ACCESS_PATH_ID_ASC
@@ -58,6 +60,7 @@ type MstrReport {
   names: UUID!
   code: String!
   isDefault: Boolean
+  isRecord: Boolean!
   infoAccessPathId: UUID!
   revision: Int
   symbol: String
@@ -120,6 +123,7 @@ type VReportForScreen {
   symbol: String
   code: String
   isDefault: Boolean
+  isRecord: Boolean
   revision: Int
   infoAccessPathId: UUID
   usecasePath: String
@@ -188,6 +192,7 @@ input MstrReportInput {
   transFileId: UUID
   names: UUID
   code: String!
+  isRecord: Boolean
   infoAccessPathId: UUID
   revision: Int
   remarks: String
@@ -199,6 +204,7 @@ input MstrReportPatch {
   transFileId: UUID
   names: UUID
   code: String
+  isRecord: Boolean
   infoAccessPathId: UUID
   revision: Int
   remarks: String
@@ -413,6 +419,7 @@ input VReportForScreenFilter {
   symbol: StringFilter
   code: StringFilter
   isDefault: BooleanFilter
+  isRecord: BooleanFilter
   revision: IntFilter
   infoAccessPathId: UUIDFilter
   usecasePath: StringFilter
