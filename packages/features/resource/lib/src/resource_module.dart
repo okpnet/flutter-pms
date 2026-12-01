@@ -17,8 +17,11 @@ import 'i18n/strings_provider.dart';
 class ResourceModule extends EntityFeatureModule {
   const ResourceModule();
 
+  /// 行の操作「レコード帳票」: 子の台帳を持つ実体(選んだ 1 件 + 子)
+  static const _recordReports = {'inspectionitem', 'inspectionoperation', 'inspectionschedule', 'scheduledetail', 'inspectionresult'};
+
   @override
-  List<EntityDefinition> get definitions => resourceDefinitions;
+  List<EntityDefinition> get definitions => withRecordReportActions(resourceDefinitions, _recordReports);
 
   @override
   Map<String, List<EntityRecord>> get seeds => resourceSeeds;

@@ -14,8 +14,11 @@ import 'i18n/strings_provider.dart';
 class SharedMasterEntityModule extends EntityFeatureModule {
   const SharedMasterEntityModule();
 
+  /// 行の操作「レコード帳票」: 子の台帳を持つ実体(選んだ 1 件 + 子)
+  static const _recordReports = {'stakeholder'};
+
   @override
-  List<EntityDefinition> get definitions => sharedMasterDefinitions;
+  List<EntityDefinition> get definitions => withRecordReportActions(sharedMasterDefinitions, _recordReports);
 
   @override
   Map<String, List<EntityRecord>> get seeds => sharedMasterSeeds;

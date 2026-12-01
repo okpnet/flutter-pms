@@ -29,8 +29,13 @@ class QualityModule extends EntityFeatureModule {
   Map<String, List<EntityRecord>> get seeds => qualitySeeds;
 
   /// 異常の編集の下に異常処置、監査標準の編集の下に監査標準項目(追加・編集もできる。別の機能の実体を、キーで引く)を出す。
+  /// 行の操作「レコード帳票」: 子の台帳を持つ実体(選んだ 1 件 + 子)
+  static const _recordReportKeys = {'complaint', 'orderdetailrisk', 'taskrisk', 'auditstd', 'auditteam', 'audit'};
+
   @override
-  List<EntityDefinition> get definitions => [
+  List<EntityDefinition> get definitions => withRecordReportActions(_baseDefinitions, _recordReportKeys);
+
+  List<EntityDefinition> get _baseDefinitions => [
     for (final d in qualityDefinitions)
       switch (d.key) {
         'complaint' => withReverseList(_complaintFields(d), const ReverseList(entity: 'disposal', field: 'trans_complaint_id', editable: true)),

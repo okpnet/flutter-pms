@@ -18,8 +18,13 @@ class ItemModule extends EntityFeatureModule {
   static const _costAction = RowAction(key: 'cost', target: '');
 
   /// item の台帳に、行の操作「原価を見る」(原価の標準原価の一覧を、その品目で絞って開く。機能同士はキーだけで引く)を足す。
+  /// 行の操作「レコード帳票」: 子の台帳を持つ実体(選んだ 1 件 + 子)
+  static const _recordReportKeys = {'itemop'};
+
   @override
-  List<EntityDefinition> get definitions => [
+  List<EntityDefinition> get definitions => withRecordReportActions(_baseDefinitions, _recordReportKeys);
+
+  List<EntityDefinition> get _baseDefinitions => [
     for (final d in itemDefinitions) d.key == 'item' ? withRecordReportAction(withRowAction(d, _costAction)) : d,
   ];
 

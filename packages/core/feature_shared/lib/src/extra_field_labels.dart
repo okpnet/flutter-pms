@@ -36,6 +36,11 @@ const String recordReportActionKey = 'report_record';
 EntityDefinition withRecordReportAction(EntityDefinition d) =>
     withRowAction(d, const RowAction(key: recordReportActionKey, target: ''));
 
+/// [keys] の実体の定義だけに、行の操作「レコード帳票」を足した一覧を返す(機能のモジュールの `definitions` で使う)。
+List<EntityDefinition> withRecordReportActions(Iterable<EntityDefinition> defs, Set<String> keys) => [
+  for (final d in defs) keys.contains(d.key) ? withRecordReportAction(d) : d,
+];
+
 /// 実体の定義に、行の操作を 1 つ足した定義を返す(生成された定義は直接編集しない)。
 EntityDefinition withRowAction(EntityDefinition d, RowAction action) => EntityDefinition(
   key: d.key,

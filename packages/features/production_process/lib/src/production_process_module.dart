@@ -14,8 +14,11 @@ import 'i18n/strings_provider.dart';
 class ProductionProcessModule extends EntityFeatureModule {
   const ProductionProcessModule();
 
+  /// 行の操作「レコード帳票」: 子の台帳を持つ実体(選んだ 1 件 + 子)
+  static const _recordReports = {'task', 'operation', 'taskres'};
+
   @override
-  List<EntityDefinition> get definitions => productionProcessDefinitions;
+  List<EntityDefinition> get definitions => withRecordReportActions(productionProcessDefinitions, _recordReports);
 
   @override
   Map<String, List<EntityRecord>> get seeds => productionProcessSeeds;

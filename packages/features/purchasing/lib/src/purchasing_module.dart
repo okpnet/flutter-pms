@@ -20,8 +20,13 @@ class PurchasingModule extends EntityFeatureModule {
 
 
   /// purchaserec の台帳に、行の操作「異常を登録」(品質管理の異常の登録の画面へ。対象を決めて開く)を足す。
+  /// 行の操作「レコード帳票」: 子の台帳を持つ実体(選んだ 1 件 + 子)
+  static const _recordReportKeys = {'unrec', 'purchaserec'};
+
   @override
-  List<EntityDefinition> get definitions => [
+  List<EntityDefinition> get definitions => withRecordReportActions(_baseDefinitions, _recordReportKeys);
+
+  List<EntityDefinition> get _baseDefinitions => [
     for (final d in purchasingDefinitions)
       switch (d.key) {
         'purchaserec' => withRowAction(d, _complaintAction),

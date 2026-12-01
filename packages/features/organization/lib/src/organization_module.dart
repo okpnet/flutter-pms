@@ -29,8 +29,13 @@ class OrganizationModule extends EntityFeatureModule {
   static const _stepsAction = RowAction(key: 'steps', target: '');
 
   /// 作業者の台帳に、行の操作「ユーザーを作成」(管理者のユーザー作成の画面へ。担当者の ID と氏名を渡す)を足す。
+  /// 行の操作「レコード帳票」: 子の台帳を持つ実体(選んだ 1 件 + 子)
+  static const _recordReportKeys = {'company', 'position', 'department', 'staff', 'approvalpattern'};
+
   @override
-  List<EntityDefinition> get definitions => [
+  List<EntityDefinition> get definitions => withRecordReportActions(_baseDefinitions, _recordReportKeys);
+
+  List<EntityDefinition> get _baseDefinitions => [
     for (final d in organizationDefinitions)
       switch (d.key) {
         'staff' => _withAction(d, _createUserAction),

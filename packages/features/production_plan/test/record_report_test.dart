@@ -19,14 +19,14 @@ class _Bus implements CommandBus {
 void main() {
   const module = ProductionPlanEntityModule();
 
-  test('生産計画・作業指示の台帳に、行の操作「レコード帳票」がある(資材計画・引当予約などには無い)', () {
+  test('生産計画・作業指示の台帳に、行の操作「レコード帳票」がある(子を持たない MRP の結果などには無い)', () {
     bool has(String key) => module.definitions
         .firstWhere((d) => d.key == key)
         .rowActions
         .any((a) => a.key == recordReportActionKey);
     expect(has('opsplan'), isTrue);
     expect(has('workplan'), isTrue);
-    expect(has('resplan'), isFalse);
+    expect(has('resplan'), isTrue); // 子(引当予約など)を持つ
     expect(has('mrppending'), isFalse);
   });
 

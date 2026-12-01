@@ -32,8 +32,13 @@ final auditCheckitemDefinition = EntityDefinition(
 class QualityCommonModule extends EntityFeatureModule {
   const QualityCommonModule();
 
+  /// 行の操作「レコード帳票」: 子の台帳を持つ実体(選んだ 1 件 + 子)
+  static const _recordReportKeys = {'risk', 'prevention'};
+
   @override
-  List<EntityDefinition> get definitions => [
+  List<EntityDefinition> get definitions => withRecordReportActions(_baseDefinitions, _recordReportKeys);
+
+  List<EntityDefinition> get _baseDefinitions => [
     for (final d in qualityCommonDefinitions) _withRelated(d.key == 'auditstdcheck' ? auditCheckitemDefinition : d),
   ];
 
