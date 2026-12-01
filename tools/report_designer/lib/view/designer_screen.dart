@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:report_template/report_template.dart';
 import 'package:screen_mvvm/screen_mvvm.dart';
 
@@ -13,6 +14,16 @@ const _kindIcons = <ElementKind, IconData>{
   ElementKind.rect: Icons.crop_square,
   ElementKind.line: Icons.horizontal_rule,
   ElementKind.table: Icons.table_chart_outlined,
+  ElementKind.barcode: Icons.qr_code_2,
+};
+
+const _arrangeIcons = <ArrangeAxis, IconData>{
+  ArrangeAxis.left: Icons.align_horizontal_left,
+  ArrangeAxis.centerH: Icons.align_horizontal_center,
+  ArrangeAxis.right: Icons.align_horizontal_right,
+  ArrangeAxis.top: Icons.align_vertical_top,
+  ArrangeAxis.middleV: Icons.align_vertical_center,
+  ArrangeAxis.bottom: Icons.align_vertical_bottom,
 };
 
 /// 帳票作成の画面(上: 操作 / 左: 部品と重なり / 中央: 用紙 / 右: 項目)。状態・処理は [DesignerViewModel] が持つ。
@@ -79,6 +90,15 @@ class _Toolbar extends ScreenView<DesignerViewModel> {
           a(vm.actFront, 'tool.front', Icons.flip_to_front),
           a(vm.actBack, 'tool.back', Icons.flip_to_back),
           a(vm.actDelete, 'tool.delete', Icons.delete_outline),
+          a(vm.actSelectAll, 'tool.select_all', Icons.select_all),
+          Text(context.label('arrange.title'), style: d.caption),
+          for (final axis in ArrangeAxis.values)
+            ActionIconButton(
+              key: ValueKey('arrange-${axis.name}'),
+              action: vm.actArrange[axis]!,
+              tooltipKey: 'arrange.${axis.name}',
+              icon: _arrangeIcons[axis]!,
+            ),
           Text(context.label('tool.ui_language'), style: d.caption),
           SegmentedButton<String>(
             showSelectedIcon: false,
@@ -127,12 +147,16 @@ class _PalettePanel extends ScreenView<DesignerViewModel> {
               key: ValueKey('layer-${e.id}'),
               dense: true,
               visualDensity: VisualDensity.compact,
-              selected: e.id == vm.selectedId,
+              selected: vm.isSelected(e.id),
               selectedTileColor: d.accentSoft,
               contentPadding: EdgeInsets.symmetric(horizontal: d.gapS),
               leading: Icon(_kindIcons[e.kind], size: 16),
               title: Text(_summary(context, e, vm), maxLines: 1, overflow: TextOverflow.ellipsis),
-              onTap: () => vm.select(e.id),
+              onTap: () => vm.select(
+                e.id,
+                additive: HardwareKeyboard.instance.isControlPressed ||
+                    HardwareKeyboard.instance.isShiftPressed,
+              ),
             ),
         ],
       ),
@@ -235,4 +259,29 @@ class _StatusBar extends ScreenView<DesignerViewModel> {
       ),
     );
   }
+}
+
+/// [ViewAction] に結び付けたアイコンのボタン(押せるか・押せない理由はツールチップ)。
+class ActionIconButton extends StatelessWidget {
+  const ActionIconButton({
+    super.key,
+    required this.action,
+    required this.tooltipKey,
+    required this.icon,
+  });
+
+  final ViewAction action;
+  final String tooltipKey;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: action,
+    builder: (context, _) => IconButton(
+      tooltip: context.label(tooltipKey),
+      icon: Icon(icon),
+      visualDensity: VisualDensity.compact,
+      onPressed: action.canExecute ? action.execute : null,
+    ),
+  );
 }

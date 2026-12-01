@@ -19,7 +19,9 @@
 }
 ```
 
-要素の種類: `text`(固定の文字。`{変数}`・`{page}`・`{pages}`・`{today}`)・`label`(固定ラベル)・`field`(データの値)・`rect`・`line`・`table`。
+要素の種類: `text`(固定の文字。`{変数}`・`{page}`・`{pages}`・`{today}`)・`label`(固定ラベル)・`field`(データの値)・`rect`・`line`・`table`・`barcode`。
+
+バーコード: `{"kind":"barcode","barcodeType":"qrCode","text":"{order.symbol}","maxLength":30,"moduleWidthMm":0.4,"barcodeFit":false,"showText":true,"x":15,"y":20}`。`barcodeType` は `code128`・`code39`・`ean13`・`ean8`・`upcA`・`itf`・`qrCode`・`dataMatrix`。`barcodeFit` が偽なら、`maxLength` と `moduleWidthMm` で大きさが決まる(`BarcodeLayout.naturalSize(element)` が、箱の幅・高さを返す)。真なら、`w` × `h` の箱に合わせて拡縮する。
 
 ## PDF にする
 

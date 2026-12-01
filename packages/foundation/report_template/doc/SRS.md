@@ -20,7 +20,7 @@ report_template: 帳票の定義(用紙・要素・固定ラベルの多言語�
 
 ### 2.1 利用元(このライブラリを使うもの)
 
-`report_designer`(ツール)
+`report_designer`(ツール)、`report_view`(パッケージ)
 
 ### 2.2 依存先(ワークスペース内)
 
@@ -40,22 +40,26 @@ report_template: 帳票の定義(用紙・要素・固定ラベルの多言語�
 
 | ID | 名前 | 種類 | 要求(ドキュメントコメントより) |
 |---|---|---|---|
-| FR-01 | `DataPath` | クラス | データ(JSON の形の `Map`・`List`)の中の値を、パスで引く。 |
-| FR-02 | `ValueFormat` | クラス | 値を、書式で文字にする。 |
-| FR-03 | `PaperSize` | 列挙型 | 用紙の大きさ(縦置きの幅 × 高さ。mm)。 |
-| FR-04 | `PageSetup` | クラス | 用紙の設定(用紙・向き・余白)。値オブジェクト(Value Object)。 |
-| FR-05 | `ElementKind` | 列挙型 | 要素の種類。 |
-| FR-06 | `TextAlignment` | 列挙型 | 文字の位置。 |
-| FR-07 | `TableColumn` | クラス | 表の列。 |
-| FR-08 | `ReportElement` | クラス | 帳票の要素(用紙の上の 1 つの部品)。値オブジェクト(Value Object)。更新は [copyWith] で新しく作る。 |
-| FR-09 | `ReportTemplate` | クラス | 帳票の定義(用紙・要素・固定ラベル・確認用のサンプルデータ)。値オブジェクト(Value Object)。 |
-| FR-10 | `ReportFonts` | クラス | PDF に埋め込むフォント(TrueType のバイト列)。日本語を出すには、日本語を含むフォントを渡す |
-| FR-11 | `ReportPdfRenderer` | クラス | 帳票の定義とデータから、PDF(全ページ)を作る。画面を持たない(Flutter に依存しない)。 |
-| FR-12 | `ReportResolver` | クラス | 帳票の要素の中身(文字・表の行)を、データ・言語・固定ラベルから決める。 |
-| FR-13 | `sampleInvoiceTemplate` | 関数 | 見本の帳票(請求書の形)。デザイナーの「見本から作る」とテストに使う。 |
-| FR-14 | `ReportProblemKind` | 列挙型 | 帳票の定義の問題の種類(画面が文字にする。ここでは文字を持たない)。 |
-| FR-15 | `ReportProblem` | クラス | 帳票の定義の問題 1 件。 |
-| FR-16 | `ReportValidator` | クラス | 帳票の定義を検査する(保存・印刷の前に、デザイナーが問題の一覧を出す)。失敗させず、問題の一覧を返す。 |
+| FR-01 | `BarcodeKind` | 列挙型 | 帳票で選べる主なバーコード。 |
+| FR-02 | `BarRect` | クラス | バーコードの黒い 1 本(要素の左上からの位置と大きさ。mm)。 |
+| FR-03 | `BarcodeDrawing` | クラス | バーコードの描画結果(画面と PDF が同じ値で描く)。 |
+| FR-04 | `BarcodeLayout` | クラス | バーコードの大きさと描画の計算(画面と PDF で共通)。 |
+| FR-05 | `DataPath` | クラス | データ(JSON の形の `Map`・`List`)の中の値を、パスで引く。 |
+| FR-06 | `ValueFormat` | クラス | 値を、書式で文字にする。 |
+| FR-07 | `PaperSize` | 列挙型 | 用紙の大きさ(縦置きの幅 × 高さ。mm)。 |
+| FR-08 | `PageSetup` | クラス | 用紙の設定(用紙・向き・余白)。値オブジェクト(Value Object)。 |
+| FR-09 | `ElementKind` | 列挙型 | 要素の種類。 |
+| FR-10 | `TextAlignment` | 列挙型 | 文字の位置。 |
+| FR-11 | `TableColumn` | クラス | 表の列。 |
+| FR-12 | `ReportElement` | クラス | 帳票の要素(用紙の上の 1 つの部品)。値オブジェクト(Value Object)。更新は [copyWith] で新しく作る。 |
+| FR-13 | `ReportTemplate` | クラス | 帳票の定義(用紙・要素・固定ラベル・確認用のサンプルデータ)。値オブジェクト(Value Object)。 |
+| FR-14 | `ReportFonts` | クラス | PDF に埋め込むフォント(TrueType のバイト列)。日本語を出すには、日本語を含むフォントを渡す |
+| FR-15 | `ReportPdfRenderer` | クラス | 帳票の定義とデータから、PDF(全ページ)を作る。画面を持たない(Flutter に依存しない)。 |
+| FR-16 | `ReportResolver` | クラス | 帳票の要素の中身(文字・表の行)を、データ・言語・固定ラベルから決める。 |
+| FR-17 | `sampleInvoiceTemplate` | 関数 | 見本の帳票(請求書の形)。デザイナーの「見本から作る」とテストに使う。 |
+| FR-18 | `ReportProblemKind` | 列挙型 | 帳票の定義の問題の種類(画面が文字にする。ここでは文字を持たない)。 |
+| FR-19 | `ReportProblem` | クラス | 帳票の定義の問題 1 件。 |
+| FR-20 | `ReportValidator` | クラス | 帳票の定義を検査する(保存・印刷の前に、デザイナーが問題の一覧を出す)。失敗させず、問題の一覧を返す。 |
 
 ### 3.1 仕様の要点(`CLAUDE.md` より)
 
@@ -70,14 +74,25 @@ report_template: 帳票の定義(用紙・要素・固定ラベルの多言語�
 | NFR-02 | 多言語: 表示する文字列は言語ファイル(slang)に置き、`localeProvider` で選ぶ | 画面の文字列を持たない、または対象外 |
 | NFR-03 | バレルファイル: 使う側は 1 行の import で解決できる | `lib/report_template.dart` ほか |
 | NFR-04 | JSON 化: 公開するクラスのインスタンスを、エラー追跡のために JSON にできる(復元の目的では使わない) | 必要な型だけ(各型の `toJson`) |
-| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 10 件(5 節) |
+| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 20 件(5 節) |
 | NFR-06 | 依存の向き: 上から下への一方向だけ | 2.2 のとおり |
 | NFR-07 | 生成物は手で編集しない | 生成の入口(`gql/*.yaml`・`tools/entity_gen`・`dart run slang`)から再生成する |
 
 ## 5. 検証(テストが確かめている要求)
 
-テストファイル 1 件、テストケース 10 件。
+テストファイル 2 件、テストケース 20 件。
 
+- `test/barcode_test.dart`
+  - 1 次元は、最大文字数が増えると幅が増え、高さは変わらない
+  - 2 次元(QR・DataMatrix)は、縦横が同じに変わる(文字の高さを足す)
+  - 桁数の決まった種類は、最大文字数に関係なく同じ幅(EAN-13・UPC-A = 95、EAN-8 = 67 モジュール)
+  - 固定のとき、データが短くても幅は同じ。空きは位置(左・中央・右)に寄せる
+  - 固定で、最大文字数を超えるデータは、箱に収まるよう縮めて描く
+  - 箱に合わせるとき、1 次元は箱の幅いっぱい、2 次元は正方形を保つ
+  - 書き込めないデータは valid = false(EAN の桁・数字以外・空)
+  - 主なバーコードがすべて描ける
+  - JSON の往復と、検査(空・書き込めない・最大文字数超え・変数のパス)
+  - PDF にできる(データを差し込む)。全種類の見本は REPORT_TEMPLATE_OUT に出す
 - `test/report_template_test.dart`
   - . と [番号] で引く。無ければ null
   - number・date の書式。読めない値はそのまま

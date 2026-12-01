@@ -17,19 +17,24 @@ flutter test                                    # サーバー不要
 |---|---|
 | `lib/view_model/designer_view_model.dart` | `DesignerViewModel`(帳票の定義・選択・表示・Undo/Redo・ファイル・PDF。**画面の部品を知らない**)・`DesignerNotice` |
 | `lib/view/designer_screen.dart` | 全体の画面(操作 / 部品と重なり / 表示の操作 / 通知) |
-| `lib/view/design_canvas.dart` | 用紙の上の WYSIWYG(クリックで選択・ドラッグで移動・右下の角で大きさ) |
-| `lib/view/inspector_panels.dart` | 右の項目(要素・用紙・ラベル・データ・検査) |
+| `lib/view/design_canvas.dart` | 用紙の上の WYSIWYG(`report_view` の `ReportPageView` に、選択・ドラッグを差し込む) |
+| `lib/view/element_panel.dart` | 選んだ要素の項目(複数選択・バーコードを含む)・`AlignButtons` |
+| `lib/view/inspector_panels.dart` | 右の入れ物(要素・用紙・ラベル・データ・検査のタブ) |
 | `lib/view/commit_text_field.dart` | 確定(Enter・フォーカスが外れた)のときだけ値を渡す入力欄・数値の入力欄 |
 | `lib/io/report_files.dart` | `ReportFiles`(ファイルの窓口。本番は `LocalReportFiles`) |
 | `lib/app/designer_labels.dart` | このアプリ自身の画面の固定ラベル(日本語・英語) |
 | `lib/main.dart` | 起動(`--labels` の取り込み・フォント・テーマ・`LabelScope`) |
 
-土台は `screen_mvvm`(`ViewModel`・`ScreenView`・`ScreenDesign`・`LabelScope`)。帳票の定義・文字の決定・PDF・検査は `report_template`。
+土台は `screen_mvvm`・`report_view`(用紙の表示。PDF と同じ計算)(`ViewModel`・`ScreenView`・`ScreenDesign`・`LabelScope`)。帳票の定義・文字の決定・PDF・検査は `report_template`。
 
 ## 仕様
 1.  **デザインはテーマから**: 画面の色・余白・角丸は `ScreenDesign`(`theme_lib` の画面案のテーマ `openDesignTheme`)。画面に色を直接書かない(用紙の上の色は、帳票のデータとして `#RRGGBB`)。
 1.  **多言語**: 画面の文字はすべて固定ラベル(`designer_labels.dart`。キー → ja・en)。起動の `--labels=ファイル.json`(`{"labels":{"キー":{"ja":"…"}}}`)で、外から差し替えられる(`LabelCatalog.merge`)。画面の言語は、上の「画面の言語」で切り替える。帳票の表示の言語(プレビュー・PDF)は、別の「表示の言語」。通知・検査の文は、種類(enum)から固定ラベルの `notice.<名前>`・`problem.<名前>` を引く。
-1.  **GUI の操作**: 部品の追加(文字・ラベル・値・四角・線・表)/ 用紙の上で選択・移動・大きさ(1 mm 単位に丸める。ドラッグは終わったときに 1 件だけ Undo に積む)/ 右の項目で数値・文字・色・書式・表の列を編集(確定のとき)/ 複製・前面・背面・削除 / Undo・Redo。
+1.  **複数選択**: Ctrl/Shift + クリック(用紙・重なり順の一覧)・「すべて選択」。**最初に選んだ要素が基準**(用紙で太い橙の枠)。ドラッグで選んだ全部が一緒に動く(基準の位置を 1 mm に丸め、同じだけ動かす)。複製・前面・背面・削除・共通の項目の編集は、選んだ全部に 1 件の Undo で掛かる。大きさの変更(右下の角)は 1 つだけを選んでいるとき。
+1.  **整列**: 2 つ以上を選ぶと押せる(左揃え・左右中央・右揃え・上揃え・上下中央・下揃え)。**基準に合わせる**(基準は動かない)。1 件の Undo。
+1.  **複数選択の編集**: 共通の項目(位置・大きさ・色・塗り・枠。文字の項目は全部が文字を持つとき)は選んだ全部に掛かる。**種類ごとの項目(文字・ラベルのキー・値のパス・書式・表の列・バーコードの設定)は読み取り専用**(鍵の印。基準の値を表示)。
+1.  **バーコード**: 種類(Code 128・Code 39・EAN-13・EAN-8・UPC-A・ITF・QR コード・データマトリックス)・データ(`{変数}`)・**箱に合わせて拡縮**の切り替え・**最大文字数**・**1 モジュールの幅**・データの文字を出すか。最大文字数で固定のとき、**大きさは計算で決まり、幅(2 次元は高さも)は読み取り専用**(最大文字数・種類・モジュール幅を変えると自動で変わる。ドラッグで変えても戻る)。箱に合わせるときは、幅・高さを自由に決める。
+1.  **GUI の操作**: 部品の追加(文字・ラベル・値・四角・線・表・バーコード)/ 用紙の上で選択・移動・大きさ(1 mm 単位に丸める。ドラッグは終わったときに 1 件だけ Undo に積む)/ 右の項目で数値・文字・色・書式・表の列を編集(確定のとき)/ 複製・前面・背面・削除 / Undo・Redo。
 1.  **固定ラベル**: 「ラベル」タブで、キー × 言語を編集(翻訳の漏れは赤の表示)。キーの追加・名前の変更(使っている要素・表の列も直る)・削除・言語の追加・別のファイルからの取り込み(`LabelCatalog.merge`)。ラベルの要素にキーを入れると、一覧に空の値で足される。
 1.  **確認用のデータ**: 「データ」タブの JSON(確認用)で、値・表の行をプレビューする。印刷では、呼び出し側が渡すデータを使う(この JSON は帳票のファイルに保存する)。「データを表示」を切ると、値の位置にパスを出す。
 1.  **PDF**: 「PDF を書き出す」で、いまの確認用のデータ・表示の言語で PDF を作り、保存して既定のアプリで開く。日本語フォントは `markdown_pdf` の同梱(BIZ UDP 明朝)。
@@ -37,7 +42,7 @@ flutter test                                    # サーバー不要
 1.  失敗は例外にせず通知(`DesignerNotice`)にする(読めない・保存できない・PDF にできない)。ログは持たない。
 
 ## テスト
-`test/designer_view_model_test.dart`(ViewModel の単体。ファイルは代役 `FakeFiles`)・`test/designer_screen_test.dart`(画面。固定ラベル・言語・注入・部品の追加・編集・Undo・ラベルのタブ)。見た目の確認は利用者が行う(`flutter run -d windows`)。
+`test/designer_view_model_test.dart`(ViewModel の単体。ファイルは代役 `FakeFiles`)・`test/designer_multi_barcode_test.dart`(複数選択・整列・読み取り専用・バーコードの大きさ)・`test/designer_screen_test.dart`(画面。固定ラベル・言語・注入・部品の追加・編集・Undo・ラベルのタブ)。見た目の確認は利用者が行う(`flutter run -d windows`)。
 
 ## ドキュメント
 `doc/SRS.md`(要求仕様)・`doc/SDD.md`(設計記述)。ライブラリの SRS・SDD は `dart run tools/doc_gen/bin/doc_gen.dart`(ルートで)が作る(このアプリは手書き)。決定の経緯は、リポジトリのルートの `issue/20261201_0001.md`。

@@ -4,6 +4,7 @@ import 'package:localized_values/localized_values.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import '../barcode/barcode_layout.dart';
 import '../model/report_element.dart';
 import '../model/report_template.dart';
 import 'report_resolver.dart';
@@ -94,7 +95,50 @@ class ReportPdfRenderer {
         );
       case ElementKind.table:
         return _placed(e, _table(e, r, page));
+      case ElementKind.barcode:
+        return _placed(e, _barcode(e, r.barcodeOf(e, page: page)));
     }
+  }
+
+  /// バーコード。黒い部分は [BarcodeLayout] の結果をそのまま四角で描く(画面と同じ位置・大きさ)。
+  pw.Widget _barcode(ReportElement e, BarcodeDrawing d) {
+    final color = _color(e.color);
+    return pw.SizedBox(
+      width: e.w * _mm,
+      height: e.h * _mm,
+      child: pw.Stack(
+        children: [
+          pw.Positioned.fill(
+            child: pw.CustomPaint(
+              painter: (canvas, size) {
+                canvas.setFillColor(color);
+                for (final b in d.bars) {
+                  // PDF は左下が原点
+                  canvas.drawRect(
+                    b.left * _mm,
+                    size.y - (b.top + b.height) * _mm,
+                    b.width * _mm,
+                    b.height * _mm,
+                  );
+                }
+                canvas.fillPath();
+              },
+            ),
+          ),
+          if (d.text.isNotEmpty)
+            pw.Positioned(
+              left: 0,
+              right: 0,
+              top: d.textTopMm * _mm,
+              child: pw.Text(
+                d.text,
+                textAlign: pw.TextAlign.center,
+                style: pw.TextStyle(fontSize: e.fontSize, color: color),
+              ),
+            ),
+        ],
+      ),
+    );
   }
 
   pw.Widget _placed(ReportElement e, pw.Widget child) =>

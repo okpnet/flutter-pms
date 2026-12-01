@@ -1,0 +1,21 @@
+name: report_view
+description: "帳票(report_template の定義)の画面表示。用紙・要素(文字・ラベル・値・四角・線・表・バーコード)を、PDF と同じ文字・位置・大きさで描く。"
+version: 0.0.1
+publish_to: none
+
+resolution: workspace
+
+environment:
+  sdk: ^3.12.2 # Managed by Melos, change it in the bootstrap config of the root pubspec.yaml
+  flutter: ">=1.17.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  report_template:
+    path: ../../foundation/report_template
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0 # Managed by Melos, change it in the bootstrap config of the root pubspec.yaml

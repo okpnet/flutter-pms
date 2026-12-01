@@ -30,6 +30,9 @@ DesignerViewModel ─ ReportFiles(ファイル) / loadFonts(フォント) / Repo
 1.  **エラーは種類**: 失敗は例外にせず `DesignerNotice` に入れ、画面が `notice.<名前>` を引く。検査も `ReportProblemKind` → `problem.<名前>`。
 1.  **当たり判定**: 細い線(0.4 mm)も選べるように、当たり判定は最小 10 画素。
 1.  **ViewModel を作るのは起動の 1 か所**: `ReportDesignerApp(viewModel:)` が `ViewModelScope` に渡す。画面の言語の切り替えは `LabelScope` だけが作り直される。
+1.  **複数選択**: 選んだ id を選んだ順に持ち、先頭が基準。ドラッグは、基準の位置を丸めた移動量を全部に掛ける。編集は `updateSelected`(1 件の Undo)。整列は `arrange`(基準に合わせる)。
+1.  **読み取り専用**: 複数選択のとき、種類ごとの項目は `readOnly`(鍵の印・基準の値)。固定のバーコードの大きさは、`DesignerViewModel.normalize` が、変更のたびに `BarcodeLayout.naturalSize` の値にそろえる(幅・2 次元は高さも読み取り専用)。
+1.  **用紙の描画は `report_view`**: `DesignCanvas` は `ReportPageView` に、選択の枠・ドラッグを `elementBuilder` で差し込むだけ(文字・バーコードの形を持たない)。
 
 ## 5. エラー処理とログ
 読めない・保存できない・PDF にできないは通知にする。ログは持たない(ツールのため)。
@@ -38,6 +41,6 @@ DesignerViewModel ─ ReportFiles(ファイル) / loadFonts(フォント) / Repo
 ViewModel は `FakeFiles` と同梱フォントで単体テスト。画面は `ReportDesignerApp` を `pumpWidget` し、固定ラベル・言語・注入・部品の追加・編集・Undo・ラベルのタブを確かめる。見た目の確認は利用者。
 
 ## 7. 今後の拡張(未実施)
-- 要素の整列・等間隔・複数選択・グリッドの表示・キーボードの移動。
-- 画像・バーコード・承認スタンプ(`approval_stamp`)・ページごとに違う要素。
+- 等間隔の配置・範囲(ラバーバンド)選択・グリッドの表示・キーボードの移動・コピー/貼り付け。
+- 画像・承認スタンプ(`approval_stamp`)・ページごとに違う要素。
 - 帳票の機能(`packages/features/report` など)への組み込み(`ScreenFeature` → `FeatureModule`)。

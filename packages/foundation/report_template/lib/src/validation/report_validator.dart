@@ -1,9 +1,11 @@
 import 'package:approval_stamp/approval_stamp.dart' show TemplateFormatter;
 import 'package:localized_values/localized_values.dart';
 
+import '../barcode/barcode_layout.dart';
 import '../data/data_path.dart';
 import '../model/report_element.dart';
 import '../model/report_template.dart';
+import '../render/report_resolver.dart';
 
 /// 帳票の定義の問題の種類(画面が文字にする。ここでは文字を持たない)。
 enum ReportProblemKind {
@@ -33,6 +35,15 @@ enum ReportProblemKind {
 
   /// 色の書式が `#RRGGBB` でない。
   badColor,
+
+  /// バーコードのデータが空。
+  barcodeEmpty,
+
+  /// バーコードのデータが、その種類で書き込めない([ReportProblem.detail] = データ)。
+  barcodeInvalid,
+
+  /// バーコードのデータが、最大文字数を超えている(固定の大きさに収まらず、縮んで描かれる)。
+  barcodeTooLong,
 }
 
 /// 帳票の定義の問題 1 件。
@@ -94,6 +105,21 @@ class ReportValidator {
           }
           for (final c in e.columns) {
             if (c.labelKey.isNotEmpty) _label(out, labels, e.id, c.labelKey, languages);
+          }
+        case ElementKind.barcode:
+          for (final v in const TemplateFormatter().variablesIn(e.text)) {
+            if (const {'page', 'pages', 'today', 'now'}.contains(v)) continue;
+            _path(out, t, e.id, v, checkSampleData);
+          }
+          if (e.text.trim().isEmpty) {
+            out.add(ReportProblem(ReportProblemKind.barcodeEmpty, elementId: e.id));
+          } else if (checkSampleData && t.sampleData.isNotEmpty) {
+            final data = ReportResolver(template: t, data: t.sampleData).textOf(e);
+            if (!BarcodeLayout.isValid(e.barcodeKind, data)) {
+              out.add(ReportProblem(ReportProblemKind.barcodeInvalid, elementId: e.id, detail: data));
+            } else if (!e.barcodeFit && data.length > e.maxLength) {
+              out.add(ReportProblem(ReportProblemKind.barcodeTooLong, elementId: e.id, detail: data));
+            }
           }
         case ElementKind.rect:
         case ElementKind.line:

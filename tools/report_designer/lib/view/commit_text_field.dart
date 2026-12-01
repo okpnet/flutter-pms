@@ -15,6 +15,7 @@ class CommitTextField extends StatefulWidget {
     this.error,
     this.numeric = false,
     this.dense = true,
+    this.readOnly = false,
   });
 
   final String value;
@@ -26,6 +27,9 @@ class CommitTextField extends StatefulWidget {
   final String? error;
   final bool numeric;
   final bool dense;
+
+  /// 読み取り専用(編集できない項目。値は出す)。
+  final bool readOnly;
 
   @override
   State<CommitTextField> createState() => _CommitTextFieldState();
@@ -62,6 +66,7 @@ class _CommitTextFieldState extends State<CommitTextField> {
   Widget build(BuildContext context) => TextField(
     controller: _controller,
     focusNode: _focus,
+    readOnly: widget.readOnly,
     minLines: widget.minLines,
     maxLines: widget.maxLines,
     keyboardType: widget.numeric
@@ -73,6 +78,8 @@ class _CommitTextFieldState extends State<CommitTextField> {
       errorText: widget.error,
       isDense: widget.dense,
       border: const OutlineInputBorder(),
+      filled: widget.readOnly,
+      suffixIcon: widget.readOnly ? const Icon(Icons.lock_outline, size: 14) : null,
     ),
     onSubmitted: widget.maxLines == 1 ? (_) => _commit() : null,
   );
@@ -85,9 +92,11 @@ class NumberField extends StatelessWidget {
     required this.value,
     required this.onCommit,
     required this.label,
+    this.readOnly = false,
   });
 
   final double value;
+  final bool readOnly;
   final ValueChanged<double> onCommit;
   final String label;
 
@@ -99,6 +108,7 @@ class NumberField extends StatelessWidget {
     value: _text(value),
     label: label,
     numeric: true,
+    readOnly: readOnly,
     onCommit: (s) {
       final v = double.tryParse(s.trim());
       if (v != null) onCommit(v);

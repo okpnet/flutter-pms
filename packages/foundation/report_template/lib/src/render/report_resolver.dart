@@ -1,6 +1,7 @@
 import 'package:approval_stamp/approval_stamp.dart' show TemplateFormatter;
 import 'package:localized_values/localized_values.dart';
 
+import '../barcode/barcode_layout.dart';
 import '../data/data_path.dart';
 import '../data/value_format.dart';
 import '../model/report_element.dart';
@@ -59,6 +60,7 @@ class ReportResolver {
   String textOf(ReportElement e, {int page = 1}) {
     switch (e.kind) {
       case ElementKind.text:
+      case ElementKind.barcode:
         return _expand(e.text, page);
       case ElementKind.label:
         return label(e.labelKey);
@@ -70,6 +72,10 @@ class ReportResolver {
         return '';
     }
   }
+
+  /// バーコードの描画(データは [textOf] = `text` の `{変数}` を展開したもの)。バーコード以外は使わない。
+  BarcodeDrawing barcodeOf(ReportElement e, {int page = 1}) =>
+      BarcodeLayout.layout(e, textOf(e, page: page));
 
   /// 表の見出し(列のラベル)。
   List<String> headerOf(ReportElement e) => [

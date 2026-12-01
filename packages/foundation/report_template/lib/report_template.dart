@@ -4,6 +4,8 @@
 /// 使い方は `doc/contents/usage.md`。
 library;
 
+export 'src/barcode/barcode_kind.dart';
+export 'src/barcode/barcode_layout.dart';
 export 'src/data/data_path.dart';
 export 'src/data/value_format.dart';
 export 'src/model/paper.dart';

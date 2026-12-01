@@ -14,8 +14,8 @@ report_template: 帳票の定義(用紙・要素・固定ラベルの多言語�
 | 項目 | 内容 |
 |---|---|
 | 場所 | `packages/foundation/report_template` |
-| Dart ファイル(生成物を除く) | 10 |
-| `lib/src` の分け方 | `data(2)`、`model(3)`、`render(2)`、`sample(1)`、`validation(1)` |
+| Dart ファイル(生成物を除く) | 12 |
+| `lib/src` の分け方 | `barcode(2)`、`data(2)`、`model(3)`、`render(2)`、`sample(1)`、`validation(1)` |
 | 多言語(slang) | なし |
 | example(単体で画面を確認するアプリ) | なし |
 | 使い方・画面イメージ(`doc/contents`) | 1 件 |
@@ -26,6 +26,10 @@ report_template: 帳票の定義(用紙・要素・固定ラベルの多言語�
 
 | 名前 | 種類 | 責務 | 定義 |
 |---|---|---|---|
+| `BarcodeKind` | 列挙型 | 帳票で選べる主なバーコード。 | `lib/src/barcode/barcode_kind.dart` |
+| `BarRect` | クラス | バーコードの黒い 1 本(要素の左上からの位置と大きさ。mm)。 | `lib/src/barcode/barcode_layout.dart` |
+| `BarcodeDrawing` | クラス | バーコードの描画結果(画面と PDF が同じ値で描く)。 | `lib/src/barcode/barcode_layout.dart` |
+| `BarcodeLayout` | クラス | バーコードの大きさと描画の計算(画面と PDF で共通)。 | `lib/src/barcode/barcode_layout.dart` |
 | `DataPath` | クラス | データ(JSON の形の `Map`・`List`)の中の値を、パスで引く。 | `lib/src/data/data_path.dart` |
 | `ValueFormat` | クラス | 値を、書式で文字にする。 | `lib/src/data/value_format.dart` |
 | `PaperSize` | 列挙型 | 用紙の大きさ(縦置きの幅 × 高さ。mm)。 | `lib/src/model/paper.dart` |
@@ -50,8 +54,8 @@ report_template: 帳票の定義(用紙・要素・固定ラベルの多言語�
 ## 5. 依存関係
 
 - 依存先(ワークスペース内): `approval_stamp`、`localized_values`
-- 利用元: `report_designer`(ツール)
-- 外部パッケージ: `pdf`
+- 利用元: `report_designer`(ツール)、`report_view`(パッケージ)
+- 外部パッケージ: `pdf`、`barcode`
 
 ## 6. 設計上の決定(`CLAUDE.md` より)
 
@@ -65,7 +69,7 @@ report_template: 帳票の定義(用紙・要素・固定ラベルの多言語�
 
 ## 8. テスト方針
 
-テストファイル: `test/report_template_test.dart`(10)
+テストファイル: `test/barcode_test.dart`(10)、`test/report_template_test.dart`(10)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 

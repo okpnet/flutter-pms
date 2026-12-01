@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:report_designer/app/designer_labels.dart';
 import 'package:report_designer/main.dart';
 import 'package:report_designer/view_model/designer_view_model.dart';
+import 'package:report_template/report_template.dart';
 
 import 'support/fakes.dart';
 
@@ -67,5 +68,27 @@ void main() {
     await tester.tap(find.text('Labels').last);
     await tester.pumpAndSettle();
     await _shot(tester, '3_en_labels');
+
+    // バーコードと複数選択
+    vm.setUiLanguage('ja');
+    vm.setPreviewLanguage('ja');
+    vm.setSampleDataText('{"code":"ABC-12345","ean":"4901234567894","url":"https://example.com/p/1001"}');
+    vm.newBlank();
+    vm.setSampleDataText('{"code":"ABC-12345","ean":"4901234567894","url":"https://example.com/p/1001"}');
+    vm.addElement(ElementKind.barcode);
+    vm.updateSelected((e) => e.copyWith(x: 15, y: 20, h: 18, maxLength: 12));
+    vm.addElement(ElementKind.barcode);
+    vm.updateSelected((e) => e.copyWith(barcodeType: 'ean13', text: '{ean}', x: 70, y: 22, h: 18));
+    vm.addElement(ElementKind.barcode);
+    vm.updateSelected((e) => e.copyWith(barcodeType: 'qrCode', text: '{url}', x: 15, y: 60, maxLength: 30));
+    vm.addElement(ElementKind.barcode);
+    vm.updateSelected((e) => e.copyWith(barcodeType: 'qrCode', text: '{url}', barcodeFit: true, x: 90, y: 60, w: 50, h: 30));
+    vm.select('e1');
+    vm.select('e2', additive: true);
+    vm.select('e3', additive: true);
+    await tester.pump();
+    await tester.tap(find.text('要素').last);
+    await tester.pumpAndSettle();
+    await _shot(tester, '4_barcodes_multi');
   });
 }

@@ -1,3 +1,5 @@
+import '../barcode/barcode_kind.dart';
+
 /// 要素の種類。
 enum ElementKind {
   /// 固定の文字(`{変数}` を含められる。`{page}`・`{pages}`・`{today}` も使える)。
@@ -17,6 +19,9 @@ enum ElementKind {
 
   /// 表(データの配列を、行として並べる。入りきらない行は次のページへ)。
   table,
+
+  /// バーコード(`text` の内容を書き込む。`{変数}` を使える)。
+  barcode,
 }
 
 /// 文字の位置。
@@ -105,6 +110,11 @@ class ReportElement {
     this.columns = const [],
     this.rowsBinding = '',
     this.headerFill = '#EEEEEE',
+    this.barcodeType = 'code128',
+    this.maxLength = 20,
+    this.moduleWidthMm = 0.33,
+    this.barcodeFit = false,
+    this.showText = true,
   });
 
   factory ReportElement.fromJson(Map<String, Object?> json) => ReportElement(
@@ -134,6 +144,11 @@ class ReportElement {
     ],
     rowsBinding: json['rowsBinding'] as String? ?? '',
     headerFill: json['headerFill'] as String? ?? '#EEEEEE',
+    barcodeType: json['barcodeType'] as String? ?? 'code128',
+    maxLength: (json['maxLength'] as num?)?.toInt() ?? 20,
+    moduleWidthMm: (json['moduleWidthMm'] as num?)?.toDouble() ?? 0.33,
+    barcodeFit: json['barcodeFit'] == true,
+    showText: json['showText'] != false,
   );
 
   final String id;
@@ -173,6 +188,27 @@ class ReportElement {
   final String rowsBinding;
   final String headerFill;
 
+  /// バーコードの種類(`BarcodeKind` の名前。`barcode`)。
+  final String barcodeType;
+
+  /// バーコードの最大文字数(固定の大きさの計算に使う)。
+  final int maxLength;
+
+  /// 1 モジュール(いちばん細い線)の幅(mm)。最大文字数で固定するときの大きさを決める。
+  final double moduleWidthMm;
+
+  /// true = 要素の箱に合わせて、バーコード側を拡縮する。false = 最大文字数で大きさを固定する。
+  final bool barcodeFit;
+
+  /// バーコードの下に、データの文字を出すか。
+  final bool showText;
+
+  /// 種類(未知の名前は code128)。
+  BarcodeKind get barcodeKind => BarcodeKind.values.firstWhere(
+    (k) => k.name == barcodeType,
+    orElse: () => BarcodeKind.code128,
+  );
+
   ReportElement copyWith({
     String? id,
     ElementKind? kind,
@@ -194,6 +230,11 @@ class ReportElement {
     List<TableColumn>? columns,
     String? rowsBinding,
     String? headerFill,
+    String? barcodeType,
+    int? maxLength,
+    double? moduleWidthMm,
+    bool? barcodeFit,
+    bool? showText,
   }) => ReportElement(
     id: id ?? this.id,
     kind: kind ?? this.kind,
@@ -215,6 +256,11 @@ class ReportElement {
     columns: columns ?? this.columns,
     rowsBinding: rowsBinding ?? this.rowsBinding,
     headerFill: headerFill ?? this.headerFill,
+    barcodeType: barcodeType ?? this.barcodeType,
+    maxLength: maxLength ?? this.maxLength,
+    moduleWidthMm: moduleWidthMm ?? this.moduleWidthMm,
+    barcodeFit: barcodeFit ?? this.barcodeFit,
+    showText: showText ?? this.showText,
   );
 
   /// 表の 1 ページに入る本体の行数(見出しの 1 行を除く)。表以外は 0。
@@ -245,5 +291,10 @@ class ReportElement {
     'columns': [for (final c in columns) c.toJson()],
     'rowsBinding': rowsBinding,
     'headerFill': headerFill,
+    'barcodeType': barcodeType,
+    'maxLength': maxLength,
+    'moduleWidthMm': moduleWidthMm,
+    'barcodeFit': barcodeFit,
+    'showText': showText,
   };
 }

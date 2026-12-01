@@ -10,6 +10,7 @@ environment:
 
 dependencies:
   pdf: ^3.13.1
+  barcode: ^2.2.9
   approval_stamp:
     path: ../approval_stamp
   localized_values:

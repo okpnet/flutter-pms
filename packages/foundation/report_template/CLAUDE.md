@@ -7,8 +7,9 @@ GUI のデザイナーは `tools/report_designer`(この定義を読み書きす
 | 場所 | 内容 |
 |---|---|
 | `lib/src/model/paper.dart` | `PaperSize`・`PageSetup`(用紙・向き・余白) |
-| `lib/src/model/report_element.dart` | `ReportElement`(文字・ラベル・値・四角・線・表の 1 つの部品)・`TableColumn`・`ElementKind` |
+| `lib/src/model/report_element.dart` | `ReportElement`(文字・ラベル・値・四角・線・表・バーコードの 1 つの部品)・`TableColumn`・`ElementKind` |
 | `lib/src/model/report_template.dart` | `ReportTemplate`(帳票の定義。JSON `version: 1`)。固定ラベル(`LabelCatalog`)・確認用のサンプルデータを持つ |
+| `lib/src/barcode/` | `BarcodeKind`(主なバーコード 8 種)・`BarcodeLayout`(大きさ・黒い部分の計算。**画面と PDF で共通**)・`BarRect`・`BarcodeDrawing` |
 | `lib/src/data/` | `DataPath`(`a.b[0].c` でデータを引く)・`ValueFormat`(`number:N`・`date:パターン`) |
 | `lib/src/render/report_resolver.dart` | `ReportResolver`(要素の文字・表の行を決める。**画面と PDF で共通**) |
 | `lib/src/render/report_pdf_renderer.dart` | `ReportPdfRenderer`(PDF を作る。`pdf` パッケージ)・`ReportFonts` |
@@ -22,8 +23,12 @@ GUI のデザイナーは `tools/report_designer`(この定義を読み書きす
 1.  **固定ラベル**は `LabelCatalog`(`localized_values`)で持ち、キー → 言語別の値。印刷のとき、`injectedLabels` で別の一覧を**注入**して、帳票の一覧を上書きできる(キーごと・言語ごとに、未入力でない値だけ)。言語は、指定 → 地域なし → 基準の言語 → 先頭の順で代替する。キーが無いときはキーそのものを出す(失敗させない)。
 1.  値の書式: 空 = そのまま(日時は `yyyy/MM/dd`)/ `number:N` = 桁区切り + 小数 N 桁 / `date:パターン`(`approval_stamp` の `formatDate`。ISO 8601 の文字列も読める)。読めない値はそのまま文字にする。文字の `{変数}` の展開は `approval_stamp` の `TemplateFormatter`。
 1.  JSON は、形の違う項目を既定の値で読み、失敗させない(壊れた帳票でも開ける)。`toJson` → `fromJson` で同じ定義に戻る。
-1.  検査(`ReportValidator`)は、id の重複・ラベルのキー(一覧に無い)・翻訳の漏れ(指定の言語)・値のパスが空・サンプルデータにパスが無い・表の不備・大きさ・はみ出し・色の書式を、種類(`ReportProblemKind`)で返す。文にするのは画面(多言語のため)。
+1.  検査(`ReportValidator`)は、id の重複・ラベルのキー(一覧に無い)・翻訳の漏れ(指定の言語)・値のパスが空・サンプルデータにパスが無い・表の不備・大きさ・はみ出し・色の書式・バーコードの不備(空・書き込めない・最大文字数超え)を、種類(`ReportProblemKind`)で返す。文にするのは画面(多言語のため)。
 1.  フォントは呼び出し側が渡す(`ReportFonts`)。同梱のフォントは `markdown_pdf`(BIZ UDP 明朝、OFL)。本パッケージはフォントを持たない。
+1.  **バーコード**(`ElementKind.barcode`。`barcode` パッケージ): 種類は `BarcodeKind`(Code 128・Code 39・EAN-13・EAN-8・UPC-A・ITF・QR コード・データマトリックス)。内容は `text`(`{変数}` を使える)。黒い部分は `BarcodeLayout` が mm の四角で返し、PDF(`CustomPaint`)も画面(`report_view`)も同じ四角を描く。
+    1.  **大きさの決め方は 2 つ**(`barcodeFit`)。**最大文字数で固定**(既定): `maxLength` と 1 モジュール(いちばん細い線)の幅 `moduleWidthMm` から、絵の大きさが決まる(`BarcodeLayout.naturalSize`)。1 次元は**幅**が変わり(高さは `h`)、QR・データマトリックスは**縦横**が変わる(正方形 + 文字の高さ)。実際のデータが短くても大きさは変わらず、空きは `align`(左・中央・右)に寄せる。最大文字数を超えるデータは、箱に収まるよう縮めて描く(検査 `barcodeTooLong`)。**箱に合わせる**: `w` × `h` の箱いっぱいに、バーコード側を拡縮する(2 次元は正方形を保つ)。
+    1.  大きさには、読み取りに要る**余白**(1 次元は左右 10 モジュール、2 次元は 4 モジュール)を含む。桁数の決まった種類(EAN-13 = 13・EAN-8 = 8・UPC-A = 12 桁)は、最大文字数に関係なく幅が決まる(95・67・95 モジュール)。
+    1.  `showText` で、データの文字をバーコードの下に出す(高さに文字の分を含む)。データが種類で書き込めないときは `valid = false`(何も描かず、画面は印を出す。検査 `barcodeInvalid`)。
 1.  ログは持たない(失敗は戻り値・例外の種類で返し、呼び出し側がログに残す)。
 
 ## テスト

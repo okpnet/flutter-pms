@@ -19,11 +19,35 @@ enum DesignerNotice {
   labelsImported,
 }
 
+/// 整列の向き。最初に選んだ要素(基準)に合わせる。
+enum ArrangeAxis {
+  /// 左端をそろえる。
+  left,
+
+  /// 横の中央をそろえる。
+  centerH,
+
+  /// 右端をそろえる。
+  right,
+
+  /// 上端をそろえる。
+  top,
+
+  /// 縦の中央をそろえる。
+  middleV,
+
+  /// 下端をそろえる。
+  bottom,
+}
+
 /// 帳票作成の ViewModel(MVVM の VM)。帳票の定義・選択・表示の状態と、すべての操作を持ち、画面の部品を知らない。
 ///
 /// 変更は不変の [ReportTemplate] を作り直して行い、Undo/Redo(`undo_redo`)に積む。ドラッグ中は途中の値を
 /// 積まず([beginGesture] ~ [endGesture])、終わったときに 1 件として積む。ファイルの出し入れは [ReportFiles]、
 /// フォントは [loadFonts] を外から受け取る(テストで差し替える)。
+///
+/// 要素は複数選択できる。**最初に選んだ要素が基準**で、整列はそれに合わせる。編集([updateSelected]・移動・複製・削除・前面/背面)は
+/// 選んだすべてに掛かる。大きさの変更([dragResize])は 1 つだけを選んでいるときだけ。
 class DesignerViewModel extends ViewModel {
   DesignerViewModel({
     required this.files,
@@ -46,7 +70,8 @@ class DesignerViewModel extends ViewModel {
   bool _dataInvalid = false;
   List<ReportProblem> _problems = const [];
 
-  String? _selectedId;
+  /// 選んだ要素の id(選んだ順。先頭が基準)。
+  final List<String> _selectedIds = [];
   String previewLanguage = 'ja';
   String uiLanguage = 'ja';
   bool showData = true;
@@ -63,12 +88,34 @@ class DesignerViewModel extends ViewModel {
   String noticeDetail = '';
 
   ReportTemplate? _gestureStart;
-  ReportElement? _gestureElement;
+  Map<String, ReportElement> _gestureElements = {};
 
   ReportTemplate get template => _template;
-  String? get selectedId => _selectedId;
-  ReportElement? get selected =>
-      _selectedId == null ? null : _template.elementById(_selectedId!);
+
+  /// 選んだ要素の id(選んだ順)。
+  List<String> get selectedIds => List.unmodifiable(_selectedIds);
+
+  /// 選んだ要素(選んだ順)。
+  List<ReportElement> get selectedElements => [
+    for (final id in _selectedIds)
+      if (_template.elementById(id) != null) _template.elementById(id)!,
+  ];
+
+  bool isSelected(String id) => _selectedIds.contains(id);
+
+  /// 基準の要素の id(最初に選んだもの)。選んでいなければ null。
+  String? get anchorId => _selectedIds.isEmpty ? null : _selectedIds.first;
+
+  bool get isMulti => _selectedIds.length > 1;
+
+  /// 1 つだけを選んでいるときの要素(複数・未選択は null)。
+  ReportElement? get selected => _selectedIds.length == 1
+      ? _template.elementById(_selectedIds.first)
+      : null;
+
+  /// 1 つだけを選んでいるときの id。
+  String? get selectedId => selected?.id;
+
   List<ReportProblem> get problems => _problems;
   String get dataText => _dataText;
   bool get dataInvalid => _dataInvalid;
@@ -92,10 +139,8 @@ class DesignerViewModel extends ViewModel {
     now: DateTime(2026, 12, 1),
   );
 
-  int get pageCount => ReportResolver(
-    template: _template,
-    data: _template.sampleData,
-  ).pageCount;
+  int get pageCount =>
+      ReportResolver(template: _template, data: _template.sampleData).pageCount;
 
   // ---- ViewModel の操作(ボタンに結び付ける) ----
   late final actNew = ViewAction.sync(newBlank);
@@ -107,14 +152,49 @@ class DesignerViewModel extends ViewModel {
   late final actImportLabels = ViewAction(importLabels);
   late final actUndo = ViewAction.sync(undo, canRun: () => canUndo);
   late final actRedo = ViewAction.sync(redo, canRun: () => canRedo);
-  late final actDelete = ViewAction.sync(deleteSelected, canRun: () => selected != null);
-  late final actDuplicate = ViewAction.sync(duplicateSelected, canRun: () => selected != null);
-  late final actFront = ViewAction.sync(() => reorderSelected(toFront: true), canRun: () => selected != null);
-  late final actBack = ViewAction.sync(() => reorderSelected(toFront: false), canRun: () => selected != null);
+  late final actDelete = ViewAction.sync(
+    deleteSelected,
+    canRun: () => _selectedIds.isNotEmpty,
+  );
+  late final actDuplicate = ViewAction.sync(
+    duplicateSelected,
+    canRun: () => _selectedIds.isNotEmpty,
+  );
+  late final actFront = ViewAction.sync(
+    () => reorderSelected(toFront: true),
+    canRun: () => _selectedIds.isNotEmpty,
+  );
+  late final actBack = ViewAction.sync(
+    () => reorderSelected(toFront: false),
+    canRun: () => _selectedIds.isNotEmpty,
+  );
+  late final actSelectAll = ViewAction.sync(
+    selectAll,
+    canRun: () => _template.elements.isNotEmpty,
+  );
+
+  /// 整列(2 つ以上を選んでいるとき)。
+  late final Map<ArrangeAxis, ViewAction> actArrange = {
+    for (final a in ArrangeAxis.values)
+      a: ViewAction.sync(() => arrange(a), canRun: () => isMulti),
+  };
 
   List<ViewAction> get _actions => [
-    actNew, actNewSample, actOpen, actSave, actSaveAs, actExport, actImportLabels,
-    actUndo, actRedo, actDelete, actDuplicate, actFront, actBack,
+    actNew,
+    actNewSample,
+    actOpen,
+    actSave,
+    actSaveAs,
+    actExport,
+    actImportLabels,
+    actUndo,
+    actRedo,
+    actDelete,
+    actDuplicate,
+    actFront,
+    actBack,
+    actSelectAll,
+    ...actArrange.values,
   ];
 
   @override
@@ -126,15 +206,42 @@ class DesignerViewModel extends ViewModel {
   }
 
   void _refreshActions() {
-    for (final a in [actUndo, actRedo, actDelete, actDuplicate, actFront, actBack]) {
+    for (final a in [
+      actUndo,
+      actRedo,
+      actDelete,
+      actDuplicate,
+      actFront,
+      actBack,
+      actSelectAll,
+      ...actArrange.values,
+    ]) {
       a.refresh();
     }
   }
 
-  // ---- 表示 ----
-  void select(String? id) {
-    if (_selectedId == id) return;
-    _selectedId = id;
+  // ---- 選択・表示 ----
+  /// 選ぶ。[additive] が真なら、いまの選択に足す・外す(Ctrl/Shift + クリック)。[id] が null なら、選択を外す。
+  void select(String? id, {bool additive = false}) {
+    if (id == null) {
+      if (_selectedIds.isEmpty) return;
+      _selectedIds.clear();
+    } else if (additive) {
+      if (!_selectedIds.remove(id)) _selectedIds.add(id);
+    } else {
+      if (_selectedIds.length == 1 && _selectedIds.first == id) return;
+      _selectedIds
+        ..clear()
+        ..add(id);
+    }
+    _changed(markDirty: false);
+  }
+
+  /// すべての要素を選ぶ(重なり順の先頭が基準)。
+  void selectAll() {
+    _selectedIds
+      ..clear()
+      ..addAll(_template.elements.map((e) => e.id));
     _changed(markDirty: false);
   }
 
@@ -187,9 +294,7 @@ class DesignerViewModel extends ViewModel {
 
   void _changed({bool markDirty = true}) {
     if (markDirty) dirty = true;
-    if (_selectedId != null && _template.elementById(_selectedId!) == null) {
-      _selectedId = null;
-    }
+    _selectedIds.removeWhere((id) => _template.elementById(id) == null);
     final pages = pageCount;
     if (previewPage > pages) previewPage = pages;
     _revalidate();
@@ -218,7 +323,27 @@ class DesignerViewModel extends ViewModel {
     _changed();
   }
 
-  double _snap(double v) => snapMm <= 0 ? v : (v / snapMm).roundToDouble() * snapMm;
+  double _snap(double v) =>
+      snapMm <= 0 ? v : (v / snapMm).roundToDouble() * snapMm;
+
+  /// バーコードを、最大文字数で固定するとき(箱に合わせないとき)は、大きさを計算した値にそろえる。
+  /// 1 次元は幅だけ、2 次元は幅・高さが決まる。それ以外の要素・箱に合わせるバーコードは、そのまま。
+  static ReportElement normalize(ReportElement e) {
+    if (e.kind != ElementKind.barcode || e.barcodeFit) return e;
+    final size = BarcodeLayout.naturalSize(e);
+    return e.copyWith(w: _round(size.w), h: _round(size.h));
+  }
+
+  static double _round(double v) => (v * 100).roundToDouble() / 100;
+
+  /// 大きさを変えられない軸か(最大文字数で固定のバーコード)。
+  static bool widthLocked(ReportElement e) =>
+      e.kind == ElementKind.barcode && !e.barcodeFit;
+
+  static bool heightLocked(ReportElement e) =>
+      e.kind == ElementKind.barcode &&
+      !e.barcodeFit &&
+      e.barcodeKind.is2D;
 
   /// 要素を足す(選択する)。
   void addElement(ElementKind kind) {
@@ -231,7 +356,7 @@ class DesignerViewModel extends ViewModel {
       x: m + 4.0 * n,
       y: m + 4.0 * n,
     );
-    final e = switch (kind) {
+    final e = normalize(switch (kind) {
       ElementKind.text => base.copyWith(text: 'text', w: 50),
       ElementKind.label => base.copyWith(w: 40),
       ElementKind.field => base.copyWith(w: 50),
@@ -246,68 +371,133 @@ class DesignerViewModel extends ViewModel {
           TableColumn(field: 'amount', widthMm: 50, align: TextAlignment.right),
         ],
       ),
-    };
-    _selectedId = id;
+      ElementKind.barcode => base.copyWith(
+        w: 60,
+        h: 20,
+        text: '{code}',
+        fontSize: 8,
+      ),
+    });
+    _selectedIds
+      ..clear()
+      ..add(id);
     _commit(_template.copyWith(elements: [..._template.elements, e]));
   }
 
   /// 要素を変える(選んでいる要素でなくてもよい)。
-  void update(String id, ReportElement Function(ReportElement e) change) {
-    final cur = _template.elementById(id);
-    if (cur == null) return;
-    final next = change(cur);
-    _commit(
-      _template.copyWith(
-        elements: [for (final e in _template.elements) e.id == id ? next : e],
-      ),
-    );
+  void update(String id, ReportElement Function(ReportElement e) change) =>
+      _updateWhere([id], change);
+
+  /// 選んだすべての要素に同じ変更を掛ける(1 件の Undo)。
+  void updateSelected(ReportElement Function(ReportElement e) change) =>
+      _updateWhere(_selectedIds.toList(), change);
+
+  void _updateWhere(
+    List<String> ids,
+    ReportElement Function(ReportElement e) change,
+  ) {
+    final set = ids.toSet();
+    var changed = false;
+    final next = [
+      for (final e in _template.elements)
+        if (set.contains(e.id))
+          () {
+            changed = true;
+            return normalize(change(e));
+          }()
+        else
+          e,
+    ];
+    if (changed) _commit(_template.copyWith(elements: next));
   }
 
   /// ラベルの要素のキーを変える。一覧に無いキーは、空の値で一覧に足す(続けて翻訳を入れられる)。
   void setLabelKey(String id, String key) {
     final k = key.trim();
     var labels = _template.labelCatalog;
-    if (k.isNotEmpty && !labels.contains(k)) labels = labels.withValue(k, 'ja', '');
+    if (k.isNotEmpty && !labels.contains(k)) {
+      labels = labels.withValue(k, 'ja', '');
+    }
     final cur = _template.elementById(id);
     if (cur == null) return;
     _commit(
       _template.copyWith(
         labels: labels,
         elements: [
-          for (final e in _template.elements) e.id == id ? e.copyWith(labelKey: k) : e,
+          for (final e in _template.elements)
+            e.id == id ? e.copyWith(labelKey: k) : e,
         ],
       ),
     );
   }
 
   void deleteSelected() {
-    final id = _selectedId;
-    if (id == null) return;
-    _selectedId = null;
+    if (_selectedIds.isEmpty) return;
+    final gone = _selectedIds.toSet();
+    _selectedIds.clear();
     _commit(
       _template.copyWith(
-        elements: [for (final e in _template.elements) if (e.id != id) e],
+        elements: [
+          for (final e in _template.elements)
+            if (!gone.contains(e.id)) e,
+        ],
       ),
     );
   }
 
+  /// 選んだ要素を複製する(少しずらす。複製したものを選ぶ。基準は元の基準の複製)。
   void duplicateSelected() {
-    final e = selected;
-    if (e == null) return;
-    final id = _template.nextElementId();
-    _selectedId = id;
-    _commit(
-      _template.copyWith(
-        elements: [..._template.elements, e.copyWith(id: id, x: e.x + 5, y: e.y + 5)],
-      ),
-    );
+    final src = selectedElements;
+    if (src.isEmpty) return;
+    var working = _template;
+    final copies = <ReportElement>[];
+    for (final e in src) {
+      final id = working.nextElementId();
+      final copy = e.copyWith(id: id, x: e.x + 5, y: e.y + 5);
+      copies.add(copy);
+      working = working.copyWith(elements: [...working.elements, copy]);
+    }
+    _selectedIds
+      ..clear()
+      ..addAll(copies.map((c) => c.id));
+    _commit(working);
   }
 
   void reorderSelected({required bool toFront}) {
-    final e = selected;
-    if (e == null) return;
-    final rest = [for (final x in _template.elements) if (x.id != e.id) x];
-    _commit(_template.copyWith(elements: toFront ? [...rest, e] : [e, ...rest]));
+    final picked = selectedElements;
+    if (picked.isEmpty) return;
+    final ids = picked.map((e) => e.id).toSet();
+    // 選んだ要素の、いまの重なりの順を保つ
+    final ordered = [
+      for (final e in _template.elements)
+        if (ids.contains(e.id)) e,
+    ];
+    final rest = [
+      for (final e in _template.elements)
+        if (!ids.contains(e.id)) e,
+    ];
+    _commit(
+      _template.copyWith(
+        elements: toFront ? [...rest, ...ordered] : [...ordered, ...rest],
+      ),
+    );
+  }
+
+  /// 最初に選んだ要素(基準)に合わせて、選んだ要素をそろえる(1 件の Undo)。
+  void arrange(ArrangeAxis axis) {
+    final els = selectedElements;
+    if (els.length < 2) return;
+    final a = els.first;
+    final ids = {for (final e in els.skip(1)) e.id};
+    ReportElement move(ReportElement e) => switch (axis) {
+      ArrangeAxis.left => e.copyWith(x: a.x),
+      ArrangeAxis.centerH => e.copyWith(x: _round(a.x + a.w / 2 - e.w / 2)),
+      ArrangeAxis.right => e.copyWith(x: _round(a.x + a.w - e.w)),
+      ArrangeAxis.top => e.copyWith(y: a.y),
+      ArrangeAxis.middleV => e.copyWith(y: _round(a.y + a.h / 2 - e.h / 2)),
+      ArrangeAxis.bottom => e.copyWith(y: _round(a.y + a.h - e.h)),
+    };
+    _updateWhere(ids.toList(), move);
   }
 
   void setPage(PageSetup page) => _commit(_template.copyWith(page: page));
@@ -315,32 +505,44 @@ class DesignerViewModel extends ViewModel {
   void setName(String name) => _commit(_template.copyWith(name: name));
 
   // ---- ドラッグ(途中の値は積まず、終わったときに 1 件として積む) ----
+  /// ドラッグを始める。[id] が選んだ要素に入っていなければ、それだけを選ぶ(入っていれば、選んだ全部が一緒に動く)。
   void beginGesture(String id) {
+    if (!_selectedIds.contains(id)) {
+      _selectedIds
+        ..clear()
+        ..add(id);
+    }
     _gestureStart = _template;
-    _gestureElement = _template.elementById(id);
-    _selectedId = id;
+    _gestureElements = {for (final e in selectedElements) e.id: e};
     notifyListeners();
   }
 
-  /// 開始位置からの移動量(mm)で動かす。
+  /// 開始位置からの移動量(mm)で動かす。基準の要素の位置を丸め、同じだけ全部を動かす。
   void dragMove(double dxMm, double dyMm) {
-    final start = _gestureElement;
-    if (start == null) return;
-    _live(start.copyWith(x: _snap(start.x + dxMm), y: _snap(start.y + dyMm)));
+    if (_gestureElements.isEmpty) return;
+    final anchor = _gestureElements[_selectedIds.first] ?? _gestureElements.values.first;
+    final dx = _snap(anchor.x + dxMm) - anchor.x;
+    final dy = _snap(anchor.y + dyMm) - anchor.y;
+    _live({
+      for (final e in _gestureElements.values)
+        e.id: e.copyWith(x: e.x + dx, y: e.y + dy),
+    });
   }
 
-  /// 開始の大きさからの変化量(mm)で大きさを変える。
+  /// 開始の大きさからの変化量(mm)で大きさを変える(1 つだけを選んでいるとき)。
   void dragResize(double dwMm, double dhMm) {
-    final start = _gestureElement;
-    if (start == null) return;
+    if (_gestureElements.length != 1) return;
+    final start = _gestureElements.values.single;
     final w = _snap(start.w + dwMm);
     final h = _snap(start.h + dhMm);
-    _live(start.copyWith(w: w < 1 ? 1 : w, h: h < 0.2 ? 0.2 : h));
+    _live({
+      start.id: normalize(start.copyWith(w: w < 1 ? 1 : w, h: h < 0.2 ? 0.2 : h)),
+    });
   }
 
-  void _live(ReportElement next) {
+  void _live(Map<String, ReportElement> next) {
     _template = _template.copyWith(
-      elements: [for (final e in _template.elements) e.id == next.id ? next : e],
+      elements: [for (final e in _template.elements) next[e.id] ?? e],
     );
     _changed();
   }
@@ -348,7 +550,7 @@ class DesignerViewModel extends ViewModel {
   void endGesture() {
     final start = _gestureStart;
     _gestureStart = null;
-    _gestureElement = null;
+    _gestureElements = {};
     if (start == null || identical(start, _template)) return;
     final end = _template;
     _undo.push(
@@ -366,14 +568,19 @@ class DesignerViewModel extends ViewModel {
   }
 
   // ---- 固定ラベル ----
-  void setLabel(String key, String language, String text) =>
-      _commit(_template.copyWith(labels: _template.labelCatalog.withValue(key, language, text)));
+  void setLabel(String key, String language, String text) => _commit(
+    _template.copyWith(
+      labels: _template.labelCatalog.withValue(key, language, text),
+    ),
+  );
 
   /// キーを足す。空・既にあるときは何もしない。足したら true。
   bool addLabelKey(String key) {
     final k = key.trim();
     if (k.isEmpty || _template.labelCatalog.contains(k)) return false;
-    _commit(_template.copyWith(labels: _template.labelCatalog.withValue(k, 'ja', '')));
+    _commit(
+      _template.copyWith(labels: _template.labelCatalog.withValue(k, 'ja', '')),
+    );
     return true;
   }
 
@@ -436,7 +643,7 @@ class DesignerViewModel extends ViewModel {
   void _reset(ReportTemplate t, {String? path}) {
     _template = t;
     _undo = UndoStack(limit: 200);
-    _selectedId = null;
+    _selectedIds.clear();
     filePath = path;
     dirty = false;
     previewPage = 1;
@@ -455,7 +662,10 @@ class DesignerViewModel extends ViewModel {
     try {
       final json = jsonDecode(await files.readText(path));
       if (json is! Map) throw const FormatException('object');
-      _reset(ReportTemplate.fromJson(Map<String, Object?>.from(json)), path: path);
+      _reset(
+        ReportTemplate.fromJson(Map<String, Object?>.from(json)),
+        path: path,
+      );
       _notify(DesignerNotice.opened);
     } on FormatException {
       _notify(DesignerNotice.invalidFile, path);
@@ -472,7 +682,10 @@ class DesignerViewModel extends ViewModel {
   Future<void> saveAs() async {
     final name = _template.name.isEmpty ? 'report' : _template.name;
     try {
-      final path = await files.saveTextAs(suggestedName: '$name.json', text: _encode());
+      final path = await files.saveTextAs(
+        suggestedName: '$name.json',
+        text: _encode(),
+      );
       if (path == null) return;
       _saved(path);
     } on Object catch (e) {
@@ -489,7 +702,8 @@ class DesignerViewModel extends ViewModel {
     }
   }
 
-  String _encode() => const JsonEncoder.withIndent('  ').convert(_template.toJson());
+  String _encode() =>
+      const JsonEncoder.withIndent('  ').convert(_template.toJson());
 
   void _saved(String path) {
     filePath = path;
@@ -507,7 +721,10 @@ class DesignerViewModel extends ViewModel {
         data: _template.sampleData,
         language: previewLanguage,
       );
-      final path = await files.saveBytesAs(suggestedName: '$name.pdf', bytes: bytes);
+      final path = await files.saveBytesAs(
+        suggestedName: '$name.pdf',
+        bytes: bytes,
+      );
       if (path == null) return;
       _notify(DesignerNotice.exported, path);
       await files.openExternal(path);
@@ -522,7 +739,9 @@ class DesignerViewModel extends ViewModel {
     try {
       final json = jsonDecode(await files.readText(path));
       if (json is! Map) throw const FormatException('object');
-      importLabelCatalog(LabelCatalog.fromJson(Map<String, Object?>.from(json)));
+      importLabelCatalog(
+        LabelCatalog.fromJson(Map<String, Object?>.from(json)),
+      );
     } on FormatException {
       _notify(DesignerNotice.invalidFile, path);
     } on Object catch (e) {
@@ -536,6 +755,7 @@ class DesignerViewModel extends ViewModel {
     notifyListeners();
   }
 
-  static String _pretty(Map<String, Object?> data) =>
-      data.isEmpty ? '' : const JsonEncoder.withIndent('  ').convert(data);
+  static String _pretty(Map<String, Object?> data) => data.isEmpty
+      ? ''
+      : const JsonEncoder.withIndent('  ').convert(data);
 }
