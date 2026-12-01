@@ -72,6 +72,27 @@ class ElementPanel extends ScreenView<DesignerViewModel> {
             child: Text(context.label('inspector.multi_note'), style: d.caption),
           ),
         SizedBox(height: multi ? d.gap * 2 : d.gap),
+        // 属する部(表は、データ部だけ)
+        DropdownButtonFormField<ReportSection>(
+          key: ValueKey('section-${els.map((x) => '${x.id}${x.section.name}').join(',')}'),
+          initialValue: e.section,
+          decoration: InputDecoration(
+            labelText: context.label('f.section'),
+            isDense: true,
+            border: const OutlineInputBorder(),
+          ),
+          items: [
+            for (final s in els.any((x) => x.kind == ElementKind.table)
+                ? const [ReportSection.body]
+                : ReportSection.values)
+              DropdownMenuItem(
+                value: s,
+                child: Text(context.label('section.${s.name}')),
+              ),
+          ],
+          onChanged: (v) => set((x) => x.copyWith(section: v ?? ReportSection.body)),
+        ),
+        gap,
         _pair(
           NumberField(
             value: e.x,

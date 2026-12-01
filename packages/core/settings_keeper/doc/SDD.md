@@ -49,7 +49,7 @@ settings_keeper: ローカル設定の保存と復元(Memento)。保存の手段
 ## 5. 依存関係
 
 - 依存先(ワークスペース内): `logger_provider`
-- 利用元: `pms_app`(アプリ)、`feature_shared`(パッケージ)、`page_mediator_extension`(パッケージ)、`page_mediator_extension/example`(example)、`app_core`(パッケージ)、`app_core/example`(example)、`dashboard_container`(パッケージ)、`dashboard_container/example`(example)
+- 利用元: `pms_app`(アプリ)、`feature_shared`(パッケージ)、`page_mediator_extension`(パッケージ)、`page_mediator_extension/example`(example)、`app_core`(パッケージ)、`app_core/example`(example)、`dashboard_container`(パッケージ)、`dashboard_container/example`(example)、`report`(パッケージ)
 - 外部パッケージ: `flutter_riverpod`
 
 ## 6. 設計上の決定(`CLAUDE.md` より)

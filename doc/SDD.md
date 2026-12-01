@@ -124,7 +124,7 @@
 
 <!-- doc_gen:index:begin -->
 
-ライブラリ 78 件(使われていないライブラリ 4 件は、文書を作らず、`issue/202611.md#20261128_0001` に削除の対象として記録した)。
+ライブラリ 80 件(使われていないライブラリ 3 件は、文書を作らず、`issue/202611.md#20261128_0001` に削除の対象として記録した)。
 
 ### core
 
@@ -135,7 +135,7 @@
 | `feature_shared` | 機能パッケージとアプリの共通の口(CommandBus の Provider、FeatureModule)。 | 58 | [SRS](../packages/core/feature_shared/doc/SRS.md) | [SDD](../packages/core/feature_shared/doc/SDD.md) |
 | `page_mediator_extension` | ページ用の拡張(Mediator)。データ取得(data_strategist)・設定の保存(settings_keeper)・セッション確認を、インターフェイス経由でページへ提供… | 6 | [SRS](../packages/core/page_mediator_extension/doc/SRS.md) | [SDD](../packages/core/page_mediator_extension/doc/SDD.md) |
 | `selection_result` | 選択画面が呼び出し元へ返す選択の結果(対象の種類・一意な id・任意の値)。JSON にもできる。 | 2 | [SRS](../packages/core/selection_result/doc/SRS.md) | [SDD](../packages/core/selection_result/doc/SDD.md) |
-| `settings_keeper` | ローカル設定の保存と復元(Memento)。保存の手段はアプリ側で差し替えられる(Strategy)。 | 8 | [SRS](../packages/core/settings_keeper/doc/SRS.md) | [SDD](../packages/core/settings_keeper/doc/SDD.md) |
+| `settings_keeper` | ローカル設定の保存と復元(Memento)。保存の手段はアプリ側で差し替えられる(Strategy)。 | 9 | [SRS](../packages/core/settings_keeper/doc/SRS.md) | [SDD](../packages/core/settings_keeper/doc/SDD.md) |
 
 ### ui
 
@@ -147,6 +147,7 @@
 | `entity_screens` | 実体の定義(項目・種類・親子)から、台帳(テーブル/ツリー)と編集の画面を作る共通部品。 | 18 | [SRS](../packages/ui/entity_screens/doc/SRS.md) | [SDD](../packages/ui/entity_screens/doc/SDD.md) |
 | `flgtable_lib` | `table_lib`ライブラリは、データを列と行のテーブル表示を行うFlutterライブラリです。既存のテーマをそのまま使用でき、多言語、ドラッグドロップに対応しています。ドラッ… | 6 | [SRS](../packages/ui/flgtable_lib/doc/SRS.md) | [SDD](../packages/ui/flgtable_lib/doc/SDD.md) |
 | `loadux_lib` | 読み込み中の表示(円・バー)の部品。見た目は ThemeExtension(LoadingTheme)で差し替える。theme_lib には依存しない。 | 13 | [SRS](../packages/ui/loadux_lib/doc/SRS.md) | [SDD](../packages/ui/loadux_lib/doc/SDD.md) |
+| `report_print` | 帳票(PDF)の印刷・印刷プレビュー・ダイレクト印刷(printing ライブラリ)と、ダイレクト印刷のプリンタの決め方(アプリの指定 > 帳票の共通部 > 既定)。 | 1 | [SRS](../packages/ui/report_print/doc/SRS.md) | [SDD](../packages/ui/report_print/doc/SDD.md) |
 | `report_view` | 帳票(report_template の定義)の画面表示。用紙・要素(文字・ラベル・値・四角・線・表・バーコード)を、PDF と同じ文字・位置・大きさで描く。 | 2 | [SRS](../packages/ui/report_view/doc/SRS.md) | [SDD](../packages/ui/report_view/doc/SDD.md) |
 | `screen_mvvm` | 画面(View)と機能(ViewModel)を分け、テーマからデザインを適用し、固定ラベルを注入して多言語にする MVVM の基盤。 | 3 | [SRS](../packages/ui/screen_mvvm/doc/SRS.md) | [SDD](../packages/ui/screen_mvvm/doc/SDD.md) |
 | `theme_lib` | 機能共通のテーマ管理(システム/ライト/ダーク切替、JSONの取り込み・書き出し)。 | 50 | [SRS](../packages/ui/theme_lib/doc/SRS.md) | [SDD](../packages/ui/theme_lib/doc/SDD.md) |
@@ -227,6 +228,7 @@
 | `quality` | 品質管理 機能の実装(画面・ルート・ハンドラ)。アプリだけがこのパッケージに依存する。 | 5 | [SRS](../packages/features/quality/doc/SRS.md) | [SDD](../packages/features/quality/doc/SDD.md) |
 | `quality_common` | 品質共通 機能の実装(画面・ルート・ハンドラ)。アプリだけがこのパッケージに依存する。 | 2 | [SRS](../packages/features/quality_common/doc/SRS.md) | [SDD](../packages/features/quality_common/doc/SDD.md) |
 | `quality_document` | 品質管理文書 機能の実装(画面・ルート・ハンドラ)。アプリだけがこのパッケージに依存する。 | 1 | [SRS](../packages/features/quality_document/doc/SRS.md) | [SDD](../packages/features/quality_document/doc/SDD.md) |
+| `report` | 帳票の出力(帳票の定義を選び、データを差し込んでプレビューし、PDF にする)。画面は MVVM(screen_mvvm)、固定ラベルは注入で多言語。 | 1 | [SRS](../packages/features/report/doc/SRS.md) | [SDD](../packages/features/report/doc/SDD.md) |
 | `resource` | 資源 機能の実装(画面・ルート・ハンドラ)。アプリだけがこのパッケージに依存する。 | 6 | [SRS](../packages/features/resource/doc/SRS.md) | [SDD](../packages/features/resource/doc/SDD.md) |
 | `sales` | 営業 機能の実装(画面・ルート・ハンドラ)。アプリだけがこのパッケージに依存する。 | 4 | [SRS](../packages/features/sales/doc/SRS.md) | [SDD](../packages/features/sales/doc/SDD.md) |
 | `shared_master` | 共有マスタ(配送区分など複数のメニューにまたがるマスタ)の実装。 | 7 | [SRS](../packages/features/shared_master/doc/SRS.md) | [SDD](../packages/features/shared_master/doc/SDD.md) |

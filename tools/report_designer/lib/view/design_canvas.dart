@@ -29,9 +29,13 @@ class DesignCanvas extends ScreenView<DesignerViewModel> {
               page: vm.previewPage,
               showData: vm.showData,
               showMarginGuide: true,
+              showBands: true,
               guideColor: d.accent,
               onBackgroundTap: () => vm.select(null),
-              elementBuilder: (context, e, content) => _DragBox(
+              // 2 ページ目以降(表の続きのプレビュー)は、見るだけ
+              elementBuilder: vm.isContinuationPreview
+                  ? null
+                  : (context, e, content) => _DragBox(
                 key: ValueKey(e.id),
                 element: e,
                 zoom: vm.zoom,

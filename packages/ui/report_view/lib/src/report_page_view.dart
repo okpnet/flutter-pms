@@ -16,6 +16,7 @@ class ReportPageView extends StatelessWidget {
     this.page = 1,
     this.showData = true,
     this.showMarginGuide = false,
+    this.showBands = false,
     this.guideColor,
     this.elementBuilder,
     this.onBackgroundTap,
@@ -29,6 +30,8 @@ class ReportPageView extends StatelessWidget {
 
   /// 余白(印刷できる範囲の目安)の枠を出すか。
   final bool showMarginGuide;
+  /// ヘッダー部・フッター部・データ部の帯を、うすい色で示すか(デザイン用)。
+  final bool showBands;
   final Color? guideColor;
 
   /// 要素の組み立て。[content] は、要素の中身の表示。
@@ -81,11 +84,29 @@ class ReportPageView extends StatelessWidget {
                 ),
               ),
             ),
-          for (final e in template.elements)
-            _build(context, e),
+          if (showBands) ..._bands(context),
+          for (final e in resolver.placedElements(page)) _build(context, e),
         ],
       ),
     );
+  }
+
+  List<Widget> _bands(BuildContext context) {
+    final base = guideColor ?? Colors.blue;
+    Widget band(double top, double bottom, Color color) => Positioned(
+      left: 0,
+      right: 0,
+      top: top * zoom,
+      height: (bottom - top) * zoom,
+      child: IgnorePointer(child: ColoredBox(color: color.withValues(alpha: 0.06))),
+    );
+    final m = template.page.marginMm;
+    return [
+      if (template.headerHeightMm > 0)
+        band(m, template.headerBottomMm, base),
+      if (template.footerHeightMm > 0)
+        band(template.footerTopMm, template.page.heightMm - m, Colors.orange),
+    ];
   }
 
   Widget _build(BuildContext context, ReportElement e) {

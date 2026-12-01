@@ -3,16 +3,24 @@ import 'package:localized_values/localized_values.dart';
 import 'paper.dart';
 import 'report_element.dart';
 
-/// 帳票の定義(用紙・要素・固定ラベル・確認用のサンプルデータ)。値オブジェクト(Value Object)。
+/// 帳票の定義。値オブジェクト(Value Object)。JSON(`version: 1`)で保存・読み込みする。
 ///
-/// JSON(`version: 1`)で保存・読み込みする。要素は、後ろにあるものほど手前に描く。
-/// すべての要素は、各ページに繰り返し描く(見出し・フッターは、用紙の上下に置けばよい)。
-/// 表は、入りきらない行を次のページへ送り、ページ数は表の行数で決まる(`{page}`・`{pages}` で出せる)。
-/// 固定ラベルは [labels] に持ち、印刷のときに別の一覧を注入して差し替えられる([LabelCatalog.merge])。
+/// 構成は 4 つの部:
+/// - **共通部**: 用紙([page])・ヘッダー部の高さ([headerHeightMm])・フッター部の高さ([footerHeightMm])・
+///   ダイレクト印刷のプリンタ([printerName])・固定ラベル([labels])。帳票全体の設定。
+/// - **ヘッダー部**(`section: header`): 全ページに同じものを出す。用紙の上端の余白の内側から [headerHeightMm] の帯。
+/// - **フッター部**(`section: footer`): 全ページに同じものを出す。用紙の下端の余白の内側から [footerHeightMm] の帯。
+/// - **データ部**(`section: body`): ヘッダーとフッターの間。表(明細)は、行がページをまたいで流れる(2 ページ目からは、データ部の全体を使う)。
+///   表以外の要素(宛先など)は、先頭ページだけ。
+///
+/// 要素は、後ろにあるものほど手前に描く。ページ番号は、ライブラリが決める(呼び出し側が渡すのは開始番号だけ)。
 class ReportTemplate {
   const ReportTemplate({
     this.name = '',
     this.page = const PageSetup(),
+    this.headerHeightMm = 0,
+    this.footerHeightMm = 0,
+    this.printerName = '',
     this.elements = const [],
     this.labels,
     this.sampleData = const {},
@@ -23,6 +31,9 @@ class ReportTemplate {
     page: json['page'] is Map
         ? PageSetup.fromJson(Map<String, Object?>.from(json['page'] as Map))
         : const PageSetup(),
+    headerHeightMm: (json['headerHeightMm'] as num?)?.toDouble() ?? 0,
+    footerHeightMm: (json['footerHeightMm'] as num?)?.toDouble() ?? 0,
+    printerName: json['printer'] as String? ?? '',
     elements: [
       for (final e in (json['elements'] as List? ?? const []))
         if (e is Map) ReportElement.fromJson(Map<String, Object?>.from(e)),
@@ -40,6 +51,15 @@ class ReportTemplate {
 
   final String name;
   final PageSetup page;
+
+  /// ヘッダー部の高さ(mm。余白の内側。0 は無し)。
+  final double headerHeightMm;
+
+  /// フッター部の高さ(mm。余白の内側。0 は無し)。
+  final double footerHeightMm;
+
+  /// ダイレクト印刷のプリンタの名前(空は指定なし = 既定のプリンタ)。アプリの指定があれば、そちらが優先する。
+  final String printerName;
   final List<ReportElement> elements;
 
   /// 固定ラベル(無いときは空の一覧として扱う)。
@@ -50,15 +70,43 @@ class ReportTemplate {
 
   LabelCatalog get labelCatalog => labels ?? LabelCatalog.empty;
 
+  /// データ部の上端(mm)。
+  double get dataTopMm => page.marginMm + headerHeightMm;
+
+  /// データ部の下端(mm)。
+  double get dataBottomMm => page.heightMm - page.marginMm - footerHeightMm;
+
+  /// ヘッダー部の下端(mm)。
+  double get headerBottomMm => page.marginMm + headerHeightMm;
+
+  /// フッター部の上端(mm)。
+  double get footerTopMm => page.heightMm - page.marginMm - footerHeightMm;
+
+  /// **データ部の表**(明細)。データ部の最初の表。ストリームで受け取った明細は、この表に流す。無ければ null。
+  ReportElement? get dataTable {
+    for (final e in elements) {
+      if (e.kind == ElementKind.table && e.section == ReportSection.body) {
+        return e;
+      }
+    }
+    return null;
+  }
+
   ReportTemplate copyWith({
     String? name,
     PageSetup? page,
+    double? headerHeightMm,
+    double? footerHeightMm,
+    String? printerName,
     List<ReportElement>? elements,
     LabelCatalog? labels,
     Map<String, Object?>? sampleData,
   }) => ReportTemplate(
     name: name ?? this.name,
     page: page ?? this.page,
+    headerHeightMm: headerHeightMm ?? this.headerHeightMm,
+    footerHeightMm: footerHeightMm ?? this.footerHeightMm,
+    printerName: printerName ?? this.printerName,
     elements: elements ?? this.elements,
     labels: labels ?? this.labels,
     sampleData: sampleData ?? this.sampleData,
@@ -85,6 +133,9 @@ class ReportTemplate {
     'version': currentVersion,
     'name': name,
     'page': page.toJson(),
+    'headerHeightMm': headerHeightMm,
+    'footerHeightMm': footerHeightMm,
+    'printer': printerName,
     'elements': [for (final e in elements) e.toJson()],
     'labels': labelCatalog.toJson(),
     'sampleData': sampleData,

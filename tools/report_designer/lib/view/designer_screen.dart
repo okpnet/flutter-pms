@@ -206,6 +206,8 @@ class _ViewBar extends ScreenView<DesignerViewModel> {
             width: 160,
             child: Slider(value: vm.zoom, min: 1, max: 8, onChanged: vm.setZoom),
           ),
+          if (vm.isContinuationPreview)
+            Text(context.label('view.continuation'), style: d.caption),
           if (pages > 1) ...[
             IconButton(
               icon: const Icon(Icons.chevron_left),

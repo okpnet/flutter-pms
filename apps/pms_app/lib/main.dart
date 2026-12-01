@@ -4,6 +4,8 @@ import 'package:backstage/backstage.dart';
 import 'package:dashboard_container/dashboard_container_api.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:logger_provider/logger_provider.dart';
+import 'package:report/report.dart'
+    show reportSettingsAutoSaveProvider, reportSettingsOriginatorProvider;
 import 'package:settings_keeper/settings_keeper.dart';
 import 'package:user_profile/user_profile.dart' show MyImagePanel;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -113,6 +115,11 @@ class _AppMain extends ConsumerState {
         .read(settingsKeeperProvider)
         .restore(ref.read(userSettingsOriginatorProvider));
     ref.read(userSettingsAutoSaveProvider);
+    //帳票のダイレクト印刷のプリンタの指定(アプリの指定)も、同じ保存先に保存・復元する
+    await ref
+        .read(settingsKeeperProvider)
+        .restore(ref.read(reportSettingsOriginatorProvider));
+    ref.read(reportSettingsAutoSaveProvider);
     //ログインしたユーザーごとに、ダッシュボードの配置を読み出す(ユーザーの変更で読み直す)
     ref.read(userDashboardProvider);
     await yieldToFrame();

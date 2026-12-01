@@ -501,6 +501,21 @@ class DesignerViewModel extends ViewModel {
 
   void setName(String name) => _commit(_template.copyWith(name: name));
 
+  /// 共通部: ヘッダー部の高さ(mm。0 以上)。
+  void setHeaderHeight(double mm) =>
+      _commit(_template.copyWith(headerHeightMm: mm < 0 ? 0 : mm));
+
+  /// 共通部: フッター部の高さ(mm。0 以上)。
+  void setFooterHeight(double mm) =>
+      _commit(_template.copyWith(footerHeightMm: mm < 0 ? 0 : mm));
+
+  /// 共通部: ダイレクト印刷のプリンタ(空は指定なし。アプリの指定が優先する)。
+  void setPrinterName(String name) =>
+      _commit(_template.copyWith(printerName: name.trim()));
+
+  /// 2 ページ目以降を見ているとき、配置の編集はできない(表の続きのプレビュー)。
+  bool get isContinuationPreview => previewPage > 1;
+
   // ---- ドラッグ(途中の値は積まず、終わったときに 1 件として積む) ----
   /// ドラッグを始める。[id] が選んだ要素に入っていなければ、それだけを選ぶ(入っていれば、選んだ全部が一緒に動く)。
   void beginGesture(String id) {

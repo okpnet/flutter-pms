@@ -20,6 +20,10 @@ dependencies:
     path: ../../ui/screen_mvvm
   report_view:
     path: ../../ui/report_view
+  report_print:
+    path: ../../ui/report_print
+  settings_keeper:
+    path: ../../core/settings_keeper
   report_template:
     path: ../../foundation/report_template
   localized_values:

@@ -113,6 +113,22 @@ const _texts = <String, (String, String)>{
   'align.left': ('左', 'Left'),
   'align.center': ('中央', 'Center'),
   'align.right': ('右', 'Right'),
+  // 部
+  'f.section': ('部', 'Section'),
+  'section.header': ('ヘッダー部(全ページ)', 'Header (every page)'),
+  'section.body': ('データ部(先頭ページ・表は続く)', 'Data (first page; tables flow)'),
+  'section.footer': ('フッター部(全ページ)', 'Footer (every page)'),
+  'page.header_height': ('ヘッダー部の高さ (mm)', 'Header height (mm)'),
+  'page.footer_height': ('フッター部の高さ (mm)', 'Footer height (mm)'),
+  'page.printer': ('ダイレクト印刷のプリンタ(共通部)', 'Direct-print printer (common)'),
+  'page.printer_note': (
+    '空は指定なし。ダイレクト印刷のプリンタは、アプリの指定 > ここ > 既定のプリンタ の順で決まります。',
+    'Empty = not specified. Direct printing uses: app setting > this > default printer.',
+  ),
+  'view.continuation': ('2 ページ目以降は、表の続きの確認です(配置の編集は 1 ページ目で)。', 'Pages 2+ preview the table continuation (edit the layout on page 1).'),
+  'problem.outOfBand': ('要素が、属する部(ヘッダー・データ・フッター)の帯からはみ出しています', 'Element is outside its section band'),
+  'problem.tableNotInBody': ('表はデータ部にだけ置けます', 'Tables can only be in the data section'),
+  'problem.bandsTooTall': ('ヘッダー部とフッター部が高すぎて、データ部が残りません', 'Header and footer leave no room for the data section'),
   // 用紙
   'page.paper': ('用紙', 'Paper'),
   'page.landscape': ('横向き', 'Landscape'),

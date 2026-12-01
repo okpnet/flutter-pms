@@ -9,8 +9,15 @@ export 'src/report_services.dart'
     show
         FilePickerReportPdfSaver,
         IReportPdfSaver,
+        ReportPreviewBuilder,
+        ReportSettingsOriginator,
+        reportAppPrinterProvider,
         reportFontsProvider,
         reportPdfSaverProvider,
+        reportPreviewBuilderProvider,
+        reportPrinterProvider,
+        reportSettingsAutoSaveProvider,
+        reportSettingsOriginatorProvider,
         reportSourceProvider;
 export 'src/report_source.dart'
     show BundledReportSource, IReportSource, ReportBundle, ReportSummary;

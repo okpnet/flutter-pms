@@ -6,7 +6,7 @@ import 'package:screen_mvvm/screen_mvvm.dart';
 import 'report_print_view_model.dart';
 import 'report_services.dart';
 
-/// 帳票の出力の画面。取得元・保存先・フォントを Provider から受け取って ViewModel を作り、画面(View)に結び付ける。
+/// 帳票の出力の画面。取得元・保存先・印刷・フォントを Provider から受け取って ViewModel を作り、画面(View)に結び付ける。
 class ReportScreen extends ConsumerWidget {
   const ReportScreen({super.key});
 
@@ -17,13 +17,22 @@ class ReportScreen extends ConsumerWidget {
       create: () => ReportPrintViewModel(
         source: ref.read(reportSourceProvider),
         saver: ref.read(reportPdfSaverProvider),
+        printer: ref.read(reportPrinterProvider),
         loadFonts: ref.read(reportFontsProvider),
+        // アプリの指定は、使うたびに最新の値を読む(設定の復元・画面での選択)
+        appPrinter: () => ref.read(reportAppPrinterProvider),
         language: language,
-      )..reload(),
+      )
+        ..reload()
+        ..refreshPrinters(),
       // 単体の確認(example)でも、アプリの枠の中でも動くよう、Material を持つ(透明)
-      builder: (context, vm, d) => const Material(
+      builder: (context, vm, d) => Material(
         type: MaterialType.transparency,
-        child: ReportPrintView(),
+        child: ReportPrintView(
+          appPrinter: ref.watch(reportAppPrinterProvider),
+          onAppPrinterChanged: ref.read(reportAppPrinterProvider.notifier).set,
+          previewBuilder: ref.watch(reportPreviewBuilderProvider),
+        ),
       ),
     );
   }
@@ -31,7 +40,17 @@ class ReportScreen extends ConsumerWidget {
 
 /// 帳票の出力の View(状態・処理は [ReportPrintViewModel])。
 class ReportPrintView extends ScreenView<ReportPrintViewModel> {
-  const ReportPrintView({super.key});
+  const ReportPrintView({
+    super.key,
+    required this.appPrinter,
+    required this.onAppPrinterChanged,
+    required this.previewBuilder,
+  });
+
+  /// アプリが指定しているダイレクト印刷のプリンタ(空は指定なし)。
+  final String appPrinter;
+  final ValueChanged<String> onAppPrinterChanged;
+  final ReportPreviewBuilder previewBuilder;
 
   @override
   Widget buildView(
@@ -52,21 +71,34 @@ class ReportPrintView extends ScreenView<ReportPrintViewModel> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 SizedBox(
-                  width: 260,
-                  child: ScreenPanel(
-                    titleKey: 'report.list',
-                    actions: [
-                      ActionButton(
-                        action: vm.actReload,
-                        labelKey: 'report.reload',
-                        icon: Icons.refresh,
+                  width: 280,
+                  child: ListView(
+                    children: [
+                      ScreenPanel(
+                        titleKey: 'report.list',
+                        actions: [
+                          ActionButton(
+                            action: vm.actReload,
+                            labelKey: 'report.reload',
+                            icon: Icons.refresh,
+                          ),
+                        ],
+                        child: _List(vm: vm, d: d, uiLanguage: uiLanguage),
+                      ),
+                      SizedBox(height: d.gap),
+                      _PrintSettings(
+                        vm: vm,
+                        d: d,
+                        appPrinter: appPrinter,
+                        onChanged: onAppPrinterChanged,
                       ),
                     ],
-                    child: _List(vm: vm, d: d, uiLanguage: uiLanguage),
                   ),
                 ),
                 SizedBox(width: d.gap),
-                Expanded(child: _Preview(vm: vm, d: d)),
+                Expanded(
+                  child: _Preview(vm: vm, d: d, previewBuilder: previewBuilder),
+                ),
               ],
             ),
           ),
@@ -109,22 +141,112 @@ class _List extends StatelessWidget {
   }
 }
 
-class _Preview extends StatelessWidget {
-  const _Preview({required this.vm, required this.d});
+/// ダイレクト印刷の指定(アプリの指定)。端末のローカル設定として保存される。
+class _PrintSettings extends StatelessWidget {
+  const _PrintSettings({
+    required this.vm,
+    required this.d,
+    required this.appPrinter,
+    required this.onChanged,
+  });
 
   final ReportPrintViewModel vm;
   final ScreenDesign d;
+  final String appPrinter;
+  final ValueChanged<String> onChanged;
 
   @override
   Widget build(BuildContext context) {
-    final bundle = vm.bundle;
+    final names = [for (final p in vm.printers) p.name];
+    // 指定の名前が、いまの一覧に無くても、選択肢に残す(消えたプリンタを黙って捨てない)
+    final options = {'', ...names, if (appPrinter.isNotEmpty) appPrinter};
+    final reportPrinter = vm.template?.printerName ?? '';
+    final defaultName = vm.printers
+        .where((p) => p.isDefault)
+        .map((p) => p.name)
+        .firstOrNull;
+    return ScreenPanel(
+      titleKey: 'print.settings',
+      actions: [
+        IconButton(
+          tooltip: context.label('print.refresh'),
+          icon: const Icon(Icons.refresh, size: 18),
+          onPressed: vm.refreshPrinters,
+        ),
+      ],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(context.label('print.direct_note'), style: d.caption),
+          SizedBox(height: d.gap),
+          DropdownButtonFormField<String>(
+            key: ValueKey('app-printer-$appPrinter-${options.length}'),
+            isExpanded: true,
+            initialValue: appPrinter,
+            decoration: InputDecoration(
+              labelText: context.label('print.app_printer'),
+              isDense: true,
+              border: const OutlineInputBorder(),
+            ),
+            items: [
+              for (final o in options)
+                DropdownMenuItem(
+                  value: o,
+                  child: Text(
+                    o.isEmpty ? context.label('print.not_specified') : o,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+            ],
+            onChanged: (v) => onChanged(v ?? ''),
+          ),
+          SizedBox(height: d.gap),
+          Text(
+            context.label(
+              'print.report_printer',
+              args: {
+                'name': reportPrinter.isEmpty
+                    ? context.label('print.not_specified')
+                    : reportPrinter,
+              },
+            ),
+            style: d.caption,
+          ),
+          Text(
+            context.label(
+              'print.default_printer',
+              args: {'name': defaultName ?? context.label('print.none')},
+            ),
+            style: d.caption,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Preview extends StatelessWidget {
+  const _Preview({
+    required this.vm,
+    required this.d,
+    required this.previewBuilder,
+  });
+
+  final ReportPrintViewModel vm;
+  final ScreenDesign d;
+  final ReportPreviewBuilder previewBuilder;
+
+  @override
+  Widget build(BuildContext context) {
+    final template = vm.template;
     final resolver = vm.resolver;
-    if (bundle == null || resolver == null) {
+    if (template == null || resolver == null) {
       return ScreenPanel(
         child: Text(context.label('report.select'), style: d.caption),
       );
     }
     final pages = vm.pageCount;
+    final pdf = vm.previewPdf;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -145,59 +267,156 @@ class _Preview extends StatelessWidget {
               ],
               onChanged: (l) => vm.setLanguage(l ?? 'ja'),
             ),
-            Text(context.label('report.zoom'), style: d.caption),
-            SizedBox(
-              width: 140,
-              child: Slider(value: vm.zoom, min: 1, max: 5, onChanged: vm.setZoom),
-            ),
-            if (pages > 1) ...[
-              IconButton(
-                icon: const Icon(Icons.chevron_left),
-                onPressed: vm.page > 1 ? () => vm.setPage(vm.page - 1) : null,
-              ),
-              Text(
-                context.label(
-                  'report.page_of',
-                  args: {'page': vm.page, 'pages': pages},
+            SizedBox(width: 150, child: _StartPageField(vm: vm)),
+            if (pdf == null) ...[
+              Text(context.label('report.zoom'), style: d.caption),
+              SizedBox(
+                width: 120,
+                child: Slider(
+                  value: vm.zoom,
+                  min: 1,
+                  max: 5,
+                  onChanged: vm.setZoom,
                 ),
-                style: d.caption,
               ),
-              IconButton(
-                icon: const Icon(Icons.chevron_right),
-                onPressed: vm.page < pages ? () => vm.setPage(vm.page + 1) : null,
-              ),
+              if (pages > 1) ...[
+                IconButton(
+                  icon: const Icon(Icons.chevron_left),
+                  onPressed: vm.page > 1 ? () => vm.setPage(vm.page - 1) : null,
+                ),
+                Text(
+                  context.label(
+                    'report.page_of',
+                    args: {
+                      'page': resolver.pageNumber(vm.page),
+                      'pages': resolver.lastPageNumber,
+                    },
+                  ),
+                  style: d.caption,
+                ),
+                IconButton(
+                  icon: const Icon(Icons.chevron_right),
+                  onPressed: vm.page < pages
+                      ? () => vm.setPage(vm.page + 1)
+                      : null,
+                ),
+              ],
             ],
+          ],
+        ),
+        SizedBox(height: d.gapS),
+        Wrap(
+          spacing: d.gap,
+          runSpacing: d.gapS,
+          children: [
+            if (pdf == null)
+              ActionButton(
+                action: vm.actPreview,
+                labelKey: 'print.preview',
+                icon: Icons.preview_outlined,
+              )
+            else
+              OutlinedButton.icon(
+                key: const ValueKey('close-preview'),
+                onPressed: vm.closePdfPreview,
+                icon: const Icon(Icons.close, size: 18),
+                label: Text(context.label('print.preview_close')),
+              ),
+            ActionButton(
+              action: vm.actPrint,
+              labelKey: 'print.print',
+              icon: Icons.print_outlined,
+            ),
+            ActionButton(
+              action: vm.actDirectPrint,
+              labelKey: 'print.direct',
+              icon: Icons.bolt_outlined,
+              filled: true,
+              tooltipKey: 'print.direct_tooltip',
+            ),
             ActionButton(
               action: vm.actExport,
               labelKey: 'report.export',
               icon: Icons.picture_as_pdf_outlined,
-              filled: true,
             ),
           ],
         ),
         SizedBox(height: d.gap),
         Expanded(
-          child: DecoratedBox(
-            decoration: BoxDecoration(color: d.surfaceAlt, borderRadius: d.borderRadius),
-            child: SingleChildScrollView(
-              child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Padding(
-                  padding: EdgeInsets.all(d.gapL),
-                  child: ReportPageView(
-                    template: bundle.template,
-                    resolver: resolver,
-                    zoom: vm.zoom,
-                    page: vm.page,
+          child: pdf != null
+              ? previewBuilder(context, pdf, vm.selectedId ?? 'report')
+              : DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: d.surfaceAlt,
+                    borderRadius: d.borderRadius,
+                  ),
+                  child: SingleChildScrollView(
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Padding(
+                        padding: EdgeInsets.all(d.gapL),
+                        child: ReportPageView(
+                          template: template,
+                          resolver: resolver,
+                          zoom: vm.zoom,
+                          page: vm.page,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ),
-          ),
         ),
       ],
     );
   }
+}
+
+/// 開始のページ番号(ページ番号の指定はこれだけ)。確定(Enter・フォーカスが外れたとき)で反映する。
+class _StartPageField extends StatefulWidget {
+  const _StartPageField({required this.vm});
+
+  final ReportPrintViewModel vm;
+
+  @override
+  State<_StartPageField> createState() => _StartPageFieldState();
+}
+
+class _StartPageFieldState extends State<_StartPageField> {
+  late final _controller = TextEditingController(
+    text: '${widget.vm.startPage}',
+  );
+  late final _focus = FocusNode()..addListener(_onFocus);
+
+  void _onFocus() {
+    if (!_focus.hasFocus) _commit();
+  }
+
+  void _commit() {
+    final n = int.tryParse(_controller.text.trim());
+    if (n != null && n != widget.vm.startPage) widget.vm.setStartPage(n);
+    _controller.text = '${widget.vm.startPage}';
+  }
+
+  @override
+  void dispose() {
+    _focus.dispose();
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => TextField(
+    key: const ValueKey('start-page'),
+    controller: _controller,
+    focusNode: _focus,
+    keyboardType: TextInputType.number,
+    decoration: InputDecoration(
+      labelText: context.label('report.start_page'),
+      isDense: true,
+      border: const OutlineInputBorder(),
+    ),
+    onSubmitted: (_) => _commit(),
+  );
 }
 
 class _Notice extends StatelessWidget {
@@ -209,7 +428,16 @@ class _Notice extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final n = vm.notice!;
-    final failed = n != ReportNotice.exported;
+    const ok = {
+      ReportNotice.exported,
+      ReportNotice.printed,
+      ReportNotice.directPrinted,
+    };
+    final failed = !ok.contains(n);
+    final source =
+        n == ReportNotice.directPrinted && vm.lastPrinterSource != null
+        ? context.label('print.source.${vm.lastPrinterSource!.name}')
+        : '';
     return Container(
       margin: EdgeInsets.only(top: d.gap),
       padding: EdgeInsets.symmetric(horizontal: d.gap, vertical: d.gapS),
@@ -221,9 +449,11 @@ class _Notice extends StatelessWidget {
         children: [
           Expanded(
             child: Text(
-              [context.label('notice.${n.name}'), vm.noticeDetail]
-                  .where((s) => s.isNotEmpty)
-                  .join('  '),
+              [
+                context.label('notice.${n.name}'),
+                vm.noticeDetail,
+                if (source.isNotEmpty) '($source)',
+              ].where((s) => s.isNotEmpty).join('  '),
               style: d.caption,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,

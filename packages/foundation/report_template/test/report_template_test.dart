@@ -148,19 +148,21 @@ void main() {
       expect(r.rowsOnPage(table, 2), isEmpty);
     });
 
-    test('表の行が多いと、ページが増える(1 ページ = 14 行)', () {
+    test('表の行が多いと、ページが増える(1 ページ目 22 行、2 ページ目からデータ部の全体で 24 行)', () {
       final table = sampleInvoiceTemplate().elementById('e6')!;
-      expect(table.rowsPerPage, 14);
+      expect(table.rowsPerPage, 22);
       final data = {
         ...t.sampleData,
         'items': [
-          for (var i = 0; i < 30; i++)
+          for (var i = 0; i < 60; i++)
             {'name': 'n$i', 'quantity': 1, 'price': 1, 'amount': 1},
         ],
       };
       final r = ReportResolver(template: t, data: data);
       expect(r.pageCount, 3);
-      expect(r.rowsOnPage(table, 3), hasLength(2));
+      expect(r.rowsOnPage(table, 1), hasLength(22));
+      expect(r.rowsOnPage(table, 2), hasLength(24));
+      expect(r.rowsOnPage(table, 3), hasLength(14));
       expect(r.textOf(t.elementById('e9')!, page: 2), '2 / 3');
     });
   });
@@ -178,7 +180,7 @@ void main() {
         data: {
           ...t.sampleData,
           'items': [
-            for (var i = 0; i < 30; i++)
+            for (var i = 0; i < 60; i++)
               {'name': 'n$i', 'quantity': 1, 'price': 1, 'amount': 1},
           ],
         },

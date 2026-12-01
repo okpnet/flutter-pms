@@ -45,6 +45,9 @@ function(APPLY_STANDARD_SETTINGS TARGET)
   target_compile_definitions(${TARGET} PRIVATE "$<$<CONFIG:Debug>:_DEBUG>")
 endfunction()
 
+# プラグイン(printing など)のソースの文字コードを UTF-8 にする(日本語環境の既定のコードページ 932 では、警告がエラーになる)
+add_compile_options(/utf-8)
+
 # Flutter library and tool build rules.
 set(FLUTTER_MANAGED_DIR "${CMAKE_CURRENT_SOURCE_DIR}/flutter")
 add_subdirectory(${FLUTTER_MANAGED_DIR})

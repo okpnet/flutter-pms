@@ -34,6 +34,8 @@ DesignerViewModel ─ ReportFiles(ファイル) / loadFonts(フォント) / Repo
 1.  **読み取り専用**: 複数選択のとき、種類ごとの項目は `readOnly`(鍵の印・基準の値)。固定のバーコードの大きさは、`DesignerViewModel.normalize` が、変更のたびに `BarcodeLayout.naturalSize` の値にそろえる(幅・2 次元は高さも読み取り専用)。
 1.  **用紙の描画は `report_view`**: `DesignCanvas` は `ReportPageView` に、選択の枠・ドラッグを `elementBuilder` で差し込むだけ(文字・バーコードの形を持たない)。
 
+1.  **共通部・部**: 部の分け方・ページ割りは `ReportResolver.placedElements`(デザイナーの用紙・プレビュー・PDF が共通)。デザイナーは、部の帯(`showBands`)と、2 ページ目以降を見るだけにする制御(`isContinuationPreview`)を持つ。
+
 ## 5. エラー処理とログ
 読めない・保存できない・PDF にできないは通知にする。ログは持たない(ツールのため)。
 

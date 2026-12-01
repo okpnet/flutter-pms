@@ -92,6 +92,37 @@ class PagePanel extends ScreenView<DesignerViewModel> {
           label: context.label('page.margin'),
           onCommit: (v) => vm.setPage(page.copyWith(marginMm: v < 0 ? 0 : v)),
         ),
+        SizedBox(height: d.gap),
+        // 共通部: ヘッダー部・フッター部の高さ(各ページに同じものを出す帯)
+        Row(
+          children: [
+            Expanded(
+              child: NumberField(
+                value: vm.template.headerHeightMm,
+                label: context.label('page.header_height'),
+                onCommit: vm.setHeaderHeight,
+              ),
+            ),
+            SizedBox(width: d.gap),
+            Expanded(
+              child: NumberField(
+                value: vm.template.footerHeightMm,
+                label: context.label('page.footer_height'),
+                onCommit: vm.setFooterHeight,
+              ),
+            ),
+          ],
+        ),
+        SizedBox(height: d.gap),
+        CommitTextField(
+          value: vm.template.printerName,
+          label: context.label('page.printer'),
+          onCommit: vm.setPrinterName,
+        ),
+        Padding(
+          padding: EdgeInsets.only(top: d.gapS),
+          child: Text(context.label('page.printer_note'), style: d.caption),
+        ),
       ],
     );
   }

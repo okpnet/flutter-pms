@@ -1,0 +1,107 @@
+# report ソフトウェア要求仕様(SRS)
+
+> このファイルは `tools/doc_gen`(`dart run tools/doc_gen/bin/doc_gen.dart`)が、ソース・pubspec・CLAUDE.md・テストから生成した。手で足す内容は、末尾の「補足(手書き)」の枠の中に書く(再生成しても残る)。
+
+## 1. はじめに
+
+### 1.1 目的
+
+report: 帳票の出力(帳票の定義を選び、データを差し込んでプレビューし、PDF にする)。画面は MVVM(screen_mvvm)、固定ラベルは注入で多言語。
+
+帳票の出力(帳票の定義を選び、データを差し込んでプレビューし、PDF にする)。`packages/features/CLAUDE.md` の[規則/仕様]を必ず適用する。 **MVVM(`screen_mvvm`)で作った最初の機能**。画面(View)と機能(ViewModel)を分け、デザインはテーマから、文字は固定ラベルの注入(多言語)で決める。帳票の定義・PDF は `report_template`、画面の表示は `report_view`。帳票は `tools/report_designer` で作る。
+
+### 1.2 範囲
+
+- 場所: `packages/features/report`(features(1 機能 = 1 パッケージの画面・ルート・ハンドラ))
+- 種類: Flutter パッケージ
+- 参照: ワークスペースのルート `CLAUDE.md`(アーキテクチャ・規則)、`doc/SRS.md`(システム全体)、このライブラリの `doc/SDD.md`(設計)、`CLAUDE.md`(規則・仕様)。
+
+## 2. 全体説明
+
+### 2.1 利用元(このライブラリを使うもの)
+
+`pms_app`(アプリ)
+
+### 2.2 依存先(ワークスペース内)
+
+`feature_shared`、`screen_mvvm`、`report_view`、`report_print`、`settings_keeper`、`report_template`、`localized_values`、`markdown_pdf`
+
+依存は上から下への一方向だけ(`apps → features → core → ui / model_providers / infra → foundation`)。逆向き・同じ層どうし(features どうしなど)の依存を持たない。
+
+### 2.3 制約
+
+- 規則は `CLAUDE.md`(ルート・層・パッケージ)に従う。名前は Flutter の慣習、クラス名は意味が通る英語の名詞。
+- 生成物(`*.g.dart`・`*.graphql.dart`・`strings*.g.dart` ほか)は手で編集しない。
+- GraphQL へ通信する前に、メンテナンス中・セッション切れを確認する(アプリ側。`GraphqlAccessGuard`)。
+
+## 3. 機能要件
+
+このライブラリは、次の公開面(型・関数)を提供する。
+
+| ID | 名前 | 種類 | 要求(ドキュメントコメントより) |
+|---|---|---|---|
+| FR-01 | `ReportModule` | クラス | 帳票の出力をアプリへ組み込むための口。ルート・遷移先・メニューは [ScreenFeatureModule] が受け持つ。 |
+| FR-02 | `reportFeature` | 定数・その他 |  |
+| FR-03 | `ReportNotice` | 列挙型 | 画面に出す通知の種類(文字にするのは画面。固定ラベルの `notice.<名前>`)。 |
+| FR-04 | `ReportPrintViewModel` | クラス | 帳票の出力の ViewModel(MVVM の VM)。帳票を選び、データを差し込んだプレビュー・PDF の書き出し・ |
+| FR-05 | `reportSourceProvider` | Riverpod プロバイダ | 帳票の取得元。既定は組み込みの見本。アプリが、本物の取得元(DB・ファイルなど)に差し替える。 |
+| FR-06 | `IReportPdfSaver` | インターフェイス | PDF の保存先を選んで書く窓口。既定は OS のダイアログ。テスト・example で差し替える。 |
+| FR-07 | `FilePickerReportPdfSaver` | クラス |  |
+| FR-08 | `reportPdfSaverProvider` | Riverpod プロバイダ |  |
+| FR-09 | `reportFontsProvider` | Riverpod プロバイダ | PDF に埋め込むフォントを読む関数。既定は `markdown_pdf` 同梱の日本語フォント(1 回読んで使い回す)。 |
+| FR-10 | `reportPrinterProvider` | Riverpod プロバイダ | 印刷の窓口(印刷ダイアログ・ダイレクト印刷・プリンタの一覧)。既定は `printing` ライブラリ。テストで差し替える。 |
+| FR-11 | `ReportPreviewBuilder` | 型の別名 | 印刷プレビューの画面の作り方。既定は `printing` の `PdfPreview`。テストで差し替える(プラグインを使わない)。 |
+| FR-12 | `reportPreviewBuilderProvider` | Riverpod プロバイダ |  |
+| FR-13 | `reportAppPrinterProvider` | Riverpod プロバイダ | **アプリが指定するダイレクト印刷のプリンタ**の名前(空は指定なし)。 |
+| FR-14 | `ReportSettingsOriginator` | クラス | ダイレクト印刷の指定を、保存・復元する持ち主(`settings_keeper`)。保存先は知らない(アプリが選ぶ)。 |
+| FR-15 | `reportSettingsOriginatorProvider` | Riverpod プロバイダ |  |
+| FR-16 | `reportSettingsAutoSaveProvider` | Riverpod プロバイダ | 帳票の設定が変わるたびに保存する。アプリが起動時に一度読む(復元の後に読むこと)。 |
+| FR-17 | `ReportSummary` | クラス | 出力できる帳票の 1 件(一覧の表示用)。 |
+| FR-18 | `ReportBundle` | クラス | 帳票の定義と、差し込むデータ([ReportInput]。共通値 + 明細。明細はテキストのストリームでもよい)。 |
+| FR-19 | `IReportSource` | インターフェイス | 帳票の取得元(定義とデータ)。画面は取得元を知らない(アプリが Provider で差し込む)。 |
+| FR-20 | `BundledReportSource` | クラス | 組み込みの見本の取得元(メモリ上)。請求書と、バーコードの票。 |
+
+### 3.1 仕様の要点(`CLAUDE.md` より)
+
+- **画面(Html のメニューには無い。メニューは「帳票」のグループ)**: 帳票の出力(`/report`): 左に帳票の一覧と印刷の設定(アプリのプリンタの指定)、右にプレビュー(帳票の言語・**開始ページ番号**・拡大・ページ)と操作(**印刷プレビュー**・**印刷**・**ダイレクト印刷**・PDF の書き出し)。
+- **構成**: | 種別 | ファイル | 内容 |
+- **仕様**: **MVVM の組み込み**: アプリの枠(ルート・遷移先・メニュー・使用言語)への接続は、`feature_shared` の `ScreenFeatureModule`(`ScreenFeature` を `FeatureModule` に合わせる Adapter)が受け持つ。この機能は `feature`(`reportFeature`)を返すだけ。ル…
+- **example と多言語**: ビジュアルテスト用に `example`(Windows 向け)を持つ。`flutter run -d windows`(`FeatureHost`)。
+
+## 4. 非機能要件
+
+| ID | 要求 | このライブラリでの状態 |
+|---|---|---|
+| NFR-01 | ログ: 実行したときの、このライブラリが発生元のエラーだけを残す。ロガーは Riverpod(`loggerProvider`)から受ける | 該当の処理が無い、または呼び出し側が受け持つ |
+| NFR-02 | 多言語: 表示する文字列は言語ファイル(slang)に置き、`localeProvider` で選ぶ | 画面の文字列を持たない、または対象外 |
+| NFR-03 | バレルファイル: 使う側は 1 行の import で解決できる | `lib/report.dart` ほか |
+| NFR-04 | JSON 化: 公開するクラスのインスタンスを、エラー追跡のために JSON にできる(復元の目的では使わない) | 必要な型だけ(各型の `toJson`) |
+| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 15 件(5 節) |
+| NFR-06 | 依存の向き: 上から下への一方向だけ | 2.2 のとおり |
+| NFR-07 | 生成物は手で編集しない | 生成の入口(`gql/*.yaml`・`tools/entity_gen`・`dart run slang`)から再生成する |
+
+## 5. 検証(テストが確かめている要求)
+
+テストファイル 1 件、テストケース 15 件。
+
+- `test/report_test.dart`
+  - 一覧を読んで先頭の帳票を開く。選ぶとページが戻る。言語・ページの切り替え
+  - 大容量: 明細 5,000 行のストリームを読み、ページ割りとページ番号(開始番号だけを指定)
+  - PDF を書き出す(帳票の名前・言語・開始番号を反映)。取り消しは何も通知しない
+  - 印刷プレビュー(PDF を作って表示)と、印刷ダイアログでの印刷
+  - 失敗は通知にする(取得元・フォント・保存)
+  - 指定が無ければ、既定のプリンタへ
+  - 帳票の共通部の指定が、既定のプリンタより優先
+  - アプリの指定が、帳票の共通部の指定より優先
+  - 指定のプリンタが無いときは、別のプリンタへ回さず、通知する(印刷しない)
+  - 指定も既定のプリンタも無いときは、通知して印刷しない(プレビューには切り替えない)
+  - 送れなかったときは通知にする(落ちない)
+  - 保存して、別のコンテナで復元できる(settings_keeper)
+  - 遷移先・パス・ルート(契約の遷移先から、画面のパスへ)
+  - メニューの項目を、使用言語で出す
+  - 画面: プレビュー・帳票の言語・開始ページ・印刷プレビュー・ダイレクト印刷・PDF の書き出し・使用言語
+
+## 補足(手書き)
+
+<!-- manual:begin -->
+<!-- manual:end -->

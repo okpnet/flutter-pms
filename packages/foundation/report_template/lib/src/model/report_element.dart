@@ -24,6 +24,9 @@ enum ElementKind {
   barcode,
 }
 
+/// 要素が属する部。ヘッダー部・フッター部は全ページに同じものを出し、データ部(本体)は先頭ページだけ(表は行がページをまたいで流れる)。
+enum ReportSection { header, body, footer }
+
 /// 文字の位置。
 enum TextAlignment { left, center, right }
 
@@ -110,6 +113,7 @@ class ReportElement {
     this.columns = const [],
     this.rowsBinding = '',
     this.headerFill = '#EEEEEE',
+    this.section = ReportSection.body,
     this.barcodeType = 'code128',
     this.maxLength = 20,
     this.moduleWidthMm = 0.33,
@@ -144,6 +148,10 @@ class ReportElement {
     ],
     rowsBinding: json['rowsBinding'] as String? ?? '',
     headerFill: json['headerFill'] as String? ?? '#EEEEEE',
+    section: ReportSection.values.firstWhere(
+      (x) => x.name == json['section'],
+      orElse: () => ReportSection.body,
+    ),
     barcodeType: json['barcodeType'] as String? ?? 'code128',
     maxLength: (json['maxLength'] as num?)?.toInt() ?? 20,
     moduleWidthMm: (json['moduleWidthMm'] as num?)?.toDouble() ?? 0.33,
@@ -188,6 +196,9 @@ class ReportElement {
   final String rowsBinding;
   final String headerFill;
 
+  /// 属する部(ヘッダー部・データ部・フッター部)。表とバーコード以外のデータ部の要素は先頭ページだけ。
+  final ReportSection section;
+
   /// バーコードの種類(`BarcodeKind` の名前。`barcode`)。
   final String barcodeType;
 
@@ -230,6 +241,7 @@ class ReportElement {
     List<TableColumn>? columns,
     String? rowsBinding,
     String? headerFill,
+    ReportSection? section,
     String? barcodeType,
     int? maxLength,
     double? moduleWidthMm,
@@ -256,6 +268,7 @@ class ReportElement {
     columns: columns ?? this.columns,
     rowsBinding: rowsBinding ?? this.rowsBinding,
     headerFill: headerFill ?? this.headerFill,
+    section: section ?? this.section,
     barcodeType: barcodeType ?? this.barcodeType,
     maxLength: maxLength ?? this.maxLength,
     moduleWidthMm: moduleWidthMm ?? this.moduleWidthMm,
@@ -264,9 +277,12 @@ class ReportElement {
   );
 
   /// 表の 1 ページに入る本体の行数(見出しの 1 行を除く)。表以外は 0。
-  int get rowsPerPage {
+  int get rowsPerPage => rowsFor(h);
+
+  /// 高さ [height] の表に入る本体の行数(見出しの 1 行を除く)。表以外は 0。
+  int rowsFor(double height) {
     if (kind != ElementKind.table || rowHeight <= 0) return 0;
-    final n = (h / rowHeight).floor() - 1;
+    final n = (height / rowHeight).floor() - 1;
     return n < 1 ? 1 : n;
   }
 
@@ -291,6 +307,7 @@ class ReportElement {
     'columns': [for (final c in columns) c.toJson()],
     'rowsBinding': rowsBinding,
     'headerFill': headerFill,
+    'section': section.name,
     'barcodeType': barcodeType,
     'maxLength': maxLength,
     'moduleWidthMm': moduleWidthMm,

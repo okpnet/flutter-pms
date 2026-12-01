@@ -1,3 +1,6 @@
+import 'dart:typed_data';
+
+import 'package:report_print/report_print.dart';
 import 'package:report_template/report_template.dart';
 import 'package:screen_mvvm/screen_mvvm.dart';
 
@@ -5,62 +8,103 @@ import 'report_services.dart';
 import 'report_source.dart';
 
 /// 画面に出す通知の種類(文字にするのは画面。固定ラベルの `notice.<名前>`)。
-enum ReportNotice { exported, exportFailed, loadFailed }
+enum ReportNotice {
+  exported,
+  exportFailed,
+  loadFailed,
 
-/// 帳票の出力の ViewModel(MVVM の VM)。帳票を選び、データを差し込んだプレビューと PDF の書き出しを持つ。
+  /// 明細に、読めない行があった(読み飛ばした。件数は detail)。
+  badRows,
+
+  /// 印刷ダイアログで印刷した。
+  printed,
+  printFailed,
+
+  /// ダイレクト印刷を送った(プリンタ名は detail)。
+  directPrinted,
+  directPrintFailed,
+
+  /// ダイレクト印刷: 指定の名前のプリンタが無い(名前は detail)。
+  printerNotFound,
+
+  /// ダイレクト印刷: 指定が無く、既定のプリンタも無い。
+  noPrinter,
+}
+
+/// 帳票の出力の ViewModel(MVVM の VM)。帳票を選び、データを差し込んだプレビュー・PDF の書き出し・
+/// 印刷プレビュー・印刷・**ダイレクト印刷**を持つ。画面の部品を知らない。
 ///
-/// 取得元([IReportSource])・保存先([IReportPdfSaver])・フォントは外から受け取る(画面の部品を知らない)。
-/// 失敗は例外にせず [notice] に入れる。
+/// 取得元・保存先・印刷の窓口・フォントは外から受け取る。**ページ番号は開始番号([startPage])だけを受け付け**、
+/// 振るのはライブラリ(`ReportResolver`)。ダイレクト印刷のプリンタは、アプリの指定([appPrinter])>
+/// 帳票の共通部([ReportTemplate.printerName])> 既定のプリンタ の順([PrinterResolver])。決まらないときは、
+/// 通知にして印刷しない(プレビューには切り替えない)。失敗は例外にせず [notice] に入れる。
 class ReportPrintViewModel extends ViewModel {
   ReportPrintViewModel({
     required this.source,
     required this.saver,
+    required this.printer,
     required this.loadFonts,
+    String Function()? appPrinter,
     this.language = 'ja',
     this.renderer = const ReportPdfRenderer(),
-  });
+    this.printerResolver = const PrinterResolver(),
+  }) : _appPrinter = appPrinter ?? (() => '');
 
   final IReportSource source;
   final IReportPdfSaver saver;
+  final IReportPrinter printer;
   final Future<ReportFonts> Function() loadFonts;
   final ReportPdfRenderer renderer;
+  final PrinterResolver printerResolver;
+  final String Function() _appPrinter;
+
+  /// アプリが指定したダイレクト印刷のプリンタ(空は指定なし)。
+  String get appPrinter => _appPrinter();
 
   /// 帳票の言語(固定ラベルの言語。画面の言語とは別)。
   String language;
 
+  /// 開始のページ番号(ページ番号の指定はこれだけ)。
+  int startPage = 1;
+
   List<ReportSummary> reports = const [];
   String? selectedId;
-  ReportBundle? bundle;
+  ReportTemplate? template;
+  ReportResolver? _base;
+  ReportResolver? _resolved;
+  Uint8List? _pdf;
   int page = 1;
   double zoom = 2;
   ReportNotice? notice;
   String noticeDetail = '';
 
+  /// 使えるプリンタ(画面の選択肢)。[refreshPrinters] で読む。
+  List<PrinterInfo> printers = const [];
+
+  /// 印刷プレビュー(PDF のページ表示)を出しているときの PDF。null は、用紙の表示。
+  Uint8List? previewPdf;
+
+  /// 最後のダイレクト印刷で、プリンタを何で決めたか。
+  PrinterSource? lastPrinterSource;
+
+  ReportResolver? get resolver {
+    final base = _base;
+    if (base == null) return null;
+    return _resolved ??= base.copyWith(language: language, startPage: startPage);
+  }
+
   late final actReload = ViewAction(reload);
-  late final actExport = ViewAction(
-    exportPdf,
-    canRun: () => bundle != null && !isBusy,
-  );
+  late final actExport = ViewAction(exportPdf, canRun: _ready);
+  late final actPreview = ViewAction(openPdfPreview, canRun: _ready);
+  late final actPrint = ViewAction(printWithDialog, canRun: _ready);
+  late final actDirectPrint = ViewAction(directPrint, canRun: _ready);
+
+  bool _ready() => template != null && !isBusy;
 
   /// 帳票の言語の選択肢(ja・en・選んだ帳票のラベルにある言語)。
   List<String> get languages => [
-    ...{'ja', 'en', ...?bundle?.template.labelCatalog.languages},
+    ...{'ja', 'en', ...?template?.labelCatalog.languages},
   ];
-
-  ReportResolver? get resolver {
-    final b = bundle;
-    if (b == null) return null;
-    return ReportResolver(
-      template: b.template,
-      data: b.data,
-      language: language,
-      now: _now,
-    );
-  }
-
-  /// 日付の変数(`{today}`)の基準。テストで固定できる。
-  DateTime? _now;
-  set now(DateTime? value) => _now = value;
 
   int get pageCount => resolver?.pageCount ?? 1;
 
@@ -73,7 +117,9 @@ class ReportPrintViewModel extends ViewModel {
     final id = list.any((r) => r.id == keep) ? keep : list.firstOrNull?.id;
     if (id == null) {
       selectedId = null;
-      bundle = null;
+      template = null;
+      _base = null;
+      _invalidate();
       notifyListeners();
       return;
     }
@@ -81,18 +127,56 @@ class ReportPrintViewModel extends ViewModel {
   }
 
   Future<void> select(String id) async {
-    final loaded = await runBusy(() => source.load(id));
+    final loaded = await runBusy(() async {
+      final bundle = await source.load(id);
+      final resolver = await ReportResolver.fromInput(
+        bundle.template,
+        bundle.input,
+        language: language,
+        startPage: startPage,
+      );
+      return (bundle, resolver);
+    });
     if (loaded == null) return _fail(ReportNotice.loadFailed);
     selectedId = id;
-    bundle = loaded;
+    template = loaded.$1.template;
+    _base = loaded.$2;
     page = 1;
+    previewPdf = null;
+    _invalidate();
     notice = null;
-    actExport.refresh();
+    noticeDetail = '';
+    if (loaded.$2.badLines.isNotEmpty) {
+      notice = ReportNotice.badRows;
+      noticeDetail = '${loaded.$2.badLines.length}';
+    }
+    _refreshActions();
     notifyListeners();
+  }
+
+  void _invalidate() {
+    _resolved = null;
+    _pdf = null;
+  }
+
+  void _refreshActions() {
+    for (final a in [actExport, actPreview, actPrint, actDirectPrint]) {
+      a.refresh();
+    }
   }
 
   void setLanguage(String code) {
     language = code;
+    _invalidate();
+    previewPdf = null;
+    notifyListeners();
+  }
+
+  /// 開始のページ番号を変える(1 以上)。
+  void setStartPage(int value) {
+    startPage = value < 1 ? 1 : value;
+    _invalidate();
+    previewPdf = null;
     notifyListeners();
   }
 
@@ -113,40 +197,116 @@ class ReportPrintViewModel extends ViewModel {
     notifyListeners();
   }
 
-  /// PDF を作って、保存先を選んで書く。
-  Future<void> exportPdf() async {
-    final b = bundle;
-    if (b == null) return;
-    try {
-      final bytes = await renderer.render(
-        b.template,
-        fonts: await loadFonts(),
-        data: b.data,
-        language: language,
-        now: _now,
-      );
-      final name = selectedId ?? 'report';
-      final path = await saver.save(fileName: '$name.pdf', bytes: bytes);
-      if (path == null) return;
-      notice = ReportNotice.exported;
-      noticeDetail = path;
-    } on Object catch (e) {
-      notice = ReportNotice.exportFailed;
-      noticeDetail = '$e';
-    }
+  /// 使えるプリンタの一覧を読み直す。
+  Future<void> refreshPrinters() async {
+    printers = await printer.listPrinters();
     notifyListeners();
   }
 
-  void _fail(ReportNotice n) {
-    notice = n;
-    noticeDetail = '${error ?? ''}';
+  /// 印刷プレビューを閉じる(用紙の表示に戻る)。
+  void closePdfPreview() {
+    previewPdf = null;
     notifyListeners();
   }
+
+  Future<Uint8List> _buildPdf() async {
+    final cached = _pdf;
+    if (cached != null) return cached;
+    final r = resolver!;
+    final result = await renderer.renderResolved(r, fonts: await loadFonts());
+    return _pdf = result.bytes;
+  }
+
+  String get _name => selectedId ?? 'report';
+
+  /// PDF を作って、保存先を選んで書く。
+  Future<void> exportPdf() async {
+    if (template == null) return;
+    try {
+      final path = await saver.save(
+        fileName: '$_name.pdf',
+        bytes: await _buildPdf(),
+      );
+      if (path == null) return;
+      _set(ReportNotice.exported, path);
+    } on Object catch (e) {
+      _set(ReportNotice.exportFailed, '$e');
+    }
+  }
+
+  /// 印刷プレビュー(PDF のページ表示)を開く。
+  Future<void> openPdfPreview() async {
+    if (template == null) return;
+    try {
+      previewPdf = await _buildPdf();
+      notice = null;
+      notifyListeners();
+    } on Object catch (e) {
+      _set(ReportNotice.printFailed, '$e');
+    }
+  }
+
+  /// システムの印刷ダイアログを出して、印刷する(取り消しは通知なし)。
+  Future<void> printWithDialog() async {
+    if (template == null) return;
+    try {
+      final ok = await printer.printWithDialog(await _buildPdf(), name: _name);
+      if (ok) _set(ReportNotice.printed, '');
+    } on Object catch (e) {
+      _set(ReportNotice.printFailed, '$e');
+    }
+  }
+
+  /// **ダイレクト印刷**: プレビュー・ダイアログを出さずに、決まったプリンタへ送る。
+  Future<void> directPrint() async {
+    final t = template;
+    if (t == null) return;
+    try {
+      final list = await printer.listPrinters();
+      printers = list;
+      final r = printerResolver.resolve(
+        appPrinter: appPrinter,
+        reportPrinter: t.printerName,
+        printers: list,
+      );
+      if (!r.isChosen) {
+        return _set(
+          r.problem == PrinterProblem.specifiedNotFound
+              ? ReportNotice.printerNotFound
+              : ReportNotice.noPrinter,
+          r.specifiedName,
+        );
+      }
+      final sent = await printer.directPrint(
+        await _buildPdf(),
+        r.printer!,
+        name: _name,
+      );
+      lastPrinterSource = r.source;
+      _set(
+        sent ? ReportNotice.directPrinted : ReportNotice.directPrintFailed,
+        r.printer!.name,
+      );
+    } on Object catch (e) {
+      _set(ReportNotice.directPrintFailed, '$e');
+    }
+  }
+
+  void _set(ReportNotice n, String detail) {
+    notice = n;
+    noticeDetail = detail;
+    notifyListeners();
+  }
+
+  void _fail(ReportNotice n) => _set(n, '${error ?? ''}');
 
   @override
   void dispose() {
     actReload.dispose();
     actExport.dispose();
+    actPreview.dispose();
+    actPrint.dispose();
+    actDirectPrint.dispose();
     super.dispose();
   }
 }

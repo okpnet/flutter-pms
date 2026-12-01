@@ -7,6 +7,7 @@ library;
 export 'src/barcode/barcode_kind.dart';
 export 'src/barcode/barcode_layout.dart';
 export 'src/data/data_path.dart';
+export 'src/data/report_input.dart';
 export 'src/data/value_format.dart';
 export 'src/model/paper.dart';
 export 'src/model/report_element.dart';

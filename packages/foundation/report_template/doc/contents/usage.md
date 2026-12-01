@@ -23,6 +23,8 @@
 
 バーコード: `{"kind":"barcode","barcodeType":"qrCode","text":"{order.symbol}","maxLength":30,"moduleWidthMm":0.4,"barcodeFit":false,"showText":true,"x":15,"y":20}`。`barcodeType` は `code128`・`code39`・`ean13`・`ean8`・`upcA`・`itf`・`qrCode`・`dataMatrix`。`barcodeFit` が偽なら、`maxLength` と `moduleWidthMm` で大きさが決まる(`BarcodeLayout.naturalSize(element)` が、箱の幅・高さを返す)。真なら、`w` × `h` の箱に合わせて拡縮する。
 
+データの渡し方(共通値・明細のストリーム)・ページ番号・部の構成・印刷までの流れは、[data_flow.md](data_flow.md)。
+
 ## PDF にする
 
 ```dart

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:localized_values/localized_values.dart';
 import 'package:report_template/report_template.dart';
 
@@ -11,12 +13,12 @@ class ReportSummary {
   final LocalizedValues name;
 }
 
-/// 帳票の定義と、差し込むデータ。
+/// 帳票の定義と、差し込むデータ([ReportInput]。共通値 + 明細。明細はテキストのストリームでもよい)。
 class ReportBundle {
-  const ReportBundle({required this.template, required this.data});
+  const ReportBundle({required this.template, required this.input});
 
   final ReportTemplate template;
-  final Map<String, Object?> data;
+  final ReportInput input;
 }
 
 /// 帳票の取得元(定義とデータ)。画面は取得元を知らない(アプリが Provider で差し込む)。
@@ -37,11 +39,22 @@ class BundledReportSource implements IReportSource {
   static const invoiceId = 'sample_invoice';
   static const barcodeId = 'sample_barcode';
 
+  /// 明細 5,000 行を、JSON Lines のストリームで差す見本(大容量の流し込みの確認用)。
+  static const largeId = 'sample_invoice_large';
+  static const largeRows = 5000;
+
   @override
   Future<List<ReportSummary>> list() async => [
     ReportSummary(
       id: invoiceId,
       name: LocalizedValues({'ja': '請求書(見本)', 'en': 'Invoice (sample)'}),
+    ),
+    ReportSummary(
+      id: largeId,
+      name: LocalizedValues({
+        'ja': '請求書(明細 5,000 行・ストリーム)',
+        'en': 'Invoice (5,000 rows, streamed)',
+      }),
     ),
     ReportSummary(
       id: barcodeId,
@@ -54,12 +67,32 @@ class BundledReportSource implements IReportSource {
     switch (id) {
       case invoiceId:
         final t = sampleInvoiceTemplate();
-        return ReportBundle(template: t, data: t.sampleData);
+        return ReportBundle(template: t, input: ReportInput(common: t.sampleData));
+      case largeId:
+        final t = sampleInvoiceTemplate();
+        return ReportBundle(
+          template: t,
+          input: ReportInput(common: t.sampleData, jsonLines: _largeRows()),
+        );
       case barcodeId:
         final t = _barcodeSheet();
-        return ReportBundle(template: t, data: t.sampleData);
+        return ReportBundle(template: t, input: ReportInput(common: t.sampleData));
     }
     throw StateError('帳票が見つかりません: $id');
+  }
+
+  /// 明細を 1 行ずつ作る(メモリに全部は持たない)。
+  static Stream<String> _largeRows() async* {
+    for (var i = 1; i <= largeRows; i++) {
+      final row = {
+        'name': '部品 $i',
+        'quantity': i % 20 + 1,
+        'price': 1000 + i % 50 * 10,
+        'amount': (i % 20 + 1) * (1000 + i % 50 * 10),
+      };
+      yield '${jsonEncode(row)}\n';
+      if (i % 500 == 0) await Future<void>.delayed(Duration.zero);
+    }
   }
 
   /// バーコードの体系(コード + シンボル)の見本。1 次元は最大文字数で固定、QR は箱に合わせて拡縮。

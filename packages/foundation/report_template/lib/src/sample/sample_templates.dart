@@ -8,9 +8,12 @@ import '../model/report_template.dart';
 ReportTemplate sampleInvoiceTemplate() => ReportTemplate(
   name: 'sample_invoice',
   page: const PageSetup(),
+  headerHeightMm: 40,
+  footerHeightMm: 30,
   elements: const [
     ReportElement(
       id: 'e1',
+      section: ReportSection.header,
       kind: ElementKind.label,
       labelKey: 'invoice.title',
       x: 60,
@@ -23,6 +26,7 @@ ReportTemplate sampleInvoiceTemplate() => ReportTemplate(
     ),
     ReportElement(
       id: 'e2',
+      section: ReportSection.header,
       kind: ElementKind.label,
       labelKey: 'invoice.customer',
       x: 12,
@@ -33,6 +37,7 @@ ReportTemplate sampleInvoiceTemplate() => ReportTemplate(
     ),
     ReportElement(
       id: 'e3',
+      section: ReportSection.header,
       kind: ElementKind.field,
       binding: 'customer.name',
       x: 36,
@@ -43,6 +48,7 @@ ReportTemplate sampleInvoiceTemplate() => ReportTemplate(
     ),
     ReportElement(
       id: 'e4',
+      section: ReportSection.header,
       kind: ElementKind.label,
       labelKey: 'invoice.issued',
       x: 130,
@@ -53,6 +59,7 @@ ReportTemplate sampleInvoiceTemplate() => ReportTemplate(
     ),
     ReportElement(
       id: 'e5',
+      section: ReportSection.header,
       kind: ElementKind.field,
       binding: 'issuedAt',
       format: 'date:yyyy/MM/dd',
@@ -67,9 +74,9 @@ ReportTemplate sampleInvoiceTemplate() => ReportTemplate(
       kind: ElementKind.table,
       rowsBinding: 'items',
       x: 12,
-      y: 48,
+      y: 52,
       w: 186,
-      h: 120,
+      h: 190,
       rowHeight: 8,
       columns: [
         TableColumn(labelKey: 'invoice.item', field: 'name', widthMm: 96),
@@ -98,10 +105,11 @@ ReportTemplate sampleInvoiceTemplate() => ReportTemplate(
     ),
     ReportElement(
       id: 'e7',
+      section: ReportSection.footer,
       kind: ElementKind.label,
       labelKey: 'invoice.total',
       x: 130,
-      y: 250,
+      y: 259,
       w: 30,
       h: 9,
       bold: true,
@@ -110,11 +118,12 @@ ReportTemplate sampleInvoiceTemplate() => ReportTemplate(
     ),
     ReportElement(
       id: 'e8',
+      section: ReportSection.footer,
       kind: ElementKind.field,
       binding: 'total',
       format: 'number:0',
       x: 160,
-      y: 250,
+      y: 259,
       w: 38,
       h: 9,
       bold: true,
@@ -123,6 +132,7 @@ ReportTemplate sampleInvoiceTemplate() => ReportTemplate(
     ),
     ReportElement(
       id: 'e9',
+      section: ReportSection.footer,
       kind: ElementKind.text,
       text: '{page} / {pages}',
       x: 90,

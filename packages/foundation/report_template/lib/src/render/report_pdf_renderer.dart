@@ -5,6 +5,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import '../barcode/barcode_layout.dart';
+import '../data/report_input.dart';
 import '../model/report_element.dart';
 import '../model/report_template.dart';
 import 'report_resolver.dart';
@@ -18,6 +19,21 @@ class ReportFonts {
   final Uint8List bold;
 }
 
+/// [ReportPdfRenderer.renderResult] の結果。
+class ReportRenderResult {
+  const ReportRenderResult({
+    required this.bytes,
+    required this.pageCount,
+    this.badLines = const [],
+  });
+
+  final Uint8List bytes;
+  final int pageCount;
+
+  /// 読めなかった明細の行番号(1 始まり。読み飛ばした)。
+  final List<int> badLines;
+}
+
 /// 帳票の定義とデータから、PDF(全ページ)を作る。画面を持たない(Flutter に依存しない)。
 ///
 /// 要素の位置は mm で、用紙の左上が原点。全ページに全要素を描き、表だけが行を分けて次のページへ送る。
@@ -27,21 +43,56 @@ class ReportPdfRenderer {
 
   static const _mm = PdfPageFormat.mm;
 
+  /// PDF を作る。データは、小さいとき [data](共通値の JSON)、大容量の明細は [input](テキストのストリーム)で渡す。
+  /// [startPage] は、開始のページ番号(ページ番号の指定はこれだけ)。
   Future<Uint8List> render(
     ReportTemplate template, {
     required ReportFonts fonts,
     Map<String, Object?> data = const {},
+    ReportInput? input,
     String language = 'ja',
     LabelCatalog? injectedLabels,
     DateTime? now,
-  }) {
-    final resolver = ReportResolver(
-      template: template,
-      data: data,
+    int startPage = 1,
+  }) async => (await renderResult(
+    template,
+    fonts: fonts,
+    data: data,
+    input: input,
+    language: language,
+    injectedLabels: injectedLabels,
+    now: now,
+    startPage: startPage,
+  )).bytes;
+
+  /// [render] と同じで、ページ数・読めなかった明細の行も返す。
+  Future<ReportRenderResult> renderResult(
+    ReportTemplate template, {
+    required ReportFonts fonts,
+    Map<String, Object?> data = const {},
+    ReportInput? input,
+    String language = 'ja',
+    LabelCatalog? injectedLabels,
+    DateTime? now,
+    int startPage = 1,
+  }) async {
+    final resolver = await ReportResolver.fromInput(
+      template,
+      input ?? ReportInput(common: data),
       language: language,
       injectedLabels: injectedLabels,
       now: now,
+      startPage: startPage,
     );
+    return renderResolved(resolver, fonts: fonts);
+  }
+
+  /// 決めてある内容([ReportResolver])から PDF を作る(読んだ明細を使い回して、言語・開始番号だけ変えて作り直せる)。
+  Future<ReportRenderResult> renderResolved(
+    ReportResolver resolver, {
+    required ReportFonts fonts,
+  }) async {
+    final template = resolver.template;
     final doc = pw.Document(
       title: template.name,
       theme: pw.ThemeData.withFont(
@@ -53,7 +104,8 @@ class ReportPdfRenderer {
       template.page.widthMm * _mm,
       template.page.heightMm * _mm,
     );
-    for (var page = 1; page <= resolver.pageCount; page++) {
+    final pages = resolver.pageCount;
+    for (var page = 1; page <= pages; page++) {
       doc.addPage(
         pw.Page(
           pageFormat: format,
@@ -63,14 +115,19 @@ class ReportPdfRenderer {
             height: format.height,
             child: pw.Stack(
               children: [
-                for (final e in template.elements) _element(e, resolver, page),
+                for (final e in resolver.placedElements(page))
+                  _element(e, resolver, page),
               ],
             ),
           ),
         ),
       );
     }
-    return doc.save();
+    return ReportRenderResult(
+      bytes: await doc.save(),
+      pageCount: pages,
+      badLines: resolver.badLines,
+    );
   }
 
   pw.Widget _element(ReportElement e, ReportResolver r, int page) {

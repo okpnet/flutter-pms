@@ -36,6 +36,15 @@ enum ReportProblemKind {
   /// 色の書式が `#RRGGBB` でない。
   badColor,
 
+  /// 要素が、属する部の帯(ヘッダー部・データ部・フッター部)からはみ出している。
+  outOfBand,
+
+  /// 表が、ヘッダー部・フッター部にある(表はデータ部だけ)。
+  tableNotInBody,
+
+  /// ヘッダー部とフッター部の高さの合計が、データ部を残さない([ReportProblem.elementId] は空)。
+  bandsTooTall,
+
   /// バーコードのデータが空。
   barcodeEmpty,
 
@@ -76,6 +85,9 @@ class ReportValidator {
     final seen = <String>{};
     final labels = t.labelCatalog;
     final m = t.page.marginMm;
+    if (t.dataBottomMm - t.dataTopMm < 10) {
+      out.add(const ReportProblem(ReportProblemKind.bandsTooTall));
+    }
     for (final e in t.elements) {
       if (!seen.add(e.id)) out.add(ReportProblem(ReportProblemKind.duplicateId, elementId: e.id));
       if (e.w <= 0 || e.h <= 0) {
@@ -83,6 +95,17 @@ class ReportValidator {
       }
       if (e.x < m || e.y < m || e.x + e.w > t.page.widthMm - m || e.y + e.h > t.page.heightMm - m) {
         out.add(ReportProblem(ReportProblemKind.outOfPrintArea, elementId: e.id));
+      }
+      final (bandTop, bandBottom) = switch (e.section) {
+        ReportSection.header => (m, t.headerBottomMm),
+        ReportSection.footer => (t.footerTopMm, t.page.heightMm - m),
+        ReportSection.body => (t.dataTopMm, t.dataBottomMm),
+      };
+      if (e.y < bandTop - 1e-6 || e.y + e.h > bandBottom + 1e-6) {
+        out.add(ReportProblem(ReportProblemKind.outOfBand, elementId: e.id));
+      }
+      if (e.kind == ElementKind.table && e.section != ReportSection.body) {
+        out.add(ReportProblem(ReportProblemKind.tableNotInBody, elementId: e.id));
       }
       for (final c in [e.color, if (e.fill.isNotEmpty) e.fill]) {
         if (!_color.hasMatch(c)) {

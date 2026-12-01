@@ -20,7 +20,7 @@ settings_keeper: ローカル設定の保存と復元(Memento)。保存の手段
 
 ### 2.1 利用元(このライブラリを使うもの)
 
-`pms_app`(アプリ)、`feature_shared`(パッケージ)、`page_mediator_extension`(パッケージ)、`page_mediator_extension/example`(example)、`app_core`(パッケージ)、`app_core/example`(example)、`dashboard_container`(パッケージ)、`dashboard_container/example`(example)
+`pms_app`(アプリ)、`feature_shared`(パッケージ)、`page_mediator_extension`(パッケージ)、`page_mediator_extension/example`(example)、`app_core`(パッケージ)、`app_core/example`(example)、`dashboard_container`(パッケージ)、`dashboard_container/example`(example)、`report`(パッケージ)
 
 ### 2.2 依存先(ワークスペース内)
 
