@@ -542,7 +542,7 @@ abstract class EntityFeatureModule implements FeatureModule, MenuContributor {
     return OutlinedButton.icon(
       key: const ValueKey('entityReport'),
       icon: const Icon(Icons.description_outlined, size: 18),
-      label: Text(ja ? '帳票' : 'Report'),
+      label: Text(ja ? 'プレビュー' : 'Preview'),
       onPressed: () async {
         final request = _reportRequest(ref, key, filter);
         if (request == null) return;
