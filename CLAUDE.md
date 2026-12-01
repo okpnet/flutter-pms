@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Dart pub workspace + melos のモノレポ(Flutter, Windows デスクトップ向け)。ルートの [pubspec.yaml](pubspec.yaml) が workspace 定義と melos 設定を兼ね、`pubspec.lock` はルートに1つだけ。セットアップ手順の詳細は [WORKSPACE.md](WORKSPACE.md)。
 
-workspace 対象は `apps/*` と `packages/*/*`(フォルダを置けば自動で対象。ルート pubspec の編集は不要)。`tools/`(database, docker, condition_pipeline, uml)は対象外。
+workspace 対象は `apps/*` と `packages/*/*`(フォルダを置けば自動で対象。ルート pubspec の編集は不要)。`tools/`(database, docker, uml)は対象外。
 
 ## コマンド
 

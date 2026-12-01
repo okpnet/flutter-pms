@@ -12,7 +12,7 @@ workspace:
   - apps/*
   - packages/*/*
   # ↑ packages/model_providers/*(機能単位の GraphQL モデル)もこれに含まれる
-  # tools/ のうち workspace に入れるのは GraphQL 生成ツールだけ(condition_pipeline 等は対象外)
+  # tools/ のうち workspace に入れるのは GraphQL 生成ツールだけ(他の tools は対象外)
   - tools/gql_schema_pruner
   - tools/gql_yaml2graphql
   # ↑ ワイルドカードが使えない SDK の場合は、次のように1つずつ列挙する:

@@ -15,7 +15,7 @@ flutter-pms/
 │   ├─ infra/                 ← pms_graphql, logger_provider
 │   ├─ model_providers/       ← 機能単位の GraphQL モデル(sales_model, resource_model, ...)
 │   └─ foundation/            ← query_builder, data_strategist, undo_redo
-└─ tools/                     ← Flutter 以外(database, docker, condition_pipeline, uml)
+└─ tools/                     ← Flutter 以外(database, docker, uml)
 ```
 
 workspace の対象は `apps/*` と `packages/*/*`。フォルダを置けば自動で対象になる
