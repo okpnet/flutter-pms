@@ -9,7 +9,7 @@ menu:
   group_work_record: "作業実績"
 entity:
   costunit:
-    title: "標準原価の一覧"
+    title: "標準原価照会"
     fields:
       f_item: "品目"
       f_purchase_cost: "購入品の単価"
@@ -20,7 +20,7 @@ entity:
       f_has_components: "子部品有"
       f_rate_missing: "レートなし(購入単価を 0 で計算)"
   costvaluation:
-    title: "在庫評価額の一覧"
+    title: "在庫評価額照会"
     fields:
       f_item: "品目"
       f_quantity: "現在庫の数量"
@@ -28,7 +28,7 @@ entity:
       f_external_quantity: "社外の所有物の数量"
       f_amount: "在庫評価額"
   costlot:
-    title: "ロットの評価額"
+    title: "ロットの評価額照会"
     fields:
       f_symbol: "シンボル"
       f_item: "品目"
@@ -41,7 +41,7 @@ entity:
       f_unit_value: "ロットの単価"
       f_amount: "評価額"
   costwork:
-    title: "実績の原価"
+    title: "実績の原価照会"
     fields:
       f_symbol: "シンボル"
       f_item: "作った品目"

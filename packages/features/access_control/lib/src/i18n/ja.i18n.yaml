@@ -58,7 +58,7 @@ entity:
       f_write: "書き込み"
       f_remarks: "備考"
   effectiveaccesspath:
-    title: "担当者の実効アクセスパス"
+    title: "担当者の実効アクセスパス照会"
     fields:
       f_staff: "担当者"
       f_access_path: "アクセスパス"

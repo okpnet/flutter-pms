@@ -214,8 +214,8 @@ class AccessControlStrings$entity$effectiveaccesspath$ja {
 
 	// Translations
 
-	/// ja: '担当者の実効アクセスパス'
-	String get title => '担当者の実効アクセスパス';
+	/// ja: '担当者の実効アクセスパス照会'
+	String get title => '担当者の実効アクセスパス照会';
 
 	late final AccessControlStrings$entity$effectiveaccesspath$fields$ja fields = AccessControlStrings$entity$effectiveaccesspath$fields$ja.internal(_root);
 }
@@ -361,7 +361,7 @@ extension on AccessControlStrings {
 			'entity.staffaccesspermission.fields.f_access_path' => 'アクセスパス',
 			'entity.staffaccesspermission.fields.f_write' => '書き込み',
 			'entity.staffaccesspermission.fields.f_remarks' => '備考',
-			'entity.effectiveaccesspath.title' => '担当者の実効アクセスパス',
+			'entity.effectiveaccesspath.title' => '担当者の実効アクセスパス照会',
 			'entity.effectiveaccesspath.fields.f_staff' => '担当者',
 			'entity.effectiveaccesspath.fields.f_access_path' => 'アクセスパス',
 			'entity.effectiveaccesspath.fields.f_can_write' => '書き込み可',

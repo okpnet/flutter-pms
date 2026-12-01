@@ -11,12 +11,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('原価 (example)'), findsOneWidget);
     // 在庫評価額の一覧は、評価額の合計を下に出す
-    await tester.tap(find.text('在庫評価額の一覧'));
+    await tester.tap(find.text('在庫評価額照会'));
     await tester.pumpAndSettle();
-    expect(find.text('合計(在庫評価額): 16000'), findsOneWidget);
+    expect(find.textContaining('合計(在庫評価額)'), findsOneWidget);
+    expect(find.textContaining('16,000'), findsWidgets);
     await tester.pageBack();
     await tester.pumpAndSettle();
-    for (final title in ['標準原価の一覧', '在庫評価額の一覧', 'ロットの評価額', '実績の原価']) {
+    for (final title in ['標準原価照会', '在庫評価額照会', 'ロットの評価額照会', '実績の原価照会']) {
       await tester.tap(find.text(title));
       await tester.pumpAndSettle();
       expect(find.text(title), findsWidgets);

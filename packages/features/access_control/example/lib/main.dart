@@ -24,7 +24,7 @@ class ExampleApp extends StatelessWidget {
   Widget build(BuildContext context) => FeatureHost(
     title: 'アクセス管理 (example)',
     modules: const [AccessControlModule(), OrganizationModule()],
-    entries: const [FeatureHostEntry('アクセスパス', EntityListDestination('accesspath')), FeatureHostEntry('部署のアクセスパス', EntityListDestination('deptaccesspath')), FeatureHostEntry('担当者のアクセスパス許可', EntityListDestination('staffaccesspermission')), FeatureHostEntry('担当者の実効アクセスパス', EntityListDestination('effectiveaccesspath'))],
+    entries: const [FeatureHostEntry('アクセスパス', EntityListDestination('accesspath')), FeatureHostEntry('部署のアクセスパス', EntityListDestination('deptaccesspath')), FeatureHostEntry('担当者のアクセスパス許可', EntityListDestination('staffaccesspermission')), FeatureHostEntry('担当者の実効アクセスパス照会', EntityListDestination('effectiveaccesspath'))],
     logger: logger,
     // flgtable_lib / theme_lib が使うテーマ側のロガー
     overrides: [themeLoggerProvider.overrideWithValue(logger)],

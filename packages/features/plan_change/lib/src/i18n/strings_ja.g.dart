@@ -93,8 +93,8 @@ class PlanChangeStrings$entity$cancelopen$ja {
 
 	// Translations
 
-	/// ja: '未処置一覧'
-	String get title => '未処置一覧';
+	/// ja: '未処置照会'
+	String get title => '未処置照会';
 
 	late final PlanChangeStrings$entity$cancelopen$fields$ja fields = PlanChangeStrings$entity$cancelopen$fields$ja.internal(_root);
 }
@@ -671,7 +671,7 @@ extension on PlanChangeStrings {
 			'entity.planchange.fields.f_new_date' => '変更後の納期',
 			'entity.planchange.fields.f_reason' => '理由',
 			'entity.planchange.fields.f_do_remrp' => '再MRPへ',
-			'entity.cancelopen.title' => '未処置一覧',
+			'entity.cancelopen.title' => '未処置照会',
 			'entity.cancelopen.fields.f_symbol' => 'シンボル',
 			'entity.cancelopen.fields.f_is_inventory_request' => '未解除の引当予約',
 			'entity.cancelopen.fields.f_is_work_in_process' => '仕掛品',

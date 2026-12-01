@@ -49,10 +49,10 @@ void main() {
       ),
     );
     expect([for (final e in entries) (e.groupId, e.groupLabel, e.label)], [
-      ('item', '品目', '標準原価の一覧'),
-      ('work_record', '作業実績', '在庫評価額の一覧'),
-      ('work_record', '作業実績', 'ロットの評価額'),
-      ('work_record', '作業実績', '実績の原価'),
+      ('item', '品目', '標準原価照会'),
+      ('work_record', '作業実績', '在庫評価額照会'),
+      ('work_record', '作業実績', 'ロットの評価額照会'),
+      ('work_record', '作業実績', '実績の原価照会'),
     ]);
     expect([for (final e in entries) (e.destination as EntityListDestination).entityKey], ['costunit', 'costvaluation', 'costlot', 'costwork']);
   });

@@ -142,7 +142,7 @@ entity:
       f_remarks: "備考"
       f_reserve: "引当予約"
   workplan:
-    title: "生産計画明細"
+    title: "作業指示"
     fields:
       f_mstr_task_id: "工程"
       f_sequence: "工程順"
@@ -162,7 +162,7 @@ entity:
       f_trans_purchase_detail_id: "発注明細"
       f_remarks: "備考"
   mrppending:
-    title: "要判断の提案"
+    title: "要判断の提案照会"
     fields:
       f_item: "品目"
       f_is_purchase: "発注"
@@ -183,7 +183,7 @@ entity:
       f_message: "メッセージ"
       f_symbol: "シンボル"
   mrppurchase:
-    title: "発注予定"
+    title: "発注予定照会"
     fields:
       f_kind: "提案種別"
       f_supplier: "サプライヤー"
@@ -194,7 +194,7 @@ entity:
       f_late_count: "遅れ件数"
       f_pending_count: "要判断件数"
   mrpissue:
-    title: "マスタ不備"
+    title: "マスタ不備照会"
     fields:
       f_item: "品目"
       f_issue_code: "不備の種類"
@@ -202,7 +202,7 @@ entity:
       f_message: "メッセージ"
       f_ref_table: "参照先のテーブル"
   mrpcoverage:
-    title: "資材計画の充足状況"
+    title: "資材計画の充足照会"
     fields:
       f_item: "品目"
       f_plan_kind: "計画の種別"

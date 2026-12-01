@@ -108,7 +108,7 @@
       rows: [["MRP-2610", "10月分 資材計画", "2026-10-01"], ["MRP-2611", "11月分 資材計画", "2026-11-01"]] },
     { key: "opsplan", label: "生産計画", parent: { ent: "resplan", key: "resplan" }, fields: [["no", "生産計画番号"], ["item", "品目", "r", { ref: "item" }], ["qty", "計画数量", "n"], ["due", "完了期限", "d"]],
       rows: [["resplan1", "PP-2610-01", "item1", "200", "2026-11-10"], ["resplan1", "PP-2610-02", "item2", "400", "2026-11-05"]] },
-    { key: "workplan", label: "生産計画明細", parent: { ent: "opsplan", key: "plan" }, fields: [["task", "工程", "r", { ref: "task" }], ["start", "開始日", "d"], ["end", "終了日", "d"], ["staff", "担当", "r", { ref: EMP }]],
+    { key: "workplan", label: "作業指示", parent: { ent: "opsplan", key: "plan" }, fields: [["task", "工程", "r", { ref: "task" }], ["start", "開始日", "d"], ["end", "終了日", "d"], ["staff", "担当", "r", { ref: EMP }]],
       rows: [["opsplan1", "task2", "2026-10-21", "2026-10-25", "E-0101"], ["opsplan1", "task4", "2026-10-26", "2026-10-30", "E-0145"]] },
     { key: "prodrez", label: "生産引当予約", fields: [["no", "予約番号"], ["item", "品目", "r", { ref: "item" }], ["qty", "数量", "n"], ["order", "受注", "r", { ref: "order" }]],
       rows: [["PR-2610-01", "item1", "200", "order1"]] },

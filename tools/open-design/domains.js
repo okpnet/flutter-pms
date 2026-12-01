@@ -67,16 +67,16 @@
   if (itemScreen) itemScreen.tabs.push(["taskcost", "作業単価", "itemtaskcost"]);
 
   // 品目の在庫(読み取り専用)
-  view("itemonhand", "品目の在庫", [
+  view("itemonhand", "品目の在庫照会", [
     ["item", "品目", "r", { ref: "item" }],
     ["on_hand_quantity", "現在庫", "n"],
     ["visiter_count", "ビジター数", "n"],
   ], [["item1", "120", "3"], ["item2", "40", "1"], ["item3", "0", "0"]]);
-  screen("itemonhand", "品目の在庫", "box", "item");
+  screen("itemonhand", "品目の在庫照会", "box", "item");
 
   // 資材所要計算の結果(読み取り専用)
   // v_mrp_suggestion(計算済み = run_open・未判断 = undecided)。提案の種類(kind)の文字列は持たず、対象・動きを boolean の列(チェック)で出す
-  view("mrppending", "要判断の提案", [
+  view("mrppending", "要判断の提案照会", [
     ["item", "品目", "r", { ref: "item" }],
     ["is_purchase", "発注", "b"],
     ["is_production", "生産", "b"],
@@ -99,7 +99,7 @@
     ["item1", "1", "", "", "", "", "", "1", "", "", "", "100", "2026-11-10", "2026-10-30", "2026-11-12", "1", "納期が必要日に間に合いません", "PS-0001"],
     ["item2", "", "1", "", "", "", "", "1", "", "", "", "20", "2026-11-15", "2026-11-01", "2026-11-14", "", "", "PS-0002"],
   ]);
-  view("mrppurchase", "発注予定", [
+  view("mrppurchase", "発注予定照会", [
     ["kind", "提案種別", "t"],
     ["supplier", "サプライヤー", "r", { ref: "supplier" }],
     ["release_date", "発注日", "d"],
@@ -109,14 +109,14 @@
     ["late_count", "遅れ件数", "n"],
     ["pending_count", "要判断件数", "n"],
   ], [["PURCHASE_NEW", "supplier1", "2026-10-30", "2026-11-12", "3", "125000", "1", "2"]]);
-  view("mrpissue", "マスタ不備", [
+  view("mrpissue", "マスタ不備照会", [
     ["item", "品目", "r", { ref: "item" }],
     ["issue_code", "不備の種類", "t"],
     ["severity", "重大度", "t"],
     ["message", "メッセージ", "t"],
     ["ref_table", "参照先のテーブル", "t"],
   ], [["item3", "NO_SUPPLIER", "ERROR", "仕入先が登録されていません", "mstr_item_supplier"]]);
-  view("mrpcoverage", "資材計画の充足状況", [
+  view("mrpcoverage", "資材計画の充足照会", [
     ["item", "品目", "r", { ref: "item" }],
     ["plan_kind", "計画の種別", "t"],
     ["deadline", "期限", "d"],
@@ -132,17 +132,17 @@
   });
 
   // MRP のビジター品目(読み取り専用)
-  view("mrpvisiter", "ビジター品目", [
+  view("mrpvisiter", "ビジター品目照会", [
     ["item", "品目", "r", { ref: "item" }],
     ["item_count", "品目数", "n"],
     ["finished", "完了", "b"],
     ["quantity", "数量", "n"],
   ], [["item1", "2", "", "30"]]);
-  screen("mrpvisiter", "ビジター品目", "wrench", "result");
+  screen("mrpvisiter", "ビジター品目照会", "wrench", "result");
 
   // 在庫状況(#/stock)。場所 × コンテナ × 品目の在庫を見る読み取り専用の台帳。出庫可能数 = 在庫数 − 安全在庫 − 引当予約済(0未満にはならない)。
   // 行の「引当予約」ボタンで、その在庫を引当元にした引当予約(stockrez)の登録を開く。
-  view("stockstatus", "在庫状況", [
+  view("stockstatus", "在庫状況照会", [
     ["location", "場所", "r", { ref: "@locations:id:name" }],
     ["container", "コンテナ", "r", { ref: "container" }],
     ["item", "品目", "r", { ref: "item" }],
@@ -151,7 +151,7 @@
     ["avail", "出庫可能数", "n"],
     ["reserved", "引当予約済", "n"],
   ], [["l5", "container1", "item1", "120", "40", "30", "50"], ["l5", "container1", "item2", "30", "20", "10", "0"]]);
-  screen("stockstatus", "在庫状況", "box", "result");
+  screen("stockstatus", "在庫状況照会", "box", "result");
   D.entities.find((x) => x.key === "stockstatus").action = { label: "引当予約", param: "stock" };
 })();
 
@@ -334,7 +334,7 @@
     ["2026-11-10", "CH-0001", "1", "", "", "", "", "", "item1", "7d1b0000-0000-4000-8000-000000000001", "", "", "", "", "", "", "", "", "", "", "", "", "1", "", "", "", "", "1", "1", "5", "", "", "", "", "顧客の都合でキャンセル"],
     ["2026-11-10", "CH-0002", "", "", "1", "", "", "", "item1", "", "", "", "", "", "", "", "1", "", "", "", "", "", "1", "", "", "", "", "", "", "", "", "", "", "", ""],
   ]);
-  view("cancelopen", "未処置一覧", [
+  view("cancelopen", "未処置照会", [
     ["symbol", "シンボル", "t", { req: false }],
     // 種類(ちょうど 1 つ)
     ["is_inventory_request", "未解除の引当予約", "b"],

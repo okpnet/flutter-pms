@@ -91,8 +91,8 @@ class CostStrings$entity$costunit$ja {
 
 	// Translations
 
-	/// ja: '標準原価の一覧'
-	String get title => '標準原価の一覧';
+	/// ja: '標準原価照会'
+	String get title => '標準原価照会';
 
 	late final CostStrings$entity$costunit$fields$ja fields = CostStrings$entity$costunit$fields$ja.internal(_root);
 }
@@ -105,8 +105,8 @@ class CostStrings$entity$costvaluation$ja {
 
 	// Translations
 
-	/// ja: '在庫評価額の一覧'
-	String get title => '在庫評価額の一覧';
+	/// ja: '在庫評価額照会'
+	String get title => '在庫評価額照会';
 
 	late final CostStrings$entity$costvaluation$fields$ja fields = CostStrings$entity$costvaluation$fields$ja.internal(_root);
 }
@@ -119,8 +119,8 @@ class CostStrings$entity$costlot$ja {
 
 	// Translations
 
-	/// ja: 'ロットの評価額'
-	String get title => 'ロットの評価額';
+	/// ja: 'ロットの評価額照会'
+	String get title => 'ロットの評価額照会';
 
 	late final CostStrings$entity$costlot$fields$ja fields = CostStrings$entity$costlot$fields$ja.internal(_root);
 }
@@ -133,8 +133,8 @@ class CostStrings$entity$costwork$ja {
 
 	// Translations
 
-	/// ja: '実績の原価'
-	String get title => '実績の原価';
+	/// ja: '実績の原価照会'
+	String get title => '実績の原価照会';
 
 	late final CostStrings$entity$costwork$fields$ja fields = CostStrings$entity$costwork$fields$ja.internal(_root);
 }
@@ -286,7 +286,7 @@ extension on CostStrings {
 			'menu.group' => '原価',
 			'menu.group_item' => '品目',
 			'menu.group_work_record' => '作業実績',
-			'entity.costunit.title' => '標準原価の一覧',
+			'entity.costunit.title' => '標準原価照会',
 			'entity.costunit.fields.f_item' => '品目',
 			'entity.costunit.fields.f_purchase_cost' => '購入品の単価',
 			'entity.costunit.fields.f_production_cost' => '生産コスト',
@@ -295,13 +295,13 @@ extension on CostStrings {
 			'entity.costunit.fields.f_has_supplier' => '仕入先有',
 			'entity.costunit.fields.f_has_components' => '子部品有',
 			'entity.costunit.fields.f_rate_missing' => 'レートなし(購入単価を 0 で計算)',
-			'entity.costvaluation.title' => '在庫評価額の一覧',
+			'entity.costvaluation.title' => '在庫評価額照会',
 			'entity.costvaluation.fields.f_item' => '品目',
 			'entity.costvaluation.fields.f_quantity' => '現在庫の数量',
 			'entity.costvaluation.fields.f_evaluated_quantity' => '評価の対象の数量',
 			'entity.costvaluation.fields.f_external_quantity' => '社外の所有物の数量',
 			'entity.costvaluation.fields.f_amount' => '在庫評価額',
-			'entity.costlot.title' => 'ロットの評価額',
+			'entity.costlot.title' => 'ロットの評価額照会',
 			'entity.costlot.fields.f_symbol' => 'シンボル',
 			'entity.costlot.fields.f_item' => '品目',
 			'entity.costlot.fields.f_quantity' => '数量',
@@ -312,7 +312,7 @@ extension on CostStrings {
 			'entity.costlot.fields.f_unit_cost' => '品目の標準原価',
 			'entity.costlot.fields.f_unit_value' => 'ロットの単価',
 			'entity.costlot.fields.f_amount' => '評価額',
-			'entity.costwork.title' => '実績の原価',
+			'entity.costwork.title' => '実績の原価照会',
 			'entity.costwork.fields.f_symbol' => 'シンボル',
 			'entity.costwork.fields.f_item' => '作った品目',
 			'entity.costwork.fields.f_quantity' => '作業実績の数量',

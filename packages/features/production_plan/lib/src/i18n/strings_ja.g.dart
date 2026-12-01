@@ -541,8 +541,8 @@ class ProductionPlanStrings$entity$workplan$ja {
 
 	// Translations
 
-	/// ja: '生産計画明細'
-	String get title => '生産計画明細';
+	/// ja: '作業指示'
+	String get title => '作業指示';
 
 	late final ProductionPlanStrings$entity$workplan$fields$ja fields = ProductionPlanStrings$entity$workplan$fields$ja.internal(_root);
 }
@@ -583,8 +583,8 @@ class ProductionPlanStrings$entity$mrppending$ja {
 
 	// Translations
 
-	/// ja: '要判断の提案'
-	String get title => '要判断の提案';
+	/// ja: '要判断の提案照会'
+	String get title => '要判断の提案照会';
 
 	late final ProductionPlanStrings$entity$mrppending$fields$ja fields = ProductionPlanStrings$entity$mrppending$fields$ja.internal(_root);
 }
@@ -597,8 +597,8 @@ class ProductionPlanStrings$entity$mrppurchase$ja {
 
 	// Translations
 
-	/// ja: '発注予定'
-	String get title => '発注予定';
+	/// ja: '発注予定照会'
+	String get title => '発注予定照会';
 
 	late final ProductionPlanStrings$entity$mrppurchase$fields$ja fields = ProductionPlanStrings$entity$mrppurchase$fields$ja.internal(_root);
 }
@@ -611,8 +611,8 @@ class ProductionPlanStrings$entity$mrpissue$ja {
 
 	// Translations
 
-	/// ja: 'マスタ不備'
-	String get title => 'マスタ不備';
+	/// ja: 'マスタ不備照会'
+	String get title => 'マスタ不備照会';
 
 	late final ProductionPlanStrings$entity$mrpissue$fields$ja fields = ProductionPlanStrings$entity$mrpissue$fields$ja.internal(_root);
 }
@@ -625,8 +625,8 @@ class ProductionPlanStrings$entity$mrpcoverage$ja {
 
 	// Translations
 
-	/// ja: '資材計画の充足状況'
-	String get title => '資材計画の充足状況';
+	/// ja: '資材計画の充足照会'
+	String get title => '資材計画の充足照会';
 
 	late final ProductionPlanStrings$entity$mrpcoverage$fields$ja fields = ProductionPlanStrings$entity$mrpcoverage$fields$ja.internal(_root);
 }
@@ -1079,7 +1079,7 @@ extension on ProductionPlanStrings {
 			'entity.opsplan.fields.f_deadline' => '完了期限',
 			'entity.opsplan.fields.f_remarks' => '備考',
 			'entity.opsplan.fields.f_reserve' => '引当予約',
-			'entity.workplan.title' => '生産計画明細',
+			'entity.workplan.title' => '作業指示',
 			'entity.workplan.fields.f_mstr_task_id' => '工程',
 			'entity.workplan.fields.f_sequence' => '工程順',
 			'entity.workplan.fields.f_trans_purchase_detail_id' => '発注明細',
@@ -1093,7 +1093,7 @@ extension on ProductionPlanStrings {
 			'entity.purrez.title' => '購買引き当て予約',
 			'entity.purrez.fields.f_trans_purchase_detail_id' => '発注明細',
 			'entity.purrez.fields.f_remarks' => '備考',
-			'entity.mrppending.title' => '要判断の提案',
+			'entity.mrppending.title' => '要判断の提案照会',
 			'entity.mrppending.fields.f_item' => '品目',
 			'entity.mrppending.fields.f_is_purchase' => '発注',
 			'entity.mrppending.fields.f_is_production' => '生産',
@@ -1112,7 +1112,7 @@ extension on ProductionPlanStrings {
 			'entity.mrppending.fields.f_late' => '遅れ',
 			'entity.mrppending.fields.f_message' => 'メッセージ',
 			'entity.mrppending.fields.f_symbol' => 'シンボル',
-			'entity.mrppurchase.title' => '発注予定',
+			'entity.mrppurchase.title' => '発注予定照会',
 			'entity.mrppurchase.fields.f_kind' => '提案種別',
 			'entity.mrppurchase.fields.f_supplier' => 'サプライヤー',
 			'entity.mrppurchase.fields.f_release_date' => '発注日',
@@ -1121,13 +1121,13 @@ extension on ProductionPlanStrings {
 			'entity.mrppurchase.fields.f_amount' => '金額',
 			'entity.mrppurchase.fields.f_late_count' => '遅れ件数',
 			'entity.mrppurchase.fields.f_pending_count' => '要判断件数',
-			'entity.mrpissue.title' => 'マスタ不備',
+			'entity.mrpissue.title' => 'マスタ不備照会',
 			'entity.mrpissue.fields.f_item' => '品目',
 			'entity.mrpissue.fields.f_issue_code' => '不備の種類',
 			'entity.mrpissue.fields.f_severity' => '重大度',
 			'entity.mrpissue.fields.f_message' => 'メッセージ',
 			'entity.mrpissue.fields.f_ref_table' => '参照先のテーブル',
-			'entity.mrpcoverage.title' => '資材計画の充足状況',
+			'entity.mrpcoverage.title' => '資材計画の充足照会',
 			'entity.mrpcoverage.fields.f_item' => '品目',
 			'entity.mrpcoverage.fields.f_plan_kind' => '計画の種別',
 			'entity.mrpcoverage.fields.f_deadline' => '期限',

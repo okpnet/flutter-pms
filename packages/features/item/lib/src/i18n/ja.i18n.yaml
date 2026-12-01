@@ -108,7 +108,7 @@ entity:
       f_cost: "作業単価（円）"
       f_remarks: "備考"
   itemonhand:
-    title: "品目の在庫"
+    title: "品目の在庫照会"
     fields:
       f_item: "品目"
       f_on_hand_quantity: "現在庫"

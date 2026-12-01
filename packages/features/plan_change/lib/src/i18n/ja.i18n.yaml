@@ -45,7 +45,7 @@ entity:
       f_reason: "理由"
       f_do_remrp: "再MRPへ"
   cancelopen:
-    title: "未処置一覧"
+    title: "未処置照会"
     fields:
       f_symbol: "シンボル"
       f_is_inventory_request: "未解除の引当予約"

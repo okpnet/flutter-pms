@@ -22,7 +22,7 @@ entity:
       f_remarks: "備考"
     reverse:
       optask: "工程の選択"
-      workplan: "生産計画明細"
+      workplan: "作業指示"
       taskrisk: "工程リスク"
   taskres:
     title: "工程場所"

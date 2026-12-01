@@ -24,10 +24,10 @@ class ExampleApp extends StatelessWidget {
     title: '原価 (example)',
     modules: const [CostModule(), ItemModule()],
     entries: const [
-      FeatureHostEntry('標準原価の一覧', EntityListDestination('costunit')),
-      FeatureHostEntry('在庫評価額の一覧', EntityListDestination('costvaluation')),
-      FeatureHostEntry('ロットの評価額', EntityListDestination('costlot')),
-      FeatureHostEntry('実績の原価', EntityListDestination('costwork')),
+      FeatureHostEntry('標準原価照会', EntityListDestination('costunit')),
+      FeatureHostEntry('在庫評価額照会', EntityListDestination('costvaluation')),
+      FeatureHostEntry('ロットの評価額照会', EntityListDestination('costlot')),
+      FeatureHostEntry('実績の原価照会', EntityListDestination('costwork')),
     ],
     logger: logger,
     // flgtable_lib / theme_lib が使うテーマ側のロガー

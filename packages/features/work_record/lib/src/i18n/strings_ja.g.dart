@@ -599,8 +599,8 @@ class WorkRecordStrings$entity$mrpvisiter$ja {
 
 	// Translations
 
-	/// ja: 'ビジター品目'
-	String get title => 'ビジター品目';
+	/// ja: 'ビジター品目照会'
+	String get title => 'ビジター品目照会';
 
 	late final WorkRecordStrings$entity$mrpvisiter$fields$ja fields = WorkRecordStrings$entity$mrpvisiter$fields$ja.internal(_root);
 }
@@ -613,8 +613,8 @@ class WorkRecordStrings$entity$stockstatus$ja {
 
 	// Translations
 
-	/// ja: '在庫状況'
-	String get title => '在庫状況';
+	/// ja: '在庫状況照会'
+	String get title => '在庫状況照会';
 
 	late final WorkRecordStrings$entity$stockstatus$fields$ja fields = WorkRecordStrings$entity$stockstatus$fields$ja.internal(_root);
 }
@@ -964,12 +964,12 @@ extension on WorkRecordStrings {
 			'entity.wrcert.title' => '作業成績書',
 			'entity.wrcert.fields.f_trans_certificate_id' => '成績書',
 			'entity.wrcert.fields.f_remarks' => '備考',
-			'entity.mrpvisiter.title' => 'ビジター品目',
+			'entity.mrpvisiter.title' => 'ビジター品目照会',
 			'entity.mrpvisiter.fields.f_item' => '品目',
 			'entity.mrpvisiter.fields.f_item_count' => '品目数',
 			'entity.mrpvisiter.fields.f_finished' => '完了',
 			'entity.mrpvisiter.fields.f_quantity' => '数量',
-			'entity.stockstatus.title' => '在庫状況',
+			'entity.stockstatus.title' => '在庫状況照会',
 			'entity.stockstatus.fields.f_location' => '場所',
 			'entity.stockstatus.fields.f_container' => 'コンテナ',
 			'entity.stockstatus.fields.f_item' => '品目',

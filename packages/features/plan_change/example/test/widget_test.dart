@@ -17,7 +17,7 @@ void main() {
     expect(find.text('CH-0001'), findsWidgets);
     await tester.pageBack();
     await tester.pumpAndSettle();
-    await tester.tap(find.text('未処置一覧'));
+    await tester.tap(find.text('未処置照会'));
     await tester.pumpAndSettle();
     expect(find.text('CO-0001'), findsWidgets);
   });
@@ -33,7 +33,7 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(const ExampleApp(logger: NoopLoggerProvider()));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('未処置一覧'));
+    await tester.tap(find.text('未処置照会'));
     await tester.pumpAndSettle();
     // 行ごとのボタンは出さない(上下の行と間違えて押すため)。行を選ぶまで、メニューは押せない
     expect(find.byType(TextButton), findsNothing);

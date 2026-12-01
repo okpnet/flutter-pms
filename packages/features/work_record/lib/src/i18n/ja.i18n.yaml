@@ -171,14 +171,14 @@ entity:
       f_trans_certificate_id: "成績書"
       f_remarks: "備考"
   mrpvisiter:
-    title: "ビジター品目"
+    title: "ビジター品目照会"
     fields:
       f_item: "品目"
       f_item_count: "品目数"
       f_finished: "完了"
       f_quantity: "数量"
   stockstatus:
-    title: "在庫状況"
+    title: "在庫状況照会"
     fields:
       f_location: "場所"
       f_container: "コンテナ"

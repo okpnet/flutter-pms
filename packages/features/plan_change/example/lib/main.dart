@@ -28,7 +28,7 @@ class ExampleApp extends StatelessWidget {
   Widget build(BuildContext context) => FeatureHost(
     title: '計画変更 (example)',
     modules: const [PlanChangeModule(), ProductionPlanModule(), ItemModule(), ResourceModule(), WorkRecordModule()],
-    entries: const [FeatureHostEntry('計画変更の履歴', EntityListDestination('planchange')), FeatureHostEntry('未処置一覧', EntityListDestination('cancelopen'))],
+    entries: const [FeatureHostEntry('計画変更の履歴', EntityListDestination('planchange')), FeatureHostEntry('未処置照会', EntityListDestination('cancelopen'))],
     logger: logger,
     // flgtable_lib / theme_lib が使うテーマ側のロガー
     overrides: [themeLoggerProvider.overrideWithValue(logger), mrpGatewayProvider.overrideWithValue(DemoMrpGateway())],

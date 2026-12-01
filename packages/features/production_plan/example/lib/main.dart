@@ -30,7 +30,7 @@ class ExampleApp extends StatelessWidget {
   Widget build(BuildContext context) => FeatureHost(
     title: '生産計画 (example)',
     modules: const [ProductionPlanModule(), ItemModule(), ProductionProcessModule(), PurchasingModule(), SalesModule(), SharedMasterModule(), WorkRecordModule()],
-    entries: const [FeatureHostEntry('資材所要計算', MrpDestination()), FeatureHostEntry('資材計画', EntityListDestination('resplan')), FeatureHostEntry('生産引き当て予約', EntityListDestination('prodrez')), FeatureHostEntry('購買引き当て予約', EntityListDestination('purrez')), FeatureHostEntry('要判断の提案', EntityListDestination('mrppending')), FeatureHostEntry('発注予定', EntityListDestination('mrppurchase')), FeatureHostEntry('マスタ不備', EntityListDestination('mrpissue')), FeatureHostEntry('資材計画の充足状況', EntityListDestination('mrpcoverage')), FeatureHostEntry('引当予約', EntityListDestination('stockrez'))],
+    entries: const [FeatureHostEntry('資材所要計算', MrpDestination()), FeatureHostEntry('資材計画', EntityListDestination('resplan')), FeatureHostEntry('生産引き当て予約', EntityListDestination('prodrez')), FeatureHostEntry('購買引き当て予約', EntityListDestination('purrez')), FeatureHostEntry('要判断の提案照会', EntityListDestination('mrppending')), FeatureHostEntry('発注予定照会', EntityListDestination('mrppurchase')), FeatureHostEntry('マスタ不備照会', EntityListDestination('mrpissue')), FeatureHostEntry('資材計画の充足照会', EntityListDestination('mrpcoverage')), FeatureHostEntry('引当予約', EntityListDestination('stockrez'))],
     logger: logger,
     // flgtable_lib / theme_lib が使うテーマ側のロガー
     overrides: [themeLoggerProvider.overrideWithValue(logger), mrpGatewayProvider.overrideWithValue(DemoMrpGateway())],

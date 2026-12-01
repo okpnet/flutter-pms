@@ -266,8 +266,8 @@ class ItemStrings$entity$itemonhand$ja {
 
 	// Translations
 
-	/// ja: '品目の在庫'
-	String get title => '品目の在庫';
+	/// ja: '品目の在庫照会'
+	String get title => '品目の在庫照会';
 
 	late final ItemStrings$entity$itemonhand$fields$ja fields = ItemStrings$entity$itemonhand$fields$ja.internal(_root);
 }
@@ -678,7 +678,7 @@ extension on ItemStrings {
 			'entity.itemtaskcost.fields.f_taskres' => '工程場所',
 			'entity.itemtaskcost.fields.f_cost' => '作業単価（円）',
 			'entity.itemtaskcost.fields.f_remarks' => '備考',
-			'entity.itemonhand.title' => '品目の在庫',
+			'entity.itemonhand.title' => '品目の在庫照会',
 			'entity.itemonhand.fields.f_item' => '品目',
 			'entity.itemonhand.fields.f_on_hand_quantity' => '現在庫',
 			'entity.itemonhand.fields.f_visiter_count' => 'ビジター数',
