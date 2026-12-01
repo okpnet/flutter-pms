@@ -28,8 +28,16 @@
 1.  失敗(読み込み・フォント・保存・印刷・プリンタが決まらない)は例外にせず `ReportNotice` にして、画面が固定ラベルの `notice.<名前>` で出す。ログは持たない。
 1.  アクセスパス `/report`(`apps/pms_app/doc/contents/access_paths.csv`)・機能コード `1`(画面 `1P`。`doc/page_code_list.yml`。連想できる文字が残っていないため数字)。DB のアクセスパスの登録(一般ユーザーへの許可の対象にする)は、PERO・`07_dummy` で別に行う(管理者は常に開ける)。
 
+## レポートマスタ(画面ごとの標準 + 使えるレポート)
+画面(アクセスパス)ごとに、**標準のレポート 1 件と、使えるレポート(複数)**を持つ。DB は `mstr_report`(ルートの `CLAUDE.md` の「帳票(レポートマスタ)」)。
+1.  **解決順**: 利用者が最後に選んだもの(端末の設定。画面ごと)> **DB の標準**(`is_default`)> **同梱の標準**(コードで持つ。DB に標準が無い画面)。画面から指定したレポート(`reportDestinationFor` の `reportId`)が最優先。一覧に無い・読めない(壊れた定義)ときは、次の候補 → その画面の標準にして、失敗を通知する(画面は開く)。
+1.  **取得元**: `MasterReportSource`(1 つの画面のレポート)。一覧は、標準を先頭・コード順・最後に同梱。id は `db:<mstr_report_id>`・`bundled:<id>`。窓口 `IReportMasterGateway`(`listForScreen`・`loadTemplateJson`・`setDefault`)。既定は空のメモリ上(`InMemoryReportMasterGateway`)で、本番の実装(GraphQL `v_report_for_screen` + `report_set_default`、定義のファイルは PocketBase)はアプリが `reportMasterGatewayProvider` で差し込む(**未実装。DB の再構築と、本家スキーマの取得のあと**)。
+1.  **画面から帳票を出す**(契約 `report_api.dart`): 各画面(機能)が、アクセスパスのデータの提供元 `IReportDataProvider`(画面の検索結果 → `ReportInput`。大容量はテキストのストリーム)を `reportDataProviderRegistryProvider` に登録する → 画面の操作が `reportDestinationFor(accessPath, {reportId, params})` を開く(`/report?path=…&id=…&p.キー=値`)→ 帳票の出力の画面が、その画面のレポートを引き、提供元のデータを差す。画面なしの `/report` は、組み込みの見本の一覧。
+1.  **標準にする**: 管理者だけ(`reportCanManageProvider`。`pms_app` は管理者かどうかで差し込む。DB 側もレポートマスタの更新を管理者だけに限る)。DB のレポートだけ・まだ標準でないものだけ。DB 関数 `report_set_default`(同じ画面の標準を外して付ける)。
+1.  利用者の選択(画面ごと)は、設定 `report_settings` の `selected` に保存・復元する(`reportSelectionProvider`)。
+
 ## テスト
-`flutter test`(サーバー不要): ViewModel の単体(選択・言語・書き出し・失敗・5,000 行のストリームとページ番号・印刷プレビュー・印刷・ダイレクト印刷のプリンタの優先順位・設定の保存と復元)、組み込み(遷移先・ルート・メニューの言語)、画面(一覧・プレビュー・帳票の言語・書き出し・使用言語)。`example` に、起動・遷移のテスト。`apps/pms_app_example/test/report_feature_test.dart` が、実物のアプリの枠への載り方(メニュー・ルート)を確かめる。
+`flutter test`(サーバー不要): ViewModel の単体(選択・言語・書き出し・失敗・5,000 行のストリームとページ番号・印刷プレビュー・印刷・ダイレクト印刷のプリンタの優先順位・設定の保存と復元)、組み込み(遷移先・ルート・メニューの言語)、画面(一覧・プレビュー・帳票の言語・書き出し・使用言語)。`example` に、起動・遷移のテスト。`test/report_master_test.dart`(標準の解決順・一覧・読み込み・標準の切り替え・画面の流れ・選択の記憶)。`apps/pms_app_example/test/report_feature_test.dart` が、実物のアプリの枠への載り方(メニュー・ルート)を確かめる。
 
 ## example と多言語
 1.  ビジュアルテスト用に `example`(Windows 向け)を持つ。`flutter run -d windows`(`FeatureHost`)。

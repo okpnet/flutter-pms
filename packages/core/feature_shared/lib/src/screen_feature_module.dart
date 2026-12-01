@@ -11,13 +11,20 @@ import 'menu.dart';
 
 /// [ScreenFeature](MVVM で作った機能の宣言)を開く遷移先。
 final class ScreenFeatureDestination extends PageDestination<void> {
-  const ScreenFeatureDestination(this.featureId);
+  const ScreenFeatureDestination(this.featureId, {this.query = const {}});
 
   /// [ScreenFeature.id]。
   final String featureId;
 
+  /// 画面へ渡す条件(パスの `?キー=値`)。画面は、ルートの状態から読む(例: 帳票の出力の `path`・`id`)。
+  final Map<String, String> query;
+
   @override
-  Map<String, Object?> toJson() => {...super.toJson(), 'featureId': featureId};
+  Map<String, Object?> toJson() => {
+    ...super.toJson(),
+    'featureId': featureId,
+    if (query.isNotEmpty) 'query': query,
+  };
 }
 
 /// [ScreenFeature] を、アプリの枠(ルート・メニュー・使用言語)につなぐ土台。
@@ -49,11 +56,14 @@ abstract class ScreenFeatureModule implements FeatureModule, MenuContributor {
   ];
 
   @override
-  String? locationOf(PageDestination<Object?> destination) =>
-      destination is ScreenFeatureDestination &&
-          destination.featureId == feature.id
-      ? feature.path
-      : null;
+  String? locationOf(PageDestination<Object?> destination) {
+    if (destination is! ScreenFeatureDestination ||
+        destination.featureId != feature.id) {
+      return null;
+    }
+    if (destination.query.isEmpty) return feature.path;
+    return Uri(path: feature.path, queryParameters: destination.query).toString();
+  }
 
   @override
   void registerHandlers(CommandHandlerRegistry registry, Ref ref) {}

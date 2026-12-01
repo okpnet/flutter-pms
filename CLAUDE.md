@@ -181,6 +181,15 @@ DB のビュー(`06_cteate_test.sql`)が計算し、アプリ(`packages/features
 1.  **為替レートの自動取得**: 為替レートの台帳の「自動取得」ボタン(設定を開ける管理者だけ)。自動取得の対象(`rate_auto`)の通貨のレートを、取得元から取り、為替レートへ追記する(`auto_fetched = true`・`source` に出典。同じ通貨・同じ適用開始日があれば登録しない)。取得元は、アプリの設定(`info_app.settings` の JSON の `exchange`)に、優先順位つきで 2〜3 件まで持つ(標準は欧州中央銀行(ECB)の日次ファイル → Frankfurter(提供元 `ecb`)。日本銀行は Frankfurter の提供元 `boj`)。先の取得元が接続できない・その通貨が無いときは次へ進み、取れない通貨は失敗の一覧に出す(手入力で補う)。取得元は、通貨ごとに指定できる(`currencies`)。取得元の値は基準の通貨(ユーロ)の表で、アプリの基準通貨へは交差レートで換算し、`source` に換算した旨を残す。レートは情報提供用の概算で、決済・会計には使わない。調査は `packages/features/system/doc/log/20261127_0001.md`。
 1.  **未実施**: レート登録の権限を管理者だけに固定するか。確定した月のレートを後から登録できないようにする仕組み(確定した出荷・受入の換算額が動くため)。品目仕入先(`itemsupplier`)の GraphQL 版の取得元(`v_item_supplier_cost`)。出荷実績・受入実績の金額の画面。
 
+## 帳票(レポートマスタ)
+
+画面(アクセスパス)ごとに、**標準のレポート 1 件と、使えるレポート(複数)**を持つ。決定の経緯は `issue/20261201_0002.md`。
+
+1.  **DB**(`mstr_report`。PERO → `06`): `info_access_path_id`(NOT NULL)が属する画面。`is_default`(標準)の既定は false。**標準は画面ごとに 1 件**(部分一意索引 `mstr_report_ix_default`。削除済みを除く)。**コードは画面ごとに一意**(`mstr_report_ix_code_active`)。**標準の切り替えは DB 関数 `report_set_default`**(同じ画面の標準を外して付ける。1 回の呼び出し = 1 トランザクション。errcode `OPR00`・`OPR01` レポートが無い・`OPR03` 削除済み)。画面ごとの一覧は**ビュー `v_report_for_screen`**(`usecase_path`・`is_default`・`revision`・ファイルの ID・名前・種類・`has_file`。画面は、この列で判定する)。**登録・更新・削除は管理者だけ**(`trg_00_admin_only_report`。汎用の `trg_00_admin_only_table` を使う。`ADM01`)。読み取りは全員。
+1.  **レポートの定義**: `report_template` の JSON を、`trans_file`(名前・種類 `application/json`。**実体は PocketBase**。ほかのファイルと同じ仕組み。`binary_data` は空文字)に置く。版は `mstr_report.revision` と履歴(`history_mstr_report`)。
+1.  **他の画面からの利用**: `trans_inspection_report`(点検レポート実績)が `mstr_report` を参照する(構造は変えない)。選べるレポートは、点検の画面のアクセスパスのものだけ(ビューで絞る)。
+1.  **アプリ**: `packages/features/report`(解決順: 利用者が選んだもの > DB の標準 > 同梱の標準。画面からは `reportDestinationFor`・データの提供元 `IReportDataProvider`)。**出力の記録**(どの版を、誰が、いつ出したか)は、今回は作らない(必要になったら追記のみの表を足す)。
+
 ## 受注・発注まわりの GraphQL モデルと画面の仕様(キャンセル・停止・返品・精算・支給・所有)
 
 画面ごとの `.graphql`(`packages/model_providers`)と、画面(`packages/features`)を作るときの決定事項。DB の正は `06_cteate_test.sql`(MRP・棚ビジターの関数・操作の関数を含む)・`12`・`13` で、PostGraphile v4 が生成する型をそのまま使い、独自のスキーマプラグインは使わない。業務の決定事項は上の「受注・発注まわりの仕様」。

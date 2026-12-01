@@ -8,12 +8,66 @@ import 'package:report_print/report_print.dart';
 import 'package:report_template/report_template.dart';
 import 'package:settings_keeper/settings_keeper.dart';
 
+import '../report_api.dart';
+import 'master/report_master.dart';
 import 'report_source.dart';
 
 /// 帳票の取得元。既定は組み込みの見本。アプリが、本物の取得元(DB・ファイルなど)に差し替える。
 final reportSourceProvider = Provider<IReportSource>(
   (ref) => const BundledReportSource(),
 );
+
+/// レポートマスタの窓口(DB・PocketBase)。既定はメモリ上の空(DB に接続しないとき、画面の標準は同梱の標準だけ)。
+/// アプリが、本物(GraphQL + PocketBase)に差し替える。
+final reportMasterGatewayProvider = Provider<IReportMasterGateway>(
+  (ref) => InMemoryReportMasterGateway(),
+);
+
+/// 同梱の標準(アクセスパス → 帳票)。DB に標準が無い画面は、これを標準として出す。アプリ・機能が差し込む。
+final reportBundledStandardsProvider = Provider<Map<String, BundledReportDefinition>>(
+  (ref) => const {},
+);
+
+/// レポートの管理(標準にする)ができるか。既定は false。アプリが、管理者かどうかで差し込む。
+final reportCanManageProvider = Provider<bool>((ref) => false);
+
+/// 取得元を作る関数。画面(アクセスパス)なし = 組み込みの見本。あり = その画面のレポート
+/// (**DB の標準 > 同梱の標準**。データは、画面が登録した提供元 [IReportDataProvider])。テストで差し替える。
+final reportSourceFactoryProvider =
+    Provider<IReportSource Function(String? accessPath, Map<String, String> params)>((ref) {
+      return (accessPath, params) {
+        if (accessPath == null || accessPath.isEmpty) return ref.read(reportSourceProvider);
+        final provider = ref.read(reportDataProviderRegistryProvider)[accessPath];
+        return MasterReportSource(
+          accessPath: accessPath,
+          gateway: ref.read(reportMasterGatewayProvider),
+          bundled: ref.read(reportBundledStandardsProvider)[accessPath],
+          params: params,
+          inputBuilder: provider == null
+              ? null
+              : (template, params) => provider.input(
+                  ReportDataRequest(accessPath: accessPath, template: template, params: params),
+                ),
+        );
+      };
+    });
+
+/// 画面ごとに、利用者が最後に選んだレポート(アクセスパス → 一覧の id)。端末のローカル設定として保存する。
+final reportSelectionProvider = NotifierProvider<ReportSelectionNotifier, Map<String, String>>(
+  ReportSelectionNotifier.new,
+);
+
+class ReportSelectionNotifier extends Notifier<Map<String, String>> {
+  @override
+  Map<String, String> build() => const {};
+
+  void select(String accessPath, String reportId) {
+    if (state[accessPath] == reportId) return;
+    state = {...state, accessPath: reportId};
+  }
+
+  void replaceAll(Map<String, String> all) => state = Map.unmodifiable(all);
+}
 
 /// PDF の保存先を選んで書く窓口。既定は OS のダイアログ。テスト・example で差し替える。
 abstract interface class IReportPdfSaver {
@@ -93,7 +147,10 @@ class ReportSettingsOriginator implements SettingsOriginator {
   SettingsMemento createMemento() => SettingsMemento(
     key: key,
     version: version,
-    values: {'appPrinter': _ref.read(reportAppPrinterProvider)},
+    values: {
+      'appPrinter': _ref.read(reportAppPrinterProvider),
+      'selected': _ref.read(reportSelectionProvider),
+    },
   );
 
   @override
@@ -102,6 +159,12 @@ class ReportSettingsOriginator implements SettingsOriginator {
     _ref
         .read(reportAppPrinterProvider.notifier)
         .set(name is String ? name : '');
+    final selected = memento.values['selected'];
+    _ref.read(reportSelectionProvider.notifier).replaceAll({
+      if (selected is Map)
+        for (final e in selected.entries)
+          if (e.key is String && e.value is String) e.key as String: e.value as String,
+    });
   }
 }
 
@@ -114,4 +177,5 @@ final reportSettingsAutoSaveProvider = Provider<void>((ref) {
   final keeper = ref.watch(settingsKeeperProvider);
   final originator = ref.watch(reportSettingsOriginatorProvider);
   ref.listen(reportAppPrinterProvider, (_, _) => keeper.save(originator));
+  ref.listen(reportSelectionProvider, (_, _) => keeper.save(originator));
 });

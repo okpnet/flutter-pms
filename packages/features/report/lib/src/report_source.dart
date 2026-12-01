@@ -5,12 +5,27 @@ import 'package:report_template/report_template.dart';
 
 /// 出力できる帳票の 1 件(一覧の表示用)。
 class ReportSummary {
-  const ReportSummary({required this.id, required this.name});
+  const ReportSummary({
+    required this.id,
+    required this.name,
+    this.isStandard = false,
+    this.isBundled = false,
+    this.revision = 0,
+  });
 
   final String id;
 
   /// 帳票の名前(言語別)。
   final LocalizedValues name;
+
+  /// その画面の標準か(DB の標準。DB に標準が無いときは、同梱の標準)。
+  final bool isStandard;
+
+  /// 同梱(コードで持つ)の帳票か。
+  final bool isBundled;
+
+  /// DB のレポートの版(0 は版を持たない)。
+  final int revision;
 }
 
 /// 帳票の定義と、差し込むデータ([ReportInput]。共通値 + 明細。明細はテキストのストリームでもよい)。

@@ -46,6 +46,11 @@ void main() {
   test('遷移先をパスに変える(自分の機能だけ)。ルートは 1 つ', () {
     expect(module.locationOf(const ScreenFeatureDestination('demo')), '/demo');
     expect(module.locationOf(const ScreenFeatureDestination('other')), isNull);
+    // 条件(クエリ)は、パスの後ろに付く(エンコードされる)
+    expect(
+      module.locationOf(const ScreenFeatureDestination('demo', query: {'path': '/e/order', 'id': 'a b'})),
+      '/demo?path=%2Fe%2Forder&id=a+b',
+    );
     expect(module.routes.single, isA<GoRoute>());
     expect(
       const ScreenFeatureDestination('demo').toJson()['featureId'],

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:report_view/report_view.dart';
 import 'package:screen_mvvm/screen_mvvm.dart';
 
+import '../report_api.dart' show reportParamPrefix;
 import 'report_print_view_model.dart';
 import 'report_services.dart';
 
@@ -13,9 +15,27 @@ class ReportScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final language = LabelScope.languageOf(context).split('-').first;
+    // 画面から渡された条件(`path` = 画面のアクセスパス・`id` = 使うレポート・`p.キー` = 画面の検索条件など)
+    var query = const <String, String>{};
+    try {
+      query = GoRouterState.of(context).uri.queryParameters;
+    } on Object {
+      // ルートの外(単体の組み立て)では、条件なし
+    }
+    final path = (query['path'] ?? '').isEmpty ? null : query['path'];
+    final params = {
+      for (final e in query.entries)
+        if (e.key.startsWith(reportParamPrefix)) e.key.substring(reportParamPrefix.length): e.value,
+    };
     return ScreenBinder<ReportPrintViewModel>(
       create: () => ReportPrintViewModel(
-        source: ref.read(reportSourceProvider),
+        source: ref.read(reportSourceFactoryProvider)(path, params),
+        accessPath: path,
+        initialReportId: query['id'],
+        rememberedId: path == null ? null : ref.read(reportSelectionProvider)[path],
+        onChosen: ref.read(reportSelectionProvider.notifier).select,
+        gateway: ref.read(reportMasterGatewayProvider),
+        canManage: ref.read(reportCanManageProvider),
         saver: ref.read(reportPdfSaverProvider),
         printer: ref.read(reportPrinterProvider),
         loadFonts: ref.read(reportFontsProvider),
@@ -127,6 +147,17 @@ class _List extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
+        if (vm.accessPath != null)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Padding(
+              padding: EdgeInsets.only(bottom: d.gapS),
+              child: Text(
+                context.label('report.screen', args: {'path': vm.accessPath}),
+                style: d.caption,
+              ),
+            ),
+          ),
         for (final r in vm.reports)
           ListTile(
             key: ValueKey('report-${r.id}'),
@@ -134,7 +165,16 @@ class _List extends StatelessWidget {
             selected: r.id == vm.selectedId,
             selectedTileColor: d.accentSoft,
             title: Text(r.name.resolve(uiLanguage.split('-').first)),
-            onTap: () => vm.select(r.id),
+            trailing: r.isStandard
+                ? Chip(
+                    label: Text(context.label('report.standard'), style: d.caption),
+                    visualDensity: VisualDensity.compact,
+                    backgroundColor: d.accentSoft,
+                  )
+                : (r.isBundled
+                      ? Text(context.label('report.bundled'), style: d.caption)
+                      : null),
+            onTap: () => vm.choose(r.id),
           ),
       ],
     );
@@ -339,6 +379,13 @@ class _Preview extends StatelessWidget {
               labelKey: 'report.export',
               icon: Icons.picture_as_pdf_outlined,
             ),
+            if (vm.canManage)
+              ActionButton(
+                action: vm.actSetStandard,
+                labelKey: 'report.set_standard',
+                icon: Icons.star_outline,
+                tooltipKey: 'report.set_standard_tooltip',
+              ),
           ],
         ),
         SizedBox(height: d.gap),
@@ -432,6 +479,7 @@ class _Notice extends StatelessWidget {
       ReportNotice.exported,
       ReportNotice.printed,
       ReportNotice.directPrinted,
+      ReportNotice.standardChanged,
     };
     final failed = !ok.contains(n);
     final source =

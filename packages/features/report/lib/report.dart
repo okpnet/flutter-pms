@@ -5,6 +5,13 @@ library;
 
 export 'src/report_module.dart' show ReportModule, reportFeature;
 export 'src/report_print_view_model.dart' show ReportNotice, ReportPrintViewModel;
+export 'src/master/report_master.dart'
+    show
+        BundledReportDefinition,
+        IReportMasterGateway,
+        InMemoryReportMasterGateway,
+        MasterReportSource,
+        ReportMasterEntry;
 export 'src/report_services.dart'
     show
         FilePickerReportPdfSaver,
@@ -12,6 +19,11 @@ export 'src/report_services.dart'
         ReportPreviewBuilder,
         ReportSettingsOriginator,
         reportAppPrinterProvider,
+        reportBundledStandardsProvider,
+        reportCanManageProvider,
+        reportMasterGatewayProvider,
+        reportSelectionProvider,
+        reportSourceFactoryProvider,
         reportFontsProvider,
         reportPdfSaverProvider,
         reportPreviewBuilderProvider,

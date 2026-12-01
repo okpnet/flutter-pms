@@ -4,6 +4,7 @@ import 'package:report_print/report_print.dart';
 import 'package:report_template/report_template.dart';
 import 'package:screen_mvvm/screen_mvvm.dart';
 
+import 'master/report_master.dart';
 import 'report_services.dart';
 import 'report_source.dart';
 
@@ -29,6 +30,10 @@ enum ReportNotice {
 
   /// ダイレクト印刷: 指定が無く、既定のプリンタも無い。
   noPrinter,
+
+  /// 画面の標準のレポートを切り替えた。
+  standardChanged,
+  standardFailed,
 }
 
 /// 帳票の出力の ViewModel(MVVM の VM)。帳票を選び、データを差し込んだプレビュー・PDF の書き出し・
@@ -45,6 +50,12 @@ class ReportPrintViewModel extends ViewModel {
     required this.printer,
     required this.loadFonts,
     String Function()? appPrinter,
+    this.accessPath,
+    this.initialReportId,
+    this.rememberedId,
+    this.onChosen,
+    this.gateway,
+    this.canManage = false,
     this.language = 'ja',
     this.renderer = const ReportPdfRenderer(),
     this.printerResolver = const PrinterResolver(),
@@ -57,6 +68,24 @@ class ReportPrintViewModel extends ViewModel {
   final ReportPdfRenderer renderer;
   final PrinterResolver printerResolver;
   final String Function() _appPrinter;
+
+  /// レポートを引く画面(アクセスパス)。null は、組み込みの見本の一覧。
+  final String? accessPath;
+
+  /// 画面から指定されたレポート(一覧の id)。最初に開くレポートの第 1 候補。
+  final String? initialReportId;
+
+  /// 利用者が、この画面で最後に選んだレポート(第 2 候補。その次は、その画面の標準)。
+  final String? rememberedId;
+
+  /// 利用者がレポートを選んだとき(画面ごとの選択を、端末の設定に残す)。
+  final void Function(String accessPath, String reportId)? onChosen;
+
+  /// レポートマスタの窓口(標準の切り替え)。
+  final IReportMasterGateway? gateway;
+
+  /// レポートの管理(標準にする)ができるか。
+  final bool canManage;
 
   /// アプリが指定したダイレクト印刷のプリンタ(空は指定なし)。
   String get appPrinter => _appPrinter();
@@ -98,6 +127,22 @@ class ReportPrintViewModel extends ViewModel {
   late final actPreview = ViewAction(openPdfPreview, canRun: _ready);
   late final actPrint = ViewAction(printWithDialog, canRun: _ready);
   late final actDirectPrint = ViewAction(directPrint, canRun: _ready);
+  late final actSetStandard = ViewAction(setStandard, canRun: _canSetStandard);
+
+  ReportSummary? get selectedSummary =>
+      reports.where((r) => r.id == selectedId).firstOrNull;
+
+  /// 選んでいるレポートを、その画面の標準にできるか(管理者・DB のレポート・まだ標準でない)。
+  bool _canSetStandard() {
+    final r = selectedSummary;
+    return canManage &&
+        gateway != null &&
+        accessPath != null &&
+        r != null &&
+        !r.isBundled &&
+        !r.isStandard &&
+        !isBusy;
+  }
 
   bool _ready() => template != null && !isBusy;
 
@@ -113,8 +158,14 @@ class ReportPrintViewModel extends ViewModel {
     final list = await runBusy(source.list);
     if (list == null) return _fail(ReportNotice.loadFailed);
     reports = list;
-    final keep = selectedId;
-    final id = list.any((r) => r.id == keep) ? keep : list.firstOrNull?.id;
+    // 最初に開くレポート: いまの選択 > 画面の指定 > 利用者が最後に選んだもの > その画面の標準 > 先頭
+    // (一覧に無いものは、次の候補にする)
+    final standard = (list.where((r) => r.isStandard).firstOrNull ?? list.firstOrNull)?.id;
+    final candidates = [selectedId, initialReportId, rememberedId, standard];
+    final id = candidates.firstWhere(
+      (c) => c != null && list.any((r) => r.id == c),
+      orElse: () => null,
+    );
     if (id == null) {
       selectedId = null;
       template = null;
@@ -123,6 +174,19 @@ class ReportPrintViewModel extends ViewModel {
       notifyListeners();
       return;
     }
+    await select(id);
+    // 選んだレポートが読めない(壊れた定義)ときも、画面は開く。その画面の標準に切り替え、失敗は通知に残す
+    if (selectedId != id && standard != null && standard != id) {
+      final detail = noticeDetail;
+      await select(standard);
+      _set(ReportNotice.loadFailed, detail);
+    }
+  }
+
+  /// 利用者が一覧から選ぶ(選んだものを、画面ごとに覚える)。
+  Future<void> choose(String id) async {
+    final path = accessPath;
+    if (path != null) onChosen?.call(path, id);
     await select(id);
   }
 
@@ -160,7 +224,7 @@ class ReportPrintViewModel extends ViewModel {
   }
 
   void _refreshActions() {
-    for (final a in [actExport, actPreview, actPrint, actDirectPrint]) {
+    for (final a in [actExport, actPreview, actPrint, actDirectPrint, actSetStandard]) {
       a.refresh();
     }
   }
@@ -195,6 +259,20 @@ class ReportPrintViewModel extends ViewModel {
     notice = null;
     noticeDetail = '';
     notifyListeners();
+  }
+
+  /// 選んでいるレポートを、その画面の標準にする(管理者だけ。DB 関数 `report_set_default`)。
+  Future<void> setStandard() async {
+    final g = gateway;
+    final r = selectedSummary;
+    if (g == null || r == null || !_canSetStandard()) return;
+    try {
+      await g.setDefault(r.id.startsWith(MasterReportSource.dbPrefix) ? r.id.substring(MasterReportSource.dbPrefix.length) : r.id);
+      await reload();
+      _set(ReportNotice.standardChanged, '');
+    } on Object catch (e) {
+      _set(ReportNotice.standardFailed, '$e');
+    }
   }
 
   /// 使えるプリンタの一覧を読み直す。
@@ -307,6 +385,7 @@ class ReportPrintViewModel extends ViewModel {
     actPreview.dispose();
     actPrint.dispose();
     actDirectPrint.dispose();
+    actSetStandard.dispose();
     super.dispose();
   }
 }
