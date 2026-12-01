@@ -1,0 +1,22 @@
+# report_master_page画面 - RFE(編集フォームへのプリロード用の読み込み専用クエリ)
+#
+# 画面仕様: gql/*.yaml #ReportMasterPageEdit(generateRfe: true)
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+query ReportMasterPageRfe(
+  $mstrReportId: UUID!
+) {
+  mstrReportByMstrReportId(mstrReportId: $mstrReportId) {
+    mstrReportId
+    names
+    code
+    infoAccessPathId
+    transFileId
+    revision
+    remarks
+    updateUserId
+    updateUserHistoryId
+    remove
+    updateAt
+  }
+}

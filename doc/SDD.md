@@ -124,7 +124,7 @@
 
 <!-- doc_gen:index:begin -->
 
-ライブラリ 80 件(使われていないライブラリ 3 件は、文書を作らず、`issue/202611.md#20261128_0001` に削除の対象として記録した)。
+ライブラリ 81 件(使われていないライブラリ 3 件は、文書を作らず、`issue/202611.md#20261128_0001` に削除の対象として記録した)。
 
 ### core
 
@@ -157,11 +157,11 @@
 
 | ライブラリ | 説明 | 利用元 | SRS | SDD |
 |---|---|---|---|---|
-| `data_test_harness` | テスト専用。GraphQLのテスト接続先・取得元の代役を一か所にまとめる。dev_dependenciesにだけ書く。 | 41 | [SRS](../packages/infra/data_test_harness/doc/SRS.md) | [SDD](../packages/infra/data_test_harness/doc/SDD.md) |
+| `data_test_harness` | テスト専用。GraphQLのテスト接続先・取得元の代役を一か所にまとめる。dev_dependenciesにだけ書く。 | 42 | [SRS](../packages/infra/data_test_harness/doc/SRS.md) | [SDD](../packages/infra/data_test_harness/doc/SDD.md) |
 | `jwt_verification_test` | テスト専用。PocketBase が発行した JWT を PostGraphile とモデルで検証する結合テスト。 | 0 | [SRS](../packages/infra/jwt_verification_test/doc/SRS.md) | [SDD](../packages/infra/jwt_verification_test/doc/SDD.md) |
 | `logger_provider` | This file provides guidance to Claude Code (claude.ai/code) when working with code in this… | 56 | [SRS](../packages/infra/logger_provider/doc/SRS.md) | [SDD](../packages/infra/logger_provider/doc/SDD.md) |
 | `pbapi` | PocketBaseのJWT認証・セッション・ファイル共有のクライアント。 | 7 | [SRS](../packages/infra/pbapi/doc/SRS.md) | [SDD](../packages/infra/pbapi/doc/SDD.md) |
-| `pms_graphql` | このファイルは、このリポジトリでコードを扱う際に Claude Code (claude.ai/code) へ向けたガイダンスを提供します。 | 42 | [SRS](../packages/infra/pms_graphql/doc/SRS.md) | [SDD](../packages/infra/pms_graphql/doc/SDD.md) |
+| `pms_graphql` | このファイルは、このリポジトリでコードを扱う際に Claude Code (claude.ai/code) へ向けたガイダンスを提供します。 | 43 | [SRS](../packages/infra/pms_graphql/doc/SRS.md) | [SDD](../packages/infra/pms_graphql/doc/SDD.md) |
 
 ### foundation
 
@@ -197,6 +197,7 @@
 | `purchasing_model` | purchasing 機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 3 | [SRS](../packages/model_providers/purchasing_model/doc/SRS.md) | [SDD](../packages/model_providers/purchasing_model/doc/SDD.md) |
 | `quality_document_model` | quality_document 機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 2 | [SRS](../packages/model_providers/quality_document_model/doc/SRS.md) | [SDD](../packages/model_providers/quality_document_model/doc/SDD.md) |
 | `quality_model` | quality 機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 4 | [SRS](../packages/model_providers/quality_model/doc/SRS.md) | [SDD](../packages/model_providers/quality_model/doc/SDD.md) |
+| `report_model` | 「帳票(レポートマスタ)」機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 1 | [SRS](../packages/model_providers/report_model/doc/SRS.md) | [SDD](../packages/model_providers/report_model/doc/SDD.md) |
 | `resource_model` | resource 機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 3 | [SRS](../packages/model_providers/resource_model/doc/SRS.md) | [SDD](../packages/model_providers/resource_model/doc/SDD.md) |
 | `sales_model` | sales 機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 2 | [SRS](../packages/model_providers/sales_model/doc/SRS.md) | [SDD](../packages/model_providers/sales_model/doc/SDD.md) |
 | `shared_master_model` | shared_master 機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 1 | [SRS](../packages/model_providers/shared_master_model/doc/SRS.md) | [SDD](../packages/model_providers/shared_master_model/doc/SDD.md) |

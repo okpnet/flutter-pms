@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=../../schema.json
+
+# 帳票(レポートマスタ mstr_report)のモデル。画面(アクセスパス)ごとに、標準のレポート 1 件と、使えるレポート(複数)を持つ。
+# 画面ごとの一覧は DB のビュー v_report_for_screen(削除していない行だけ。標準は is_default)。画面は、この列で判定する。
+# 標準の切り替えは DB 関数 report_set_default(同じ画面の標準を外して付ける。1 回の呼び出し = 1 トランザクション)。
+#   errcode: OPR00 担当者が無い / OPR01 レポートが無い / OPR03 削除済み。
+# 登録・更新・削除は管理者だけ(DB のトリガー trg_00_admin_only_report が ADM01 で止める)。読み取りは全員。
+# 標準(is_default)は、登録・更新では送らない(report_set_default だけで切り替える)。
+# 帳票の定義(JSON)のファイルは trans_file(名前・種類だけ。実体は PocketBase)。
+
+# 画面ごとのレポートの一覧(v_report_for_screen。1 行 = 画面に属するレポート 1 件)
+ReportForScreenPage:
+  kind: read
+  from: v_report_for_screen
+  filter: true
+  requiredWhere:
+    - languageCode
+  columns:
+    - mstr_report_id
+    - symbol
+    - code
+    - is_default
+    - revision
+    - info_access_path_id
+    - usecase_path
+    - name: labels
+      as: labels
+      arrayType: toFirstOne
+      using: names
+      pick:
+        - name
+      <<: *AppellationLabelsReadFields
+    - trans_file_id
+    - file_name
+    - file_media_type
+    - has_file
+    - remarks
+    - update_at
+
+# 標準にする(DB 関数 report_set_default。管理者だけ)。引数は pReportId(省略できる pStaffId は JWT の staff_id)
+ReportSetDefaultPageCall:
+  kind: function
+  mutation: reportSetDefault
+  returns: mstrReport
+  columns:
+    - mstr_report_id
+    - symbol
+    - code
+    - is_default
+    - info_access_path_id
+    - update_at
+
+# レポートの登録(管理者だけ。symbol は DB が採番)。名称(names)は共通関数で作り、返った ID を渡す
+ReportMasterPageCreate:
+  kind: create
+  from: mstr_report
+  columns:
+    - names
+    - code
+    - info_access_path_id
+    - trans_file_id
+    - revision
+    - remarks
+    - update_user_id
+    - update_user_history_id
+
+# レポートの更新・取り消し(管理者だけ。渡した列だけが変わる。is_default は送らない)
+ReportMasterPageEdit:
+  kind: edit
+  from: mstr_report
+  requiredWhere:
+    - mstr_report_id
+  generateRfe: true
+  columns:
+    - mstr_report_id
+    - names
+    - code
+    - info_access_path_id
+    - trans_file_id
+    - revision
+    - remarks
+    - update_user_id
+    - update_user_history_id
+    - remove
+
+# 共通関数(kind: function)。呼称(言語別の値)を作る・変える
+ReportMasterAppellationSavePageCall:
+  kind: function
+  mutation: sharedAppellationSave
+  returns: sharedAppellation
+  columns:
+    - shared_appellations_id

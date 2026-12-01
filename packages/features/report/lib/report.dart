@@ -5,6 +5,7 @@ library;
 
 export 'src/report_module.dart' show ReportModule, reportFeature;
 export 'src/report_print_view_model.dart' show ReportNotice, ReportPrintViewModel;
+export 'src/master/graphql_report_master_gateway.dart' show GraphqlReportMasterGateway;
 export 'src/master/report_master.dart'
     show
         BundledReportDefinition,

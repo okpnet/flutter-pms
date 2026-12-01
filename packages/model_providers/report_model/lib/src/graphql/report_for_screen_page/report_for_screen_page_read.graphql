@@ -1,0 +1,55 @@
+# report_for_screen_page画面 - Read(一覧取得クエリ)
+#
+# 画面仕様: gql/*.yaml #ReportForScreenPage
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+query ReportForScreenPageRead(
+  $first: Int!
+  $offset: Int
+  $filter: VReportForScreenFilter = {and: []}
+  $orderBy: [VReportForScreensOrderBy!]
+  $languageCodeId: UUID!
+) {
+  allVReportForScreens(
+    first: $first
+    offset: $offset
+    orderBy: $orderBy
+    filter: { and: [$filter] }
+  ) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      mstrReportId
+      symbol
+      code
+      isDefault
+      revision
+      infoAccessPathId
+      usecasePath
+
+      labels: sharedAppellationByNames {
+        sharedAppellationsId
+        sharedDictionaryBySharedDictionaryNameId {
+          sharedDictionaryId
+          value: sharedDictionaryValuesBySharedDictionaryId(
+            condition: { sharedLanguageCodeId: $languageCodeId }
+          ) {
+            nodes {
+              dictionaryValue
+            }
+          }
+        }
+      }
+
+      transFileId
+      fileName
+      fileMediaType
+      hasFile
+      remarks
+      updateAt
+    }
+  }
+}

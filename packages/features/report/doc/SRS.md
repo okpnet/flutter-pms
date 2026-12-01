@@ -24,7 +24,7 @@ report: 帳票の出力(帳票の定義を選び、データを差し込んで�
 
 ### 2.2 依存先(ワークスペース内)
 
-`feature_shared`、`screen_mvvm`、`report_view`、`report_print`、`settings_keeper`、`report_template`、`localized_values`、`markdown_pdf`
+`report_model`、`feature_shared`、`screen_mvvm`、`report_view`、`report_print`、`settings_keeper`、`report_template`、`localized_values`、`markdown_pdf`
 
 依存は上から下への一方向だけ(`apps → features → core → ui / model_providers / infra → foundation`)。逆向き・同じ層どうし(features どうしなど)の依存を持たない。
 
@@ -44,28 +44,44 @@ report: 帳票の出力(帳票の定義を選び、データを差し込んで�
 | FR-02 | `reportFeature` | 定数・その他 |  |
 | FR-03 | `ReportNotice` | 列挙型 | 画面に出す通知の種類(文字にするのは画面。固定ラベルの `notice.<名前>`)。 |
 | FR-04 | `ReportPrintViewModel` | クラス | 帳票の出力の ViewModel(MVVM の VM)。帳票を選び、データを差し込んだプレビュー・PDF の書き出し・ |
-| FR-05 | `reportSourceProvider` | Riverpod プロバイダ | 帳票の取得元。既定は組み込みの見本。アプリが、本物の取得元(DB・ファイルなど)に差し替える。 |
-| FR-06 | `IReportPdfSaver` | インターフェイス | PDF の保存先を選んで書く窓口。既定は OS のダイアログ。テスト・example で差し替える。 |
-| FR-07 | `FilePickerReportPdfSaver` | クラス |  |
-| FR-08 | `reportPdfSaverProvider` | Riverpod プロバイダ |  |
-| FR-09 | `reportFontsProvider` | Riverpod プロバイダ | PDF に埋め込むフォントを読む関数。既定は `markdown_pdf` 同梱の日本語フォント(1 回読んで使い回す)。 |
-| FR-10 | `reportPrinterProvider` | Riverpod プロバイダ | 印刷の窓口(印刷ダイアログ・ダイレクト印刷・プリンタの一覧)。既定は `printing` ライブラリ。テストで差し替える。 |
-| FR-11 | `ReportPreviewBuilder` | 型の別名 | 印刷プレビューの画面の作り方。既定は `printing` の `PdfPreview`。テストで差し替える(プラグインを使わない)。 |
-| FR-12 | `reportPreviewBuilderProvider` | Riverpod プロバイダ |  |
-| FR-13 | `reportAppPrinterProvider` | Riverpod プロバイダ | **アプリが指定するダイレクト印刷のプリンタ**の名前(空は指定なし)。 |
-| FR-14 | `ReportSettingsOriginator` | クラス | ダイレクト印刷の指定を、保存・復元する持ち主(`settings_keeper`)。保存先は知らない(アプリが選ぶ)。 |
-| FR-15 | `reportSettingsOriginatorProvider` | Riverpod プロバイダ |  |
-| FR-16 | `reportSettingsAutoSaveProvider` | Riverpod プロバイダ | 帳票の設定が変わるたびに保存する。アプリが起動時に一度読む(復元の後に読むこと)。 |
-| FR-17 | `ReportSummary` | クラス | 出力できる帳票の 1 件(一覧の表示用)。 |
-| FR-18 | `ReportBundle` | クラス | 帳票の定義と、差し込むデータ([ReportInput]。共通値 + 明細。明細はテキストのストリームでもよい)。 |
-| FR-19 | `IReportSource` | インターフェイス | 帳票の取得元(定義とデータ)。画面は取得元を知らない(アプリが Provider で差し込む)。 |
-| FR-20 | `BundledReportSource` | クラス | 組み込みの見本の取得元(メモリ上)。請求書と、バーコードの票。 |
+| FR-05 | `GraphqlReportMasterGateway` | クラス | レポートマスタの窓口の GraphQL 版(DB の `v_report_for_screen` と `report_set_default`)。 |
+| FR-06 | `ReportMasterEntry` | クラス | 画面(アクセスパス)に属するレポートマスタの 1 件(DB の `v_report_for_screen` の 1 行)。 |
+| FR-07 | `IReportMasterGateway` | インターフェイス | レポートマスタの窓口(DB・PocketBase)。`report` の画面・取得元はこの型だけを知る。 |
+| FR-08 | `InMemoryReportMasterGateway` | クラス | メモリ上の窓口(テスト・example・DB に接続しないとき)。 |
+| FR-09 | `BundledReportDefinition` | クラス | 同梱の標準(DB に標準が無い画面のために、コードで持つ帳票)。 |
+| FR-10 | `MasterReportSource` | クラス | 1 つの画面(アクセスパス)のレポートの取得元。**DB の標準 > 同梱の標準**、使えるレポートの一覧を返す。 |
+| FR-11 | `reportSourceProvider` | Riverpod プロバイダ | 帳票の取得元。既定は組み込みの見本。アプリが、本物の取得元(DB・ファイルなど)に差し替える。 |
+| FR-12 | `reportMasterGatewayProvider` | Riverpod プロバイダ | レポートマスタの窓口(DB・PocketBase)。既定はメモリ上の空(DB に接続しないとき、画面の標準は同梱の標準だけ)。 |
+| FR-13 | `reportBundledStandardsProvider` | Riverpod プロバイダ | 同梱の標準(アクセスパス → 帳票)。DB に標準が無い画面は、これを標準として出す。アプリ・機能が差し込む。 |
+| FR-14 | `reportCanManageProvider` | Riverpod プロバイダ | レポートの管理(標準にする)ができるか。既定は false。アプリが、管理者かどうかで差し込む。 |
+| FR-15 | `reportSelectionProvider` | Riverpod プロバイダ | 画面ごとに、利用者が最後に選んだレポート(アクセスパス → 一覧の id)。端末のローカル設定として保存する。 |
+| FR-16 | `IReportPdfSaver` | インターフェイス | PDF の保存先を選んで書く窓口。既定は OS のダイアログ。テスト・example で差し替える。 |
+| FR-17 | `FilePickerReportPdfSaver` | クラス |  |
+| FR-18 | `reportPdfSaverProvider` | Riverpod プロバイダ |  |
+| FR-19 | `reportFontsProvider` | Riverpod プロバイダ | PDF に埋め込むフォントを読む関数。既定は `markdown_pdf` 同梱の日本語フォント(1 回読んで使い回す)。 |
+| FR-20 | `reportPrinterProvider` | Riverpod プロバイダ | 印刷の窓口(印刷ダイアログ・ダイレクト印刷・プリンタの一覧)。既定は `printing` ライブラリ。テストで差し替える。 |
+| FR-21 | `ReportPreviewBuilder` | 型の別名 | 印刷プレビューの画面の作り方。既定は `printing` の `PdfPreview`。テストで差し替える(プラグインを使わない)。 |
+| FR-22 | `reportPreviewBuilderProvider` | Riverpod プロバイダ |  |
+| FR-23 | `reportAppPrinterProvider` | Riverpod プロバイダ | **アプリが指定するダイレクト印刷のプリンタ**の名前(空は指定なし)。 |
+| FR-24 | `ReportSettingsOriginator` | クラス | ダイレクト印刷の指定を、保存・復元する持ち主(`settings_keeper`)。保存先は知らない(アプリが選ぶ)。 |
+| FR-25 | `reportSettingsOriginatorProvider` | Riverpod プロバイダ |  |
+| FR-26 | `reportSettingsAutoSaveProvider` | Riverpod プロバイダ | 帳票の設定が変わるたびに保存する。アプリが起動時に一度読む(復元の後に読むこと)。 |
+| FR-27 | `reportSourceFactoryProvider` | 定数・その他 |  |
+| FR-28 | `ReportSummary` | クラス | 出力できる帳票の 1 件(一覧の表示用)。 |
+| FR-29 | `ReportBundle` | クラス | 帳票の定義と、差し込むデータ([ReportInput]。共通値 + 明細。明細はテキストのストリームでもよい)。 |
+| FR-30 | `IReportSource` | インターフェイス | 帳票の取得元(定義とデータ)。画面は取得元を知らない(アプリが Provider で差し込む)。 |
+| FR-31 | `BundledReportSource` | クラス | 組み込みの見本の取得元(メモリ上)。請求書と、バーコードの票。 |
+| FR-32 | `reportDestinationFor` | 関数 | 画面(アクセスパス)のレポートを出力する遷移先。 |
+| FR-33 | `ReportDataRequest` | クラス | データの提供元への要求。 |
+| FR-34 | `IReportDataProvider` | インターフェイス | 画面ごとの**データの提供元**。画面の検索結果などを、帳票の共通値 + 明細([ReportInput])にして返す。 |
+| FR-35 | `ReportDataProviderRegistry` | クラス |  |
 
 ### 3.1 仕様の要点(`CLAUDE.md` より)
 
 - **画面(Html のメニューには無い。メニューは「帳票」のグループ)**: 帳票の出力(`/report`): 左に帳票の一覧と印刷の設定(アプリのプリンタの指定)、右にプレビュー(帳票の言語・**開始ページ番号**・拡大・ページ)と操作(**印刷プレビュー**・**印刷**・**ダイレクト印刷**・PDF の書き出し)。
 - **構成**: | 種別 | ファイル | 内容 |
 - **仕様**: **MVVM の組み込み**: アプリの枠(ルート・遷移先・メニュー・使用言語)への接続は、`feature_shared` の `ScreenFeatureModule`(`ScreenFeature` を `FeatureModule` に合わせる Adapter)が受け持つ。この機能は `feature`(`reportFeature`)を返すだけ。ル…
+- **レポートマスタ(画面ごとの標準 + 使えるレポート)**: 画面(アクセスパス)ごとに、**標準のレポート 1 件と、使えるレポート(複数)**を持つ。DB は `mstr_report`(ルートの `CLAUDE.md` の「帳票(レポートマスタ)」)。
 - **example と多言語**: ビジュアルテスト用に `example`(Windows 向け)を持つ。`flutter run -d windows`(`FeatureHost`)。
 
 ## 4. 非機能要件
@@ -76,14 +92,27 @@ report: 帳票の出力(帳票の定義を選び、データを差し込んで�
 | NFR-02 | 多言語: 表示する文字列は言語ファイル(slang)に置き、`localeProvider` で選ぶ | 画面の文字列を持たない、または対象外 |
 | NFR-03 | バレルファイル: 使う側は 1 行の import で解決できる | `lib/report.dart` ほか |
 | NFR-04 | JSON 化: 公開するクラスのインスタンスを、エラー追跡のために JSON にできる(復元の目的では使わない) | 必要な型だけ(各型の `toJson`) |
-| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 15 件(5 節) |
+| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 27 件(5 節) |
 | NFR-06 | 依存の向き: 上から下への一方向だけ | 2.2 のとおり |
 | NFR-07 | 生成物は手で編集しない | 生成の入口(`gql/*.yaml`・`tools/entity_gen`・`dart run slang`)から再生成する |
 
 ## 5. 検証(テストが確かめている要求)
 
-テストファイル 1 件、テストケース 15 件。
+テストファイル 2 件、テストケース 27 件。
 
+- `test/report_master_test.dart`
+  - 画面のレポートだけを、標準を先頭に、コード順で一覧する。他の画面のものは出さない
+  - DB に標準があれば、同梱は標準にならない(一覧の最後に出る)。無ければ、同梱が標準になる
+  - 読み込み: DB のレポートの定義(JSON)・同梱・データの提供元の結果。読めないものは StateError
+  - 標準の切り替え(窓口): 同じ画面の標準が 1 件のまま入れ替わる。他の画面には影響しない
+  - 最初に開くレポート: 画面の指定 > 利用者が最後に選んだもの > 画面の標準
+  - 指定したレポートが一覧に無いときは、次の候補(利用者の選択 → 標準)にする
+  - 利用者が選ぶと、画面ごとの選択として通知する(自動で選んだときは通知しない)
+  - 標準にする: 管理者だけ・DB のレポートだけ・まだ標準でないものだけ。切り替えたあと、一覧が更新される
+  - 遷移先: 画面のパス・レポート・画面の条件を、クエリにして渡す
+  - 提供元の登録簿: 同じ画面の重複は登録できない
+  - 画面: 画面のレポートの一覧(標準の印)・画面のデータのプレビュー・選択を覚える・標準にする
+  - 選択の記憶の保存と復元(settings_keeper)
 - `test/report_test.dart`
   - 一覧を読んで先頭の帳票を開く。選ぶとページが戻る。言語・ページの切り替え
   - 大容量: 明細 5,000 行のストリームを読み、ページ割りとページ番号(開始番号だけを指定)

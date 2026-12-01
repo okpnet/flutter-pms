@@ -1,0 +1,42 @@
+# report_master_page画面 - Create(登録のミューテーション)
+#
+# 画面仕様: gql/*.yaml #ReportMasterPageCreate
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+mutation ReportMasterPageCreate(
+  $names: UUID
+  $code: String!
+  $infoAccessPathId: UUID
+  $transFileId: UUID
+  $revision: Int
+  $remarks: String
+  $updateUserId: UUID
+  $updateUserHistoryId: UUID
+) {
+  createMstrReport(
+    input: {
+      mstrReport: {
+        names: $names
+        code: $code
+        infoAccessPathId: $infoAccessPathId
+        transFileId: $transFileId
+        revision: $revision
+        remarks: $remarks
+        updateUserId: $updateUserId
+        updateUserHistoryId: $updateUserHistoryId
+      }
+    }
+  ) {
+    mstrReport {
+      mstrReportId
+      names
+      code
+      infoAccessPathId
+      transFileId
+      revision
+      remarks
+      updateUserId
+      updateUserHistoryId
+    }
+  }
+}

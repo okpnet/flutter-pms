@@ -1,0 +1,38 @@
+# report_master_page画面 - Edit(ミューテーション)
+#
+# 画面仕様: gql/*.yaml #ReportMasterPageEdit
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+mutation ReportMasterPageEdit(
+  $mstrReportId: UUID!
+  $names: UUID
+  $code: String
+  $infoAccessPathId: UUID
+  $transFileId: UUID
+  $revision: Int
+  $remarks: String
+) {
+  updateMstrReportByMstrReportId(
+    input: {
+      mstrReportId: $mstrReportId
+      mstrReportPatch: {
+        names: $names
+        code: $code
+        infoAccessPathId: $infoAccessPathId
+        transFileId: $transFileId
+        revision: $revision
+        remarks: $remarks
+      }
+    }
+  ) {
+    mstrReport {
+      mstrReportId
+      names
+      code
+      infoAccessPathId
+      transFileId
+      revision
+      remarks
+    }
+  }
+}
