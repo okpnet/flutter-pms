@@ -10,6 +10,7 @@
 -- R6 ビュー v_report_for_screen: 削除していないレポートだけ。画面のパス・標準・ファイルの有無
 -- R7 同じ画面の標準が、削除で 0 件になっても、別のレポートを標準にできる
 -- R8 一般ユーザー(pms_user のメンバーで、pms_admin でない)は、登録・更新・標準の切り替えができない(ADM01)。管理者はできる
+-- R9 レコードレポート(is_record): 標準は画面と種類ごとに 1 件。リストの標準とレコードの標準は同じ画面に並び、切り替えは同じ種類の中だけ
 -- ロールが無い環境・ロールを作る権限が無い環境では、R8 は省く(NOTICE を出す)。
 \getenv db_test_svr DB_TEST_SVR
 \connect :"db_test_svr"
@@ -140,6 +141,30 @@ BEGIN
     v_row := tests.report_set_default(v_a, v_staff);
     IF v_row.is_default IS NOT TRUE THEN RAISE EXCEPTION 'R7 標準にできない'; END IF;
     v_e := v_a; -- R8 で使う
+
+    -- R9: レコードレポート(is_record)。標準は画面と種類ごとに 1 件
+    INSERT INTO tests.mstr_report (info_access_path_id, names, code, is_record, is_default)
+    VALUES (v_p1, pg_temp.nm2('試験のレコード R1'), 'R1', true, true) RETURNING mstr_report_id INTO v_c;
+    INSERT INTO tests.mstr_report (info_access_path_id, names, code, is_record)
+    VALUES (v_p1, pg_temp.nm2('試験のレコード R2'), 'R2', true) RETURNING mstr_report_id INTO v_d;
+    -- リストの標準(v_a)と、レコードの標準(v_c)が、同じ画面に並ぶ
+    IF (SELECT count(*) FROM tests.mstr_report WHERE info_access_path_id = v_p1 AND is_default AND remove IS FALSE) <> 2 THEN
+        RAISE EXCEPTION 'R9 リストとレコードの標準が並ばない';
+    END IF;
+    BEGIN
+        INSERT INTO tests.mstr_report (info_access_path_id, names, code, is_record, is_default)
+        VALUES (v_p1, pg_temp.nm2('試験のレコード R3'), 'R3', true, true);
+        RAISE EXCEPTION 'R9 同じ画面に、レコードの標準が 2 件できた';
+    EXCEPTION WHEN unique_violation THEN NULL;
+    END;
+    -- 切り替えは、同じ種類の中だけ(レコードの切り替えが、リストの標準を外さない)
+    v_row := tests.report_set_default(v_d, v_staff);
+    IF v_row.is_record IS NOT TRUE OR v_row.is_default IS NOT TRUE THEN RAISE EXCEPTION 'R9 レコードの標準にできない'; END IF;
+    IF (SELECT is_default FROM tests.mstr_report WHERE mstr_report_id = v_c) IS NOT FALSE THEN RAISE EXCEPTION 'R9 前のレコードの標準が外れていない'; END IF;
+    IF (SELECT is_default FROM tests.mstr_report WHERE mstr_report_id = v_a) IS NOT TRUE THEN RAISE EXCEPTION 'R9 レコードの切り替えが、リストの標準を外した'; END IF;
+    -- ビューに種類が出る
+    IF (SELECT is_record FROM tests.v_report_for_screen WHERE mstr_report_id = v_d) IS NOT TRUE THEN RAISE EXCEPTION 'R9 ビューの is_record が違う'; END IF;
+    UPDATE tests.mstr_report SET remove = true WHERE mstr_report_id IN (v_c, v_d);
 
     -- R8: 権限
     IF (SELECT count(*) FROM pg_roles WHERE rolname IN ('pms_user', 'pms_admin')) <> 2 THEN

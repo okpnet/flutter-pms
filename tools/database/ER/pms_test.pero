@@ -2,14 +2,14 @@
   "formatVersion": 3,
   "appVersion": "0.1.0",
   "id": 538067658,
-  "nextId": 6290,
+  "nextId": 6292,
   "properties": {
     "outputFileName": "pms_test",
     "outputFolder": "",
     "targetDb": "postgresql",
     "postPath": "C:\\Users\\隼人さん\\AppData\\Local\\Programs\\PERO\\post\\postgresql.post",
     "startQuery": "\\c test_avocado\nSET search_path TO tests, public;",
-    "endQuery": "-- [PERO 取り込みログ] 取り込めなかった要素\n-- 取り込まない文: DROP VIEW IF × 163\n-- 取り込まない文: DROP TRIGGER IF × 3\n-- 取り込まない文: 主キーと重複するユニークインデックス(取り込まない) × 263\n\n-- [追加] コードの部分一意索引(doc/query/20261115_0002_code_unique_indexes.sql)。削除済み(remove = true)のコードは再利用できる\nCREATE UNIQUE INDEX IF NOT EXISTS mstr_stakeholder_ix_code_active ON tests.mstr_stakeholder (code) WHERE remove = false;\nCREATE UNIQUE INDEX IF NOT EXISTS mstr_capability_ix_code_active ON tests.mstr_capability (code) WHERE remove = false;\nCREATE UNIQUE INDEX IF NOT EXISTS mstr_license_ix_code_active ON tests.mstr_license (code) WHERE remove = false AND code IS NOT NULL;\nCREATE UNIQUE INDEX IF NOT EXISTS mstr_location_ix_code_active ON tests.mstr_location (code) WHERE remove = false AND code IS NOT NULL;\nCREATE UNIQUE INDEX IF NOT EXISTS info_staff_ix_code_active ON tests.info_staff (code) WHERE remove = false AND code IS NOT NULL;\nCREATE UNIQUE INDEX IF NOT EXISTS info_office_ix_code_active ON tests.info_office (code) WHERE remove = false;\nCREATE UNIQUE INDEX IF NOT EXISTS info_department_ix_code_active ON tests.info_department (code) WHERE remove = false;\n-- [追加] 言語コードの一意制約を、大文字小文字を区別しない一意索引にする(doc/query/20261116_0003_language_code_unique_lower.sql)\nALTER TABLE tests.shared_language_code DROP CONSTRAINT IF EXISTS shared_language_code_ix1;\nDROP INDEX IF EXISTS tests.shared_language_code_ix1;\nCREATE UNIQUE INDEX shared_language_code_ix1 ON tests.shared_language_code (lower(code));\n\n-- [追加] 監査の実施記録の重複(削除済み remove = true は再登録できる)\nCREATE UNIQUE INDEX IF NOT EXISTS trans_audit_detail_check_items_ix_active ON tests.trans_audit_detail_check_items (trans_audit_details_id, audit_std_checkitem_id) WHERE remove = false;\nCREATE UNIQUE INDEX IF NOT EXISTS trans_audit_complaint_ix_active ON tests.trans_audit_complaint (trans_complaint_id, trans_audit_detail_check_items_id) WHERE remove = false;\n\n-- [追加] 通貨・為替レート(doc: issue/20261126_0002.md)。削除済みの通貨のコードは再利用できる\nCREATE UNIQUE INDEX IF NOT EXISTS mstr_currency_ix_code_active ON tests.mstr_currency (code) WHERE remove = false;\nCREATE INDEX IF NOT EXISTS trans_exchange_rate_ix_lookup ON tests.trans_exchange_rate (mstr_currency_id, rate_date DESC) WHERE remove = false;\n\n-- [追加] レポートマスタ(doc: issue/20261201_0002.md)。標準は画面(アクセスパス)ごとに 1 件、コードは画面ごとに一意(削除済みは再利用できる)\nCREATE UNIQUE INDEX IF NOT EXISTS mstr_report_ix_default ON tests.mstr_report (info_access_path_id) WHERE is_default = true AND remove = false;\nCREATE UNIQUE INDEX IF NOT EXISTS mstr_report_ix_code_active ON tests.mstr_report (info_access_path_id, code) WHERE remove = false;",
+    "endQuery": "-- [PERO 取り込みログ] 取り込めなかった要素\n-- 取り込まない文: DROP VIEW IF × 163\n-- 取り込まない文: DROP TRIGGER IF × 3\n-- 取り込まない文: 主キーと重複するユニークインデックス(取り込まない) × 263\n\n-- [追加] コードの部分一意索引(doc/query/20261115_0002_code_unique_indexes.sql)。削除済み(remove = true)のコードは再利用できる\nCREATE UNIQUE INDEX IF NOT EXISTS mstr_stakeholder_ix_code_active ON tests.mstr_stakeholder (code) WHERE remove = false;\nCREATE UNIQUE INDEX IF NOT EXISTS mstr_capability_ix_code_active ON tests.mstr_capability (code) WHERE remove = false;\nCREATE UNIQUE INDEX IF NOT EXISTS mstr_license_ix_code_active ON tests.mstr_license (code) WHERE remove = false AND code IS NOT NULL;\nCREATE UNIQUE INDEX IF NOT EXISTS mstr_location_ix_code_active ON tests.mstr_location (code) WHERE remove = false AND code IS NOT NULL;\nCREATE UNIQUE INDEX IF NOT EXISTS info_staff_ix_code_active ON tests.info_staff (code) WHERE remove = false AND code IS NOT NULL;\nCREATE UNIQUE INDEX IF NOT EXISTS info_office_ix_code_active ON tests.info_office (code) WHERE remove = false;\nCREATE UNIQUE INDEX IF NOT EXISTS info_department_ix_code_active ON tests.info_department (code) WHERE remove = false;\n-- [追加] 言語コードの一意制約を、大文字小文字を区別しない一意索引にする(doc/query/20261116_0003_language_code_unique_lower.sql)\nALTER TABLE tests.shared_language_code DROP CONSTRAINT IF EXISTS shared_language_code_ix1;\nDROP INDEX IF EXISTS tests.shared_language_code_ix1;\nCREATE UNIQUE INDEX shared_language_code_ix1 ON tests.shared_language_code (lower(code));\n\n-- [追加] 監査の実施記録の重複(削除済み remove = true は再登録できる)\nCREATE UNIQUE INDEX IF NOT EXISTS trans_audit_detail_check_items_ix_active ON tests.trans_audit_detail_check_items (trans_audit_details_id, audit_std_checkitem_id) WHERE remove = false;\nCREATE UNIQUE INDEX IF NOT EXISTS trans_audit_complaint_ix_active ON tests.trans_audit_complaint (trans_complaint_id, trans_audit_detail_check_items_id) WHERE remove = false;\n\n-- [追加] 通貨・為替レート(doc: issue/20261126_0002.md)。削除済みの通貨のコードは再利用できる\nCREATE UNIQUE INDEX IF NOT EXISTS mstr_currency_ix_code_active ON tests.mstr_currency (code) WHERE remove = false;\nCREATE INDEX IF NOT EXISTS trans_exchange_rate_ix_lookup ON tests.trans_exchange_rate (mstr_currency_id, rate_date DESC) WHERE remove = false;\n\n-- [追加] レポートマスタ(doc: issue/20261201_0002.md)。標準は画面(アクセスパス)ごとに 1 件、コードは画面ごとに一意(削除済みは再利用できる)\nCREATE UNIQUE INDEX IF NOT EXISTS mstr_report_ix_default ON tests.mstr_report (info_access_path_id, is_record) WHERE is_default = true AND remove = false;\nCREATE UNIQUE INDEX IF NOT EXISTS mstr_report_ix_code_active ON tests.mstr_report (info_access_path_id, code) WHERE remove = false;",
     "schema": "tests",
     "includeSchema": true
   },
@@ -5563,7 +5563,7 @@
         "sqlite": ""
       },
       "bodies": {
-        "postgresql": "CREATE OR REPLACE FUNCTION tests.trg_02_history_mstr_report() RETURNS trigger AS\r\n$BODY$\r\nDECLARE\r\n    revisions int;\r\nBEGIN\r\n    IF (TG_OP = 'UPDATE') OR (TG_OP='INSERT') THEN\r\n        SELECT Max(revision) INTO revisions FROM tests.history_mstr_report WHERE mstr_report_id=NEW.mstr_report_id;\r\n        IF (revisions >= 0) THEN\r\n            IF (\r\n                NEW.mstr_report_id,\r\n                NEW.trans_file_id,\r\n                NEW.names,\r\n                NEW.code,\r\n                NEW.is_default,\r\n                NEW.info_access_path_id,\r\n                NEW.symbol,\r\n                NEW.remarks,\r\n                NEW.remove\r\n            ) IS NOT DISTINCT FROM (\r\n                OLD.mstr_report_id,\r\n                OLD.trans_file_id,\r\n                OLD.names,\r\n                OLD.code,\r\n                OLD.is_default,\r\n                OLD.info_access_path_id,\r\n                OLD.symbol,\r\n                OLD.remarks,\r\n                OLD.remove\r\n            )\r\n            THEN\r\n                RETURN NULL;\r\n            END IF;\r\n            NEW.revision := revisions + 1;\r\n        ELSE\r\n            NEW.revision := 1;\r\n        END IF;\r\n        INSERT INTO tests.history_mstr_report (\r\n            mstr_report_id,\r\n            trans_file_id,\r\n            names,\r\n            code,\r\n            is_default,\r\n            info_access_path_id,\r\n            revision,\r\n            symbol,\r\n            remarks,\r\n            update_at,\r\n            update_user_id,\r\n            update_user_history_id,\r\n            remove\r\n        )\r\n        VALUES\r\n        (\r\n            NEW.mstr_report_id,\r\n            NEW.trans_file_id,\r\n            NEW.names,\r\n            NEW.code,\r\n            NEW.is_default,\r\n            NEW.info_access_path_id,\r\n            NEW.revision,\r\n            NEW.symbol,\r\n            NEW.remarks,\r\n            NEW.update_at,\r\n            NEW.update_user_id,\r\n            NEW.update_user_history_id,\r\n            NEW.remove\r\n        );\r\n        RETURN NEW;\r\n    ELSEIF (TG_OP = 'DELETE') THEN\r\n        RETURN OLD;\r\n    END IF;\r\nEND\r\n$BODY$\r\nLANGUAGE plpgsql VOLATILE;",
+        "postgresql": "CREATE OR REPLACE FUNCTION tests.trg_02_history_mstr_report() RETURNS trigger AS\r\n$BODY$\r\nDECLARE\r\n    revisions int;\r\nBEGIN\r\n    IF (TG_OP = 'UPDATE') OR (TG_OP='INSERT') THEN\r\n        SELECT Max(revision) INTO revisions FROM tests.history_mstr_report WHERE mstr_report_id=NEW.mstr_report_id;\r\n        IF (revisions >= 0) THEN\r\n            IF (\r\n                NEW.mstr_report_id,\r\n                NEW.trans_file_id,\r\n                NEW.names,\r\n                NEW.code,\r\n                NEW.is_default,\r\n                NEW.is_record,\r\n                NEW.info_access_path_id,\r\n                NEW.symbol,\r\n                NEW.remarks,\r\n                NEW.remove\r\n            ) IS NOT DISTINCT FROM (\r\n                OLD.mstr_report_id,\r\n                OLD.trans_file_id,\r\n                OLD.names,\r\n                OLD.code,\r\n                OLD.is_default,\r\n                OLD.is_record,\r\n                OLD.info_access_path_id,\r\n                OLD.symbol,\r\n                OLD.remarks,\r\n                OLD.remove\r\n            )\r\n            THEN\r\n                RETURN NULL;\r\n            END IF;\r\n            NEW.revision := revisions + 1;\r\n        ELSE\r\n            NEW.revision := 1;\r\n        END IF;\r\n        INSERT INTO tests.history_mstr_report (\r\n            mstr_report_id,\r\n            trans_file_id,\r\n            names,\r\n            code,\r\n            is_default,\r\n            is_record,\r\n            info_access_path_id,\r\n            revision,\r\n            symbol,\r\n            remarks,\r\n            update_at,\r\n            update_user_id,\r\n            update_user_history_id,\r\n            remove\r\n        )\r\n        VALUES\r\n        (\r\n            NEW.mstr_report_id,\r\n            NEW.trans_file_id,\r\n            NEW.names,\r\n            NEW.code,\r\n            NEW.is_default,\r\n            NEW.is_record,\r\n            NEW.info_access_path_id,\r\n            NEW.revision,\r\n            NEW.symbol,\r\n            NEW.remarks,\r\n            NEW.update_at,\r\n            NEW.update_user_id,\r\n            NEW.update_user_history_id,\r\n            NEW.remove\r\n        );\r\n        RETURN NEW;\r\n    ELSEIF (TG_OP = 'DELETE') THEN\r\n        RETURN OLD;\r\n    END IF;\r\nEND\r\n$BODY$\r\nLANGUAGE plpgsql VOLATILE;",
         "mysql": "",
         "sqlserver": "",
         "sqlite": ""
@@ -11578,7 +11578,7 @@
         "sqlite": ""
       },
       "bodies": {
-        "postgresql": "CREATE OR REPLACE FUNCTION tests.report_set_default(\r\n    p_report_id uuid,\r\n    p_staff_id uuid DEFAULT NULL\r\n) RETURNS tests.mstr_report AS $$\r\nDECLARE\r\n    v_st record; v_r tests.mstr_report; v_row tests.mstr_report;\r\nBEGIN\r\n    SELECT * INTO v_st FROM tests.op_staff(p_staff_id);\r\n    SELECT * INTO v_r FROM tests.mstr_report WHERE mstr_report_id = p_report_id FOR UPDATE;\r\n    IF NOT FOUND THEN\r\n        RAISE EXCEPTION 'レポートが見つかりません (%)', p_report_id USING ERRCODE = 'OPR01';\r\n    END IF;\r\n    IF v_r.remove IS TRUE THEN\r\n        RAISE EXCEPTION '削除済みのレポートは標準にできません (%)', p_report_id USING ERRCODE = 'OPR03';\r\n    END IF;\r\n    -- 同じ画面(アクセスパス)のいまの標準を外してから、このレポートを標準にする(標準は画面ごとに 1 件の一意索引に当たらない順)\r\n    UPDATE tests.mstr_report\r\n       SET is_default = false, update_user_id = v_st.staff_id, update_user_history_id = v_st.staff_history_id\r\n     WHERE info_access_path_id = v_r.info_access_path_id AND is_default IS TRUE AND remove IS FALSE\r\n       AND mstr_report_id <> p_report_id;\r\n    UPDATE tests.mstr_report\r\n       SET is_default = true, update_user_id = v_st.staff_id, update_user_history_id = v_st.staff_history_id\r\n     WHERE mstr_report_id = p_report_id;\r\n    -- すでに標準だったとき、更新は履歴のトリガーが握りつぶすため、読み直して返す\r\n    SELECT * INTO v_row FROM tests.mstr_report WHERE mstr_report_id = p_report_id;\r\n    RETURN v_row;\r\nEND\r\n$$ LANGUAGE plpgsql VOLATILE;",
+        "postgresql": "CREATE OR REPLACE FUNCTION tests.report_set_default(\r\n    p_report_id uuid,\r\n    p_staff_id uuid DEFAULT NULL\r\n) RETURNS tests.mstr_report AS $$\r\nDECLARE\r\n    v_st record; v_r tests.mstr_report; v_row tests.mstr_report;\r\nBEGIN\r\n    SELECT * INTO v_st FROM tests.op_staff(p_staff_id);\r\n    SELECT * INTO v_r FROM tests.mstr_report WHERE mstr_report_id = p_report_id FOR UPDATE;\r\n    IF NOT FOUND THEN\r\n        RAISE EXCEPTION 'レポートが見つかりません (%)', p_report_id USING ERRCODE = 'OPR01';\r\n    END IF;\r\n    IF v_r.remove IS TRUE THEN\r\n        RAISE EXCEPTION '削除済みのレポートは標準にできません (%)', p_report_id USING ERRCODE = 'OPR03';\r\n    END IF;\r\n    -- 同じ画面(アクセスパス)・同じ種類(is_record)のいまの標準を外してから、このレポートを標準にする(標準は画面ごとに 1 件の一意索引に当たらない順)\r\n    UPDATE tests.mstr_report\r\n       SET is_default = false, update_user_id = v_st.staff_id, update_user_history_id = v_st.staff_history_id\r\n     WHERE info_access_path_id = v_r.info_access_path_id AND is_default IS TRUE AND remove IS FALSE AND is_record = v_r.is_record\r\n       AND mstr_report_id <> p_report_id;\r\n    UPDATE tests.mstr_report\r\n       SET is_default = true, update_user_id = v_st.staff_id, update_user_history_id = v_st.staff_history_id\r\n     WHERE mstr_report_id = p_report_id;\r\n    -- すでに標準だったとき、更新は履歴のトリガーが握りつぶすため、読み直して返す\r\n    SELECT * INTO v_row FROM tests.mstr_report WHERE mstr_report_id = p_report_id;\r\n    RETURN v_row;\r\nEND\r\n$$ LANGUAGE plpgsql VOLATILE;",
         "mysql": "",
         "sqlserver": "",
         "sqlite": ""
@@ -32607,6 +32607,22 @@
           "comment": "デフォルト"
         },
         {
+          "id": 6291,
+          "logicalName": "レコードレポート",
+          "physicalName": "is_record",
+          "typeId": "boolean",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": true,
+          "defaultKind": "value",
+          "defaultValue": "false",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "レコードレポート(1 件を出す。子を含む)。false はリストレポート(一覧)。標準は画面と種類(is_record)ごとに 1 件"
+        },
+        {
           "id": 1499,
           "logicalName": "アクセスパスID",
           "physicalName": "info_access_path_id",
@@ -44359,6 +44375,22 @@
           "defaultMethodId": null,
           "defaultExpression": "",
           "comment": "デフォルト"
+        },
+        {
+          "id": 6290,
+          "logicalName": "レコードレポート",
+          "physicalName": "is_record",
+          "typeId": "boolean",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": true,
+          "defaultKind": "value",
+          "defaultValue": "false",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "レコードレポート(1 件を出す。子を含む)。false はリストレポート(一覧)。標準は画面と種類(is_record)ごとに 1 件"
         },
         {
           "id": 2350,
@@ -68863,10 +68895,10 @@
         "columns": []
       },
       "sql": {
-        "sql": "SELECT\n    r.mstr_report_id\n    , r.symbol\n    , r.code\n    , r.is_default\n    , r.revision\n    , r.info_access_path_id\n    , p.usecase_path\n    , r.names\n    , r.trans_file_id\n    , f.name AS file_name\n    , f.media_type AS file_media_type\n    , (r.trans_file_id IS NOT NULL) AS has_file\n    , r.remarks\n    , r.update_at\nFROM tests.mstr_report AS r\nINNER JOIN tests.info_access_path AS p ON p.info_access_path_id = r.info_access_path_id AND p.remove IS FALSE\nLEFT JOIN tests.trans_file AS f ON f.trans_file_id = r.trans_file_id AND f.remove IS FALSE\nWHERE r.remove IS FALSE"
+        "sql": "SELECT\n    r.mstr_report_id\n    , r.symbol\n    , r.code\n    , r.is_default\n    , r.is_record\n    , r.revision\n    , r.info_access_path_id\n    , p.usecase_path\n    , r.names\n    , r.trans_file_id\n    , f.name AS file_name\n    , f.media_type AS file_media_type\n    , (r.trans_file_id IS NOT NULL) AS has_file\n    , r.remarks\n    , r.update_at\nFROM tests.mstr_report AS r\nINNER JOIN tests.info_access_path AS p ON p.info_access_path_id = r.info_access_path_id AND p.remove IS FALSE\nLEFT JOIN tests.trans_file AS f ON f.trans_file_id = r.trans_file_id AND f.remove IS FALSE\nWHERE r.remove IS FALSE"
       },
       "preQuery": "",
-      "postQuery": "COMMENT ON COLUMN tests.v_report_for_screen.mstr_report_id IS 'レポートID';\nCOMMENT ON COLUMN tests.v_report_for_screen.symbol IS 'リニアシンボル';\nCOMMENT ON COLUMN tests.v_report_for_screen.code IS 'コード';\nCOMMENT ON COLUMN tests.v_report_for_screen.is_default IS '標準(画面ごとに 1 件まで)';\nCOMMENT ON COLUMN tests.v_report_for_screen.revision IS 'レビジョン';\nCOMMENT ON COLUMN tests.v_report_for_screen.info_access_path_id IS 'アクセスパスID';\nCOMMENT ON COLUMN tests.v_report_for_screen.usecase_path IS '画面のパス(アクセスパス)';\nCOMMENT ON COLUMN tests.v_report_for_screen.names IS '名前(呼称)ID';\nCOMMENT ON COLUMN tests.v_report_for_screen.trans_file_id IS 'ファイルID';\nCOMMENT ON COLUMN tests.v_report_for_screen.file_name IS 'ファイル名';\nCOMMENT ON COLUMN tests.v_report_for_screen.file_media_type IS 'ファイルの種類';\nCOMMENT ON COLUMN tests.v_report_for_screen.has_file IS 'ファイルがある';\nCOMMENT ON COLUMN tests.v_report_for_screen.remarks IS '備考';\nCOMMENT ON COLUMN tests.v_report_for_screen.update_at IS '更新日時';"
+      "postQuery": "COMMENT ON COLUMN tests.v_report_for_screen.mstr_report_id IS 'レポートID';\nCOMMENT ON COLUMN tests.v_report_for_screen.symbol IS 'リニアシンボル';\nCOMMENT ON COLUMN tests.v_report_for_screen.code IS 'コード';\nCOMMENT ON COLUMN tests.v_report_for_screen.is_default IS '標準(画面ごとに 1 件まで)';\nCOMMENT ON COLUMN tests.v_report_for_screen.is_record IS 'レコードレポート(1 件を出す。false はリストレポート)';\nCOMMENT ON COLUMN tests.v_report_for_screen.revision IS 'レビジョン';\nCOMMENT ON COLUMN tests.v_report_for_screen.info_access_path_id IS 'アクセスパスID';\nCOMMENT ON COLUMN tests.v_report_for_screen.usecase_path IS '画面のパス(アクセスパス)';\nCOMMENT ON COLUMN tests.v_report_for_screen.names IS '名前(呼称)ID';\nCOMMENT ON COLUMN tests.v_report_for_screen.trans_file_id IS 'ファイルID';\nCOMMENT ON COLUMN tests.v_report_for_screen.file_name IS 'ファイル名';\nCOMMENT ON COLUMN tests.v_report_for_screen.file_media_type IS 'ファイルの種類';\nCOMMENT ON COLUMN tests.v_report_for_screen.has_file IS 'ファイルがある';\nCOMMENT ON COLUMN tests.v_report_for_screen.remarks IS '備考';\nCOMMENT ON COLUMN tests.v_report_for_screen.update_at IS '更新日時';"
     }
   ],
   "relationships": [

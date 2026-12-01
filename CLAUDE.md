@@ -183,9 +183,9 @@ DB のビュー(`06_cteate_test.sql`)が計算し、アプリ(`packages/features
 
 ## 帳票(レポートマスタ)
 
-画面(アクセスパス)ごとに、**標準のレポート 1 件と、使えるレポート(複数)**を持つ。決定の経緯は `issue/20261201_0002.md`。
+画面(アクセスパス)ごとに、**標準のレポート 1 件と、使えるレポート(複数)**を持つ。種類は、リストレポート(台帳のような一覧)とレコードレポート(請求書のような 1 件。子を含む)で、**標準は画面と種類ごとに 1 件**。決定の経緯は `issue/20261201_0002.md`・`issue/20261201_0003.md`。
 
-1.  **DB**(`mstr_report`。PERO → `06`): `info_access_path_id`(NOT NULL)が属する画面。`is_default`(標準)の既定は false。**標準は画面ごとに 1 件**(部分一意索引 `mstr_report_ix_default`。削除済みを除く)。**コードは画面ごとに一意**(`mstr_report_ix_code_active`)。**標準の切り替えは DB 関数 `report_set_default`**(同じ画面の標準を外して付ける。1 回の呼び出し = 1 トランザクション。errcode `OPR00`・`OPR01` レポートが無い・`OPR03` 削除済み)。画面ごとの一覧は**ビュー `v_report_for_screen`**(`usecase_path`・`is_default`・`revision`・ファイルの ID・名前・種類・`has_file`。画面は、この列で判定する)。**登録・更新・削除は管理者だけ**(`trg_00_admin_only_report`。汎用の `trg_00_admin_only_table` を使う。`ADM01`)。読み取りは全員。
+1.  **DB**(`mstr_report`。PERO → `06`): `info_access_path_id`(NOT NULL)が属する画面。`is_default`(標準)の既定は false。`is_record`(レコードレポートか。false はリストレポート。履歴・ビューにも持つ)。**標準は画面と種類(`is_record`)ごとに 1 件**(部分一意索引 `mstr_report_ix_default (info_access_path_id, is_record)`。削除済みを除く)。**コードは画面ごとに一意**(`mstr_report_ix_code_active`)。**標準の切り替えは DB 関数 `report_set_default`**(同じ画面・同じ種類の標準を外して付ける。1 回の呼び出し = 1 トランザクション。errcode `OPR00`・`OPR01` レポートが無い・`OPR03` 削除済み)。画面ごとの一覧は**ビュー `v_report_for_screen`**(`usecase_path`・`is_default`・`revision`・ファイルの ID・名前・種類・`has_file`。画面は、この列で判定する)。**登録・更新・削除は管理者だけ**(`trg_00_admin_only_report`。汎用の `trg_00_admin_only_table` を使う。`ADM01`)。読み取りは全員。
 1.  **レポートの定義**: `report_template` の JSON を、`trans_file`(名前・種類 `application/json`。**実体は PocketBase**。ほかのファイルと同じ仕組み。`binary_data` は空文字)に置く。版は `mstr_report.revision` と履歴(`history_mstr_report`)。
 1.  **他の画面からの利用**: `trans_inspection_report`(点検レポート実績)が `mstr_report` を参照する(構造は変えない)。選べるレポートは、点検の画面のアクセスパスのものだけ(ビューで絞る)。
 1.  **アプリ**: `packages/features/report`(解決順: 利用者が選んだもの > DB の標準 > 同梱の標準。画面からは `reportDestinationFor`・データの提供元 `IReportDataProvider`)。**出力の記録**(どの版を、誰が、いつ出したか)は、今回は作らない(必要になったら追記のみの表を足す)。

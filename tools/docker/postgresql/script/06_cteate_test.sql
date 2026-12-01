@@ -9369,6 +9369,7 @@ CREATE TABLE tests.mstr_report (
   names uuid NOT NULL,
   code varchar(255) NOT NULL,
   is_default boolean DEFAULT false,
+  is_record boolean DEFAULT false NOT NULL,
   info_access_path_id uuid NOT NULL,
   revision integer DEFAULT 1,
   symbol varchar(16) DEFAULT '',
@@ -9393,6 +9394,7 @@ COMMENT ON COLUMN tests.mstr_report.names IS '名前';
 COMMENT ON COLUMN tests.mstr_report.code IS 'コード';
 
 COMMENT ON COLUMN tests.mstr_report.is_default IS 'デフォルト';
+COMMENT ON COLUMN tests.mstr_report.is_record IS 'レコードレポート(1 件を出す。子を含む)。false はリストレポート(一覧)。標準は画面と種類(is_record)ごとに 1 件';
 
 COMMENT ON COLUMN tests.mstr_report.info_access_path_id IS 'アクセスパスID';
 
@@ -9425,10 +9427,10 @@ BEGIN
     IF v_r.remove IS TRUE THEN
         RAISE EXCEPTION '削除済みのレポートは標準にできません (%)', p_report_id USING ERRCODE = 'OPR03';
     END IF;
-    -- 同じ画面(アクセスパス)のいまの標準を外してから、このレポートを標準にする(標準は画面ごとに 1 件の一意索引に当たらない順)
+    -- 同じ画面(アクセスパス)・同じ種類(is_record)のいまの標準を外してから、このレポートを標準にする(標準は画面ごとに 1 件の一意索引に当たらない順)
     UPDATE tests.mstr_report
        SET is_default = false, update_user_id = v_st.staff_id, update_user_history_id = v_st.staff_history_id
-     WHERE info_access_path_id = v_r.info_access_path_id AND is_default IS TRUE AND remove IS FALSE
+     WHERE info_access_path_id = v_r.info_access_path_id AND is_default IS TRUE AND remove IS FALSE AND is_record = v_r.is_record
        AND mstr_report_id <> p_report_id;
     UPDATE tests.mstr_report
        SET is_default = true, update_user_id = v_st.staff_id, update_user_history_id = v_st.staff_history_id
@@ -9448,6 +9450,7 @@ CREATE TABLE tests.history_mstr_report (
   names uuid NOT NULL,
   code varchar(255) NOT NULL,
   is_default boolean DEFAULT true,
+  is_record boolean DEFAULT false NOT NULL,
   info_access_path_id uuid NOT NULL,
   revision integer DEFAULT 1,
   symbol varchar(16) DEFAULT '',
@@ -9474,6 +9477,7 @@ COMMENT ON COLUMN tests.history_mstr_report.names IS '名前';
 COMMENT ON COLUMN tests.history_mstr_report.code IS 'コード';
 
 COMMENT ON COLUMN tests.history_mstr_report.is_default IS 'デフォルト';
+COMMENT ON COLUMN tests.history_mstr_report.is_record IS 'レコードレポート(1 件を出す。子を含む)。false はリストレポート(一覧)。標準は画面と種類(is_record)ごとに 1 件';
 
 COMMENT ON COLUMN tests.history_mstr_report.info_access_path_id IS 'アクセスパスID';
 
@@ -25282,6 +25286,7 @@ SELECT
     , r.symbol
     , r.code
     , r.is_default
+    , r.is_record
     , r.revision
     , r.info_access_path_id
     , p.usecase_path
@@ -25307,6 +25312,7 @@ COMMENT ON COLUMN tests.v_report_for_screen.mstr_report_id IS 'レポートID';
 COMMENT ON COLUMN tests.v_report_for_screen.symbol IS 'リニアシンボル';
 COMMENT ON COLUMN tests.v_report_for_screen.code IS 'コード';
 COMMENT ON COLUMN tests.v_report_for_screen.is_default IS '標準(画面ごとに 1 件まで)';
+COMMENT ON COLUMN tests.v_report_for_screen.is_record IS 'レコードレポート(1 件を出す。false はリストレポート)';
 COMMENT ON COLUMN tests.v_report_for_screen.revision IS 'レビジョン';
 COMMENT ON COLUMN tests.v_report_for_screen.info_access_path_id IS 'アクセスパスID';
 COMMENT ON COLUMN tests.v_report_for_screen.usecase_path IS '画面のパス(アクセスパス)';
@@ -35384,6 +35390,7 @@ BEGIN
                 NEW.names,
                 NEW.code,
                 NEW.is_default,
+                NEW.is_record,
                 NEW.info_access_path_id,
                 NEW.symbol,
                 NEW.remarks,
@@ -35394,6 +35401,7 @@ BEGIN
                 OLD.names,
                 OLD.code,
                 OLD.is_default,
+                OLD.is_record,
                 OLD.info_access_path_id,
                 OLD.symbol,
                 OLD.remarks,
@@ -35412,6 +35420,7 @@ BEGIN
             names,
             code,
             is_default,
+            is_record,
             info_access_path_id,
             revision,
             symbol,
@@ -35428,6 +35437,7 @@ BEGIN
             NEW.names,
             NEW.code,
             NEW.is_default,
+            NEW.is_record,
             NEW.info_access_path_id,
             NEW.revision,
             NEW.symbol,
@@ -39322,5 +39332,5 @@ CREATE UNIQUE INDEX IF NOT EXISTS mstr_currency_ix_code_active ON tests.mstr_cur
 CREATE INDEX IF NOT EXISTS trans_exchange_rate_ix_lookup ON tests.trans_exchange_rate (mstr_currency_id, rate_date DESC) WHERE remove = false;
 
 -- [追加] レポートマスタ(doc: issue/20261201_0002.md)。標準は画面(アクセスパス)ごとに 1 件、コードは画面ごとに一意(削除済みは再利用できる)
-CREATE UNIQUE INDEX IF NOT EXISTS mstr_report_ix_default ON tests.mstr_report (info_access_path_id) WHERE is_default = true AND remove = false;
+CREATE UNIQUE INDEX IF NOT EXISTS mstr_report_ix_default ON tests.mstr_report (info_access_path_id, is_record) WHERE is_default = true AND remove = false;
 CREATE UNIQUE INDEX IF NOT EXISTS mstr_report_ix_code_active ON tests.mstr_report (info_access_path_id, code) WHERE remove = false;
