@@ -1,4 +1,3 @@
-import 'package:baton_lib/baton_lib.dart';
 import 'package:entity_screens/entity_screens.dart';
 import 'package:feature_shared/feature_shared.dart';
 import 'package:flutter/material.dart';
@@ -22,7 +21,7 @@ void main() {
 
   test('発注の台帳に、行の操作「report_record」がある(明細には無い)', () {
     final d = module.definitions.firstWhere((d) => d.key == 'purchase');
-    expect(d.rowActions.map((a) => a.key), contains('report_record'));
+    expect(d.rowActions.map((a) => a.key), contains(recordReportActionKey));
     final detail = module.definitions.firstWhere((d) => d.key == 'purdetail');
     expect(detail.rowActions.map((a) => a.key), isNot(contains('report_record')));
   });
@@ -46,10 +45,8 @@ void main() {
     }
     final purchases = await catalog.repository('purchase')!.find(take: 10);
     expect(purchases, isNotEmpty);
-    expect(
-      await module.handleRowAction(ref, const RowAction(key: 'report_record', target: ''), purchases.first),
-      isTrue,
-    );
+    // 行の操作「report_record」は、台帳(EntityFeatureModule)が処理する。ここでは、その中身(openRecordReport)を確かめる
+    await module.openRecordReport(ref, 'purchase', purchases.first);
     final dest = bus.executed.single as ScreenFeatureDestination;
     expect(dest.featureId, 'report');
     expect(dest.query, {'path': '/e/purchase', 'kind': 'record'});

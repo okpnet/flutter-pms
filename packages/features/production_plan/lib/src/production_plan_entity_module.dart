@@ -14,8 +14,13 @@ import 'i18n/strings_provider.dart';
 class ProductionPlanEntityModule extends EntityFeatureModule {
   const ProductionPlanEntityModule();
 
+  /// 行の操作「レコード帳票」: 生産計画(子の作業指示を含む)・作業指示(1 件)。作業指示になるもの(生産計画)は、子を含めて出す。
+  static const _recordReports = {'opsplan', 'workplan'};
+
   @override
-  List<EntityDefinition> get definitions => productionPlanDefinitions;
+  List<EntityDefinition> get definitions => [
+    for (final d in productionPlanDefinitions) _recordReports.contains(d.key) ? withRecordReportAction(d) : d,
+  ];
 
   @override
   Map<String, List<EntityRecord>> get seeds => productionPlanSeeds;

@@ -81,6 +81,7 @@ feature_shared: 機能パッケージとアプリの共通の口(CommandBus の 
 | `CalendarFirstWeekdayNotifier` | クラス |  | `lib/src/ui_settings.dart` |
 | `CalendarVisibleWeekdaysNotifier` | クラス |  | `lib/src/ui_settings.dart` |
 | `ExtraFieldLabels` | クラス | 生成された表示名([base])に、手書きの行の操作などの項目名([extra])を足す(Decorator)。 | `lib/src/extra_field_labels.dart` |
+| `withRecordReportAction` | 関数 | 実体の定義に、行の操作「レコード帳票」を足した定義を返す(選んだ 1 件の項目と、所有する子の台帳・明細を帳票にする)。 | `lib/src/extra_field_labels.dart` |
 | `withRowAction` | 関数 | 実体の定義に、行の操作を 1 つ足した定義を返す(生成された定義は直接編集しない)。 | `lib/src/extra_field_labels.dart` |
 | `withReverseList` | 関数 | 実体の定義に、関連する実体の一覧を 1 つ足した定義を返す(編集画面の下に出す。[ReverseList.editable] なら追加・編集もできる)。 | `lib/src/extra_field_labels.dart` |
 | `withFields` | 関数 | 実体の定義の項目(または関連する実体の一覧)だけを入れ替えた定義を返す(例: 台帳の列から項目を外す)。 | `lib/src/extra_field_labels.dart` |

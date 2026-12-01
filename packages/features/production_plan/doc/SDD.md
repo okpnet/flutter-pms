@@ -76,7 +76,7 @@ production_plan: 生産計画 機能の実装(画面・ルート・ハンドラ)
 
 ## 8. テスト方針
 
-テストファイル: `test/graphql_mrp_gateway_test.dart`(16)、`test/mrp_test.dart`(23)、`test/production_plan_connection_test.dart`(4)、`test/production_plan_entities_test.dart`(4)、`test/work_plan_compliance_metric_source_test.dart`(3)
+テストファイル: `test/graphql_mrp_gateway_test.dart`(16)、`test/mrp_test.dart`(23)、`test/production_plan_connection_test.dart`(4)、`test/production_plan_entities_test.dart`(4)、`test/record_report_test.dart`(2)、`test/work_plan_compliance_metric_source_test.dart`(3)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 

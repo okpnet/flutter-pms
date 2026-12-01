@@ -27,6 +27,15 @@ class ExtraFieldLabels implements EntityLabels {
       reverses['$entityKey.$reverseEntityKey'] ?? base.reverse(entityKey, reverseEntityKey);
 }
 
+/// 行の操作「レコード帳票」(選んだ 1 件 + 子を帳票にする)のキー。機能の台帳が [withRecordReportAction] で足すと、
+/// [EntityFeatureModule] が処理する(名前も [EntityFeatureModule] が言語に合わせて出す)。
+const String recordReportActionKey = 'report_record';
+
+/// 実体の定義に、行の操作「レコード帳票」を足した定義を返す(選んだ 1 件の項目と、所有する子の台帳・明細を帳票にする)。
+/// 帳票の出力の機能を組み込むアプリ(`entityReportEnabledProvider` が true)で使える。
+EntityDefinition withRecordReportAction(EntityDefinition d) =>
+    withRowAction(d, const RowAction(key: recordReportActionKey, target: ''));
+
 /// 実体の定義に、行の操作を 1 つ足した定義を返す(生成された定義は直接編集しない)。
 EntityDefinition withRowAction(EntityDefinition d, RowAction action) => EntityDefinition(
   key: d.key,

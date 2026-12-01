@@ -18,8 +18,6 @@ class PurchasingModule extends EntityFeatureModule {
 
   static const _complaintAction = RowAction(key: 'complaint', target: '');
 
-  /// 発注の行の操作「レコード帳票」(選んだ 1 件の発注と、発注明細を帳票にする。レポートマスタのレコードレポート)。
-  static const _recordReportAction = RowAction(key: 'report_record', target: '');
 
   /// purchaserec の台帳に、行の操作「異常を登録」(品質管理の異常の登録の画面へ。対象を決めて開く)を足す。
   @override
@@ -27,17 +25,14 @@ class PurchasingModule extends EntityFeatureModule {
     for (final d in purchasingDefinitions)
       switch (d.key) {
         'purchaserec' => withRowAction(d, _complaintAction),
-        'purchase' => withRowAction(d, _recordReportAction),
+        // 発注の行の操作「レコード帳票」(選んだ 1 件の発注と、発注明細を帳票にする。レポートマスタのレコードレポート)
+        'purchase' => withRecordReportAction(d),
         _ => d,
       },
   ];
 
   @override
   Future<bool> handleRowAction(WidgetRef ref, RowAction action, EntityRecord record) async {
-    if (action.key == _recordReportAction.key) {
-      await openRecordReport(ref, 'purchase', record);
-      return true;
-    }
     if (action.key != 'complaint') return false;
     final label = record.valueOf('receive_at');
     await ref.read(commandBusProvider).execute(
@@ -52,10 +47,7 @@ class PurchasingModule extends EntityFeatureModule {
   @override
   EntityLabels labelsOf(WidgetRef ref) {
     final t = ref.watch(purchasingStringsProvider);
-    return ExtraFieldLabels(PurchasingLabels(t), {
-      'purchaserec.complaint': t.complaintAction.purchaseRec,
-      'purchase.report_record': t.complaintAction.reportRecord,
-    });
+    return ExtraFieldLabels(PurchasingLabels(t), {'purchaserec.complaint': t.complaintAction.purchaseRec});
   }
 
   @override

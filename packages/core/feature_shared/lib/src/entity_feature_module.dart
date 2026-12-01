@@ -10,6 +10,7 @@ import 'command_bus_provider.dart';
 import 'feature_module.dart';
 import 'entity_new_defaults_provider.dart';
 import 'entity_report_request.dart';
+import 'extra_field_labels.dart';
 import 'locale_provider.dart';
 import 'menu.dart';
 import 'screen_feature_module.dart' show ScreenFeatureDestination;
@@ -425,6 +426,11 @@ abstract class EntityFeatureModule implements FeatureModule, MenuContributor {
         // 行への操作(台帳の上部のメニューで、選んだ行に対して選ぶ): 別の実体の新規登録を、行の値を初期値にして開く
         // (開く先は別の機能でもよい)。機能が処理する操作([handleRowAction])は、そちらを使う
         onAction: (action, r) async {
+          // 行の操作「レコード帳票」は、どの台帳でも同じ(選んだ 1 件 + 子)
+          if (action.key == recordReportActionKey) {
+            await openRecordReport(ref, key, r);
+            return;
+          }
           if (await handleRowAction(ref, action, r)) return;
           await bus.execute(
             EntityEditDestination(
@@ -649,11 +655,29 @@ abstract class EntityFeatureModule implements FeatureModule, MenuContributor {
 
   EntityScope _scope(WidgetRef ref) => EntityScope(
     catalog: ref.watch(entityCatalogProvider),
-    labels: labelsOf(ref),
+    labels: _RecordReportLabels(labelsOf(ref), ref.watch(localeProvider).languageCode == 'ja' ? 'レコード帳票' : 'Record report'),
     strings: ref.watch(entityScreenStringsProvider),
     fileTransfer: ref.watch(entityFileTransferProvider),
     groupLabel: menuGroupLabel(ref),
     money: ref.watch(moneyFormatProvider),
     languageCode: ref.watch(localeProvider).languageCode,
   );
+}
+
+/// 行の操作「レコード帳票」([recordReportActionKey])の名前を足す(Decorator)。機能ごとの表示名には持たせない。
+class _RecordReportLabels implements EntityLabels {
+  const _RecordReportLabels(this.base, this.recordReport);
+
+  final EntityLabels base;
+  final String recordReport;
+
+  @override
+  String entity(String entityKey) => base.entity(entityKey);
+
+  @override
+  String field(String entityKey, String fieldKey) =>
+      fieldKey == recordReportActionKey ? recordReport : base.field(entityKey, fieldKey);
+
+  @override
+  String reverse(String entityKey, String reverseEntityKey) => base.reverse(entityKey, reverseEntityKey);
 }

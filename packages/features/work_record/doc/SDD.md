@@ -68,7 +68,7 @@ work_record: 作業実績 機能の実装(画面・ルート・ハンドラ)。�
 
 ## 8. テスト方針
 
-テストファイル: `test/pick_test.dart`(3)、`test/register_connection_test.dart`(2)、`test/register_gateway_test.dart`(10)、`test/register_page_test.dart`(9)、`test/work_record_connection_test.dart`(2)、`test/work_record_entities_test.dart`(4)
+テストファイル: `test/pick_test.dart`(3)、`test/record_report_test.dart`(2)、`test/register_connection_test.dart`(2)、`test/register_gateway_test.dart`(10)、`test/register_page_test.dart`(9)、`test/work_record_connection_test.dart`(2)、`test/work_record_entities_test.dart`(4)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 

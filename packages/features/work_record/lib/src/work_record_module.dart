@@ -27,7 +27,13 @@ class WorkRecordModule extends EntityFeatureModule {
 
   @override
   /// 生成された定義に、選択用の実体(作業実績・ロット。手書き)を足す。
-  List<EntityDefinition> get definitions => [...workRecordDefinitions, ...pickDefinitions];
+  /// 行の操作「レコード帳票」: 作業実績(子の成績書を含む)・コンテナ・ロットの在庫(バーコードの入出庫の対象)を、1 件ずつ帳票にする。
+  List<EntityDefinition> get definitions => [
+    for (final d in workRecordDefinitions) _recordReports.contains(d.key) ? withRecordReportAction(d) : d,
+    ...pickDefinitions,
+  ];
+
+  static const _recordReports = {'workrec', 'container', 'stockstatus'};
 
   @override
   Map<String, List<EntityRecord>> get seeds => {...workRecordSeeds, ...pickSeeds};
