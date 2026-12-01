@@ -8,7 +8,7 @@
 
 screen_mvvm: 画面(View)と機能(ViewModel)を分け、テーマからデザインを適用し、固定ラベルを注入して多言語にする MVVM の基盤。
 
-画面(View)と機能(ViewModel)を分け、テーマからデザインを適用し、固定ラベルを注入して多言語にする MVVM の基盤。`pms_app_example`(と `pms_app`)へ機能を足すときの、画面の作り方の土台。ルートの `CLAUDE.md` の規則を適用する。 最初の利用者は `tools/report_designer`(帳票作成アプリ)。
+画面(View)と機能(ViewModel)を分け、テーマからデザインを適用し、固定ラベルを注入して多言語にする MVVM の基盤。`pms_app_example`(と `pms_app`)へ機能を足すときの、画面の作り方の土台。ルートの `CLAUDE.md` の規則を適用する。 利用者: `tools/report_designer`(帳票作成アプリ)・`packages/features/report`(帳票の出力。アプリに組み込んだ最初の機能)。
 
 ### 1.2 範囲
 
@@ -20,7 +20,7 @@ screen_mvvm: 画面(View)と機能(ViewModel)を分け、テーマからデザ�
 
 ### 2.1 利用元(このライブラリを使うもの)
 
-`report_designer`(ツール)
+`report_designer`(ツール)、`feature_shared`(パッケージ)、`report`(パッケージ)
 
 ### 2.2 依存先(ワークスペース内)
 

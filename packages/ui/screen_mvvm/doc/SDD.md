@@ -51,7 +51,7 @@ screen_mvvm: 画面(View)と機能(ViewModel)を分け、テーマからデザ�
 ## 5. 依存関係
 
 - 依存先(ワークスペース内): `theme_lib`、`localized_values`
-- 利用元: `report_designer`(ツール)
+- 利用元: `report_designer`(ツール)、`feature_shared`(パッケージ)、`report`(パッケージ)
 - 外部パッケージ: なし
 
 ## 6. 設計上の決定(`CLAUDE.md` より)

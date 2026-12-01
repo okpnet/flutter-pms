@@ -27,8 +27,13 @@ class ScreenPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final d = ScreenDesign.of(context);
     final heading = titleKey != null ? context.label(titleKey!) : title;
-    return DecoratedBox(
-      decoration: d.panelDecoration(),
+    // Material にして、中の ListTile などのインクが見えるようにする(DecoratedBox の色は、インクを隠す)
+    return Material(
+      color: d.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: d.borderRadius,
+        side: BorderSide(color: d.line, width: d.borderWidth),
+      ),
       child: Padding(
         padding: padding ?? EdgeInsets.all(d.gap),
         child: Column(

@@ -20,7 +20,7 @@ report_template: 帳票の定義(用紙・要素・固定ラベルの多言語�
 
 ### 2.1 利用元(このライブラリを使うもの)
 
-`report_designer`(ツール)、`report_view`(パッケージ)
+`report_designer`(ツール)、`report`(パッケージ)、`report_view`(パッケージ)
 
 ### 2.2 依存先(ワークスペース内)
 

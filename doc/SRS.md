@@ -201,7 +201,7 @@
 
 <!-- doc_gen:index:begin -->
 
-ライブラリ 77 件(使われていないライブラリ 3 件は、文書を作らず、`issue/202611.md#20261128_0001` に削除の対象として記録した)。
+ライブラリ 78 件(使われていないライブラリ 4 件は、文書を作らず、`issue/202611.md#20261128_0001` に削除の対象として記録した)。
 
 ### core
 
@@ -209,7 +209,7 @@
 |---|---|---|---|---|
 | `baton_lib` | このライブラリ`baton_lib`は、パッケージGoRouterと画面ページをもつ機能毎のライブラリをコマンドでつなぎ、責務を分離します。機能が分離された別のページへの遷移や、同… | 18 | [SRS](../packages/core/baton_lib/doc/SRS.md) | [SDD](../packages/core/baton_lib/doc/SDD.md) |
 | `current_user` | ログイン中のユーザー(担当者)の状態管理。認証(PocketBase)とデータ(GraphQL)の間をつなぐインターフェイスと、一度引いた担当者の履歴・言語を保持する。 | 1 | [SRS](../packages/core/current_user/doc/SRS.md) | [SDD](../packages/core/current_user/doc/SDD.md) |
-| `feature_shared` | 機能パッケージとアプリの共通の口(CommandBus の Provider、FeatureModule)。 | 56 | [SRS](../packages/core/feature_shared/doc/SRS.md) | [SDD](../packages/core/feature_shared/doc/SDD.md) |
+| `feature_shared` | 機能パッケージとアプリの共通の口(CommandBus の Provider、FeatureModule)。 | 58 | [SRS](../packages/core/feature_shared/doc/SRS.md) | [SDD](../packages/core/feature_shared/doc/SDD.md) |
 | `page_mediator_extension` | ページ用の拡張(Mediator)。データ取得(data_strategist)・設定の保存(settings_keeper)・セッション確認を、インターフェイス経由でページへ提供… | 6 | [SRS](../packages/core/page_mediator_extension/doc/SRS.md) | [SDD](../packages/core/page_mediator_extension/doc/SDD.md) |
 | `selection_result` | 選択画面が呼び出し元へ返す選択の結果(対象の種類・一意な id・任意の値)。JSON にもできる。 | 2 | [SRS](../packages/core/selection_result/doc/SRS.md) | [SDD](../packages/core/selection_result/doc/SDD.md) |
 | `settings_keeper` | ローカル設定の保存と復元(Memento)。保存の手段はアプリ側で差し替えられる(Strategy)。 | 8 | [SRS](../packages/core/settings_keeper/doc/SRS.md) | [SDD](../packages/core/settings_keeper/doc/SDD.md) |
@@ -224,8 +224,9 @@
 | `entity_screens` | 実体の定義(項目・種類・親子)から、台帳(テーブル/ツリー)と編集の画面を作る共通部品。 | 18 | [SRS](../packages/ui/entity_screens/doc/SRS.md) | [SDD](../packages/ui/entity_screens/doc/SDD.md) |
 | `flgtable_lib` | `table_lib`ライブラリは、データを列と行のテーブル表示を行うFlutterライブラリです。既存のテーマをそのまま使用でき、多言語、ドラッグドロップに対応しています。ドラッ… | 6 | [SRS](../packages/ui/flgtable_lib/doc/SRS.md) | [SDD](../packages/ui/flgtable_lib/doc/SDD.md) |
 | `loadux_lib` | 読み込み中の表示(円・バー)の部品。見た目は ThemeExtension(LoadingTheme)で差し替える。theme_lib には依存しない。 | 13 | [SRS](../packages/ui/loadux_lib/doc/SRS.md) | [SDD](../packages/ui/loadux_lib/doc/SDD.md) |
-| `screen_mvvm` | 画面(View)と機能(ViewModel)を分け、テーマからデザインを適用し、固定ラベルを注入して多言語にする MVVM の基盤。 | 1 | [SRS](../packages/ui/screen_mvvm/doc/SRS.md) | [SDD](../packages/ui/screen_mvvm/doc/SDD.md) |
-| `theme_lib` | 機能共通のテーマ管理(システム/ライト/ダーク切替、JSONの取り込み・書き出し)。 | 49 | [SRS](../packages/ui/theme_lib/doc/SRS.md) | [SDD](../packages/ui/theme_lib/doc/SDD.md) |
+| `report_view` | 帳票(report_template の定義)の画面表示。用紙・要素(文字・ラベル・値・四角・線・表・バーコード)を、PDF と同じ文字・位置・大きさで描く。 | 2 | [SRS](../packages/ui/report_view/doc/SRS.md) | [SDD](../packages/ui/report_view/doc/SDD.md) |
+| `screen_mvvm` | 画面(View)と機能(ViewModel)を分け、テーマからデザインを適用し、固定ラベルを注入して多言語にする MVVM の基盤。 | 3 | [SRS](../packages/ui/screen_mvvm/doc/SRS.md) | [SDD](../packages/ui/screen_mvvm/doc/SDD.md) |
+| `theme_lib` | 機能共通のテーマ管理(システム/ライト/ダーク切替、JSONの取り込み・書き出し)。 | 50 | [SRS](../packages/ui/theme_lib/doc/SRS.md) | [SDD](../packages/ui/theme_lib/doc/SDD.md) |
 | `view_responsiveness` | レスポンシブデザインの部品。画面幅の区分(モバイル・タブレット・PC)・グリッド・セルの配置と、区分の通知(ResponsiveScope)。 | 9 | [SRS](../packages/ui/view_responsiveness/doc/SRS.md) | [SDD](../packages/ui/view_responsiveness/doc/SDD.md) |
 
 ### infra
@@ -234,7 +235,7 @@
 |---|---|---|---|---|
 | `data_test_harness` | テスト専用。GraphQLのテスト接続先・取得元の代役を一か所にまとめる。dev_dependenciesにだけ書く。 | 41 | [SRS](../packages/infra/data_test_harness/doc/SRS.md) | [SDD](../packages/infra/data_test_harness/doc/SDD.md) |
 | `jwt_verification_test` | テスト専用。PocketBase が発行した JWT を PostGraphile とモデルで検証する結合テスト。 | 0 | [SRS](../packages/infra/jwt_verification_test/doc/SRS.md) | [SDD](../packages/infra/jwt_verification_test/doc/SDD.md) |
-| `logger_provider` | This file provides guidance to Claude Code (claude.ai/code) when working with code in this… | 55 | [SRS](../packages/infra/logger_provider/doc/SRS.md) | [SDD](../packages/infra/logger_provider/doc/SDD.md) |
+| `logger_provider` | This file provides guidance to Claude Code (claude.ai/code) when working with code in this… | 56 | [SRS](../packages/infra/logger_provider/doc/SRS.md) | [SDD](../packages/infra/logger_provider/doc/SDD.md) |
 | `pbapi` | PocketBaseのJWT認証・セッション・ファイル共有のクライアント。 | 7 | [SRS](../packages/infra/pbapi/doc/SRS.md) | [SDD](../packages/infra/pbapi/doc/SDD.md) |
 | `pms_graphql` | このファイルは、このリポジトリでコードを扱う際に Claude Code (claude.ai/code) へ向けたガイダンスを提供します。 | 42 | [SRS](../packages/infra/pms_graphql/doc/SRS.md) | [SDD](../packages/infra/pms_graphql/doc/SDD.md) |
 
@@ -244,13 +245,13 @@
 |---|---|---|---|---|
 | `approval_stamp` | 承認スタンプの様式・PDF のテーマ・ヘッダ/フッタの書式(変数の展開)・配置の計算(画面を持たない純 Dart)。 | 7 | [SRS](../packages/foundation/approval_stamp/doc/SRS.md) | [SDD](../packages/foundation/approval_stamp/doc/SDD.md) |
 | `data_strategist` | この`data_strategistライブラリ`は、データを要求する側と受け取る側の間を取り持つメディエーターとして振る舞うライブラリです。どちらも手段を気にすること無くデータ交換… | 23 | [SRS](../packages/foundation/data_strategist/doc/SRS.md) | [SDD](../packages/foundation/data_strategist/doc/SDD.md) |
-| `localized_values` | 言語別の値(呼称・文章・ラベル)の表示の代替と、保存で送る差分。純 Dart。 | 13 | [SRS](../packages/foundation/localized_values/doc/SRS.md) | [SDD](../packages/foundation/localized_values/doc/SDD.md) |
+| `localized_values` | 言語別の値(呼称・文章・ラベル)の表示の代替と、保存で送る差分。純 Dart。 | 15 | [SRS](../packages/foundation/localized_values/doc/SRS.md) | [SDD](../packages/foundation/localized_values/doc/SDD.md) |
 | `markdown_ast` | Markdown の構文木・読み取り(パーサー)と、WYSIWYG の文書の型(画面を持たない純 Dart)。 | 7 | [SRS](../packages/foundation/markdown_ast/doc/SRS.md) | [SDD](../packages/foundation/markdown_ast/doc/SDD.md) |
-| `markdown_pdf` | Markdown(構文木・読み取り)と、PDF の出力(テーマ・ヘッダ/フッタ・承認スタンプ・日本語フォント)。 | 3 | [SRS](../packages/foundation/markdown_pdf/doc/SRS.md) | [SDD](../packages/foundation/markdown_pdf/doc/SDD.md) |
+| `markdown_pdf` | Markdown(構文木・読み取り)と、PDF の出力(テーマ・ヘッダ/フッタ・承認スタンプ・日本語フォント)。 | 4 | [SRS](../packages/foundation/markdown_pdf/doc/SRS.md) | [SDD](../packages/foundation/markdown_pdf/doc/SDD.md) |
 | `markdown_to_wysiwyg` | Markdown を WYSIWYG の文書(ブロックの並び)に変換する(画面を持たない純 Dart)。 | 2 | [SRS](../packages/foundation/markdown_to_wysiwyg/doc/SRS.md) | [SDD](../packages/foundation/markdown_to_wysiwyg/doc/SDD.md) |
 | `markdown_view` | Markdown(構文木)をテーマに沿った画面の部品にして出す(閲覧)。 | 3 | [SRS](../packages/foundation/markdown_view/doc/SRS.md) | [SDD](../packages/foundation/markdown_view/doc/SDD.md) |
 | `query_builder` | A starting point for Dart libraries or applications. | 3 | [SRS](../packages/foundation/query_builder/doc/SRS.md) | [SDD](../packages/foundation/query_builder/doc/SDD.md) |
-| `report_template` | 帳票の定義(用紙・要素・固定ラベルの多言語・表)と、データを差し込んだ PDF の出力。画面を持たない純 Dart。 | 1 | [SRS](../packages/foundation/report_template/doc/SRS.md) | [SDD](../packages/foundation/report_template/doc/SDD.md) |
+| `report_template` | 帳票の定義(用紙・要素・固定ラベルの多言語・表)と、データを差し込んだ PDF の出力。画面を持たない純 Dart。 | 3 | [SRS](../packages/foundation/report_template/doc/SRS.md) | [SDD](../packages/foundation/report_template/doc/SDD.md) |
 | `undo_redo` | 元に戻す・やり直す(Undo/Redo)。コマンドと、コマンド・値・対象を保持するスタック(Command パターン)。 | 2 | [SRS](../packages/foundation/undo_redo/doc/SRS.md) | [SDD](../packages/foundation/undo_redo/doc/SDD.md) |
 | `wysiwyg_editor` | WYSIWYG(ビジュアル)と Markdown を切り替えて本文を編集する画面の部品。 | 2 | [SRS](../packages/foundation/wysiwyg_editor/doc/SRS.md) | [SDD](../packages/foundation/wysiwyg_editor/doc/SDD.md) |
 | `wysiwyg_to_markdown` | WYSIWYG の文書(ブロックの並び)を Markdown にする(画面を持たない純 Dart)。 | 1 | [SRS](../packages/foundation/wysiwyg_to_markdown/doc/SRS.md) | [SDD](../packages/foundation/wysiwyg_to_markdown/doc/SDD.md) |

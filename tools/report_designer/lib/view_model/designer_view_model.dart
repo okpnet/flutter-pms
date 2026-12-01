@@ -328,11 +328,8 @@ class DesignerViewModel extends ViewModel {
 
   /// バーコードを、最大文字数で固定するとき(箱に合わせないとき)は、大きさを計算した値にそろえる。
   /// 1 次元は幅だけ、2 次元は幅・高さが決まる。それ以外の要素・箱に合わせるバーコードは、そのまま。
-  static ReportElement normalize(ReportElement e) {
-    if (e.kind != ElementKind.barcode || e.barcodeFit) return e;
-    final size = BarcodeLayout.naturalSize(e);
-    return e.copyWith(w: _round(size.w), h: _round(size.h));
-  }
+  static ReportElement normalize(ReportElement e) =>
+      BarcodeLayout.normalize(e);
 
   static double _round(double v) => (v * 100).roundToDouble() / 100;
 

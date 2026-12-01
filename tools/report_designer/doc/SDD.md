@@ -43,4 +43,4 @@ ViewModel は `FakeFiles` と同梱フォントで単体テスト。画面は `R
 ## 7. 今後の拡張(未実施)
 - 等間隔の配置・範囲(ラバーバンド)選択・グリッドの表示・キーボードの移動・コピー/貼り付け。
 - 画像・承認スタンプ(`approval_stamp`)・ページごとに違う要素。
-- 帳票の機能(`packages/features/report` など)への組み込み(`ScreenFeature` → `FeatureModule`)。
+- 帳票の取得元(DB・ファイル)と、デザイナーで作った帳票の配布(`packages/features/report` の `IReportSource` の実装)。

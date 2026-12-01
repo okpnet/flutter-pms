@@ -37,7 +37,7 @@ localized_values: 言語別の値(呼称・文章・ラベル)の表示の代替
 ## 5. 依存関係
 
 - 依存先(ワークスペース内): なし
-- 利用元: `report_designer`(ツール)、`cost`(パッケージ)、`item`(パッケージ)、`organization`(パッケージ)、`plan_change`(パッケージ)、`production_process`(パッケージ)、`quality`(パッケージ)、`quality_document`(パッケージ)、`resource`(パッケージ)、`shared_master`(パッケージ)、`system`(パッケージ)、`report_template`(パッケージ)、`screen_mvvm`(パッケージ)
+- 利用元: `report_designer`(ツール)、`feature_shared`(パッケージ)、`cost`(パッケージ)、`item`(パッケージ)、`organization`(パッケージ)、`plan_change`(パッケージ)、`production_process`(パッケージ)、`quality`(パッケージ)、`quality_document`(パッケージ)、`report`(パッケージ)、`resource`(パッケージ)、`shared_master`(パッケージ)、`system`(パッケージ)、`report_template`(パッケージ)、`screen_mvvm`(パッケージ)
 - 外部パッケージ: なし
 
 ## 6. 設計上の決定(`CLAUDE.md` より)

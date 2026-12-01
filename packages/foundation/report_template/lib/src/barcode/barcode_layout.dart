@@ -85,6 +85,15 @@ class BarcodeLayout {
     return kind.is2D ? (w: w, h: w + textHeightMm(e)) : (w: w, h: e.h);
   }
 
+  /// 最大文字数で固定のバーコードは、箱の大きさを [naturalSize] にそろえた要素を返す(それ以外の要素・箱に合わせるバーコードは、そのまま)。
+  /// 幅は常に、2 次元は高さも計算で決まる。
+  static ReportElement normalize(ReportElement e) {
+    if (e.kind != ElementKind.barcode || e.barcodeFit) return e;
+    final size = naturalSize(e);
+    double round(double v) => (v * 100).roundToDouble() / 100;
+    return e.copyWith(w: round(size.w), h: round(size.h));
+  }
+
   /// 要素の箱([ReportElement.w] × [ReportElement.h])の中での、[data] の描画。
   static BarcodeDrawing layout(ReportElement e, String data) {
     final kind = e.barcodeKind;

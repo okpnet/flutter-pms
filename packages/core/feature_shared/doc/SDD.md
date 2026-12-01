@@ -14,7 +14,7 @@ feature_shared: 機能パッケージとアプリの共通の口(CommandBus の 
 | 項目 | 内容 |
 |---|---|
 | 場所 | `packages/core/feature_shared` |
-| Dart ファイル(生成物を除く) | 17 |
+| Dart ファイル(生成物を除く) | 18 |
 | `lib/src` の分け方 | (分けていない、または `lib/src` が無い) |
 | 多言語(slang) | なし |
 | example(単体で画面を確認するアプリ) | なし |
@@ -67,6 +67,8 @@ feature_shared: 機能パッケージとアプリの共通の口(CommandBus の 
 | `UserSummaryNotifier` | クラス |  | `lib/src/menu.dart` |
 | `operationsMenuGroupLabel` | 関数 | [operationsMenuGroupId] の表示名(言語ごと。基準言語は日本語)。 | `lib/src/menu.dart` |
 | `systemMenuGroupLabel` | 関数 | [systemMenuGroupId] の表示名(言語ごと。基準言語は日本語)。 | `lib/src/menu.dart` |
+| `ScreenFeatureDestination` | クラス | [ScreenFeature](MVVM で作った機能の宣言)を開く遷移先。 | `lib/src/screen_feature_module.dart` |
+| `ScreenFeatureModule` | 抽象クラス | [ScreenFeature] を、アプリの枠(ルート・メニュー・使用言語)につなぐ土台。 | `lib/src/screen_feature_module.dart` |
 | `moneyFormatProvider` | Riverpod プロバイダ | 金額(`FieldDefinition.money`)の通貨の表示(記号と位置。言語ごと)。既定は日本円(日本語は「1,200 円」、英語は「¥1,200」)。 | `lib/src/money_format_provider.dart` |
 | `sidebarIconOnlyProvider` | Riverpod プロバイダ | サイドバーをアイコンだけにする設定(使用ユーザーにだけ影響する設定)。 | `lib/src/ui_settings.dart` |
 | `SidebarIconOnlyNotifier` | クラス |  | `lib/src/ui_settings.dart` |
@@ -84,11 +86,12 @@ feature_shared: 機能パッケージとアプリの共通の口(CommandBus の 
 | `BusyScope` | Decorator(アプリ全体のウィジェットに、操作の禁止を足す) | `lib/src/busy.dart` |
 | `EntityFeatureModule` | Template Method(画面の流れは土台、実体の中身は継承側が差し込む) | `lib/src/entity_feature_module.dart` |
 | `FeatureHost` | Facade(アプリの配線を1つの Widget にまとめる) | `lib/src/feature_host.dart` |
+| `ScreenFeatureModule` | Adapter(`ScreenFeature` を `FeatureModule` に合わせる)/ Template Method。 | `lib/src/screen_feature_module.dart` |
 
 ## 5. 依存関係
 
-- 依存先(ワークスペース内): `app_shell`、`baton_lib`、`selection_result`、`logger_provider`、`settings_keeper`、`entity_screens`
-- 利用元: `entry_app`(アプリ)、`pms_app`(アプリ)、`pms_app_example`(アプリ)、`access_control`(パッケージ)、`access_control/example`(example)、`announcement`(パッケージ)、`announcement/example`(example)、`approval`(パッケージ)、`approval/example`(example)、`app_core`(パッケージ)、`app_core/example`(example)、`auth_files`(パッケージ)、`auth_files/example`(example)、`backstage`(パッケージ)、`backstage/example`(example)、`barcode_entry`(パッケージ)、`barcode_entry/example`(example)、`cost`(パッケージ)、`cost/example`(example)、`dashboard_container`(パッケージ)、`document_settings`(パッケージ)、`document_settings/example`(example)、`item`(パッケージ)、`item/example`(example)、`maintenance`(パッケージ)、`maintenance/example`(example)、`manual`(パッケージ)、`manual/example`(example)、`organization`(パッケージ)、`organization/example`(example)、`plan_change`(パッケージ)、`plan_change/example`(example)、`production_plan`(パッケージ)、`production_plan/example`(example)、`production_process`(パッケージ)、`production_process/example`(example)、`purchasing`(パッケージ)、`purchasing/example`(example)、`quality`(パッケージ)、`quality/example`(example)、`quality_common`(パッケージ)、`quality_common/example`(example)、`quality_document`(パッケージ)、`quality_document/example`(example)、`resource`(パッケージ)、`resource/example`(example)、`sales`(パッケージ)、`sales/example`(example)、`shared_master`(パッケージ)、`shared_master/example`(example)、`system`(パッケージ)、`system/example`(example)、`user_profile`(パッケージ)、`user_profile/example`(example)、`work_record`(パッケージ)、`work_record/example`(example)
+- 依存先(ワークスペース内): `app_shell`、`baton_lib`、`selection_result`、`logger_provider`、`settings_keeper`、`screen_mvvm`、`localized_values`、`entity_screens`
+- 利用元: `entry_app`(アプリ)、`pms_app`(アプリ)、`pms_app_example`(アプリ)、`access_control`(パッケージ)、`access_control/example`(example)、`announcement`(パッケージ)、`announcement/example`(example)、`approval`(パッケージ)、`approval/example`(example)、`app_core`(パッケージ)、`app_core/example`(example)、`auth_files`(パッケージ)、`auth_files/example`(example)、`backstage`(パッケージ)、`backstage/example`(example)、`barcode_entry`(パッケージ)、`barcode_entry/example`(example)、`cost`(パッケージ)、`cost/example`(example)、`dashboard_container`(パッケージ)、`document_settings`(パッケージ)、`document_settings/example`(example)、`item`(パッケージ)、`item/example`(example)、`maintenance`(パッケージ)、`maintenance/example`(example)、`manual`(パッケージ)、`manual/example`(example)、`organization`(パッケージ)、`organization/example`(example)、`plan_change`(パッケージ)、`plan_change/example`(example)、`production_plan`(パッケージ)、`production_plan/example`(example)、`production_process`(パッケージ)、`production_process/example`(example)、`purchasing`(パッケージ)、`purchasing/example`(example)、`quality`(パッケージ)、`quality/example`(example)、`quality_common`(パッケージ)、`quality_common/example`(example)、`quality_document`(パッケージ)、`quality_document/example`(example)、`report`(パッケージ)、`report/example`(example)、`resource`(パッケージ)、`resource/example`(example)、`sales`(パッケージ)、`sales/example`(example)、`shared_master`(パッケージ)、`shared_master/example`(example)、`system`(パッケージ)、`system/example`(example)、`user_profile`(パッケージ)、`user_profile/example`(example)、`work_record`(パッケージ)、`work_record/example`(example)
 - 外部パッケージ: `flutter_riverpod`、`go_router`
 
 ## 6. 設計上の決定(`CLAUDE.md` より)
@@ -102,7 +105,7 @@ feature_shared: 機能パッケージとアプリの共通の口(CommandBus の 
 
 ## 8. テスト方針
 
-テストファイル: `test/busy_test.dart`(2)
+テストファイル: `test/busy_test.dart`(2)、`test/screen_feature_module_test.dart`(4)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 

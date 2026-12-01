@@ -20,7 +20,7 @@ report_view: 帳票(report_template の定義)の画面表示。用紙・要素(
 
 ### 2.1 利用元(このライブラリを使うもの)
 
-`report_designer`(ツール)
+`report_designer`(ツール)、`report`(パッケージ)
 
 ### 2.2 依存先(ワークスペース内)
 

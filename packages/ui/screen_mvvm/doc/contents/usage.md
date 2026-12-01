@@ -54,7 +54,7 @@ final feature = ScreenFeature(
   ),
 );
 ```
-機能のパッケージ(`feature_shared` を知る)が、`feature` → `FeatureModule`(ルート・メニュー)に写す。アプリは `ScreenFeatureRegistry` に登録し、`registry.labels` を `LabelScope` に渡す。
+`feature_shared` の `ScreenFeatureModule`(`feature` を返すサブクラス)が、ルート・遷移先・メニュー・使用言語での固定ラベルの注入を受け持つ。アプリは `featureModules` に足すだけ(手本は `packages/features/report`)。
 
 ## 5. テスト
 ViewModel は `flutter_test` だけで単体テストできる(画面不要)。View は `LabelScope` と `ViewModelScope.value(vm)` で包んで `pumpWidget`。

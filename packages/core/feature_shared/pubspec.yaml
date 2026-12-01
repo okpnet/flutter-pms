@@ -24,6 +24,10 @@ dependencies:
     path: ../../infra/logger_provider
   settings_keeper:
     path: ../settings_keeper
+  screen_mvvm:
+    path: ../../ui/screen_mvvm
+  localized_values:
+    path: ../../foundation/localized_values
   entity_screens:
     path: ../../ui/entity_screens
 

@@ -37,7 +37,7 @@ report_view: 帳票(report_template の定義)の画面表示。用紙・要素(
 ## 5. 依存関係
 
 - 依存先(ワークスペース内): `report_template`
-- 利用元: `report_designer`(ツール)
+- 利用元: `report_designer`(ツール)、`report`(パッケージ)
 - 外部パッケージ: なし
 
 ## 6. 設計上の決定(`CLAUDE.md` より)

@@ -784,3 +784,11 @@ features:
         code: W
         page: VW
         label: 実績の原価
+  - feature: report
+    code: "1"
+    label: 帳票(帳票の出力。他の画面と違い、連想できる文字が残っていないため数字)
+    screens:
+      - screen: report
+        code: P
+        page: 1P
+        label: 帳票の出力

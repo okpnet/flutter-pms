@@ -54,7 +54,7 @@ report_template: 帳票の定義(用紙・要素・固定ラベルの多言語�
 ## 5. 依存関係
 
 - 依存先(ワークスペース内): `approval_stamp`、`localized_values`
-- 利用元: `report_designer`(ツール)、`report_view`(パッケージ)
+- 利用元: `report_designer`(ツール)、`report`(パッケージ)、`report_view`(パッケージ)
 - 外部パッケージ: `pdf`、`barcode`
 
 ## 6. 設計上の決定(`CLAUDE.md` より)

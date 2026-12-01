@@ -14,6 +14,7 @@ class ScreenFeature {
     required this.path,
     required this.titleKey,
     required this.builder,
+    this.menuGroupId,
     this.menuGroupKey,
     this.labels,
   });
@@ -27,7 +28,10 @@ class ScreenFeature {
   /// 画面の名前(メニュー・見出し)の固定ラベルのキー。
   final String titleKey;
 
-  /// メニューのグループの固定ラベルのキー(無ければグループなし)。
+  /// メニューのグループの識別子(同じ識別子の項目は 1 つのグループにまとまる。無ければメニューに出さない)。
+  final String? menuGroupId;
+
+  /// メニューのグループの名前の固定ラベルのキー([menuGroupId] があるとき)。
   final String? menuGroupKey;
 
   /// 画面を作る(ViewModel を作る `ScreenBinder` を返す)。
