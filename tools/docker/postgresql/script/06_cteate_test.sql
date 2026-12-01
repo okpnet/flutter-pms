@@ -9410,6 +9410,37 @@ COMMENT ON COLUMN tests.mstr_report.update_user_history_id IS '更新者履歴ID
 
 COMMENT ON COLUMN tests.mstr_report.remove IS '削除';
 
+CREATE OR REPLACE FUNCTION tests.report_set_default(
+    p_report_id uuid,
+    p_staff_id uuid DEFAULT NULL
+) RETURNS tests.mstr_report AS $$
+DECLARE
+    v_st record; v_r tests.mstr_report; v_row tests.mstr_report;
+BEGIN
+    SELECT * INTO v_st FROM tests.op_staff(p_staff_id);
+    SELECT * INTO v_r FROM tests.mstr_report WHERE mstr_report_id = p_report_id FOR UPDATE;
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'レポートが見つかりません (%)', p_report_id USING ERRCODE = 'OPR01';
+    END IF;
+    IF v_r.remove IS TRUE THEN
+        RAISE EXCEPTION '削除済みのレポートは標準にできません (%)', p_report_id USING ERRCODE = 'OPR03';
+    END IF;
+    -- 同じ画面(アクセスパス)のいまの標準を外してから、このレポートを標準にする(標準は画面ごとに 1 件の一意索引に当たらない順)
+    UPDATE tests.mstr_report
+       SET is_default = false, update_user_id = v_st.staff_id, update_user_history_id = v_st.staff_history_id
+     WHERE info_access_path_id = v_r.info_access_path_id AND is_default IS TRUE AND remove IS FALSE
+       AND mstr_report_id <> p_report_id;
+    UPDATE tests.mstr_report
+       SET is_default = true, update_user_id = v_st.staff_id, update_user_history_id = v_st.staff_history_id
+     WHERE mstr_report_id = p_report_id;
+    -- すでに標準だったとき、更新は履歴のトリガーが握りつぶすため、読み直して返す
+    SELECT * INTO v_row FROM tests.mstr_report WHERE mstr_report_id = p_report_id;
+    RETURN v_row;
+END
+$$ LANGUAGE plpgsql VOLATILE;
+
+COMMENT ON FUNCTION tests.report_set_default(uuid, uuid) IS 'レポートを、その画面(アクセスパス)の標準にする(同じ画面のいまの標準を外す)。1 回の呼び出し = 1 トランザクション。担当者は引数、省略時は JWT の staff_id。管理者だけ(トリガー trg_00_admin_only_report が ADM01 で止める)。errcode: OPR00 担当者が無い / OPR01 レポートが無い / OPR03 削除済み。戻り値は標準にしたレポート';
+
 CREATE TABLE tests.history_mstr_report (
   history_id uuid DEFAULT gen_random_uuid() NOT NULL,
   mstr_report_id uuid NOT NULL,
@@ -12548,37 +12579,6 @@ END
 $$ LANGUAGE plpgsql VOLATILE;
 
 COMMENT ON FUNCTION tests.document_approve(uuid, boolean, varchar, uuid) IS '文書などの承認(または却下)を 1 件登録する(追記のみ)。承認できるのは、承認の段(部署・役職)に当てはまる担当者だけで、順位が小さい段がすべて承認済みのときだけ(同じ順位の段は並行)。この順位の段がすべて承認されたら、次の順位の段の該当者へ通知する。担当者は引数、省略時は JWT の staff_id。errcode: OPR01 承認前が無い / OPR02 引数が不正 / OPR03 承認できない・すでに承認済み・前の段階が未承認。戻り値は承認結果';
-
-CREATE OR REPLACE FUNCTION tests.report_set_default(
-    p_report_id uuid,
-    p_staff_id uuid DEFAULT NULL
-) RETURNS tests.mstr_report AS $$
-DECLARE
-    v_st record; v_r tests.mstr_report; v_row tests.mstr_report;
-BEGIN
-    SELECT * INTO v_st FROM tests.op_staff(p_staff_id);
-    SELECT * INTO v_r FROM tests.mstr_report WHERE mstr_report_id = p_report_id FOR UPDATE;
-    IF NOT FOUND THEN
-        RAISE EXCEPTION 'レポートが見つかりません (%)', p_report_id USING ERRCODE = 'OPR01';
-    END IF;
-    IF v_r.remove IS TRUE THEN
-        RAISE EXCEPTION '削除済みのレポートは標準にできません (%)', p_report_id USING ERRCODE = 'OPR03';
-    END IF;
-    -- 同じ画面(アクセスパス)のいまの標準を外してから、このレポートを標準にする(標準は画面ごとに 1 件の一意索引に当たらない順)
-    UPDATE tests.mstr_report
-       SET is_default = false, update_user_id = v_st.staff_id, update_user_history_id = v_st.staff_history_id
-     WHERE info_access_path_id = v_r.info_access_path_id AND is_default IS TRUE AND remove IS FALSE
-       AND mstr_report_id <> p_report_id;
-    UPDATE tests.mstr_report
-       SET is_default = true, update_user_id = v_st.staff_id, update_user_history_id = v_st.staff_history_id
-     WHERE mstr_report_id = p_report_id;
-    -- すでに標準だったとき、更新は履歴のトリガーが握りつぶすため、読み直して返す
-    SELECT * INTO v_row FROM tests.mstr_report WHERE mstr_report_id = p_report_id;
-    RETURN v_row;
-END
-$$ LANGUAGE plpgsql VOLATILE;
-
-COMMENT ON FUNCTION tests.report_set_default(uuid, uuid) IS 'レポートを、その画面(アクセスパス)の標準にする(同じ画面のいまの標準を外す)。1 回の呼び出し = 1 トランザクション。担当者は引数、省略時は JWT の staff_id。管理者だけ(トリガー trg_00_admin_only_report が ADM01 で止める)。errcode: OPR00 担当者が無い / OPR01 レポートが無い / OPR03 削除済み。戻り値は標準にしたレポート';
 
 CREATE OR REPLACE FUNCTION tests.approval_start(
     p_pattern_id uuid,
@@ -24362,48 +24362,6 @@ COMMENT ON COLUMN tests.v_document_publication.approver IS 'ログイン中の�
 COMMENT ON COLUMN tests.v_document_publication.stamp_label_ja IS 'スタンプの文字(日本語)。承認・承認待ち';
 COMMENT ON COLUMN tests.v_document_publication.stamp_label_en IS 'スタンプの文字(英語)。Approval・Pending';
 
-CREATE VIEW tests.v_report_for_screen AS
-SELECT
-    r.mstr_report_id
-    , r.symbol
-    , r.code
-    , r.is_default
-    , r.revision
-    , r.info_access_path_id
-    , p.usecase_path
-    , r.names
-    , r.trans_file_id
-    , f.name AS file_name
-    , f.media_type AS file_media_type
-    , (r.trans_file_id IS NOT NULL) AS has_file
-    , r.remarks
-    , r.update_at
-FROM tests.mstr_report AS r
-INNER JOIN tests.info_access_path AS p ON p.info_access_path_id = r.info_access_path_id AND p.remove IS FALSE
-LEFT JOIN tests.trans_file AS f ON f.trans_file_id = r.trans_file_id AND f.remove IS FALSE
-WHERE r.remove IS FALSE;
-
-COMMENT ON VIEW tests.v_report_for_screen IS '@primaryKey mstr_report_id
-@foreignKey (names) references shared_appellations (shared_appellations_id)
-@foreignKey (info_access_path_id) references info_access_path (info_access_path_id)
-@foreignKey (trans_file_id) references trans_file (trans_file_id)
-画面ごとのレポートの一覧(1 行 = 削除していないレポート)。画面(アクセスパス usecase_path)ごとに、標準(is_default = true。1 件まで)と、使えるレポートを引く。レポートの定義のファイルは trans_file(実体は PocketBase)。標準の判定・ファイルの有無は、この列で行う(画面で判定しない)';
-
-COMMENT ON COLUMN tests.v_report_for_screen.mstr_report_id IS 'レポートID';
-COMMENT ON COLUMN tests.v_report_for_screen.symbol IS 'リニアシンボル';
-COMMENT ON COLUMN tests.v_report_for_screen.code IS 'コード';
-COMMENT ON COLUMN tests.v_report_for_screen.is_default IS '標準(画面ごとに 1 件まで)';
-COMMENT ON COLUMN tests.v_report_for_screen.revision IS 'レビジョン';
-COMMENT ON COLUMN tests.v_report_for_screen.info_access_path_id IS 'アクセスパスID';
-COMMENT ON COLUMN tests.v_report_for_screen.usecase_path IS '画面のパス(アクセスパス)';
-COMMENT ON COLUMN tests.v_report_for_screen.names IS '名前(呼称)ID';
-COMMENT ON COLUMN tests.v_report_for_screen.trans_file_id IS 'ファイルID';
-COMMENT ON COLUMN tests.v_report_for_screen.file_name IS 'ファイル名';
-COMMENT ON COLUMN tests.v_report_for_screen.file_media_type IS 'ファイルの種類';
-COMMENT ON COLUMN tests.v_report_for_screen.has_file IS 'ファイルがある';
-COMMENT ON COLUMN tests.v_report_for_screen.remarks IS '備考';
-COMMENT ON COLUMN tests.v_report_for_screen.update_at IS '更新日時';
-
 CREATE OR REPLACE FUNCTION tests.document_request_approval(
     p_document_id uuid,
     p_staff_id uuid DEFAULT NULL
@@ -25317,6 +25275,48 @@ COMMENT ON COLUMN tests.v_item_supplier_cost.cost_base IS '基準通貨の単価
 COMMENT ON COLUMN tests.v_item_supplier_cost.priority IS '優先順位';
 COMMENT ON COLUMN tests.v_item_supplier_cost.item_id IS '品目ID';
 COMMENT ON COLUMN tests.v_item_supplier_cost.supplier_id IS '仕入先ID';
+
+CREATE VIEW tests.v_report_for_screen AS
+SELECT
+    r.mstr_report_id
+    , r.symbol
+    , r.code
+    , r.is_default
+    , r.revision
+    , r.info_access_path_id
+    , p.usecase_path
+    , r.names
+    , r.trans_file_id
+    , f.name AS file_name
+    , f.media_type AS file_media_type
+    , (r.trans_file_id IS NOT NULL) AS has_file
+    , r.remarks
+    , r.update_at
+FROM tests.mstr_report AS r
+INNER JOIN tests.info_access_path AS p ON p.info_access_path_id = r.info_access_path_id AND p.remove IS FALSE
+LEFT JOIN tests.trans_file AS f ON f.trans_file_id = r.trans_file_id AND f.remove IS FALSE
+WHERE r.remove IS FALSE;
+
+COMMENT ON VIEW tests.v_report_for_screen IS '@primaryKey mstr_report_id
+@foreignKey (names) references shared_appellations (shared_appellations_id)
+@foreignKey (info_access_path_id) references info_access_path (info_access_path_id)
+@foreignKey (trans_file_id) references trans_file (trans_file_id)
+画面ごとのレポートの一覧(1 行 = 削除していないレポート)。画面(アクセスパス usecase_path)ごとに、標準(is_default = true。1 件まで)と、使えるレポートを引く。レポートの定義のファイルは trans_file(実体は PocketBase)。標準の判定・ファイルの有無は、この列で行う(画面で判定しない)';
+
+COMMENT ON COLUMN tests.v_report_for_screen.mstr_report_id IS 'レポートID';
+COMMENT ON COLUMN tests.v_report_for_screen.symbol IS 'リニアシンボル';
+COMMENT ON COLUMN tests.v_report_for_screen.code IS 'コード';
+COMMENT ON COLUMN tests.v_report_for_screen.is_default IS '標準(画面ごとに 1 件まで)';
+COMMENT ON COLUMN tests.v_report_for_screen.revision IS 'レビジョン';
+COMMENT ON COLUMN tests.v_report_for_screen.info_access_path_id IS 'アクセスパスID';
+COMMENT ON COLUMN tests.v_report_for_screen.usecase_path IS '画面のパス(アクセスパス)';
+COMMENT ON COLUMN tests.v_report_for_screen.names IS '名前(呼称)ID';
+COMMENT ON COLUMN tests.v_report_for_screen.trans_file_id IS 'ファイルID';
+COMMENT ON COLUMN tests.v_report_for_screen.file_name IS 'ファイル名';
+COMMENT ON COLUMN tests.v_report_for_screen.file_media_type IS 'ファイルの種類';
+COMMENT ON COLUMN tests.v_report_for_screen.has_file IS 'ファイルがある';
+COMMENT ON COLUMN tests.v_report_for_screen.remarks IS '備考';
+COMMENT ON COLUMN tests.v_report_for_screen.update_at IS '更新日時';
 
 CREATE OR REPLACE FUNCTION tests.trg_01_updatetimes_shared_dictionary() RETURNS trigger AS
 $BODY$
@@ -35447,6 +35447,28 @@ LANGUAGE plpgsql VOLATILE;
 
 CREATE TRIGGER trg_02_history_mstr_report BEFORE INSERT OR UPDATE OR DELETE ON tests.mstr_report FOR EACH ROW EXECUTE FUNCTION tests.trg_02_history_mstr_report();
 
+CREATE OR REPLACE FUNCTION tests.trg_00_admin_only_table() RETURNS trigger AS
+$BODY$
+-- 表の登録・変更は、管理者(ロール pms_admin)だけが行える。一般ユーザー(ロール pms_user のメンバーで、管理者でない)が行おうとしたら止める。
+-- DB の所有者・初期化のスクリプト(pms_user のメンバーでない)は止めない。
+DECLARE
+    v_user boolean;
+    v_admin boolean;
+BEGIN
+    SELECT COALESCE(bool_or(pg_has_role(current_user, r.oid, 'member')) FILTER (WHERE r.rolname = 'pms_user'), false),
+           COALESCE(bool_or(pg_has_role(current_user, r.oid, 'member')) FILTER (WHERE r.rolname = 'pms_admin'), false)
+    INTO v_user, v_admin FROM pg_roles AS r WHERE r.rolname IN ('pms_user', 'pms_admin');
+    IF v_user AND NOT v_admin THEN
+        RAISE EXCEPTION '管理者だけが登録・変更できる表です (%)', TG_TABLE_NAME USING ERRCODE = 'ADM01';
+    END IF;
+    RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql VOLATILE;
+
+COMMENT ON FUNCTION tests.trg_00_admin_only_table() IS '@omit
+管理者(ロール pms_admin)だけが登録・変更できる表の保護(ADM01)';
+
 CREATE TRIGGER trg_00_admin_only_report BEFORE INSERT OR UPDATE ON tests.mstr_report FOR EACH ROW EXECUTE FUNCTION tests.trg_00_admin_only_table();
 
 CREATE OR REPLACE FUNCTION tests.trg_01_updatetimes_history_mstr_report() RETURNS trigger AS
@@ -39270,28 +39292,6 @@ COMMENT ON FUNCTION tests.trg_exchange_rate_lock_guard() IS '@omit
 確定済みの期間のレートの登録・変更・取り消しの保護。CUR02';
 
 CREATE TRIGGER trg_00_exchange_rate_lock_guard BEFORE INSERT OR UPDATE ON tests.trans_exchange_rate FOR EACH ROW EXECUTE FUNCTION tests.trg_exchange_rate_lock_guard();
-
-CREATE OR REPLACE FUNCTION tests.trg_00_admin_only_table() RETURNS trigger AS
-$BODY$
--- 表の登録・変更は、管理者(ロール pms_admin)だけが行える。一般ユーザー(ロール pms_user のメンバーで、管理者でない)が行おうとしたら止める。
--- DB の所有者・初期化のスクリプト(pms_user のメンバーでない)は止めない。
-DECLARE
-    v_user boolean;
-    v_admin boolean;
-BEGIN
-    SELECT COALESCE(bool_or(pg_has_role(current_user, r.oid, 'member')) FILTER (WHERE r.rolname = 'pms_user'), false),
-           COALESCE(bool_or(pg_has_role(current_user, r.oid, 'member')) FILTER (WHERE r.rolname = 'pms_admin'), false)
-    INTO v_user, v_admin FROM pg_roles AS r WHERE r.rolname IN ('pms_user', 'pms_admin');
-    IF v_user AND NOT v_admin THEN
-        RAISE EXCEPTION '管理者だけが登録・変更できる表です (%)', TG_TABLE_NAME USING ERRCODE = 'ADM01';
-    END IF;
-    RETURN NEW;
-END
-$BODY$
-LANGUAGE plpgsql VOLATILE;
-
-COMMENT ON FUNCTION tests.trg_00_admin_only_table() IS '@omit
-管理者(ロール pms_admin)だけが登録・変更できる表の保護(ADM01)';
 
 CREATE TRIGGER trg_00_admin_only_exchange_rate BEFORE INSERT OR UPDATE ON tests.trans_exchange_rate FOR EACH ROW EXECUTE FUNCTION tests.trg_00_admin_only_table();
 
