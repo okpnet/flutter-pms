@@ -20,7 +20,7 @@ class ItemModule extends EntityFeatureModule {
   /// item の台帳に、行の操作「原価を見る」(原価の標準原価の一覧を、その品目で絞って開く。機能同士はキーだけで引く)を足す。
   @override
   List<EntityDefinition> get definitions => [
-    for (final d in itemDefinitions) d.key == 'item' ? withRowAction(d, _costAction) : d,
+    for (final d in itemDefinitions) d.key == 'item' ? withRecordReportAction(withRowAction(d, _costAction)) : d,
   ];
 
   @override

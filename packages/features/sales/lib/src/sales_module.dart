@@ -21,7 +21,12 @@ class SalesModule extends EntityFeatureModule {
   /// order の台帳に、行の操作「クレームを登録」(品質管理の異常の登録の画面へ。対象を決めて開く)を足す。
   @override
   List<EntityDefinition> get definitions => [
-    for (final d in salesDefinitions) d.key == 'order' ? withRowAction(d, _complaintAction) : d,
+    for (final d in salesDefinitions)
+      d.key == 'order'
+          ? withRecordReportAction(withRowAction(d, _complaintAction))
+          : d.key == 'shipplan'
+          ? withRecordReportAction(d)
+          : d,
   ];
 
   @override
