@@ -18,22 +18,29 @@ const ScreenFeatureDestination reportDestination = ScreenFeatureDestination(
 /// 帳票の出力の画面のパス(アクセスパス)。
 const String reportAccessPath = '/report';
 
+/// レポートの種類を、遷移先の条件(クエリ)に載せるキーと、レコードレポートの値(`kind=record`。無いときはリストレポート)。
+const String reportKindQuery = 'kind';
+const String reportKindRecord = 'record';
+
 /// 検索条件などの引数を、遷移先の条件(クエリ)に載せるときのキーの前置き。
 const String reportParamPrefix = 'p.';
 
 /// 画面(アクセスパス)のレポートを出力する遷移先。
 ///
 /// [accessPath] はレポートを引く画面のパス(`/e/order` など。DB の `info_access_path.usecase_path`)。
+/// [record] が true のときは、レコードレポート(1 件を出す。子を含む)。標準・使えるレポートは、種類ごとに持つ。
 /// [reportId] を渡すと、そのレポート(一覧の id)から始める。[params] は画面の検索条件など(文字の値)で、
 /// 提供元([IReportDataProvider])に [ReportDataRequest.params] として渡る。
 ScreenFeatureDestination reportDestinationFor(
   String accessPath, {
   String? reportId,
   Map<String, String> params = const {},
+  bool record = false,
 }) => ScreenFeatureDestination(
   'report',
   query: {
     'path': accessPath,
+    if (record) reportKindQuery: reportKindRecord,
     if (reportId != null && reportId.isNotEmpty) 'id': reportId,
     for (final e in params.entries) '$reportParamPrefix${e.key}': e.value,
   },
@@ -45,6 +52,7 @@ class ReportDataRequest {
     required this.accessPath,
     required this.template,
     this.params = const {},
+    this.record = false,
   });
 
   /// 画面のアクセスパス。
@@ -55,6 +63,9 @@ class ReportDataRequest {
 
   /// 画面の検索条件など([reportDestinationFor] の `params`)。
   final Map<String, String> params;
+
+  /// レコードレポート(1 件)の要求か。
+  final bool record;
 }
 
 /// 画面ごとの**データの提供元**。画面の検索結果などを、帳票の共通値 + 明細([ReportInput])にして返す。
@@ -65,7 +76,8 @@ abstract interface class IReportDataProvider {
   Future<ReportInput> input(ReportDataRequest request);
 }
 
-/// 画面(アクセスパス)→ データの提供元 の登録簿。機能が、起動時に登録する。
+/// 画面(アクセスパス)→ データの提供元 の登録簿。機能が、起動時に登録する。レコードレポートの提供元は、キーに `#record` を付ける
+/// (`feature_shared` の `entityReportStoreKey(path, record: true)`)。
 final reportDataProviderRegistryProvider =
     NotifierProvider<ReportDataProviderRegistry, Map<String, IReportDataProvider>>(
       ReportDataProviderRegistry.new,

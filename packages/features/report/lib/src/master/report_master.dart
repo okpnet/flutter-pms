@@ -14,6 +14,7 @@ class ReportMasterEntry {
     required this.isDefault,
     required this.accessPath,
     this.revision = 1,
+    this.isRecord = false,
     this.fileId = '',
     this.fileName = '',
     this.fileMediaType = '',
@@ -31,6 +32,9 @@ class ReportMasterEntry {
   final String accessPath;
   final int revision;
 
+  /// レコードレポート(1 件を出す。子を含む)か。false はリストレポート(一覧)。標準は画面と種類ごとに 1 件。
+  final bool isRecord;
+
   /// 帳票の定義(JSON)のファイル(`trans_file`。実体は PocketBase)。無いときは空。
   final String fileId;
   final String fileName;
@@ -45,6 +49,7 @@ class ReportMasterEntry {
     isDefault: isDefault ?? this.isDefault,
     accessPath: accessPath,
     revision: revision,
+    isRecord: isRecord,
     fileId: fileId,
     fileName: fileName,
     fileMediaType: fileMediaType,
@@ -135,6 +140,7 @@ class MasterReportSource implements IReportSource {
     this.bundled,
     this.inputBuilder,
     this.params = const {},
+    this.record = false,
   });
 
   final String accessPath;
@@ -143,11 +149,17 @@ class MasterReportSource implements IReportSource {
   final ReportInputBuilder? inputBuilder;
   final Map<String, String> params;
 
+  /// レコードレポート(1 件)の取得元か。false はリストレポート(一覧)。DB の一覧は、この種類のものだけを出す。
+  final bool record;
+
   static const dbPrefix = 'db:';
   static const bundledPrefix = 'bundled:';
 
   Future<List<ReportMasterEntry>> _entries() async {
-    final list = await gateway.listForScreen(accessPath);
+    final list = [
+      for (final e in await gateway.listForScreen(accessPath))
+        if (e.isRecord == record) e,
+    ];
     // 標準を先頭、そのあとはコード順
     return [...list]..sort((a, b) {
       if (a.isDefault != b.isDefault) return a.isDefault ? -1 : 1;
@@ -188,7 +200,7 @@ class MasterReportSource implements IReportSource {
       template = b.template;
     } else if (id.startsWith(dbPrefix)) {
       final rid = id.substring(dbPrefix.length);
-      final entry = (await gateway.listForScreen(accessPath)).where((e) => e.id == rid).firstOrNull;
+      final entry = (await _entries()).where((e) => e.id == rid).firstOrNull;
       if (entry == null) throw StateError('帳票が見つかりません: $id');
       try {
         final json = jsonDecode(await gateway.loadTemplateJson(entry));

@@ -51,6 +51,7 @@ class ReportPrintViewModel extends ViewModel {
     required this.loadFonts,
     String Function()? appPrinter,
     this.accessPath,
+    this.memoryKey,
     this.initialReportId,
     this.rememberedId,
     this.onChosen,
@@ -71,6 +72,10 @@ class ReportPrintViewModel extends ViewModel {
 
   /// レポートを引く画面(アクセスパス)。null は、組み込みの見本の一覧。
   final String? accessPath;
+
+  /// 利用者の選択の記憶のキー(画面と種類ごと)。無いときは [accessPath]。
+  final String? memoryKey;
+  String? get _scopeKey => memoryKey ?? accessPath;
 
   /// 画面から指定されたレポート(一覧の id)。最初に開くレポートの第 1 候補。
   final String? initialReportId;
@@ -185,7 +190,7 @@ class ReportPrintViewModel extends ViewModel {
 
   /// 利用者が一覧から選ぶ(選んだものを、画面ごとに覚える)。
   Future<void> choose(String id) async {
-    final path = accessPath;
+    final path = _scopeKey;
     if (path != null) onChosen?.call(path, id);
     await select(id);
   }

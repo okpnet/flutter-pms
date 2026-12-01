@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:feature_shared/feature_shared.dart' show entityReportRequestsProvider;
+import 'package:feature_shared/feature_shared.dart' show entityReportRequestsProvider, entityReportStoreKey;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -36,25 +36,27 @@ final reportCanManageProvider = Provider<bool>((ref) => false);
 /// 取得元を作る関数。画面(アクセスパス)なし = 組み込みの見本。あり = その画面のレポート
 /// (**DB の標準 > 同梱の標準**。データは、画面が登録した提供元 [IReportDataProvider])。テストで差し替える。
 final reportSourceFactoryProvider =
-    Provider<IReportSource Function(String? accessPath, Map<String, String> params)>((ref) {
-      return (accessPath, params) {
+    Provider<IReportSource Function(String? accessPath, Map<String, String> params, {bool record})>((ref) {
+      return (accessPath, params, {bool record = false}) {
         if (accessPath == null || accessPath.isEmpty) return ref.read(reportSourceProvider);
         // 台帳から出す帳票(台帳の「帳票」ボタンが入れた要求)は、台帳の列で作る同梱の標準と、台帳の行を提供元にする
-        final entity = ref.read(entityReportRequestsProvider)[accessPath];
+        final scope = entityReportStoreKey(accessPath, record: record);
+        final entity = ref.read(entityReportRequestsProvider)[scope];
         final provider =
-            ref.read(reportDataProviderRegistryProvider)[accessPath] ??
+            ref.read(reportDataProviderRegistryProvider)[scope] ??
             (entity == null ? null : EntityReportDataProvider(entity));
         return MasterReportSource(
           accessPath: accessPath,
           gateway: ref.read(reportMasterGatewayProvider),
+          record: record,
           bundled:
-              ref.read(reportBundledStandardsProvider)[accessPath] ??
+              ref.read(reportBundledStandardsProvider)[scope] ??
               (entity == null ? null : entityBundledReport(entity)),
           params: params,
           inputBuilder: provider == null
               ? null
               : (template, params) => provider.input(
-                  ReportDataRequest(accessPath: accessPath, template: template, params: params),
+                  ReportDataRequest(accessPath: accessPath, template: template, params: params, record: record),
                 ),
         );
       };

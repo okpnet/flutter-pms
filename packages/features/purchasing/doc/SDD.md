@@ -62,7 +62,7 @@ purchasing: 購買 機能の実装(画面・ルート・ハンドラ)。アプ�
 
 ## 8. テスト方針
 
-テストファイル: `test/complaint_action_test.dart`(2)、`test/purchase_detail_currency_test.dart`(2)、`test/purchasing_connection_test.dart`(5)、`test/purchasing_entities_test.dart`(4)、`test/purchasing_metric_sources_test.dart`(2)
+テストファイル: `test/complaint_action_test.dart`(2)、`test/purchase_detail_currency_test.dart`(2)、`test/purchasing_connection_test.dart`(5)、`test/purchasing_entities_test.dart`(4)、`test/purchasing_metric_sources_test.dart`(2)、`test/record_report_action_test.dart`(2)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 

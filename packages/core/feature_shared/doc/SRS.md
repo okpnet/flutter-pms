@@ -60,40 +60,42 @@ feature_shared: 機能パッケージとアプリの共通の口(CommandBus の 
 | FR-20 | `EntityFeatureModule` | 抽象クラス | 実体の定義から台帳・編集の画面を提供する機能の土台。 |
 | FR-21 | `entityNewDefaultsProvider` | Riverpod プロバイダ | 実体の新規登録の画面で、項目の初期値にする値(実体のキー → {項目のキー: 値})。既定は何も入れない。 |
 | FR-22 | `EntityReportColumn` | クラス | 台帳の帳票の列(画面に出している項目)。 |
-| FR-23 | `EntityReportRequest` | クラス | 台帳(実体の一覧)を帳票にするための要求。台帳の画面が作り、帳票の出力の機能が受け取る |
-| FR-24 | `EntityReportRequestsNotifier` | クラス |  |
-| FR-25 | `entityReportEnabledProvider` | Riverpod プロバイダ | 台帳に「帳票」ボタンを出すか。既定は false。帳票の出力の機能を組み込むアプリが true にする。 |
-| FR-26 | `FeatureHostEntry` | クラス | 例題(example)の1行。押すと [destination] へ CommandBus 経由で遷移する。 |
-| FR-27 | `FeatureHost` | クラス | 機能パッケージを単体で確認するための最小のアプリ(Windows 向けの example 用)。 |
-| FR-28 | `FeatureModule` | インターフェイス | 機能パッケージがアプリへ提供する組み込み口。 |
-| FR-29 | `GoRouterDestinationNavigator` | クラス | baton_lib の [DestinationNavigator] を GoRouter で実装する(Adapter)。 |
-| FR-30 | `localeProvider` | Riverpod プロバイダ | アプリが使う言語。各機能は多言語(slang)の文字列を選ぶために `ref.watch` する。 |
-| FR-31 | `LocaleNotifier` | クラス |  |
-| FR-32 | `LocaleFollowsSystemNotifier` | クラス |  |
-| FR-33 | `SystemLocaleNotifier` | クラス | 初期値を OS(実行環境)の言語にする [LocaleNotifier]。アプリが `localeProvider` へ override する。 |
-| FR-34 | `MenuEntry` | クラス | トップメニューの1項目。機能が提供し、アプリが集めてサイドバー・ハンバーガーメニューにする。 |
-| FR-35 | `TopLevelDestination` | クラス | [inner] を、積み重ねずに枠の中の画面として開く遷移先(メニューの項目用)。 |
-| FR-36 | `MenuContributor` | インターフェイス | トップメニューの項目を提供する機能。[FeatureModule] と合わせて実装する(任意)。 |
-| FR-37 | `UserSummary` | クラス | ログインユーザーの表示用の情報。実体は AppCore(ログイン・設定)が提供し、 |
-| FR-38 | `UserSummaryRequest` | クラス | ログインの直後に、表示用のユーザー情報を作るための入力。 |
-| FR-39 | `UserSummaryResolver` | 型の別名 | 表示用のユーザー情報(名前と所属など)を作る関数。ログインの直後に呼ばれる。 |
-| FR-40 | `userSummaryResolverProvider` | Riverpod プロバイダ |  |
-| FR-41 | `userPhotoProvider` | Riverpod プロバイダ | ログインユーザーの顔写真。設定画面の大きなユーザーパネルが使う。既定は写真なし(名前の頭文字)。 |
-| FR-42 | `userSummaryProvider` | Riverpod プロバイダ | ログインユーザーの表示用の情報。標準値([standard])から始まり、設定画面で変更できる。 |
-| FR-43 | `UserSummaryNotifier` | クラス |  |
-| FR-44 | `operationsMenuGroupLabel` | 関数 | [operationsMenuGroupId] の表示名(言語ごと。基準言語は日本語)。 |
-| FR-45 | `systemMenuGroupLabel` | 関数 | [systemMenuGroupId] の表示名(言語ごと。基準言語は日本語)。 |
-| FR-46 | `ScreenFeatureDestination` | クラス | [ScreenFeature](MVVM で作った機能の宣言)を開く遷移先。 |
-| FR-47 | `ScreenFeatureModule` | 抽象クラス | [ScreenFeature] を、アプリの枠(ルート・メニュー・使用言語)につなぐ土台。 |
-| FR-48 | `moneyFormatProvider` | Riverpod プロバイダ | 金額(`FieldDefinition.money`)の通貨の表示(記号と位置。言語ごと)。既定は日本円(日本語は「1,200 円」、英語は「¥1,200」)。 |
-| FR-49 | `sidebarIconOnlyProvider` | Riverpod プロバイダ | サイドバーをアイコンだけにする設定(使用ユーザーにだけ影響する設定)。 |
-| FR-50 | `SidebarIconOnlyNotifier` | クラス |  |
-| FR-51 | `CalendarFirstWeekdayNotifier` | クラス |  |
-| FR-52 | `CalendarVisibleWeekdaysNotifier` | クラス |  |
-| FR-53 | `ExtraFieldLabels` | クラス | 生成された表示名([base])に、手書きの行の操作などの項目名([extra])を足す(Decorator)。 |
-| FR-54 | `withRowAction` | 関数 | 実体の定義に、行の操作を 1 つ足した定義を返す(生成された定義は直接編集しない)。 |
-| FR-55 | `withReverseList` | 関数 | 実体の定義に、関連する実体の一覧を 1 つ足した定義を返す(編集画面の下に出す。[ReverseList.editable] なら追加・編集もできる)。 |
-| FR-56 | `withFields` | 関数 | 実体の定義の項目(または関連する実体の一覧)だけを入れ替えた定義を返す(例: 台帳の列から項目を外す)。 |
+| FR-23 | `EntityReportChild` | クラス | レコードレポート(1 件を出す帳票)の子の表(所有する子の台帳・明細)。 |
+| FR-24 | `EntityReportRequest` | クラス | 台帳(実体の一覧 = リストレポート)・1 件(= レコードレポート。子を含む)を帳票にするための要求。台帳の画面が作り、 |
+| FR-25 | `entityReportStoreKey` | 関数 | 要求・利用者の選択の記憶のキー(画面と種類ごと。レコードレポートは `#record` を付ける)。 |
+| FR-26 | `EntityReportRequestsNotifier` | クラス |  |
+| FR-27 | `entityReportEnabledProvider` | Riverpod プロバイダ | 台帳に「帳票」ボタンを出すか。既定は false。帳票の出力の機能を組み込むアプリが true にする。 |
+| FR-28 | `FeatureHostEntry` | クラス | 例題(example)の1行。押すと [destination] へ CommandBus 経由で遷移する。 |
+| FR-29 | `FeatureHost` | クラス | 機能パッケージを単体で確認するための最小のアプリ(Windows 向けの example 用)。 |
+| FR-30 | `FeatureModule` | インターフェイス | 機能パッケージがアプリへ提供する組み込み口。 |
+| FR-31 | `GoRouterDestinationNavigator` | クラス | baton_lib の [DestinationNavigator] を GoRouter で実装する(Adapter)。 |
+| FR-32 | `localeProvider` | Riverpod プロバイダ | アプリが使う言語。各機能は多言語(slang)の文字列を選ぶために `ref.watch` する。 |
+| FR-33 | `LocaleNotifier` | クラス |  |
+| FR-34 | `LocaleFollowsSystemNotifier` | クラス |  |
+| FR-35 | `SystemLocaleNotifier` | クラス | 初期値を OS(実行環境)の言語にする [LocaleNotifier]。アプリが `localeProvider` へ override する。 |
+| FR-36 | `MenuEntry` | クラス | トップメニューの1項目。機能が提供し、アプリが集めてサイドバー・ハンバーガーメニューにする。 |
+| FR-37 | `TopLevelDestination` | クラス | [inner] を、積み重ねずに枠の中の画面として開く遷移先(メニューの項目用)。 |
+| FR-38 | `MenuContributor` | インターフェイス | トップメニューの項目を提供する機能。[FeatureModule] と合わせて実装する(任意)。 |
+| FR-39 | `UserSummary` | クラス | ログインユーザーの表示用の情報。実体は AppCore(ログイン・設定)が提供し、 |
+| FR-40 | `UserSummaryRequest` | クラス | ログインの直後に、表示用のユーザー情報を作るための入力。 |
+| FR-41 | `UserSummaryResolver` | 型の別名 | 表示用のユーザー情報(名前と所属など)を作る関数。ログインの直後に呼ばれる。 |
+| FR-42 | `userSummaryResolverProvider` | Riverpod プロバイダ |  |
+| FR-43 | `userPhotoProvider` | Riverpod プロバイダ | ログインユーザーの顔写真。設定画面の大きなユーザーパネルが使う。既定は写真なし(名前の頭文字)。 |
+| FR-44 | `userSummaryProvider` | Riverpod プロバイダ | ログインユーザーの表示用の情報。標準値([standard])から始まり、設定画面で変更できる。 |
+| FR-45 | `UserSummaryNotifier` | クラス |  |
+| FR-46 | `operationsMenuGroupLabel` | 関数 | [operationsMenuGroupId] の表示名(言語ごと。基準言語は日本語)。 |
+| FR-47 | `systemMenuGroupLabel` | 関数 | [systemMenuGroupId] の表示名(言語ごと。基準言語は日本語)。 |
+| FR-48 | `ScreenFeatureDestination` | クラス | [ScreenFeature](MVVM で作った機能の宣言)を開く遷移先。 |
+| FR-49 | `ScreenFeatureModule` | 抽象クラス | [ScreenFeature] を、アプリの枠(ルート・メニュー・使用言語)につなぐ土台。 |
+| FR-50 | `moneyFormatProvider` | Riverpod プロバイダ | 金額(`FieldDefinition.money`)の通貨の表示(記号と位置。言語ごと)。既定は日本円(日本語は「1,200 円」、英語は「¥1,200」)。 |
+| FR-51 | `sidebarIconOnlyProvider` | Riverpod プロバイダ | サイドバーをアイコンだけにする設定(使用ユーザーにだけ影響する設定)。 |
+| FR-52 | `SidebarIconOnlyNotifier` | クラス |  |
+| FR-53 | `CalendarFirstWeekdayNotifier` | クラス |  |
+| FR-54 | `CalendarVisibleWeekdaysNotifier` | クラス |  |
+| FR-55 | `ExtraFieldLabels` | クラス | 生成された表示名([base])に、手書きの行の操作などの項目名([extra])を足す(Decorator)。 |
+| FR-56 | `withRowAction` | 関数 | 実体の定義に、行の操作を 1 つ足した定義を返す(生成された定義は直接編集しない)。 |
+| FR-57 | `withReverseList` | 関数 | 実体の定義に、関連する実体の一覧を 1 つ足した定義を返す(編集画面の下に出す。[ReverseList.editable] なら追加・編集もできる)。 |
+| FR-58 | `withFields` | 関数 | 実体の定義の項目(または関連する実体の一覧)だけを入れ替えた定義を返す(例: 台帳の列から項目を外す)。 |
 
 ほかのパッケージの公開面を再公開する: `baton_lib`、`selection_result`。
 

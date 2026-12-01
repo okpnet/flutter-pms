@@ -91,7 +91,7 @@ report: 帳票の出力(帳票の定義を選び、データを差し込んで�
 
 ## 8. テスト方針
 
-テストファイル: `test/entity_report_test.dart`(2)、`test/report_master_test.dart`(12)、`test/report_test.dart`(15)
+テストファイル: `test/entity_report_test.dart`(5)、`test/report_master_test.dart`(12)、`test/report_test.dart`(15)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 

@@ -545,46 +545,105 @@ abstract class EntityFeatureModule implements FeatureModule, MenuContributor {
     );
   }
 
+  /// 帳票の表に出す項目(複数行・ファイル・条件は、リストの表に向かないため出さない。レコードレポートの見出しは複数行も出す)。
+  static List<FieldDefinition> _reportFields(EntityDefinition definition, {required bool record}) => [
+    for (final f in definition.fields)
+      if (f.kind != FieldKind.file && f.kind != FieldKind.condition && (record || f.kind != FieldKind.multiline)) f,
+  ];
+
+  /// 台帳の行を、帳票の表示値の行にする(参照は参照先の表示名・真偽は はい/いいえ)。
+  static Future<List<Map<String, Object?>>> _reportRows(
+    EntityCatalog catalog,
+    List<FieldDefinition> fields,
+    List<EntityRecord> records,
+  ) async {
+    final options = <String, Map<String, String>>{};
+    for (final f in fields) {
+      if (f.kind != FieldKind.reference || f.reference == null) continue;
+      options[f.key] = {for (final o in await catalog.options(f.reference!)) o.id: o.label};
+    }
+    return [
+      for (final r in records)
+        {
+          for (final f in fields)
+            f.key: switch (f.kind) {
+              FieldKind.reference => options[f.key]?[r.valueOf(f.key)] ?? r.valueOf(f.key),
+              FieldKind.flag => r.valueOf(f.key) == flagOn ? 'はい' : 'いいえ',
+              _ => r.valueOf(f.key),
+            },
+        },
+    ];
+  }
+
+  static List<EntityReportColumn> _reportColumns(EntityLabels labels, String key, List<FieldDefinition> fields) => [
+    for (final f in fields) EntityReportColumn(key: f.key, label: labels.field(key, f.key), numeric: f.kind == FieldKind.number),
+  ];
+
+  /// 台帳の一覧(リストレポート)の要求。
   EntityReportRequest? _reportRequest(WidgetRef ref, String key, Map<String, String> filter) {
     final definition = definitions.where((d) => d.key == key).firstOrNull;
     if (definition == null) return null;
     final labels = labelsOf(ref);
     final catalog = ref.read(entityCatalogProvider);
-    // 画面に出す項目(複数行・ファイル・条件は、帳票の表に向かないため出さない)
-    final fields = [
-      for (final f in definition.fields)
-        if (f.kind != FieldKind.multiline && f.kind != FieldKind.file && f.kind != FieldKind.condition) f,
-    ];
+    final fields = _reportFields(definition, record: false);
     return EntityReportRequest(
       accessPath: '/e/$key',
       title: labels.entity(key),
-      columns: [
-        for (final f in fields)
-          EntityReportColumn(key: f.key, label: labels.field(key, f.key), numeric: f.kind == FieldKind.number),
-      ],
+      columns: _reportColumns(labels, key, fields),
       loadRows: () async {
         final repository = catalog.repository(key);
         if (repository == null) return const [];
         final records = await repository.find(take: 100000);
-        // 参照は、参照先の表示名にする(画面と同じ)
-        final options = <String, Map<String, String>>{};
-        for (final f in fields) {
-          if (f.kind != FieldKind.reference || f.reference == null) continue;
-          options[f.key] = {for (final o in await catalog.options(f.reference!)) o.id: o.label};
-        }
-        return [
+        return _reportRows(catalog, fields, [
           for (final r in records)
-            if (filter.entries.every((e) => r.valueOf(e.key) == e.value))
-              {
-                for (final f in fields)
-                  f.key: switch (f.kind) {
-                    FieldKind.reference => options[f.key]?[r.valueOf(f.key)] ?? r.valueOf(f.key),
-                    FieldKind.flag => r.valueOf(f.key) == flagOn ? 'はい' : 'いいえ',
-                    _ => r.valueOf(f.key),
-                  },
-              },
-        ];
+            if (filter.entries.every((e) => r.valueOf(e.key) == e.value)) r,
+        ]);
       },
+    );
+  }
+
+  /// 選んだ 1 件(レコードレポート。所有する子の台帳・明細を含む)の要求。
+  EntityReportRequest? _recordReportRequest(WidgetRef ref, String key, EntityRecord record) {
+    final definition = definitions.where((d) => d.key == key).firstOrNull;
+    if (definition == null) return null;
+    final labels = labelsOf(ref);
+    final catalog = ref.read(entityCatalogProvider);
+    final fields = _reportFields(definition, record: true);
+    final children = <EntityReportChild>[];
+    for (final child in catalog.childrenOf(key)) {
+      final childFields = _reportFields(child, record: false);
+      children.add(
+        EntityReportChild(
+          key: child.key,
+          title: labels.entity(child.key),
+          columns: _reportColumns(labels, child.key, childFields),
+          loadRows: () async {
+            final repository = catalog.repository(child.key);
+            if (repository == null) return const [];
+            return _reportRows(catalog, childFields, await repository.findByParent(record.id));
+          },
+        ),
+      );
+    }
+    return EntityReportRequest(
+      accessPath: '/e/$key',
+      title: labels.entity(key),
+      record: true,
+      columns: _reportColumns(labels, key, fields),
+      loadRows: () => _reportRows(catalog, fields, [record]),
+      children: children,
+    );
+  }
+
+  /// 選んだ 1 件のレコードレポートを開く(行の操作から呼ぶ)。見出しは 1 件の項目、表は所有する子の台帳・明細。
+  /// アクセスパスは台帳と同じ(`/e/<実体のキー>`)。レポートマスタは、このアクセスパスの、レコードレポートの標準 >
+  /// 同梱の標準を使う。
+  Future<void> openRecordReport(WidgetRef ref, String key, EntityRecord record) async {
+    final request = _recordReportRequest(ref, key, record);
+    if (request == null) return;
+    ref.read(entityReportRequestsProvider.notifier).put(request);
+    await ref.read(commandBusProvider).execute(
+      ScreenFeatureDestination('report', query: {'path': request.accessPath, 'kind': 'record'}),
     );
   }
 

@@ -1,10 +1,11 @@
+import 'package:feature_shared/feature_shared.dart' show entityReportStoreKey;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:report_view/report_view.dart';
 import 'package:screen_mvvm/screen_mvvm.dart';
 
-import '../report_api.dart' show reportParamPrefix;
+import '../report_api.dart' show reportKindQuery, reportKindRecord, reportParamPrefix;
 import 'report_print_view_model.dart';
 import 'report_services.dart';
 
@@ -23,16 +24,20 @@ class ReportScreen extends ConsumerWidget {
       // ルートの外(単体の組み立て)では、条件なし
     }
     final path = (query['path'] ?? '').isEmpty ? null : query['path'];
+    final record = query[reportKindQuery] == reportKindRecord;
+    // 利用者の選択の記憶・標準の探索は、画面と種類ごと
+    final memoryKey = path == null ? null : entityReportStoreKey(path, record: record);
     final params = {
       for (final e in query.entries)
         if (e.key.startsWith(reportParamPrefix)) e.key.substring(reportParamPrefix.length): e.value,
     };
     return ScreenBinder<ReportPrintViewModel>(
       create: () => ReportPrintViewModel(
-        source: ref.read(reportSourceFactoryProvider)(path, params),
+        source: ref.read(reportSourceFactoryProvider)(path, params, record: record),
         accessPath: path,
+        memoryKey: memoryKey,
         initialReportId: query['id'],
-        rememberedId: path == null ? null : ref.read(reportSelectionProvider)[path],
+        rememberedId: memoryKey == null ? null : ref.read(reportSelectionProvider)[memoryKey],
         onChosen: ref.read(reportSelectionProvider.notifier).select,
         gateway: ref.read(reportMasterGatewayProvider),
         canManage: ref.read(reportCanManageProvider),

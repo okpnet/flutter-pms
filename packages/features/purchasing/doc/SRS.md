@@ -66,13 +66,13 @@ purchasing: 購買 機能の実装(画面・ルート・ハンドラ)。アプ�
 | NFR-02 | 多言語: 表示する文字列は言語ファイル(slang)に置き、`localeProvider` で選ぶ | `slang.yaml` あり(`lib/src/i18n`) |
 | NFR-03 | バレルファイル: 使う側は 1 行の import で解決できる | `lib/purchasing.dart` ほか |
 | NFR-04 | JSON 化: 公開するクラスのインスタンスを、エラー追跡のために JSON にできる(復元の目的では使わない) | 必要な型だけ(各型の `toJson`) |
-| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 15 件(5 節) |
+| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 17 件(5 節) |
 | NFR-06 | 依存の向き: 上から下への一方向だけ | 2.2 のとおり |
 | NFR-07 | 生成物は手で編集しない | 生成の入口(`gql/*.yaml`・`tools/entity_gen`・`dart run slang`)から再生成する |
 
 ## 5. 検証(テストが確かめている要求)
 
-テストファイル 5 件、テストケース 15 件。
+テストファイル 6 件、テストケース 17 件。
 
 - `test/complaint_action_test.dart`
   - purchaserec の台帳に、行の操作「complaint」がある(生成物ではなく、モジュールが足す)
@@ -94,6 +94,9 @@ purchasing: 購買 機能の実装(画面・ルート・ハンドラ)。アプ�
 - `test/purchasing_metric_sources_test.dart`
   - 発注金額: 発注金額の合計が主値、内訳に入荷金額と数量。全ページを読む
   - 発注納期遵守率: 完了(遵守 + 遅延)のうちの遵守の割合。完了が無ければ 0
+- `test/record_report_action_test.dart`
+  - 発注の台帳に、行の操作「report_record」がある(明細には無い)
+  - 行の操作で、発注の 1 件と発注明細が要求になり、帳票の出力の画面(kind=record)へ進む
 
 ## 補足(手書き)
 

@@ -50,6 +50,9 @@ class PurchasingStrings$complaintAction$ja {
 
 	/// ja: '異常を登録'
 	String get purchaseRec => '異常を登録';
+
+	/// ja: 'レコード帳票'
+	String get reportRecord => 'レコード帳票';
 }
 
 // Path: menu
@@ -403,6 +406,7 @@ extension on PurchasingStrings {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'complaintAction.purchaseRec' => '異常を登録',
+			'complaintAction.reportRecord' => 'レコード帳票',
 			'menu.group' => '購買',
 			'entity.unrec.title' => '非計上',
 			'entity.unrec.fields.f_decision_date' => '決定日',

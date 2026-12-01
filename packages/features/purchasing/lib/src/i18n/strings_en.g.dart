@@ -51,6 +51,7 @@ class _PurchasingStrings$complaintAction$en extends PurchasingStrings$complaintA
 
 	// Translations
 	@override String get purchaseRec => 'Register nonconformity';
+	@override String get reportRecord => 'Record report';
 }
 
 // Path: menu
@@ -279,6 +280,7 @@ extension on PurchasingStringsEn {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'complaintAction.purchaseRec' => 'Register nonconformity',
+			'complaintAction.reportRecord' => 'Record report',
 			'menu.group' => 'Purchasing',
 			'entity.unrec.title' => 'Unrecorded orders',
 			'entity.unrec.fields.f_decision_date' => 'Decision date',
