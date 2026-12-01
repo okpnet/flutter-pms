@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:localized_values/localized_values.dart';
-import 'package:report_designer/app/designer_labels.dart';
-import 'package:report_designer/main.dart';
-import 'package:report_designer/view/inspector_panels.dart';
-import 'package:report_designer/view_model/designer_view_model.dart';
+import 'package:report_designer/src/app/designer_labels.dart';
+import 'package:report_designer/report_designer.dart';
+import 'package:report_designer/src/view/inspector_panels.dart';
+import 'package:report_designer/src/view_model/designer_view_model.dart';
 
 import 'support/fakes.dart';
 

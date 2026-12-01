@@ -1,8 +1,8 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:report_designer/io/report_files.dart';
-import 'package:report_designer/view_model/designer_view_model.dart';
+import 'package:report_designer/src/io/report_files.dart';
+import 'package:report_designer/src/view_model/designer_view_model.dart';
 import 'package:report_template/report_template.dart';
 
 /// ファイルの代役(メモリ上)。
@@ -48,7 +48,7 @@ class FakeFiles implements ReportFiles {
 /// 同梱のフォント(リポジトリの中の相対パス)。
 Future<ReportFonts> testFonts() async {
   Uint8List read(String name) => File(
-    '../../packages/foundation/markdown_pdf/assets/fonts/$name',
+    '../../foundation/markdown_pdf/assets/fonts/$name',
   ).readAsBytesSync();
   return ReportFonts(
     regular: read('BIZUDPMincho-Regular.ttf'),

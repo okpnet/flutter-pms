@@ -10,24 +10,12 @@ flutter run -d windows -- --labels=labels.json  # 画面の固定ラベルを外
 flutter run -d windows -- C:\work\invoice.json  # 帳票のファイルを開いて起動
 flutter test                                    # サーバー不要
 ```
-依存はパス指定(`packages/foundation/report_template`・`localized_values`・`markdown_pdf`・`undo_redo`、`packages/ui/screen_mvvm`・`theme_lib`)。`pubspec.lock` はこのフォルダのもの。
+依存はパス指定(`packages/ui/report_designer` ほか)。`pubspec.lock` はこのフォルダのもの。
 
-## 構成(MVVM)
-| 場所 | 内容 |
-|---|---|
-| `lib/view_model/designer_view_model.dart` | `DesignerViewModel`(帳票の定義・選択・表示・Undo/Redo・ファイル・PDF。**画面の部品を知らない**)・`DesignerNotice` |
-| `lib/view/designer_screen.dart` | 全体の画面(操作 / 部品と重なり / 表示の操作 / 通知) |
-| `lib/view/design_canvas.dart` | 用紙の上の WYSIWYG(`report_view` の `ReportPageView` に、選択・ドラッグを差し込む) |
-| `lib/view/element_panel.dart` | 選んだ要素の項目(複数選択・バーコードを含む)・`AlignButtons` |
-| `lib/view/inspector_panels.dart` | 右の入れ物(要素・用紙・ラベル・データ・検査のタブ) |
-| `lib/view/commit_text_field.dart` | 確定(Enter・フォーカスが外れた)のときだけ値を渡す入力欄・数値の入力欄 |
-| `lib/io/report_files.dart` | `ReportFiles`(ファイルの窓口。本番は `LocalReportFiles`) |
-| `lib/app/designer_labels.dart` | このアプリ自身の画面の固定ラベル(日本語・英語) |
-| `lib/main.dart` | 起動(`--labels` の取り込み・フォント・テーマ・`LabelScope`) |
+## 構成
+アプリは `lib/main.dart`(起動の引数 `--labels=`・帳票のファイルの取り込み → `ReportDesignerApp`)だけ。**画面・処理・ファイルの窓口・画面の固定ラベルは、ライブラリ [packages/ui/report_designer](../../packages/ui/report_designer/CLAUDE.md)**(アプリの中の 1 画面としても組み込める)。アプリのパッケージ名は `report_designer_app`(ライブラリの名前 `report_designer` と分ける)。
 
-土台は `screen_mvvm`・`report_view`(用紙の表示。PDF と同じ計算)(`ViewModel`・`ScreenView`・`ScreenDesign`・`LabelScope`)。帳票の定義・文字の決定・PDF・検査は `report_template`。
-
-## 仕様
+## 仕様(ライブラリの仕様。詳細は [packages/ui/report_designer/CLAUDE.md](../../packages/ui/report_designer/CLAUDE.md))
 1.  **デザインはテーマから**: 画面の色・余白・角丸は `ScreenDesign`(`theme_lib` の画面案のテーマ `openDesignTheme`)。画面に色を直接書かない(用紙の上の色は、帳票のデータとして `#RRGGBB`)。
 1.  **多言語**: 画面の文字はすべて固定ラベル(`designer_labels.dart`。キー → ja・en)。起動の `--labels=ファイル.json`(`{"labels":{"キー":{"ja":"…"}}}`)で、外から差し替えられる(`LabelCatalog.merge`)。画面の言語は、上の「画面の言語」で切り替える。帳票の表示の言語(プレビュー・PDF)は、別の「表示の言語」。通知・検査の文は、種類(enum)から固定ラベルの `notice.<名前>`・`problem.<名前>` を引く。
 1.  **共通部・部**: 「用紙」タブに共通部(用紙・余白・**ヘッダー部の高さ**・**フッター部の高さ**・**ダイレクト印刷のプリンタ**)。要素の「部」(ヘッダー部・データ部・フッター部。表はデータ部だけ)を選ぶ。用紙には、ヘッダー部・フッター部の帯をうすい色で出す。**ヘッダー部・フッター部は全ページに同じもの、データ部の表は 2 ページ目から続く**(用紙の「ページ」の切り替えで、表の続きを確認できる。2 ページ目以降は見るだけ)。データ・ページ番号・印刷の流れは `packages/foundation/report_template/doc/contents/data_flow.md`。
@@ -44,7 +32,7 @@ flutter test                                    # サーバー不要
 1.  失敗は例外にせず通知(`DesignerNotice`)にする(読めない・保存できない・PDF にできない)。ログは持たない。
 
 ## テスト
-`test/designer_view_model_test.dart`(ViewModel の単体。ファイルは代役 `FakeFiles`)・`test/designer_multi_barcode_test.dart`(複数選択・整列・読み取り専用・バーコードの大きさ)・`test/designer_screen_test.dart`(画面。固定ラベル・言語・注入・部品の追加・編集・Undo・ラベルのタブ)・`test/designer_keys_test.dart`(データのキー: 取り込み・Undo・検査・保存・キーから選んで割り当て)。見た目の確認は利用者が行う(`flutter run -d windows`)。
+アプリ自身のテストは持たない(画面・処理のテストは、ライブラリ `packages/ui/report_designer` の `flutter test`)。見た目の確認は利用者が行う(`flutter run -d windows`)。
 
 ## ドキュメント
 `doc/SRS.md`(要求仕様)・`doc/SDD.md`(設計記述)。ライブラリの SRS・SDD は `dart run tools/doc_gen/bin/doc_gen.dart`(ルートで)が作る(このアプリは手書き)。決定の経緯は、リポジトリのルートの `issue/20261201_0001.md`。

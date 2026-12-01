@@ -1,0 +1,34 @@
+name: report_designer
+description: "帳票のデザイナー(GUI)。用紙・文字・ラベル・値・線・枠・表・バーコードをデザインし、多言語の固定ラベルとデータを差し込んで PDF にする。単体のアプリ(tools/report_designer)にも、アプリへの組み込みにも使う。"
+version: 0.0.1
+publish_to: none
+
+resolution: workspace
+
+environment:
+  sdk: ^3.12.2 # Managed by Melos, change it in the bootstrap config of the root pubspec.yaml
+  flutter: ">=1.17.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  file_picker: ^13.3.2
+  report_view:
+    path: ../report_view
+  localized_values:
+    path: ../../foundation/localized_values
+  report_template:
+    path: ../../foundation/report_template
+  markdown_pdf:
+    path: ../../foundation/markdown_pdf
+  undo_redo:
+    path: ../../foundation/undo_redo
+  screen_mvvm:
+    path: ../screen_mvvm
+  theme_lib:
+    path: ../theme_lib
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0 # Managed by Melos, change it in the bootstrap config of the root pubspec.yaml

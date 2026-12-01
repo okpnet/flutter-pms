@@ -50,7 +50,7 @@ dart run tools/doc_gen/bin/doc_gen.dart       # SRS・SDD(doc/ とライブラ�
 - `packages/ui/report_print`: 帳票(PDF)の印刷・印刷プレビュー・ダイレクト印刷(`printing`)とプリンタの決め方。[packages/ui/report_print/CLAUDE.md](packages/ui/report_print/CLAUDE.md)。
 - `packages/ui/report_view`: 帳票の画面表示(用紙・要素・バーコード。PDF と同じ計算)。[packages/ui/report_view/CLAUDE.md](packages/ui/report_view/CLAUDE.md)。
 - `packages/ui/screen_mvvm`: MVVM の基盤(`ViewModel`・`ScreenView`・`ScreenDesign`(テーマから)・`LabelScope`(固定ラベルの注入で多言語)・`ScreenFeature`)。画面と機能を分け、`pms_app_example` などへ機能を足すときの画面の作り方(アプリの枠への接続は `feature_shared` の `ScreenFeatureModule`)。[packages/ui/screen_mvvm/CLAUDE.md](packages/ui/screen_mvvm/CLAUDE.md)。
-- `packages/foundation/report_template`: 帳票の定義(共通部・ヘッダー部・フッター部・データ部。用紙・要素・固定ラベル・表・バーコード)と PDF の出力。ページ番号は開始番号だけを受け付ける(純 Dart。フォントは `markdown_pdf` が同梱)。GUI は `tools/report_designer`(帳票作成アプリ。workspace の対象外)。[packages/foundation/report_template/CLAUDE.md](packages/foundation/report_template/CLAUDE.md)・[tools/report_designer/CLAUDE.md](tools/report_designer/CLAUDE.md)。固定ラベルの一覧 `LabelCatalog` は `localized_values`。
+- `packages/foundation/report_template`: 帳票の定義(共通部・ヘッダー部・フッター部・データ部。用紙・要素・固定ラベル・表・バーコード)と PDF の出力。ページ番号は開始番号だけを受け付ける(純 Dart。フォントは `markdown_pdf` が同梱)。GUI は `packages/ui/report_designer`(デザイナーのライブラリ。アプリへ組み込める)と、それを起動する `tools/report_designer`(帳票作成アプリ。workspace の対象外)。[packages/foundation/report_template/CLAUDE.md](packages/foundation/report_template/CLAUDE.md)・[tools/report_designer/CLAUDE.md](tools/report_designer/CLAUDE.md)。固定ラベルの一覧 `LabelCatalog` は `localized_values`。
 - `packages/model_providers/`: 機能ごとの GraphQL モデル(`xxx_model`)。下の「GraphQL モデル生成ルール」を参照。
 - `packages/infra/`(pms_graphql, logger_provider, data_test_harness, pbapi), `packages/foundation/`(画面を持たない汎用部品)。
 
