@@ -79,19 +79,19 @@ class UserContainer extends StatelessWidget {
     );
   }
 
-  Widget? _texts(ThemeData theme) {
+  Widget? _texts(ThemeData theme, {Color? color}) {
     final large = size == UserContainerSize.large;
     Text line(String text, TextStyle? style) =>
         Text(text, style: style, maxLines: 1, overflow: TextOverflow.ellipsis);
     final items = <Widget>[
       if (user.heading.isNotEmpty)
-        line(user.heading, theme.textTheme.labelSmall),
+        line(user.heading, theme.textTheme.labelSmall?.copyWith(color: color)),
       if (user.name.isNotEmpty)
         line(
           user.name,
-          large ? theme.textTheme.titleLarge : theme.textTheme.labelLarge,
+          (large ? theme.textTheme.titleLarge : theme.textTheme.labelLarge)?.copyWith(color: color),
         ),
-      if (user.role.isNotEmpty) line(user.role, theme.textTheme.bodySmall),
+      if (user.role.isNotEmpty) line(user.role, theme.textTheme.bodySmall?.copyWith(color: color)),
     ];
     if (items.isEmpty) return null;
     return Column(
@@ -104,7 +104,9 @@ class UserContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final texts = _texts(theme);
+    // 小・中は、タイトルバーの上に置く(文字色はタイトルバーの前景色に従う)。大は、設定の画面のパネル(テーマの色)
+    final color = size == UserContainerSize.large ? null : DefaultTextStyle.of(context).style.color;
+    final texts = _texts(theme, color: color);
     switch (size) {
       case UserContainerSize.small:
         return _withMenu(_avatar());

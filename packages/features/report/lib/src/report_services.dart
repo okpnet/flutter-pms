@@ -1,7 +1,9 @@
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:feature_shared/feature_shared.dart' show entityReportRequestsProvider, entityReportStoreKey;
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:markdown_pdf/markdown_pdf.dart' show loadBundledPdfFonts;
@@ -99,7 +101,16 @@ class FilePickerReportPdfSaver implements IReportPdfSaver {
     required Uint8List bytes,
   }) async {
     final uri = await FilePicker.saveFile(fileName: fileName, bytes: bytes);
-    return uri?.toFilePath();
+    if (uri == null) return null;
+    final path = uri.toFilePath();
+    // デスクトップでは、ファイル選択が保存先のパスを返すだけで、中身を書かない版がある。書かれていなければ、ここで書く
+    if (!kIsWeb) {
+      final file = File(path);
+      if (!file.existsSync() || file.lengthSync() != bytes.length) {
+        await file.writeAsBytes(bytes, flush: true);
+      }
+    }
+    return path;
   }
 }
 

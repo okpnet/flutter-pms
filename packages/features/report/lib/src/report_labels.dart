@@ -32,7 +32,7 @@ const _texts = <String, (String, String)>{
     'Export the data keys (variable names) and sample data. Import them in the report designer and assign keys',
   ),
   'report.reload': ('再読み込み', 'Reload'),
-  'report.zoom': ('拡大', 'Zoom'),
+  'report.zoom': ('拡大(幅に合わせた大きさに対する割合)', 'Zoom (relative to fit-to-width)'),
   'report.select': ('左の一覧から帳票を選んでください。', 'Select a report from the list.'),
   'report.loading': ('読み込み中…', 'Loading…'),
   'print.settings': ('印刷', 'Printing'),

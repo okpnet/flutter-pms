@@ -22,6 +22,10 @@ const String reportAccessPath = '/report';
 const String reportKindQuery = 'kind';
 const String reportKindRecord = 'record';
 
+/// 開いた直後に行う操作を、遷移先の条件(クエリ)に載せるキーと、印刷の値(`action=print`。標準の帳票を印刷ダイアログで出す)。
+const String reportActionQuery = 'action';
+const String reportActionPrint = 'print';
+
 /// 検索条件などの引数を、遷移先の条件(クエリ)に載せるときのキーの前置き。
 const String reportParamPrefix = 'p.';
 
@@ -36,11 +40,13 @@ ScreenFeatureDestination reportDestinationFor(
   String? reportId,
   Map<String, String> params = const {},
   bool record = false,
+  bool print = false,
 }) => ScreenFeatureDestination(
   'report',
   query: {
     'path': accessPath,
     if (record) reportKindQuery: reportKindRecord,
+    if (print) reportActionQuery: reportActionPrint,
     if (reportId != null && reportId.isNotEmpty) 'id': reportId,
     for (final e in params.entries) '$reportParamPrefix${e.key}': e.value,
   },

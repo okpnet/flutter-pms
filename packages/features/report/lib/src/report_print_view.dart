@@ -1,3 +1,4 @@
+import 'package:app_shell/app_shell.dart' show ScreenScaffold;
 import 'package:feature_shared/feature_shared.dart' show entityReportStoreKey;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -5,7 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:report_view/report_view.dart';
 import 'package:screen_mvvm/screen_mvvm.dart';
 
-import '../report_api.dart' show reportKindQuery, reportKindRecord, reportParamPrefix;
+import '../report_api.dart' show reportActionPrint, reportActionQuery, reportKindQuery, reportKindRecord, reportParamPrefix;
 import 'report_print_view_model.dart';
 import 'report_services.dart';
 
@@ -37,6 +38,7 @@ class ReportScreen extends ConsumerWidget {
         accessPath: path,
         memoryKey: memoryKey,
         initialReportId: query['id'],
+        printAfterLoad: query[reportActionQuery] == reportActionPrint,
         rememberedId: memoryKey == null ? null : ref.read(reportSelectionProvider)[memoryKey],
         onChosen: ref.read(reportSelectionProvider.notifier).select,
         gateway: ref.read(reportMasterGatewayProvider),
@@ -84,13 +86,14 @@ class ReportPrintView extends ScreenView<ReportPrintViewModel> {
     ScreenDesign d,
   ) {
     final uiLanguage = LabelScope.languageOf(context);
-    return Padding(
+    // 見出し + 戻るボタン(戻れるとき)は、ほかの画面と同じ ScreenScaffold
+    return ScreenScaffold(
+      title: context.label('report.title'),
+      body: Padding(
       padding: EdgeInsets.all(d.gapL),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(context.label('report.title'), style: d.title),
-          SizedBox(height: d.gap),
           Expanded(
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -130,6 +133,7 @@ class ReportPrintView extends ScreenView<ReportPrintViewModel> {
           if (vm.notice != null) _Notice(vm: vm, d: d),
         ],
       ),
+    ),
     );
   }
 }
@@ -318,11 +322,16 @@ class _Preview extends StatelessWidget {
               SizedBox(
                 width: 120,
                 child: Slider(
+                  key: const ValueKey('report-zoom'),
                   value: vm.zoom,
-                  min: 1,
-                  max: 5,
+                  min: ReportPrintViewModel.zoomMin,
+                  max: ReportPrintViewModel.zoomMax,
                   onChanged: vm.setZoom,
                 ),
+              ),
+              SizedBox(
+                width: 44,
+                child: Text('${(vm.zoom * 100).round()}%', style: d.caption),
               ),
               if (pages > 1) ...[
                 IconButton(
@@ -409,19 +418,26 @@ class _Preview extends StatelessWidget {
                     color: d.surfaceAlt,
                     borderRadius: d.borderRadius,
                   ),
-                  child: SingleChildScrollView(
-                    child: SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Padding(
-                        padding: EdgeInsets.all(d.gapL),
-                        child: ReportPageView(
-                          template: template,
-                          resolver: resolver,
-                          zoom: vm.zoom,
-                          page: vm.page,
+                  // 画面(表示の幅)に追随する: 1 = 用紙の幅が表示の幅に収まる大きさ
+                  child: LayoutBuilder(
+                    builder: (context, box) {
+                      final inner = box.maxWidth - d.gapL * 2;
+                      final fit = inner > 0 ? inner / template.page.widthMm : 1.0;
+                      return SingleChildScrollView(
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Padding(
+                            padding: EdgeInsets.all(d.gapL),
+                            child: ReportPageView(
+                              template: template,
+                              resolver: resolver,
+                              zoom: fit * vm.zoom,
+                              page: vm.page,
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
+                      );
+                    },
                   ),
                 ),
         ),

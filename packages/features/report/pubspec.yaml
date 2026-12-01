@@ -20,6 +20,8 @@ dependencies:
     path: ../../model_providers/report_model
   feature_shared:
     path: ../../core/feature_shared
+  app_shell:
+    path: ../../ui/app_shell
   screen_mvvm:
     path: ../../ui/screen_mvvm
   report_view:

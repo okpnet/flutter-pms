@@ -178,6 +178,33 @@ void main() {
       expect(vm.notice, isNull);
     });
 
+    test('台帳の「印刷」ボタンから開いたとき(printAfterLoad)は、読み込みのあと、すぐ印刷ダイアログを出す', () async {
+      final printer = _Printer([_office]);
+      final vm = ReportPrintViewModel(
+        source: const BundledReportSource(),
+        saver: _Saver(),
+        printer: printer,
+        loadFonts: _fonts,
+        printAfterLoad: true,
+      );
+      addTearDown(vm.dispose);
+      await vm.reload();
+      expect(printer.dialogs, ['sample_invoice']);
+      expect(vm.printAfterLoad, isFalse, reason: '1 回だけ');
+      await vm.reload();
+      expect(printer.dialogs, hasLength(1));
+    });
+
+    test('拡大は、用紙の幅を表示の幅に合わせた大きさに対する割合(既定 100%。範囲に収まる)', () async {
+      final vm = _vm(_Saver(), _Printer([_office]));
+      addTearDown(vm.dispose);
+      expect(vm.zoom, 1);
+      vm.setZoom(10);
+      expect(vm.zoom, ReportPrintViewModel.zoomMax);
+      vm.setZoom(0);
+      expect(vm.zoom, ReportPrintViewModel.zoomMin);
+    });
+
     test('失敗は通知にする(取得元・フォント・保存)', () async {
       final broken = _vm(_Saver(), _Printer([]), source: _BrokenSource());
       addTearDown(broken.dispose);

@@ -62,12 +62,16 @@ class ReportPrintViewModel extends ViewModel {
     this.onChosen,
     this.gateway,
     this.canManage = false,
+    this.printAfterLoad = false,
     this.language = 'ja',
     this.renderer = const ReportPdfRenderer(),
     this.printerResolver = const PrinterResolver(),
   }) : _appPrinter = appPrinter ?? (() => '');
 
   final IReportSource source;
+
+  /// 読み込みが終わったら、すぐ印刷ダイアログを出す(台帳の「印刷」ボタンから開いたとき)。
+  bool printAfterLoad;
   final IReportPdfSaver saver;
   final IReportPrinter printer;
   final Future<ReportFonts> Function() loadFonts;
@@ -117,7 +121,8 @@ class ReportPrintViewModel extends ViewModel {
   ReportResolver? _resolved;
   Uint8List? _pdf;
   int page = 1;
-  double zoom = 2;
+  /// 拡大の割合。1 = 表示の幅に用紙の幅を合わせた大きさ(画面の大きさに追随する)。
+  double zoom = 1;
   ReportNotice? notice;
   String noticeDetail = '';
 
@@ -198,6 +203,10 @@ class ReportPrintViewModel extends ViewModel {
       await select(standard);
       _set(ReportNotice.loadFailed, detail);
     }
+    if (printAfterLoad) {
+      printAfterLoad = false;
+      if (template != null) await printWithDialog();
+    }
   }
 
   /// 利用者が一覧から選ぶ(選んだものを、画面ごとに覚える)。
@@ -267,8 +276,11 @@ class ReportPrintViewModel extends ViewModel {
     notifyListeners();
   }
 
+  static const double zoomMin = 0.5;
+  static const double zoomMax = 3;
+
   void setZoom(double value) {
-    zoom = value.clamp(1, 5).toDouble();
+    zoom = value.clamp(zoomMin, zoomMax).toDouble();
     notifyListeners();
   }
 

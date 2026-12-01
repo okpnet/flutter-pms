@@ -147,7 +147,17 @@ abstract final class ThemeBuilder {
     );
     return theme.copyWith(
       focusColor: overrides['focus'],
-      textTheme: _textTheme(theme.textTheme),
+      // 文字・アイコンの色は配色に従わせる(既定の文字は、明るさだけで黒/白に決まり、配色の背景と同じ色になることがある)
+      textTheme: _textTheme(theme.textTheme).apply(
+        bodyColor: colors.onSurface,
+        displayColor: colors.onSurface,
+      ),
+      iconTheme: IconThemeData(color: colors.onSurfaceVariant),
+      listTileTheme: ListTileThemeData(
+        iconColor: colors.onSurfaceVariant,
+        textColor: colors.onSurface,
+        selectedColor: colors.primary,
+      ),
     );
   }
 

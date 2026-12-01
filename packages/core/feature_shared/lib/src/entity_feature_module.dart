@@ -391,7 +391,10 @@ abstract class EntityFeatureModule implements FeatureModule, MenuContributor {
         onReparent: reparentHandler(ref, key),
         headerActions: (context, reload) => [
           ...listHeaderActions(ref, key, context, reload),
-          if (ref.read(entityReportEnabledProvider)) _reportButton(ref, key, filter),
+          if (ref.read(entityReportEnabledProvider)) ...[
+            _reportButton(ref, key, filter),
+            _printButton(ref, key, filter),
+          ],
         ],
         canEdit: listCanEdit(ref, key),
         onOpen: (r) => bus.execute(EntityEditDestination(key, id: r.id)),
@@ -546,6 +549,25 @@ abstract class EntityFeatureModule implements FeatureModule, MenuContributor {
         ref.read(entityReportRequestsProvider.notifier).put(request);
         await ref.read(commandBusProvider).execute(
           ScreenFeatureDestination('report', query: {'path': request.accessPath}),
+        );
+      },
+    );
+  }
+
+  /// 台帳の見出しの「印刷」ボタン。いま見ている台帳の標準の帳票を、画面を開いてすぐ印刷ダイアログで出す
+  /// (プレビューで中身を確かめたいときは「帳票」ボタン)。
+  Widget _printButton(WidgetRef ref, String key, Map<String, String> filter) {
+    final ja = ref.watch(localeProvider).languageCode == 'ja';
+    return OutlinedButton.icon(
+      key: const ValueKey('entityPrint'),
+      icon: const Icon(Icons.print_outlined, size: 18),
+      label: Text(ja ? '印刷' : 'Print'),
+      onPressed: () async {
+        final request = _reportRequest(ref, key, filter);
+        if (request == null) return;
+        ref.read(entityReportRequestsProvider.notifier).put(request);
+        await ref.read(commandBusProvider).execute(
+          ScreenFeatureDestination('report', query: {'path': request.accessPath, 'action': 'print'}),
         );
       },
     );
