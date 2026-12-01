@@ -36,6 +36,13 @@
 4.  ログは `logger_provider` の `loggerProvider` を `ref` から直接取得し、この機能が発生元のエラーだけを出す。
 5.  ラベルは slang で多言語化し、列名は `schema.graphql` のコメントを使う。推論・仮置きしたラベルは `doc/log` に残す。
 
+## 生産指示(1 つの生産品目の明細。編集する計画)
+資材計画(`resplan`。名前は「生産指示」)1 件 = 生産する 1 つの品目。編集画面の下に、その品目の**生産計画(`opsplan`)と、それぞれの作業指示(`workplan`。作業・工程順・開始・完了)**を出す(`ProductionOrderSection`。`editSection`)。
+1.  作業指示の行は、ドラッグで並べ替えられる。工程順(`sequence`)を 1 から振り直し、変わった行だけ保存する(失敗したら、読み直して元に戻す)。行を押すと作業指示の編集、「作業指示を追加」でその生産計画に足す。
+1.  **閲覧のみの画面(「〜照会」)は含めない**。生産指示は編集する計画だけ(資材所要計算の結果・充足・マスタ不備などは、別の照会の画面)。
+1.  取得元: 作業指示の GraphQL 版(`_WorkPlanRepository`)は、生産計画ごとの読み込みと、登録済みの作業指示の工程順・開始・完了・備考の更新(DB の `trans_work_plan`。`updateTransWorkPlanByTransWorkPlanId`)。新規登録・削除は未対応(追加は、作業指示の編集画面)。
+1.  決定の経緯は `issue/20261201_0004.md`。
+
 ## 資材所要計算の結果(読み取り専用)
 資材所要計算の結果は、読み取り専用(`viewOnly`)の台帳として「生産計画」のメニューに出す: 要判断の提案(`mrppending`。ビュー `v_mrp_suggestion` の `run_open` かつ `undecided` で絞る。対象・動きは boolean の列。置き換え前は `v_mrp_pending_suggestion`)、発注予定(`mrppurchase`、`v_mrp_purchase_plan`)、マスタ不備(`mrpissue`、`v_mrp_master_issue`)、資材計画の充足状況(`mrpcoverage`、`v_resource_plan_coverage`)。資材所要計算の画面の結果の表には、提案の `symbol` の列がある。
 

@@ -39,6 +39,7 @@ class ProductionPlanStringsEn extends ProductionPlanStrings with BaseTranslation
 
 	// Translations
 	@override late final _ProductionPlanStrings$mrp$en mrp = _ProductionPlanStrings$mrp$en._(_root);
+	@override late final _ProductionPlanStrings$productionOrder$en productionOrder = _ProductionPlanStrings$productionOrder$en._(_root);
 }
 
 // Path: mrp
@@ -68,6 +69,26 @@ class _ProductionPlanStrings$mrp$en extends ProductionPlanStrings$mrp$ja {
 	@override late final _ProductionPlanStrings$mrp$step$en step = _ProductionPlanStrings$mrp$step$en._(_root);
 	@override late final _ProductionPlanStrings$mrp$state$en state = _ProductionPlanStrings$mrp$state$en._(_root);
 	@override late final _ProductionPlanStrings$mrp$decision$en decision = _ProductionPlanStrings$mrp$decision$en._(_root);
+}
+
+// Path: productionOrder
+class _ProductionPlanStrings$productionOrder$en extends ProductionPlanStrings$productionOrder$ja {
+	_ProductionPlanStrings$productionOrder$en._(ProductionPlanStringsEn root) : this._root = root, super.internal(root);
+
+	final ProductionPlanStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Production plans and work orders';
+	@override String get hint => 'Drag a work order row to change the process order. Tap a row to edit the work order.';
+	@override String planTitle({required Object n}) => 'Production plan ${n}';
+	@override String planSummary({required Object quantity, required Object deadline}) => 'Quantity ${quantity} / Due ${deadline}';
+	@override String get stopped => 'Stopped';
+	@override String get discontinued => 'Discontinued';
+	@override String get addWork => 'Add work order';
+	@override String get noWorks => 'No work orders.';
+	@override String get empty => 'This production item has no production plans.';
+	@override String get loadFailed => 'Could not load production plans and work orders.';
+	@override String get actionFailed => 'Could not save the process order. The list was reloaded.';
 }
 
 // Path: mrp.redo
@@ -380,6 +401,17 @@ extension on ProductionPlanStringsEn {
 			'mrp.decision.adopted' => 'Adopted',
 			'mrp.decision.rejected' => 'Rejected',
 			'mrp.decision.info' => 'Info',
+			'productionOrder.title' => 'Production plans and work orders',
+			'productionOrder.hint' => 'Drag a work order row to change the process order. Tap a row to edit the work order.',
+			'productionOrder.planTitle' => ({required Object n}) => 'Production plan ${n}',
+			'productionOrder.planSummary' => ({required Object quantity, required Object deadline}) => 'Quantity ${quantity} / Due ${deadline}',
+			'productionOrder.stopped' => 'Stopped',
+			'productionOrder.discontinued' => 'Discontinued',
+			'productionOrder.addWork' => 'Add work order',
+			'productionOrder.noWorks' => 'No work orders.',
+			'productionOrder.empty' => 'This production item has no production plans.',
+			'productionOrder.loadFailed' => 'Could not load production plans and work orders.',
+			'productionOrder.actionFailed' => 'Could not save the process order. The list was reloaded.',
 			_ => null,
 		};
 	}

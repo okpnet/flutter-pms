@@ -36,6 +36,7 @@ class ProductionPlanStrings with BaseTranslations<ProductionPlanLocale, Producti
 
 	// Translations
 	late final ProductionPlanStrings$mrp$ja mrp = ProductionPlanStrings$mrp$ja.internal(_root);
+	late final ProductionPlanStrings$productionOrder$ja productionOrder = ProductionPlanStrings$productionOrder$ja.internal(_root);
 	late final ProductionPlanStrings$menu$ja menu = ProductionPlanStrings$menu$ja.internal(_root);
 	late final ProductionPlanStrings$entity$ja entity = ProductionPlanStrings$entity$ja.internal(_root);
 }
@@ -85,6 +86,48 @@ class ProductionPlanStrings$mrp$ja {
 	late final ProductionPlanStrings$mrp$step$ja step = ProductionPlanStrings$mrp$step$ja.internal(_root);
 	late final ProductionPlanStrings$mrp$state$ja state = ProductionPlanStrings$mrp$state$ja.internal(_root);
 	late final ProductionPlanStrings$mrp$decision$ja decision = ProductionPlanStrings$mrp$decision$ja.internal(_root);
+}
+
+// Path: productionOrder
+class ProductionPlanStrings$productionOrder$ja {
+	ProductionPlanStrings$productionOrder$ja.internal(this._root);
+
+	final ProductionPlanStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '生産計画と作業指示'
+	String get title => '生産計画と作業指示';
+
+	/// ja: '作業指示の行をドラッグすると、工程順を変えられます。行を押すと、作業指示を編集します。'
+	String get hint => '作業指示の行をドラッグすると、工程順を変えられます。行を押すと、作業指示を編集します。';
+
+	/// ja: '生産計画 ${n}'
+	String planTitle({required Object n}) => '生産計画 ${n}';
+
+	/// ja: '数量 ${quantity} / 期限 ${deadline}'
+	String planSummary({required Object quantity, required Object deadline}) => '数量 ${quantity} / 期限 ${deadline}';
+
+	/// ja: '停止中'
+	String get stopped => '停止中';
+
+	/// ja: '打ち切り'
+	String get discontinued => '打ち切り';
+
+	/// ja: '作業指示を追加'
+	String get addWork => '作業指示を追加';
+
+	/// ja: '作業指示はありません。'
+	String get noWorks => '作業指示はありません。';
+
+	/// ja: 'この生産品目の生産計画はありません。'
+	String get empty => 'この生産品目の生産計画はありません。';
+
+	/// ja: '生産計画・作業指示を読み込めませんでした。'
+	String get loadFailed => '生産計画・作業指示を読み込めませんでした。';
+
+	/// ja: '工程順を保存できませんでした。表示を読み直しました。'
+	String get actionFailed => '工程順を保存できませんでした。表示を読み直しました。';
 }
 
 // Path: menu
@@ -513,8 +556,8 @@ class ProductionPlanStrings$entity$resplan$ja {
 
 	// Translations
 
-	/// ja: '資材計画'
-	String get title => '資材計画';
+	/// ja: '生産指示'
+	String get title => '生産指示';
 
 	late final ProductionPlanStrings$entity$resplan$fields$ja fields = ProductionPlanStrings$entity$resplan$fields$ja.internal(_root);
 }
@@ -1060,8 +1103,19 @@ extension on ProductionPlanStrings {
 			'mrp.decision.adopted' => '採用',
 			'mrp.decision.rejected' => '却下',
 			'mrp.decision.info' => '情報',
+			'productionOrder.title' => '生産計画と作業指示',
+			'productionOrder.hint' => '作業指示の行をドラッグすると、工程順を変えられます。行を押すと、作業指示を編集します。',
+			'productionOrder.planTitle' => ({required Object n}) => '生産計画 ${n}',
+			'productionOrder.planSummary' => ({required Object quantity, required Object deadline}) => '数量 ${quantity} / 期限 ${deadline}',
+			'productionOrder.stopped' => '停止中',
+			'productionOrder.discontinued' => '打ち切り',
+			'productionOrder.addWork' => '作業指示を追加',
+			'productionOrder.noWorks' => '作業指示はありません。',
+			'productionOrder.empty' => 'この生産品目の生産計画はありません。',
+			'productionOrder.loadFailed' => '生産計画・作業指示を読み込めませんでした。',
+			'productionOrder.actionFailed' => '工程順を保存できませんでした。表示を読み直しました。',
 			'menu.group' => '生産計画',
-			'entity.resplan.title' => '資材計画',
+			'entity.resplan.title' => '生産指示',
 			'entity.resplan.fields.f_trans_order_detail_id' => '受注明細',
 			'entity.resplan.fields.f_trans_unrecognized_detail_id' => '非計上明細',
 			'entity.resplan.fields.f_item' => '品目',

@@ -1,11 +1,13 @@
 import 'package:entity_screens/entity_screens.dart';
 import 'package:feature_shared/feature_shared.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'entities/production_plan_definitions.dart';
 import 'entities/production_plan_labels.dart';
 import 'entities/production_plan_seeds.dart';
 import 'i18n/strings_provider.dart';
+import 'production_order/production_order_section.dart';
 
 /// 生産計画(実体の画面)をアプリへ組み込むための口。
 ///
@@ -26,6 +28,11 @@ class ProductionPlanEntityModule extends EntityFeatureModule {
   List<EntityDefinition> get _baseDefinitions => [
     for (final d in productionPlanDefinitions) _recordReports.contains(d.key) ? withRecordReportAction(d) : d,
   ];
+
+  /// 生産指示(資材計画 1 件 = 1 つの生産品目)の編集画面の下に、その品目の生産計画と作業指示(工程順をドラッグで変える)を出す。
+  @override
+  Widget? editSection(BuildContext context, WidgetRef ref, String entityKey, String id) =>
+      entityKey == 'resplan' ? ProductionOrderSection(key: ValueKey('po:$id'), resourcePlanId: id) : null;
 
   @override
   Map<String, List<EntityRecord>> get seeds => productionPlanSeeds;

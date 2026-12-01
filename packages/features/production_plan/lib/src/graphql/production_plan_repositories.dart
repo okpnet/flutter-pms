@@ -36,6 +36,12 @@ List<IEntityRepository> productionPlanRepositories(
       language,
       auditUser: auditUser,
     ),
+    _WorkPlanRepository(
+      _workPlanDefinition,
+      client,
+      language,
+      auditUser: auditUser,
+    ),
   ];
 }
 
@@ -79,6 +85,13 @@ final EntityDefinition _operationsPlanDefinition = _writableDefinition(
   'opsplan',
   {'deadline', 'quantity', 'stop', 'discontinue', 'remarks'},
   const {'stop', 'discontinue'},
+);
+
+/// 作業指示: 取得元が値を返す項目。作業・購買明細・間隔は読み取り専用(登録済みの作業指示の工程順・開始・完了・備考を保存できる)。
+final EntityDefinition _workPlanDefinition = _writableDefinition(
+  'workplan',
+  {'mstr_task_id', 'sequence', 'start_at', 'completion_at', 'remarks'},
+  const {'mstr_task_id'},
 );
 
 FieldDefinition _readOnly(FieldDefinition f) => FieldDefinition(
@@ -521,5 +534,126 @@ class _OperationsPlanRepository extends _ReadOnlyRepository {
     );
     final e = result.exception;
     if (e != null) throw e;
+  }
+}
+
+/// 作業指示(生産計画の下の作業・工程順)。生産指示の画面で、親の生産計画ごとに読み、工程順(`sequence`)をドラッグで変える。
+/// 登録済みの作業指示の工程順・開始・完了・備考を保存できる(新規の登録・削除は、ここでは行わない)。
+class _WorkPlanRepository extends _ReadOnlyRepository {
+  _WorkPlanRepository(
+    super.definition,
+    super.client,
+    super.language, {
+    super.auditUser,
+  });
+
+  EntityRecord _record(Query$WorkPlanPageRead$allTransWorkPlans$nodes n) =>
+      EntityRecord(
+        id: n.transWorkPlanId,
+        parentId: n.transOperationsPlanId,
+        values: {
+          'mstr_task_id': _ReadOnlyRepository.text(n.mstrTaskId),
+          'sequence': _ReadOnlyRepository.text(n.sequence),
+          'start_at': _ReadOnlyRepository.date(n.startAt),
+          'completion_at': _ReadOnlyRepository.date(n.completionAt),
+          'remarks': _ReadOnlyRepository.text(n.remarks),
+        },
+      );
+
+  Future<List<EntityRecord>> _readByParent(String parentId) async {
+    final result = await client.query$WorkPlanPageRead(
+      Options$Query$WorkPlanPageRead(
+        variables: Variables$Query$WorkPlanPageRead.fromJson({
+          'first': 200,
+          'languageCodeId': await language.id,
+          'transOperationsPlanId': parentId,
+        }),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    return [
+      for (final n
+          in result.parsedData?.allTransWorkPlans?.nodes ??
+              const <Query$WorkPlanPageRead$allTransWorkPlans$nodes?>[])
+        if (n != null) _record(n),
+    ];
+  }
+
+  /// 親(生産計画)が決まらない一覧は、親ごとに引く([findByParent])。
+  @override
+  Future<List<EntityRecord>> find({
+    required int take,
+    int skip = 0,
+    Expression? predicate,
+    SortExpression? orders,
+  }) async => const [];
+
+  @override
+  Future<List<EntityRecord>> findByParent(String? parentId) async =>
+      parentId == null ? const [] : _readByParent(parentId);
+
+  @override
+  Future<EntityRecord?> findById(String id) async {
+    final result = await client.query(
+      QueryOptions(
+        document: gql(
+          'query(\$id: UUID!) { transWorkPlanByTransWorkPlanId(transWorkPlanId: \$id) { transWorkPlanId transOperationsPlanId mstrTaskId sequence startAt completionAt remarks } }',
+        ),
+        variables: {'id': id},
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    final n = result.data?['transWorkPlanByTransWorkPlanId'] as Map?;
+    if (n == null) return null;
+    return EntityRecord(
+      id: id,
+      parentId: n['transOperationsPlanId'] as String?,
+      values: {
+        'mstr_task_id': _ReadOnlyRepository.text(n['mstrTaskId']),
+        'sequence': _ReadOnlyRepository.text(n['sequence']),
+        'start_at': _ReadOnlyRepository.date(n['startAt']),
+        'completion_at': _ReadOnlyRepository.date(n['completionAt']),
+        'remarks': _ReadOnlyRepository.text(n['remarks']),
+      },
+    );
+  }
+
+  /// 工程順・開始・完了・備考を更新する(登録済みの作業指示だけ。更新者は、ログイン中の担当者)。
+  @override
+  Future<EntityRecord> save(EntityRecord record) async {
+    if (record.id.isEmpty) {
+      throw UnsupportedError('作業指示の新規登録は、ここでは行いません');
+    }
+    validate(record);
+    final sequence = int.tryParse(record.valueOf('sequence').trim());
+    final au = await updater();
+    final result = await client.mutate(
+      MutationOptions(
+        document: gql(
+          'mutation(\$id: UUID!, \$patch: TransWorkPlanPatch!) { updateTransWorkPlanByTransWorkPlanId(input: {transWorkPlanId: \$id, transWorkPlanPatch: \$patch}) { transWorkPlan { transWorkPlanId } } }',
+        ),
+        variables: {
+          'id': record.id,
+          'patch': {
+            'sequence': sequence,
+            'startAt': _ReadOnlyRepository.isoDate(record, 'start_at'),
+            'completionAt': _ReadOnlyRepository.isoDate(
+              record,
+              'completion_at',
+            ),
+            'remarks': _ReadOnlyRepository.str(record, 'remarks'),
+            if (au != null) 'updateUserId': au.staffId,
+            if (au != null) 'updateUserHistoryId': au.staffHistoryId,
+          },
+        },
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    return (await findById(record.id)) ?? record;
   }
 }

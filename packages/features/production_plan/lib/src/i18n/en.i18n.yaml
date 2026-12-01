@@ -112,3 +112,15 @@ mrp:
     adopted: Adopted
     rejected: Rejected
     info: Info
+productionOrder:
+  title: Production plans and work orders
+  hint: Drag a work order row to change the process order. Tap a row to edit the work order.
+  planTitle: 'Production plan ${n}'
+  planSummary: 'Quantity ${quantity} / Due ${deadline}'
+  stopped: Stopped
+  discontinued: Discontinued
+  addWork: Add work order
+  noWorks: No work orders.
+  empty: This production item has no production plans.
+  loadFailed: Could not load production plans and work orders.
+  actionFailed: Could not save the process order. The list was reloaded.

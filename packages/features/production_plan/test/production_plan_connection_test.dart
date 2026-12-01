@@ -45,13 +45,49 @@ void main() {
       expect(again?.values, plans.first.values);
     });
 
+    serverTest('作業指示: 生産計画ごとに工程順で読め、工程順を保存して戻せる(生産指示の並べ替え)', (server) async {
+      final repos = productionPlanRepositories(server.provider.client);
+      final resource = repos.firstWhere((r) => r.definition.key == 'resplan');
+      final ops = repos.firstWhere((r) => r.definition.key == 'opsplan');
+      final work = repos.firstWhere((r) => r.definition.key == 'workplan');
+      List<EntityRecord> works = const [];
+      for (final p in await resource.find(take: 50)) {
+        for (final o in await ops.findByParent(p.id)) {
+          works = await work.findByParent(o.id);
+          if (works.length >= 2) break;
+        }
+        if (works.length >= 2) break;
+      }
+      expect(works.length, greaterThanOrEqualTo(2), reason: '作業指示を 2 件以上持つ生産計画が無い');
+      final first = works.first;
+      expect(first.parentId, isNotNull);
+      for (final key in ['mstr_task_id', 'sequence', 'start_at', 'completion_at']) {
+        expect(first.values.containsKey(key), isTrue, reason: key);
+      }
+      // 工程順を入れ替えて保存し、読み直して確かめ、元に戻す
+      final a = works[0];
+      final b = works[1];
+      final seqA = a.valueOf('sequence');
+      final seqB = b.valueOf('sequence');
+      try {
+        await work.save(a.copyWith(values: {...a.values, 'sequence': seqB}));
+        await work.save(b.copyWith(values: {...b.values, 'sequence': seqA}));
+        expect((await work.findById(a.id))!.valueOf('sequence'), seqB);
+        expect((await work.findById(b.id))!.valueOf('sequence'), seqA);
+      } finally {
+        await work.save(a.copyWith(values: {...a.values, 'sequence': seqA}));
+        await work.save(b.copyWith(values: {...b.values, 'sequence': seqB}));
+      }
+      expect((await work.findById(a.id))!.valueOf('sequence'), seqA);
+    });
+
     test('定義: 資材計画・生産計画は書き込める。停止・打ち切りは読み取り専用', () async {
       final repos = productionPlanRepositories(GraphQLClient(link: HttpLink('http://localhost:1'), cache: GraphQLCache()));
-      expect(repos.map((r) => r.definition.key), ['resplan', 'opsplan']);
+      expect(repos.map((r) => r.definition.key), ['resplan', 'opsplan', 'workplan']);
       for (final r in repos) {
         expect(r.definition.viewOnly, isFalse);
       }
-      final ops = repos.last.definition;
+      final ops = repos[1].definition;
       for (final key in ['stop', 'discontinue']) {
         expect(ops.fields.firstWhere((f) => f.key == key).readOnly, isTrue, reason: key);
       }
