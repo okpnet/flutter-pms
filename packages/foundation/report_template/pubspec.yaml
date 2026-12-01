@@ -1,0 +1,20 @@
+name: report_template
+description: "帳票の定義(用紙・要素・固定ラベルの多言語・表)と、データを差し込んだ PDF の出力。画面を持たない純 Dart。"
+version: 0.0.1
+publish_to: none
+
+resolution: workspace
+
+environment:
+  sdk: ^3.12.2 # Managed by Melos, change it in the bootstrap config of the root pubspec.yaml
+
+dependencies:
+  pdf: ^3.13.1
+  approval_stamp:
+    path: ../approval_stamp
+  localized_values:
+    path: ../localized_values
+
+dev_dependencies:
+  test: ^1.25.6 # Managed by Melos, change it in the bootstrap config of the root pubspec.yaml
+  lints: ^6.0.0 # Managed by Melos, change it in the bootstrap config of the root pubspec.yaml

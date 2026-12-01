@@ -30,7 +30,7 @@ undo_redo: 元に戻す・やり直す(Undo/Redo)。コマンドと、コマン�
 ## 5. 依存関係
 
 - 依存先(ワークスペース内): なし
-- 利用元: `flgtable_lib`(パッケージ)
+- 利用元: `report_designer`(ツール)、`flgtable_lib`(パッケージ)
 - 外部パッケージ: なし
 
 ## 6. 設計上の決定(`CLAUDE.md` より)

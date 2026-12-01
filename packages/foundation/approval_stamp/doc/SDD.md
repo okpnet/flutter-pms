@@ -76,7 +76,7 @@ approval_stamp: 承認スタンプの様式・PDF のテーマ・ヘッダ/フ�
 ## 5. 依存関係
 
 - 依存先(ワークスペース内): なし
-- 利用元: `pms_app`(アプリ)、`document_settings`(パッケージ)、`manual`(パッケージ)、`quality_document`(パッケージ)、`markdown_pdf`(パッケージ)、`approval_stamp_view`(パッケージ)
+- 利用元: `pms_app`(アプリ)、`document_settings`(パッケージ)、`manual`(パッケージ)、`quality_document`(パッケージ)、`markdown_pdf`(パッケージ)、`report_template`(パッケージ)、`approval_stamp_view`(パッケージ)
 - 外部パッケージ: `json_schema`
 
 ## 6. 設計上の決定(`CLAUDE.md` より)

@@ -20,7 +20,7 @@ approval_stamp: 承認スタンプの様式・PDF のテーマ・ヘッダ/フ�
 
 ### 2.1 利用元(このライブラリを使うもの)
 
-`pms_app`(アプリ)、`document_settings`(パッケージ)、`manual`(パッケージ)、`quality_document`(パッケージ)、`markdown_pdf`(パッケージ)、`approval_stamp_view`(パッケージ)
+`pms_app`(アプリ)、`document_settings`(パッケージ)、`manual`(パッケージ)、`quality_document`(パッケージ)、`markdown_pdf`(パッケージ)、`report_template`(パッケージ)、`approval_stamp_view`(パッケージ)
 
 ### 2.2 依存先(ワークスペース内)
 

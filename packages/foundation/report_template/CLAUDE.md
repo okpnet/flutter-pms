@@ -1,0 +1,42 @@
+# report_template
+
+帳票の定義(用紙・要素・固定ラベルの多言語・表)と、データを差し込んだ PDF の出力。画面を持たない純 Dart(Flutter に依存しない)。ルートの `CLAUDE.md` の規則を適用する。
+GUI のデザイナーは `tools/report_designer`(この定義を読み書きする)。PDF の日本語フォントは `markdown_pdf` が同梱するもの(`loadBundledPdfFonts`)を、呼び出し側が [ReportFonts] にして渡す。
+
+## 構成
+| 場所 | 内容 |
+|---|---|
+| `lib/src/model/paper.dart` | `PaperSize`・`PageSetup`(用紙・向き・余白) |
+| `lib/src/model/report_element.dart` | `ReportElement`(文字・ラベル・値・四角・線・表の 1 つの部品)・`TableColumn`・`ElementKind` |
+| `lib/src/model/report_template.dart` | `ReportTemplate`(帳票の定義。JSON `version: 1`)。固定ラベル(`LabelCatalog`)・確認用のサンプルデータを持つ |
+| `lib/src/data/` | `DataPath`(`a.b[0].c` でデータを引く)・`ValueFormat`(`number:N`・`date:パターン`) |
+| `lib/src/render/report_resolver.dart` | `ReportResolver`(要素の文字・表の行を決める。**画面と PDF で共通**) |
+| `lib/src/render/report_pdf_renderer.dart` | `ReportPdfRenderer`(PDF を作る。`pdf` パッケージ)・`ReportFonts` |
+| `lib/src/validation/report_validator.dart` | `ReportValidator`・`ReportProblem`(問題の種類は enum) |
+| `lib/src/sample/sample_templates.dart` | `sampleInvoiceTemplate()`(見本の請求書。ラベルは日本語・英語) |
+
+## 仕様
+1.  位置・大きさは **mm**、用紙の左上が原点。余白は印刷できる範囲の目安で、描画は切らない(検査が、はみ出しを `outOfPrintArea` で知らせる)。要素は、後ろにあるものほど手前。
+1.  **全要素を全ページに描く**(見出し・フッターは、用紙の上下に置く)。ページ数は、表の行数で決まる(表の 1 ページの行数 = `floor(高さ / 行の高さ) - 1`(見出しの 1 行を除く)。複数の表があれば、最も多いものに合わせる)。`{page}`・`{pages}`・`{today}` を文字の中で使える。
+1.  **文字を決めるのは `ReportResolver` だけ**。デザイナーの画面と PDF が同じ結果になるように、画面・PDF で別々に文字を作らない。
+1.  **固定ラベル**は `LabelCatalog`(`localized_values`)で持ち、キー → 言語別の値。印刷のとき、`injectedLabels` で別の一覧を**注入**して、帳票の一覧を上書きできる(キーごと・言語ごとに、未入力でない値だけ)。言語は、指定 → 地域なし → 基準の言語 → 先頭の順で代替する。キーが無いときはキーそのものを出す(失敗させない)。
+1.  値の書式: 空 = そのまま(日時は `yyyy/MM/dd`)/ `number:N` = 桁区切り + 小数 N 桁 / `date:パターン`(`approval_stamp` の `formatDate`。ISO 8601 の文字列も読める)。読めない値はそのまま文字にする。文字の `{変数}` の展開は `approval_stamp` の `TemplateFormatter`。
+1.  JSON は、形の違う項目を既定の値で読み、失敗させない(壊れた帳票でも開ける)。`toJson` → `fromJson` で同じ定義に戻る。
+1.  検査(`ReportValidator`)は、id の重複・ラベルのキー(一覧に無い)・翻訳の漏れ(指定の言語)・値のパスが空・サンプルデータにパスが無い・表の不備・大きさ・はみ出し・色の書式を、種類(`ReportProblemKind`)で返す。文にするのは画面(多言語のため)。
+1.  フォントは呼び出し側が渡す(`ReportFonts`)。同梱のフォントは `markdown_pdf`(BIZ UDP 明朝、OFL)。本パッケージはフォントを持たない。
+1.  ログは持たない(失敗は戻り値・例外の種類で返し、呼び出し側がログに残す)。
+
+## テスト
+`dart test`(サーバー不要)。PDF の目視用の出力は、環境変数 `REPORT_TEMPLATE_OUT` にフォルダを渡すと、見本の PDF(日本語・英語 3 ページ)を書き出す。フォントはリポジトリの中の `../markdown_pdf/assets/fonts` から読む。
+
+## 規則/仕様
+`packages/foundation` の他のパッケージと同じ(ディレクトリ/ファイル・命名・バレルファイル・JSON 化・ログ・GoF)。
+生成結果のレポートは `doc/log`、使い方は `doc/contents`、追加・変更の指示は `issue`。決定の経緯は、リポジトリのルートの `issue/20261201_0001.md`。
+
+## 規則: プロジェクト間をまたぐ指示
+指示や実装が、プロジェクト(アプリ・ライブラリ)をまたいで行われるときの`issue`・`doc/log`の扱い。
+1.  指示をしたプロジェクト
+    1.  `doc/log`に、指示の内容・指示した先のプロジェクト・実施した結果を記録する。
+2.  指示を受けたプロジェクト
+    1.  指示の内容と、指示をしたプロジェクトを`issue`に追加する。
+    2.  実施した結果を`doc/log`に記録する。

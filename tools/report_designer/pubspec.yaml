@@ -1,0 +1,32 @@
+name: report_designer
+description: "帳票作成アプリ。GUI で帳票(用紙・文字・ラベル・値・線・枠・表)をデザインし、多言語の固定ラベルとデータを差し込んで PDF にする(開発・運用の補助のツール)。"
+publish_to: none
+version: 0.0.1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  file_picker: ^13.3.2
+  localized_values:
+    path: ../../packages/foundation/localized_values
+  report_template:
+    path: ../../packages/foundation/report_template
+  markdown_pdf:
+    path: ../../packages/foundation/markdown_pdf
+  undo_redo:
+    path: ../../packages/foundation/undo_redo
+  screen_mvvm:
+    path: ../../packages/ui/screen_mvvm
+  theme_lib:
+    path: ../../packages/ui/theme_lib
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

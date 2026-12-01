@@ -124,7 +124,7 @@
 
 <!-- doc_gen:index:begin -->
 
-ライブラリ 75 件(使われていないライブラリ 3 件は、文書を作らず、`issue/202611.md#20261128_0001` に削除の対象として記録した)。
+ライブラリ 77 件(使われていないライブラリ 3 件は、文書を作らず、`issue/202611.md#20261128_0001` に削除の対象として記録した)。
 
 ### core
 
@@ -147,7 +147,8 @@
 | `entity_screens` | 実体の定義(項目・種類・親子)から、台帳(テーブル/ツリー)と編集の画面を作る共通部品。 | 18 | [SRS](../packages/ui/entity_screens/doc/SRS.md) | [SDD](../packages/ui/entity_screens/doc/SDD.md) |
 | `flgtable_lib` | `table_lib`ライブラリは、データを列と行のテーブル表示を行うFlutterライブラリです。既存のテーマをそのまま使用でき、多言語、ドラッグドロップに対応しています。ドラッ… | 6 | [SRS](../packages/ui/flgtable_lib/doc/SRS.md) | [SDD](../packages/ui/flgtable_lib/doc/SDD.md) |
 | `loadux_lib` | 読み込み中の表示(円・バー)の部品。見た目は ThemeExtension(LoadingTheme)で差し替える。theme_lib には依存しない。 | 13 | [SRS](../packages/ui/loadux_lib/doc/SRS.md) | [SDD](../packages/ui/loadux_lib/doc/SDD.md) |
-| `theme_lib` | 機能共通のテーマ管理(システム/ライト/ダーク切替、JSONの取り込み・書き出し)。 | 47 | [SRS](../packages/ui/theme_lib/doc/SRS.md) | [SDD](../packages/ui/theme_lib/doc/SDD.md) |
+| `screen_mvvm` | 画面(View)と機能(ViewModel)を分け、テーマからデザインを適用し、固定ラベルを注入して多言語にする MVVM の基盤。 | 1 | [SRS](../packages/ui/screen_mvvm/doc/SRS.md) | [SDD](../packages/ui/screen_mvvm/doc/SDD.md) |
+| `theme_lib` | 機能共通のテーマ管理(システム/ライト/ダーク切替、JSONの取り込み・書き出し)。 | 49 | [SRS](../packages/ui/theme_lib/doc/SRS.md) | [SDD](../packages/ui/theme_lib/doc/SDD.md) |
 | `view_responsiveness` | レスポンシブデザインの部品。画面幅の区分(モバイル・タブレット・PC)・グリッド・セルの配置と、区分の通知(ResponsiveScope)。 | 9 | [SRS](../packages/ui/view_responsiveness/doc/SRS.md) | [SDD](../packages/ui/view_responsiveness/doc/SDD.md) |
 
 ### infra
@@ -164,15 +165,16 @@
 
 | ライブラリ | 説明 | 利用元 | SRS | SDD |
 |---|---|---|---|---|
-| `approval_stamp` | 承認スタンプの様式・PDF のテーマ・ヘッダ/フッタの書式(変数の展開)・配置の計算(画面を持たない純 Dart)。 | 6 | [SRS](../packages/foundation/approval_stamp/doc/SRS.md) | [SDD](../packages/foundation/approval_stamp/doc/SDD.md) |
+| `approval_stamp` | 承認スタンプの様式・PDF のテーマ・ヘッダ/フッタの書式(変数の展開)・配置の計算(画面を持たない純 Dart)。 | 7 | [SRS](../packages/foundation/approval_stamp/doc/SRS.md) | [SDD](../packages/foundation/approval_stamp/doc/SDD.md) |
 | `data_strategist` | この`data_strategistライブラリ`は、データを要求する側と受け取る側の間を取り持つメディエーターとして振る舞うライブラリです。どちらも手段を気にすること無くデータ交換… | 23 | [SRS](../packages/foundation/data_strategist/doc/SRS.md) | [SDD](../packages/foundation/data_strategist/doc/SDD.md) |
-| `localized_values` | 言語別の値(呼称・文章・ラベル)の表示の代替と、保存で送る差分。純 Dart。 | 10 | [SRS](../packages/foundation/localized_values/doc/SRS.md) | [SDD](../packages/foundation/localized_values/doc/SDD.md) |
+| `localized_values` | 言語別の値(呼称・文章・ラベル)の表示の代替と、保存で送る差分。純 Dart。 | 13 | [SRS](../packages/foundation/localized_values/doc/SRS.md) | [SDD](../packages/foundation/localized_values/doc/SDD.md) |
 | `markdown_ast` | Markdown の構文木・読み取り(パーサー)と、WYSIWYG の文書の型(画面を持たない純 Dart)。 | 7 | [SRS](../packages/foundation/markdown_ast/doc/SRS.md) | [SDD](../packages/foundation/markdown_ast/doc/SDD.md) |
-| `markdown_pdf` | Markdown(構文木・読み取り)と、PDF の出力(テーマ・ヘッダ/フッタ・承認スタンプ・日本語フォント)。 | 2 | [SRS](../packages/foundation/markdown_pdf/doc/SRS.md) | [SDD](../packages/foundation/markdown_pdf/doc/SDD.md) |
+| `markdown_pdf` | Markdown(構文木・読み取り)と、PDF の出力(テーマ・ヘッダ/フッタ・承認スタンプ・日本語フォント)。 | 3 | [SRS](../packages/foundation/markdown_pdf/doc/SRS.md) | [SDD](../packages/foundation/markdown_pdf/doc/SDD.md) |
 | `markdown_to_wysiwyg` | Markdown を WYSIWYG の文書(ブロックの並び)に変換する(画面を持たない純 Dart)。 | 2 | [SRS](../packages/foundation/markdown_to_wysiwyg/doc/SRS.md) | [SDD](../packages/foundation/markdown_to_wysiwyg/doc/SDD.md) |
 | `markdown_view` | Markdown(構文木)をテーマに沿った画面の部品にして出す(閲覧)。 | 3 | [SRS](../packages/foundation/markdown_view/doc/SRS.md) | [SDD](../packages/foundation/markdown_view/doc/SDD.md) |
 | `query_builder` | A starting point for Dart libraries or applications. | 3 | [SRS](../packages/foundation/query_builder/doc/SRS.md) | [SDD](../packages/foundation/query_builder/doc/SDD.md) |
-| `undo_redo` | 元に戻す・やり直す(Undo/Redo)。コマンドと、コマンド・値・対象を保持するスタック(Command パターン)。 | 1 | [SRS](../packages/foundation/undo_redo/doc/SRS.md) | [SDD](../packages/foundation/undo_redo/doc/SDD.md) |
+| `report_template` | 帳票の定義(用紙・要素・固定ラベルの多言語・表)と、データを差し込んだ PDF の出力。画面を持たない純 Dart。 | 1 | [SRS](../packages/foundation/report_template/doc/SRS.md) | [SDD](../packages/foundation/report_template/doc/SDD.md) |
+| `undo_redo` | 元に戻す・やり直す(Undo/Redo)。コマンドと、コマンド・値・対象を保持するスタック(Command パターン)。 | 2 | [SRS](../packages/foundation/undo_redo/doc/SRS.md) | [SDD](../packages/foundation/undo_redo/doc/SDD.md) |
 | `wysiwyg_editor` | WYSIWYG(ビジュアル)と Markdown を切り替えて本文を編集する画面の部品。 | 2 | [SRS](../packages/foundation/wysiwyg_editor/doc/SRS.md) | [SDD](../packages/foundation/wysiwyg_editor/doc/SDD.md) |
 | `wysiwyg_to_markdown` | WYSIWYG の文書(ブロックの並び)を Markdown にする(画面を持たない純 Dart)。 | 1 | [SRS](../packages/foundation/wysiwyg_to_markdown/doc/SRS.md) | [SDD](../packages/foundation/wysiwyg_to_markdown/doc/SDD.md) |
 

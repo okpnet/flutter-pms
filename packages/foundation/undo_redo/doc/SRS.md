@@ -18,7 +18,7 @@ undo_redo: 元に戻す・やり直す(Undo/Redo)。コマンドと、コマン�
 
 ### 2.1 利用元(このライブラリを使うもの)
 
-`flgtable_lib`(パッケージ)
+`report_designer`(ツール)、`flgtable_lib`(パッケージ)
 
 ### 2.2 依存先(ワークスペース内)
 

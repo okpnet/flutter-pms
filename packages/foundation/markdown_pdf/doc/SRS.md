@@ -20,7 +20,7 @@ Markdown → PDF の出力(テーマ・ヘッダ/フッタ・承認スタンプ�
 
 ### 2.1 利用元(このライブラリを使うもの)
 
-`manual`(パッケージ)、`quality_document`(パッケージ)
+`report_designer`(ツール)、`manual`(パッケージ)、`quality_document`(パッケージ)
 
 ### 2.2 依存先(ワークスペース内)
 

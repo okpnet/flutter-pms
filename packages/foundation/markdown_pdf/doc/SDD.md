@@ -39,7 +39,7 @@ markdown_pdf: Markdown(構文木・読み取り)と、PDF の出力(テーマ・
 ## 5. 依存関係
 
 - 依存先(ワークスペース内): `approval_stamp`、`markdown_ast`
-- 利用元: `manual`(パッケージ)、`quality_document`(パッケージ)
+- 利用元: `report_designer`(ツール)、`manual`(パッケージ)、`quality_document`(パッケージ)
 - 外部パッケージ: `pdf`
 
 ## 6. 設計上の決定(`CLAUDE.md` より)

@@ -66,7 +66,7 @@ system: システム 機能の実装(画面・ルート・ハンドラ)。アプ
 
 ## 8. テスト方針
 
-テストファイル: `test/base_currency_test.dart`(2)、`test/currency_latest_rate_test.dart`(2)、`test/exchange_fetch_button_test.dart`(3)、`test/exchange_lock_test.dart`(8)、`test/exchange_rate_test.dart`(11)、`test/menu_test.dart`(2)、`test/system_connection_test.dart`(4)、`test/system_entities_test.dart`(4)
+テストファイル: `test/base_currency_test.dart`(2)、`test/currency_latest_rate_test.dart`(2)、`test/exchange_fetch_button_test.dart`(3)、`test/exchange_lock_test.dart`(8)、`test/exchange_rate_test.dart`(11)、`test/menu_test.dart`(2)、`test/system_connection_test.dart`(5)、`test/system_entities_test.dart`(4)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 
