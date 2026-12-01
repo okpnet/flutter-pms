@@ -11,6 +11,8 @@ mutation ReportMasterPageEdit(
   $transFileId: UUID
   $revision: Int
   $remarks: String
+  $updateUserId: UUID
+  $updateUserHistoryId: UUID
 ) {
   updateMstrReportByMstrReportId(
     input: {
@@ -22,6 +24,8 @@ mutation ReportMasterPageEdit(
         transFileId: $transFileId
         revision: $revision
         remarks: $remarks
+        updateUserId: $updateUserId
+        updateUserHistoryId: $updateUserHistoryId
       }
     }
   ) {

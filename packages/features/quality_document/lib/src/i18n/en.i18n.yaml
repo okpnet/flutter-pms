@@ -1,4 +1,7 @@
 # Body editor screen (hand-written; gen.js keeps the part above the marker)
+reportMaster:
+  setDefaultDone: Set as the default.
+  setDefaultFailed: Could not set the default (administrators only).
 body:
   title: Body
   action: Edit body
@@ -69,10 +72,11 @@ entity:
   report:
     title: "Reports"
     fields:
+      f_accesspath: "Screen (access path)"
       f_code: "Code"
       f_name: "Name"
-      f_pronunciation: "Reading"
-      f_nickname: "Abbreviation"
+      f_revision: "Revision"
+      f_set_default: "Make default for this screen"
       f_is_default: "Default"
       f_file: "File"
       f_remarks: "Remarks"

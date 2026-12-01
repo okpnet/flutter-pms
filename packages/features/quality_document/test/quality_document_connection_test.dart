@@ -39,7 +39,8 @@ void main() {
         'doccontent',
         'report',
       ]);
-      for (final r in repos) {
+      // レポート(画面ごとの標準 + 使えるレポート)は書き込める(管理者だけ。DB が止める)。ほかは読み取り専用
+      for (final r in repos.where((r) => r.definition.key != 'report')) {
         expect(r.definition.viewOnly, isTrue);
         expect(r.definition.fields.every((f) => f.readOnly), isTrue);
         expect(

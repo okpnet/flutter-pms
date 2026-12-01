@@ -1,6 +1,7 @@
 // 手書き(tools/entity_gen/gen.js は上書きしない): 生成の雛形から、手で書き足している
 import 'package:entity_screens/entity_screens.dart';
 import 'package:feature_shared/feature_shared.dart';
+import 'package:flutter/material.dart' show ScaffoldMessenger, SnackBar, Text;
 import 'package:flutter/widgets.dart' show ValueKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -8,6 +9,8 @@ import 'package:go_router/go_router.dart';
 import 'entities/quality_document_definitions.dart';
 import 'entities/quality_document_labels.dart';
 import 'entities/quality_document_seeds.dart';
+import 'entities/report_master_definition.dart';
+import 'graphql/report_master_repository.dart';
 import 'i18n/strings_provider.dart';
 import 'page/document_body_destination.dart';
 import 'page/document_body_page.dart';
@@ -25,12 +28,20 @@ class QualityDocumentModule extends EntityFeatureModule {
 
   static const _bodyAction = RowAction(key: 'edit_body', target: '');
 
+  /// レポート(画面ごとの標準 + 使えるレポート)の行の操作「この画面の標準にする」は、手書きの定義(`reportMasterDefinition`)が持つ。
+  static const _setDefaultKey = 'set_default';
+
   @override
   List<EntityDefinition> get definitions => [
-    for (final d in qualityDocumentDefinitions) d.key == 'doccontent' ? _withBodyAction(d) : d,
+    for (final d in qualityDocumentDefinitions)
+      switch (d.key) {
+        'doccontent' => _withAction(d, _bodyAction),
+        'report' => reportMasterDefinition, // 手書き(画面・版・標準・ファイル。標準にする操作を持つ)
+        _ => d,
+      },
   ];
 
-  static EntityDefinition _withBodyAction(EntityDefinition d) => EntityDefinition(
+  static EntityDefinition _withAction(EntityDefinition d, RowAction action) => EntityDefinition(
     key: d.key,
     fields: d.fields,
     owner: d.owner,
@@ -42,7 +53,7 @@ class QualityDocumentModule extends EntityFeatureModule {
     reverseLists: d.reverseLists,
     nest: d.nest,
     viewOnly: d.viewOnly,
-    rowActions: [...d.rowActions, _bodyAction],
+    rowActions: [...d.rowActions, action],
     inMenu: d.inMenu,
     compactFlags: d.compactFlags,
     confirmSave: d.confirmSave,
@@ -106,10 +117,27 @@ class QualityDocumentModule extends EntityFeatureModule {
 
   @override
   Future<bool> handleRowAction(WidgetRef ref, RowAction action, EntityRecord record) async {
+    if (action.key == _setDefaultKey) return _setDefault(ref, record);
     if (action.key != _bodyAction.key) return false;
     await ref.read(commandBusProvider).execute(DocumentBodyDestination(record.id));
     return true;
   }
+}
+
+/// 選んだレポートを、その画面の標準にする(DB 関数 `report_set_default`。管理者だけ)。結果は、画面下の通知で知らせる。
+/// DB に接続していない(サンプルの取得元)ときは、何もしない。
+Future<bool> _setDefault(WidgetRef ref, EntityRecord record) async {
+  final repository = ref.read(entityCatalogProvider).repository('report');
+  if (repository is! ReportMasterRepository) return true;
+  final strings = ref.read(qualityDocumentStringsProvider);
+  final messenger = ScaffoldMessenger.maybeOf(ref.context);
+  try {
+    await repository.setDefault(record.id);
+    messenger?.showSnackBar(SnackBar(content: Text(strings.reportMaster.setDefaultDone)));
+  } catch (_) {
+    messenger?.showSnackBar(SnackBar(content: Text(strings.reportMaster.setDefaultFailed)));
+  }
+  return true;
 }
 
 /// 生成された表示名に、手書きの操作の名前(本文を編集)を足す。

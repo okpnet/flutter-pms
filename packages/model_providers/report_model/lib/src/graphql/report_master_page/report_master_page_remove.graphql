@@ -6,11 +6,13 @@
 mutation ReportMasterPageRemove(
   $mstrReportId: UUID!
   $remove: Boolean!
+  $updateUserId: UUID
+  $updateUserHistoryId: UUID
 ) {
   updateMstrReportByMstrReportId(
     input: {
       mstrReportId: $mstrReportId
-      mstrReportPatch: { remove: $remove }
+      mstrReportPatch: { remove: $remove, updateUserId: $updateUserId, updateUserHistoryId: $updateUserHistoryId }
     }
   ) {
     mstrReport {

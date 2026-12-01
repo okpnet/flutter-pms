@@ -48,7 +48,7 @@ report_model: 「帳票(レポートマスタ)」機能の GraphQL モデル(gql
 
 - 依存先(ワークスペース内): `pms_graphql`
 - テスト用: `data_test_harness`
-- 利用元: `report`(パッケージ)
+- 利用元: `quality_document`(パッケージ)、`report`(パッケージ)
 - 外部パッケージ: `graphql`、`gql`
 
 ## 6. 設計上の決定(`CLAUDE.md` より)
@@ -62,7 +62,7 @@ report_model: 「帳票(レポートマスタ)」機能の GraphQL モデル(gql
 
 ## 8. テスト方針
 
-テストファイル: `test/report_call_test.dart`(2)
+テストファイル: `test/report_call_test.dart`(2)、`test/server_read_test.dart`(6)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 

@@ -197,7 +197,7 @@
 | `purchasing_model` | purchasing 機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 3 | [SRS](../packages/model_providers/purchasing_model/doc/SRS.md) | [SDD](../packages/model_providers/purchasing_model/doc/SDD.md) |
 | `quality_document_model` | quality_document 機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 2 | [SRS](../packages/model_providers/quality_document_model/doc/SRS.md) | [SDD](../packages/model_providers/quality_document_model/doc/SDD.md) |
 | `quality_model` | quality 機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 4 | [SRS](../packages/model_providers/quality_model/doc/SRS.md) | [SDD](../packages/model_providers/quality_model/doc/SDD.md) |
-| `report_model` | 「帳票(レポートマスタ)」機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 1 | [SRS](../packages/model_providers/report_model/doc/SRS.md) | [SDD](../packages/model_providers/report_model/doc/SDD.md) |
+| `report_model` | 「帳票(レポートマスタ)」機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 2 | [SRS](../packages/model_providers/report_model/doc/SRS.md) | [SDD](../packages/model_providers/report_model/doc/SDD.md) |
 | `resource_model` | resource 機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 3 | [SRS](../packages/model_providers/resource_model/doc/SRS.md) | [SDD](../packages/model_providers/resource_model/doc/SDD.md) |
 | `sales_model` | sales 機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 2 | [SRS](../packages/model_providers/sales_model/doc/SRS.md) | [SDD](../packages/model_providers/sales_model/doc/SDD.md) |
 | `shared_master_model` | shared_master 機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 1 | [SRS](../packages/model_providers/shared_master_model/doc/SRS.md) | [SDD](../packages/model_providers/shared_master_model/doc/SDD.md) |

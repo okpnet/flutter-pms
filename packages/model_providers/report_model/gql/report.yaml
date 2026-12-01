@@ -70,6 +70,7 @@ ReportMasterPageEdit:
   from: mstr_report
   requiredWhere:
     - mstr_report_id
+  withUpdater: true
   generateRfe: true
   columns:
     - mstr_report_id

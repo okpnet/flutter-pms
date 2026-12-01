@@ -14,8 +14,8 @@ quality_document: 品質管理文書 機能の実装(画面・ルート・ハン
 | 項目 | 内容 |
 |---|---|
 | 場所 | `packages/features/quality_document` |
-| Dart ファイル(生成物を除く) | 14 |
-| `lib/src` の分け方 | `body(2)`、`entities(3)`、`graphql(2)`、`i18n(1)`、`page(3)` |
+| Dart ファイル(生成物を除く) | 16 |
+| `lib/src` の分け方 | `body(2)`、`entities(4)`、`graphql(3)`、`i18n(1)`、`page(3)` |
 | 多言語(slang) | あり |
 | example(単体で画面を確認するアプリ) | あり |
 | 使い方・画面イメージ(`doc/contents`) | 1 件 |
@@ -54,10 +54,11 @@ quality_document: 品質管理文書 機能の実装(画面・ルート・ハン
 | `IDocumentBodyGateway` | Strategy(取得元の差し替え) | `lib/src/body/document_body_gateway.dart` |
 | `GraphqlDocumentBodyGateway` | Adapter(生成された読み込みの結果と、画面の [DocumentBody] を変換する) | `lib/src/graphql/graphql_document_body_gateway.dart` |
 |  | Adapter(生成された読み込みの結果と、画面の [EntityRecord] を変換する) | `lib/src/graphql/quality_document_repositories.dart` |
+| `ReportMasterRepository` | Adapter(生成されたモデルと、画面の [EntityRecord] を変換する) | `lib/src/graphql/report_master_repository.dart` |
 
 ## 5. 依存関係
 
-- 依存先(ワークスペース内): `localized_values`、`feature_shared`、`baton_lib`、`app_shell`、`markdown_view`、`markdown_pdf`、`approval_stamp`、`wysiwyg_editor`、`entity_screens`、`data_strategist`、`pms_graphql`、`quality_document_model`
+- 依存先(ワークスペース内): `localized_values`、`feature_shared`、`baton_lib`、`app_shell`、`markdown_view`、`markdown_pdf`、`approval_stamp`、`wysiwyg_editor`、`entity_screens`、`data_strategist`、`pms_graphql`、`quality_document_model`、`report_model`
 - テスト用: `data_test_harness`
 - 利用元: `pms_app`(アプリ)
 - 外部パッケージ: `file_picker`、`flutter_riverpod`、`go_router`、`slang`、`gql`、`graphql`
@@ -71,6 +72,7 @@ quality_document: 品質管理文書 機能の実装(画面・ルート・ハン
 - **本文の画面(文書コンテンツ)**: 文書コンテンツの本文(Markdown)の閲覧・編集。パスは `/quality-document/body?id=<文書コンテンツの ID>`(編集の状態で開くときは `edit=1`)。遷移先は契約 `quality_document_api.dart` の `DocumentBodyDestination`。機能コード `G`・画面コード `B`。
 - **example と多言語**: ビジュアルテスト用に`example`(Windows 向け)を持つ。`flutter run -d windows`で起動し、`lib/main.dart`の`entries`に遷移先を足す(`packages/features/CLAUDE.md`の「機能プロジェクト共通」)。
 - **取得元(GraphQL 版。読み取り専用)**: `lib/src/graphql/quality_document_repositories.dart` の `qualityDocumentRepositories(GraphQLClient)` が、文書階層(`doctier`)・文書(`doc`。ツリー)の取得元を作る。アプリ(`pms_app` の `graphql_overrides.dart`)…
+- **レポート(レポートマスタ)の台帳**: 画面(アクセスパス)ごとに、標準のレポート 1 件と使えるレポート(複数)を管理する台帳(`report`。システムメニュー)。取得元は `ReportMasterRepository`(`lib/src/graphql/report_master_repository.dart`。`report_model` を使う。書き込める。管理者だけ=DB のトリガ…
 - **メニュー(運用と改善)**: 文書(`doc`)と文書コンテンツ(`doccontent`)の閲覧・編集・PDF は、`manual`(文書 = ルート、コンテンツ = ページの木)に統合した。メニュー(グループ「運用と改善」。`operationsMenuGroupId`)には、文書階層(`doctier`)とレポート(`report`)だけを出す。台帳(`/e/doc`・`/e/do…
 
 ## 7. エラー処理・ログ

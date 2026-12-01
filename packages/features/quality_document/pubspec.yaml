@@ -42,6 +42,8 @@ dependencies:
     path: ../../infra/pms_graphql
   quality_document_model:
     path: ../../model_providers/quality_document_model
+  report_model:
+    path: ../../model_providers/report_model
 
 dev_dependencies:
   data_test_harness:

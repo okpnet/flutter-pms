@@ -202,6 +202,8 @@ input MstrReportPatch {
   infoAccessPathId: UUID
   revision: Int
   remarks: String
+  updateUserId: UUID
+  updateUserHistoryId: UUID
   remove: Boolean
 }
 

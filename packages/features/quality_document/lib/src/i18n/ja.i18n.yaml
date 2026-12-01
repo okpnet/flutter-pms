@@ -1,4 +1,7 @@
 # 本文の編集の画面(手書き。この上は gen.js が残す)
+reportMaster:
+  setDefaultDone: 標準にしました。
+  setDefaultFailed: 標準にできませんでした(管理者だけが行えます)。
 body:
   title: 本文
   action: 本文を編集
@@ -71,10 +74,11 @@ entity:
   report:
     title: "レポート"
     fields:
+      f_accesspath: "画面(アクセスパス)"
       f_code: "コード"
       f_name: "名前"
-      f_pronunciation: "読み"
-      f_nickname: "略称"
+      f_revision: "版"
+      f_set_default: "この画面の標準にする"
       f_is_default: "デフォルト"
       f_file: "ファイル"
       f_remarks: "備考"

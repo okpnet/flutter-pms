@@ -35,9 +35,25 @@ class QualityDocumentStrings with BaseTranslations<QualityDocumentLocale, Qualit
 	QualityDocumentStrings $copyWith({TranslationMetadata<QualityDocumentLocale, QualityDocumentStrings>? meta}) => QualityDocumentStrings(meta: meta ?? this.$meta);
 
 	// Translations
+	late final QualityDocumentStrings$reportMaster$ja reportMaster = QualityDocumentStrings$reportMaster$ja.internal(_root);
 	late final QualityDocumentStrings$body$ja body = QualityDocumentStrings$body$ja.internal(_root);
 	late final QualityDocumentStrings$menu$ja menu = QualityDocumentStrings$menu$ja.internal(_root);
 	late final QualityDocumentStrings$entity$ja entity = QualityDocumentStrings$entity$ja.internal(_root);
+}
+
+// Path: reportMaster
+class QualityDocumentStrings$reportMaster$ja {
+	QualityDocumentStrings$reportMaster$ja.internal(this._root);
+
+	final QualityDocumentStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '標準にしました。'
+	String get setDefaultDone => '標準にしました。';
+
+	/// ja: '標準にできませんでした(管理者だけが行えます)。'
+	String get setDefaultFailed => '標準にできませんでした(管理者だけが行えます)。';
 }
 
 // Path: body
@@ -324,17 +340,20 @@ class QualityDocumentStrings$entity$report$fields$ja {
 
 	// Translations
 
+	/// ja: '画面(アクセスパス)'
+	String get f_accesspath => '画面(アクセスパス)';
+
 	/// ja: 'コード'
 	String get f_code => 'コード';
 
 	/// ja: '名前'
 	String get f_name => '名前';
 
-	/// ja: '読み'
-	String get f_pronunciation => '読み';
+	/// ja: '版'
+	String get f_revision => '版';
 
-	/// ja: '略称'
-	String get f_nickname => '略称';
+	/// ja: 'この画面の標準にする'
+	String get f_set_default => 'この画面の標準にする';
 
 	/// ja: 'デフォルト'
 	String get f_is_default => 'デフォルト';
@@ -354,6 +373,8 @@ class QualityDocumentStrings$entity$report$fields$ja {
 extension on QualityDocumentStrings {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'reportMaster.setDefaultDone' => '標準にしました。',
+			'reportMaster.setDefaultFailed' => '標準にできませんでした(管理者だけが行えます)。',
 			'body.title' => '本文',
 			'body.action' => '本文を編集',
 			'body.loading' => '読み込み中…',
@@ -412,10 +433,11 @@ extension on QualityDocumentStrings {
 			'entity.doccontent.fields.f_file' => 'ファイル',
 			'entity.doccontent.fields.f_remarks' => '備考',
 			'entity.report.title' => 'レポート',
+			'entity.report.fields.f_accesspath' => '画面(アクセスパス)',
 			'entity.report.fields.f_code' => 'コード',
 			'entity.report.fields.f_name' => '名前',
-			'entity.report.fields.f_pronunciation' => '読み',
-			'entity.report.fields.f_nickname' => '略称',
+			'entity.report.fields.f_revision' => '版',
+			'entity.report.fields.f_set_default' => 'この画面の標準にする',
 			'entity.report.fields.f_is_default' => 'デフォルト',
 			'entity.report.fields.f_file' => 'ファイル',
 			'entity.report.fields.f_remarks' => '備考',

@@ -2,9 +2,12 @@ import 'package:localized_values/localized_values.dart';
 import 'package:data_strategist/lib.dart';
 import 'package:entity_screens/entity_screens.dart';
 import 'package:graphql/client.dart';
+import 'package:pms_graphql/pms_graphql.dart' show AuditUserSource;
 import 'package:quality_document_model/quality_document_model.dart';
 
 import '../entities/quality_document_definitions.dart';
+import '../entities/report_master_definition.dart';
+import 'report_master_repository.dart';
 
 /// 品質管理文書の実体の取得元(GraphQL 版。読み取り専用)。アプリが [GraphQLClient] を渡して組み立て、
 /// `entityRepositoryOverridesProvider` に渡すと、サンプル(メモリ上)の代わりに使われる。
@@ -17,13 +20,23 @@ import '../entities/quality_document_definitions.dart';
 /// 生成された型は、この中だけで使い、外へ出さない。抽出条件・並び順は無視する(サンプルと同じ)。
 ///
 /// パターン: Adapter(生成された読み込みの結果と、画面の [EntityRecord] を変換する)
-List<IEntityRepository> qualityDocumentRepositories(GraphQLClient client) {
+List<IEntityRepository> qualityDocumentRepositories(
+  GraphQLClient client, {
+  AuditUserSource? auditUser,
+  IEntityFileTransfer fileTransfer = const UnsupportedEntityFileTransfer(),
+}) {
   final language = _LanguageCode(client);
   return [
     _DocumentTierRepository(_readOnly('doctier'), client, language),
     _DocumentRepository(_readOnly('doc'), client, language),
     _DocumentContentRepository(_readOnly('doccontent'), client, language),
-    _ReportRepository(_readOnly('report'), client, language),
+    // レポートマスタ(画面ごとの標準 + 使えるレポート)は書き込める(管理者だけ。DB が止める)
+    ReportMasterRepository(
+      reportMasterDefinition,
+      client,
+      fileTransfer,
+      auditUser: auditUser,
+    ),
   ];
 }
 
@@ -399,76 +412,4 @@ class _DocumentContentRepository extends _ReadOnlyRepository {
     for (final r in await _all())
       if (r.parentId == parentId) r,
   ];
-}
-
-/// レポートひな形(`report`)。
-class _ReportRepository extends _ReadOnlyRepository {
-  _ReportRepository(super.definition, super.client, super.language);
-
-  EntityRecord _record(Query$DocumentReportPageRead$allMstrReports$nodes n) {
-    final l = n.labels;
-    return EntityRecord(
-      id: n.mstrReportId,
-      values: {
-        'code': _ReadOnlyRepository.text(n.code),
-        'name': _ReadOnlyRepository.dict(
-          l?.sharedDictionaryBySharedDictionaryNameId,
-        ),
-        'pronunciation': _ReadOnlyRepository.dict(
-          l?.sharedDictionaryBySharedDictionaryPronunciationId,
-        ),
-        'nickname': _ReadOnlyRepository.dict(
-          l?.sharedDictionaryBySharedDictionaryNicknameId,
-        ),
-        'is_default': n.isDefault == null ? '' : (n.isDefault! ? 'はい' : 'いいえ'),
-        'file': _ReadOnlyRepository.file(n.file),
-        'remarks': _ReadOnlyRepository.text(n.remarks),
-      },
-    );
-  }
-
-  Future<List<EntityRecord>> _read(
-    int first,
-    int offset,
-    Map<String, dynamic> filter,
-  ) async {
-    final result = await client.query$DocumentReportPageRead(
-      Options$Query$DocumentReportPageRead(
-        variables: Variables$Query$DocumentReportPageRead.fromJson({
-          'first': first,
-          'offset': offset,
-          'languageCodeId': await language.id,
-          if (filter.isNotEmpty) 'filter': filter,
-        }),
-        fetchPolicy: FetchPolicy.noCache,
-      ),
-    );
-    final e = result.exception;
-    if (e != null) throw e;
-    return [
-      for (final n
-          in result.parsedData?.allMstrReports?.nodes ??
-              const <Query$DocumentReportPageRead$allMstrReports$nodes?>[])
-        if (n != null) _record(n),
-    ];
-  }
-
-  @override
-  Future<List<EntityRecord>> find({
-    required int take,
-    int skip = 0,
-    Expression? predicate,
-    SortExpression? orders,
-  }) => _read(take, skip, const {});
-
-  @override
-  Future<EntityRecord?> findById(String id) async {
-    final rows = await _read(1, 0, {
-      'mstrReportId': {'equalTo': id},
-    });
-    return rows.isEmpty ? null : rows.first;
-  }
-
-  @override
-  Future<List<EntityRecord>> findByParent(String? parentId) async => const [];
 }

@@ -38,9 +38,21 @@ class QualityDocumentStringsEn extends QualityDocumentStrings with BaseTranslati
 	QualityDocumentStringsEn $copyWith({TranslationMetadata<QualityDocumentLocale, QualityDocumentStrings>? meta}) => QualityDocumentStringsEn(meta: meta ?? this.$meta);
 
 	// Translations
+	@override late final _QualityDocumentStrings$reportMaster$en reportMaster = _QualityDocumentStrings$reportMaster$en._(_root);
 	@override late final _QualityDocumentStrings$body$en body = _QualityDocumentStrings$body$en._(_root);
 	@override late final _QualityDocumentStrings$menu$en menu = _QualityDocumentStrings$menu$en._(_root);
 	@override late final _QualityDocumentStrings$entity$en entity = _QualityDocumentStrings$entity$en._(_root);
+}
+
+// Path: reportMaster
+class _QualityDocumentStrings$reportMaster$en extends QualityDocumentStrings$reportMaster$ja {
+	_QualityDocumentStrings$reportMaster$en._(QualityDocumentStringsEn root) : this._root = root, super.internal(root);
+
+	final QualityDocumentStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get setDefaultDone => 'Set as the default.';
+	@override String get setDefaultFailed => 'Could not set the default (administrators only).';
 }
 
 // Path: body
@@ -206,10 +218,11 @@ class _QualityDocumentStrings$entity$report$fields$en extends QualityDocumentStr
 	final QualityDocumentStringsEn _root; // ignore: unused_field
 
 	// Translations
+	@override String get f_accesspath => 'Screen (access path)';
 	@override String get f_code => 'Code';
 	@override String get f_name => 'Name';
-	@override String get f_pronunciation => 'Reading';
-	@override String get f_nickname => 'Abbreviation';
+	@override String get f_revision => 'Revision';
+	@override String get f_set_default => 'Make default for this screen';
 	@override String get f_is_default => 'Default';
 	@override String get f_file => 'File';
 	@override String get f_remarks => 'Remarks';
@@ -223,6 +236,8 @@ class _QualityDocumentStrings$entity$report$fields$en extends QualityDocumentStr
 extension on QualityDocumentStringsEn {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'reportMaster.setDefaultDone' => 'Set as the default.',
+			'reportMaster.setDefaultFailed' => 'Could not set the default (administrators only).',
 			'body.title' => 'Body',
 			'body.action' => 'Edit body',
 			'body.loading' => 'Loading…',
@@ -281,10 +296,11 @@ extension on QualityDocumentStringsEn {
 			'entity.doccontent.fields.f_file' => 'File',
 			'entity.doccontent.fields.f_remarks' => 'Remarks',
 			'entity.report.title' => 'Reports',
+			'entity.report.fields.f_accesspath' => 'Screen (access path)',
 			'entity.report.fields.f_code' => 'Code',
 			'entity.report.fields.f_name' => 'Name',
-			'entity.report.fields.f_pronunciation' => 'Reading',
-			'entity.report.fields.f_nickname' => 'Abbreviation',
+			'entity.report.fields.f_revision' => 'Revision',
+			'entity.report.fields.f_set_default' => 'Make default for this screen',
 			'entity.report.fields.f_is_default' => 'Default',
 			'entity.report.fields.f_file' => 'File',
 			'entity.report.fields.f_remarks' => 'Remarks',
