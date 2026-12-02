@@ -164,10 +164,8 @@ class _EntityListPageState extends State<EntityListPage> {
     final scope = widget.scope;
     return ScreenScaffold(
       title: widget.title ?? scope.labels.entity(widget.entityKey),
-      // いまの画面は見出しに出るので、パンくずは上の階層(グループ)だけ
-      breadcrumbs: [
-        if (scope.groupLabel.isNotEmpty) BreadcrumbItem(scope.groupLabel),
-      ],
+      // パンくずの先頭(メニューのグループ)と項目は、アプリの枠が渡す。枠が無いとき(example)だけ、機能のグループ名
+      group: scope.groupLabel,
       asOf: scope.asOfText,
       backLabel: scope.strings.back,
       body: FutureBuilder<_Loaded>(

@@ -187,9 +187,7 @@ class _WorkCalendarPageState extends ConsumerState<WorkCalendarPage> {
     final scope = widget.scope;
     return ScreenScaffold(
       title: scope.labels.entity('workcalendar'),
-      breadcrumbs: [
-        if (scope.groupLabel.isNotEmpty) BreadcrumbItem(scope.groupLabel),
-      ],
+      group: scope.groupLabel,
       asOf: scope.asOfText,
       backLabel: scope.strings.back,
       body: LayoutBuilder(

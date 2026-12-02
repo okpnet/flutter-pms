@@ -466,8 +466,8 @@ class _EntityEditPageState extends State<EntityEditPage> {
       title: _isNew
           ? strings.newTitle(name: _titleName(scope))
           : strings.editTitle(name: _titleName(scope)),
+      group: scope.groupLabel,
       breadcrumbs: [
-        if (scope.groupLabel.isNotEmpty) BreadcrumbItem(scope.groupLabel),
         BreadcrumbItem(
           scope.labels.entity(widget.entityKey),
           onTap: () => Navigator.of(context).maybePop(),

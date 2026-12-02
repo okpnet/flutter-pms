@@ -33,9 +33,12 @@ class AppMainFrame extends ConsumerWidget {
     final summary = ref.watch(userSummaryProvider);
     // 顔写真(user_profile)。取得中・取得できないときは写真なし(名前の頭文字)にして、枠の表示は止めない
     final photo = ref.watch(userAvatarProvider).value?.image;
+    // いまの画面がメニューのどこにあるか(各画面のパンくずの先頭と項目になる)
+    final place = <String?>[null, null];
+    final menu = _menu(context, ref, t, place);
     return MultiMainFrame(
       title: t.app.title,
-      menu: _menu(context, ref, t),
+      menu: menu,
       user: summary == null
           ? null
           : AppUser(name: summary.name, role: summary.role, photo: photo),
@@ -68,7 +71,7 @@ class AppMainFrame extends ConsumerWidget {
         openMenu: t.shell.openMenu,
         userMenu: t.shell.userMenu,
       ),
-      body: body,
+      body: ScreenTrail(group: place[0], item: place[1], child: body),
     );
   }
 
@@ -247,7 +250,12 @@ class AppMainFrame extends ConsumerWidget {
   }
 
   ///機能の項目をグループ(識別子)ごとにまとめる。
-  AppMenu _menu(BuildContext context, WidgetRef ref, AppCoreStrings t) {
+  AppMenu _menu(
+    BuildContext context,
+    WidgetRef ref,
+    AppCoreStrings t,
+    List<String?> place,
+  ) {
     final bus = ref.read(commandBusProvider);
     // 権限で許可されたページだけを出す。ページのアクセスごとに取り出し、持ち回らない。
     // 取り出す間は出さない(許可が分かる前に、許可されないページを見せない)
@@ -269,6 +277,12 @@ class AppMainFrame extends ConsumerWidget {
     _groupInquiries(ref, groups, t);
     final current = GoRouterState.of(context).uri.path;
     final selectedId = _selectedId(current, groups.values.expand((e) => e));
+    for (final e in groups.values.expand((e) => e)) {
+      if ('${e.groupId}/${e.label}' == selectedId) {
+        place[0] = e.groupLabel;
+        place[1] = e.label;
+      }
+    }
     return AppMenu(
       topItems: [
         AppMenuItem(

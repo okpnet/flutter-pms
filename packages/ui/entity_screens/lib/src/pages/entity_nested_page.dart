@@ -139,6 +139,7 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
     final s = scope.strings;
     return ScreenScaffold(
       title: scope.labels.entity(widget.entityKey),
+      group: scope.groupLabel,
       actions: [
         TextButton.icon(
           key: const ValueKey('nestedEdit'),

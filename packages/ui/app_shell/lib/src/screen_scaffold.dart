@@ -3,6 +3,7 @@ import 'package:view_responsiveness/constants/media_break_point.dart';
 
 import 'breadcrumbs.dart';
 import 'content_width.dart';
+import 'screen_trail.dart';
 
 /// 機能の画面の骨組み(画面案 `tools/open-design` の画面の枠)。AppBar を使わず、画面の見出しと本体を縦に並べる。
 ///
@@ -19,6 +20,7 @@ class ScreenScaffold extends StatelessWidget {
     required this.body,
     this.overline,
     this.breadcrumbs = const [],
+    this.group,
     this.asOf,
     this.backLabel,
   });
@@ -27,9 +29,13 @@ class ScreenScaffold extends StatelessWidget {
   final List<Widget> actions;
   final Widget body;
 
-  /// パンくずリスト(「資源 ▶ 設備 ▶ 編集」)。あるときは、[overline] の代わりに出す。
+  /// 見出しの上の階層(「資源 ▶ 設備 ▶ 編集」の「設備 ▶」など)。先頭のメニューのグループと、メニューの項目は、
+  /// アプリの枠が渡す([ScreenTrail])ので、指定しない(指定すると、その続きとして出す)。
   /// スマートフォンの幅では、見出しを押すと開閉する。
   final List<BreadcrumbItem> breadcrumbs;
+
+  /// 枠([ScreenTrail])が無いとき(example など)の、先頭のグループの名前。枠があるときは、枠の値を使う。
+  final String? group;
 
   /// 見出しの上の小さな文字(会社名・親の画面の名前など)。
   final String? overline;
@@ -59,6 +65,7 @@ class ScreenScaffold extends StatelessWidget {
                     actions: actions,
                     overline: overline,
                     breadcrumbs: breadcrumbs,
+                    group: group,
                     asOf: asOf,
                     backLabel: backLabel,
                   ),
@@ -86,6 +93,7 @@ class ScreenTitle extends StatelessWidget {
     this.actions = const [],
     this.overline,
     this.breadcrumbs = const [],
+    this.group,
     this.asOf,
     this.backLabel,
   });
@@ -94,6 +102,7 @@ class ScreenTitle extends StatelessWidget {
   final List<Widget> actions;
   final String? overline;
   final List<BreadcrumbItem> breadcrumbs;
+  final String? group;
   final String? asOf;
   final String? backLabel;
 
@@ -102,6 +111,17 @@ class ScreenTitle extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final canPop = Navigator.of(context).canPop();
+    final trail = ScreenTrail.maybeOf(context);
+    // 上の文字(overline)を指定した画面は、そのまま(枠のパンくずを足さない)
+    final crumbs = overline != null && overline!.isNotEmpty && breadcrumbs.isEmpty
+        ? const <BreadcrumbItem>[]
+        : composeBreadcrumbs(
+            title: title,
+            explicit: breadcrumbs,
+            group: group,
+            scopeGroup: trail?.group,
+            scopeItem: trail?.item,
+          );
     final muted = theme.textTheme.bodySmall?.copyWith(
       color: scheme.onSurfaceVariant,
     );
@@ -119,7 +139,7 @@ class ScreenTitle extends StatelessWidget {
                   child: _TitleBlock(
                     title: title,
                     overline: overline,
-                    breadcrumbs: breadcrumbs,
+                    breadcrumbs: crumbs,
                     muted: muted,
                   ),
                 ),

@@ -22,6 +22,7 @@ export 'src/hamburger_menu.dart';
 export 'src/main_frame.dart';
 export 'src/menu_model.dart';
 export 'src/screen_scaffold.dart';
+export 'src/screen_trail.dart';
 export 'src/side_bar.dart';
 export 'src/status_card.dart';
 export 'src/title_bar.dart';
