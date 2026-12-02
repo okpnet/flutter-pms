@@ -195,6 +195,33 @@ void main() {
       expect(printer.dialogs, hasLength(1));
     });
 
+    test('台帳の「印刷」ボタン: アプリでプリンタを指定していれば、ダイアログなしでダイレクト印刷する', () async {
+      final printer = _Printer([_office, _zebra]);
+      final vm = ReportPrintViewModel(
+        source: const BundledReportSource(),
+        saver: _Saver(),
+        printer: printer,
+        loadFonts: _fonts,
+        printAfterLoad: true,
+        appPrinter: () => 'Label-Zebra',
+      );
+      addTearDown(vm.dispose);
+      await vm.reload();
+      expect(printer.dialogs, isEmpty);
+      expect(printer.direct.map((e) => e.$2), ['Label-Zebra']);
+      expect(vm.notice, ReportNotice.directPrinted);
+    });
+
+    test('台帳の「印刷」ボタン: 既定のプリンタしかないときは、(意図しないプリンタへ出さず)印刷ダイアログを出す', () async {
+      final printer = _Printer([_office]);
+      final vm = _vm(_Saver(), printer);
+      addTearDown(vm.dispose);
+      await vm.reload();
+      await vm.printQuick();
+      expect(printer.direct, isEmpty);
+      expect(printer.dialogs, hasLength(1));
+    });
+
     test('拡大は、用紙の幅を表示の幅に合わせた大きさに対する割合(既定 100%。範囲に収まる)', () async {
       final vm = _vm(_Saver(), _Printer([_office]));
       addTearDown(vm.dispose);

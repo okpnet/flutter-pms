@@ -68,6 +68,8 @@ class InquiryFeatureModule implements FeatureModule {
       builder: (context, state) {
         final q = state.uri.queryParameters;
         return InquiryTabsPage(
+          // グループが変わったら別の状態にする(タブの数が違う画面へ、同じ状態のまま移ると TabController と合わなくなる)
+          key: ValueKey('inquiry:${state.uri.path}'),
           tabs: InquiryPaths.tabsOf(state.uri.toString()) ?? const [],
           initial: q['tab'],
           title: q['title'] ?? '',

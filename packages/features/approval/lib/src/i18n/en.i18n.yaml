@@ -30,6 +30,8 @@ list:
     step: Approval step
   step: 'Step ${n}'
   tabCount: '${label} (${count})'
+  tabTitle: '${label} approvals'
+  tabTitleCount: '${label} approvals (${count})'
   selectedNote: '${n} selected'
 dialog:
   title: Confirm approval

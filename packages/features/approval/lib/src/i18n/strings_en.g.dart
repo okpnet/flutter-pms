@@ -94,6 +94,8 @@ class _ApprovalStrings$list$en extends ApprovalStrings$list$ja {
 	@override late final _ApprovalStrings$list$cols$en cols = _ApprovalStrings$list$cols$en._(_root);
 	@override String step({required Object n}) => 'Step ${n}';
 	@override String tabCount({required Object label, required Object count}) => '${label} (${count})';
+	@override String tabTitle({required Object label}) => '${label} approvals';
+	@override String tabTitleCount({required Object label, required Object count}) => '${label} approvals (${count})';
 	@override String selectedNote({required Object n}) => '${n} selected';
 }
 
@@ -196,6 +198,8 @@ extension on ApprovalStringsEn {
 			'list.cols.step' => 'Approval step',
 			'list.step' => ({required Object n}) => 'Step ${n}',
 			'list.tabCount' => ({required Object label, required Object count}) => '${label} (${count})',
+			'list.tabTitle' => ({required Object label}) => '${label} approvals',
+			'list.tabTitleCount' => ({required Object label, required Object count}) => '${label} approvals (${count})',
 			'list.selectedNote' => ({required Object n}) => '${n} selected',
 			'dialog.title' => 'Confirm approval',
 			'dialog.note' => 'You are about to approve the following. Enter your password.',

@@ -17,6 +17,16 @@ import '../../../services/graphql/graphql_overrides.dart'
 import '../../controls/route/dashboard_constant.dart';
 import 'menu_icons.dart';
 
+/// 最後にメニューで選んだ項目の id。同じ画面が複数のグループにあるとき(配送区分は営業と購買)、どちらから開いたかを区別する。
+final menuPickedProvider = NotifierProvider<MenuPickedNotifier, String?>(MenuPickedNotifier.new);
+
+class MenuPickedNotifier extends Notifier<String?> {
+  @override
+  String? build() => null;
+
+  void pick(String id) => state = id;
+}
+
 ///アプリの枠。タイトルバー・サイドバー(狭いときはハンバーガー)・ログインユーザーは`app_shell`の部品を使う。
 ///メニューの項目は機能(ライブラリ)の`MenuContributor`が提供し、設定・ログアウトは`app_core`へ遷移する。
 ///
@@ -234,19 +244,25 @@ class AppMainFrame extends ConsumerWidget {
 
   /// いまのページ [current] に対応する項目の id(選択中の強調に使う)。パスが前方一致する項目のうち、最も長いもの。
   /// 編集画面(`/e/xxx/<id>`)でも、その台帳の項目が選ばれる。
-  String? _selectedId(String current, Iterable<MenuEntry> entries) {
-    String? best;
+  /// 同じパスの項目が複数のグループにあるときは、最後に選んだ項目([picked])を優先する(無ければ先頭)。
+  String? _selectedId(String current, Iterable<MenuEntry> entries, String? picked) {
+    final best = <String>[];
     var bestLength = -1;
     for (final e in entries) {
       final p = _pathOf(e);
       if (p == null || p.isEmpty) continue;
-      if ((current == p || current.startsWith('$p/')) &&
-          p.length > bestLength) {
-        best = '${e.groupId}/${e.label}';
+      if (!(current == p || current.startsWith('$p/'))) continue;
+      if (p.length > bestLength) {
+        best
+          ..clear()
+          ..add('${e.groupId}/${e.label}');
         bestLength = p.length;
+      } else if (p.length == bestLength) {
+        best.add('${e.groupId}/${e.label}');
       }
     }
-    return best;
+    if (best.isEmpty) return null;
+    return picked != null && best.contains(picked) ? picked : best.first;
   }
 
   ///機能の項目をグループ(識別子)ごとにまとめる。
@@ -276,7 +292,11 @@ class AppMainFrame extends ConsumerWidget {
     }
     _groupInquiries(ref, groups, t);
     final current = GoRouterState.of(context).uri.path;
-    final selectedId = _selectedId(current, groups.values.expand((e) => e));
+    final selectedId = _selectedId(
+      current,
+      groups.values.expand((e) => e),
+      ref.watch(menuPickedProvider),
+    );
     for (final e in groups.values.expand((e) => e)) {
       if ('${e.groupId}/${e.label}' == selectedId) {
         place[0] = e.groupLabel;
@@ -303,9 +323,12 @@ class AppMainFrame extends ConsumerWidget {
                   '${entry.value.first.groupId}/${entry.value.first.label}',
               label: entry.value.first.label,
               icon: _menuIcons[entry.key] ?? Icons.folder_outlined,
-              onSelected: () => bus.execute(
-                asTopLevel(entry.value.first.destination),
-              ),
+              onSelected: () {
+                ref
+                    .read(menuPickedProvider.notifier)
+                    .pick('${entry.value.first.groupId}/${entry.value.first.label}');
+                bus.execute(asTopLevel(entry.value.first.destination));
+              },
             ),
       ],
       groups: [
@@ -322,8 +345,12 @@ class AppMainFrame extends ConsumerWidget {
                     selected: selectedId == '${e.groupId}/${e.label}',
                     label: e.label,
                     icon: _itemIcon(e) ?? _menuIcons[entry.key],
-                    onSelected: () =>
-                        bus.execute(asTopLevel(e.destination)),
+                    onSelected: () {
+                      ref
+                          .read(menuPickedProvider.notifier)
+                          .pick('${e.groupId}/${e.label}');
+                      bus.execute(asTopLevel(e.destination));
+                    },
                   ),
               ],
             ),

@@ -329,10 +329,7 @@ class _Preview extends StatelessWidget {
                   onChanged: vm.setZoom,
                 ),
               ),
-              SizedBox(
-                width: 44,
-                child: Text('${(vm.zoom * 100).round()}%', style: d.caption),
-              ),
+              SizedBox(width: 84, child: _ZoomField(vm: vm)),
               if (pages > 1) ...[
                 IconButton(
                   icon: const Icon(Icons.chevron_left),
@@ -447,6 +444,63 @@ class _Preview extends StatelessWidget {
 }
 
 /// 開始のページ番号(ページ番号の指定はこれだけ)。確定(Enter・フォーカスが外れたとき)で反映する。
+/// 拡大(%)の入力。スライダーと同じ値を持つ。確定(Enter・フォーカスを外す)で反映し、範囲に収める。
+class _ZoomField extends StatefulWidget {
+  const _ZoomField({required this.vm});
+
+  final ReportPrintViewModel vm;
+
+  @override
+  State<_ZoomField> createState() => _ZoomFieldState();
+}
+
+class _ZoomFieldState extends State<_ZoomField> {
+  late final _controller = TextEditingController(text: _percent);
+  late final _focus = FocusNode()..addListener(_onFocus);
+
+  String get _percent => '${(widget.vm.zoom * 100).round()}';
+
+  @override
+  void initState() {
+    super.initState();
+    widget.vm.addListener(_sync);
+  }
+
+  /// スライダーなどで値が変わったら、入力中でなければ表示を合わせる。
+  void _sync() {
+    if (!_focus.hasFocus && _controller.text != _percent) _controller.text = _percent;
+  }
+
+  void _onFocus() {
+    if (!_focus.hasFocus) _commit();
+  }
+
+  void _commit() {
+    final n = int.tryParse(_controller.text.trim());
+    if (n != null) widget.vm.setZoom(n / 100);
+    _controller.text = _percent;
+  }
+
+  @override
+  void dispose() {
+    widget.vm.removeListener(_sync);
+    _focus.dispose();
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => TextField(
+    key: const ValueKey('report-zoom-percent'),
+    controller: _controller,
+    focusNode: _focus,
+    keyboardType: TextInputType.number,
+    textAlign: TextAlign.end,
+    decoration: const InputDecoration(suffixText: '%', isDense: true, border: OutlineInputBorder()),
+    onSubmitted: (_) => _commit(),
+  );
+}
+
 class _StartPageField extends StatefulWidget {
   const _StartPageField({required this.vm});
 

@@ -31,6 +31,8 @@ list:
     step: 承認の段階
   step: '第${n}段階'
   tabCount: '${label}(${count})'
+  tabTitle: '${label}承認一覧'
+  tabTitleCount: '${label}承認一覧(${count})'
   selectedNote: '${n} 件を選択中'
 dialog:
   title: 承認の確認

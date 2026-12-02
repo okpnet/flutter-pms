@@ -23,7 +23,8 @@ class ProductionOrderSection extends ConsumerStatefulWidget {
   final String resourcePlanId;
 
   @override
-  ConsumerState<ProductionOrderSection> createState() => _ProductionOrderSectionState();
+  ConsumerState<ProductionOrderSection> createState() =>
+      _ProductionOrderSectionState();
 }
 
 class _Plan {
@@ -33,7 +34,8 @@ class _Plan {
   final List<EntityRecord> works;
 }
 
-class _ProductionOrderSectionState extends ConsumerState<ProductionOrderSection> {
+class _ProductionOrderSectionState
+    extends ConsumerState<ProductionOrderSection> {
   List<_Plan> _plans = const [];
   Map<String, String> _tasks = const {};
   bool _loaded = false;
@@ -49,7 +51,8 @@ class _ProductionOrderSectionState extends ConsumerState<ProductionOrderSection>
 
   EntityCatalog get _catalog => ref.read(entityCatalogProvider);
 
-  static int _order(EntityRecord r) => int.tryParse(r.valueOf('sequence')) ?? 1 << 30;
+  static int _order(EntityRecord r) =>
+      int.tryParse(r.valueOf('sequence')) ?? 1 << 30;
 
   Future<void> _load() async {
     try {
@@ -60,10 +63,13 @@ class _ProductionOrderSectionState extends ConsumerState<ProductionOrderSection>
       final ops = await opsRepo.findByParent(widget.resourcePlanId);
       final plans = <_Plan>[];
       for (final p in ops) {
-        final works = [...await workRepo.findByParent(p.id)]..sort((a, b) => _order(a).compareTo(_order(b)));
+        final works = [...await workRepo.findByParent(p.id)]
+          ..sort((a, b) => _order(a).compareTo(_order(b)));
         plans.add(_Plan(p, works));
       }
-      final tasks = {for (final o in await catalog.options('task')) o.id: o.label};
+      final tasks = {
+        for (final o in await catalog.options('task')) o.id: o.label,
+      };
       if (!mounted) return;
       setState(() {
         _plans = plans;
@@ -81,7 +87,8 @@ class _ProductionOrderSectionState extends ConsumerState<ProductionOrderSection>
     }
   }
 
-  WorkPlanOrderError _errorOf(Object e) => e is WorkPlanOrderException ? e.error : WorkPlanOrderError.failed;
+  WorkPlanOrderError _errorOf(Object e) =>
+      e is WorkPlanOrderException ? e.error : WorkPlanOrderError.failed;
 
   /// 書き込みの操作(1 回の DB 関数)。失敗したときは、種類を表示して、読み直して元に戻す。
   Future<bool> _run(Future<void> Function() action) async {
@@ -109,16 +116,25 @@ class _ProductionOrderSectionState extends ConsumerState<ProductionOrderSection>
     final moved = ordered.removeAt(oldIndex);
     ordered.insert(newIndex, moved);
     for (var i = 0; i < ordered.length; i++) {
-      if (workPlanIsLocked(plan.works[i]) && plan.works[i].id != ordered[i].id) {
+      if (workPlanIsLocked(plan.works[i]) &&
+          plan.works[i].id != ordered[i].id) {
         setState(() => _error = WorkPlanOrderError.notAllowed);
         return;
       }
     }
-    setState(() => _plans = [for (final p in _plans) if (p.record.id == plan.record.id) _Plan(p.record, ordered) else p]);
+    setState(
+      () => _plans = [
+        for (final p in _plans)
+          if (p.record.id == plan.record.id) _Plan(p.record, ordered) else p,
+      ],
+    );
     final repo = _catalog.repository('workplan');
     await _run(() async {
-      if (repo is! IWorkPlanOrdering) throw const WorkPlanOrderException(WorkPlanOrderError.failed);
-      await (repo as IWorkPlanOrdering).reorder(plan.record.id, [for (final r in ordered) r.id]);
+      if (repo is! IWorkPlanOrdering)
+        throw const WorkPlanOrderException(WorkPlanOrderError.failed);
+      await (repo as IWorkPlanOrdering).reorder(plan.record.id, [
+        for (final r in ordered) r.id,
+      ]);
     });
   }
 
@@ -127,7 +143,9 @@ class _ProductionOrderSectionState extends ConsumerState<ProductionOrderSection>
       await _showLocked(w);
       return;
     }
-    await ref.read(commandBusProvider).execute(EntityEditDestination('workplan', id: w.id));
+    await ref
+        .read(commandBusProvider)
+        .execute(EntityEditDestination('workplan', id: w.id));
     if (mounted) await _load();
   }
 
@@ -135,7 +153,10 @@ class _ProductionOrderSectionState extends ConsumerState<ProductionOrderSection>
   Future<void> _showLocked(EntityRecord w) {
     final s = ref.read(productionPlanStringsProvider).productionOrder;
     final task = _tasks[w.valueOf('mstr_task_id')] ?? w.valueOf('mstr_task_id');
-    final period = [for (final k in ['start_at', 'completion_at']) if (w.valueOf(k).isNotEmpty) w.valueOf(k)].join(' 〜 ');
+    final period = [
+      for (final k in ['start_at', 'completion_at'])
+        if (w.valueOf(k).isNotEmpty) w.valueOf(k),
+    ].join(' 〜 ');
     return showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
@@ -150,13 +171,20 @@ class _ProductionOrderSectionState extends ConsumerState<ProductionOrderSection>
             if (w.valueOf('remarks').isNotEmpty) Text(w.valueOf('remarks')),
           ],
         ),
-        actions: [TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(s.close))],
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(s.close),
+          ),
+        ],
       ),
     );
   }
 
   Future<void> _addWork(_Plan plan) async {
-    await ref.read(commandBusProvider).execute(EntityEditDestination('workplan', parentId: plan.record.id));
+    await ref
+        .read(commandBusProvider)
+        .execute(EntityEditDestination('workplan', parentId: plan.record.id));
     if (mounted) await _load();
   }
 
@@ -177,24 +205,41 @@ class _ProductionOrderSectionState extends ConsumerState<ProductionOrderSection>
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(s.replaceNote, style: Theme.of(context).textTheme.bodySmall),
+                Text(
+                  s.replaceNote,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
                   key: const Key('po-replace-task'),
                   initialValue: _tasks.containsKey(task) ? task : null,
                   isExpanded: true,
                   decoration: InputDecoration(labelText: s.task),
-                  items: [for (final e in _tasks.entries) DropdownMenuItem(value: e.key, child: Text(e.value))],
+                  items: [
+                    for (final e in _tasks.entries)
+                      DropdownMenuItem(value: e.key, child: Text(e.value)),
+                  ],
                   onChanged: (v) => setLocal(() => task = v ?? task),
                 ),
                 const SizedBox(height: 12),
-                TextField(key: const Key('po-replace-remarks'), controller: remarks, decoration: InputDecoration(labelText: s.remarks)),
+                TextField(
+                  key: const Key('po-replace-remarks'),
+                  controller: remarks,
+                  decoration: InputDecoration(labelText: s.remarks),
+                ),
               ],
             ),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.of(context).pop(false), child: Text(s.cancel)),
-            FilledButton(key: const Key('po-replace-apply'), onPressed: () => Navigator.of(context).pop(true), child: Text(s.replaceApply)),
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: Text(s.cancel),
+            ),
+            FilledButton(
+              key: const Key('po-replace-apply'),
+              onPressed: () => Navigator.of(context).pop(true),
+              child: Text(s.replaceApply),
+            ),
           ],
         ),
       ),
@@ -204,8 +249,13 @@ class _ProductionOrderSectionState extends ConsumerState<ProductionOrderSection>
     if (ok != true) return;
     final repo = _catalog.repository('workplan');
     await _run(() async {
-      if (repo is! IWorkPlanOrdering) throw const WorkPlanOrderException(WorkPlanOrderError.failed);
-      await (repo as IWorkPlanOrdering).replace(w.id, taskId: task, remarks: newRemarks.isEmpty ? null : newRemarks);
+      if (repo is! IWorkPlanOrdering)
+        throw const WorkPlanOrderException(WorkPlanOrderError.failed);
+      await (repo as IWorkPlanOrdering).replace(
+        w.id,
+        taskId: task,
+        remarks: newRemarks.isEmpty ? null : newRemarks,
+      );
     });
   }
 
@@ -221,29 +271,48 @@ class _ProductionOrderSectionState extends ConsumerState<ProductionOrderSection>
     final s = ref.watch(productionPlanStringsProvider).productionOrder;
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
+    // 子の台帳(生産計画など)と同じ枠(カード)・見出しにそろえる
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(s.title, style: text.titleMedium),
-          const SizedBox(height: 4),
-          Text(s.hint, style: text.bodySmall),
-          if (_error != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Text(_errorText(s, _error!), key: const Key('po-action-failed'), style: TextStyle(color: scheme.error)),
-            ),
-          const SizedBox(height: 12),
-          if (!_loaded)
-            const Center(child: CircularProgressIndicator())
-          else if (_failed)
-            Text(s.loadFailed, key: const Key('po-load-failed'), style: TextStyle(color: scheme.error))
-          else if (_plans.isEmpty)
-            Text(s.empty, key: const Key('po-empty'), style: text.bodySmall)
-          else
-            for (var i = 0; i < _plans.length; i++) _planCard(context, s, i, _plans[i]),
-        ],
+      child: Card(
+        margin: EdgeInsets.zero,
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                s.title,
+                style: text.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 4),
+              Text(s.hint, style: text.bodySmall),
+              if (_error != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Text(
+                    _errorText(s, _error!),
+                    key: const Key('po-action-failed'),
+                    style: TextStyle(color: scheme.error),
+                  ),
+                ),
+              const SizedBox(height: 12),
+              if (!_loaded)
+                const Center(child: CircularProgressIndicator())
+              else if (_failed)
+                Text(
+                  s.loadFailed,
+                  key: const Key('po-load-failed'),
+                  style: TextStyle(color: scheme.error),
+                )
+              else if (_plans.isEmpty)
+                Text(s.empty, key: const Key('po-empty'), style: text.bodySmall)
+              else
+                for (var i = 0; i < _plans.length; i++)
+                  _planCard(context, s, i, _plans[i]),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -268,11 +337,34 @@ class _ProductionOrderSectionState extends ConsumerState<ProductionOrderSection>
               runSpacing: 4,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                Text((s.planTitle as dynamic)(n: index + 1) as String, style: text.titleSmall),
-                Text((s.planSummary as dynamic)(quantity: r.valueOf('quantity'), deadline: deadline.isEmpty ? '-' : deadline) as String, style: text.bodyMedium),
-                if (revision.isNotEmpty) Chip(key: ValueKey('po-rev-${r.id}'), label: Text((s.revision as dynamic)(n: revision) as String), visualDensity: VisualDensity.compact),
-                if (stopped) Chip(label: Text(s.stopped as String), visualDensity: VisualDensity.compact),
-                if (discontinued) Chip(label: Text(s.discontinued as String), visualDensity: VisualDensity.compact),
+                Text(
+                  (s.planTitle as dynamic)(n: index + 1) as String,
+                  style: text.titleSmall,
+                ),
+                Text(
+                  (s.planSummary as dynamic)(
+                        quantity: r.valueOf('quantity'),
+                        deadline: deadline.isEmpty ? '-' : deadline,
+                      )
+                      as String,
+                  style: text.bodyMedium,
+                ),
+                if (revision.isNotEmpty)
+                  Chip(
+                    key: ValueKey('po-rev-${r.id}'),
+                    label: Text((s.revision as dynamic)(n: revision) as String),
+                    visualDensity: VisualDensity.compact,
+                  ),
+                if (stopped)
+                  Chip(
+                    label: Text(s.stopped as String),
+                    visualDensity: VisualDensity.compact,
+                  ),
+                if (discontinued)
+                  Chip(
+                    label: Text(s.discontinued as String),
+                    visualDensity: VisualDensity.compact,
+                  ),
                 TextButton.icon(
                   key: ValueKey('po-add-${r.id}'),
                   onPressed: _busy ? null : () => _addWork(plan),
@@ -282,7 +374,10 @@ class _ProductionOrderSectionState extends ConsumerState<ProductionOrderSection>
               ],
             ),
             if (plan.works.isEmpty)
-              Padding(padding: const EdgeInsets.only(top: 8), child: Text(s.noWorks as String, style: text.bodySmall))
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(s.noWorks as String, style: text.bodySmall),
+              )
             else
               ReorderableListView(
                 key: ValueKey('po-works-${r.id}'),
@@ -290,7 +385,10 @@ class _ProductionOrderSectionState extends ConsumerState<ProductionOrderSection>
                 physics: const NeverScrollableScrollPhysics(),
                 buildDefaultDragHandles: false,
                 onReorderItem: (o, n) => _reorder(plan, o, n),
-                children: [for (var i = 0; i < plan.works.length; i++) _workTile(context, s, i, plan.works[i], discontinued)],
+                children: [
+                  for (var i = 0; i < plan.works.length; i++)
+                    _workTile(context, s, i, plan.works[i], discontinued),
+                ],
               ),
           ],
         ),
@@ -298,23 +396,45 @@ class _ProductionOrderSectionState extends ConsumerState<ProductionOrderSection>
     );
   }
 
-  Widget _workTile(BuildContext context, dynamic s, int index, EntityRecord w, bool planDiscontinued) {
+  Widget _workTile(
+    BuildContext context,
+    dynamic s,
+    int index,
+    EntityRecord w,
+    bool planDiscontinued,
+  ) {
     final task = _tasks[w.valueOf('mstr_task_id')] ?? w.valueOf('mstr_task_id');
     final start = w.valueOf('start_at');
     final end = w.valueOf('completion_at');
-    final period = [if (start.isNotEmpty) start, if (end.isNotEmpty) end].join(' 〜 ');
+    final period = [
+      if (start.isNotEmpty) start,
+      if (end.isNotEmpty) end,
+    ].join(' 〜 ');
     final locked = workPlanIsLocked(w);
     final scheme = Theme.of(context).colorScheme;
     return ListTile(
       key: ValueKey('po-work-${w.id}'),
       dense: true,
       contentPadding: const EdgeInsets.only(left: 4, right: 4),
-      leading: CircleAvatar(radius: 12, child: Text('${index + 1}', style: const TextStyle(fontSize: 12))),
+      leading: CircleAvatar(
+        radius: 12,
+        child: Text('${index + 1}', style: const TextStyle(fontSize: 12)),
+      ),
       title: Text(task),
-      subtitle: Text([if (period.isNotEmpty) period, if (locked) s.locked as String].join('  /  ')),
+      subtitle: Text(
+        [
+          if (period.isNotEmpty) period,
+          if (locked) s.locked as String,
+        ].join('  /  '),
+      ),
       // 作業実績がある作業指示は、読み取り専用(鍵の表示。動かせない・差し替えできない)
       trailing: locked
-          ? Icon(Icons.lock_outline, key: ValueKey('po-lock-${w.id}'), size: 20, color: scheme.outline)
+          ? Icon(
+              Icons.lock_outline,
+              key: ValueKey('po-lock-${w.id}'),
+              size: 20,
+              color: scheme.outline,
+            )
           : Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -322,9 +442,14 @@ class _ProductionOrderSectionState extends ConsumerState<ProductionOrderSection>
                   key: ValueKey('po-replace-${w.id}'),
                   tooltip: s.replace as String,
                   icon: const Icon(Icons.swap_horiz, size: 20),
-                  onPressed: _busy || planDiscontinued ? null : () => _replace(w),
+                  onPressed: _busy || planDiscontinued
+                      ? null
+                      : () => _replace(w),
                 ),
-                ReorderableDragStartListener(index: index, child: const Icon(Icons.drag_handle)),
+                ReorderableDragStartListener(
+                  index: index,
+                  child: const Icon(Icons.drag_handle),
+                ),
               ],
             ),
       onTap: _busy ? null : () => _openWork(w),

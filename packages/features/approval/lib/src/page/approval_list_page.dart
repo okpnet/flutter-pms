@@ -73,34 +73,49 @@ class _ApprovalListPageState extends ConsumerState<ApprovalListPage> {
     final kinds = ApprovalMenus.kindsOf(widget.menu);
     final async = ref.watch(pendingApprovalsProvider);
     final scheme = Theme.of(context).colorScheme;
-    final title = '${approvalMenuLabel(s, widget.menu)} › ${s.title}';
-
-    return ScreenScaffold(
-      title: title,
-      body: async.when(
-        loading: () => Center(child: Text(s.loading)),
-        error: (e, st) => Center(child: Text(s.loadFailed, key: const Key('approval-load-failed'), style: TextStyle(color: scheme.error))),
-        data: (all) => DefaultTabController(
-          length: kinds.length,
-          child: Column(
+    // 照会と同じ構成: 上にタブ、その下の枠ごとに「パンくず + 見出し + 本体」(パンくずの先頭はアプリの枠が渡す)
+    Widget message(Widget child) => ScreenScaffold(title: s.title, body: child);
+    return async.when(
+      loading: () => message(Center(child: Text(s.loading))),
+      error: (e, st) => message(
+        Center(child: Text(s.loadFailed, key: const Key('approval-load-failed'), style: TextStyle(color: scheme.error))),
+      ),
+      data: (all) => DefaultTabController(
+        length: kinds.length,
+        child: Scaffold(
+          body: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              TabBar(
-                key: const Key('approval-tabs'),
-                isScrollable: true,
-                tabAlignment: TabAlignment.start,
-                tabs: [
-                  for (final k in kinds)
-                    Tab(
-                      key: Key('approval-tab-$k'),
-                      text: s.list.tabCount(label: approvalKindLabel(s, k), count: all.where((e) => e.kind == k).length),
-                    ),
-                ],
+              Material(
+                color: scheme.surface,
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: TabBar(
+                    key: const Key('approval-tabs'),
+                    isScrollable: true,
+                    tabAlignment: TabAlignment.start,
+                    tabs: [
+                      for (final k in kinds)
+                        Tab(
+                          key: Key('approval-tab-$k'),
+                          text: s.list.tabTitleCount(
+                            label: approvalKindLabel(s, k),
+                            count: all.where((e) => e.kind == k).length,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
               ),
-              const SizedBox(height: 12),
               Expanded(
                 child: TabBarView(
-                  children: [for (final k in kinds) _tab(context, s, all, k)],
+                  children: [
+                    for (final k in kinds)
+                      ScreenScaffold(
+                        title: s.list.tabTitle(label: approvalKindLabel(s, k)),
+                        body: _tab(context, s, all, k),
+                      ),
+                  ],
                 ),
               ),
             ],

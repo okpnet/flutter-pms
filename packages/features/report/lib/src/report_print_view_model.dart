@@ -205,7 +205,7 @@ class ReportPrintViewModel extends ViewModel {
     }
     if (printAfterLoad) {
       printAfterLoad = false;
-      if (template != null) await printWithDialog();
+      if (template != null) await printQuick();
     }
   }
 
@@ -379,6 +379,34 @@ class ReportPrintViewModel extends ViewModel {
       if (ok) _set(ReportNotice.printed, '');
     } on Object catch (e) {
       _set(ReportNotice.printFailed, '$e');
+    }
+  }
+
+  /// 台帳の「印刷」ボタン: プリンタが指定されているとき(アプリの指定・帳票の共通部の指定)は、ダイアログを出さずに
+  /// ダイレクト印刷する。指定が無い(既定のプリンタだけ)・プリンタを調べられないときは、印刷ダイアログを出す
+  /// (意図しないプリンタへ、すぐ出さないため)。
+  Future<void> printQuick() async {
+    final t = template;
+    if (t == null) return;
+    var direct = false;
+    try {
+      final list = await printer.listPrinters();
+      final r = printerResolver.resolve(
+        appPrinter: appPrinter,
+        reportPrinter: t.printerName,
+        printers: list,
+      );
+      // 指定したプリンタが無いとき(specifiedNotFound)も、ダイレクト印刷の結果として知らせる
+      direct =
+          (r.isChosen && r.source != PrinterSource.defaultPrinter) ||
+          r.problem == PrinterProblem.specifiedNotFound;
+    } on Object {
+      direct = false;
+    }
+    if (direct) {
+      await directPrint();
+    } else {
+      await printWithDialog();
     }
   }
 

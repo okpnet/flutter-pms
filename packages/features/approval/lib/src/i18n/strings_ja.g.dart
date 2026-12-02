@@ -140,6 +140,12 @@ class ApprovalStrings$list$ja {
 	/// ja: '${label}(${count})'
 	String tabCount({required Object label, required Object count}) => '${label}(${count})';
 
+	/// ja: '${label}承認一覧'
+	String tabTitle({required Object label}) => '${label}承認一覧';
+
+	/// ja: '${label}承認一覧(${count})'
+	String tabTitleCount({required Object label, required Object count}) => '${label}承認一覧(${count})';
+
 	/// ja: '${n} 件を選択中'
 	String selectedNote({required Object n}) => '${n} 件を選択中';
 }
@@ -296,6 +302,8 @@ extension on ApprovalStrings {
 			'list.cols.step' => '承認の段階',
 			'list.step' => ({required Object n}) => '第${n}段階',
 			'list.tabCount' => ({required Object label, required Object count}) => '${label}(${count})',
+			'list.tabTitle' => ({required Object label}) => '${label}承認一覧',
+			'list.tabTitleCount' => ({required Object label, required Object count}) => '${label}承認一覧(${count})',
 			'list.selectedNote' => ({required Object n}) => '${n} 件を選択中',
 			'dialog.title' => '承認の確認',
 			'dialog.note' => '次の内容を承認します。担当者のパスワードを入力してください。',

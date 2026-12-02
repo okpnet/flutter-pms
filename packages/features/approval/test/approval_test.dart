@@ -62,9 +62,9 @@ Future<void> _pump(WidgetTester tester, Widget app) async {
 void main() {
   testWidgets('営業の承認一覧: 区分ごとのタブ(件数つき)に、承認待ちの表が出る', (tester) async {
     await _pump(tester, _app(gateway: InMemoryApprovalGateway(_sample()), verifier: _Verifier('pw')));
-    expect(find.text('営業 › 承認一覧'), findsOneWidget);
-    expect(find.text('受注(2)'), findsOneWidget);
-    expect(find.text('出荷(1)'), findsOneWidget);
+    expect(find.text('受注承認一覧'), findsOneWidget);
+    expect(find.text('受注承認一覧(2)'), findsOneWidget);
+    expect(find.text('出荷承認一覧(1)'), findsOneWidget);
     expect(find.byKey(const Key('approval-table-order')), findsOneWidget);
     expect(find.text('SO-1 北斗機械 受注'), findsOneWidget);
     expect(find.text('第1段階'), findsOneWidget);
@@ -101,10 +101,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('承認する(2)'), findsOneWidget);
     expect(find.text('2 件を選択中'), findsOneWidget);
-    await tester.tap(find.text('出荷(1)'));
+    await tester.tap(find.text('出荷承認一覧(1)'));
     await tester.pumpAndSettle();
     expect(find.text('承認する(0)'), findsOneWidget); // 出荷のタブは未選択
-    await tester.tap(find.text('受注(2)'));
+    await tester.tap(find.text('受注承認一覧(2)'));
     await tester.pumpAndSettle();
     expect(find.text('承認する(2)'), findsOneWidget); // 戻ると受注の選択が残っている
     await tester.tap(find.byKey(const Key('approval-clear')));
@@ -140,8 +140,8 @@ void main() {
     await tester.pumpAndSettle();
     // 承認した行は一覧から消え、タブの件数も減る
     expect(find.byKey(const Key('approval-empty')), findsOneWidget);
-    expect(find.text('受注(0)'), findsOneWidget);
-    expect(find.text('出荷(1)'), findsOneWidget);
+    expect(find.text('受注承認一覧(0)'), findsOneWidget);
+    expect(find.text('出荷承認一覧(1)'), findsOneWidget);
   });
 
   testWidgets('一部が失敗(前の段階が未承認など)しても、他の行は承認され、失敗した行の理由が出る', (tester) async {
@@ -190,7 +190,7 @@ void main() {
 
   testWidgets('文書の承認一覧: 参照先が無い区分は、参照のボタンを出さない', (tester) async {
     await _pump(tester, _app(gateway: InMemoryApprovalGateway(_sample()), verifier: _Verifier('pw'), initial: '/approval/operations'));
-    expect(find.text('文書(1)'), findsOneWidget);
+    expect(find.text('文書承認一覧(1)'), findsOneWidget);
     expect(find.byKey(const Key('approval-refer-p-d1')), findsNothing);
   });
 
@@ -209,7 +209,7 @@ void main() {
       expect(find.byKey(const Key('approval-alert-link-purchasing')), findsNothing); // 購買は 0 件
       await tester.tap(find.byKey(const Key('approval-alert-link-sales')));
       await tester.pumpAndSettle();
-      expect(find.text('営業 › 承認一覧'), findsOneWidget);
+      expect(find.text('受注承認一覧'), findsOneWidget);
     });
 
     testWidgets('0 件のときは出さない。承認すると件数が減る', (tester) async {
