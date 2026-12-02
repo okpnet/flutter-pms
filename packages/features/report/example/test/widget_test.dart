@@ -10,7 +10,7 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(const ExampleApp(logger: NoopLoggerProvider()));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('帳票の出力').last);
+    await tester.tap(find.text('プレビューと印刷').last);
     await tester.pumpAndSettle();
     expect(find.text('請求書(見本)'), findsOneWidget);
     expect(find.text('株式会社サンプル'), findsOneWidget);

@@ -24,7 +24,7 @@ void main() {
     ].where((e) => e.groupId == 'report').toList();
     expect(entries, hasLength(1));
     expect(entries.single.groupLabel, '帳票');
-    expect(entries.single.label, '帳票の出力');
+    expect(entries.single.label, 'プレビューと印刷');
     final dest = entries.single.destination;
     final Object target = dest;
     final inner = target is TopLevelDestination ? target.inner : dest;

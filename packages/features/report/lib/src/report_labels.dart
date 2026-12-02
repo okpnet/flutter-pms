@@ -11,7 +11,7 @@ LabelCatalog reportLabels() => LabelCatalog.fromJson({
 
 const _texts = <String, (String, String)>{
   'report.group': ('帳票', 'Reports'),
-  'report.title': ('帳票の出力', 'Report output'),
+  'report.title': ('プレビューと印刷', 'Preview and print'),
   'report.list': ('帳票', 'Reports'),
   'report.empty': ('出力できる帳票がありません。', 'No reports available.'),
   'report.language': ('帳票の言語', 'Report language'),

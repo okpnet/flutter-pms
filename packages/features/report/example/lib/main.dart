@@ -26,7 +26,7 @@ class ExampleApp extends StatelessWidget {
   Widget build(BuildContext context) => FeatureHost(
     title: '帳票の出力 (example)',
     modules: const [ReportModule()],
-    entries: const [FeatureHostEntry('帳票の出力', reportDestination)],
+    entries: const [FeatureHostEntry('プレビューと印刷', reportDestination)],
     logger: logger,
     overrides: [themeLoggerProvider.overrideWithValue(logger)],
     themeOf: (ref) => ref.watch(lightThemeProvider),

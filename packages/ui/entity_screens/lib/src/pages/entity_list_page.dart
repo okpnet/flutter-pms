@@ -335,13 +335,14 @@ class _EntityListPageState extends State<EntityListPage> {
     );
   }
 
-  /// 一覧のカードの高さ。行数に合わせる(行が少ないとき、表の下に空白を作らない)。上限は画面の残り。
+  /// 一覧のカードの高さ。画面の高さに追随する(上下にストレッチ。行が少なくても、画面の残りいっぱいに広げる)。
+  /// 高さが決まらない(無限)ときだけ、行数に合わせる。
   double _cardHeight(double available, int rows, {double extra = 0}) {
     const head = 150.0; // 見出し・件数・区切り・チップ
     const rowHeight = 44.0;
-    final want = head + extra + (rows + 1) * rowHeight; // extra: 合計の帯
+    if (!available.isFinite) return head + extra + (rows + 1) * rowHeight;
     final max = available - 32; // 上下の余白
-    return want < max ? want : max;
+    return max < 200 ? 200 : max;
   }
 
   /// 検索窓(表の見出しの中央)。

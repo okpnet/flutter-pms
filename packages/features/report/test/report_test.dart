@@ -347,10 +347,10 @@ void main() {
         ),
       );
       var e = module.menuEntries(ref).single;
-      expect((e.groupId, e.groupLabel, e.label), ('report', '帳票', '帳票の出力'));
+      expect((e.groupId, e.groupLabel, e.label), ('report', '帳票', 'プレビューと印刷'));
       container.read(localeProvider.notifier).set(const Locale('en'));
       e = module.menuEntries(ref).single;
-      expect((e.groupLabel, e.label), ('Reports', 'Report output'));
+      expect((e.groupLabel, e.label), ('Reports', 'Preview and print'));
     });
 
     testWidgets('画面: プレビュー・帳票の言語・開始ページ・印刷プレビュー・ダイレクト印刷・PDF の書き出し・使用言語', (tester) async {
@@ -383,7 +383,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('帳票の出力'), findsOneWidget);
+      expect(find.text('プレビューと印刷'), findsOneWidget);
       expect(find.text('請求書(見本)'), findsOneWidget);
       expect(find.text('株式会社サンプル'), findsOneWidget);
       expect(find.text('既定のプリンタ: Office LJ'), findsOneWidget);
@@ -401,7 +401,7 @@ void main() {
       await tester.tap(find.text('en').last);
       await tester.pumpAndSettle();
       expect(find.text('Work order barcodes'), findsOneWidget);
-      expect(find.text('帳票の出力'), findsOneWidget, reason: '画面の言語は日本語のまま');
+      expect(find.text('プレビューと印刷'), findsOneWidget, reason: '画面の言語は日本語のまま');
       // アプリの指定(プリンタ)→ ダイレクト印刷はそのプリンタへ。ダイアログ・プレビューは出ない
       await tester.tap(find.byType(DropdownButtonFormField<String>));
       await tester.pumpAndSettle();
@@ -437,7 +437,7 @@ void main() {
       // 使用言語を変えると、画面の文字が変わる
       container.read(localeProvider.notifier).set(const Locale('en'));
       await tester.pumpAndSettle();
-      expect(find.text('Report output'), findsOneWidget);
+      expect(find.text('Preview and print'), findsOneWidget);
       expect(find.text('Direct print'), findsOneWidget);
     });
   });
