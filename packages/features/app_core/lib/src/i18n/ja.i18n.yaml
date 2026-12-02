@@ -19,6 +19,11 @@ accessDenied:
   message: アクセスできるページは、管理者が設定します。必要な場合は、管理者にお問い合わせください。
   toDashboard: ダッシュボードへ
   toLogin: ログインへ
+unavailable:
+  title: この画面は、まだ使えません
+  message: 廃止予定、検討中、または提案中のため、開き先がありません。内容は、評価のときに提案として記録してください。
+  target: "開こうとした画面: {name}"
+  back: 戻る
 error:
   title: エラー
   message: アプリケーションでエラーが発生しました

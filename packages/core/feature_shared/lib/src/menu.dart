@@ -47,6 +47,27 @@ final class TopLevelDestination extends PageDestination<Object?> {
   Map<String, Object?> toJson() => {...super.toJson(), 'inner': inner.toJson()};
 }
 
+/// [destination] の [TopLevelDestination] の包みを(二重でも)すべて外す。
+///
+/// メニューの項目が最初から包まれていても(帳票・バーコード)、枠がさらに包むため、一度だけ外すと
+/// 包みが残ってパスを求められなくなる。包みを外す箇所は、必ずこの関数を使う。
+PageDestination<Object?> unwrapTopLevel(PageDestination<Object?> destination) {
+  var current = destination;
+  while (true) {
+    final Object target = current;
+    if (target is! TopLevelDestination) return current;
+    current = target.inner;
+  }
+}
+
+/// 包まれていなければ [TopLevelDestination] で包む(すでに包まれていれば、そのまま返す)。
+PageDestination<Object?> asTopLevel(PageDestination<Object?> destination) {
+  final Object target = destination;
+  return target is TopLevelDestination
+      ? destination
+      : TopLevelDestination(destination);
+}
+
 /// トップメニューの項目を提供する機能。[FeatureModule] と合わせて実装する(任意)。
 ///
 /// 表示名は言語ごとなので、[ref] から文字列の Provider を読んで返す。

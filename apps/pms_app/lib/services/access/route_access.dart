@@ -1,4 +1,5 @@
-import 'package:app_core/app_core_api.dart' show AccessDeniedDestination;
+import 'package:app_core/app_core_api.dart'
+    show AccessDeniedDestination, UnavailableDestination;
 import 'package:feature_shared/feature_shared.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:logger_provider/logger_provider.dart';
@@ -22,6 +23,7 @@ String? gatedAccessPath(String path) {
     'maintenance',
     'backstage',
     'access-denied',
+    'unavailable',
     'dashboard',
     'settings',
     'profile',
@@ -78,11 +80,20 @@ class AccessGuardNavigator implements DestinationNavigator {
 
   @override
   Future<R> navigate<R>(PageDestination<R> destination) async {
-    final Object target = destination;
-    final real = target is TopLevelDestination ? target.inner : destination;
-    // 権限なしの画面そのものへの遷移は、常に許可する
-    if (real is! AccessDeniedDestination) {
-      final path = inner.resolve(real);
+    final real = unwrapTopLevel(destination);
+    // 権限なしの画面・開き先が無い画面の案内そのものへの遷移は、常に許可する
+    if (real is! AccessDeniedDestination && real is! UnavailableDestination) {
+      final String path;
+      try {
+        path = inner.resolve(real);
+      } on StateError catch (e) {
+        // どの機能も所有しない遷移先(廃止予定・検討中・提案中の画面)は、例外にせず、案内の画面を開く
+        logger.warn('[pms_app] 開き先が無い遷移先のため、案内の画面を開きます: ${real.runtimeType} (${e.message})');
+        await inner.navigate<void>(
+          UnavailableDestination(name: real.runtimeType.toString()),
+        );
+        return null as R;
+      }
       if (!await allowed(path)) {
         logger.warn('[pms_app] 権限が無いため、遷移しませんでした: $path');
         return null as R;

@@ -30,6 +30,17 @@ final class ErrorDestination extends PageDestination<void> {
   Map<String, Object?> toJson() => {...super.toJson(), 'message': message};
 }
 
+/// 開き先がまだ無い画面の案内へ(廃止予定・検討中・提案中の内容を表示するだけ。例外にしない)。
+/// [name] は開こうとした画面の名前(遷移先の型の名前など)。
+final class UnavailableDestination extends PageDestination<void> {
+  const UnavailableDestination({this.name});
+
+  final String? name;
+
+  @override
+  Map<String, Object?> toJson() => {...super.toJson(), 'name': name};
+}
+
 /// 登録漏れ検出用の見本。遷移先を追加したら、ここにも1件足す。
 const List<PageDestination<Object?>> appCoreDestinationSamples = [
   BootDestination(),
@@ -38,4 +49,6 @@ const List<PageDestination<Object?>> appCoreDestinationSamples = [
   AccessDeniedDestination(),
   ErrorDestination(),
   ErrorDestination(message: 'sample'),
+  UnavailableDestination(),
+  UnavailableDestination(name: 'sample'),
 ];

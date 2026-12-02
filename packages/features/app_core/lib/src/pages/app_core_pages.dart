@@ -131,6 +131,66 @@ class AccessDeniedPage extends ConsumerWidget {
   }
 }
 
+/// 開き先がまだ無い画面の案内。廃止予定・検討中・提案中の画面を、例外にせず、内容を表示するだけにする。
+/// 開こうとした画面の名前と、戻るボタンだけを持つ(通信しない)。
+class UnavailablePage extends ConsumerWidget {
+  const UnavailablePage({super.key, this.name});
+
+  /// 開こうとした画面の名前(遷移先の型の名前など)。
+  final String? name;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = ref.watch(appCoreStringsProvider);
+    final scheme = Theme.of(context).colorScheme;
+    return Scaffold(
+      body: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 480),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.construction_outlined, size: 56, color: scheme.outline),
+                const SizedBox(height: 16),
+                Text(
+                  t.unavailable.title,
+                  style: Theme.of(context).textTheme.titleLarge,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 8),
+                Text(t.unavailable.message, textAlign: TextAlign.center),
+                if (name != null && name!.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  SelectableText(
+                    t.unavailable.target(name: name!),
+                    style: Theme.of(context).textTheme.bodySmall,
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+                const SizedBox(height: 24),
+                FilledButton(
+                  onPressed: () {
+                    if (context.canPop()) {
+                      context.pop();
+                    } else {
+                      ref
+                          .read(commandBusProvider)
+                          .execute(const TopLevelDestination(DashboardDestination()));
+                    }
+                  },
+                  child: Text(t.unavailable.back),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// 設定。使用しているユーザーにだけ影響する設定(使用言語、画面、バージョン情報)。
 ///
 /// 使用言語は、既定が実行環境(OS)の言語。選んだ言語は [localeProvider] に反映される。

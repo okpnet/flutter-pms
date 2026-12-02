@@ -29,6 +29,11 @@ class AppCoreModule implements FeatureModule {
       builder: (context, state) => const AccessDeniedPage(),
     ),
     GoRoute(
+      path: AppCorePaths.unavailable,
+      builder: (context, state) =>
+          UnavailablePage(name: state.uri.queryParameters['name']),
+    ),
+    GoRoute(
       path: AppCorePaths.error,
       builder: (context, state) =>
           ErrorPage(message: state.uri.queryParameters['message']),
@@ -42,6 +47,7 @@ class AppCoreModule implements FeatureModule {
         DashboardDestination() => AppCorePaths.dashboard,
         SettingsDestination() => AppCorePaths.settings,
         AccessDeniedDestination() => AppCorePaths.accessDenied,
+        UnavailableDestination(:final name) => AppCorePaths.unavailableWith(name),
         ErrorDestination(:final message) => AppCorePaths.errorWith(message),
         _ => null,
       };

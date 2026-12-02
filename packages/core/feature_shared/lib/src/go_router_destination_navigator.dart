@@ -24,7 +24,7 @@ class GoRouterDestinationNavigator implements DestinationNavigator {
     // メニューの項目: 積まずに、枠の中の画面を入れ替える
     final Object target = destination;
     if (target is TopLevelDestination) {
-      router.go(resolve(target.inner));
+      router.go(resolve(unwrapTopLevel(target)));
       return null as R;
     }
     final result = await router.push<R>(resolve(destination));

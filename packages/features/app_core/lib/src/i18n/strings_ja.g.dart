@@ -40,6 +40,7 @@ class AppCoreStrings with BaseTranslations<AppCoreLocale, AppCoreStrings> {
 	late final AppCoreStrings$dashboard$ja dashboard = AppCoreStrings$dashboard$ja.internal(_root);
 	late final AppCoreStrings$boot$ja boot = AppCoreStrings$boot$ja.internal(_root);
 	late final AppCoreStrings$accessDenied$ja accessDenied = AppCoreStrings$accessDenied$ja.internal(_root);
+	late final AppCoreStrings$unavailable$ja unavailable = AppCoreStrings$unavailable$ja.internal(_root);
 	late final AppCoreStrings$error$ja error = AppCoreStrings$error$ja.internal(_root);
 	late final AppCoreStrings$settings$ja settings = AppCoreStrings$settings$ja.internal(_root);
 }
@@ -132,6 +133,27 @@ class AppCoreStrings$accessDenied$ja {
 
 	/// ja: 'ログインへ'
 	String get toLogin => 'ログインへ';
+}
+
+// Path: unavailable
+class AppCoreStrings$unavailable$ja {
+	AppCoreStrings$unavailable$ja.internal(this._root);
+
+	final AppCoreStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: 'この画面は、まだ使えません'
+	String get title => 'この画面は、まだ使えません';
+
+	/// ja: '廃止予定、検討中、または提案中のため、開き先がありません。内容は、評価のときに提案として記録してください。'
+	String get message => '廃止予定、検討中、または提案中のため、開き先がありません。内容は、評価のときに提案として記録してください。';
+
+	/// ja: '開こうとした画面: {name}'
+	String target({required Object name}) => '開こうとした画面: ${name}';
+
+	/// ja: '戻る'
+	String get back => '戻る';
 }
 
 // Path: error
@@ -350,6 +372,10 @@ extension on AppCoreStrings {
 			'accessDenied.message' => 'アクセスできるページは、管理者が設定します。必要な場合は、管理者にお問い合わせください。',
 			'accessDenied.toDashboard' => 'ダッシュボードへ',
 			'accessDenied.toLogin' => 'ログインへ',
+			'unavailable.title' => 'この画面は、まだ使えません',
+			'unavailable.message' => '廃止予定、検討中、または提案中のため、開き先がありません。内容は、評価のときに提案として記録してください。',
+			'unavailable.target' => ({required Object name}) => '開こうとした画面: ${name}',
+			'unavailable.back' => '戻る',
 			'error.title' => 'エラー',
 			'error.message' => 'アプリケーションでエラーが発生しました',
 			'error.back' => '戻る',

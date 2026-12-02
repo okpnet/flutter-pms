@@ -107,8 +107,7 @@ class AppMainFrame extends ConsumerWidget {
 
   ///[destination](メニュー用の包みは外す)のページが、許可されているか。パスを求められない遷移先は出さない。
   bool _allowed(MenuAccess access, PageDestination<Object?> destination) {
-    final Object target = destination;
-    final inner = target is TopLevelDestination ? target.inner : destination;
+    final inner = unwrapTopLevel(destination);
     try {
       return access.allows(featureLocationOf(inner));
     } on StateError {
@@ -174,19 +173,13 @@ class AppMainFrame extends ConsumerWidget {
 
   /// 項目のアイコン(画面案の項目のアイコン。台帳の実体のキーから引く。無ければ null)。
   IconData? _itemIcon(MenuEntry entry) {
-    final Object target = entry.destination;
-    final inner = target is TopLevelDestination
-        ? target.inner
-        : entry.destination;
+    final inner = unwrapTopLevel(entry.destination);
     return inner is EntityListDestination ? menuIconOf(inner.entityKey) : null;
   }
 
   /// 項目の遷移先のパス(取れないときは null)。
   String? _pathOf(MenuEntry entry) {
-    final Object target = entry.destination;
-    final inner = target is TopLevelDestination
-        ? target.inner
-        : entry.destination;
+    final inner = unwrapTopLevel(entry.destination);
     try {
       return Uri.parse(featureLocationOf(inner)).path;
     } on StateError {
@@ -254,7 +247,7 @@ class AppMainFrame extends ConsumerWidget {
               label: entry.value.first.label,
               icon: _menuIcons[entry.key] ?? Icons.folder_outlined,
               onSelected: () => bus.execute(
-                TopLevelDestination(entry.value.first.destination),
+                asTopLevel(entry.value.first.destination),
               ),
             ),
       ],
@@ -273,7 +266,7 @@ class AppMainFrame extends ConsumerWidget {
                     label: e.label,
                     icon: _itemIcon(e) ?? _menuIcons[entry.key],
                     onSelected: () =>
-                        bus.execute(TopLevelDestination(e.destination)),
+                        bus.execute(asTopLevel(e.destination)),
                   ),
               ],
             ),

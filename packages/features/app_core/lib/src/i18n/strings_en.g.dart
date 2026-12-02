@@ -43,6 +43,7 @@ class AppCoreStringsEn extends AppCoreStrings with BaseTranslations<AppCoreLocal
 	@override late final _AppCoreStrings$dashboard$en dashboard = _AppCoreStrings$dashboard$en._(_root);
 	@override late final _AppCoreStrings$boot$en boot = _AppCoreStrings$boot$en._(_root);
 	@override late final _AppCoreStrings$accessDenied$en accessDenied = _AppCoreStrings$accessDenied$en._(_root);
+	@override late final _AppCoreStrings$unavailable$en unavailable = _AppCoreStrings$unavailable$en._(_root);
 	@override late final _AppCoreStrings$error$en error = _AppCoreStrings$error$en._(_root);
 	@override late final _AppCoreStrings$settings$en settings = _AppCoreStrings$settings$en._(_root);
 }
@@ -105,6 +106,19 @@ class _AppCoreStrings$accessDenied$en extends AppCoreStrings$accessDenied$ja {
 	@override String get message => 'The pages you can open are set by an administrator. Contact an administrator if you need access.';
 	@override String get toDashboard => 'Go to the dashboard';
 	@override String get toLogin => 'Go to sign in';
+}
+
+// Path: unavailable
+class _AppCoreStrings$unavailable$en extends AppCoreStrings$unavailable$ja {
+	_AppCoreStrings$unavailable$en._(AppCoreStringsEn root) : this._root = root, super.internal(root);
+
+	final AppCoreStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'This screen is not available yet';
+	@override String get message => 'It is planned for removal, under consideration or only proposed, so there is nowhere to open. Please record your comments as a proposal during evaluation.';
+	@override String target({required Object name}) => 'Screen you tried to open: ${name}';
+	@override String get back => 'Back';
 }
 
 // Path: error
@@ -258,6 +272,10 @@ extension on AppCoreStringsEn {
 			'accessDenied.message' => 'The pages you can open are set by an administrator. Contact an administrator if you need access.',
 			'accessDenied.toDashboard' => 'Go to the dashboard',
 			'accessDenied.toLogin' => 'Go to sign in',
+			'unavailable.title' => 'This screen is not available yet',
+			'unavailable.message' => 'It is planned for removal, under consideration or only proposed, so there is nowhere to open. Please record your comments as a proposal during evaluation.',
+			'unavailable.target' => ({required Object name}) => 'Screen you tried to open: ${name}',
+			'unavailable.back' => 'Back',
 			'error.title' => 'Error',
 			'error.message' => 'An error occurred in the application',
 			'error.back' => 'Back',

@@ -18,6 +18,11 @@ accessDenied:
   message: The pages you can open are set by an administrator. Contact an administrator if you need access.
   toDashboard: Go to the dashboard
   toLogin: Go to sign in
+unavailable:
+  title: This screen is not available yet
+  message: "It is planned for removal, under consideration or only proposed, so there is nowhere to open. Please record your comments as a proposal during evaluation."
+  target: "Screen you tried to open: {name}"
+  back: Back
 error:
   title: Error
   message: An error occurred in the application
