@@ -54,6 +54,15 @@ bool isAdminOnlyPath(String path) {
 /// 判定できない(取得に失敗した)ときは、開かない側にする。
 Future<bool> routeAllowed(Ref ref, String path) async {
   if (!ref.read(pocketbaseEnabledProvider)) return true;
+  // 照会(タブでまとめた画面)は、タブの台帳がすべて許可されているときだけ(メニューは許可されたタブだけで作る)
+  final tabs = InquiryPaths.tabsOf(path);
+  if (tabs != null) {
+    if (tabs.isEmpty) return false;
+    for (final key in tabs) {
+      if (!await routeAllowed(ref, '/e/$key')) return false;
+    }
+    return true;
+  }
   if (isAdminOnlyPath(path)) {
     return ref.read(userIdentitySourceProvider).current?.isAdmin ?? false;
   }

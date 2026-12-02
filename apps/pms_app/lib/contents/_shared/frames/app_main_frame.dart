@@ -1,3 +1,4 @@
+import 'package:entity_screens/entity_screens.dart' show entityCatalogProvider;
 import 'package:app_core/app_core.dart';
 import 'package:app_core/app_core_api.dart';
 import 'package:app_shell/app_shell.dart';
@@ -171,6 +172,47 @@ class AppMainFrame extends ConsumerWidget {
     return entries;
   }
 
+  /// グループの中の閲覧のみの台帳(照会)が 2 つ以上あるとき、1 つの「〇〇の照会」(タブの画面)にまとめる。
+  /// 1 つしかないグループは、そのままサブメニューに残す。タブには、許可された台帳だけが入っている(上で絞り込み済み)。
+  void _groupInquiries(
+    WidgetRef ref,
+    Map<String, List<MenuEntry>> groups,
+    AppCoreStrings t,
+  ) {
+    final catalog = ref.read(entityCatalogProvider);
+    for (final id in groups.keys.toList()) {
+      final entries = groups[id]!;
+      bool isInquiry(MenuEntry e) {
+        final inner = unwrapTopLevel(e.destination);
+        return inner is EntityListDestination &&
+            inner.filter.isEmpty &&
+            (catalog.definition(inner.entityKey)?.viewOnly ?? false);
+      }
+
+      final inquiries = entries.where(isInquiry).toList();
+      if (inquiries.length < 2) continue;
+      final title = t.shell.inquiry(group: inquiries.first.groupLabel);
+      final merged = MenuEntry(
+        groupId: id,
+        groupLabel: inquiries.first.groupLabel,
+        label: title,
+        destination: InquiryDestination(
+          id,
+          tabs: [
+            for (final e in inquiries)
+              (unwrapTopLevel(e.destination) as EntityListDestination).entityKey,
+          ],
+          title: title,
+        ),
+      );
+      final first = entries.indexOf(inquiries.first);
+      groups[id] = [
+        for (var i = 0; i < entries.length; i++)
+          if (i == first) merged else if (!inquiries.contains(entries[i])) entries[i],
+      ];
+    }
+  }
+
   /// 項目のアイコン(画面案の項目のアイコン。台帳の実体のキーから引く。無ければ null)。
   IconData? _itemIcon(MenuEntry entry) {
     final inner = unwrapTopLevel(entry.destination);
@@ -224,6 +266,7 @@ class AppMainFrame extends ConsumerWidget {
         groups.putIfAbsent(entry.groupId, () => []).add(entry);
       }
     }
+    _groupInquiries(ref, groups, t);
     final current = GoRouterState.of(context).uri.path;
     final selectedId = _selectedId(current, groups.values.expand((e) => e));
     return AppMenu(

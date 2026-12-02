@@ -8,6 +8,7 @@ import 'package:selection_result/selection_result.dart';
 
 import 'command_bus_provider.dart';
 import 'feature_module.dart';
+import 'inquiry.dart';
 import 'entity_new_defaults_provider.dart';
 import 'entity_report_request.dart';
 import 'extra_field_labels.dart';
@@ -372,6 +373,15 @@ abstract class EntityFeatureModule implements FeatureModule, MenuContributor {
       if (keys.contains(override.definition.key)) catalog.register(override);
     }
     registerLookups(catalog, ref);
+    // 照会のタブ(閲覧のみの台帳を、メニューのグループごとにまとめた画面)の中身の元
+    final sources = ref.read(inquiryTabSourcesProvider);
+    for (final d in definitions) {
+      if (d.isChild && d.inlineInOwner) continue;
+      sources[d.key] = InquiryTabSource(
+        build: () => _list(d.key, const {}),
+        label: (ref) => labelsOf(ref).entity(d.key),
+      );
+    }
   }
 
   Widget _list(String key, Map<String, String> filter) => Consumer(

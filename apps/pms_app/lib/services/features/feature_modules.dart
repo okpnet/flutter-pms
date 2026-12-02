@@ -72,4 +72,6 @@ const List<FeatureModule> featureModules = [
   ReportModule(),
   // 承認一覧(各メニューのグループの末尾に並ぶよう、最後に置く)
   ApprovalModule(),
+  // 照会(閲覧のみの台帳を、メニューのグループごとにタブで 1 画面にまとめる)
+  InquiryFeatureModule(),
 ];

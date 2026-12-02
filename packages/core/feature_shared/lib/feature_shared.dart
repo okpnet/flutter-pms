@@ -30,6 +30,7 @@ export 'src/entity_report_request.dart';
 export 'src/feature_host.dart';
 export 'src/feature_module.dart';
 export 'src/go_router_destination_navigator.dart';
+export 'src/inquiry.dart';
 export 'src/locale_provider.dart';
 export 'src/menu.dart';
 export 'src/screen_feature_module.dart';

@@ -69,6 +69,7 @@ class _AppCoreStrings$shell$en extends AppCoreStrings$shell$ja {
 	@override String get openMenu => 'Open menu';
 	@override String get userMenu => 'User menu';
 	@override String get settings => 'Settings';
+	@override String inquiry({required Object group}) => '${group} inquiries';
 	@override String get logout => 'Sign out';
 }
 
@@ -262,6 +263,7 @@ extension on AppCoreStringsEn {
 			'shell.openMenu' => 'Open menu',
 			'shell.userMenu' => 'User menu',
 			'shell.settings' => 'Settings',
+			'shell.inquiry' => ({required Object group}) => '${group} inquiries',
 			'shell.logout' => 'Sign out',
 			'dashboard.title' => 'Dashboard',
 			'dashboard.edit' => 'Edit layout',

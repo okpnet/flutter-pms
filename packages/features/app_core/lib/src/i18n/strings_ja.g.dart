@@ -79,6 +79,9 @@ class AppCoreStrings$shell$ja {
 
 	/// ja: 'ログアウト'
 	String get logout => 'ログアウト';
+
+	/// ja: '{group}の照会'
+	String inquiry({required Object group}) => '${group}の照会';
 }
 
 // Path: dashboard
@@ -363,6 +366,7 @@ extension on AppCoreStrings {
 			'shell.userMenu' => 'ユーザーメニュー',
 			'shell.settings' => '設定',
 			'shell.logout' => 'ログアウト',
+			'shell.inquiry' => ({required Object group}) => '${group}の照会',
 			'dashboard.title' => 'ダッシュボード',
 			'dashboard.edit' => '配置を編集',
 			'dashboard.done' => '完了',

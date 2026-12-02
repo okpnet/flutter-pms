@@ -5,6 +5,7 @@ shell:
   openMenu: Open menu
   userMenu: User menu
   settings: Settings
+  inquiry: "{group} inquiries"
   logout: Sign out
 dashboard:
   title: Dashboard
