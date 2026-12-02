@@ -206,6 +206,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('manual-ledger-edit-mode')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('manual-ledger-add')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('manual-create-control-number')), findsOneWidget);

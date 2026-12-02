@@ -126,6 +126,9 @@ ledger:
   noMatch: 条件に合う文書がありません。
   preview: プレビュー
   print: 印刷
+  editMode: 編集
+  editDone: 編集を終える
+  listCount: '全${total}件のうち${shown}件を表示。'
   addRoot: 新規
   controlNumber: 管理番号
   name: 名称

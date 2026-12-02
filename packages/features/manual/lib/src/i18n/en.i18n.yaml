@@ -126,6 +126,9 @@ ledger:
   noMatch: No matching documents.
   preview: Preview
   print: Print
+  editMode: Edit
+  editDone: Done editing
+  listCount: 'Showing ${shown} of ${total}.'
   addRoot: New
   controlNumber: Control No.
   name: Name

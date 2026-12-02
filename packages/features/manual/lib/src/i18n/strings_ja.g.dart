@@ -454,6 +454,15 @@ class ManualStrings$ledger$ja {
 	/// ja: '印刷'
 	String get print => '印刷';
 
+	/// ja: '編集'
+	String get editMode => '編集';
+
+	/// ja: '編集を終える'
+	String get editDone => '編集を終える';
+
+	/// ja: '全${total}件のうち${shown}件を表示。'
+	String listCount({required Object total, required Object shown}) => '全${total}件のうち${shown}件を表示。';
+
 	/// ja: '新規'
 	String get addRoot => '新規';
 
@@ -645,6 +654,9 @@ extension on ManualStrings {
 			'ledger.noMatch' => '条件に合う文書がありません。',
 			'ledger.preview' => 'プレビュー',
 			'ledger.print' => '印刷',
+			'ledger.editMode' => '編集',
+			'ledger.editDone' => '編集を終える',
+			'ledger.listCount' => ({required Object total, required Object shown}) => '全${total}件のうち${shown}件を表示。',
 			'ledger.addRoot' => '新規',
 			'ledger.controlNumber' => '管理番号',
 			'ledger.name' => '名称',

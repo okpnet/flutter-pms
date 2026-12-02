@@ -244,6 +244,9 @@ class _ManualStrings$ledger$en extends ManualStrings$ledger$ja {
 	@override String get noMatch => 'No matching documents.';
 	@override String get preview => 'Preview';
 	@override String get print => 'Print';
+	@override String get editMode => 'Edit';
+	@override String get editDone => 'Done editing';
+	@override String listCount({required Object shown, required Object total}) => 'Showing ${shown} of ${total}.';
 	@override String get addRoot => 'New';
 	@override String get controlNumber => 'Control No.';
 	@override String get name => 'Name';
@@ -398,6 +401,9 @@ extension on ManualStringsEn {
 			'ledger.noMatch' => 'No matching documents.',
 			'ledger.preview' => 'Preview',
 			'ledger.print' => 'Print',
+			'ledger.editMode' => 'Edit',
+			'ledger.editDone' => 'Done editing',
+			'ledger.listCount' => ({required Object shown, required Object total}) => 'Showing ${shown} of ${total}.',
 			'ledger.addRoot' => 'New',
 			'ledger.controlNumber' => 'Control No.',
 			'ledger.name' => 'Name',

@@ -73,8 +73,11 @@ void main() {
     expect(find.byKey(const Key('manual-ledger-add')), findsNothing);
   });
 
-  testWidgets('編集の権限がある人には「新規」が出る', (tester) async {
+  testWidgets('編集の権限がある人は、「編集」を押すと「新規」が出る(他の台帳と同じ)', (tester) async {
     await _pump(tester, canEdit: true);
+    expect(find.byKey(const Key('manual-ledger-add')), findsNothing);
+    await tester.tap(find.byKey(const Key('manual-ledger-edit-mode')));
+    await tester.pumpAndSettle();
     expect(find.byKey(const Key('manual-ledger-add')), findsOneWidget);
   });
 
