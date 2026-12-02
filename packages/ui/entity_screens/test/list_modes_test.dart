@@ -71,13 +71,13 @@ void main() {
     expect(find.text('会社情報'), findsOneWidget); // 上の文字
     expect(find.byKey(const ValueKey('screenTitle')), findsOneWidget);
     expect(find.byKey(const ValueKey('screenAsOf')), findsOneWidget);
-    expect(find.text('事業所の一覧'), findsOneWidget);
+    expect(find.text('事業所の一覧'), findsNothing, reason: 'カードに、ページの見出しと重なる見出しを付けない');
     expect(find.text('全3件のうち3件を表示。'), findsOneWidget);
     // 検索窓は一覧のカードの見出しの中にある(別のカードにしない)
     expect(
       find.descendant(
         of: find.ancestor(
-          of: find.byKey(const ValueKey('listTitle')),
+          of: find.byKey(const ValueKey('listHeader')),
           matching: find.byType(Card),
         ),
         matching: find.byKey(const ValueKey('listSearch')),

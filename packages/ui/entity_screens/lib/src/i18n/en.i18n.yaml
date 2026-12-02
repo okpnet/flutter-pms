@@ -13,7 +13,6 @@ asOf: As of ${date}
 searchTitle: Search ${name}
 searchHint: Search
 chipAll: All
-listTitle: ${name} list
 listCount: Showing ${shown} of ${total}.
 listTotal: "Total (${label}): ${value}"
 actionMenu: Actions

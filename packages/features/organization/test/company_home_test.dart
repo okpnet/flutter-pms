@@ -74,8 +74,9 @@ void main() {
     // 概要の「役職」の件数から、役職の台帳へ
     await tester.tap(find.byKey(const ValueKey('homePositionCount')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('listTitle')), findsOneWidget);
-    expect(find.text('役割(役職)の一覧'), findsOneWidget);
+    expect(find.byKey(const ValueKey('listHeader')), findsOneWidget);
+    expect(find.text('役割(役職)'), findsOneWidget, reason: 'ページの見出しだけ');
+    expect(find.text('役割(役職)の一覧'), findsNothing);
   });
   testWidgets('会社の概要の項目は、行ごとに並ぶ(読みと略称 / 代表者 / ホームページ / 所在地 / 電話と FAX)', (tester) async {
     await _open(tester);

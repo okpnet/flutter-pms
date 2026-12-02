@@ -81,9 +81,6 @@ class EntityScreenStrings with BaseTranslations<EntityScreenLocale, EntityScreen
 	/// ja: 'すべて'
 	String get chipAll => 'すべて';
 
-	/// ja: '${name}の一覧'
-	String listTitle({required Object name}) => '${name}の一覧';
-
 	/// ja: '全${total}件のうち${shown}件を表示。'
 	String listCount({required Object total, required Object shown}) => '全${total}件のうち${shown}件を表示。';
 
@@ -400,7 +397,6 @@ extension on EntityScreenStrings {
 			'searchTitle' => ({required Object name}) => '${name}を検索',
 			'searchHint' => '検索',
 			'chipAll' => 'すべて',
-			'listTitle' => ({required Object name}) => '${name}の一覧',
 			'listCount' => ({required Object total, required Object shown}) => '全${total}件のうち${shown}件を表示。',
 			'listTotal' => ({required Object label, required Object value}) => '合計(${label}): ${value}',
 			'actionMenu' => '操作',

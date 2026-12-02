@@ -221,7 +221,6 @@ class _EntityListPageState extends State<EntityListPage> {
     final scope = widget.scope;
     final strings = scope.strings;
     final theme = Theme.of(context);
-    final name = widget.title ?? scope.labels.entity(widget.entityKey);
     final records = _filtered(loaded);
     final chip = loaded.definition.isTree
         ? null
@@ -253,13 +252,11 @@ class _EntityListPageState extends State<EntityListPage> {
                           padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
                           child: Row(
                             children: [
-                              Expanded(
-                                child: Text(
-                                  strings.listTitle(name: name),
-                                  key: const ValueKey('listTitle'),
-                                  style: theme.textTheme.titleLarge?.copyWith(
-                                    fontWeight: FontWeight.w700,
-                                  ),
+                              // 画面の見出し(ページの見出し)と重ねないため、一覧のカードには見出しを付けない
+                              // (カードが 1 つの画面。検索・操作を右に寄せる余白だけ)
+                              const Expanded(
+                                child: SizedBox.shrink(
+                                  key: ValueKey('listHeader'),
                                 ),
                               ),
                               // 検索は表の見出しの中央に置く(表との結びつきを強くする)。木は、絞り込むと親が消えるため出さない

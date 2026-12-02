@@ -53,7 +53,6 @@ class EntityScreenStringsEn extends EntityScreenStrings with BaseTranslations<En
 	@override String searchTitle({required Object name}) => 'Search ${name}';
 	@override String get searchHint => 'Search';
 	@override String get chipAll => 'All';
-	@override String listTitle({required Object name}) => '${name} list';
 	@override String listCount({required Object shown, required Object total}) => 'Showing ${shown} of ${total}.';
 	@override String listTotal({required Object label, required Object value}) => 'Total (${label}): ${value}';
 	@override String get actionMenu => 'Actions';
@@ -222,7 +221,6 @@ extension on EntityScreenStringsEn {
 			'searchTitle' => ({required Object name}) => 'Search ${name}',
 			'searchHint' => 'Search',
 			'chipAll' => 'All',
-			'listTitle' => ({required Object name}) => '${name} list',
 			'listCount' => ({required Object shown, required Object total}) => 'Showing ${shown} of ${total}.',
 			'listTotal' => ({required Object label, required Object value}) => 'Total (${label}): ${value}',
 			'actionMenu' => 'Actions',
