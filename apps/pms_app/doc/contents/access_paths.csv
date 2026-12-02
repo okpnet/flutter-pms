@@ -15,7 +15,7 @@ usecase_path,name_ja,name_en,feature,public
 /approval/purchasing,購買の承認一覧,Purchasing approvals,approval,false
 /approval/quality_common,品質共通の承認一覧,Quality (common) approvals,approval,false
 /auth/admin/document-settings,承認スタンプ・PDFの設定,Approval stamp & PDF settings,document_settings,false
-/shipping-kinds,配送区分,Shipping kind,shared_master,false
+/e/shipkind,配送区分台帳,Shipping kind,shared_master,false
 /auth/login,ログイン,Log in,auth_files,true
 /auth/logout,ログアウト,Log out,auth_files,true
 /auth/register,新規登録,Sign up,auth_files,true

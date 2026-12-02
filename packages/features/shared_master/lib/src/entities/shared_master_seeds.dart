@@ -3,6 +3,38 @@ import 'package:entity_screens/entity_screens.dart';
 
 /// 共有マスタのサンプルデータ(架空の値)。参照は参照先の id(UUID の文字列)。
 const Map<String, List<EntityRecord>> sharedMasterSeeds = {
+  'shipkind': [
+    EntityRecord(
+      id: '88833975-0000-4000-8000-000000000001',
+      values: {
+        'code': 'S01',
+        'name': '通常便',
+        'pronunciation': 'つうじょうびん',
+        'nickname': '通常',
+        'remarks': '',
+      },
+    ),
+    EntityRecord(
+      id: '88833975-0000-4000-8000-000000000002',
+      values: {
+        'code': 'S02',
+        'name': '特急便',
+        'pronunciation': 'とっきゅうびん',
+        'nickname': '特急',
+        'remarks': '翌日着',
+      },
+    ),
+    EntityRecord(
+      id: '88833975-0000-4000-8000-000000000003',
+      values: {
+        'code': 'S03',
+        'name': '引取',
+        'pronunciation': 'ひきとり',
+        'nickname': '引取',
+        'remarks': '',
+      },
+    ),
+  ],
   'stakeholder': [
     EntityRecord(
       id: '9c2cec53-0000-4000-8000-000000000001',
@@ -16,7 +48,7 @@ const Map<String, List<EntityRecord>> sharedMasterSeeds = {
         'is_supplier': 'いいえ',
         'is_logistics': 'いいえ',
         'mail': '',
-        'mstr_shipping_kind_id': '5b1f0c1e-0000-4000-8000-000000000001',
+        'mstr_shipping_kind_id': '88833975-0000-4000-8000-000000000001',
         'mstr_currency_id': 'ddf28636-0000-4000-8000-000000000001',
         'acceptance_day': '10',
         'remarks': '',
@@ -34,7 +66,7 @@ const Map<String, List<EntityRecord>> sharedMasterSeeds = {
         'is_supplier': 'いいえ',
         'is_logistics': 'いいえ',
         'mail': '',
-        'mstr_shipping_kind_id': '5b1f0c1e-0000-4000-8000-000000000001',
+        'mstr_shipping_kind_id': '88833975-0000-4000-8000-000000000001',
         'mstr_currency_id': 'ddf28636-0000-4000-8000-000000000001',
         'acceptance_day': '20',
         'remarks': '',
@@ -52,7 +84,7 @@ const Map<String, List<EntityRecord>> sharedMasterSeeds = {
         'is_supplier': 'いいえ',
         'is_logistics': 'いいえ',
         'mail': '',
-        'mstr_shipping_kind_id': '5b1f0c1e-0000-4000-8000-000000000001',
+        'mstr_shipping_kind_id': '88833975-0000-4000-8000-000000000001',
         'mstr_currency_id': 'ddf28636-0000-4000-8000-000000000001',
         'acceptance_day': '30',
         'remarks': '',
@@ -70,7 +102,7 @@ const Map<String, List<EntityRecord>> sharedMasterSeeds = {
         'is_supplier': 'はい',
         'is_logistics': 'いいえ',
         'mail': '',
-        'mstr_shipping_kind_id': '5b1f0c1e-0000-4000-8000-000000000001',
+        'mstr_shipping_kind_id': '88833975-0000-4000-8000-000000000001',
         'mstr_currency_id': 'ddf28636-0000-4000-8000-000000000001',
         'acceptance_day': '10',
         'remarks': '',
@@ -88,7 +120,7 @@ const Map<String, List<EntityRecord>> sharedMasterSeeds = {
         'is_supplier': 'はい',
         'is_logistics': 'いいえ',
         'mail': '',
-        'mstr_shipping_kind_id': '5b1f0c1e-0000-4000-8000-000000000001',
+        'mstr_shipping_kind_id': '88833975-0000-4000-8000-000000000001',
         'mstr_currency_id': 'ddf28636-0000-4000-8000-000000000001',
         'acceptance_day': '20',
         'remarks': '',
@@ -106,7 +138,7 @@ const Map<String, List<EntityRecord>> sharedMasterSeeds = {
         'is_supplier': 'いいえ',
         'is_logistics': 'はい',
         'mail': '',
-        'mstr_shipping_kind_id': '5b1f0c1e-0000-4000-8000-000000000001',
+        'mstr_shipping_kind_id': '88833975-0000-4000-8000-000000000001',
         'mstr_currency_id': 'ddf28636-0000-4000-8000-000000000001',
         'acceptance_day': '10',
         'remarks': '',

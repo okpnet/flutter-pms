@@ -263,5 +263,16 @@ module.exports = function build(D, X) {
     ],
   });
 
+  // 配送区分(mstr_shipping_kind)。コード・名称・読み・略称は DB の列(名称・読み・略称は多言語の辞書の日本語)。営業と購買の両方のメニューに出る
+  out.push({
+    key: 'shipkind', label: '配送区分台帳', project: 'shared_master',
+    fields: [f('code', '配送区分コード'), f('name', '配送区分名称'), f('pronunciation', '読み', 'text', { req: false }), f('nickname', '略称', 'text', { req: false }), f('remarks', '備考', 'multiline', { req: false })],
+    rows: [
+      row('shipkind1', { code: 'S01', name: '通常便', pronunciation: 'つうじょうびん', nickname: '通常', remarks: '' }),
+      row('shipkind2', { code: 'S02', name: '特急便', pronunciation: 'とっきゅうびん', nickname: '特急', remarks: '翌日着' }),
+      row('shipkind3', { code: 'S03', name: '引取', pronunciation: 'ひきとり', nickname: '引取', remarks: '' }),
+    ],
+  });
+
   return out;
 };

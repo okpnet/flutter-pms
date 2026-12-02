@@ -39,7 +39,6 @@ class SharedMasterStringsEn extends SharedMasterStrings with BaseTranslations<Sh
 
 	// Translations
 	@override late final _SharedMasterStrings$complaintAction$en complaintAction = _SharedMasterStrings$complaintAction$en._(_root);
-	@override late final _SharedMasterStrings$shippingKind$en shippingKind = _SharedMasterStrings$shippingKind$en._(_root);
 	@override late final _SharedMasterStrings$common$en common = _SharedMasterStrings$common$en._(_root);
 	@override late final _SharedMasterStrings$menu$en menu = _SharedMasterStrings$menu$en._(_root);
 	@override late final _SharedMasterStrings$stakeholder$en stakeholder = _SharedMasterStrings$stakeholder$en._(_root);
@@ -53,28 +52,6 @@ class _SharedMasterStrings$complaintAction$en extends SharedMasterStrings$compla
 
 	// Translations
 	@override String get stakeholder => 'Register complaint';
-}
-
-// Path: shippingKind
-class _SharedMasterStrings$shippingKind$en extends SharedMasterStrings$shippingKind$ja {
-	_SharedMasterStrings$shippingKind$en._(SharedMasterStringsEn root) : this._root = root, super.internal(root);
-
-	final SharedMasterStringsEn _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Shipping kinds';
-	@override String get pickerTitle => 'Select a shipping kind';
-	@override String get createTitle => 'New shipping kind';
-	@override String get editTitle => 'Edit shipping kind';
-	@override String get create => 'New';
-	@override String get notFound => 'Shipping kind not found';
-	@override String get loadFailed => 'Could not load the shipping kind';
-	@override String get saveFailed => 'Could not save';
-	@override String get deleteFailed => 'Could not delete';
-	@override late final _SharedMasterStrings$shippingKind$columns$en columns = _SharedMasterStrings$shippingKind$columns$en._(_root);
-	@override late final _SharedMasterStrings$shippingKind$fields$en fields = _SharedMasterStrings$shippingKind$fields$en._(_root);
-	@override late final _SharedMasterStrings$shippingKind$validation$en validation = _SharedMasterStrings$shippingKind$validation$en._(_root);
-	@override late final _SharedMasterStrings$shippingKind$confirmDelete$en confirmDelete = _SharedMasterStrings$shippingKind$confirmDelete$en._(_root);
 }
 
 // Path: common
@@ -114,55 +91,6 @@ class _SharedMasterStrings$stakeholder$en extends SharedMasterStrings$stakeholde
 	@override String get carrierPick => 'Select a carrier';
 }
 
-// Path: shippingKind.columns
-class _SharedMasterStrings$shippingKind$columns$en extends SharedMasterStrings$shippingKind$columns$ja {
-	_SharedMasterStrings$shippingKind$columns$en._(SharedMasterStringsEn root) : this._root = root, super.internal(root);
-
-	final SharedMasterStringsEn _root; // ignore: unused_field
-
-	// Translations
-	@override String get code => 'Code';
-	@override String get name => 'Name';
-	@override String get pronunciation => 'Reading';
-	@override String get nickname => 'Short name';
-	@override String get remarks => 'Remarks';
-}
-
-// Path: shippingKind.fields
-class _SharedMasterStrings$shippingKind$fields$en extends SharedMasterStrings$shippingKind$fields$ja {
-	_SharedMasterStrings$shippingKind$fields$en._(SharedMasterStringsEn root) : this._root = root, super.internal(root);
-
-	final SharedMasterStringsEn _root; // ignore: unused_field
-
-	// Translations
-	@override String get code => 'Code *';
-	@override String get name => 'Name *';
-}
-
-// Path: shippingKind.validation
-class _SharedMasterStrings$shippingKind$validation$en extends SharedMasterStrings$shippingKind$validation$ja {
-	_SharedMasterStrings$shippingKind$validation$en._(SharedMasterStringsEn root) : this._root = root, super.internal(root);
-
-	final SharedMasterStringsEn _root; // ignore: unused_field
-
-	// Translations
-	@override String get codeRequired => 'Code is required';
-	@override String get nameRequired => 'Name is required';
-	@override String get codeDuplicated => 'The code is already in use';
-	@override String get inUse => 'It is in use and cannot be deleted';
-}
-
-// Path: shippingKind.confirmDelete
-class _SharedMasterStrings$shippingKind$confirmDelete$en extends SharedMasterStrings$shippingKind$confirmDelete$ja {
-	_SharedMasterStrings$shippingKind$confirmDelete$en._(SharedMasterStringsEn root) : this._root = root, super.internal(root);
-
-	final SharedMasterStringsEn _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Confirm deletion';
-	@override String message({required Object name}) => 'Delete "${name}"?';
-}
-
 /// The flat map containing all translations for locale <en>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -172,28 +100,6 @@ extension on SharedMasterStringsEn {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'complaintAction.stakeholder' => 'Register complaint',
-			'shippingKind.title' => 'Shipping kinds',
-			'shippingKind.pickerTitle' => 'Select a shipping kind',
-			'shippingKind.createTitle' => 'New shipping kind',
-			'shippingKind.editTitle' => 'Edit shipping kind',
-			'shippingKind.create' => 'New',
-			'shippingKind.notFound' => 'Shipping kind not found',
-			'shippingKind.loadFailed' => 'Could not load the shipping kind',
-			'shippingKind.saveFailed' => 'Could not save',
-			'shippingKind.deleteFailed' => 'Could not delete',
-			'shippingKind.columns.code' => 'Code',
-			'shippingKind.columns.name' => 'Name',
-			'shippingKind.columns.pronunciation' => 'Reading',
-			'shippingKind.columns.nickname' => 'Short name',
-			'shippingKind.columns.remarks' => 'Remarks',
-			'shippingKind.fields.code' => 'Code *',
-			'shippingKind.fields.name' => 'Name *',
-			'shippingKind.validation.codeRequired' => 'Code is required',
-			'shippingKind.validation.nameRequired' => 'Name is required',
-			'shippingKind.validation.codeDuplicated' => 'The code is already in use',
-			'shippingKind.validation.inUse' => 'It is in use and cannot be deleted',
-			'shippingKind.confirmDelete.title' => 'Confirm deletion',
-			'shippingKind.confirmDelete.message' => ({required Object name}) => 'Delete "${name}"?',
 			'common.save' => 'Save',
 			'common.delete' => 'Delete',
 			'common.cancel' => 'Cancel',

@@ -47,9 +47,8 @@ const GROUP_PROJECT = Object.fromEntries(
 GROUP_PROJECT.ship = 'sales';
 
 /** 専用の画面(手書きの Dart)を持つ実体。参照先としてだけ使う。 */
-const BESPOKE = {
-  shipkind: { project: 'shared_master', ids: (n) => `5b1f0c1e-0000-4000-8000-${hex(n, 12)}`, max: 3 },
-};
+const BESPOKE = {};
+/** shipkind(配送区分)は、手書きの定義(handwritten.js。DB の列に合わせる)で台帳にする。画面案の定義は使わない。 */
 const SKIP = new Set(['customer', 'custcontact', 'supplier', 'suppcontact', 'shipkind']);
 
 /** 利害関係者(stakeholder)。顧客・外部供給者は同じ mstr_stakeholder をフラグで見分けるだけなので、
@@ -63,6 +62,7 @@ const COLL = { employees: 'staff', locations: 'location', equipments: 'equipment
  *  画面案(pms_design.md)の「重複不可」「重複して割り当てられない」。 */
 const UNIQUE = {
   stakeholder: [['code']],
+  shipkind: [['code']],
   departmentkind: [['kind']],
   itemsize: [['mstr_item_size_kind_id']],
   optask: [['task', 'seq']],

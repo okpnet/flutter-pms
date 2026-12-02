@@ -36,7 +36,6 @@ class SharedMasterStrings with BaseTranslations<SharedMasterLocale, SharedMaster
 
 	// Translations
 	late final SharedMasterStrings$complaintAction$ja complaintAction = SharedMasterStrings$complaintAction$ja.internal(_root);
-	late final SharedMasterStrings$shippingKind$ja shippingKind = SharedMasterStrings$shippingKind$ja.internal(_root);
 	late final SharedMasterStrings$common$ja common = SharedMasterStrings$common$ja.internal(_root);
 	late final SharedMasterStrings$menu$ja menu = SharedMasterStrings$menu$ja.internal(_root);
 	late final SharedMasterStrings$stakeholder$ja stakeholder = SharedMasterStrings$stakeholder$ja.internal(_root);
@@ -53,47 +52,6 @@ class SharedMasterStrings$complaintAction$ja {
 
 	/// ja: '苦情を登録'
 	String get stakeholder => '苦情を登録';
-}
-
-// Path: shippingKind
-class SharedMasterStrings$shippingKind$ja {
-	SharedMasterStrings$shippingKind$ja.internal(this._root);
-
-	final SharedMasterStrings _root; // ignore: unused_field
-
-	// Translations
-
-	/// ja: '配送区分台帳'
-	String get title => '配送区分台帳';
-
-	/// ja: '配送区分を選択'
-	String get pickerTitle => '配送区分を選択';
-
-	/// ja: '配送区分の登録'
-	String get createTitle => '配送区分の登録';
-
-	/// ja: '配送区分の編集'
-	String get editTitle => '配送区分の編集';
-
-	/// ja: '新規'
-	String get create => '新規';
-
-	/// ja: '配送区分が見つかりません'
-	String get notFound => '配送区分が見つかりません';
-
-	/// ja: '配送区分を取得できません'
-	String get loadFailed => '配送区分を取得できません';
-
-	/// ja: '保存に失敗しました'
-	String get saveFailed => '保存に失敗しました';
-
-	/// ja: '削除に失敗しました'
-	String get deleteFailed => '削除に失敗しました';
-
-	late final SharedMasterStrings$shippingKind$columns$ja columns = SharedMasterStrings$shippingKind$columns$ja.internal(_root);
-	late final SharedMasterStrings$shippingKind$fields$ja fields = SharedMasterStrings$shippingKind$fields$ja.internal(_root);
-	late final SharedMasterStrings$shippingKind$validation$ja validation = SharedMasterStrings$shippingKind$validation$ja.internal(_root);
-	late final SharedMasterStrings$shippingKind$confirmDelete$ja confirmDelete = SharedMasterStrings$shippingKind$confirmDelete$ja.internal(_root);
 }
 
 // Path: common
@@ -160,83 +118,23 @@ class SharedMasterStrings$entity$ja {
 	final SharedMasterStrings _root; // ignore: unused_field
 
 	// Translations
+	late final SharedMasterStrings$entity$shipkind$ja shipkind = SharedMasterStrings$entity$shipkind$ja.internal(_root);
 	late final SharedMasterStrings$entity$stakeholder$ja stakeholder = SharedMasterStrings$entity$stakeholder$ja.internal(_root);
 	late final SharedMasterStrings$entity$contact$ja contact = SharedMasterStrings$entity$contact$ja.internal(_root);
 }
 
-// Path: shippingKind.columns
-class SharedMasterStrings$shippingKind$columns$ja {
-	SharedMasterStrings$shippingKind$columns$ja.internal(this._root);
+// Path: entity.shipkind
+class SharedMasterStrings$entity$shipkind$ja {
+	SharedMasterStrings$entity$shipkind$ja.internal(this._root);
 
 	final SharedMasterStrings _root; // ignore: unused_field
 
 	// Translations
 
-	/// ja: '配送区分コード'
-	String get code => '配送区分コード';
+	/// ja: '配送区分台帳'
+	String get title => '配送区分台帳';
 
-	/// ja: '配送区分名称'
-	String get name => '配送区分名称';
-
-	/// ja: '読み'
-	String get pronunciation => '読み';
-
-	/// ja: '略称'
-	String get nickname => '略称';
-
-	/// ja: '備考'
-	String get remarks => '備考';
-}
-
-// Path: shippingKind.fields
-class SharedMasterStrings$shippingKind$fields$ja {
-	SharedMasterStrings$shippingKind$fields$ja.internal(this._root);
-
-	final SharedMasterStrings _root; // ignore: unused_field
-
-	// Translations
-
-	/// ja: '配送区分コード *'
-	String get code => '配送区分コード *';
-
-	/// ja: '配送区分名称 *'
-	String get name => '配送区分名称 *';
-}
-
-// Path: shippingKind.validation
-class SharedMasterStrings$shippingKind$validation$ja {
-	SharedMasterStrings$shippingKind$validation$ja.internal(this._root);
-
-	final SharedMasterStrings _root; // ignore: unused_field
-
-	// Translations
-
-	/// ja: '配送区分コードは必須です'
-	String get codeRequired => '配送区分コードは必須です';
-
-	/// ja: '配送区分名称は必須です'
-	String get nameRequired => '配送区分名称は必須です';
-
-	/// ja: '配送区分コードが重複しています'
-	String get codeDuplicated => '配送区分コードが重複しています';
-
-	/// ja: '使用中のため削除できません'
-	String get inUse => '使用中のため削除できません';
-}
-
-// Path: shippingKind.confirmDelete
-class SharedMasterStrings$shippingKind$confirmDelete$ja {
-	SharedMasterStrings$shippingKind$confirmDelete$ja.internal(this._root);
-
-	final SharedMasterStrings _root; // ignore: unused_field
-
-	// Translations
-
-	/// ja: '削除の確認'
-	String get title => '削除の確認';
-
-	/// ja: '「$name」を削除します。'
-	String message({required Object name}) => '「${name}」を削除します。';
+	late final SharedMasterStrings$entity$shipkind$fields$ja fields = SharedMasterStrings$entity$shipkind$fields$ja.internal(_root);
 }
 
 // Path: entity.stakeholder
@@ -266,6 +164,30 @@ class SharedMasterStrings$entity$contact$ja {
 	String get title => '担当者';
 
 	late final SharedMasterStrings$entity$contact$fields$ja fields = SharedMasterStrings$entity$contact$fields$ja.internal(_root);
+}
+
+// Path: entity.shipkind.fields
+class SharedMasterStrings$entity$shipkind$fields$ja {
+	SharedMasterStrings$entity$shipkind$fields$ja.internal(this._root);
+
+	final SharedMasterStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '配送区分コード'
+	String get f_code => '配送区分コード';
+
+	/// ja: '配送区分名称'
+	String get f_name => '配送区分名称';
+
+	/// ja: '読み'
+	String get f_pronunciation => '読み';
+
+	/// ja: '略称'
+	String get f_nickname => '略称';
+
+	/// ja: '備考'
+	String get f_remarks => '備考';
 }
 
 // Path: entity.stakeholder.fields
@@ -361,28 +283,6 @@ extension on SharedMasterStrings {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'complaintAction.stakeholder' => '苦情を登録',
-			'shippingKind.title' => '配送区分台帳',
-			'shippingKind.pickerTitle' => '配送区分を選択',
-			'shippingKind.createTitle' => '配送区分の登録',
-			'shippingKind.editTitle' => '配送区分の編集',
-			'shippingKind.create' => '新規',
-			'shippingKind.notFound' => '配送区分が見つかりません',
-			'shippingKind.loadFailed' => '配送区分を取得できません',
-			'shippingKind.saveFailed' => '保存に失敗しました',
-			'shippingKind.deleteFailed' => '削除に失敗しました',
-			'shippingKind.columns.code' => '配送区分コード',
-			'shippingKind.columns.name' => '配送区分名称',
-			'shippingKind.columns.pronunciation' => '読み',
-			'shippingKind.columns.nickname' => '略称',
-			'shippingKind.columns.remarks' => '備考',
-			'shippingKind.fields.code' => '配送区分コード *',
-			'shippingKind.fields.name' => '配送区分名称 *',
-			'shippingKind.validation.codeRequired' => '配送区分コードは必須です',
-			'shippingKind.validation.nameRequired' => '配送区分名称は必須です',
-			'shippingKind.validation.codeDuplicated' => '配送区分コードが重複しています',
-			'shippingKind.validation.inUse' => '使用中のため削除できません',
-			'shippingKind.confirmDelete.title' => '削除の確認',
-			'shippingKind.confirmDelete.message' => ({required Object name}) => '「${name}」を削除します。',
 			'common.save' => '保存',
 			'common.delete' => '削除',
 			'common.cancel' => 'キャンセル',
@@ -393,6 +293,12 @@ extension on SharedMasterStrings {
 			'stakeholder.customerPick' => '顧客の選択',
 			'stakeholder.supplierPick' => 'サプライヤーの選択',
 			'stakeholder.carrierPick' => '運送業者の選択',
+			'entity.shipkind.title' => '配送区分台帳',
+			'entity.shipkind.fields.f_code' => '配送区分コード',
+			'entity.shipkind.fields.f_name' => '配送区分名称',
+			'entity.shipkind.fields.f_pronunciation' => '読み',
+			'entity.shipkind.fields.f_nickname' => '略称',
+			'entity.shipkind.fields.f_remarks' => '備考',
 			'entity.stakeholder.title' => '利害関係者',
 			'entity.stakeholder.fields.f_code' => '利害関係者コード',
 			'entity.stakeholder.fields.f_control_code' => '管理コード',

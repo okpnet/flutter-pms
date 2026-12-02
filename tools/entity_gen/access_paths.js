@@ -37,7 +37,6 @@ const CUSTOM = [
   ['approval', 'approval_purchasing', '/approval/purchasing', '購買の承認一覧', 'Purchasing approvals', false],
   ['approval', 'approval_quality_common', '/approval/quality_common', '品質共通の承認一覧', 'Quality (common) approvals', false],
   ['document_settings', 'document_settings', '/auth/admin/document-settings', '承認スタンプ・PDFの設定', 'Approval stamp & PDF settings', false],
-  ['shared_master', 'shipkind', '/shipping-kinds', '配送区分', 'Shipping kind', false],
   ['auth_files', 'login', '/auth/login', 'ログイン', 'Log in', true],
   ['auth_files', 'logout', '/auth/logout', 'ログアウト', 'Log out', true],
   ['auth_files', 'register', '/auth/register', '新規登録', 'Sign up', true],
@@ -53,6 +52,7 @@ const CUSTOM = [
 
 /** 実体(台帳)の英語名。キーは実体のキー。台帳を追加したら足す(無ければこのスクリプトが失敗する)。 */
 const EN = {
+  shipkind: 'Shipping kind',
   accesspath: 'Access path',
   deptaccesspath: 'Department access path',
   staffaccesspermission: 'Staff access permission',

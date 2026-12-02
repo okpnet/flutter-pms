@@ -29,7 +29,7 @@
 ## 実体の画面(生成)
 台帳(テーブル/ツリー)と編集の画面は、`tools/entity_gen/gen.js` が `tools/open-design` の画面定義から生成する(定義・サンプル・表示名・モジュール・テスト)。
 生成物は直接編集しない(再生成: リポジトリのルートで `node tools/entity_gen/gen.js`)。画面の作りは `packages/ui/entity_screens`、機能への組み込みは `feature_shared` の `EntityFeatureModule`。
-専用の画面が必要な実体は、生成の対象から外して手書きする(`shared_master` の配送区分を参考にする)。
+専用の画面が必要な実体は、生成の対象から外して手書きする(例: `mrp_page`)。
 
 | 実体 | キー | 構造 | 項目数 | 参照先 |
 |---|---|---|---|---|
@@ -59,7 +59,7 @@
 1.  ビジュアルテスト用に`example`(Windows 向け)を持つ。`flutter run -d windows`で起動し、顧客台帳・顧客の選択を開く。画面を足したら`example/lib/main.dart`の`entries`に1行足す。
 2.  文字列は`lib/src/i18n`の言語ファイル(`ja.i18n.yaml`が基準、`en.i18n.yaml`)に置き、`slang.yaml`の`class_name: SalesStrings`で生成する(`dart run slang`)。`salesStringsProvider`が`feature_shared`の`localeProvider`に従って返す。
 3.  idは`String`(UUID)。契約の遷移先・命令・パスもすべて`String`。
-4.  顧客の編集画面を拡張するときは、配送区分の選択を`shared_master_api.dart`の`ShippingKindPickerDestination`で接続する(`shared_master`の実装は参照しない)。
+4.  顧客の編集画面を拡張するときは、配送区分の選択を`EntityPickerDestination('shipkind')`(`feature_shared`)で接続する(`shared_master`の実装は参照しない)。
 5.  顧客の取得は、GraphQL版(`CustomerPage`)のリポジトリに差し替える。サンプルのメモリ実装は暫定。
 
 ## 規則/仕様

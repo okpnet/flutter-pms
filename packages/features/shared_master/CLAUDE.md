@@ -4,7 +4,7 @@
 デザインは `tools/open-design` の Html のトップメニュー「営業」「購買」(両方にある「配送区分」)に従う。
 
 ## 画面(Html のメニュー)
-1.  配送区分 [テーブル構造] / [編集構造]。営業と購買の両方のメニューから開く(同じ画面を共有し、重複実装しない)。`lib/src/shipping_kind/` に実装済み
+1.  配送区分 [テーブル構造] / [編集構造]。営業と購買の両方のメニューから開く(同じ台帳を共有し、重複実装しない)。台帳(実体 `shipkind`。`/e/shipkind`)として実装済み(検索・印刷・帳票・権限は他の台帳と同じ。定義は `tools/entity_gen/handwritten.js` から生成)。`lib/src/shipping_kind/` はメニュー(営業・購買)だけ
 2.  利害関係者(`stakeholder`)と担当者(`contact`、利害関係者の子の台帳)。顧客・外部供給者・配送サービサーは同じ `mstr_stakeholder` をフラグ(`is_customer`・`is_supplier`・`is_logistics`)で見分けるだけなので、取得元・編集画面は1つにする。実体の画面(生成)で実装済み
     1.  営業のメニューの「顧客台帳」は `is_customer` が「はい」の行、購買のメニューの「外部供給者台帳」は `is_supplier` が「はい」の行を、同じ台帳の画面で絞り込んで開く(`EntityListDestination` の `filter`)。台帳から「新規」を押すと、その役割のフラグがオンの状態で始める
     2.  ほかの実体が顧客(`customer`)・外部供給者(`supplier`)を参照するときの選択肢は、利害関係者を役割で絞って登録簿へ登録する(`registerLookup`)。参照されている利害関係者は削除できない
@@ -20,9 +20,9 @@
 | モジュール | `lib/src/shared_master_module.dart` | 区分のモジュールを束ねる(Composite) |
 | 利害関係者 | `lib/src/stakeholder/` | `stakeholder_module.dart`(メニュー・見出し・参照先の登録)、契約 `stakeholder_destinations.dart`(`customerLedgerDestination`・`supplierLedgerDestination`) |
 | 実体の画面(生成) | `lib/src/shared_master_entity_module.dart`、`lib/src/entities/` | 利害関係者・担当者の定義・サンプル・表示名 |
-| 配送区分 | `lib/src/shipping_kind/` | `shipping_kind_{module,paths,handlers,model,repository,commands,destinations}.dart`、`shipping_kinds_provider.dart`、`pages/` |
+| 配送区分(メニュー) | `lib/src/shipping_kind/` | `shipping_kind_module.dart`(営業・購買の両方のメニューから、台帳 `shipkind` を開く) |
 
-契約: `customerLedgerDestination`・`supplierLedgerDestination`(利害関係者の台帳を役割で絞って開く)、`stakeholderEditDestination({id, initialValues})`、`ShippingKindListDestination`、`ShippingKindEditDestination({id})`(id が null なら新規登録)、`ShippingKindPickerDestination`(id の文字列または null を返す)、`FindShippingKindNameCommand(id)`。遷移先・命令を足したら `shippingKindDestinationSamples` / `shippingKindCommandSamples` にも1件足し、`shared_master_api.dart` から公開する。
+契約: `customerLedgerDestination`・`supplierLedgerDestination`(利害関係者の台帳を役割で絞って開く)、`stakeholderEditDestination({id, initialValues})`。配送区分は実体の台帳なので、遷移先は `EntityListDestination('shipkind')`・`EntityEditDestination('shipkind')`・`EntityPickerDestination('shipkind')`(`feature_shared`)。
 
 配送区分の振る舞い: 台帳はテーブル構造(ソート・フィルタ有効、行の操作で編集へ、「新規」で登録へ)。編集は配送区分コード*・配送区分名称*・読み・略称・備考。コードと名称は必須、コードは重複不可。削除は確認のうえ行う。
 
@@ -32,7 +32,7 @@
 ## 実装の指針
 1.  `SharedMasterModule implements FeatureModule` を `lib/src/shared_master_module.dart` に置き、実装の入口 `lib/shared_master.dart`(アプリだけが読み込む)から `SharedMasterModule` だけを公開する。
 2.  他の機能が配送区分を選ぶ・名称を引くときは `shared_master_api.dart` の型だけを使う(`lib/src` や実装の入口は読み込まない)。
-3.  データの取得は`riverpod`をとおして`packages/foundation/data_strategist`を使用する。GraphQL 版は `IShippingKindRepository` を実装し、アプリで `shippingKindRepositoryProvider` を差し替える。
+3.  配送区分の取得元は、いまサンプル(メモリ上)。GraphQL 版は、実体の取得元(`IEntityRepository`。`sharedMasterRepositories` に足す。モデルは `shared_master_model` の `shipping_kind.yaml`)を作る。
 4.  テーブル構造は`packages/ui/flgtable_lib`、色・サイズは`theme_lib`を使用する。
 5.  ログは `logger_provider` の `loggerProvider` を `ref` から直接取得し、この機能が発生元のエラーだけを出す(`[shared_master]` を付ける)。入力の検証エラーは画面に出すだけでログに残さない。
 6.  ラベルは slang で多言語化し、列名は `schema.graphql` のコメントを使う。推論・仮置きしたラベルは `doc/log` に残す。
@@ -45,9 +45,11 @@
 
 | 実体 | キー | 構造 | 項目数 | 参照先 |
 |---|---|---|---|---|
+| 配送区分台帳 | `shipkind` | テーブル構造 | 5 |  |
 | 利害関係者 | `stakeholder` | テーブル構造 | 13 | `shipkind`, `currency` |
 | 担当者 | `contact` | 子の台帳(親: 利害関係者) | 4 |  |
 <!-- entity_gen:end -->
+
 
 
 

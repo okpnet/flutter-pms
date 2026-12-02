@@ -24,8 +24,8 @@ class ExampleApp extends StatelessWidget {
     title: '共有マスタ (example)',
     modules: const [SharedMasterModule()],
     entries: const [
-      FeatureHostEntry('配送区分台帳', ShippingKindListDestination()),
-      FeatureHostEntry('配送区分の登録', ShippingKindEditDestination()),
+      FeatureHostEntry('配送区分台帳', EntityListDestination('shipkind')),
+      FeatureHostEntry('配送区分の登録', EntityEditDestination('shipkind')),
       FeatureHostEntry('顧客台帳', customerLedgerDestination),
       FeatureHostEntry('外部供給者台帳', supplierLedgerDestination),
     ],

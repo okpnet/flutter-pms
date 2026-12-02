@@ -281,7 +281,7 @@ void main() {
           continue;
         }
         // 配送区分は、営業・購買のどちらのメニューからも開く(仕様)
-        if (!seen.add(path) && path != '/shipping-kinds')
+        if (!seen.add(path) && path != '/e/shipkind')
           failures.add('重複: ${e.groupLabel}/${e.label} → $path');
         await h.go(path);
         if (h.location.startsWith('/error')) {
