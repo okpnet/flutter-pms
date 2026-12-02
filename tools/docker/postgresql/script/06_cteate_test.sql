@@ -4885,6 +4885,63 @@ COMMENT ON COLUMN tests.trans_work_record.update_user_history_id IS '更新者�
 
 COMMENT ON COLUMN tests.trans_work_record.remove IS '削除';
 
+CREATE OR REPLACE FUNCTION tests.work_plan_reorder(
+    p_operations_plan_id uuid,
+    p_work_plan_ids uuid[],
+    p_staff_id uuid DEFAULT NULL
+) RETURNS SETOF tests.trans_work_plan AS $$
+DECLARE
+    v_st record; v_op tests.trans_operations_plan;
+    v_cur uuid[]; v_n integer; r record;
+BEGIN
+    SELECT * INTO v_st FROM tests.op_staff(p_staff_id);
+    SELECT * INTO v_op FROM tests.trans_operations_plan WHERE trans_operations_plan_id = p_operations_plan_id AND remove IS FALSE FOR UPDATE;
+    IF NOT FOUND THEN
+        RAISE EXCEPTION '生産計画が見つかりません (%)', p_operations_plan_id USING ERRCODE = 'OPR01';
+    END IF;
+    IF COALESCE(v_op.discontinue, false) THEN
+        RAISE EXCEPTION '打ち切り済みの生産計画の作業指示は、並べ替えできません' USING ERRCODE = 'OPR03';
+    END IF;
+    PERFORM 1 FROM tests.trans_work_plan WHERE trans_operations_plan_id = p_operations_plan_id AND remove IS FALSE FOR UPDATE;
+    -- いまの並び(工程順。同じ番号は開始日時・ID の順)
+    SELECT array_agg(w.trans_work_plan_id ORDER BY w.sequence NULLS LAST, w.start_at NULLS LAST, w.trans_work_plan_id)
+      INTO v_cur FROM tests.trans_work_plan AS w
+     WHERE w.trans_operations_plan_id = p_operations_plan_id AND w.remove IS FALSE;
+    v_n := COALESCE(cardinality(v_cur), 0);
+    -- 渡した並びが、生産計画の作業指示と過不足なく一致していること
+    IF p_work_plan_ids IS NULL OR cardinality(p_work_plan_ids) <> v_n
+       OR (SELECT count(DISTINCT x) FROM unnest(p_work_plan_ids) AS x) <> v_n
+       OR EXISTS (SELECT 1 FROM unnest(p_work_plan_ids) AS x WHERE x IS NULL OR x <> ALL (COALESCE(v_cur, ARRAY[]::uuid[]))) THEN
+        RAISE EXCEPTION '作業指示の並びが、生産計画の作業指示と一致しません' USING ERRCODE = 'OPR02';
+    END IF;
+    -- 作業実績がある作業指示は動かせない(いまの位置のまま)
+    FOR r IN
+        SELECT w.trans_work_plan_id, w.symbol, a.ord
+          FROM unnest(p_work_plan_ids) WITH ORDINALITY AS a(id, ord)
+         INNER JOIN tests.trans_work_plan AS w ON w.trans_work_plan_id = a.id
+         WHERE EXISTS (SELECT 1 FROM tests.trans_work_record AS wr
+                        WHERE wr.trans_work_plan_id = w.trans_work_plan_id AND wr.remove IS NOT TRUE)
+    LOOP
+        IF array_position(v_cur, r.trans_work_plan_id) <> r.ord THEN
+            RAISE EXCEPTION '作業実績がある作業指示は動かせません (%)', r.symbol USING ERRCODE = 'OPR03';
+        END IF;
+    END LOOP;
+    -- 渡した並びで、工程順を 1 から振り直す(変わる行だけ。作業実績のガードに、振り直しを知らせる)
+    PERFORM set_config('tests.work_plan_reorder', 'on', true);
+    UPDATE tests.trans_work_plan AS w
+       SET sequence = a.ord::integer, update_user_id = v_st.staff_id, update_user_history_id = v_st.staff_history_id
+      FROM unnest(p_work_plan_ids) WITH ORDINALITY AS a(id, ord)
+     WHERE w.trans_work_plan_id = a.id AND w.sequence IS DISTINCT FROM a.ord::integer;
+    PERFORM set_config('tests.work_plan_reorder', 'off', true);
+    RETURN QUERY
+        SELECT * FROM tests.trans_work_plan AS w
+         WHERE w.trans_operations_plan_id = p_operations_plan_id AND w.remove IS FALSE
+         ORDER BY w.sequence, w.trans_work_plan_id;
+END
+$$ LANGUAGE plpgsql VOLATILE;
+
+COMMENT ON FUNCTION tests.work_plan_reorder(uuid, uuid[], uuid) IS '生産計画の作業指示を、渡した並びで並べ替える(工程順を 1 から振り直す)。1 回の呼び出し = 1 トランザクション。担当者は引数、省略時は JWT の staff_id。並びは、生産計画の有効な作業指示と過不足なく一致させる。作業実績がある作業指示の位置は変えられない。errcode: OPR00 担当者が無い / OPR01 生産計画が無い / OPR02 並びが一致しない / OPR03 打ち切り済み・作業実績がある作業指示を動かした。戻り値は並べ替えた作業指示(工程順)';
+
 CREATE TABLE tests.trans_complaint_work (
   trans_complaint_work_id uuid DEFAULT gen_random_uuid() NOT NULL,
   trans_complaint_id uuid NOT NULL,
@@ -28974,6 +29031,36 @@ LANGUAGE plpgsql VOLATILE;
 CREATE TRIGGER trg_01_updatetimes_trans_work_plan BEFORE INSERT OR UPDATE OR DELETE ON tests.trans_work_plan FOR EACH ROW EXECUTE FUNCTION tests.trg_01_updatetimes_trans_work_plan();
 
 CREATE TRIGGER trg_04_symbol_trans_work_plan BEFORE INSERT ON tests.trans_work_plan FOR EACH ROW EXECUTE FUNCTION tests.trg_gen_symbol_by_month();
+
+CREATE OR REPLACE FUNCTION tests.trg_00_work_plan_record_guard() RETURNS trigger AS
+$BODY$
+-- 有効な作業実績(remove でない)がある作業指示は、作業・工程順・生産計画の変更と、削除(論理削除を含む)を止める(OPR03)。
+-- 日程(開始・完了・間隔)・設備・外注・外注発注明細・備考は、MRP の再計画が更新するため止めない。
+-- 工程順の通し番号の振り直しは、work_plan_reorder(同じトランザクションの設定 tests.work_plan_reorder = on)だけが行える。
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM tests.trans_work_record AS wr
+                    WHERE wr.trans_work_plan_id = OLD.trans_work_plan_id AND wr.remove IS NOT TRUE) THEN
+        IF TG_OP = 'DELETE' THEN RETURN OLD; END IF;
+        RETURN NEW;
+    END IF;
+    IF TG_OP = 'DELETE' THEN
+        RAISE EXCEPTION '作業実績があるため、作業指示は削除できません (%)', OLD.symbol USING ERRCODE = 'OPR03';
+    END IF;
+    IF NEW.mstr_task_id IS DISTINCT FROM OLD.mstr_task_id
+       OR NEW.trans_operations_plan_id IS DISTINCT FROM OLD.trans_operations_plan_id
+       OR (NEW.sequence IS DISTINCT FROM OLD.sequence AND COALESCE(current_setting('tests.work_plan_reorder', true), '') <> 'on')
+       OR (NEW.remove IS TRUE AND OLD.remove IS NOT TRUE) THEN
+        RAISE EXCEPTION '作業実績があるため、作業指示の作業・工程順・生産計画は変更できません (%)', OLD.symbol USING ERRCODE = 'OPR03';
+    END IF;
+    RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql VOLATILE;
+
+COMMENT ON FUNCTION tests.trg_00_work_plan_record_guard() IS '@omit
+作業実績(有効なもの)がある作業指示の保護(OPR03): 作業・工程順・生産計画の変更と削除を止める。日程・設備・外注・備考は、MRP の再計画のため止めない。工程順の振り直しは work_plan_reorder だけ';
+
+CREATE TRIGGER trg_00_work_plan_record_guard BEFORE UPDATE OR DELETE ON tests.trans_work_plan FOR EACH ROW EXECUTE FUNCTION tests.trg_00_work_plan_record_guard();
 
 CREATE OR REPLACE FUNCTION tests.trg_01_updatetimes_trans_product_rez() RETURNS trigger AS
 $BODY$

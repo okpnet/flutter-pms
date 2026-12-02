@@ -41,7 +41,8 @@
 1.  作業指示の行は、ドラッグで並べ替えられる。工程順(`sequence`)を 1 から振り直し、変わった行だけ保存する(失敗したら、読み直して元に戻す)。行を押すと作業指示の編集、「作業指示を追加」でその生産計画に足す。
 1.  **閲覧のみの画面(「〜照会」)は含めない**。生産指示は編集する計画だけ(資材所要計算の結果・充足・マスタ不備などは、別の照会の画面)。
 1.  取得元: 作業指示の GraphQL 版(`_WorkPlanRepository`)は、生産計画ごとの読み込みと、登録済みの作業指示の工程順・開始・完了・備考の更新(DB の `trans_work_plan`。`updateTransWorkPlanByTransWorkPlanId`)。新規登録・削除は未対応(追加は、作業指示の編集画面)。
-1.  決定の経緯は `issue/20261201_0004.md`。
+1.  **DB の保護**: 有効な作業実績がある作業指示は、作業・工程順・生産計画の変更と削除を、DB のトリガー(`trg_00_work_plan_record_guard`。`OPR03`)が止める。日程・設備・外注・備考は、MRP の再計画のため止めない。工程順の入れ替えは DB 関数 `work_plan_reorder`(1 トランザクション。実績のある作業指示は動かせない)。画面は、読み取り専用の判定にビューの値(`v_work_plan_work_record_count` の `enable_count`)を使う(画面で数えない)。調査と決定は `doc/log/20261202_0001.md`・`20261202_0001_add_1.md`。
+1.  決定の経緯は `issue/20261201_0004.md`・`issue/20261202_0001.md`。
 
 ## 資材所要計算の結果(読み取り専用)
 資材所要計算の結果は、読み取り専用(`viewOnly`)の台帳として「生産計画」のメニューに出す: 要判断の提案(`mrppending`。ビュー `v_mrp_suggestion` の `run_open` かつ `undecided` で絞る。対象・動きは boolean の列。置き換え前は `v_mrp_pending_suggestion`)、発注予定(`mrppurchase`、`v_mrp_purchase_plan`)、マスタ不備(`mrpissue`、`v_mrp_master_issue`)、資材計画の充足状況(`mrpcoverage`、`v_resource_plan_coverage`)。資材所要計算の画面の結果の表には、提案の `symbol` の列がある。

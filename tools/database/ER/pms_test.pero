@@ -2,7 +2,7 @@
   "formatVersion": 3,
   "appVersion": "0.1.0",
   "id": 538067658,
-  "nextId": 6292,
+  "nextId": 6295,
   "properties": {
     "outputFileName": "pms_test",
     "outputFolder": "",
@@ -11587,6 +11587,56 @@
       "args": "uuid, uuid",
       "dependsOnTableIds": [
         2344
+      ],
+      "schema": "tests"
+    },
+    {
+      "id": 6292,
+      "kind": "trigger",
+      "name": "trg_00_work_plan_record_guard",
+      "external": false,
+      "call": {
+        "postgresql": "",
+        "mysql": "",
+        "sqlserver": "",
+        "sqlite": ""
+      },
+      "bodies": {
+        "postgresql": "CREATE OR REPLACE FUNCTION tests.trg_00_work_plan_record_guard() RETURNS trigger AS\r\n$BODY$\r\n-- 有効な作業実績(remove でない)がある作業指示は、作業・工程順・生産計画の変更と、削除(論理削除を含む)を止める(OPR03)。\r\n-- 日程(開始・完了・間隔)・設備・外注・外注発注明細・備考は、MRP の再計画が更新するため止めない。\r\n-- 工程順の通し番号の振り直しは、work_plan_reorder(同じトランザクションの設定 tests.work_plan_reorder = on)だけが行える。\r\nBEGIN\r\n    IF NOT EXISTS (SELECT 1 FROM tests.trans_work_record AS wr\r\n                    WHERE wr.trans_work_plan_id = OLD.trans_work_plan_id AND wr.remove IS NOT TRUE) THEN\r\n        IF TG_OP = 'DELETE' THEN RETURN OLD; END IF;\r\n        RETURN NEW;\r\n    END IF;\r\n    IF TG_OP = 'DELETE' THEN\r\n        RAISE EXCEPTION '作業実績があるため、作業指示は削除できません (%)', OLD.symbol USING ERRCODE = 'OPR03';\r\n    END IF;\r\n    IF NEW.mstr_task_id IS DISTINCT FROM OLD.mstr_task_id\r\n       OR NEW.trans_operations_plan_id IS DISTINCT FROM OLD.trans_operations_plan_id\r\n       OR (NEW.sequence IS DISTINCT FROM OLD.sequence AND COALESCE(current_setting('tests.work_plan_reorder', true), '') <> 'on')\r\n       OR (NEW.remove IS TRUE AND OLD.remove IS NOT TRUE) THEN\r\n        RAISE EXCEPTION '作業実績があるため、作業指示の作業・工程順・生産計画は変更できません (%)', OLD.symbol USING ERRCODE = 'OPR03';\r\n    END IF;\r\n    RETURN NEW;\r\nEND\r\n$BODY$\r\nLANGUAGE plpgsql VOLATILE;",
+        "mysql": "",
+        "sqlserver": "",
+        "sqlite": ""
+      },
+      "comment": "@omit\n作業実績(有効なもの)がある作業指示の保護(OPR03): 作業・工程順・生産計画の変更と削除を止める。日程・設備・外注・備考は、MRP の再計画のため止めない。工程順の振り直しは work_plan_reorder だけ",
+      "args": "",
+      "dependsOnTableIds": [
+        3124
+      ],
+      "schema": "tests"
+    },
+    {
+      "id": 6293,
+      "kind": "function",
+      "name": "work_plan_reorder",
+      "external": false,
+      "call": {
+        "postgresql": "",
+        "mysql": "",
+        "sqlserver": "",
+        "sqlite": ""
+      },
+      "bodies": {
+        "postgresql": "CREATE OR REPLACE FUNCTION tests.work_plan_reorder(\r\n    p_operations_plan_id uuid,\r\n    p_work_plan_ids uuid[],\r\n    p_staff_id uuid DEFAULT NULL\r\n) RETURNS SETOF tests.trans_work_plan AS $$\r\nDECLARE\r\n    v_st record; v_op tests.trans_operations_plan;\r\n    v_cur uuid[]; v_n integer; r record;\r\nBEGIN\r\n    SELECT * INTO v_st FROM tests.op_staff(p_staff_id);\r\n    SELECT * INTO v_op FROM tests.trans_operations_plan WHERE trans_operations_plan_id = p_operations_plan_id AND remove IS FALSE FOR UPDATE;\r\n    IF NOT FOUND THEN\r\n        RAISE EXCEPTION '生産計画が見つかりません (%)', p_operations_plan_id USING ERRCODE = 'OPR01';\r\n    END IF;\r\n    IF COALESCE(v_op.discontinue, false) THEN\r\n        RAISE EXCEPTION '打ち切り済みの生産計画の作業指示は、並べ替えできません' USING ERRCODE = 'OPR03';\r\n    END IF;\r\n    PERFORM 1 FROM tests.trans_work_plan WHERE trans_operations_plan_id = p_operations_plan_id AND remove IS FALSE FOR UPDATE;\r\n    -- いまの並び(工程順。同じ番号は開始日時・ID の順)\r\n    SELECT array_agg(w.trans_work_plan_id ORDER BY w.sequence NULLS LAST, w.start_at NULLS LAST, w.trans_work_plan_id)\r\n      INTO v_cur FROM tests.trans_work_plan AS w\r\n     WHERE w.trans_operations_plan_id = p_operations_plan_id AND w.remove IS FALSE;\r\n    v_n := COALESCE(cardinality(v_cur), 0);\r\n    -- 渡した並びが、生産計画の作業指示と過不足なく一致していること\r\n    IF p_work_plan_ids IS NULL OR cardinality(p_work_plan_ids) <> v_n\r\n       OR (SELECT count(DISTINCT x) FROM unnest(p_work_plan_ids) AS x) <> v_n\r\n       OR EXISTS (SELECT 1 FROM unnest(p_work_plan_ids) AS x WHERE x IS NULL OR x <> ALL (COALESCE(v_cur, ARRAY[]::uuid[]))) THEN\r\n        RAISE EXCEPTION '作業指示の並びが、生産計画の作業指示と一致しません' USING ERRCODE = 'OPR02';\r\n    END IF;\r\n    -- 作業実績がある作業指示は動かせない(いまの位置のまま)\r\n    FOR r IN\r\n        SELECT w.trans_work_plan_id, w.symbol, a.ord\r\n          FROM unnest(p_work_plan_ids) WITH ORDINALITY AS a(id, ord)\r\n         INNER JOIN tests.trans_work_plan AS w ON w.trans_work_plan_id = a.id\r\n         WHERE EXISTS (SELECT 1 FROM tests.trans_work_record AS wr\r\n                        WHERE wr.trans_work_plan_id = w.trans_work_plan_id AND wr.remove IS NOT TRUE)\r\n    LOOP\r\n        IF array_position(v_cur, r.trans_work_plan_id) <> r.ord THEN\r\n            RAISE EXCEPTION '作業実績がある作業指示は動かせません (%)', r.symbol USING ERRCODE = 'OPR03';\r\n        END IF;\r\n    END LOOP;\r\n    -- 渡した並びで、工程順を 1 から振り直す(変わる行だけ。作業実績のガードに、振り直しを知らせる)\r\n    PERFORM set_config('tests.work_plan_reorder', 'on', true);\r\n    UPDATE tests.trans_work_plan AS w\r\n       SET sequence = a.ord::integer, update_user_id = v_st.staff_id, update_user_history_id = v_st.staff_history_id\r\n      FROM unnest(p_work_plan_ids) WITH ORDINALITY AS a(id, ord)\r\n     WHERE w.trans_work_plan_id = a.id AND w.sequence IS DISTINCT FROM a.ord::integer;\r\n    PERFORM set_config('tests.work_plan_reorder', 'off', true);\r\n    RETURN QUERY\r\n        SELECT * FROM tests.trans_work_plan AS w\r\n         WHERE w.trans_operations_plan_id = p_operations_plan_id AND w.remove IS FALSE\r\n         ORDER BY w.sequence, w.trans_work_plan_id;\r\nEND\r\n$$ LANGUAGE plpgsql VOLATILE;",
+        "mysql": "",
+        "sqlserver": "",
+        "sqlite": ""
+      },
+      "comment": "生産計画の作業指示を、渡した並びで並べ替える(工程順を 1 から振り直す)。1 回の呼び出し = 1 トランザクション。担当者は引数、省略時は JWT の staff_id。並びは、生産計画の有効な作業指示と過不足なく一致させる。作業実績がある作業指示の位置は変えられない。errcode: OPR00 担当者が無い / OPR01 生産計画が無い / OPR02 並びが一致しない / OPR03 打ち切り済み・作業実績がある作業指示を動かした。戻り値は並べ替えた作業指示(工程順)",
+      "args": "uuid, uuid[], uuid",
+      "dependsOnTableIds": [
+        3173,
+        3154,
+        3124
       ],
       "schema": "tests"
     }
@@ -55844,6 +55894,28 @@
           "timing": "BEFORE",
           "events": [
             "INSERT"
+          ],
+          "forEach": "ROW",
+          "when": "",
+          "args": "",
+          "updateColumnIds": []
+        },
+        {
+          "id": 6294,
+          "source": "public",
+          "methodId": 6292,
+          "inlineBodies": {
+            "postgresql": "",
+            "mysql": "",
+            "sqlserver": "",
+            "sqlite": ""
+          },
+          "nameMode": "manual",
+          "name": "trg_00_work_plan_record_guard",
+          "timing": "BEFORE",
+          "events": [
+            "UPDATE",
+            "DELETE"
           ],
           "forEach": "ROW",
           "when": "",
