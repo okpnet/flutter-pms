@@ -51,6 +51,22 @@ class _Printer implements IReportPrinter {
   }
 }
 
+/// 見本の請求書に、即時印刷の設定だけを足した取得元。
+class _DirectSource implements IReportSource {
+  const _DirectSource(this.direct);
+
+  final bool direct;
+
+  @override
+  Future<List<ReportSummary>> list() => const BundledReportSource().list();
+
+  @override
+  Future<ReportBundle> load(String id) async {
+    final b = await const BundledReportSource().load(id);
+    return ReportBundle(template: b.template.copyWith(directPrint: direct), input: b.input, catalog: b.catalog);
+  }
+}
+
 class _BrokenSource implements IReportSource {
   @override
   Future<List<ReportSummary>> list() async => throw StateError('接続できない');
@@ -195,10 +211,10 @@ void main() {
       expect(printer.dialogs, hasLength(1));
     });
 
-    test('台帳の「印刷」ボタン: アプリでプリンタを指定していれば、ダイアログなしでダイレクト印刷する', () async {
+    test('台帳の「印刷」ボタン: 帳票の即時印刷が true なら、ダイアログなしでダイレクト印刷する(アプリの指定が優先)', () async {
       final printer = _Printer([_office, _zebra]);
       final vm = ReportPrintViewModel(
-        source: const BundledReportSource(),
+        source: const _DirectSource(true),
         saver: _Saver(),
         printer: printer,
         loadFonts: _fonts,
@@ -212,9 +228,29 @@ void main() {
       expect(vm.notice, ReportNotice.directPrinted);
     });
 
-    test('台帳の「印刷」ボタン: 既定のプリンタしかないときは、(意図しないプリンタへ出さず)印刷ダイアログを出す', () async {
+    test('即時印刷が true で、プリンタの指定が無ければ、既定のプリンタへ送る', () async {
+      final printer = _Printer([_zebra, _office]);
+      final vm = ReportPrintViewModel(
+        source: const _DirectSource(true),
+        saver: _Saver(),
+        printer: printer,
+        loadFonts: _fonts,
+      );
+      addTearDown(vm.dispose);
+      await vm.reload();
+      await vm.printQuick();
+      expect(printer.direct.map((e) => e.$2), ['Office LJ']);
+      expect(printer.dialogs, isEmpty);
+    });
+
+    test('即時印刷が false なら、印刷ダイアログを出す', () async {
       final printer = _Printer([_office]);
-      final vm = _vm(_Saver(), printer);
+      final vm = ReportPrintViewModel(
+        source: const _DirectSource(false),
+        saver: _Saver(),
+        printer: printer,
+        loadFonts: _fonts,
+      );
       addTearDown(vm.dispose);
       await vm.reload();
       await vm.printQuick();

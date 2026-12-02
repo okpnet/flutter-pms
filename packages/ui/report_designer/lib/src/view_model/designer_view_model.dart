@@ -520,6 +520,9 @@ class DesignerViewModel extends ViewModel {
   void setPrinterName(String name) =>
       _commit(_template.copyWith(printerName: name.trim()));
 
+  /// 共通部: 即時印刷(台帳の「印刷」ボタンで、ダイアログを出さずにダイレクト印刷する)。
+  void setDirectPrint(bool value) => _commit(_template.copyWith(directPrint: value));
+
   /// 2 ページ目以降を見ているとき、配置の編集はできない(表の続きのプレビュー)。
   bool get isContinuationPreview => previewPage > 1;
 

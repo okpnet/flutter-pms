@@ -120,6 +120,11 @@ const _texts = <String, (String, String)>{
   'section.footer': ('フッター部(全ページ)', 'Footer (every page)'),
   'page.header_height': ('ヘッダー部の高さ (mm)', 'Header height (mm)'),
   'page.footer_height': ('フッター部の高さ (mm)', 'Footer height (mm)'),
+  'page.direct_print': ('即時印刷(台帳の「印刷」でダイアログを出さない)', 'Print immediately (no dialog from the ledger Print button)'),
+  'page.direct_print_note': (
+    '決まったプリンタ(アプリの指定 > 上の指定 > 既定)へ、すぐ送ります。',
+    'Sends straight to the chosen printer (app setting > above > default).',
+  ),
   'page.printer': ('ダイレクト印刷のプリンタ(共通部)', 'Direct-print printer (common)'),
   'page.printer_note': (
     '空は指定なし。ダイレクト印刷のプリンタは、アプリの指定 > ここ > 既定のプリンタ の順で決まります。',

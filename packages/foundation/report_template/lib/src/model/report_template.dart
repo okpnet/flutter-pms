@@ -22,6 +22,7 @@ class ReportTemplate {
     this.headerHeightMm = 0,
     this.footerHeightMm = 0,
     this.printerName = '',
+    this.directPrint = false,
     this.elements = const [],
     this.labels,
     this.sampleData = const {},
@@ -36,6 +37,7 @@ class ReportTemplate {
     headerHeightMm: (json['headerHeightMm'] as num?)?.toDouble() ?? 0,
     footerHeightMm: (json['footerHeightMm'] as num?)?.toDouble() ?? 0,
     printerName: json['printer'] as String? ?? '',
+    directPrint: json['directPrint'] as bool? ?? false,
     elements: [
       for (final e in (json['elements'] as List? ?? const []))
         if (e is Map) ReportElement.fromJson(Map<String, Object?>.from(e)),
@@ -63,6 +65,10 @@ class ReportTemplate {
 
   /// ダイレクト印刷のプリンタの名前(空は指定なし = 既定のプリンタ)。アプリの指定があれば、そちらが優先する。
   final String printerName;
+
+  /// 即時印刷(true のとき、台帳の「印刷」ボタンは、プレビュー・ダイアログを出さず、決まったプリンタへすぐ送る。
+  /// プリンタは、アプリの指定 > [printerName] > 既定)。false は、印刷ダイアログを出す。
+  final bool directPrint;
   final List<ReportElement> elements;
 
   /// 固定ラベル(無いときは空の一覧として扱う)。
@@ -105,6 +111,7 @@ class ReportTemplate {
     double? headerHeightMm,
     double? footerHeightMm,
     String? printerName,
+    bool? directPrint,
     List<ReportElement>? elements,
     LabelCatalog? labels,
     Map<String, Object?>? sampleData,
@@ -115,6 +122,7 @@ class ReportTemplate {
     headerHeightMm: headerHeightMm ?? this.headerHeightMm,
     footerHeightMm: footerHeightMm ?? this.footerHeightMm,
     printerName: printerName ?? this.printerName,
+    directPrint: directPrint ?? this.directPrint,
     elements: elements ?? this.elements,
     labels: labels ?? this.labels,
     sampleData: sampleData ?? this.sampleData,
@@ -145,6 +153,7 @@ class ReportTemplate {
     'headerHeightMm': headerHeightMm,
     'footerHeightMm': footerHeightMm,
     'printer': printerName,
+    'directPrint': directPrint,
     'elements': [for (final e in elements) e.toJson()],
     'labels': labelCatalog.toJson(),
     'sampleData': sampleData,

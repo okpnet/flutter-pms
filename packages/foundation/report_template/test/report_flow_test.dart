@@ -28,6 +28,7 @@ Stream<String> _chunks(Iterable<String> lines, {int size = 37}) async* {
 }
 
 void main() {
+  directPrintJsonTest();
   final t = sampleInvoiceTemplate();
   final table = t.dataTable!;
 
@@ -211,5 +212,13 @@ void main() {
       expect(_pages(result.bytes), result.pageCount);
       expect(String.fromCharCodes(result.bytes.take(5)), '%PDF-');
     }, timeout: const Timeout(Duration(minutes: 3)));
+  });
+}
+
+void directPrintJsonTest() {
+  test('即時印刷(directPrint)は JSON で往復し、無いときは false', () {
+    final t = sampleInvoiceTemplate().copyWith(directPrint: true);
+    expect(ReportTemplate.fromJson(t.toJson()).directPrint, isTrue);
+    expect(ReportTemplate.fromJson(const {}).directPrint, isFalse);
   });
 }

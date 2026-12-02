@@ -123,6 +123,15 @@ class PagePanel extends ScreenView<DesignerViewModel> {
           padding: EdgeInsets.only(top: d.gapS),
           child: Text(context.label('page.printer_note'), style: d.caption),
         ),
+        CheckboxListTile(
+          key: const ValueKey('page-direct-print'),
+          contentPadding: EdgeInsets.zero,
+          controlAffinity: ListTileControlAffinity.leading,
+          title: Text(context.label('page.direct_print')),
+          subtitle: Text(context.label('page.direct_print_note'), style: d.caption),
+          value: vm.template.directPrint,
+          onChanged: (v) => vm.setDirectPrint(v ?? false),
+        ),
       ],
     );
   }
