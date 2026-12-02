@@ -68,6 +68,12 @@ graph TD;
 1.  数量の上限は取得元の値(`SupplyTarget.remaining` = 未受入、`held` = 仮止め中)。受け入れは未受入まで、合格・不合格は仮止め中まで。画面で計算しない。
 1.  メモリ上の取得元は動く。GraphQL 版(`GraphqlScanGateway`)は、支給の照会・登録が未対応(`registerSupply` は `UnsupportedError`、`SP` は未登録の通知になる)。対応は、支給の取得元(`VSupplyDetailBalance`)と登録の関数(`supply_register`)の通信確認のあと。
 
+## 作業指示の変更の警告(変更で無くなった工程)
+作業指示書を印刷したあとに作業指示が差し替わると、印刷した工程のバーコード(`WR` + 作業指示の symbol)は、論理削除された行を指す。読み込んで見つからないとき、取得元の `findReplacedWork`(論理削除された作業指示を symbol で引く)で調べ、見つかれば、通知 `NoticeKind.workReplaced` で警告する(間違ったバーコード = `unknown` とは別)。
+1.  生産計画が生きている → 「この工程は、作業指示の変更で無くなりました。作業指示書が変更されています」と、**いまの工程の一覧**(工程順)を出す。生産計画も論理削除(MRP が取り消した生産) → 「この工程の生産は、取り消されました」。
+1.  コードは `WR`(作業実績)のときだけ調べる。メモリ上の取得元は、論理削除された作業指示を持たない(null)。GraphQL 版は `ScanClient.findReplacedWork`(モデル `ScanReplacedWorkPlanPage`)。
+1.  工程順の入れ替えだけでは、symbol が変わらないので、この警告は出ない(作業指示書の版 `trans_operations_plan.revision` の印字・比較は、未実施。`issue/202612.md`)。
+
 ## 実績登録の画面へのリンク
 作業指示を読み込むと、概要の下に「実績登録の画面を開く」(キー `openWorkRegister`)を出す。押すと、その生産計画を先頭にして実績登録(`work_record` の `WorkRegisterDestination(planId:)`。契約 `work_record_api.dart` だけに依存)を CommandBus で開く。生産計画の id は作業指示の対象(`WorkOrderTarget.operationsPlanId`)が持つ(GraphQL 版は `ScanFound.operationsPlanId`)。分からないときと、実績登録の画面を持たないアプリ(`entry_app` が `openWorkRegisterLinkProvider` を false に上書き)では出さない。
 

@@ -260,6 +260,9 @@ query WorkPlanPageRead(
 
       work_record_count: vWorkPlanWorkRecordCountByTransWorkPlanId {
         transWorkPlanId
+        allCount
+        enableCount
+        disableCount
       }
 
       product_rez_count: vWorkPlanProductRezCountByTransWorkPlanId {

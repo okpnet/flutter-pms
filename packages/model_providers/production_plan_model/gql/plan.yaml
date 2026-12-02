@@ -73,6 +73,8 @@ OperationsPlanPage: &OperationsPlanPage
     - deadline
     - stop
     - discontinue
+    # 作業指示書の版(作業指示の差し替え・入れ替えのたびに上がる)
+    - revision
     - symbol
     - remarks
     # 子のレコード数(要件0056。DBのビュー 1本)
@@ -148,7 +150,9 @@ WorkPlanPage: &WorkPlanPage
       as: work_record_count
       using: trans_work_plan_id
       from: v_work_plan_work_record_count
-      pick:
+      # 有効な作業実績の件数(enable_count)が 1 件以上の作業指示は、変更できない(読み取り専用)
+      columns:
+        - trans_work_plan_id
         - all_count
         - enable_count
         - disable_count
@@ -323,6 +327,35 @@ OperationsPlanDiscontinuePageCall:
     - trans_container_id
     - symbol
 
+
+# 作業指示の並べ替え(DB 関数 work_plan_reorder)。生産計画の作業指示を、渡した並びで並べ、工程順を 1 から振り直す(1 トランザクション)。
+# 引数: pOperationsPlanId(生産計画)・pWorkPlanIds(作業指示の ID の並び。過不足なく)・pStaffId(省略時は JWT の staff_id)。
+# 作業実績がある作業指示は、いまの位置から動かせない。並びが変わったとき、生産計画の版(revision)を 1 つ上げる。
+# errcode: OPR01 生産計画が無い / OPR02 並びが一致しない / OPR03 打ち切り済み・作業実績がある作業指示を動かした。戻り値は並べ替えた作業指示(工程順)。
+WorkPlanReorderPageCall:
+  kind: function
+  mutation: workPlanReorder
+  returns: transWorkPlans
+  columns:
+    - trans_work_plan_id
+    - trans_operations_plan_id
+    - mstr_task_id
+    - sequence
+    - symbol
+
+# 作業指示の差し替え(DB 関数 work_plan_replace)。新しい行(新しい symbol)を変更前と同じ工程順の位置に足し、変更前の行を論理削除する。版を 1 つ上げる。
+# 引数: pWorkPlanId・pTaskId・pEquipmentAvailableId / pOutsourceAvailableId(どちらか一方)・pIntervalPlan・pRemarks・pStaffId。
+# errcode: OPR01 作業指示・作業が無い / OPR02 設備と外注先の両方 / OPR03 作業実績がある・外注発注済み・打ち切り済み。戻り値は新しい作業指示。
+WorkPlanReplacePageCall:
+  kind: function
+  mutation: workPlanReplace
+  returns: transWorkPlan
+  columns:
+    - trans_work_plan_id
+    - trans_operations_plan_id
+    - mstr_task_id
+    - sequence
+    - symbol
 
 # ---- 登録(kind: create)。生産計画の取得元(GraphQL 版)の「新規」で使う ----
 

@@ -759,6 +759,8 @@ type Mutation {
   mrpSetDecision(input: MrpSetDecisionInput!): MrpSetDecisionPayload
   operationsPlanDiscontinue(input: OperationsPlanDiscontinueInput!): OperationsPlanDiscontinuePayload
   operationsPlanSetStop(input: OperationsPlanSetStopInput!): OperationsPlanSetStopPayload
+  workPlanReorder(input: WorkPlanReorderInput!): WorkPlanReorderPayload
+  workPlanReplace(input: WorkPlanReplaceInput!): WorkPlanReplacePayload
 }
 
 type OperationsPlanDiscontinuePayload {
@@ -944,6 +946,7 @@ type TransOperationsPlan {
   quantity: BigFloat
   stop: Boolean
   discontinue: Boolean
+  revision: Int
   symbol: String
   remarks: String
   updateAt: Datetime
@@ -1329,6 +1332,17 @@ type VWorkPlanProductRezCount {
 
 type VWorkPlanWorkRecordCount {
   transWorkPlanId: UUID
+  allCount: BigInt
+  enableCount: BigInt
+  disableCount: BigInt
+}
+
+type WorkPlanReorderPayload {
+  transWorkPlans: [TransWorkPlan]
+}
+
+type WorkPlanReplacePayload {
+  transWorkPlan: TransWorkPlan
 }
 
 input BigFloatFilter {
@@ -3216,4 +3230,20 @@ input VWorkPlanWorkRecordCountFilter {
   and: [VWorkPlanWorkRecordCountFilter!]
   or: [VWorkPlanWorkRecordCountFilter!]
   not: VWorkPlanWorkRecordCountFilter
+}
+
+input WorkPlanReorderInput {
+  pOperationsPlanId: UUID
+  pWorkPlanIds: [UUID]
+  pStaffId: UUID
+}
+
+input WorkPlanReplaceInput {
+  pWorkPlanId: UUID
+  pTaskId: UUID
+  pEquipmentAvailableId: UUID
+  pOutsourceAvailableId: UUID
+  pIntervalPlan: IntervalInput
+  pRemarks: String
+  pStaffId: UUID
 }

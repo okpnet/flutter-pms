@@ -146,6 +146,10 @@ class InMemoryScanGateway implements IScanGateway {
     'ST-SATO': OperatorTarget(symbol: 'ST-SATO', name: '佐藤 花子'),
   };
 
+  /// サンプルは、論理削除された作業指示を持たない。
+  @override
+  Future<ReplacedWork?> findReplacedWork(String symbol) async => null;
+
   @override
   Future<OperatorTarget?> findOperator(String symbol) async =>
       _operators[symbol.trim().toUpperCase()];

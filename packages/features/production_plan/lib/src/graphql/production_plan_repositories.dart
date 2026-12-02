@@ -5,6 +5,7 @@ import 'package:pms_graphql/pms_graphql.dart' show AuditUser, AuditUserSource;
 import 'package:production_plan_model/production_plan_model.dart';
 
 import '../entities/production_plan_definitions.dart';
+import '../production_order/work_plan_ordering.dart';
 
 /// 生産計画の実体の取得元(GraphQL 版)。アプリが [GraphQLClient] を渡して組み立て、
 /// `entityRepositoryOverridesProvider` に渡すと、サンプル(メモリ上)の代わりに使われる。
@@ -410,6 +411,8 @@ class _OperationsPlanRepository extends _ReadOnlyRepository {
       'remarks': _ReadOnlyRepository.text(n.remarks),
       'stop': _ReadOnlyRepository.flag(n.stop),
       'discontinue': _ReadOnlyRepository.flag(n.discontinue),
+      // 作業指示書の版(作業指示の差し替え・入れ替えのたびに上がる)
+      'revision': _ReadOnlyRepository.text(n.revision),
     },
   );
 
@@ -539,7 +542,7 @@ class _OperationsPlanRepository extends _ReadOnlyRepository {
 
 /// 作業指示(生産計画の下の作業・工程順)。生産指示の画面で、親の生産計画ごとに読み、工程順(`sequence`)をドラッグで変える。
 /// 登録済みの作業指示の工程順・開始・完了・備考を保存できる(新規の登録・削除は、ここでは行わない)。
-class _WorkPlanRepository extends _ReadOnlyRepository {
+class _WorkPlanRepository extends _ReadOnlyRepository implements IWorkPlanOrdering {
   _WorkPlanRepository(
     super.definition,
     super.client,
@@ -557,6 +560,8 @@ class _WorkPlanRepository extends _ReadOnlyRepository {
           'start_at': _ReadOnlyRepository.date(n.startAt),
           'completion_at': _ReadOnlyRepository.date(n.completionAt),
           'remarks': _ReadOnlyRepository.text(n.remarks),
+          // 有効な作業実績の件数(DB のビュー)。1 件以上は変更できない
+          workPlanRecordCountKey: _ReadOnlyRepository.text(n.work_record_count?.enableCount),
         },
       );
 
@@ -599,7 +604,7 @@ class _WorkPlanRepository extends _ReadOnlyRepository {
     final result = await client.query(
       QueryOptions(
         document: gql(
-          'query(\$id: UUID!) { transWorkPlanByTransWorkPlanId(transWorkPlanId: \$id) { transWorkPlanId transOperationsPlanId mstrTaskId sequence startAt completionAt remarks } }',
+          'query(\$id: UUID!) { transWorkPlanByTransWorkPlanId(transWorkPlanId: \$id) { transWorkPlanId transOperationsPlanId mstrTaskId sequence startAt completionAt remarks vWorkPlanWorkRecordCountByTransWorkPlanId { enableCount } } }',
         ),
         variables: {'id': id},
         fetchPolicy: FetchPolicy.noCache,
@@ -618,6 +623,7 @@ class _WorkPlanRepository extends _ReadOnlyRepository {
         'start_at': _ReadOnlyRepository.date(n['startAt']),
         'completion_at': _ReadOnlyRepository.date(n['completionAt']),
         'remarks': _ReadOnlyRepository.text(n['remarks']),
+        workPlanRecordCountKey: _ReadOnlyRepository.text((n['vWorkPlanWorkRecordCountByTransWorkPlanId'] as Map?)?['enableCount']),
       },
     );
   }
@@ -655,5 +661,54 @@ class _WorkPlanRepository extends _ReadOnlyRepository {
     final e = result.exception;
     if (e != null) throw e;
     return (await findById(record.id)) ?? record;
+  }
+
+  /// DB の関数のエラーを、画面が文字にする種類にする(errcode で判定する。OPR01 対象 / OPR02 並び・引数 / OPR03 今の状態では不可)。
+  WorkPlanOrderException _orderError(OperationException e) {
+    for (final g in e.graphqlErrors) {
+      final code = (g.extensions?['exception'] as Map?)?['errcode'];
+      if (code == 'OPR01') return const WorkPlanOrderException(WorkPlanOrderError.notFound);
+      if (code == 'OPR02') return const WorkPlanOrderException(WorkPlanOrderError.invalid);
+      if (code == 'OPR03') return const WorkPlanOrderException(WorkPlanOrderError.notAllowed);
+    }
+    return const WorkPlanOrderException(WorkPlanOrderError.failed);
+  }
+
+  /// 並べ替え(DB の関数 `work_plan_reorder`。1 トランザクション。作業実績がある作業指示は動かせない)。
+  @override
+  Future<void> reorder(String operationsPlanId, List<String> workPlanIds) async {
+    final au = await updater();
+    final result = await client.mutate$WorkPlanReorderPageCall(
+      Options$Mutation$WorkPlanReorderPageCall(
+        variables: Variables$Mutation$WorkPlanReorderPageCall(
+          pOperationsPlanId: operationsPlanId,
+          pWorkPlanIds: workPlanIds,
+          pStaffId: au?.staffId,
+        ),
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw _orderError(e);
+  }
+
+  /// 差し替え(DB の関数 `work_plan_replace`。新しい行を同じ工程順の位置に足し、変更前の行を論理削除する)。
+  @override
+  Future<EntityRecord> replace(String workPlanId, {required String taskId, String? remarks}) async {
+    final au = await updater();
+    final result = await client.mutate$WorkPlanReplacePageCall(
+      Options$Mutation$WorkPlanReplacePageCall(
+        variables: Variables$Mutation$WorkPlanReplacePageCall(
+          pWorkPlanId: workPlanId,
+          pTaskId: taskId,
+          pRemarks: remarks,
+          pStaffId: au?.staffId,
+        ),
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw _orderError(e);
+    final id = result.parsedData?.workPlanReplace?.transWorkPlan?.transWorkPlanId;
+    if (id == null) throw const WorkPlanOrderException(WorkPlanOrderError.failed);
+    return (await findById(id)) ?? EntityRecord(id: id, values: const {});
   }
 }

@@ -3,6 +3,7 @@ import 'package:entity_screens/entity_screens.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:graphql/client.dart';
 import 'package:production_plan/production_plan.dart';
+import 'package:production_plan/src/production_order/work_plan_ordering.dart';
 
 /// 生産計画の取得元(GraphQL 版。読み取り専用)の通信テスト(検証用サーバー。読み取りだけ)。
 /// 一般ユーザーの資格情報を渡して実行する(packages/infra/data_test_harness/CLAUDE.md)。
@@ -45,40 +46,61 @@ void main() {
       expect(again?.values, plans.first.values);
     });
 
-    serverTest('作業指示: 生産計画ごとに工程順で読め、工程順を保存して戻せる(生産指示の並べ替え)', (server) async {
+    serverTest('作業指示: 生産計画ごとに工程順で読め、実績の件数を持ち、DB の関数で並べ替えて戻せる(生産指示)', (server) async {
       final repos = productionPlanRepositories(server.provider.client);
       final resource = repos.firstWhere((r) => r.definition.key == 'resplan');
       final ops = repos.firstWhere((r) => r.definition.key == 'opsplan');
       final work = repos.firstWhere((r) => r.definition.key == 'workplan');
+      expect(work, isA<IWorkPlanOrdering>());
+      final ordering = work as IWorkPlanOrdering;
+      String? opsId;
       List<EntityRecord> works = const [];
       for (final p in await resource.find(take: 50)) {
         for (final o in await ops.findByParent(p.id)) {
           works = await work.findByParent(o.id);
-          if (works.length >= 2) break;
+          if (works.length >= 2) {
+            opsId = o.id;
+            break;
+          }
         }
-        if (works.length >= 2) break;
+        if (opsId != null) break;
       }
-      expect(works.length, greaterThanOrEqualTo(2), reason: '作業指示を 2 件以上持つ生産計画が無い');
+      expect(opsId, isNotNull, reason: '作業指示を 2 件以上持つ生産計画が無い');
       final first = works.first;
       expect(first.parentId, isNotNull);
-      for (final key in ['mstr_task_id', 'sequence', 'start_at', 'completion_at']) {
+      for (final key in ['mstr_task_id', 'sequence', 'start_at', 'completion_at', workPlanRecordCountKey]) {
         expect(first.values.containsKey(key), isTrue, reason: key);
       }
-      // 工程順を入れ替えて保存し、読み直して確かめ、元に戻す
-      final a = works[0];
-      final b = works[1];
-      final seqA = a.valueOf('sequence');
-      final seqB = b.valueOf('sequence');
-      try {
-        await work.save(a.copyWith(values: {...a.values, 'sequence': seqB}));
-        await work.save(b.copyWith(values: {...b.values, 'sequence': seqA}));
-        expect((await work.findById(a.id))!.valueOf('sequence'), seqB);
-        expect((await work.findById(b.id))!.valueOf('sequence'), seqA);
-      } finally {
-        await work.save(a.copyWith(values: {...a.values, 'sequence': seqA}));
-        await work.save(b.copyWith(values: {...b.values, 'sequence': seqB}));
+      // 生産計画の版(作業指示書の版)
+      expect((await ops.findById(opsId!))!.values.containsKey('revision'), isTrue);
+      works.sort((a, b) => (int.tryParse(a.valueOf('sequence')) ?? 0).compareTo(int.tryParse(b.valueOf('sequence')) ?? 0));
+      final ids = [for (final w in works) w.id];
+      final locked = [for (final w in works) if (workPlanIsLocked(w)) w.id];
+      if (locked.isEmpty) {
+        // 実績の無い作業指示どうしを入れ替える(1 回の関数)。版が 1 つ上がる。元に戻す
+        final before = int.tryParse((await ops.findById(opsId))!.valueOf('revision')) ?? 1;
+        final swapped = [ids[1], ids[0], ...ids.skip(2)];
+        try {
+          await ordering.reorder(opsId, swapped);
+          final after = await work.findByParent(opsId);
+          expect(after.firstWhere((w) => w.id == ids[0]).valueOf('sequence'), '2');
+          expect(int.tryParse((await ops.findById(opsId))!.valueOf('revision')) ?? 1, before + 1);
+        } finally {
+          await ordering.reorder(opsId, ids);
+        }
+      } else {
+        // 実績のある作業指示を動かす並べ替えは、DB が止める(OPR03)
+        final moved = [for (final id in ids.reversed) id];
+        await expectLater(
+          ordering.reorder(opsId, moved),
+          throwsA(isA<WorkPlanOrderException>().having((e) => e.error, 'error', WorkPlanOrderError.notAllowed)),
+        );
       }
-      expect((await work.findById(a.id))!.valueOf('sequence'), seqA);
+      // 一致しない並びは OPR02
+      await expectLater(
+        ordering.reorder(opsId, [ids.first]),
+        throwsA(isA<WorkPlanOrderException>().having((e) => e.error, 'error', WorkPlanOrderError.invalid)),
+      );
     });
 
     test('定義: 資材計画・生産計画は書き込める。停止・打ち切りは読み取り専用', () async {

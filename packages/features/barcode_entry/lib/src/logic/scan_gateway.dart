@@ -8,6 +8,10 @@ abstract interface class IScanGateway {
   /// symbol(設備はコード)から対象を引く。登録がなければ null。
   Future<ScanTarget?> find(String symbol);
 
+  /// 変更・取消で無くなった作業指示(論理削除された作業指示)を symbol で引く。無い・取得元が未対応なら null。
+  /// 作業指示書を印刷したあとに作業指示が差し替わったときに、読み込んだ工程が「無くなった」ことを警告するために使う。
+  Future<ReplacedWork?> findReplacedWork(String symbol);
+
   /// 担当者の symbol から担当者を引く。登録がない・取得元が未対応なら null。
   Future<OperatorTarget?> findOperator(String symbol);
 

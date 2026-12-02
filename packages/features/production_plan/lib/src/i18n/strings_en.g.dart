@@ -88,7 +88,20 @@ class _ProductionPlanStrings$productionOrder$en extends ProductionPlanStrings$pr
 	@override String get noWorks => 'No work orders.';
 	@override String get empty => 'This production item has no production plans.';
 	@override String get loadFailed => 'Could not load production plans and work orders.';
-	@override String get actionFailed => 'Could not save the process order. The list was reloaded.';
+	@override String get actionFailed => 'Could not change it. The list was reloaded.';
+	@override String get locked => 'Read-only: work records exist';
+	@override String get close => 'Close';
+	@override String revision({required Object n}) => 'Work order sheet rev. ${n}';
+	@override String get invalid => 'The work orders do not match the current ones (they may have been changed elsewhere). The list was reloaded.';
+	@override String get notAllowed => 'Cannot change: work records exist, it is already outsourced, or the plan was discontinued.';
+	@override String get notFound => 'The work order was not found. The list was reloaded.';
+	@override String get replace => 'Replace the task';
+	@override String get replaceTitle => 'Replace work order';
+	@override String get replaceNote => 'Replaces it with a new work order (new symbol). The old one is kept and the work order sheet revision goes up.';
+	@override String get replaceApply => 'Replace';
+	@override String get task => 'Task';
+	@override String get remarks => 'Remarks';
+	@override String get cancel => 'Cancel';
 }
 
 // Path: mrp.redo
@@ -411,7 +424,20 @@ extension on ProductionPlanStringsEn {
 			'productionOrder.noWorks' => 'No work orders.',
 			'productionOrder.empty' => 'This production item has no production plans.',
 			'productionOrder.loadFailed' => 'Could not load production plans and work orders.',
-			'productionOrder.actionFailed' => 'Could not save the process order. The list was reloaded.',
+			'productionOrder.actionFailed' => 'Could not change it. The list was reloaded.',
+			'productionOrder.locked' => 'Read-only: work records exist',
+			'productionOrder.close' => 'Close',
+			'productionOrder.revision' => ({required Object n}) => 'Work order sheet rev. ${n}',
+			'productionOrder.invalid' => 'The work orders do not match the current ones (they may have been changed elsewhere). The list was reloaded.',
+			'productionOrder.notAllowed' => 'Cannot change: work records exist, it is already outsourced, or the plan was discontinued.',
+			'productionOrder.notFound' => 'The work order was not found. The list was reloaded.',
+			'productionOrder.replace' => 'Replace the task',
+			'productionOrder.replaceTitle' => 'Replace work order',
+			'productionOrder.replaceNote' => 'Replaces it with a new work order (new symbol). The old one is kept and the work order sheet revision goes up.',
+			'productionOrder.replaceApply' => 'Replace',
+			'productionOrder.task' => 'Task',
+			'productionOrder.remarks' => 'Remarks',
+			'productionOrder.cancel' => 'Cancel',
 			_ => null,
 		};
 	}

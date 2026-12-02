@@ -28,6 +28,20 @@ class ScanClientException implements Exception {
 /// symbol で引いた対象の種類。
 enum ScanFoundKind { workPlan, container, purchaseDetail, item, equipment }
 
+/// 変更・取消で無くなった作業指示(論理削除された作業指示)の照会結果。
+class ScanReplaced {
+  const ScanReplaced({required this.symbol, required this.taskName, required this.planCancelled, required this.currentTasks});
+
+  final String symbol;
+  final String taskName;
+
+  /// 生産計画ごと取り消された(生産計画も論理削除)。false は、作業指示の変更(差し替え・削除)で無くなった。
+  final bool planCancelled;
+
+  /// いまの作業指示の作業名(工程順)。生産計画が取り消されたときは空。
+  final List<String> currentTasks;
+}
+
 /// symbol で引いた対象(平らな型)。使わない項目は null。
 class ScanFound {
   const ScanFound({
@@ -231,6 +245,37 @@ class ScanClient {
       itemId: resource?['itemId'] as String?,
       takenQuantity: open?.taken,
       openWorkRecordId: open?.id,
+    );
+  }
+
+  /// 論理削除された作業指示を symbol で引く(変更・取消で無くなった工程の警告用)。無ければ null。
+  /// 生産計画が生きているときは、その生産計画のいまの作業指示(工程順)も返す。
+  Future<ScanReplaced?> findReplacedWork(String symbol) async {
+    final rows = await _nodes(scan.documentNodeQueryScanReplacedWorkPlanPageRead, 'allTransWorkPlans', {
+      'languageCodeId': languageCodeId,
+      ..._eq(symbol),
+    });
+    if (rows.isEmpty) return null;
+    final r = rows.first;
+    final plan = r['operationsPlan'] as Map?;
+    final cancelled = plan?['remove'] == true;
+    var current = <String>[];
+    final planId = (plan?['transOperationsPlanId'] ?? r['transOperationsPlanId']) as String?;
+    if (!cancelled && planId != null) {
+      final works = await _nodes(scan.documentNodeQueryScanWorkPlanPageRead, 'allTransWorkPlans', {
+        'languageCodeId': languageCodeId,
+        'filter': {
+          'transOperationsPlanId': {'equalTo': planId},
+        },
+      });
+      works.sort((a, b) => _int(a['sequence']).compareTo(_int(b['sequence'])));
+      current = [for (final w in works) _label((w['task'] as Map?)?['labels'])];
+    }
+    return ScanReplaced(
+      symbol: r['symbol'] as String? ?? symbol,
+      taskName: _label((r['task'] as Map?)?['labels']),
+      planCancelled: cancelled,
+      currentTasks: current,
     );
   }
 

@@ -70,6 +70,51 @@ ScanWorkPlanPage:
             - item_id
             - item_history_id
 
+# 論理削除された作業指示(作業指示の差し替え・削除で無くなった工程、または生産計画ごと取り消された工程)を symbol で引く。
+# 作業指示書を印刷したあとに変更があったことを、実績の登録のときに警告するための照会(登録はしない)。
+# 生産計画の論理削除(remove)で、「変更で無くなった」か「生産ごと取り消された」かを区別する。
+ScanReplacedWorkPlanPage:
+  lightRead: true
+  kind: read
+  from: trans_work_plan
+  filter: true
+  requiredWhere:
+    - languageCode
+  defaultWhere:
+    - column: remove
+      operator: =
+      value: true
+  columns:
+    - trans_work_plan_id
+    - symbol
+    - sequence
+    - mstr_task_id
+    - name: task
+      as: task
+      arrayType: toFirstOne
+      using: mstr_task_id
+      kind: read
+      from: mstr_task
+      columns:
+        - mstr_task_id
+        - name: labels
+          as: labels
+          arrayType: toFirstOne
+          using: names
+          pick:
+            - name
+          <<: *AppellationLabelsReadFields
+    - trans_operations_plan_id
+    - name: operations_plan
+      as: operations_plan
+      arrayType: toFirstOne
+      using: trans_operations_plan_id
+      kind: read
+      from: trans_operations_plan
+      columns:
+        - trans_operations_plan_id
+        - remove
+
 # 作業指示ごとの作業実績(完了数量・開始の判定)
 ScanWorkRecordPage:
   # 子のレコード数(v_*_count)を読まない軽い読み込み(symbol の照会用。要件0056の対象外)

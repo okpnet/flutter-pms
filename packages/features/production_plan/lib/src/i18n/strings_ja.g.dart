@@ -126,8 +126,47 @@ class ProductionPlanStrings$productionOrder$ja {
 	/// ja: '生産計画・作業指示を読み込めませんでした。'
 	String get loadFailed => '生産計画・作業指示を読み込めませんでした。';
 
-	/// ja: '工程順を保存できませんでした。表示を読み直しました。'
-	String get actionFailed => '工程順を保存できませんでした。表示を読み直しました。';
+	/// ja: '変更できませんでした。表示を読み直しました。'
+	String get actionFailed => '変更できませんでした。表示を読み直しました。';
+
+	/// ja: '作業実績があるため変更できません'
+	String get locked => '作業実績があるため変更できません';
+
+	/// ja: '閉じる'
+	String get close => '閉じる';
+
+	/// ja: '作業指示書 第${n}版'
+	String revision({required Object n}) => '作業指示書 第${n}版';
+
+	/// ja: '作業指示の並びが、いまの作業指示と一致しません(別の画面で変更された可能性があります)。表示を読み直しました。'
+	String get invalid => '作業指示の並びが、いまの作業指示と一致しません(別の画面で変更された可能性があります)。表示を読み直しました。';
+
+	/// ja: '変更できません。作業実績がある・外注発注済み・打ち切り済みのいずれかです。'
+	String get notAllowed => '変更できません。作業実績がある・外注発注済み・打ち切り済みのいずれかです。';
+
+	/// ja: '対象の作業指示が見つかりません。表示を読み直しました。'
+	String get notFound => '対象の作業指示が見つかりません。表示を読み直しました。';
+
+	/// ja: '作業を差し替え'
+	String get replace => '作業を差し替え';
+
+	/// ja: '作業指示の差し替え'
+	String get replaceTitle => '作業指示の差し替え';
+
+	/// ja: '新しい作業指示(新しい symbol)に差し替えます。変更前の作業指示は残り、作業指示書の版が上がります。'
+	String get replaceNote => '新しい作業指示(新しい symbol)に差し替えます。変更前の作業指示は残り、作業指示書の版が上がります。';
+
+	/// ja: '差し替える'
+	String get replaceApply => '差し替える';
+
+	/// ja: '作業'
+	String get task => '作業';
+
+	/// ja: '備考'
+	String get remarks => '備考';
+
+	/// ja: 'キャンセル'
+	String get cancel => 'キャンセル';
 }
 
 // Path: menu
@@ -1113,7 +1152,20 @@ extension on ProductionPlanStrings {
 			'productionOrder.noWorks' => '作業指示はありません。',
 			'productionOrder.empty' => 'この生産品目の生産計画はありません。',
 			'productionOrder.loadFailed' => '生産計画・作業指示を読み込めませんでした。',
-			'productionOrder.actionFailed' => '工程順を保存できませんでした。表示を読み直しました。',
+			'productionOrder.actionFailed' => '変更できませんでした。表示を読み直しました。',
+			'productionOrder.locked' => '作業実績があるため変更できません',
+			'productionOrder.close' => '閉じる',
+			'productionOrder.revision' => ({required Object n}) => '作業指示書 第${n}版',
+			'productionOrder.invalid' => '作業指示の並びが、いまの作業指示と一致しません(別の画面で変更された可能性があります)。表示を読み直しました。',
+			'productionOrder.notAllowed' => '変更できません。作業実績がある・外注発注済み・打ち切り済みのいずれかです。',
+			'productionOrder.notFound' => '対象の作業指示が見つかりません。表示を読み直しました。',
+			'productionOrder.replace' => '作業を差し替え',
+			'productionOrder.replaceTitle' => '作業指示の差し替え',
+			'productionOrder.replaceNote' => '新しい作業指示(新しい symbol)に差し替えます。変更前の作業指示は残り、作業指示書の版が上がります。',
+			'productionOrder.replaceApply' => '差し替える',
+			'productionOrder.task' => '作業',
+			'productionOrder.remarks' => '備考',
+			'productionOrder.cancel' => 'キャンセル',
 			'menu.group' => '生産計画',
 			'entity.resplan.title' => '生産指示',
 			'entity.resplan.fields.f_trans_order_detail_id' => '受注明細',

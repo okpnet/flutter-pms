@@ -52,6 +52,14 @@ class GraphqlScanGateway implements IScanGateway {
     return found;
   }
 
+  /// 論理削除された作業指示(作業指示の変更・生産の取消で無くなった工程)。
+  @override
+  Future<ReplacedWork?> findReplacedWork(String symbol) async {
+    final r = await client.findReplacedWork(symbol.trim());
+    if (r == null) return null;
+    return ReplacedWork(symbol: r.symbol, taskName: r.taskName, planCancelled: r.planCancelled, currentTasks: r.currentTasks);
+  }
+
   /// 担当者(`info_staff` の symbol)を引く。無ければ null。
   @override
   Future<OperatorTarget?> findOperator(String symbol) async {

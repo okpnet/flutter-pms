@@ -26,6 +26,25 @@ Future<ScanClient> _client(TestServer server) async {
 }
 
 void main() {
+  serverTest('論理削除された作業指示(変更・取消で無くなった工程)を symbol で引ける。無い symbol は null', (server) async {
+    final client = await _client(server);
+    final gateway = GraphqlScanGateway(client: client);
+    expect(await gateway.findReplacedWork('NO-SUCH-SYMBOL'), isNull);
+    final removed = await client.client.query(
+      QueryOptions(
+        document: gql('query { allTransWorkPlans(first: 1, filter: {remove: {equalTo: true}}) { nodes { symbol } } }'),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final nodes = (removed.data?['allTransWorkPlans'] as Map?)?['nodes'] as List? ?? const [];
+    if (nodes.isNotEmpty) {
+      final symbol = (nodes.first as Map)['symbol'] as String;
+      final r = await gateway.findReplacedWork(symbol);
+      expect(r, isNotNull);
+      expect(r!.symbol, symbol);
+    }
+  });
+
   serverTest('担当者を symbol で引ける(ST のコードあり・なし)', (server) async {
     final client = await _client(server);
     final gateway = GraphqlScanGateway(client: client);

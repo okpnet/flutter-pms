@@ -1,0 +1,26 @@
+# work_plan_reorder_page画面 - Call(DBの関数の呼び出し)
+#
+# 画面仕様: gql/*.yaml #WorkPlanReorderPageCall
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+mutation WorkPlanReorderPageCall(
+  $pOperationsPlanId: UUID
+  $pWorkPlanIds: [UUID]
+  $pStaffId: UUID
+) {
+  workPlanReorder(
+    input: {
+      pOperationsPlanId: $pOperationsPlanId
+      pWorkPlanIds: $pWorkPlanIds
+      pStaffId: $pStaffId
+    }
+  ) {
+    transWorkPlans {
+      transWorkPlanId
+      transOperationsPlanId
+      mstrTaskId
+      sequence
+      symbol
+    }
+  }
+}

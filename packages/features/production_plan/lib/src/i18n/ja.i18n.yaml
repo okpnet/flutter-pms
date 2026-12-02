@@ -127,7 +127,20 @@ productionOrder:
   noWorks: 作業指示はありません。
   empty: この生産品目の生産計画はありません。
   loadFailed: 生産計画・作業指示を読み込めませんでした。
-  actionFailed: 工程順を保存できませんでした。表示を読み直しました。
+  actionFailed: 変更できませんでした。表示を読み直しました。
+  locked: 作業実績があるため変更できません
+  close: 閉じる
+  revision: '作業指示書 第${n}版'
+  invalid: 作業指示の並びが、いまの作業指示と一致しません(別の画面で変更された可能性があります)。表示を読み直しました。
+  notAllowed: 変更できません。作業実績がある・外注発注済み・打ち切り済みのいずれかです。
+  notFound: 対象の作業指示が見つかりません。表示を読み直しました。
+  replace: 作業を差し替え
+  replaceTitle: 作業指示の差し替え
+  replaceNote: 新しい作業指示(新しい symbol)に差し替えます。変更前の作業指示は残り、作業指示書の版が上がります。
+  replaceApply: 差し替える
+  task: 作業
+  remarks: 備考
+  cancel: キャンセル
 # 項目名は DB のコメント(schema.graphql)に合わせる。コメントが無いものは仮(doc/log に記録)。
 menu:
   group: "生産計画"

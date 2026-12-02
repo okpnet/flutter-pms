@@ -47,6 +47,7 @@ enum ScanStep {
 enum NoticeKind {
   empty,
   unknown,
+  workReplaced,
   wrongKind,
   needShelfFirst,
   expectShelf,
@@ -759,6 +760,25 @@ class ScanFlow extends Notifier<ScanState> {
   Future<ScanTarget?> _find(String v) async {
     final target = await _guard('symbol の照会', v, () => _findWithCode(v));
     if (target == null && !_failed) {
+      // 見つからないとき、変更・取消で無くなった工程か(論理削除された作業指示)を調べる。作業指示書の変更を警告する
+      final replaced = await _guard('変更で無くなった工程の照会', v, () => _findReplaced(v));
+      if (replaced != null) {
+        _log(LogKind.unknown, ok: false, args: {'value': v});
+        _notice(
+          ScanNotice(
+            NoticeKind.workReplaced,
+            isError: true,
+            args: {
+              'sym': replaced.symbol,
+              'task': replaced.taskName,
+              'cancelled': replaced.planCancelled,
+              'current': replaced.currentTasks.join(' → '),
+            },
+          ),
+        );
+        return null;
+      }
+      if (_failed) return null;
       _log(LogKind.unknown, ok: false, args: {'value': v});
       _notice(
         ScanNotice(NoticeKind.unknown, isError: true, args: {'value': v}),
@@ -776,6 +796,14 @@ class ScanFlow extends Notifier<ScanState> {
     final byCode = await _gateway.find(parsed.symbol);
     if (byCode != null && byCode.kind == code.kind) return byCode;
     return _gateway.find(v);
+  }
+
+  /// コード付きなら、コードを外した symbol で、変更・取消で無くなった作業指示(論理削除)を引く。コードが作業実績(`WR`)のときだけ。
+  Future<ReplacedWork?> _findReplaced(String v) async {
+    final parsed = BarcodeCode.parse(v);
+    final code = parsed.code;
+    if (code != null && code.kind != SymbolKind.work) return null;
+    return _gateway.findReplacedWork(code == null ? v : parsed.symbol);
   }
 
   Future<void> _submitTop(String v) async {

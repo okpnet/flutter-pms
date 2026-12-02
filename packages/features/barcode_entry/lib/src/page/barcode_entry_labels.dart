@@ -97,6 +97,9 @@ extension BarcodeEntryLabels on BarcodeEntryStrings {
         remain: a['remain']!,
         unit: a['unit']!,
       ),
+      NoticeKind.workReplaced => a['cancelled'] == true
+          ? notice.workReplacedCancelled(task: a['task']!)
+          : notice.workReplacedChanged(task: a['task']!, current: a['current']!),
       NoticeKind.workDone => notice.workDone,
       NoticeKind.purchaseDone => notice.purchaseDone,
       NoticeKind.workBlocked => a['stopped'] == true ? notice.workStopped : notice.workClosed,

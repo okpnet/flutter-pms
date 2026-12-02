@@ -29,6 +29,7 @@ query OperationsPlanPageRead(
       deadline
       stop
       discontinue
+      revision
       symbol
       remarks
 

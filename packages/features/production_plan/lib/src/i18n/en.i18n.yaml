@@ -123,4 +123,17 @@ productionOrder:
   noWorks: No work orders.
   empty: This production item has no production plans.
   loadFailed: Could not load production plans and work orders.
-  actionFailed: Could not save the process order. The list was reloaded.
+  actionFailed: Could not change it. The list was reloaded.
+  locked: 'Read-only: work records exist'
+  close: Close
+  revision: 'Work order sheet rev. ${n}'
+  invalid: The work orders do not match the current ones (they may have been changed elsewhere). The list was reloaded.
+  notAllowed: 'Cannot change: work records exist, it is already outsourced, or the plan was discontinued.'
+  notFound: The work order was not found. The list was reloaded.
+  replace: Replace the task
+  replaceTitle: Replace work order
+  replaceNote: Replaces it with a new work order (new symbol). The old one is kept and the work order sheet revision goes up.
+  replaceApply: Replace
+  task: Task
+  remarks: Remarks
+  cancel: Cancel

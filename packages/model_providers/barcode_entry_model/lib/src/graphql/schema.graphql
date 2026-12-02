@@ -899,6 +899,7 @@ type TransOperationsPlan {
   transOperationsPlanId: UUID!
   transResourcePlanId: UUID!
   quantity: BigFloat
+  remove: Boolean
   transResourcePlanByTransResourcePlanId: TransResourcePlan
 }
 

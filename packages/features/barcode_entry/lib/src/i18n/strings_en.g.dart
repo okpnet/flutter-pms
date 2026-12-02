@@ -214,6 +214,8 @@ class _BarcodeEntryStrings$notice$en extends BarcodeEntryStrings$notice$ja {
 	@override String qtyOverPurchase({required Object remain, required Object unit}) => 'The remaining ordered quantity is ${remain} ${unit}. Enter that or less.';
 	@override String get workDone => 'This work order is complete up to the ordered quantity. Scan the next barcode.';
 	@override String get purchaseDone => 'This item has been received up to the ordered quantity. Scan the next barcode.';
+	@override String workReplacedChanged({required Object task, required Object current}) => 'This process (${task}) no longer exists because the work orders were changed. The work order sheet has been changed. Check the production order (work order sheet). Current processes: ${current}';
+	@override String workReplacedCancelled({required Object task}) => 'The production for this process (${task}) was cancelled. Check the production order (work order sheet).';
 	@override String get workStopped => 'This work order is stopped. Resume it before registering. Scan the next barcode.';
 	@override String get workClosed => 'This work order is closed by discontinuation or order cancellation and cannot be registered. Scan the next barcode.';
 	@override String get purchaseStopped => 'This purchase order line is stopped. Resume it before registering. Scan the next barcode.';
@@ -509,6 +511,8 @@ extension on BarcodeEntryStringsEn {
 			'notice.qtyOverPurchase' => ({required Object remain, required Object unit}) => 'The remaining ordered quantity is ${remain} ${unit}. Enter that or less.',
 			'notice.workDone' => 'This work order is complete up to the ordered quantity. Scan the next barcode.',
 			'notice.purchaseDone' => 'This item has been received up to the ordered quantity. Scan the next barcode.',
+			'notice.workReplacedChanged' => ({required Object task, required Object current}) => 'This process (${task}) no longer exists because the work orders were changed. The work order sheet has been changed. Check the production order (work order sheet). Current processes: ${current}',
+			'notice.workReplacedCancelled' => ({required Object task}) => 'The production for this process (${task}) was cancelled. Check the production order (work order sheet).',
 			'notice.workStopped' => 'This work order is stopped. Resume it before registering. Scan the next barcode.',
 			'notice.workClosed' => 'This work order is closed by discontinuation or order cancellation and cannot be registered. Scan the next barcode.',
 			'notice.purchaseStopped' => 'This purchase order line is stopped. Resume it before registering. Scan the next barcode.',

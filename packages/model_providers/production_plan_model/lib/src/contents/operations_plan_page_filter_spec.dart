@@ -13,6 +13,7 @@ abstract class OperationsPlanPageFilterSpec {
     'deadline': FlatFilterPath([], 'deadline'),
     'stop': FlatFilterPath([], 'stop'),
     'discontinue': FlatFilterPath([], 'discontinue'),
+    'revision': FlatFilterPath([], 'revision'),
     'symbol': FlatFilterPath([], 'symbol'),
     'remarks': FlatFilterPath([], 'remarks'),
     'work_plan_count||transOperationsPlanId': FlatFilterPath([FilterStep('vOperationsPlanWorkPlanCountByTransOperationsPlanId')], 'transOperationsPlanId'),

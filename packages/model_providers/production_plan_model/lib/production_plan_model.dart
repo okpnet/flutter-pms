@@ -64,3 +64,5 @@ export 'src/graphql/work_plan_page/work_plan_page_edit.graphql.dart';
 export 'src/graphql/work_plan_page/work_plan_page_read.graphql.dart';
 export 'src/graphql/work_plan_page/work_plan_page_remove.graphql.dart';
 export 'src/graphql/work_plan_page/work_plan_page_rfe.graphql.dart';
+export 'src/graphql/work_plan_reorder_page/work_plan_reorder_page_call.graphql.dart';
+export 'src/graphql/work_plan_replace_page/work_plan_replace_page_call.graphql.dart';

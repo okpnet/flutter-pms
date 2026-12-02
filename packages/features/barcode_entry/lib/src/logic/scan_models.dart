@@ -42,6 +42,20 @@ sealed class ScanTarget {
 /// 作業指示の状態。
 enum WorkState { notStarted, inProgress, done }
 
+/// 変更・取消で無くなった作業指示(論理削除された作業指示)。作業指示書を印刷したあとに、作業指示が変わったことを警告する。
+final class ReplacedWork {
+  const ReplacedWork({required this.symbol, required this.taskName, required this.planCancelled, this.currentTasks = const []});
+
+  final String symbol;
+  final String taskName;
+
+  /// 生産ごと取り消された(false は、作業指示の変更で無くなった)。
+  final bool planCancelled;
+
+  /// いまの作業指示の作業名(工程順)。生産が取り消されたときは空。
+  final List<String> currentTasks;
+}
+
 /// 製造/委託品の作業指示(工程)。
 final class WorkOrderTarget extends ScanTarget {
   const WorkOrderTarget({
