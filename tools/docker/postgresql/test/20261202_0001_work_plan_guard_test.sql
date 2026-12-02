@@ -10,6 +10,8 @@
 -- R2 作業実績がある作業指示を動かすと OPR03
 -- R3 並びが過不足なく一致しないとき(足りない・重複・余分・空・NULL)は OPR02
 -- R4 生産計画が無いときは OPR01。打ち切り済みは OPR03
+-- R6 生産計画の版(revision): 並びが変わった並べ替えは +1(変わらなければ +0)。直接の工程順の変更は +1、日程・備考の変更は +0
+-- R7 work_plan_replace: 新しい行(新しい symbol)を同じ工程順の位置に足し、変更前を論理削除し、版を +1。作業実績・打ち切り・無い対象・設備と外注の両方指定はエラー
 -- R5 振り直しのあとは、作業実績のある作業指示の工程順を、直接は変えられない(設定は、その呼び出しの中だけ)
 \getenv db_test_svr DB_TEST_SVR
 \connect :"db_test_svr"
@@ -22,7 +24,7 @@ DECLARE
     v_staff uuid;
     v_rec uuid; v_op uuid; v_other uuid; v_task uuid; v_seq integer;
     v_w3 uuid; v_w4 uuid; v_wr uuid;
-    v_ids uuid[]; v_back uuid[]; v_move uuid[]; v_n integer; v_p integer; v_q integer; v_rec_seq integer;
+    v_ids uuid[]; v_back uuid[]; v_move uuid[]; v_n integer; v_p integer; v_q integer; v_rec_seq integer; v_rev integer; v_new tests.trans_work_plan; v_ea uuid; v_oa uuid;
 BEGIN
     SELECT s.info_staff_id INTO v_staff FROM tests.info_staff AS s WHERE s.remove IS FALSE ORDER BY s.update_at LIMIT 1;
     IF v_staff IS NULL THEN RAISE EXCEPTION '準備 担当者が無い(07_dummy)'; END IF;
@@ -81,7 +83,16 @@ BEGIN
     END IF;
 
     -- G2: 作業実績が無い作業指示は、すべて変えられる
-    UPDATE tests.trans_work_plan SET sequence = v_seq + 5, remarks = 'G2' WHERE trans_work_plan_id = v_w4;
+    SELECT revision INTO v_rev FROM tests.trans_operations_plan WHERE trans_operations_plan_id = v_op;
+    IF v_rev IS NULL THEN RAISE EXCEPTION 'R6 生産計画の版が NULL'; END IF;
+    UPDATE tests.trans_work_plan SET remarks = 'G2' WHERE trans_work_plan_id = v_w4;
+    IF (SELECT revision FROM tests.trans_operations_plan WHERE trans_operations_plan_id = v_op) <> v_rev THEN
+        RAISE EXCEPTION 'R6 備考の変更で版が上がった';
+    END IF;
+    UPDATE tests.trans_work_plan SET sequence = v_seq + 5 WHERE trans_work_plan_id = v_w4;
+    IF (SELECT revision FROM tests.trans_operations_plan WHERE trans_operations_plan_id = v_op) <> v_rev + 1 THEN
+        RAISE EXCEPTION 'R6 直接の工程順の変更で版が 1 つ上がらない';
+    END IF;
     UPDATE tests.trans_work_plan SET sequence = v_seq + 2 WHERE trans_work_plan_id = v_w4;
     IF (SELECT sequence FROM tests.trans_work_plan WHERE trans_work_plan_id = v_w4) <> v_seq + 2 THEN
         RAISE EXCEPTION 'G2 作業実績の無い作業指示の工程順を変えられなかった';
@@ -104,6 +115,7 @@ BEGIN
     v_n := cardinality(v_ids);
     IF v_n < 4 THEN RAISE EXCEPTION 'R1 準備 作業指示が 4 つ未満 (%)', v_n; END IF;
     SELECT sequence INTO v_rec_seq FROM tests.trans_work_plan WHERE trans_work_plan_id = v_rec;
+    SELECT revision INTO v_rev FROM tests.trans_operations_plan WHERE trans_operations_plan_id = v_op;
     -- 足した 2 つ(最後の 2 件。作業実績なし)を入れ替える。実績のある作業指示の位置は、そのまま
     v_back := v_ids[1:v_n - 2] || v_ids[v_n] || v_ids[v_n - 1];
     SELECT array_agg(r.trans_work_plan_id ORDER BY r.sequence) INTO v_ids FROM tests.work_plan_reorder(v_op, v_back, v_staff) AS r;
@@ -111,6 +123,14 @@ BEGIN
     IF (SELECT array_agg(w.sequence ORDER BY w.sequence) FROM tests.trans_work_plan AS w WHERE w.trans_operations_plan_id = v_op AND w.remove IS FALSE)
        IS DISTINCT FROM (SELECT array_agg(g) FROM generate_series(1, v_n) AS g) THEN
         RAISE EXCEPTION 'R1 工程順が 1 から通し番号になっていない';
+    END IF;
+    IF (SELECT revision FROM tests.trans_operations_plan WHERE trans_operations_plan_id = v_op) <> v_rev + 1 THEN
+        RAISE EXCEPTION 'R6 並べ替えで版が 1 つだけ上がらない';
+    END IF;
+    -- 同じ並びでもう一度: 変わらないので版は上がらない
+    PERFORM tests.work_plan_reorder(v_op, v_back, v_staff);
+    IF (SELECT revision FROM tests.trans_operations_plan WHERE trans_operations_plan_id = v_op) <> v_rev + 1 THEN
+        RAISE EXCEPTION 'R6 変わらない並べ替えで版が上がった';
     END IF;
     IF array_position(v_back, v_rec) <> array_position(v_ids, v_rec) THEN RAISE EXCEPTION 'R1 実績のある作業指示の位置が変わった(並び)'; END IF;
     IF (SELECT update_user_id FROM tests.trans_work_plan WHERE trans_work_plan_id = v_back[v_n]) IS DISTINCT FROM v_staff THEN
@@ -163,6 +183,50 @@ BEGIN
     EXCEPTION WHEN SQLSTATE 'OPR03' THEN NULL;
     END;
 
+    -- R7: 差し替え(作業実績の無い作業指示 v_w3)
+    SELECT revision INTO v_rev FROM tests.trans_operations_plan WHERE trans_operations_plan_id = v_op;
+    SELECT w.sequence INTO v_seq FROM tests.trans_work_plan AS w WHERE w.trans_work_plan_id = v_w3;
+    v_new := tests.work_plan_replace(v_w3, v_task, NULL, NULL, interval '3 hours', 'R7', v_staff);
+    IF v_new.trans_work_plan_id = v_w3 OR v_new.symbol IS NULL OR v_new.symbol = '' OR v_new.symbol = (SELECT symbol FROM tests.trans_work_plan WHERE trans_work_plan_id = v_w3) THEN
+        RAISE EXCEPTION 'R7 新しい行(新しい symbol)になっていない';
+    END IF;
+    IF v_new.sequence IS DISTINCT FROM v_seq OR v_new.remove IS TRUE OR v_new.interval_plan IS DISTINCT FROM interval '3 hours' OR v_new.remarks IS DISTINCT FROM 'R7' THEN
+        RAISE EXCEPTION 'R7 新しい行の工程順・間隔・備考が違う';
+    END IF;
+    IF (SELECT remove FROM tests.trans_work_plan WHERE trans_work_plan_id = v_w3) IS NOT TRUE THEN
+        RAISE EXCEPTION 'R7 変更前の行が論理削除されていない';
+    END IF;
+    IF (SELECT revision FROM tests.trans_operations_plan WHERE trans_operations_plan_id = v_op) <> v_rev + 1 THEN
+        RAISE EXCEPTION 'R7 差し替えで版が 1 つだけ上がらない';
+    END IF;
+    IF (SELECT count(*) FROM tests.trans_work_plan WHERE trans_operations_plan_id = v_op AND remove IS FALSE) <> v_n THEN
+        RAISE EXCEPTION 'R7 有効な作業指示の数が変わった';
+    END IF;
+    BEGIN
+        PERFORM tests.work_plan_replace(v_rec, v_task, NULL, NULL, NULL, NULL, v_staff);
+        RAISE EXCEPTION 'R7 作業実績のある作業指示を差し替えられた';
+    EXCEPTION WHEN SQLSTATE 'OPR03' THEN NULL;
+    END;
+    BEGIN
+        PERFORM tests.work_plan_replace(v_w3, v_task, NULL, NULL, NULL, NULL, v_staff);
+        RAISE EXCEPTION 'R7 論理削除済みの作業指示を差し替えられた';
+    EXCEPTION WHEN SQLSTATE 'OPR01' THEN NULL;
+    END;
+    BEGIN
+        PERFORM tests.work_plan_replace(v_new.trans_work_plan_id, gen_random_uuid(), NULL, NULL, NULL, NULL, v_staff);
+        RAISE EXCEPTION 'R7 無い作業で差し替えられた';
+    EXCEPTION WHEN SQLSTATE 'OPR01' THEN NULL;
+    END;
+    SELECT mstr_equipment_available_id INTO v_ea FROM tests.mstr_equipment_available WHERE remove IS FALSE LIMIT 1;
+    SELECT mstr_outsource_available_id INTO v_oa FROM tests.mstr_outsource_available WHERE remove IS FALSE LIMIT 1;
+    IF v_ea IS NOT NULL AND v_oa IS NOT NULL THEN
+        BEGIN
+            PERFORM tests.work_plan_replace(v_new.trans_work_plan_id, v_task, v_ea, v_oa, NULL, NULL, v_staff);
+            RAISE EXCEPTION 'R7 設備と外注先の両方を受け付けた';
+        EXCEPTION WHEN SQLSTATE 'OPR02' THEN NULL;
+        END;
+    END IF;
+
     -- R4: 生産計画が無い(OPR01)・打ち切り済み(OPR03)
     BEGIN
         PERFORM tests.work_plan_reorder(gen_random_uuid(), ARRAY[]::uuid[], v_staff);
@@ -173,6 +237,11 @@ BEGIN
     BEGIN
         PERFORM tests.work_plan_reorder(v_op, v_back, v_staff);
         RAISE EXCEPTION 'R4 打ち切り済みの生産計画を並べ替えられた';
+    EXCEPTION WHEN SQLSTATE 'OPR03' THEN NULL;
+    END;
+    BEGIN
+        PERFORM tests.work_plan_replace(v_new.trans_work_plan_id, v_task, NULL, NULL, NULL, NULL, v_staff);
+        RAISE EXCEPTION 'R4 打ち切り済みの生産計画の作業指示を差し替えられた';
     EXCEPTION WHEN SQLSTATE 'OPR03' THEN NULL;
     END;
 END $$;

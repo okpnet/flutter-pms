@@ -1404,6 +1404,7 @@ CREATE TABLE tests.trans_operations_plan (
   quantity numeric(10,2) DEFAULT 0,
   stop boolean DEFAULT false,
   discontinue boolean DEFAULT false,
+  revision integer DEFAULT 1,
   symbol varchar(16) DEFAULT '',
   remarks varchar(1024),
   update_at timestamp DEFAULT now(),
@@ -1428,6 +1429,8 @@ COMMENT ON COLUMN tests.trans_operations_plan.quantity IS '生産数量';
 COMMENT ON COLUMN tests.trans_operations_plan.stop IS '停止';
 
 COMMENT ON COLUMN tests.trans_operations_plan.discontinue IS '打ち切り';
+
+COMMENT ON COLUMN tests.trans_operations_plan.revision IS '作業指示書の版(作業指示の差し替え・入れ替えのたびに 1 つ上がる。作業指示書を印刷した版と違うとき、実績の登録で警告する)';
 
 COMMENT ON COLUMN tests.trans_operations_plan.symbol IS 'リニアシンボル';
 
@@ -4892,7 +4895,7 @@ CREATE OR REPLACE FUNCTION tests.work_plan_reorder(
 ) RETURNS SETOF tests.trans_work_plan AS $$
 DECLARE
     v_st record; v_op tests.trans_operations_plan;
-    v_cur uuid[]; v_n integer; r record;
+    v_cur uuid[]; v_n integer; v_changed integer; r record;
 BEGIN
     SELECT * INTO v_st FROM tests.op_staff(p_staff_id);
     SELECT * INTO v_op FROM tests.trans_operations_plan WHERE trans_operations_plan_id = p_operations_plan_id AND remove IS FALSE FOR UPDATE;
@@ -4926,13 +4929,22 @@ BEGIN
             RAISE EXCEPTION '作業実績がある作業指示は動かせません (%)', r.symbol USING ERRCODE = 'OPR03';
         END IF;
     END LOOP;
-    -- 渡した並びで、工程順を 1 から振り直す(変わる行だけ。作業実績のガードに、振り直しを知らせる)
+    -- 渡した並びで、工程順を 1 から振り直す(変わる行だけ)。作業実績のガードに振り直しを知らせ、版の加算は、この関数が 1 回だけ行う
     PERFORM set_config('tests.work_plan_reorder', 'on', true);
+    PERFORM set_config('tests.work_plan_revision', 'skip', true);
     UPDATE tests.trans_work_plan AS w
        SET sequence = a.ord::integer, update_user_id = v_st.staff_id, update_user_history_id = v_st.staff_history_id
       FROM unnest(p_work_plan_ids) WITH ORDINALITY AS a(id, ord)
      WHERE w.trans_work_plan_id = a.id AND w.sequence IS DISTINCT FROM a.ord::integer;
+    GET DIAGNOSTICS v_changed = ROW_COUNT;
     PERFORM set_config('tests.work_plan_reorder', 'off', true);
+    PERFORM set_config('tests.work_plan_revision', '', true);
+    -- 並びが変わったときだけ、作業指示書の版を 1 つ上げる
+    IF v_changed > 0 THEN
+        UPDATE tests.trans_operations_plan
+           SET revision = COALESCE(revision, 1) + 1, update_user_id = v_st.staff_id, update_user_history_id = v_st.staff_history_id
+         WHERE trans_operations_plan_id = p_operations_plan_id;
+    END IF;
     RETURN QUERY
         SELECT * FROM tests.trans_work_plan AS w
          WHERE w.trans_operations_plan_id = p_operations_plan_id AND w.remove IS FALSE
@@ -4940,7 +4952,67 @@ BEGIN
 END
 $$ LANGUAGE plpgsql VOLATILE;
 
-COMMENT ON FUNCTION tests.work_plan_reorder(uuid, uuid[], uuid) IS '生産計画の作業指示を、渡した並びで並べ替える(工程順を 1 から振り直す)。1 回の呼び出し = 1 トランザクション。担当者は引数、省略時は JWT の staff_id。並びは、生産計画の有効な作業指示と過不足なく一致させる。作業実績がある作業指示の位置は変えられない。errcode: OPR00 担当者が無い / OPR01 生産計画が無い / OPR02 並びが一致しない / OPR03 打ち切り済み・作業実績がある作業指示を動かした。戻り値は並べ替えた作業指示(工程順)';
+COMMENT ON FUNCTION tests.work_plan_reorder(uuid, uuid[], uuid) IS '生産計画の作業指示を、渡した並びで並べ替える(工程順を 1 から振り直す)。1 回の呼び出し = 1 トランザクション。並びが変わったとき、生産計画の版(revision)を 1 つ上げる。担当者は引数、省略時は JWT の staff_id。並びは、生産計画の有効な作業指示と過不足なく一致させる。作業実績がある作業指示の位置は変えられない。errcode: OPR00 担当者が無い / OPR01 生産計画が無い / OPR02 並びが一致しない / OPR03 打ち切り済み・作業実績がある作業指示を動かした。戻り値は並べ替えた作業指示(工程順)';
+
+CREATE OR REPLACE FUNCTION tests.work_plan_replace(
+    p_work_plan_id uuid,
+    p_task_id uuid,
+    p_equipment_available_id uuid DEFAULT NULL,
+    p_outsource_available_id uuid DEFAULT NULL,
+    p_interval_plan interval DEFAULT NULL,
+    p_remarks varchar DEFAULT NULL,
+    p_staff_id uuid DEFAULT NULL
+) RETURNS tests.trans_work_plan AS $$
+DECLARE
+    v_st record; v_old tests.trans_work_plan; v_op tests.trans_operations_plan; v_new tests.trans_work_plan;
+BEGIN
+    SELECT * INTO v_st FROM tests.op_staff(p_staff_id);
+    SELECT * INTO v_old FROM tests.trans_work_plan WHERE trans_work_plan_id = p_work_plan_id AND remove IS FALSE FOR UPDATE;
+    IF NOT FOUND THEN
+        RAISE EXCEPTION '作業指示が見つかりません (%)', p_work_plan_id USING ERRCODE = 'OPR01';
+    END IF;
+    SELECT * INTO v_op FROM tests.trans_operations_plan WHERE trans_operations_plan_id = v_old.trans_operations_plan_id FOR UPDATE;
+    IF COALESCE(v_op.discontinue, false) THEN
+        RAISE EXCEPTION '打ち切り済みの生産計画の作業指示は、差し替えできません' USING ERRCODE = 'OPR03';
+    END IF;
+    IF EXISTS (SELECT 1 FROM tests.trans_work_record AS wr WHERE wr.trans_work_plan_id = v_old.trans_work_plan_id AND wr.remove IS NOT TRUE) THEN
+        RAISE EXCEPTION '作業実績がある作業指示は、差し替えできません (%)', v_old.symbol USING ERRCODE = 'OPR03';
+    END IF;
+    IF v_old.trans_purchase_detail_id IS NOT NULL
+       AND EXISTS (SELECT 1 FROM tests.trans_purchase_detail AS d WHERE d.trans_purchase_detail_id = v_old.trans_purchase_detail_id AND d.remove IS FALSE) THEN
+        RAISE EXCEPTION '外注発注済みの作業指示は、差し替えできません。先に外注発注を取り消してください (%)', v_old.symbol USING ERRCODE = 'OPR03';
+    END IF;
+    IF p_equipment_available_id IS NOT NULL AND p_outsource_available_id IS NOT NULL THEN
+        RAISE EXCEPTION '設備と外注先は、どちらか一方だけを指定できます' USING ERRCODE = 'OPR02';
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM tests.mstr_task AS t WHERE t.mstr_task_id = p_task_id AND t.remove IS FALSE) THEN
+        RAISE EXCEPTION '作業が見つかりません (%)', p_task_id USING ERRCODE = 'OPR01';
+    END IF;
+    -- 新しい行(新しい symbol)を、変更前と同じ工程順の位置に足し、変更前の行を論理削除する。版の加算は、この関数が 1 回だけ行う
+    PERFORM set_config('tests.work_plan_revision', 'skip', true);
+    INSERT INTO tests.trans_work_plan (
+        trans_operations_plan_id, mstr_task_id, sequence, interval_plan, start_at, completion_at,
+        mstr_equipment_available_history_id, mstr_equipment_available_id,
+        mstr_outsource_available_history_id, mstr_outsource_available_id,
+        remarks, update_user_id, update_user_history_id)
+    VALUES (
+        v_old.trans_operations_plan_id, p_task_id, v_old.sequence, COALESCE(p_interval_plan, v_old.interval_plan), v_old.start_at, v_old.completion_at,
+        CASE WHEN p_equipment_available_id IS NOT NULL THEN tests.mrp_hist_equipment_available(p_equipment_available_id) END, p_equipment_available_id,
+        CASE WHEN p_outsource_available_id IS NOT NULL THEN tests.mrp_hist_outsource_available(p_outsource_available_id) END, p_outsource_available_id,
+        COALESCE(p_remarks, v_old.remarks), v_st.staff_id, v_st.staff_history_id)
+    RETURNING * INTO v_new;
+    UPDATE tests.trans_work_plan
+       SET remove = true, update_user_id = v_st.staff_id, update_user_history_id = v_st.staff_history_id
+     WHERE trans_work_plan_id = v_old.trans_work_plan_id;
+    PERFORM set_config('tests.work_plan_revision', '', true);
+    UPDATE tests.trans_operations_plan
+       SET revision = COALESCE(revision, 1) + 1, update_user_id = v_st.staff_id, update_user_history_id = v_st.staff_history_id
+     WHERE trans_operations_plan_id = v_old.trans_operations_plan_id;
+    RETURN v_new;
+END
+$$ LANGUAGE plpgsql VOLATILE;
+
+COMMENT ON FUNCTION tests.work_plan_replace(uuid, uuid, uuid, uuid, interval, varchar, uuid) IS '作業指示の差し替え: 新しい行(新しい symbol)を、変更前と同じ工程順の位置に足し、変更前の行を論理削除する(変更前の行は履歴の代わりに残る)。生産計画の版(revision)を 1 つ上げる。1 回の呼び出し = 1 トランザクション。担当者は引数、省略時は JWT の staff_id。作業実績がある作業指示・外注発注済みの作業指示・打ち切り済みの生産計画は差し替えできない(OPR03)。errcode: OPR00 担当者が無い / OPR01 作業指示・作業が無い / OPR02 設備と外注先を両方指定した / OPR03 差し替えできない。戻り値は新しい作業指示';
 
 CREATE TABLE tests.trans_complaint_work (
   trans_complaint_work_id uuid DEFAULT gen_random_uuid() NOT NULL,
@@ -29061,6 +29133,32 @@ COMMENT ON FUNCTION tests.trg_00_work_plan_record_guard() IS '@omit
 作業実績(有効なもの)がある作業指示の保護(OPR03): 作業・工程順・生産計画の変更と削除を止める。日程・設備・外注・備考は、MRP の再計画のため止めない。工程順の振り直しは work_plan_reorder だけ';
 
 CREATE TRIGGER trg_00_work_plan_record_guard BEFORE UPDATE OR DELETE ON tests.trans_work_plan FOR EACH ROW EXECUTE FUNCTION tests.trg_00_work_plan_record_guard();
+
+CREATE OR REPLACE FUNCTION tests.trg_06_work_plan_revision() RETURNS trigger AS
+$BODY$
+-- 作業指示の、作業・工程順・論理削除が変わったとき、生産計画の版(作業指示書の版)を 1 つ上げる。
+-- work_plan_reorder・work_plan_replace は、自分で 1 回だけ上げるため、この加算を止める(設定 tests.work_plan_revision = skip)。
+-- 日程・設備・外注・備考の変更(MRP の再計画)は、版を上げない。
+BEGIN
+    IF COALESCE(current_setting('tests.work_plan_revision', true), '') = 'skip' THEN
+        RETURN NULL;
+    END IF;
+    IF NEW.mstr_task_id IS DISTINCT FROM OLD.mstr_task_id
+       OR NEW.sequence IS DISTINCT FROM OLD.sequence
+       OR NEW.remove IS DISTINCT FROM OLD.remove THEN
+        UPDATE tests.trans_operations_plan
+           SET revision = COALESCE(revision, 1) + 1
+         WHERE trans_operations_plan_id = NEW.trans_operations_plan_id;
+    END IF;
+    RETURN NULL;
+END
+$BODY$
+LANGUAGE plpgsql VOLATILE;
+
+COMMENT ON FUNCTION tests.trg_06_work_plan_revision() IS '@omit
+作業指示の作業・工程順・論理削除が変わったとき、生産計画の版(revision)を 1 つ上げる。work_plan_reorder・work_plan_replace は自分で 1 回だけ上げる。日程・設備・外注・備考の変更は上げない';
+
+CREATE TRIGGER trg_06_work_plan_revision AFTER UPDATE ON tests.trans_work_plan FOR EACH ROW EXECUTE FUNCTION tests.trg_06_work_plan_revision();
 
 CREATE OR REPLACE FUNCTION tests.trg_01_updatetimes_trans_product_rez() RETURNS trigger AS
 $BODY$
