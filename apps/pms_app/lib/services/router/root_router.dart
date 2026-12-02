@@ -84,7 +84,7 @@ GoRouter rootRouter(Ref ref) {
       // 権限の無いページを URL で直接開いたときは、権限なしの画面へ(メニュー・リンクからの遷移は、遷移の前に止める)
       if (session == PageSessionStatus.valid &&
           state.uri.path != featureLocationOf(const AccessDeniedDestination()) &&
-          !await routeAllowed(ref, state.uri.path)) {
+          !await routeAllowed(ref, state.uri.toString())) {
         return featureLocationOf(const AccessDeniedDestination());
       }
       return null;

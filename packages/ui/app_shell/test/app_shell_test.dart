@@ -134,6 +134,21 @@ void main() {
     expect(done, ['settings']);
   });
 
+  testWidgets('ユーザーメニューのアイコンは、タイトルバーの白ではなく、テーマの色になる', (tester) async {
+    await _size(tester, 1400);
+    await tester.pumpWidget(
+      _frame(selected: [], actions: [UserMenuAction(label: '設定', icon: Icons.settings, onSelected: () {})]),
+    );
+    await tester.tap(find.text('鈴木 一郎'));
+    await tester.pumpAndSettle();
+    final icon = tester.widget<Icon>(find.widgetWithIcon(Row, Icons.settings).evaluate().isEmpty
+        ? find.byIcon(Icons.settings).last
+        : find.byIcon(Icons.settings).last);
+    final scheme = Theme.of(tester.element(find.text('設定').last)).colorScheme;
+    expect(icon.color, scheme.onSurface);
+    expect(icon.color, isNot(scheme.onPrimary));
+  });
+
   testWidgets('シングルメインフレームはサイドバーを持たない', (tester) async {
     await _size(tester, 1400);
     await tester.pumpWidget(

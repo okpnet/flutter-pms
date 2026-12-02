@@ -196,7 +196,8 @@ class UserContainer extends StatelessWidget {
             child: Row(
               spacing: 8,
               children: [
-                if (a.icon != null) Icon(a.icon, size: 18),
+                // タイトルバーの前景色(白)を引き継がず、テーマの色にする(ポップアップは、置かれた場所の IconTheme を引き継ぐため)
+                if (a.icon != null) Icon(a.icon, size: 18, color: Theme.of(context).colorScheme.onSurface),
                 Text(a.label),
               ],
             ),
