@@ -10,7 +10,7 @@ entity:
       f_name: "グループ名"
       f_desc: "説明"
   task:
-    title: "工程"
+    title: "作業工程"
     fields:
       f_code: "工程コード"
       f_name: "工程名称"

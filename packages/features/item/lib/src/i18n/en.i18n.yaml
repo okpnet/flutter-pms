@@ -22,7 +22,7 @@ entity:
       f_iso3166_3: "Country"
       f_remarks: "Remarks"
   item:
-    title: "Items"
+    title: "Handled items"
     fields:
       f_code: "Item code"
       f_identification: "Identification code"

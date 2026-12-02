@@ -125,8 +125,8 @@ class ItemStrings$entity$item$ja {
 
 	// Translations
 
-	/// ja: '品目'
-	String get title => '品目';
+	/// ja: '取扱品目'
+	String get title => '取扱品目';
 
 	late final ItemStrings$entity$item$fields$ja fields = ItemStrings$entity$item$fields$ja.internal(_root);
 	late final ItemStrings$entity$item$reverse$ja reverse = ItemStrings$entity$item$reverse$ja.internal(_root);
@@ -615,7 +615,7 @@ extension on ItemStrings {
 			'entity.hscode.fields.f_mstr_item_id' => '品目',
 			'entity.hscode.fields.f_iso3166_3' => '国',
 			'entity.hscode.fields.f_remarks' => '備考',
-			'entity.item.title' => '品目',
+			'entity.item.title' => '取扱品目',
 			'entity.item.fields.f_code' => '品目コード',
 			'entity.item.fields.f_identification' => '識別コード',
 			'entity.item.fields.f_control_code' => '管理コード',

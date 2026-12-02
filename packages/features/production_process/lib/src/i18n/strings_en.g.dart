@@ -87,7 +87,7 @@ class _ProductionProcessStrings$entity$task$en extends ProductionProcessStrings$
 	final ProductionProcessStringsEn _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Tasks';
+	@override String get title => 'Work tasks';
 	@override late final _ProductionProcessStrings$entity$task$fields$en fields = _ProductionProcessStrings$entity$task$fields$en._(_root);
 	@override late final _ProductionProcessStrings$entity$task$reverse$en reverse = _ProductionProcessStrings$entity$task$reverse$en._(_root);
 }
@@ -285,7 +285,7 @@ extension on ProductionProcessStringsEn {
 			'entity.taskgroup.title' => 'Task groups',
 			'entity.taskgroup.fields.f_name' => 'Group name',
 			'entity.taskgroup.fields.f_desc' => 'Description',
-			'entity.task.title' => 'Tasks',
+			'entity.task.title' => 'Work tasks',
 			'entity.task.fields.f_code' => 'Task code',
 			'entity.task.fields.f_name' => 'Task name',
 			'entity.task.fields.f_pronunciation' => 'Reading',

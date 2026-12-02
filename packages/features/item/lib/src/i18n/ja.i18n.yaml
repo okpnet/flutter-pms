@@ -24,7 +24,7 @@ entity:
       f_iso3166_3: "国"
       f_remarks: "備考"
   item:
-    title: "品目"
+    title: "取扱品目"
     fields:
       f_code: "品目コード"
       f_identification: "識別コード"

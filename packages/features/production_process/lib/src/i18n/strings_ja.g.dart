@@ -90,8 +90,8 @@ class ProductionProcessStrings$entity$task$ja {
 
 	// Translations
 
-	/// ja: '工程'
-	String get title => '工程';
+	/// ja: '作業工程'
+	String get title => '作業工程';
 
 	late final ProductionProcessStrings$entity$task$fields$ja fields = ProductionProcessStrings$entity$task$fields$ja.internal(_root);
 	late final ProductionProcessStrings$entity$task$reverse$ja reverse = ProductionProcessStrings$entity$task$reverse$ja.internal(_root);
@@ -373,7 +373,7 @@ extension on ProductionProcessStrings {
 			'entity.taskgroup.title' => '工程グループ',
 			'entity.taskgroup.fields.f_name' => 'グループ名',
 			'entity.taskgroup.fields.f_desc' => '説明',
-			'entity.task.title' => '工程',
+			'entity.task.title' => '作業工程',
 			'entity.task.fields.f_code' => '工程コード',
 			'entity.task.fields.f_name' => '工程名称',
 			'entity.task.fields.f_pronunciation' => '読み',

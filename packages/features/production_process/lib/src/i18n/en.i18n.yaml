@@ -8,7 +8,7 @@ entity:
       f_name: "Group name"
       f_desc: "Description"
   task:
-    title: "Tasks"
+    title: "Work tasks"
     fields:
       f_code: "Task code"
       f_name: "Task name"

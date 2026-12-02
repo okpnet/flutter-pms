@@ -115,7 +115,7 @@ class _ItemStrings$entity$item$en extends ItemStrings$entity$item$ja {
 	final ItemStringsEn _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Items';
+	@override String get title => 'Handled items';
 	@override late final _ItemStrings$entity$item$fields$en fields = _ItemStrings$entity$item$fields$en._(_root);
 	@override late final _ItemStrings$entity$item$reverse$en reverse = _ItemStrings$entity$item$reverse$en._(_root);
 }
@@ -443,7 +443,7 @@ extension on ItemStringsEn {
 			'entity.hscode.fields.f_mstr_item_id' => 'Item',
 			'entity.hscode.fields.f_iso3166_3' => 'Country',
 			'entity.hscode.fields.f_remarks' => 'Remarks',
-			'entity.item.title' => 'Items',
+			'entity.item.title' => 'Handled items',
 			'entity.item.fields.f_code' => 'Item code',
 			'entity.item.fields.f_identification' => 'Identification code',
 			'entity.item.fields.f_control_code' => 'Control code',
