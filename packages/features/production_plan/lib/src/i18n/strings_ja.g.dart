@@ -693,8 +693,8 @@ class ProductionPlanStrings$entity$mrpissue$ja {
 
 	// Translations
 
-	/// ja: 'マスタ不備照会'
-	String get title => 'マスタ不備照会';
+	/// ja: '計画準備の不備照会'
+	String get title => '計画準備の不備照会';
 
 	late final ProductionPlanStrings$entity$mrpissue$fields$ja fields = ProductionPlanStrings$entity$mrpissue$fields$ja.internal(_root);
 }
@@ -1227,7 +1227,7 @@ extension on ProductionPlanStrings {
 			'entity.mrppurchase.fields.f_amount' => '金額',
 			'entity.mrppurchase.fields.f_late_count' => '遅れ件数',
 			'entity.mrppurchase.fields.f_pending_count' => '要判断件数',
-			'entity.mrpissue.title' => 'マスタ不備照会',
+			'entity.mrpissue.title' => '計画準備の不備照会',
 			'entity.mrpissue.fields.f_item' => '品目',
 			'entity.mrpissue.fields.f_issue_code' => '不備の種類',
 			'entity.mrpissue.fields.f_severity' => '重大度',

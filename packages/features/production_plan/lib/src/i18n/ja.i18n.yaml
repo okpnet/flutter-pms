@@ -220,7 +220,7 @@ entity:
       f_late_count: "遅れ件数"
       f_pending_count: "要判断件数"
   mrpissue:
-    title: "マスタ不備照会"
+    title: "計画準備の不備照会"
     fields:
       f_item: "品目"
       f_issue_code: "不備の種類"

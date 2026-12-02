@@ -183,7 +183,7 @@ class _WorkRecordStrings$entity$mrpvisiter$en extends WorkRecordStrings$entity$m
 	final WorkRecordStringsEn _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Visitor items';
+	@override String get title => 'Lot item routes';
 	@override late final _WorkRecordStrings$entity$mrpvisiter$fields$en fields = _WorkRecordStrings$entity$mrpvisiter$fields$en._(_root);
 }
 
@@ -547,7 +547,7 @@ extension on WorkRecordStringsEn {
 			'entity.wrcert.title' => 'Work certificates',
 			'entity.wrcert.fields.f_trans_certificate_id' => 'Certificate',
 			'entity.wrcert.fields.f_remarks' => 'Remarks',
-			'entity.mrpvisiter.title' => 'Visitor items',
+			'entity.mrpvisiter.title' => 'Lot item routes',
 			'entity.mrpvisiter.fields.f_item' => 'Item',
 			'entity.mrpvisiter.fields.f_item_count' => 'Item count',
 			'entity.mrpvisiter.fields.f_finished' => 'Finished',

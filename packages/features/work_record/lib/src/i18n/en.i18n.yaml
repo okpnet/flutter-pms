@@ -59,7 +59,7 @@ entity:
       f_trans_certificate_id: "Certificate"
       f_remarks: "Remarks"
   mrpvisiter:
-    title: "Visitor items"
+    title: "Lot item routes"
     fields:
       f_item: "Item"
       f_item_count: "Item count"

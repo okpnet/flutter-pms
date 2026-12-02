@@ -171,7 +171,7 @@ entity:
       f_trans_certificate_id: "成績書"
       f_remarks: "備考"
   mrpvisiter:
-    title: "ビジター品目照会"
+    title: "ロットの品目経路照会"
     fields:
       f_item: "品目"
       f_item_count: "品目数"

@@ -27,7 +27,7 @@ class ExampleApp extends StatelessWidget {
   Widget build(BuildContext context) => FeatureHost(
     title: '作業実績 (example)',
     modules: const [WorkRecordModule(), ItemModule(), OrganizationModule(), ProductionPlanModule(), ResourceModule()],
-    entries: const [FeatureHostEntry('コンテナ', EntityListDestination('container')), FeatureHostEntry('引き当て', EntityListDestination('invapply')), FeatureHostEntry('引き当て予約', EntityListDestination('invreq')), FeatureHostEntry('成績書', EntityListDestination('certificate')), FeatureHostEntry('作業実績', EntityListDestination('workrec')), FeatureHostEntry('ビジター品目照会', EntityListDestination('mrpvisiter')), FeatureHostEntry('在庫状況照会', EntityListDestination('stockstatus'))],
+    entries: const [FeatureHostEntry('コンテナ', EntityListDestination('container')), FeatureHostEntry('引き当て', EntityListDestination('invapply')), FeatureHostEntry('引き当て予約', EntityListDestination('invreq')), FeatureHostEntry('成績書', EntityListDestination('certificate')), FeatureHostEntry('作業実績', EntityListDestination('workrec')), FeatureHostEntry('ロットの品目経路照会', EntityListDestination('mrpvisiter')), FeatureHostEntry('在庫状況照会', EntityListDestination('stockstatus'))],
     logger: logger,
     // flgtable_lib / theme_lib が使うテーマ側のロガー
     overrides: [themeLoggerProvider.overrideWithValue(logger)],

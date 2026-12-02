@@ -599,8 +599,8 @@ class WorkRecordStrings$entity$mrpvisiter$ja {
 
 	// Translations
 
-	/// ja: 'ビジター品目照会'
-	String get title => 'ビジター品目照会';
+	/// ja: 'ロットの品目経路照会'
+	String get title => 'ロットの品目経路照会';
 
 	late final WorkRecordStrings$entity$mrpvisiter$fields$ja fields = WorkRecordStrings$entity$mrpvisiter$fields$ja.internal(_root);
 }
@@ -964,7 +964,7 @@ extension on WorkRecordStrings {
 			'entity.wrcert.title' => '作業成績書',
 			'entity.wrcert.fields.f_trans_certificate_id' => '成績書',
 			'entity.wrcert.fields.f_remarks' => '備考',
-			'entity.mrpvisiter.title' => 'ビジター品目照会',
+			'entity.mrpvisiter.title' => 'ロットの品目経路照会',
 			'entity.mrpvisiter.fields.f_item' => '品目',
 			'entity.mrpvisiter.fields.f_item_count' => '品目数',
 			'entity.mrpvisiter.fields.f_finished' => '完了',
