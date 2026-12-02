@@ -334,6 +334,8 @@ enum TransOperationsPlansOrderBy {
   STOP_DESC
   DISCONTINUE_ASC
   DISCONTINUE_DESC
+  REVISION_ASC
+  REVISION_DESC
   SYMBOL_ASC
   SYMBOL_DESC
   REMARKS_ASC
@@ -2863,6 +2865,7 @@ input TransOperationsPlanFilter {
   quantity: BigFloatFilter
   stop: BooleanFilter
   discontinue: BooleanFilter
+  revision: IntFilter
   symbol: StringFilter
   remarks: StringFilter
   updateAt: DatetimeFilter

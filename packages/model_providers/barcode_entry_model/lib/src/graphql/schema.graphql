@@ -2086,6 +2086,7 @@ input TransOperationsPlanFilter {
   quantity: BigFloatFilter
   stop: BooleanFilter
   discontinue: BooleanFilter
+  revision: IntFilter
   symbol: StringFilter
   remarks: StringFilter
   updateAt: DatetimeFilter
