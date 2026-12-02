@@ -122,6 +122,10 @@ errors:
 ledger:
   title: 文書
   heading: 文書の一覧
+  searchHint: 検索(管理番号・名称・版・状態)
+  noMatch: 条件に合う文書がありません。
+  preview: プレビュー
+  print: 印刷
   addRoot: 新規
   controlNumber: 管理番号
   name: 名称

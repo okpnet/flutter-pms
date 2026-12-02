@@ -1,6 +1,7 @@
 import 'package:app_shell/app_shell.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:feature_shared/feature_shared.dart';
 import 'package:go_router/go_router.dart';
 
 import '../data/manual_approval.dart';
@@ -17,11 +18,71 @@ import 'manual_paths.dart';
 /// - 読めない文書(承認待ちで、承認の該当者でも編集者でもない人)は出さない(`readable`)。
 /// - 行を押すと、閲覧(公開済み)へ。編集の権限がある人が承認待ちを開くときは、編集の状態で開く。
 /// - 「新規」(編集の権限がある人だけ)で、ルートの文書を作る(管理番号を入れる。文書レベルは自動)。
-class ManualLedgerPage extends ConsumerWidget {
+class ManualLedgerPage extends ConsumerStatefulWidget {
   const ManualLedgerPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ManualLedgerPage> createState() => _ManualLedgerPageState();
+}
+
+class _ManualLedgerPageState extends ConsumerState<ManualLedgerPage> {
+  String _query = '';
+
+  /// 台帳(帳票)のアクセスパス。レポートマスタの画面。
+  static const _accessPath = ManualPaths.home;
+
+  /// 検索に当てはまるか(管理番号・名称・版・状態の部分一致。大文字小文字は区別しない)。
+  bool _matches(ManualPageRecord r, ManualApproval a) {
+    final q = _query.trim().toLowerCase();
+    if (q.isEmpty) return true;
+    return [a.controlNumber, r.title, a.versionCode, a.statusLabel].any((t) => t.toLowerCase().contains(q));
+  }
+
+  /// 読める文書で、検索に当てはまるもの(いま台帳に出している行)。
+  List<ManualPageRecord> _visible(List<ManualPageRecord> roots, bool canEdit) => [
+    for (final r in roots)
+      if (_shown(r, canEdit)) r,
+  ];
+
+  bool _shown(ManualPageRecord r, bool canEdit) {
+    final a = ref.watch(manualApprovalProvider(r.id)).value ?? ManualApproval.none;
+    return (a.readable || canEdit) && _matches(r, a);
+  }
+
+  /// いま台帳に出している行を帳票の要求にして、帳票の出力の画面へ進む([print] は開いてすぐ印刷)。
+  Future<void> _openReport(List<ManualPageRecord> rows, {required bool print}) async {
+    final s = ref.read(manualStringsProvider);
+    final request = EntityReportRequest(
+      accessPath: _accessPath,
+      title: s.ledger.title,
+      columns: [
+        EntityReportColumn(key: 'controlNumber', label: s.ledger.controlNumber),
+        EntityReportColumn(key: 'name', label: s.ledger.name),
+        EntityReportColumn(key: 'version', label: s.ledger.version),
+        EntityReportColumn(key: 'status', label: s.ledger.status),
+        EntityReportColumn(key: 'updatedAt', label: s.ledger.updatedAt),
+      ],
+      loadRows: () async => [
+        for (final r in rows)
+          await ref.read(manualApprovalProvider(r.id).future).then(
+            (a) => <String, Object?>{
+              'controlNumber': a.controlNumber,
+              'name': r.title,
+              'version': a.versionCode,
+              'status': a.statusLabel,
+              'updatedAt': manualDateText(r.updatedAt),
+            },
+          ),
+      ],
+    );
+    ref.read(entityReportRequestsProvider.notifier).put(request);
+    await ref.read(commandBusProvider).execute(
+      ScreenFeatureDestination('report', query: {'path': _accessPath, if (print) 'action': 'print'}),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final s = ref.watch(manualStringsProvider);
     final state = ref.watch(manualProvider);
     final canEdit = ref.watch(manualCanEditProvider);
@@ -36,9 +97,25 @@ class ManualLedgerPage extends ConsumerWidget {
     }
 
     final roots = state.wiki.roots;
+    final rows = _visible(roots, canEdit);
+    final reportOn = ref.watch(entityReportEnabledProvider);
     return ScreenScaffold(
       title: s.ledger.title,
       actions: [
+        if (reportOn) ...[
+          OutlinedButton.icon(
+            key: const Key('manual-ledger-report'),
+            onPressed: () => _openReport(rows, print: false),
+            icon: const Icon(Icons.description_outlined, size: 18),
+            label: Text(s.ledger.preview),
+          ),
+          OutlinedButton.icon(
+            key: const Key('manual-ledger-print'),
+            onPressed: () => _openReport(rows, print: true),
+            icon: const Icon(Icons.print_outlined, size: 18),
+            label: Text(s.ledger.print),
+          ),
+        ],
         if (canEdit)
           FilledButton.icon(
             key: const Key('manual-ledger-add'),
@@ -53,6 +130,19 @@ class ManualLedgerPage extends ConsumerWidget {
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
+                SizedBox(
+                  width: 320,
+                  child: TextField(
+                    key: const Key('manual-ledger-search'),
+                    decoration: InputDecoration(
+                      prefixIcon: const Icon(Icons.search),
+                      hintText: s.ledger.searchHint,
+                      isDense: true,
+                    ),
+                    onChanged: (v) => setState(() => _query = v),
+                  ),
+                ),
+                const SizedBox(height: 12),
                 Card(
                   margin: EdgeInsets.zero,
                   clipBehavior: Clip.antiAlias,
@@ -61,7 +151,12 @@ class ManualLedgerPage extends ConsumerWidget {
                     child: Column(
                       children: [
                         const _HeaderRow(),
-                        for (final r in roots) _Row(root: r, canEdit: canEdit),
+                        if (rows.isEmpty)
+                          Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Text(s.ledger.noMatch, key: const Key('manual-ledger-no-match')),
+                          ),
+                        for (final r in rows) _Row(root: r, canEdit: canEdit),
                       ],
                     ),
                   ),

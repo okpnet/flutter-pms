@@ -240,6 +240,10 @@ class _ManualStrings$ledger$en extends ManualStrings$ledger$ja {
 	// Translations
 	@override String get title => 'Documents';
 	@override String get heading => 'Documents';
+	@override String get searchHint => 'Search (control no., name, version, status)';
+	@override String get noMatch => 'No matching documents.';
+	@override String get preview => 'Preview';
+	@override String get print => 'Print';
 	@override String get addRoot => 'New';
 	@override String get controlNumber => 'Control No.';
 	@override String get name => 'Name';
@@ -390,6 +394,10 @@ extension on ManualStringsEn {
 			'errors.requestUnavailable' => 'Cannot request approval (not required, or already published).',
 			'ledger.title' => 'Documents',
 			'ledger.heading' => 'Documents',
+			'ledger.searchHint' => 'Search (control no., name, version, status)',
+			'ledger.noMatch' => 'No matching documents.',
+			'ledger.preview' => 'Preview',
+			'ledger.print' => 'Print',
 			'ledger.addRoot' => 'New',
 			'ledger.controlNumber' => 'Control No.',
 			'ledger.name' => 'Name',

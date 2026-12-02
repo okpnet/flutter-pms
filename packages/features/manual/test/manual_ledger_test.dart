@@ -1,3 +1,4 @@
+import 'package:feature_shared/feature_shared.dart' show entityReportEnabledProvider;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -19,6 +20,7 @@ Future<GoRouter> _pump(
   WidgetTester tester, {
   required bool canEdit,
   Map<String, ManualApproval> approvals = const {},
+  bool report = false,
 }) async {
   final router = GoRouter(initialLocation: '/manual', routes: const ManualModule().routes);
   await tester.binding.setSurfaceSize(const Size(1280, 1000));
@@ -28,6 +30,7 @@ Future<GoRouter> _pump(
       overrides: [
         manualRepositoryProvider.overrideWithValue(InMemoryManualRepository()),
         manualCanEditProvider.overrideWithValue(canEdit),
+        if (report) entityReportEnabledProvider.overrideWithValue(true),
         manualEditorNameProvider.overrideWithValue('テスト'),
         manualApprovalSourceProvider.overrideWithValue(InMemoryManualApprovalSource(approvals)),
       ],
@@ -89,5 +92,36 @@ void main() {
     await tester.tap(find.byKey(const Key('manual-ledger-row-m1')));
     await tester.pumpAndSettle();
     expect(router2.state.uri.toString(), '/manual?id=m1&edit=1');
+  });
+
+  testWidgets('検索: 管理番号・名称などの部分一致で行を絞る。当てはまらなければ案内を出す', (tester) async {
+    await _pump(
+      tester,
+      canEdit: false,
+      approvals: {
+        'm1': const ManualApproval(published: true, statusLabel: '公開', controlNumber: 'QM-001', versionCode: 'A'),
+      },
+    );
+    expect(find.byKey(const Key('manual-ledger-search')), findsOneWidget);
+    expect(find.byKey(const Key('manual-ledger-row-m1')), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('manual-ledger-search')), 'qm-');
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('manual-ledger-row-m1')), findsOneWidget);
+    expect(find.byKey(const Key('manual-ledger-no-match')), findsNothing);
+    await tester.enterText(find.byKey(const Key('manual-ledger-search')), 'zzzz');
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('manual-ledger-no-match')), findsOneWidget);
+  });
+
+  testWidgets('帳票の出力を組み込まないアプリでは「プレビュー」「印刷」は出ない', (tester) async {
+    await _pump(tester, canEdit: false);
+    expect(find.byKey(const Key('manual-ledger-report')), findsNothing);
+    expect(find.byKey(const Key('manual-ledger-print')), findsNothing);
+  });
+
+  testWidgets('帳票の出力を組み込むアプリでは「プレビュー」「印刷」が出る', (tester) async {
+    await _pump(tester, canEdit: false, report: true);
+    expect(find.byKey(const Key('manual-ledger-report')), findsOneWidget);
+    expect(find.byKey(const Key('manual-ledger-print')), findsOneWidget);
   });
 }

@@ -122,6 +122,10 @@ errors:
 ledger:
   title: Documents
   heading: Documents
+  searchHint: Search (control no., name, version, status)
+  noMatch: No matching documents.
+  preview: Preview
+  print: Print
   addRoot: New
   controlNumber: Control No.
   name: Name

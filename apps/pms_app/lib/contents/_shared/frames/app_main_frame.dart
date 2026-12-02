@@ -232,7 +232,7 @@ class AppMainFrame extends ConsumerWidget {
     if (inner is EntityListDestination) return menuIconOf(inner.entityKey);
     // 台帳でない項目(パスで見分ける)
     return switch (_pathOf(entry)) {
-      '/manual' => Icons.description_outlined, // 文書
+      '/manual' => Icons.menu_book_outlined, // 文書
       _ => null,
     };
   }

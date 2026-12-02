@@ -442,6 +442,18 @@ class ManualStrings$ledger$ja {
 	/// ja: '文書の一覧'
 	String get heading => '文書の一覧';
 
+	/// ja: '検索(管理番号・名称・版・状態)'
+	String get searchHint => '検索(管理番号・名称・版・状態)';
+
+	/// ja: '条件に合う文書がありません。'
+	String get noMatch => '条件に合う文書がありません。';
+
+	/// ja: 'プレビュー'
+	String get preview => 'プレビュー';
+
+	/// ja: '印刷'
+	String get print => '印刷';
+
 	/// ja: '新規'
 	String get addRoot => '新規';
 
@@ -629,6 +641,10 @@ extension on ManualStrings {
 			'errors.requestUnavailable' => '承認を申請できません(承認が不要、またはすでに公開されています)。',
 			'ledger.title' => '文書',
 			'ledger.heading' => '文書の一覧',
+			'ledger.searchHint' => '検索(管理番号・名称・版・状態)',
+			'ledger.noMatch' => '条件に合う文書がありません。',
+			'ledger.preview' => 'プレビュー',
+			'ledger.print' => '印刷',
 			'ledger.addRoot' => '新規',
 			'ledger.controlNumber' => '管理番号',
 			'ledger.name' => '名称',
