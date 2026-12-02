@@ -229,7 +229,12 @@ class AppMainFrame extends ConsumerWidget {
   /// 項目のアイコン(画面案の項目のアイコン。台帳の実体のキーから引く。無ければ null)。
   IconData? _itemIcon(MenuEntry entry) {
     final inner = unwrapTopLevel(entry.destination);
-    return inner is EntityListDestination ? menuIconOf(inner.entityKey) : null;
+    if (inner is EntityListDestination) return menuIconOf(inner.entityKey);
+    // 台帳でない項目(パスで見分ける)
+    return switch (_pathOf(entry)) {
+      '/manual' => Icons.description_outlined, // 文書
+      _ => null,
+    };
   }
 
   /// 項目の遷移先のパス(取れないときは null)。

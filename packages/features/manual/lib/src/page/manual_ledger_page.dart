@@ -49,13 +49,23 @@ class ManualLedgerPage extends ConsumerWidget {
       ],
       body: roots.isEmpty
           ? Center(child: Text(s.ledger.empty, key: const Key('manual-ledger-empty')))
+          // 他の台帳と同じ枠(カードに見出しは付けない。ページの見出しと重ねないため)
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                Text(s.ledger.heading, style: Theme.of(context).textTheme.titleMedium),
-                const SizedBox(height: 8),
-                const _HeaderRow(),
-                for (final r in roots) _Row(root: r, canEdit: canEdit),
+                Card(
+                  margin: EdgeInsets.zero,
+                  clipBehavior: Clip.antiAlias,
+                  child: Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: Column(
+                      children: [
+                        const _HeaderRow(),
+                        for (final r in roots) _Row(root: r, canEdit: canEdit),
+                      ],
+                    ),
+                  ),
+                ),
               ],
             ),
     );
