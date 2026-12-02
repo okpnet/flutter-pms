@@ -1,5 +1,5 @@
 -- 20261202_0001 作業指示(trans_work_plan)のガード(作業実績があるものは変えられない)と、並べ替えの関数 work_plan_reorder の SQL テスト。
--- 決定: issue/20261202_0001.md。調査: packages/features/production_plan/doc/log/20261202_0001.md
+-- 決定: issue/202612.md#20261202_0001。調査: packages/features/production_plan/doc/log/20261202_0001.md
 -- 実行: 06 → 07_dummy → 09 で作った DB に対して(06 に取り込み済み。DDL は不要)。
 -- 1 つのトランザクションで行い、最後に ROLLBACK する(DB は変わらない)。失敗すると RAISE EXCEPTION で止まる。
 --   psql -v ON_ERROR_STOP=1 -d postgres -f 20261202_0001_work_plan_guard_test.sql

@@ -35,7 +35,7 @@ flutter test                                    # サーバー不要
 アプリ自身のテストは持たない(画面・処理のテストは、ライブラリ `packages/ui/report_designer` の `flutter test`)。見た目の確認は利用者が行う(`flutter run -d windows`)。
 
 ## ドキュメント
-`doc/SRS.md`(要求仕様)・`doc/SDD.md`(設計記述)。ライブラリの SRS・SDD は `dart run tools/doc_gen/bin/doc_gen.dart`(ルートで)が作る(このアプリは手書き)。決定の経緯は、リポジトリのルートの `issue/20261201_0001.md`。
+`doc/SRS.md`(要求仕様)・`doc/SDD.md`(設計記述)。ライブラリの SRS・SDD は `dart run tools/doc_gen/bin/doc_gen.dart`(ルートで)が作る(このアプリは手書き)。決定の経緯は、リポジトリのルートの `issue/202612.md#20261201_0001`。
 
 ## 規則: プロジェクト間をまたぐ指示
 指示や実装が、プロジェクト(アプリ・ライブラリ)をまたいで行われるときの`issue`・`doc/log`の扱い。

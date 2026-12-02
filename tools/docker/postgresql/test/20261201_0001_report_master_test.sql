@@ -1,4 +1,4 @@
--- 20261201_0001 レポートマスタ(mstr_report)の SQL テスト(R1〜R8)。issue/20261201_0002.md
+-- 20261201_0001 レポートマスタ(mstr_report)の SQL テスト(R1〜R8)。issue/202612.md#20261201_0002
 -- 実行: 06 → 07_dummy → 09 で作った DB に対して(06 に取り込み済み。DDL は不要)。
 -- 1 つのトランザクションで行い、最後に ROLLBACK する(DB は変わらない。作ったロールも戻る)。失敗すると RAISE EXCEPTION で止まる。
 --   psql -v ON_ERROR_STOP=1 -d postgres -f 20261201_0001_report_master_test.sql

@@ -46,7 +46,7 @@ LabelScope(catalog: labels, child: ViewModelScope(create: CounterViewModel.new, 
 
 ## 規則/仕様
 `packages/ui` の他のパッケージと同じ(ディレクトリ/ファイル・命名・バレルファイル・JSON 化・ログ・GoF)。パターン名は各クラスのコメントに書く。
-生成結果のレポートは `doc/log`、使い方は `doc/contents`、追加・変更の指示は `issue`。決定の経緯は、リポジトリのルートの `issue/20261201_0001.md`。
+生成結果のレポートは `doc/log`、使い方は `doc/contents`、追加・変更の指示は `issue`。決定の経緯は、リポジトリのルートの `issue/202612.md#20261201_0001`。
 
 ## 規則: プロジェクト間をまたぐ指示
 指示や実装が、プロジェクト(アプリ・ライブラリ)をまたいで行われるときの`issue`・`doc/log`の扱い。

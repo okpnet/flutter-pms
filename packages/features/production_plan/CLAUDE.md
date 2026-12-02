@@ -45,7 +45,7 @@
 1.  **差し替え**(「作業を差し替え」): 作業を選び、新しい作業指示(新しい symbol)に差し替える。変更前の行は論理削除で残り、生産計画の版(`revision`。作業指示書の版)が上がる。版は、生産計画のカードに「作業指示書 第 N 版」で出す。
 1.  サンプル(メモリ上)の取得元(`InMemoryWorkPlanRepository`)も、同じ規則で並べ替え・差し替えができる。
 1.  **DB の保護**: 有効な作業実績がある作業指示は、作業・工程順・生産計画の変更と削除を、DB のトリガー(`trg_00_work_plan_record_guard`。`OPR03`)が止める。日程・設備・外注・備考は、MRP の再計画のため止めない。工程順の入れ替えは DB 関数 `work_plan_reorder`(1 トランザクション。実績のある作業指示は動かせない)。画面は、読み取り専用の判定にビューの値(`v_work_plan_work_record_count` の `enable_count`)を使う(画面で数えない)。調査と決定は `doc/log/20261202_0001.md`・`20261202_0001_add_1.md`。
-1.  決定の経緯は `issue/20261201_0004.md`・`issue/20261202_0001.md`。
+1.  決定の経緯は `issue/202612.md#20261201_0004`・`issue/202612.md#20261202_0001`。
 
 ## 資材所要計算の結果(読み取り専用)
 資材所要計算の結果は、読み取り専用(`viewOnly`)の台帳として「生産計画」のメニューに出す: 要判断の提案(`mrppending`。ビュー `v_mrp_suggestion` の `run_open` かつ `undecided` で絞る。対象・動きは boolean の列。置き換え前は `v_mrp_pending_suggestion`)、発注予定(`mrppurchase`、`v_mrp_purchase_plan`)、マスタ不備(`mrpissue`、`v_mrp_master_issue`)、資材計画の充足状況(`mrpcoverage`、`v_resource_plan_coverage`)。資材所要計算の画面の結果の表には、提案の `symbol` の列がある。

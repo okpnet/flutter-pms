@@ -52,7 +52,7 @@ ReportDesignerHost(labels: designerLabels(), viewModel: () => DesignerViewModel(
 `test/designer_host_test.dart`(組み込み)・`test/designer_view_model_test.dart`(ViewModel の単体。ファイルは代役 `FakeFiles`)・`test/designer_multi_barcode_test.dart`(複数選択・整列・読み取り専用・バーコードの大きさ)・`test/designer_screen_test.dart`(画面。固定ラベル・言語・注入・部品の追加・編集・Undo・ラベルのタブ)・`test/designer_keys_test.dart`(データのキー: 取り込み・Undo・検査・保存・キーから選んで割り当て)。見た目の確認は利用者が行う(`flutter run -d windows`)。
 
 ## ドキュメント
-要求仕様・設計記述は、アプリの `tools/report_designer/doc/`(手書き)。決定の経緯は、リポジトリのルートの `issue/20261201_0001.md`・`issue/20261201_0004.md`。
+要求仕様・設計記述は、アプリの `tools/report_designer/doc/`(手書き)。決定の経緯は、リポジトリのルートの `issue/202612.md#20261201_0001`・`issue/202612.md#20261201_0004`。
 
 ## 規則: プロジェクト間をまたぐ指示
 指示や実装が、プロジェクト(アプリ・ライブラリ)をまたいで行われるときの`issue`・`doc/log`の扱い。
