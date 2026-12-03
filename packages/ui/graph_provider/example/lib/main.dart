@@ -155,7 +155,8 @@ class _GraphGalleryState extends State<GraphGallery> {
         base + amp * math.sin(i / 3) + rnd.nextDouble() * amp * 0.5;
     final amount = BarLineData(
       categories: labels,
-      cumulativeLabel: '累計',
+      // 折れ線は、その日(時点)の件数(累計ではない。別の単位なので右の軸)
+      line: GraphSeries(label: '件数', values: [for (var i = 0; i < n; i++) wave(i, 20, 8).roundToDouble()]),
       stacks: [
         GraphSeries(label: '国内', values: [for (var i = 0; i < n; i++) wave(i, 800000, 300000)]),
         GraphSeries(label: '海外', values: [for (var i = 0; i < n; i++) wave(i, 300000, 150000)]),

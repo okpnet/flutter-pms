@@ -10,7 +10,8 @@ SizedBox(
     title: '売上(円)',
     data: BarLineData(
       categories: ['1', '2', '3'],
-      cumulativeLabel: '累計',
+      // 折れ線: その区切りの値(累計ではない)。棒と同じ単位なら sharedAxis: true
+      line: GraphSeries(label: '件数', values: [3, 5, 4]),
       stacks: [
         GraphSeries(label: '国内', values: [10, 20, 15]),
         GraphSeries(label: '海外', values: [5, 5, 10]),
@@ -23,7 +24,7 @@ SizedBox(
 | 部品 | データ | 補足 |
 |---|---|---|
 | `RadarGraph(title, data: RadarData)` | 軸(3 つ以上)× 系列 | 担当者の力量など |
-| `BarLineGraph(title, data: BarLineData, valueFormat?)` | 分類 × 区分(積み上げ)。累計は自動 | 右の軸が累計 |
+| `BarLineGraph(title, data: BarLineData, valueFormat?)` | 分類 × 区分(積み上げ)+ 折れ線(その区切りの値) | 折れ線は既定で右に別の軸。棒と同じ単位なら `sharedAxis: true` |
 | `BoxLineGraph(title, data: BoxLineData, valueFormat?, boxLabel?)` | 分類ごとの `BoxStat` + 折れ線 | `BoxStat.fromValues(値の並び)` で四分位を作る |
 
 ## 範囲

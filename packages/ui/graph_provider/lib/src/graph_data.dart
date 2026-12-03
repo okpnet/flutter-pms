@@ -29,16 +29,18 @@ class RadarData {
   };
 }
 
-/// 累積バー+ラインのデータ(金額など)。
+/// バー+ラインのデータ(金額など)。
 ///
-/// 棒は分類(期間の区切り)ごとの値を、区分([stacks])で積み上げる。折れ線は、分類ごとの合計の累計(マーク付き)で、
-/// 右の軸に出す。
+/// 棒は分類(横軸の区切り)ごとの値を、区分([stacks])で積み上げる。折れ線([line])は、**その区切り(時点)の値**
+/// (累計ではない。マーク付き)。折れ線が棒と同じ単位(目標・前年など)なら [sharedAxis] を true にして軸を 1 本にし、
+/// 別の単位(件数・率など)なら false(既定)で、右に別の目盛りを出す。
 @immutable
 class BarLineData {
   const BarLineData({
     required this.categories,
     required this.stacks,
-    required this.cumulativeLabel,
+    required this.line,
+    this.sharedAxis = false,
   });
 
   /// 分類(横軸)の名前。
@@ -47,8 +49,11 @@ class BarLineData {
   /// 棒の区分。各 `values` の長さは [categories] と同じ。
   final List<GraphSeries> stacks;
 
-  /// 折れ線(累計)の凡例の名前。
-  final String cumulativeLabel;
+  /// 折れ線(その区切りの値)。`values` の長さは [categories] と同じ。
+  final GraphSeries line;
+
+  /// 折れ線が棒と同じ単位か(true = 左の軸を共有する。false = 右に別の軸)。
+  final bool sharedAxis;
 
   /// 分類ごとの合計(棒の高さ)。
   List<double> get totals => [
@@ -56,16 +61,11 @@ class BarLineData {
       stacks.fold<double>(0, (sum, s) => sum + s.values[i]),
   ];
 
-  /// 合計の累計(折れ線)。
-  List<double> get cumulative {
-    var run = 0.0;
-    return [for (final t in totals) run += t];
-  }
-
   Map<String, Object?> toJson() => {
     'categories': categories,
     'stacks': [for (final s in stacks) s.toJson()],
-    'cumulativeLabel': cumulativeLabel,
+    'line': line.toJson(),
+    'sharedAxis': sharedAxis,
   };
 }
 

@@ -21,7 +21,8 @@ final _barLine = BarLineData(
     GraphSeries(label: '国内', values: [10, 20, 15, 30]),
     GraphSeries(label: '海外', values: [5, 5, 10, 10]),
   ],
-  cumulativeLabel: '累計',
+  line: const GraphSeries(label: '目標', values: [12, 22, 28, 38]),
+  sharedAxis: true,
 );
 
 final _boxLine = BoxLineData(
@@ -36,9 +37,9 @@ final _boxLine = BoxLineData(
 
 void main() {
   group('データ', () {
-    test('累積: 合計と累計を計算する', () {
+    test('バー+ライン: 棒の合計を計算する。折れ線は累計にせず、与えた値のまま', () {
       expect(_barLine.totals, [15, 25, 25, 40]);
-      expect(_barLine.cumulative, [15, 40, 65, 105]);
+      expect(_barLine.line.values, [12, 22, 28, 38]);
     });
 
     test('箱ひげ: 値の並びから四分位を作る(線形補間)', () {
@@ -48,7 +49,8 @@ void main() {
 
     test('JSON にできる', () {
       expect(_radar.toJson()['axes'], ['溶接', '旋盤', '検査', '設計']);
-      expect(_barLine.toJson()['cumulativeLabel'], '累計');
+      expect((_barLine.toJson()['line'] as Map)['label'], '目標');
+      expect(_barLine.toJson()['sharedAxis'], true);
       expect(_boxLine.toJson()['line'], isA<Map>());
     });
   });
@@ -161,12 +163,34 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('累積バー+ライン: 描画でき、区分と累計の凡例が出る', (tester) async {
+    testWidgets('バー+ライン: 描画でき、区分と折れ線の凡例が出る', (tester) async {
       await tester.pumpWidget(_host(BarLineGraph(title: '売上', data: _barLine)));
       expect(find.text('売上'), findsOneWidget);
       expect(find.text('国内'), findsOneWidget);
       expect(find.text('海外'), findsOneWidget);
-      expect(find.text('累計'), findsOneWidget);
+      expect(find.text('目標'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('バー+ライン: 棒が大きく折れ線が小さくても描画が終わる(右の軸は折れ線の範囲で目盛る)', (tester) async {
+      final big = BarLineData(
+        categories: [for (var i = 0; i < 31; i++) '${i + 1}'],
+        stacks: [GraphSeries(label: '売上', values: [for (var i = 0; i < 31; i++) 800000.0 + i * 1000])],
+        line: GraphSeries(label: '件数', values: [for (var i = 0; i < 31; i++) 3.0 + i % 5]),
+      );
+      await tester.pumpWidget(_host(BarLineGraph(title: '売上', data: big)));
+      expect(find.text('件数'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('バー+ライン: 別の軸(右)でも描画できる', (tester) async {
+      final separate = BarLineData(
+        categories: _barLine.categories,
+        stacks: _barLine.stacks,
+        line: const GraphSeries(label: '件数', values: [3, 5, 4, 8]),
+      );
+      await tester.pumpWidget(_host(BarLineGraph(title: '売上', data: separate)));
+      expect(find.text('件数'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 

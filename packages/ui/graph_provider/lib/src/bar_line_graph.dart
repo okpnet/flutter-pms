@@ -9,10 +9,11 @@ import 'graph_frame.dart';
 import 'graph_theme.dart';
 import 'overlay_axes.dart';
 
-/// 累積バー+ライン(金額など)。棒は区分ごとの積み上げ(左の軸)、折れ線は合計の累計(マーク付き。右の軸)。
+/// バー+ライン(金額など)。棒は区分ごとの積み上げ(左の軸)、折れ線はその区切り(時点)の値(マーク付き。累計ではない)。
+/// 折れ線は、棒と同じ単位なら左の軸を共有し([BarLineData.sharedAxis])、別の単位なら右に別の軸を出す。
 ///
 /// `fl_chart` は棒と折れ線を 1 つのグラフにできないため、同じ大きさの [BarChart]・[LineChart] を重ねる
-/// (軸の予約幅・範囲をそろえる。[OverlayAxes])。触れた棒に、区分ごとの値と累計を出す。
+/// (軸の予約幅・範囲をそろえる。[OverlayAxes])。触れた棒に、区分ごとの値と折れ線の値を出す。
 /// 区切りが多く幅が狭いときは、棒・点を細く小さくする(重ならないように)。
 class BarLineGraph extends StatelessWidget {
   const BarLineGraph({
@@ -40,7 +41,7 @@ class BarLineGraph extends StatelessWidget {
       legend: [
         for (var i = 0; i < data.stacks.length; i++)
           GraphLegendEntry(label: data.stacks[i].label, color: graph.seriesColor(i)),
-        GraphLegendEntry(label: data.cumulativeLabel, color: lineColor, line: true),
+        GraphLegendEntry(label: data.line.label, color: lineColor, line: true),
       ],
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -66,9 +67,11 @@ class BarLineGraph extends StatelessWidget {
     required double dotRadius,
   }) {
     final totals = data.totals;
-    final cumulative = data.cumulative;
-    final left = AxisScale.nice(totals);
-    final right = AxisScale.nice(cumulative);
+    final values = data.line.values;
+    final shared = data.sharedAxis;
+    // 軸を共有するときは、棒と折れ線の両方が収まる 1 つの目盛り
+    final left = AxisScale.nice(shared ? [...totals, ...values] : totals);
+    final right = shared ? left : AxisScale.nice(values);
     String fmt(double v) => valueFormat?.call(v) ?? compactNumber(v);
 
     final bars = BarChart(
@@ -81,10 +84,8 @@ class BarLineGraph extends StatelessWidget {
         titlesData: _axes.visible(
           graph,
           left: left,
-          right: right,
           categories: data.categories,
           leftFormat: valueFormat,
-          rightFormat: valueFormat,
         ),
         barTouchData: BarTouchData(
           touchTooltipData: BarTouchTooltipData(
@@ -98,7 +99,7 @@ class BarLineGraph extends StatelessWidget {
                 [
                   data.categories[i],
                   for (final s in data.stacks) '${s.label}: ${fmt(s.values[i])}',
-                  '${data.cumulativeLabel}: ${fmt(cumulative[i])}',
+                  '${data.line.label}: ${fmt(values[i])}',
                 ].join('\n'),
                 graph.labelStyle.copyWith(color: scheme.onSurface),
               );
@@ -131,11 +132,16 @@ class BarLineGraph extends StatelessWidget {
         maxY: right.max,
         gridData: const FlGridData(show: false),
         borderData: FlBorderData(show: false),
-        titlesData: _axes.overlay(graph),
+        // 右の軸の目盛りは、折れ線のグラフ自身(自分の範囲)で出す。棒のグラフに出すと、範囲がずれる
+        titlesData: _axes.overlay(
+          graph,
+          rightScale: shared ? null : right,
+          rightFormat: valueFormat,
+        ),
         lineTouchData: const LineTouchData(enabled: false),
         lineBarsData: [
           LineChartBarData(
-            spots: [for (var i = 0; i < cumulative.length; i++) FlSpot(i.toDouble(), cumulative[i])],
+            spots: [for (var i = 0; i < values.length; i++) FlSpot(i.toDouble(), values[i])],
             color: lineColor,
             barWidth: graph.lineWidth,
             isCurved: false,

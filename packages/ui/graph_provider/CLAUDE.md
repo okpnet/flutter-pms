@@ -8,13 +8,13 @@
     | 部品 | 用途の例 | 描き方 |
     |---|---|---|
     | `RadarGraph` | 担当者の力量 | `fl_chart` の `RadarChart`。系列 = 担当者・目標。軸は 3 つ以上 |
-    | `BarLineGraph` | 金額 | 区分ごとの**積み上げ棒**(左の軸)+ 合計の**累計の折れ線**(マーク付き。右の軸) |
+    | `BarLineGraph` | 金額 | 区分ごとの**積み上げ棒**(左の軸)+ **その区切り(時点)の値の折れ線**(マーク付き。累計ではない)。折れ線が棒と同じ単位なら軸を共有(`sharedAxis`)、別の単位なら右に別の軸 |
     | `BoxLineGraph` | 率 | **箱ひげ**(Q1〜Q3 の箱・中央値・最小〜最大のひげ)+ 平均などの折れ線(マーク付き) |
 1.  `fl_chart` は、棒と折れ線を 1 つのグラフにできず、箱ひげも持たない。棒・箱は `BarChart`、折れ線・ひげ・中央値は `LineChart` を**同じ大きさで重ねて**描く(`OverlayAxes`。軸の予約幅・X の範囲をそろえ、上のグラフは目盛りの文字を出さずに幅だけを予約する)。触れる操作(吹き出し)は下の棒のグラフだけ。上は `IgnorePointer`。
 1.  枠は `GraphFrame`: **高さ = 幅の 1/3**(`heightRatio`。幅は置く側が決める。ダッシュボードでは全幅の 1/1・1/2)、**上部の中央に表題**、その下に凡例(区分を色だけで伝えないため)。
 1.  見た目は `GraphTheme`(`ThemeExtension`)で決める。系列の色(`palette`・`seriesColor`)・棒の太さ(`barWidth`)・線の太さ(`lineWidth`)・点の大きさ(`pointRadius`)・ひげ・箱の枠・罫線・レーダーの塗りと目盛りの数・表題と軸の文字様式。`ThemeData.extensions` に入れて差し替える(依存の注入。`LoadingTheme` と同じ)。入れなければ、現在の `ColorScheme` から作る(`GraphTheme.fromScheme`)。**`theme_lib` には依存しない**。`theme_lib` の `ThemeBuilder` が、すべてのテーマに `GraphTheme.fromScheme` を入れる(系列の色 = primary・secondary・tertiary + primary の色相をずらした 3 色)。区分の色が足りない・別の色にしたいテーマが出たら、テーマの色の個別上書きに足す。
 1.  範囲(`GraphPeriod`・`GraphRangeUnit`): 時(5 分ごと 12 区切り)・日(1 時間ごと 24 区切り)・月(1 日ごと)・年(1 か月ごと 12 区切り)。**標準は 1 か月**(`GraphPeriod.defaultPeriod`)。範囲から横軸の区切りと時間の幅を決めるだけ。範囲の設定の保存と、データの取得は使う側。
-1.  データの型(`RadarData`・`BarLineData`・`BoxLineData`・`BoxStat`・`GraphSeries`)は純粋な値で、JSON にできる(`toJson`。エラーの追跡用)。累計・合計は `BarLineData` が計算する。箱ひげの四分位は `BoxStat.fromValues`(線形補間)。
+1.  データの型(`RadarData`・`BarLineData`・`BoxLineData`・`BoxStat`・`GraphSeries`)は純粋な値で、JSON にできる(`toJson`。エラーの追跡用)。棒の合計は `BarLineData` が計算する(折れ線は呼び出し側が渡した値のまま)。箱ひげの四分位は `BoxStat.fromValues`(線形補間)。
 1.  文言は持たない(表題・凡例・軸の単位は呼び出し側が多言語にして渡す。軸・吹き出しの値の書式は `valueFormat`)。ログは持たない。
 
 ## 構成
