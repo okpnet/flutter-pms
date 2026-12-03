@@ -1,0 +1,188 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:graph_provider/graph_provider.dart';
+
+Widget _host(Widget child, {double width = 600, ThemeData? theme}) => MaterialApp(
+  theme: theme,
+  home: Scaffold(body: Center(child: SizedBox(width: width, child: child))),
+);
+
+final _radar = RadarData(
+  axes: ['溶接', '旋盤', '検査', '設計'],
+  series: [
+    GraphSeries(label: '田中', values: [4, 3, 5, 2]),
+    GraphSeries(label: '目標', values: [3, 3, 3, 3]),
+  ],
+);
+
+final _barLine = BarLineData(
+  categories: ['1', '2', '3', '4'],
+  stacks: const [
+    GraphSeries(label: '国内', values: [10, 20, 15, 30]),
+    GraphSeries(label: '海外', values: [5, 5, 10, 10]),
+  ],
+  cumulativeLabel: '累計',
+);
+
+final _boxLine = BoxLineData(
+  categories: const ['1', '2', '3'],
+  boxes: const [
+    BoxStat(min: 90, q1: 93, median: 95, q3: 97, max: 99),
+    BoxStat(min: 85, q1: 90, median: 93, q3: 96, max: 98),
+    BoxStat(min: 92, q1: 94, median: 96, q3: 97, max: 100),
+  ],
+  line: const GraphSeries(label: '平均', values: [94.5, 92, 95.5]),
+);
+
+void main() {
+  group('データ', () {
+    test('累積: 合計と累計を計算する', () {
+      expect(_barLine.totals, [15, 25, 25, 40]);
+      expect(_barLine.cumulative, [15, 40, 65, 105]);
+    });
+
+    test('箱ひげ: 値の並びから四分位を作る(線形補間)', () {
+      final b = BoxStat.fromValues([5, 1, 3, 2, 4]);
+      expect([b.min, b.q1, b.median, b.q3, b.max], [1, 2, 3, 4, 5]);
+    });
+
+    test('JSON にできる', () {
+      expect(_radar.toJson()['axes'], ['溶接', '旋盤', '検査', '設計']);
+      expect(_barLine.toJson()['cumulativeLabel'], '累計');
+      expect(_boxLine.toJson()['line'], isA<Map>());
+    });
+  });
+
+  group('範囲', () {
+    test('標準は 1 か月。月の日数だけ区切る', () {
+      final p = GraphPeriod.defaultPeriod(DateTime(2026, 2, 15));
+      expect(p.unit, GraphRangeUnit.month);
+      expect(p.from, DateTime(2026, 2));
+      expect(p.to, DateTime(2026, 3));
+      expect(p.bucketCount, 28);
+      expect(p.bucketLabels.first, '1');
+      expect(p.bucketLabels.last, '28');
+    });
+
+    test('時・日・年の区切り', () {
+      final end = DateTime(2026, 12, 3, 14, 20);
+      final hour = GraphPeriod(GraphRangeUnit.hour, end);
+      expect(hour.from, DateTime(2026, 12, 3, 14));
+      expect(hour.bucketCount, 12);
+      expect(hour.bucketStart(1), DateTime(2026, 12, 3, 14, 5));
+      final day = GraphPeriod(GraphRangeUnit.day, end);
+      expect(day.to, DateTime(2026, 12, 4));
+      expect(day.bucketCount, 24);
+      final year = GraphPeriod(GraphRangeUnit.year, end);
+      expect(year.from, DateTime(2026));
+      expect(year.to, DateTime(2027));
+      expect(year.bucketCount, 12);
+    });
+  });
+
+  group('軸', () {
+    test('きりのよい目盛り', () {
+      final s = AxisScale.nice([0, 87]);
+      expect(s.min, 0);
+      expect(s.max, greaterThanOrEqualTo(87));
+      expect(s.interval, 20);
+    });
+
+    test('0 から始めない(率)', () {
+      final s = AxisScale.nice([85, 100], zeroBased: false);
+      expect(s.min, lessThanOrEqualTo(85));
+      expect(s.max, greaterThanOrEqualTo(100));
+    });
+
+    test('数値を短くする', () {
+      expect(compactNumber(1200), '1.2K');
+      expect(compactNumber(3400000), '3.4M');
+      expect(compactNumber(50), '50');
+    });
+  });
+
+  group('テーマ', () {
+    testWidgets('登録が無ければ ColorScheme から作る', (tester) async {
+      late GraphTheme graph;
+      await tester.pumpWidget(
+        _host(Builder(builder: (c) {
+          graph = GraphTheme.of(c);
+          return const SizedBox();
+        })),
+      );
+      final scheme = ThemeData().colorScheme;
+      expect(graph.palette.first, scheme.primary);
+      expect(graph.palette.length, greaterThanOrEqualTo(6));
+      expect(graph.seriesColor(graph.palette.length), graph.palette.first);
+    });
+
+    testWidgets('ThemeData.extensions で差し替えられる(棒の太さ・色)', (tester) async {
+      late GraphTheme graph;
+      const custom = GraphTheme(
+        palette: [Colors.red, Colors.blue],
+        axisColor: Colors.black,
+        gridColor: Colors.grey,
+        labelColor: Colors.black54,
+        titleStyle: TextStyle(),
+        labelStyle: TextStyle(),
+        barWidth: 30,
+      );
+      await tester.pumpWidget(
+        _host(
+          Builder(builder: (c) {
+            graph = GraphTheme.of(c);
+            return const SizedBox();
+          }),
+          theme: ThemeData(extensions: const [custom]),
+        ),
+      );
+      expect(graph.barWidth, 30);
+      expect(graph.palette.first, Colors.red);
+    });
+  });
+
+  group('グラフ', () {
+    testWidgets('枠の高さは幅の 1/3、表題は上部の中央', (tester) async {
+      await tester.pumpWidget(_host(RadarGraph(title: '力量', data: _radar), width: 600));
+      expect(tester.getSize(find.byKey(const ValueKey('graphFrame'))), const Size(600, 200));
+      final title = tester.getCenter(find.byKey(const ValueKey('graphTitle')));
+      final frame = tester.getRect(find.byKey(const ValueKey('graphFrame')));
+      expect(title.dx, closeTo(frame.center.dx, 1));
+      expect(title.dy, lessThan(frame.top + 30));
+      await tester.pumpWidget(_host(RadarGraph(title: '力量', data: _radar), width: 300));
+      expect(tester.getSize(find.byKey(const ValueKey('graphFrame'))), const Size(300, 100));
+    });
+
+    testWidgets('レーダー: 表題と凡例が出る', (tester) async {
+      await tester.pumpWidget(_host(RadarGraph(title: '力量', data: _radar)));
+      expect(find.text('力量'), findsOneWidget);
+      expect(find.text('田中'), findsOneWidget);
+      expect(find.text('目標'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('累積バー+ライン: 描画でき、区分と累計の凡例が出る', (tester) async {
+      await tester.pumpWidget(_host(BarLineGraph(title: '売上', data: _barLine)));
+      expect(find.text('売上'), findsOneWidget);
+      expect(find.text('国内'), findsOneWidget);
+      expect(find.text('海外'), findsOneWidget);
+      expect(find.text('累計'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('箱ひげ+ライン: 描画でき、平均の凡例が出る', (tester) async {
+      await tester.pumpWidget(_host(BoxLineGraph(title: '良品率', data: _boxLine, boxLabel: '偏差')));
+      expect(find.text('良品率'), findsOneWidget);
+      expect(find.text('偏差'), findsOneWidget);
+      expect(find.text('平均'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('ダークテーマでも描画できる', (tester) async {
+      await tester.pumpWidget(
+        _host(BarLineGraph(title: '売上', data: _barLine), theme: ThemeData.dark()),
+      );
+      expect(tester.takeException(), isNull);
+    });
+  });
+}

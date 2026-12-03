@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:graph_provider/graph_provider.dart' show GraphTheme;
 import 'package:loadux_lib/loadux_lib.dart' show LoadingTheme;
 
 import '../model/theme_definition.dart';
@@ -145,13 +146,16 @@ abstract final class ThemeBuilder {
         ),
       ),
     );
+    final text = _textTheme(theme.textTheme).apply(
+      bodyColor: colors.onSurface,
+      displayColor: colors.onSurface,
+    );
     return theme.copyWith(
       focusColor: overrides['focus'],
       // 文字・アイコンの色は配色に従わせる(既定の文字は、明るさだけで黒/白に決まり、配色の背景と同じ色になることがある)
-      textTheme: _textTheme(theme.textTheme).apply(
-        bodyColor: colors.onSurface,
-        displayColor: colors.onSurface,
-      ),
+      textTheme: text,
+      // グラフ(graph_provider)の見た目。系列の色・線や棒の太さ。色は配色から作る
+      extensions: [...theme.extensions.values, GraphTheme.fromScheme(colors, text)],
       iconTheme: IconThemeData(color: colors.onSurfaceVariant),
       listTileTheme: ListTileThemeData(
         iconColor: colors.onSurfaceVariant,
