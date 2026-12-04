@@ -39,11 +39,11 @@ class GraphFrame extends StatelessWidget {
     this.bottomAxisName,
     this.minWidth = defaultMinWidth,
     this.unavailableText,
-    this.rows = 1,
-  }) : assert(rows >= 1);
+    this.chartHeight,
+  });
 
-  /// 行数。2 以上のとき、高さは「幅の 1/3 + (行数 − 1) × グラフ 1 行の高さ」(折り返して並べるグラフ用。
-  /// 1 行のときは、高さは幅の 1/3)。
+  /// グラフに欲しい高さ(縦横が同じ形のグラフ用。例: レーダーの行数 × 1 つの高さ)。
+  /// 幅の 1/3 の枠で足りるときは枠の高さは変わらず(幅の 1/3)、足りないときだけ、その分だけ高くする。
 
   /// 最小の幅(これより狭いときは、グラフの代わりに「表示できません」を出す)。
   final double minWidth;
@@ -51,7 +51,7 @@ class GraphFrame extends StatelessWidget {
   /// 「表示できません」の文字(ローカライズした文字を渡す。null は印だけ)。
   final String? unavailableText;
 
-  final int rows;
+  final double? chartHeight;
 
   /// [minWidth] の標準。
   static const defaultMinWidth = 200.0;
@@ -113,7 +113,10 @@ class GraphFrame extends StatelessWidget {
             4;
         final tooSmall = width < minWidth || chartH < minChartHeight;
         // 折り返すときは、グラフ 1 行分の高さを足す(小さすぎるときは足さない)
-        final height = tooSmall ? base : base + (rows - 1) * chartH;
+        final want = chartHeight;
+        final height = (tooSmall || want == null || want <= chartH)
+            ? base
+            : base + (want - chartH);
         return SizedBox(
           width: width,
           height: height,

@@ -51,11 +51,18 @@ class RadarGraph extends StatelessWidget {
   static const columnsForFull = 4;
 
   /// 横に収まる数(1 つ [minPanelWidth] 以上。最低 1)。[width] は枠の幅。
-  int _fit(double width) {
-    // 枠の余白と、横に置く凡例の分を引く(凡例の幅は目安)
-    final side = legendPosition == GraphLegendPosition.top ? 0.0 : 96.0;
-    return ((width - 24 - side) ~/ minPanelWidth).clamp(1, columns);
-  }
+  int _fit(double width, double side) =>
+      ((width - 24 - side) ~/ minPanelWidth).clamp(1, columns);
+
+  /// 凡例を横に置く幅の目安(枠の幅から引く)。
+  static const sideLegendWidth = 96.0;
+
+  /// これより狭い幅では、凡例を上にする(レーダーに幅を使うため)。
+  static const narrowWidth = 500.0;
+
+  /// レーダー 1 行(サブタイトル・軸名を含む)の高さの範囲。高さは、セルの幅をこの範囲に収めた値。
+  static const minRowHeight = 150.0;
+  static const maxRowHeight = 220.0;
 
   @override
   Widget build(BuildContext context) {
@@ -73,16 +80,29 @@ class RadarGraph extends StatelessWidget {
             ? constraints.maxWidth
             : MediaQuery.sizeOf(context).width;
         // 収まらない分は折り返す(行ごとに同じ列数。最後の行が少ないときは空きを置く)
-        final maxFit = shown.isEmpty ? 1 : _fit(width).clamp(1, shown.length);
+        final legendAt = width < narrowWidth
+            ? GraphLegendPosition.top
+            : legendPosition;
+        final side = legendAt == GraphLegendPosition.top
+            ? 0.0
+            : sideLegendWidth;
+        final maxFit = shown.isEmpty
+            ? 1
+            : _fit(width, side).clamp(1, shown.length);
         final rowCount = shown.isEmpty ? 1 : (shown.length / maxFit).ceil();
         // 行ごとの数をそろえる(4 つなら 3 + 1 ではなく 2 + 2)
         final fit = shown.isEmpty ? 1 : (shown.length / rowCount).ceil();
+        // 1 行の高さ = セルの幅(150〜220)。枠(幅の 1/3)で足りるときは枠は変わらず、足りないときだけ高くする
+        final cell = ((width - 24 - side) / fit).clamp(
+          minRowHeight,
+          maxRowHeight,
+        );
         return GraphFrame(
           title: title,
-          legendPosition: legendPosition,
+          legendPosition: legendAt,
           minWidth: minWidth,
           unavailableText: unavailableText,
-          rows: rowCount,
+          chartHeight: rowCount * cell,
           legend: [
             for (var i = 0; i < legendSource.length; i++)
               GraphLegendEntry(

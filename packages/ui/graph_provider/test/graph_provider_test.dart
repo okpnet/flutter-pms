@@ -155,9 +155,9 @@ void main() {
   });
 
   group('グラフ', () {
-    testWidgets('枠の高さは幅の 1/3、表題は上部の中央', (tester) async {
+    testWidgets('枠の高さは幅の 1/3(バー・ライン)、表題は上部の中央', (tester) async {
       await tester.pumpWidget(
-        _host(RadarGraph(title: '力量', panels: [_radar]), width: 600),
+        _host(BarLineGraph(title: '力量', data: _barLine), width: 600),
       );
       expect(
         tester.getSize(find.byKey(const ValueKey('graphFrame'))),
@@ -168,7 +168,7 @@ void main() {
       expect(title.dx, closeTo(frame.center.dx, 1));
       expect(title.dy, lessThan(frame.top + 30));
       await tester.pumpWidget(
-        _host(RadarGraph(title: '力量', panels: [_radar]), width: 300),
+        _host(BarLineGraph(title: '力量', data: _barLine), width: 300),
       );
       expect(
         tester.getSize(find.byKey(const ValueKey('graphFrame'))),
@@ -301,6 +301,36 @@ void main() {
           tester.getCenter(find.text(s)).dy.round(),
       };
       expect(ys.length, 2);
+    });
+
+    testWidgets('レーダー: 4 つ横 1 列(1/1)は枠が幅の 1/3 のまま。狭いときは高くなる', (tester) async {
+      final panels = [
+        for (final s in ['A', 'B', 'C', 'D'])
+          RadarData(subtitle: s, axes: _radar.axes, series: _radar.series),
+      ];
+      Finder frame() => find.byKey(const ValueKey('graphFrame'));
+      await tester.pumpWidget(
+        _host(RadarGraph(title: '力量', panels: panels, columns: 4), width: 1000),
+      );
+      var s = tester.getSize(frame());
+      expect(s.height, closeTo(s.width / 3, 0.01));
+      final ys = {
+        for (final t in ['A', 'B', 'C', 'D'])
+          tester.getCenter(find.text(t)).dy.round(),
+      };
+      expect(ys.length, 1);
+      // 幅 1/2 の設定(columns 2)は、2 つだけ
+      await tester.pumpWidget(
+        _host(RadarGraph(title: '力量', panels: panels, columns: 2), width: 600),
+      );
+      expect(find.byKey(const ValueKey('radarSubtitle')), findsNWidgets(2));
+      // 狭い(500 未満)ときは凡例が上になり、レーダーの高さが確保される
+      await tester.pumpWidget(
+        _host(RadarGraph(title: '力量', panels: panels, columns: 2), width: 420),
+      );
+      s = tester.getSize(frame());
+      expect(s.height, greaterThan(s.width / 3 + 20));
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('軸名とマークの大きさを受け取れる', (tester) async {
