@@ -22,9 +22,9 @@ class GraphTheme extends ThemeExtension<GraphTheme> {
     required this.titleStyle,
     required this.labelStyle,
     this.barWidth = 14,
-    this.barRadius = 3,
+    this.barRadius = 0,
     this.lineWidth = 2.5,
-    this.pointRadius = 4,
+    this.pointRadius = 2,
     this.whiskerWidth = 1.5,
     this.boxBorderWidth = 1.5,
     this.gridWidth = 1,
@@ -97,7 +97,7 @@ class GraphTheme extends ThemeExtension<GraphTheme> {
   /// 棒の太さ(論理ピクセル)。
   final double barWidth;
 
-  /// 棒の上の角丸。
+  /// 棒の上の角丸(標準は 0 = 角はシャープ)。
   final double barRadius;
 
   /// 折れ線の太さ。
@@ -187,8 +187,16 @@ class GraphTheme extends ThemeExtension<GraphTheme> {
       whiskerWidth: lerpDouble(whiskerWidth, other.whiskerWidth, t)!,
       boxBorderWidth: lerpDouble(boxBorderWidth, other.boxBorderWidth, t)!,
       gridWidth: lerpDouble(gridWidth, other.gridWidth, t)!,
-      radarFillOpacity: lerpDouble(radarFillOpacity, other.radarFillOpacity, t)!,
-      radarBorderWidth: lerpDouble(radarBorderWidth, other.radarBorderWidth, t)!,
+      radarFillOpacity: lerpDouble(
+        radarFillOpacity,
+        other.radarFillOpacity,
+        t,
+      )!,
+      radarBorderWidth: lerpDouble(
+        radarBorderWidth,
+        other.radarBorderWidth,
+        t,
+      )!,
       ringCount: t < 0.5 ? ringCount : other.ringCount,
     );
   }

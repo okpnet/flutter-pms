@@ -2,10 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:graph_provider/graph_provider.dart';
 
-Widget _host(Widget child, {double width = 600, ThemeData? theme}) => MaterialApp(
-  theme: theme,
-  home: Scaffold(body: Center(child: SizedBox(width: width, child: child))),
-);
+Widget _host(Widget child, {double width = 600, ThemeData? theme}) =>
+    MaterialApp(
+      theme: theme,
+      home: Scaffold(
+        body: Center(
+          child: SizedBox(width: width, child: child),
+        ),
+      ),
+    );
 
 final _radar = RadarData(
   axes: ['溶接', '旋盤', '検査', '設計'],
@@ -107,10 +112,14 @@ void main() {
     testWidgets('登録が無ければ ColorScheme から作る', (tester) async {
       late GraphTheme graph;
       await tester.pumpWidget(
-        _host(Builder(builder: (c) {
-          graph = GraphTheme.of(c);
-          return const SizedBox();
-        })),
+        _host(
+          Builder(
+            builder: (c) {
+              graph = GraphTheme.of(c);
+              return const SizedBox();
+            },
+          ),
+        ),
       );
       final scheme = ThemeData().colorScheme;
       expect(graph.palette.first, scheme.primary);
@@ -131,10 +140,12 @@ void main() {
       );
       await tester.pumpWidget(
         _host(
-          Builder(builder: (c) {
-            graph = GraphTheme.of(c);
-            return const SizedBox();
-          }),
+          Builder(
+            builder: (c) {
+              graph = GraphTheme.of(c);
+              return const SizedBox();
+            },
+          ),
           theme: ThemeData(extensions: const [custom]),
         ),
       );
@@ -145,18 +156,106 @@ void main() {
 
   group('グラフ', () {
     testWidgets('枠の高さは幅の 1/3、表題は上部の中央', (tester) async {
-      await tester.pumpWidget(_host(RadarGraph(title: '力量', data: _radar), width: 600));
-      expect(tester.getSize(find.byKey(const ValueKey('graphFrame'))), const Size(600, 200));
+      await tester.pumpWidget(
+        _host(RadarGraph(title: '力量', panels: [_radar]), width: 600),
+      );
+      expect(
+        tester.getSize(find.byKey(const ValueKey('graphFrame'))),
+        const Size(600, 200),
+      );
       final title = tester.getCenter(find.byKey(const ValueKey('graphTitle')));
       final frame = tester.getRect(find.byKey(const ValueKey('graphFrame')));
       expect(title.dx, closeTo(frame.center.dx, 1));
       expect(title.dy, lessThan(frame.top + 30));
-      await tester.pumpWidget(_host(RadarGraph(title: '力量', data: _radar), width: 300));
-      expect(tester.getSize(find.byKey(const ValueKey('graphFrame'))), const Size(300, 100));
+      await tester.pumpWidget(
+        _host(RadarGraph(title: '力量', panels: [_radar]), width: 300),
+      );
+      expect(
+        tester.getSize(find.byKey(const ValueKey('graphFrame'))),
+        const Size(300, 100),
+      );
+    });
+
+    testWidgets('レーダー: 複数のデータを並べ、サブタイトルが 1 つずつ出る。並べる数は columns まで', (
+      tester,
+    ) async {
+      RadarData p(String s) =>
+          RadarData(subtitle: s, axes: _radar.axes, series: _radar.series);
+      final panels = [p('A'), p('B'), p('C'), p('D'), p('E')];
+      await tester.pumpWidget(
+        _host(
+          RadarGraph(
+            title: '力量',
+            panels: panels,
+            columns: RadarGraph.columnsForHalf,
+          ),
+          width: 600,
+        ),
+      );
+      expect(find.byKey(const ValueKey('radarSubtitle')), findsNWidgets(2));
+      await tester.pumpWidget(
+        _host(
+          RadarGraph(
+            title: '力量',
+            panels: panels,
+            columns: RadarGraph.columnsForFull,
+          ),
+          width: 900,
+        ),
+      );
+      expect(find.byKey(const ValueKey('radarSubtitle')), findsNWidgets(4));
+      expect(find.text('E'), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('レーダー: 凡例を左・右に選べる', (tester) async {
+      for (final pos in [GraphLegendPosition.left, GraphLegendPosition.right]) {
+        await tester.pumpWidget(
+          _host(
+            RadarGraph(title: '力量', panels: [_radar], legendPosition: pos),
+            width: 600,
+          ),
+        );
+        final legend = tester.getCenter(find.text('田中')).dx;
+        final center = tester
+            .getCenter(find.byKey(const ValueKey('graphFrame')))
+            .dx;
+        expect(
+          pos == GraphLegendPosition.left ? legend < center : legend > center,
+          isTrue,
+        );
+      }
+    });
+
+    testWidgets('軸名とマークの大きさを受け取れる', (tester) async {
+      await tester.pumpWidget(
+        _host(
+          BarLineGraph(
+            title: '売上',
+            data: _barLine,
+            markRadius: 5,
+            valueAxisName: '円',
+            lineAxisName: '件',
+            categoryAxisName: '日',
+          ),
+        ),
+      );
+      expect(find.byKey(const ValueKey('graphLeftAxisName')), findsOneWidget);
+      expect(find.text('日'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    test('標準: 棒の角はシャープ・マークは 2', () {
+      final t = GraphTheme.fromScheme(
+        const ColorScheme.light(),
+        const TextTheme(),
+      );
+      expect(t.barRadius, 0);
+      expect(t.pointRadius, 2);
     });
 
     testWidgets('レーダー: 表題と凡例が出る', (tester) async {
-      await tester.pumpWidget(_host(RadarGraph(title: '力量', data: _radar)));
+      await tester.pumpWidget(_host(RadarGraph(title: '力量', panels: [_radar])));
       expect(find.text('力量'), findsOneWidget);
       expect(find.text('田中'), findsOneWidget);
       expect(find.text('目標'), findsOneWidget);
@@ -175,8 +274,16 @@ void main() {
     testWidgets('バー+ライン: 棒が大きく折れ線が小さくても描画が終わる(右の軸は折れ線の範囲で目盛る)', (tester) async {
       final big = BarLineData(
         categories: [for (var i = 0; i < 31; i++) '${i + 1}'],
-        stacks: [GraphSeries(label: '売上', values: [for (var i = 0; i < 31; i++) 800000.0 + i * 1000])],
-        line: GraphSeries(label: '件数', values: [for (var i = 0; i < 31; i++) 3.0 + i % 5]),
+        stacks: [
+          GraphSeries(
+            label: '売上',
+            values: [for (var i = 0; i < 31; i++) 800000.0 + i * 1000],
+          ),
+        ],
+        line: GraphSeries(
+          label: '件数',
+          values: [for (var i = 0; i < 31; i++) 3.0 + i % 5],
+        ),
       );
       await tester.pumpWidget(_host(BarLineGraph(title: '売上', data: big)));
       expect(find.text('件数'), findsOneWidget);
@@ -195,7 +302,9 @@ void main() {
     });
 
     testWidgets('箱ひげ+ライン: 描画でき、平均の凡例が出る', (tester) async {
-      await tester.pumpWidget(_host(BoxLineGraph(title: '良品率', data: _boxLine, boxLabel: '偏差')));
+      await tester.pumpWidget(
+        _host(BoxLineGraph(title: '良品率', data: _boxLine, boxLabel: '偏差')),
+      );
       expect(find.text('良品率'), findsOneWidget);
       expect(find.text('偏差'), findsOneWidget);
       expect(find.text('平均'), findsOneWidget);
@@ -204,7 +313,10 @@ void main() {
 
     testWidgets('ダークテーマでも描画できる', (tester) async {
       await tester.pumpWidget(
-        _host(BarLineGraph(title: '売上', data: _barLine), theme: ThemeData.dark()),
+        _host(
+          BarLineGraph(title: '売上', data: _barLine),
+          theme: ThemeData.dark(),
+        ),
       );
       expect(tester.takeException(), isNull);
     });

@@ -21,7 +21,17 @@ class BoxLineGraph extends StatelessWidget {
     required this.data,
     this.valueFormat,
     this.boxLabel = '',
+    this.markRadius,
+    this.valueAxisName,
+    this.categoryAxisName,
   });
+
+  /// 折れ線のマークの半径。null は [GraphTheme.pointRadius](標準)。
+  final double? markRadius;
+
+  /// 軸の名前(ローカライズした文字を渡す)。縦軸・横軸。
+  final String? valueAxisName;
+  final String? categoryAxisName;
 
   final String title;
   final BoxLineData data;
@@ -92,7 +102,10 @@ class BoxLineGraph extends StatelessWidget {
                   toY: data.boxes[i].q3,
                   width: boxWidth,
                   color: boxColor.withValues(alpha: 0.35),
-                  borderSide: BorderSide(color: boxColor, width: graph.boxBorderWidth),
+                  borderSide: BorderSide(
+                    color: boxColor,
+                    width: graph.boxBorderWidth,
+                  ),
                   borderRadius: BorderRadius.circular(graph.barRadius * 0.5),
                 ),
               ],
@@ -103,26 +116,47 @@ class BoxLineGraph extends StatelessWidget {
 
     return GraphFrame(
       title: title,
+      leftAxisName: valueAxisName,
+      bottomAxisName: categoryAxisName,
       legend: [
-        if (boxLabel.isNotEmpty) GraphLegendEntry(label: boxLabel, color: boxColor),
-        GraphLegendEntry(label: data.line.label, color: lineColor, line: true),
+        if (boxLabel.isNotEmpty)
+          GraphLegendEntry(label: boxLabel, color: boxColor),
+        GraphLegendEntry(
+          label: data.line.label,
+          color: lineColor,
+          line: true,
+          markRadius: markRadius,
+        ),
       ],
       child: LayoutBuilder(
         builder: (context, constraints) {
           // 箱の半幅を X の単位(1 分類 = 1)にする(中央値の線を箱の幅にそろえるため)
           final measured = axes.slotWidth(constraints.maxWidth, n);
           final slot = measured > 0 ? measured : 1.0;
-          final boxWidth = measured > 0 ? math.min(graph.barWidth, slot * 0.7) : graph.barWidth;
-          final dotRadius = measured > 0 ? math.min(graph.pointRadius, math.max(2.0, slot * 0.3)) : graph.pointRadius;
+          final boxWidth = measured > 0
+              ? math.min(graph.barWidth, slot * 0.7)
+              : graph.barWidth;
+          final dotRadius = measured > 0
+              ? math.min(
+                  markRadius ?? graph.pointRadius,
+                  math.max(2.0, slot * 0.3),
+                )
+              : markRadius ?? graph.pointRadius;
           final half = (boxWidth / 2) / slot;
-          LineChartBarData segment(double x0, double y0, double x1, double y1, Color c, double w) =>
-              LineChartBarData(
-                spots: [FlSpot(x0, y0), FlSpot(x1, y1)],
-                color: c,
-                barWidth: w,
-                isCurved: false,
-                dotData: const FlDotData(show: false),
-              );
+          LineChartBarData segment(
+            double x0,
+            double y0,
+            double x1,
+            double y1,
+            Color c,
+            double w,
+          ) => LineChartBarData(
+            spots: [FlSpot(x0, y0), FlSpot(x1, y1)],
+            color: c,
+            barWidth: w,
+            isCurved: false,
+            dotData: const FlDotData(show: false),
+          );
           final line = LineChart(
             LineChartData(
               minX: -0.5,
@@ -136,30 +170,75 @@ class BoxLineGraph extends StatelessWidget {
               lineBarsData: [
                 for (var i = 0; i < n; i++) ...[
                   // ひげ(箱の外側だけ)と、その先の横線
-                  segment(i.toDouble(), data.boxes[i].min, i.toDouble(), data.boxes[i].q1, graph.labelColor, graph.whiskerWidth),
-                  segment(i.toDouble(), data.boxes[i].q3, i.toDouble(), data.boxes[i].max, graph.labelColor, graph.whiskerWidth),
-                  segment(i - half * 0.5, data.boxes[i].min, i + half * 0.5, data.boxes[i].min, graph.labelColor, graph.whiskerWidth),
-                  segment(i - half * 0.5, data.boxes[i].max, i + half * 0.5, data.boxes[i].max, graph.labelColor, graph.whiskerWidth),
+                  segment(
+                    i.toDouble(),
+                    data.boxes[i].min,
+                    i.toDouble(),
+                    data.boxes[i].q1,
+                    graph.labelColor,
+                    graph.whiskerWidth,
+                  ),
+                  segment(
+                    i.toDouble(),
+                    data.boxes[i].q3,
+                    i.toDouble(),
+                    data.boxes[i].max,
+                    graph.labelColor,
+                    graph.whiskerWidth,
+                  ),
+                  segment(
+                    i - half * 0.5,
+                    data.boxes[i].min,
+                    i + half * 0.5,
+                    data.boxes[i].min,
+                    graph.labelColor,
+                    graph.whiskerWidth,
+                  ),
+                  segment(
+                    i - half * 0.5,
+                    data.boxes[i].max,
+                    i + half * 0.5,
+                    data.boxes[i].max,
+                    graph.labelColor,
+                    graph.whiskerWidth,
+                  ),
                   // 中央値(箱の幅いっぱい)
-                  segment(i - half, data.boxes[i].median, i + half, data.boxes[i].median, boxColor, graph.whiskerWidth * 1.6),
+                  segment(
+                    i - half,
+                    data.boxes[i].median,
+                    i + half,
+                    data.boxes[i].median,
+                    boxColor,
+                    graph.whiskerWidth * 1.6,
+                  ),
                 ],
                 LineChartBarData(
-                  spots: [for (var i = 0; i < n; i++) FlSpot(i.toDouble(), data.line.values[i])],
+                  spots: [
+                    for (var i = 0; i < n; i++)
+                      FlSpot(i.toDouble(), data.line.values[i]),
+                  ],
                   color: lineColor,
                   barWidth: graph.lineWidth,
                   isCurved: false,
                   dotData: FlDotData(
                     show: true,
-                    getDotPainter: (spot, percent, bar, index) => markDot(graph, lineColor, scheme.surface, radius: dotRadius),
+                    getDotPainter: (spot, percent, bar, index) => markDot(
+                      graph,
+                      lineColor,
+                      scheme.surface,
+                      radius: dotRadius,
+                    ),
                   ),
                 ),
               ],
             ),
           );
-          return Stack(children: [
-            Positioned.fill(child: barsOf(boxWidth)),
-            Positioned.fill(child: IgnorePointer(child: line)),
-          ]);
+          return Stack(
+            children: [
+              Positioned.fill(child: barsOf(boxWidth)),
+              Positioned.fill(child: IgnorePointer(child: line)),
+            ],
+          );
         },
       ),
     );

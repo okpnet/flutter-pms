@@ -15,7 +15,10 @@ class GraphSeries {
 /// レーダーチャートのデータ(担当者の力量など)。軸は 3 つ以上(2 つ以下では描けない)。
 @immutable
 class RadarData {
-  const RadarData({required this.axes, required this.series});
+  const RadarData({required this.axes, required this.series, this.subtitle});
+
+  /// サブタイトル(1 つのレーダーチャートに 1 つ。例: 担当者の名前)。null・空は出さない。
+  final String? subtitle;
 
   /// 軸の名前(例: 力量の名称)。
   final List<String> axes;
@@ -24,6 +27,7 @@ class RadarData {
   final List<GraphSeries> series;
 
   Map<String, Object?> toJson() => {
+    if (subtitle != null) 'subtitle': subtitle,
     'axes': axes,
     'series': [for (final s in series) s.toJson()],
   };

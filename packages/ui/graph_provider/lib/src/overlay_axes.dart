@@ -61,7 +61,12 @@ class OverlayAxes {
     final k = labelStep(categories.length);
     return FlTitlesData(
       topTitles: _noTitle,
-      leftTitles: _value(graph, left, leftReserved, leftFormat ?? compactNumber),
+      leftTitles: _value(
+        graph,
+        left,
+        leftReserved,
+        leftFormat ?? compactNumber,
+      ),
       rightTitles: right == null
           ? _hidden(rightReserved)
           : _value(graph, right, rightReserved, rightFormat ?? compactNumber),
@@ -72,7 +77,10 @@ class OverlayAxes {
           interval: 1,
           getTitlesWidget: (v, meta) {
             final i = v.round();
-            if ((v - i).abs() > 0.01 || i < 0 || i >= categories.length || i % k != 0) {
+            if ((v - i).abs() > 0.01 ||
+                i < 0 ||
+                i >= categories.length ||
+                i % k != 0) {
               return const SizedBox.shrink();
             }
             return SideTitleWidget(
@@ -96,7 +104,12 @@ class OverlayAxes {
     leftTitles: _hidden(leftReserved),
     rightTitles: rightScale == null
         ? _hidden(rightReserved)
-        : _value(graph, rightScale, rightReserved, rightFormat ?? compactNumber),
+        : _value(
+            graph,
+            rightScale,
+            rightReserved,
+            rightFormat ?? compactNumber,
+          ),
     bottomTitles: _hidden(bottomReserved),
   );
 
@@ -126,7 +139,12 @@ class OverlayAxes {
 }
 
 /// 折れ線の点(マーク)。中を面の色で抜いて、線の色で縁取る(重なっても見分けやすい)。
-FlDotPainter markDot(GraphTheme graph, Color color, Color fill, {double? radius}) => FlDotCirclePainter(
+FlDotPainter markDot(
+  GraphTheme graph,
+  Color color,
+  Color fill, {
+  double? radius,
+}) => FlDotCirclePainter(
   radius: radius ?? graph.pointRadius,
   color: fill,
   strokeWidth: graph.lineWidth,

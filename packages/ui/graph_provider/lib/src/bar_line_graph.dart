@@ -21,7 +21,19 @@ class BarLineGraph extends StatelessWidget {
     required this.title,
     required this.data,
     this.valueFormat,
+    this.markRadius,
+    this.valueAxisName,
+    this.lineAxisName,
+    this.categoryAxisName,
   });
+
+  /// 折れ線のマークの半径。null は [GraphTheme.pointRadius](標準)。区切りが多く幅が狭いときは、重ならないように小さくなる。
+  final double? markRadius;
+
+  /// 軸の名前(ローカライズした文字を渡す)。棒の軸(左)・折れ線の軸(右。軸を共有するときは出さない)・横軸。
+  final String? valueAxisName;
+  final String? lineAxisName;
+  final String? categoryAxisName;
 
   final String title;
   final BarLineData data;
@@ -38,21 +50,42 @@ class BarLineGraph extends StatelessWidget {
     final lineColor = graph.seriesColor(data.stacks.length);
     return GraphFrame(
       title: title,
+      leftAxisName: valueAxisName,
+      rightAxisName: data.sharedAxis ? null : lineAxisName,
+      bottomAxisName: categoryAxisName,
       legend: [
         for (var i = 0; i < data.stacks.length; i++)
-          GraphLegendEntry(label: data.stacks[i].label, color: graph.seriesColor(i)),
-        GraphLegendEntry(label: data.line.label, color: lineColor, line: true),
+          GraphLegendEntry(
+            label: data.stacks[i].label,
+            color: graph.seriesColor(i),
+          ),
+        GraphLegendEntry(
+          label: data.line.label,
+          color: lineColor,
+          line: true,
+          markRadius: markRadius,
+        ),
       ],
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final slot = _axes.slotWidth(constraints.maxWidth, data.categories.length);
+          final slot = _axes.slotWidth(
+            constraints.maxWidth,
+            data.categories.length,
+          );
           final fit = slot > 0;
           return _chart(
             graph,
             scheme,
             lineColor,
-            barWidth: fit ? math.min(graph.barWidth, slot * 0.7) : graph.barWidth,
-            dotRadius: fit ? math.min(graph.pointRadius, math.max(2.0, slot * 0.3)) : graph.pointRadius,
+            barWidth: fit
+                ? math.min(graph.barWidth, slot * 0.7)
+                : graph.barWidth,
+            dotRadius: fit
+                ? math.min(
+                    markRadius ?? graph.pointRadius,
+                    math.max(2.0, slot * 0.3),
+                  )
+                : markRadius ?? graph.pointRadius,
           );
         },
       ),
@@ -98,7 +131,8 @@ class BarLineGraph extends StatelessWidget {
               return BarTooltipItem(
                 [
                   data.categories[i],
-                  for (final s in data.stacks) '${s.label}: ${fmt(s.values[i])}',
+                  for (final s in data.stacks)
+                    '${s.label}: ${fmt(s.values[i])}',
                   '${data.line.label}: ${fmt(values[i])}',
                 ].join('\n'),
                 graph.labelStyle.copyWith(color: scheme.onSurface),
@@ -115,7 +149,9 @@ class BarLineGraph extends StatelessWidget {
                   toY: totals[i],
                   width: barWidth,
                   color: graph.seriesColor(0),
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(graph.barRadius)),
+                  borderRadius: BorderRadius.vertical(
+                    top: Radius.circular(graph.barRadius),
+                  ),
                   rodStackItems: _stackItems(graph, i),
                 ),
               ],
@@ -141,7 +177,10 @@ class BarLineGraph extends StatelessWidget {
         lineTouchData: const LineTouchData(enabled: false),
         lineBarsData: [
           LineChartBarData(
-            spots: [for (var i = 0; i < values.length; i++) FlSpot(i.toDouble(), values[i])],
+            spots: [
+              for (var i = 0; i < values.length; i++)
+                FlSpot(i.toDouble(), values[i]),
+            ],
             color: lineColor,
             barWidth: graph.lineWidth,
             isCurved: false,
