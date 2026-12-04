@@ -1,5 +1,6 @@
 import 'package:dashboard_container/dashboard_container_api.dart';
 import 'package:organization/organization_api.dart';
+import 'package:plan_change/plan_change_api.dart';
 import 'package:production_plan/production_plan_api.dart';
 import 'package:purchasing/purchasing_api.dart';
 import 'package:resource/resource_api.dart';
@@ -105,6 +106,7 @@ List<CountContainerSpec> defaultDashboardLayout() => const [
 List<Override> dashboardOverrides() => [
   countSourcesProvider.overrideWithValue(mockCountSources),
   metricSourcesProvider.overrideWith(_metricSources),
+  graphSourcesProvider.overrideWith(_graphSources),
 ];
 
 /// 集計値の元(従業員数・売り上げ実績・発注金額など)。GraphQL に接続するときだけ。接続しないときは空。
@@ -118,6 +120,21 @@ List<IMetricSource> _metricSources(Ref ref) {
     ...purchasingMetricSources(client),
     ...resourceMetricSources(client),
     ...productionPlanMetricSources(client),
+  ];
+}
+
+/// グラフの元(売上・出荷納期遵守率・発注・発注納期遵守率・作業指示の進捗率・担当者の力量・計画変更)。
+/// GraphQL に接続するときだけ。接続しないときは空。文字は使用言語(`localeProvider`)に合わせる。
+List<IGraphSource> _graphSources(Ref ref) {
+  final client = ref.watch(graphqlClientProvider);
+  if (client == null) return const [];
+  final locale = GraphLocale(ref.watch(localeProvider).languageCode);
+  return [
+    ...salesGraphSources(client, locale),
+    ...purchasingGraphSources(client, locale),
+    ...productionPlanGraphSources(client, locale),
+    ...organizationGraphSources(client, locale),
+    ...planChangeGraphSources(client, locale),
   ];
 }
 

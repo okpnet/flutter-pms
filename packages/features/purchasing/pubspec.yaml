@@ -16,6 +16,8 @@ dependencies:
     sdk: flutter
   dashboard_container:
     path: ../dashboard_container
+  graph_provider:
+    path: ../../ui/graph_provider
   data_strategist:
     path: ../../foundation/data_strategist
   graphql: ^5.2.3

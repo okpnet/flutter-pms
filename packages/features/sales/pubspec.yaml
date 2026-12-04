@@ -33,6 +33,8 @@ dependencies:
     path: ../../infra/logger_provider
   dashboard_container:
     path: ../dashboard_container
+  graph_provider:
+    path: ../../ui/graph_provider
   graphql: ^5.2.3
   pms_graphql:
     path: ../../infra/pms_graphql

@@ -64,6 +64,18 @@ class GraphPeriod {
     GraphRangeUnit.year => DateTime(from.year, 1 + index),
   };
 
+  /// [time] が入る区切りの番号(0 から)。範囲([from] 以上 [to] 未満)の外は null。
+  /// データの時間(日付・日時)を、横軸の区切りに振り分けるのに使う。
+  int? bucketIndexOf(DateTime time) {
+    if (time.isBefore(from) || !time.isBefore(to)) return null;
+    return switch (unit) {
+      GraphRangeUnit.hour => time.minute ~/ 5,
+      GraphRangeUnit.day => time.hour,
+      GraphRangeUnit.month => time.day - 1,
+      GraphRangeUnit.year => time.month - 1,
+    };
+  }
+
   /// 横軸の短い名前(数字だけ。単位の文字は呼び出し側が多言語にして付ける)。
   List<String> get bucketLabels => [
     for (var i = 0; i < bucketCount; i++)

@@ -7,3 +7,11 @@ export 'src/dashboard/purchasing_metric_sources.dart'
         PurchaseAmountMetricSource,
         PurchaseComplianceMetricSource,
         purchasingMetricSources;
+
+export 'src/dashboard/purchasing_graph_sources.dart'
+    show
+        PurchaseAmountGraphRow,
+        PurchaseComplianceGraphRow,
+        purchaseAmountContent,
+        purchaseComplianceContent,
+        purchasingGraphSources;

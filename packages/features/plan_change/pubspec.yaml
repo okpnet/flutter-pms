@@ -21,6 +21,10 @@ dependencies:
   slang: ^4.19.2 # Managed by Melos, change it in the bootstrap config of the root pubspec.yaml
   entity_screens:
     path: ../../ui/entity_screens
+  dashboard_container:
+    path: ../dashboard_container
+  graph_provider:
+    path: ../../ui/graph_provider
   data_strategist:
     path: ../../foundation/data_strategist
   graphql: ^5.2.3

@@ -10,6 +10,7 @@ export 'src/model/count_source.dart';
 export 'src/model/graph_container_spec.dart';
 export 'src/model/graph_source.dart';
 export 'src/model/graph_sources_provider.dart';
+export 'src/model/row_graph_source.dart';
 export 'src/model/metric_source.dart';
 export 'src/model/metric_sources_provider.dart';
 export 'src/i18n/strings_provider.dart'

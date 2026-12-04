@@ -8,3 +8,11 @@ export 'src/dashboard/sales_metric_sources.dart'
         ShippingOrderStatusMetricSource,
         ShippingComplianceMetricSource,
         salesMetricSources;
+
+export 'src/dashboard/sales_graph_sources.dart'
+    show
+        SalesAmountGraphRow,
+        ShippingComplianceGraphRow,
+        salesAmountContent,
+        shippingComplianceContent,
+        salesGraphSources;

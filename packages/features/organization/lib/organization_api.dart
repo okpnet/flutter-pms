@@ -5,3 +5,9 @@ export 'src/dashboard/staff_count_metric_source.dart'
     show StaffCountMetricSource, staffCountMetricSource;
 export 'src/page/approval_defaults_destination.dart';
 export 'src/page/approval_steps_destination.dart';
+
+export 'src/dashboard/organization_graph_sources.dart'
+    show
+        StaffCapabilityGraphSource,
+        staffCapabilityPanels,
+        organizationGraphSources;

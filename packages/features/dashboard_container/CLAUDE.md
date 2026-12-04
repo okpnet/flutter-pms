@@ -16,7 +16,8 @@
 1.  大きさは 1/1・1/2(`GraphContainerSize`)。高さは幅の 1/3 を基準にグラフの枠が決める(レーダーは、行数に応じて高くなる)。狭い画面(既定は幅 600 未満)では、どれも全幅にする。件数のコンテナの下に並べる。
 1.  種類(`GraphKind`: レーダー・バー+ライン・箱ひげ+ライン)は元が決める。グラフにできるものだけが元になる。レーダーは、1 行に幅 1/1 で 4 つ・1/2 で 2 つ並べ(`RadarGraph.columns`)、多いデータは折り返して全部出す。
 1.  元(`IGraphSource`: `key`・`label`(表題)・`kind`・`load(GraphPeriod)`)は、機能・アプリが提供して `graphSourcesProvider` へ差し込む(件数の元・集計値の元と並ぶ)。データは DB の view・照会から取得する(足りないときは、利用者に追加を依頼する)。`load` が返す `GraphContent`(`RadarContent`・`BarLineContent`・`BoxLineContent`)に、軸の名前・値の書式・凡例・サブタイトルを入れる。**これらの文字は、元が使用言語に合わせて作る**(グラフの部品は文言を持たない)。このプロジェクトの固定の文字(範囲の名前・「表示できません」・編集の文)は slang(`graph` の節)で、`localeProvider` に従う。
-1.  範囲(`GraphRangeUnit`: 時・日・月・年)は、コンテナごとに選ぶ(標準は月)。選ぶとすぐ設定として保存し、その範囲で読み直す(`GraphQuery` = 元・単位・基準の日時(分まで))。横軸の区切りは `GraphPeriod.bucketCount`・`bucketLabels`。
+1.  行から作る元は `RowGraphSource<R>`(範囲の列で PostGraphile の `filter` を作り、ページを読み、純粋な `build(period, rows)` でグラフの中身にする)。文字は `GraphLocale`(アプリが `localeProvider` から作る)で ja・en を選ぶ。区切りへの集計は `sumByBucket`・`groupByBucket`、率の箱ひげ+ラインは `ratioBoxLine`。各機能は `xxxGraphSources(client, locale)` を `xxx_api.dart` で公開し、アプリが `graphSourcesProvider` へ差し込む(一覧は `issue/20261204_0001.md`)。
+1.  範囲(`GraphRangeUnit: 時・日・月・年)は、コンテナごとに選ぶ(標準は月)。選ぶとすぐ設定として保存し、その範囲で読み直す(`GraphQuery` = 元・単位・基準の日時(分まで))。横軸の区切りは `GraphPeriod.bucketCount`・`bucketLabels`。
 1.  配置(元・大きさ・範囲の並び)は、件数のコンテナとは別の保存先(`DashboardGraphOriginator`。キー `dashboard_graphs`・ユーザーごと)に保存し、領域の表示時に読み込む(`dashboardGraphsProvider` の `addGraph`・`removeGraph`・`moveGraph`・`update`)。保存の形は `DashboardGraphSettings`(JSON。読めない値は捨て、単位・大きさが不明なら月・1/2)。
 1.  編集は `DashboardContainerEditor` の下の「グラフ」(`GraphContainerEditorSection`: 追加・元・大きさ・範囲・並び替え・削除)。元が無いときは追加できない。元が登録されていない設定は「未設定のグラフです」と出す。
 1.  どんな大きさでもあふれない(小さすぎるときは、グラフの部品が「表示できません」を出す)。

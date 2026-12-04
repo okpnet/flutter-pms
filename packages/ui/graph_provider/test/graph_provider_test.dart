@@ -154,6 +154,26 @@ void main() {
     });
   });
 
+  group('範囲の区切り', () {
+    test('時刻を区切りの番号に振り分け、範囲の外は null', () {
+      final month = GraphPeriod(GraphRangeUnit.month, DateTime(2026, 12, 15));
+      expect(month.bucketIndexOf(DateTime(2026, 12, 1)), 0);
+      expect(month.bucketIndexOf(DateTime(2026, 12, 31, 23, 59)), 30);
+      expect(month.bucketIndexOf(DateTime(2027, 1, 1)), isNull);
+      expect(month.bucketIndexOf(DateTime(2026, 11, 30)), isNull);
+      final year = GraphPeriod(GraphRangeUnit.year, DateTime(2026, 6, 1));
+      expect(year.bucketIndexOf(DateTime(2026, 3, 10)), 2);
+      final day = GraphPeriod(GraphRangeUnit.day, DateTime(2026, 12, 4, 10));
+      expect(day.bucketIndexOf(DateTime(2026, 12, 4, 13, 5)), 13);
+      final hour = GraphPeriod(
+        GraphRangeUnit.hour,
+        DateTime(2026, 12, 4, 10, 30),
+      );
+      expect(hour.bucketIndexOf(DateTime(2026, 12, 4, 10, 17)), 3);
+      expect(hour.bucketIndexOf(DateTime(2026, 12, 4, 11)), isNull);
+    });
+  });
+
   group('グラフ', () {
     testWidgets('枠の高さは幅の 1/3(バー・ライン)、表題は上部の中央', (tester) async {
       await tester.pumpWidget(
