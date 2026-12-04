@@ -39,13 +39,19 @@ class GraphFrame extends StatelessWidget {
     this.bottomAxisName,
     this.minWidth = defaultMinWidth,
     this.unavailableText,
-  });
+    this.rows = 1,
+  }) : assert(rows >= 1);
+
+  /// 行数。2 以上のとき、高さは「幅の 1/3 + (行数 − 1) × グラフ 1 行の高さ」(折り返して並べるグラフ用。
+  /// 1 行のときは、高さは幅の 1/3)。
 
   /// 最小の幅(これより狭いときは、グラフの代わりに「表示できません」を出す)。
   final double minWidth;
 
   /// 「表示できません」の文字(ローカライズした文字を渡す。null は印だけ)。
   final String? unavailableText;
+
+  final int rows;
 
   /// [minWidth] の標準。
   static const defaultMinWidth = 200.0;
@@ -89,7 +95,7 @@ class GraphFrame extends StatelessWidget {
         final width = constraints.hasBoundedWidth
             ? constraints.maxWidth
             : MediaQuery.sizeOf(context).width;
-        final height = width * heightRatio;
+        final base = width * heightRatio;
         // 各行は固定の高さ(あふれない)。残りの高さがグラフの高さ
         final titleH = _lineHeight(graph.titleStyle);
         final labelH = _lineHeight(graph.labelStyle);
@@ -98,7 +104,7 @@ class GraphFrame extends StatelessWidget {
         final sideLegend = legend.isNotEmpty && !topLegend;
         final names = _has(leftAxisName) || _has(rightAxisName);
         final chartH =
-            height -
+            base -
             _padding.vertical -
             titleH -
             (topLegend ? labelH + 2 : 0) -
@@ -106,6 +112,8 @@ class GraphFrame extends StatelessWidget {
             (_has(bottomAxisName) ? labelH : 0) -
             4;
         final tooSmall = width < minWidth || chartH < minChartHeight;
+        // 折り返すときは、グラフ 1 行分の高さを足す(小さすぎるときは足さない)
+        final height = tooSmall ? base : base + (rows - 1) * chartH;
         return SizedBox(
           width: width,
           height: height,

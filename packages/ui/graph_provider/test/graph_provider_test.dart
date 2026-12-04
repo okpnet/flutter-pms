@@ -273,19 +273,34 @@ void main() {
       expect(find.byKey(const ValueKey('graphUnavailable')), findsNothing);
     });
 
-    testWidgets('レーダー: 幅が足りないときは、並べる数を減らす', (tester) async {
+    testWidgets('レーダー: 幅が足りないときは、折り返して全部出す(高さは 1 行分ずつ増える)', (tester) async {
       final panels = [
         for (final s in ['A', 'B', 'C', 'D'])
           RadarData(subtitle: s, axes: _radar.axes, series: _radar.series),
       ];
+      Finder frame() => find.byKey(const ValueKey('graphFrame'));
       await tester.pumpWidget(
         _host(RadarGraph(title: '力量', panels: panels, columns: 4), width: 900),
       );
       expect(find.byKey(const ValueKey('radarSubtitle')), findsNWidgets(4));
+      expect(
+        tester.getSize(frame()).height,
+        closeTo(tester.getSize(frame()).width / 3, 0.01),
+      );
       await tester.pumpWidget(
         _host(RadarGraph(title: '力量', panels: panels, columns: 4), width: 480),
       );
-      expect(find.byKey(const ValueKey('radarSubtitle')), findsNWidgets(2));
+      expect(find.byKey(const ValueKey('radarSubtitle')), findsNWidgets(4));
+      // 2 × 2: 高さは幅の 1/3 より高く、同じ行に 2 つ並ぶ
+      expect(
+        tester.getSize(frame()).height,
+        greaterThan(tester.getSize(frame()).width / 3 + 30),
+      );
+      final ys = {
+        for (final s in ['A', 'B', 'C', 'D'])
+          tester.getCenter(find.text(s)).dy.round(),
+      };
+      expect(ys.length, 2);
     });
 
     testWidgets('軸名とマークの大きさを受け取れる', (tester) async {

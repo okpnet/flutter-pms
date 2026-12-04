@@ -8,8 +8,9 @@ import 'graph_theme.dart';
 /// レーダーチャート(担当者の力量など)。複数のデータ([panels])を、横に並べた複数のレーダーチャートで出す。
 ///
 /// - 1 つのレーダーチャートに 1 つのサブタイトル([RadarData.subtitle])。
-/// - 並べる数は [columns](幅が 1/2 のとき 2、1/1 のとき 4。使う側が決める。[RadarGraph.columnsForHalf]・
+/// - 並べる数(1 行)は [columns](幅が 1/2 のとき 2、1/1 のとき 4。使う側が決める。[RadarGraph.columnsForHalf]・
 ///   [RadarGraph.columnsForFull])。[panels] がそれより多いときは、先頭から [columns] 個だけ出す。
+///   幅が足りないときは、1 行の数を減らして**折り返す**(2 行以上のときの枠の高さは [GraphFrame.rows])。
 /// - 系列の色は [GraphTheme.palette] の順(系列の番号が同じなら、どのレーダーでも同じ色)。
 ///   凡例は枠で 1 つにまとめ、位置は [legendPosition](左・右・上)で選ぶ。
 class RadarGraph extends StatelessWidget {
@@ -40,7 +41,7 @@ class RadarGraph extends StatelessWidget {
   /// 「表示できません」の文字(ローカライズした文字を渡す)。
   final String? unavailableText;
 
-  /// レーダー 1 つに必要な最小の幅。幅が足りないときは、[columns] より少なく並べる(あふれさせない)。
+  /// レーダー 1 つに必要な最小の幅。幅が足りないときは、1 行に並べる数を [columns] より減らし、残りは次の行へ折り返す。
   static const minPanelWidth = 150.0;
 
   /// 幅が 1/2 のときの並べる数。
@@ -48,6 +49,13 @@ class RadarGraph extends StatelessWidget {
 
   /// 幅が 1/1 のときの並べる数。
   static const columnsForFull = 4;
+
+  /// 横に収まる数(1 つ [minPanelWidth] 以上。最低 1)。[width] は枠の幅。
+  int _fit(double width) {
+    // 枠の余白と、横に置く凡例の分を引く(凡例の幅は目安)
+    final side = legendPosition == GraphLegendPosition.top ? 0.0 : 96.0;
+    return ((width - 24 - side) ~/ minPanelWidth).clamp(1, columns);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -59,34 +67,48 @@ class RadarGraph extends StatelessWidget {
         : shown
               .reduce((a, b) => b.series.length > a.series.length ? b : a)
               .series;
-    return GraphFrame(
-      title: title,
-      legendPosition: legendPosition,
-      minWidth: minWidth,
-      unavailableText: unavailableText,
-      legend: [
-        for (var i = 0; i < legendSource.length; i++)
-          GraphLegendEntry(
-            label: legendSource[i].label,
-            color: graph.seriesColor(i),
-          ),
-      ],
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          // 幅に収まる数だけ並べる(最低 1 つ)
-          final fit = constraints.maxWidth.isFinite
-              ? (constraints.maxWidth ~/ minPanelWidth).clamp(1, columns)
-              : columns;
-          return Row(
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.hasBoundedWidth
+            ? constraints.maxWidth
+            : MediaQuery.sizeOf(context).width;
+        // 収まらない分は折り返す(行ごとに同じ列数。最後の行が少ないときは空きを置く)
+        final maxFit = shown.isEmpty ? 1 : _fit(width).clamp(1, shown.length);
+        final rowCount = shown.isEmpty ? 1 : (shown.length / maxFit).ceil();
+        // 行ごとの数をそろえる(4 つなら 3 + 1 ではなく 2 + 2)
+        final fit = shown.isEmpty ? 1 : (shown.length / rowCount).ceil();
+        return GraphFrame(
+          title: title,
+          legendPosition: legendPosition,
+          minWidth: minWidth,
+          unavailableText: unavailableText,
+          rows: rowCount,
+          legend: [
+            for (var i = 0; i < legendSource.length; i++)
+              GraphLegendEntry(
+                label: legendSource[i].label,
+                color: graph.seriesColor(i),
+              ),
+          ],
+          child: Column(
             children: [
-              for (final p in shown.take(fit))
+              for (var r = 0; r < rowCount; r++)
                 Expanded(
-                  child: _Panel(data: p, graph: graph),
+                  child: Row(
+                    children: [
+                      for (var c = 0; c < fit; c++)
+                        Expanded(
+                          child: r * fit + c < shown.length
+                              ? _Panel(data: shown[r * fit + c], graph: graph)
+                              : const SizedBox.shrink(),
+                        ),
+                    ],
+                  ),
                 ),
             ],
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
 }
