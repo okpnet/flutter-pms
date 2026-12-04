@@ -227,6 +227,67 @@ void main() {
       }
     });
 
+    testWidgets('どんな幅でも例外が出ない。狭いときは「表示できません」(最小幅・高さ不足)', (tester) async {
+      final panels = [
+        for (final s in ['A', 'B', 'C', 'D'])
+          RadarData(subtitle: s, axes: _radar.axes, series: _radar.series),
+      ];
+      final graphs = <Widget>[
+        RadarGraph(
+          title: '力量',
+          panels: panels,
+          columns: 4,
+          unavailableText: '表示できません',
+        ),
+        BarLineGraph(
+          title: '売上',
+          data: _barLine,
+          valueAxisName: '円',
+          lineAxisName: '件',
+          categoryAxisName: '日',
+          unavailableText: '表示できません',
+        ),
+        BoxLineGraph(
+          title: '良品率',
+          data: _boxLine,
+          boxLabel: '偏差',
+          valueAxisName: '%',
+          categoryAxisName: '日',
+          unavailableText: '表示できません',
+        ),
+      ];
+      for (final g in graphs) {
+        for (final w in [1, 20, 80, 150, 199, 200, 260, 320, 420, 600, 1400]) {
+          await tester.pumpWidget(_host(g, width: w.toDouble()));
+          expect(
+            tester.takeException(),
+            isNull,
+            reason: '${g.runtimeType} width=$w',
+          );
+        }
+      }
+      await tester.pumpWidget(_host(graphs.first, width: 100));
+      expect(find.byKey(const ValueKey('graphUnavailable')), findsOneWidget);
+      expect(find.text('表示できません'), findsOneWidget);
+      await tester.pumpWidget(_host(graphs.first, width: 900));
+      expect(find.byKey(const ValueKey('graphUnavailable')), findsNothing);
+    });
+
+    testWidgets('レーダー: 幅が足りないときは、並べる数を減らす', (tester) async {
+      final panels = [
+        for (final s in ['A', 'B', 'C', 'D'])
+          RadarData(subtitle: s, axes: _radar.axes, series: _radar.series),
+      ];
+      await tester.pumpWidget(
+        _host(RadarGraph(title: '力量', panels: panels, columns: 4), width: 900),
+      );
+      expect(find.byKey(const ValueKey('radarSubtitle')), findsNWidgets(4));
+      await tester.pumpWidget(
+        _host(RadarGraph(title: '力量', panels: panels, columns: 4), width: 480),
+      );
+      expect(find.byKey(const ValueKey('radarSubtitle')), findsNWidgets(2));
+    });
+
     testWidgets('軸名とマークの大きさを受け取れる', (tester) async {
       await tester.pumpWidget(
         _host(

@@ -37,7 +37,21 @@ class GraphFrame extends StatelessWidget {
     this.leftAxisName,
     this.rightAxisName,
     this.bottomAxisName,
+    this.minWidth = defaultMinWidth,
+    this.unavailableText,
   });
+
+  /// 最小の幅(これより狭いときは、グラフの代わりに「表示できません」を出す)。
+  final double minWidth;
+
+  /// 「表示できません」の文字(ローカライズした文字を渡す。null は印だけ)。
+  final String? unavailableText;
+
+  /// [minWidth] の標準。
+  static const defaultMinWidth = 200.0;
+
+  /// グラフ本体に残したい最小の高さ(表題・凡例・軸名を除いた残り)。これに満たないときも「表示できません」。
+  static const minChartHeight = 48.0;
 
   /// 凡例の位置(標準は上)。
   final GraphLegendPosition legendPosition;
@@ -61,20 +75,11 @@ class GraphFrame extends StatelessWidget {
 
   static bool _has(String? s) => s != null && s.isNotEmpty;
 
-  Widget _sideLegend(GraphTheme graph) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 6),
-    child: Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (final e in legend)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 2),
-            child: _LegendItem(entry: e, graph: graph),
-          ),
-      ],
-    ),
-  );
+  /// 文字 1 行の高さ(固定の高さの行に使う)。
+  static double _lineHeight(TextStyle s) =>
+      (s.fontSize ?? 14) * (s.height ?? 1.2) + 1;
+
+  static const _padding = EdgeInsets.fromLTRB(12, 8, 12, 8);
 
   @override
   Widget build(BuildContext context) {
@@ -84,93 +89,186 @@ class GraphFrame extends StatelessWidget {
         final width = constraints.hasBoundedWidth
             ? constraints.maxWidth
             : MediaQuery.sizeOf(context).width;
+        final height = width * heightRatio;
+        // 各行は固定の高さ(あふれない)。残りの高さがグラフの高さ
+        final titleH = _lineHeight(graph.titleStyle);
+        final labelH = _lineHeight(graph.labelStyle);
+        final topLegend =
+            legend.isNotEmpty && legendPosition == GraphLegendPosition.top;
+        final sideLegend = legend.isNotEmpty && !topLegend;
+        final names = _has(leftAxisName) || _has(rightAxisName);
+        final chartH =
+            height -
+            _padding.vertical -
+            titleH -
+            (topLegend ? labelH + 2 : 0) -
+            (names ? labelH : 0) -
+            (_has(bottomAxisName) ? labelH : 0) -
+            4;
+        final tooSmall = width < minWidth || chartH < minChartHeight;
         return SizedBox(
           width: width,
-          height: width * heightRatio,
+          height: height,
           child: Card(
             key: const ValueKey('graphFrame'),
             margin: EdgeInsets.zero,
             clipBehavior: Clip.antiAlias,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    title,
-                    key: const ValueKey('graphTitle'),
-                    textAlign: TextAlign.center,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: graph.titleStyle,
-                  ),
-                  if (legend.isNotEmpty &&
-                      legendPosition == GraphLegendPosition.top) ...[
-                    const SizedBox(height: 2),
-                    Wrap(
-                      alignment: WrapAlignment.center,
-                      spacing: 12,
+            child: tooSmall
+                ? _Unavailable(text: unavailableText, graph: graph)
+                : Padding(
+                    padding: _padding,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        for (final e in legend)
-                          _LegendItem(entry: e, graph: graph),
-                      ],
-                    ),
-                  ],
-                  if (_has(leftAxisName) || _has(rightAxisName))
-                    Row(
-                      children: [
-                        Expanded(
+                        SizedBox(
+                          height: titleH,
                           child: Text(
-                            leftAxisName ?? '',
-                            key: const ValueKey('graphLeftAxisName'),
-                            style: graph.labelStyle,
+                            title,
+                            key: const ValueKey('graphTitle'),
+                            textAlign: TextAlign.center,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
+                            style: graph.titleStyle,
                           ),
                         ),
+                        if (topLegend) ...[
+                          const SizedBox(height: 2),
+                          SizedBox(
+                            height: labelH,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  for (final e in legend)
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 6,
+                                      ),
+                                      child: _LegendItem(
+                                        entry: e,
+                                        graph: graph,
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                        if (names)
+                          SizedBox(
+                            height: labelH,
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    leftAxisName ?? '',
+                                    key: const ValueKey('graphLeftAxisName'),
+                                    style: graph.labelStyle,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                                Expanded(
+                                  child: Text(
+                                    rightAxisName ?? '',
+                                    key: const ValueKey('graphRightAxisName'),
+                                    style: graph.labelStyle,
+                                    textAlign: TextAlign.end,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        const SizedBox(height: 4),
                         Expanded(
-                          child: Text(
-                            rightAxisName ?? '',
-                            key: const ValueKey('graphRightAxisName'),
-                            style: graph.labelStyle,
-                            textAlign: TextAlign.end,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
+                          child: sideLegend
+                              ? Row(
+                                  children: [
+                                    if (legendPosition ==
+                                        GraphLegendPosition.left)
+                                      _sideLegend(graph),
+                                    Expanded(child: child),
+                                    if (legendPosition ==
+                                        GraphLegendPosition.right)
+                                      _sideLegend(graph),
+                                  ],
+                                )
+                              : child,
                         ),
+                        if (_has(bottomAxisName))
+                          SizedBox(
+                            height: labelH,
+                            child: Text(
+                              bottomAxisName!,
+                              key: const ValueKey('graphBottomAxisName'),
+                              textAlign: TextAlign.center,
+                              style: graph.labelStyle,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
                       ],
                     ),
-                  const SizedBox(height: 4),
-                  Expanded(
-                    child:
-                        legend.isNotEmpty &&
-                            legendPosition != GraphLegendPosition.top
-                        ? Row(
-                            children: [
-                              if (legendPosition == GraphLegendPosition.left)
-                                _sideLegend(graph),
-                              Expanded(child: child),
-                              if (legendPosition == GraphLegendPosition.right)
-                                _sideLegend(graph),
-                            ],
-                          )
-                        : child,
                   ),
-                  if (_has(bottomAxisName))
-                    Text(
-                      bottomAxisName!,
-                      key: const ValueKey('graphBottomAxisName'),
-                      textAlign: TextAlign.center,
-                      style: graph.labelStyle,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                ],
-              ),
-            ),
           ),
         );
       },
+    );
+  }
+
+  Widget _sideLegend(GraphTheme graph) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 6),
+    child: FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final e in legend)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 2),
+              child: _LegendItem(entry: e, graph: graph),
+            ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// 小さすぎて描けないときの表示(文字は呼び出し側が渡す)。どんな大きさでも、あふれずに収まる。
+class _Unavailable extends StatelessWidget {
+  const _Unavailable({required this.text, required this.graph});
+
+  final String? text;
+  final GraphTheme graph;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      key: const ValueKey('graphUnavailable'),
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Padding(
+          padding: const EdgeInsets.all(4),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.visibility_off_outlined,
+                size: 16,
+                color: graph.labelColor,
+              ),
+              if (text != null && text!.isNotEmpty) ...[
+                const SizedBox(width: 4),
+                Text(text!, style: graph.labelStyle, maxLines: 1),
+              ],
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

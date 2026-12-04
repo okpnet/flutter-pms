@@ -19,6 +19,8 @@ class RadarGraph extends StatelessWidget {
     required this.panels,
     this.columns = columnsForHalf,
     this.legendPosition = GraphLegendPosition.right,
+    this.minWidth = GraphFrame.defaultMinWidth,
+    this.unavailableText,
   }) : assert(columns > 0);
 
   final String title;
@@ -31,6 +33,15 @@ class RadarGraph extends StatelessWidget {
 
   /// 凡例の位置(左・右・上)。
   final GraphLegendPosition legendPosition;
+
+  /// 最小の幅(これより狭いときは「表示できません」)。[GraphFrame.minWidth]。
+  final double minWidth;
+
+  /// 「表示できません」の文字(ローカライズした文字を渡す)。
+  final String? unavailableText;
+
+  /// レーダー 1 つに必要な最小の幅。幅が足りないときは、[columns] より少なく並べる(あふれさせない)。
+  static const minPanelWidth = 150.0;
 
   /// 幅が 1/2 のときの並べる数。
   static const columnsForHalf = 2;
@@ -51,6 +62,8 @@ class RadarGraph extends StatelessWidget {
     return GraphFrame(
       title: title,
       legendPosition: legendPosition,
+      minWidth: minWidth,
+      unavailableText: unavailableText,
       legend: [
         for (var i = 0; i < legendSource.length; i++)
           GraphLegendEntry(
@@ -58,13 +71,21 @@ class RadarGraph extends StatelessWidget {
             color: graph.seriesColor(i),
           ),
       ],
-      child: Row(
-        children: [
-          for (final p in shown)
-            Expanded(
-              child: _Panel(data: p, graph: graph),
-            ),
-        ],
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          // 幅に収まる数だけ並べる(最低 1 つ)
+          final fit = constraints.maxWidth.isFinite
+              ? (constraints.maxWidth ~/ minPanelWidth).clamp(1, columns)
+              : columns;
+          return Row(
+            children: [
+              for (final p in shown.take(fit))
+                Expanded(
+                  child: _Panel(data: p, graph: graph),
+                ),
+            ],
+          );
+        },
       ),
     );
   }
@@ -79,6 +100,8 @@ class _Panel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sub = data.subtitle;
+    // 軸の名前(チャートの外側に出る)が切れないように、チャートの上下に文字 1 行分の余白を取る
+    final pad = (graph.labelStyle.fontSize ?? 12) * 1.6;
     return Column(
       children: [
         if (sub != null && sub.isNotEmpty)
@@ -90,44 +113,47 @@ class _Panel extends StatelessWidget {
             style: graph.labelStyle.copyWith(fontWeight: FontWeight.w600),
           ),
         Expanded(
-          child: RadarChart(
-            RadarChartData(
-              radarShape: RadarShape.polygon,
-              tickCount: graph.ringCount,
-              ticksTextStyle: graph.labelStyle.copyWith(
-                color: Colors.transparent,
+          child: Padding(
+            padding: EdgeInsets.symmetric(vertical: pad),
+            child: RadarChart(
+              RadarChartData(
+                radarShape: RadarShape.polygon,
+                tickCount: graph.ringCount,
+                ticksTextStyle: graph.labelStyle.copyWith(
+                  color: Colors.transparent,
+                ),
+                tickBorderData: BorderSide(
+                  color: graph.gridColor,
+                  width: graph.gridWidth,
+                ),
+                gridBorderData: BorderSide(
+                  color: graph.gridColor,
+                  width: graph.gridWidth,
+                ),
+                radarBorderData: BorderSide(
+                  color: graph.axisColor,
+                  width: graph.gridWidth,
+                ),
+                titleTextStyle: graph.labelStyle,
+                titlePositionPercentageOffset: 0.12,
+                getTitle: (index, angle) =>
+                    RadarChartTitle(text: data.axes[index]),
+                dataSets: [
+                  for (var i = 0; i < data.series.length; i++)
+                    RadarDataSet(
+                      fillColor: graph
+                          .seriesColor(i)
+                          .withValues(alpha: graph.radarFillOpacity),
+                      borderColor: graph.seriesColor(i),
+                      borderWidth: graph.radarBorderWidth,
+                      entryRadius: graph.pointRadius * 1.2,
+                      dataEntries: [
+                        for (final v in data.series[i].values)
+                          RadarEntry(value: v),
+                      ],
+                    ),
+                ],
               ),
-              tickBorderData: BorderSide(
-                color: graph.gridColor,
-                width: graph.gridWidth,
-              ),
-              gridBorderData: BorderSide(
-                color: graph.gridColor,
-                width: graph.gridWidth,
-              ),
-              radarBorderData: BorderSide(
-                color: graph.axisColor,
-                width: graph.gridWidth,
-              ),
-              titleTextStyle: graph.labelStyle,
-              titlePositionPercentageOffset: 0.12,
-              getTitle: (index, angle) =>
-                  RadarChartTitle(text: data.axes[index]),
-              dataSets: [
-                for (var i = 0; i < data.series.length; i++)
-                  RadarDataSet(
-                    fillColor: graph
-                        .seriesColor(i)
-                        .withValues(alpha: graph.radarFillOpacity),
-                    borderColor: graph.seriesColor(i),
-                    borderWidth: graph.radarBorderWidth,
-                    entryRadius: graph.pointRadius * 1.2,
-                    dataEntries: [
-                      for (final v in data.series[i].values)
-                        RadarEntry(value: v),
-                    ],
-                  ),
-              ],
             ),
           ),
         ),

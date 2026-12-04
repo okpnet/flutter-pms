@@ -55,6 +55,9 @@ class _ThemedState extends ConsumerState<_Themed> {
 /// 幅の選択(ダッシュボードのウィジェットの幅。全幅の 1/1・1/2)。
 enum GraphWidth { full, half }
 
+/// これより狭い幅(タブレット・スマートフォン)では、1/2 を 1/1 にする。
+const _tabletMaxWidth = 840.0;
+
 class GraphGallery extends StatefulWidget {
   const GraphGallery({
     super.key,
@@ -162,14 +165,19 @@ class _GraphGalleryState extends State<GraphGallery> {
               builder: (context, constraints) {
                 const gap = 12.0;
                 final full = constraints.maxWidth - 24;
-                final w = _width == GraphWidth.full ? full : (full - gap) / 2;
+                // タブレット・スマートフォンの幅では、1/2 も 1/1 にする(横に並べると狭すぎるため)
+                final narrow = constraints.maxWidth < _tabletMaxWidth;
+                final effective = narrow ? GraphWidth.full : _width;
+                final w = effective == GraphWidth.full
+                    ? full
+                    : (full - gap) / 2;
                 return SingleChildScrollView(
                   padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
                   child: Wrap(
                     spacing: gap,
                     runSpacing: gap,
                     children: [
-                      for (final chart in _charts(labels, n, _width))
+                      for (final chart in _charts(labels, n, effective))
                         SizedBox(width: w.floorToDouble(), child: chart),
                     ],
                   ),
@@ -264,6 +272,7 @@ class _GraphGalleryState extends State<GraphGallery> {
         data: amount,
         markRadius: _mark,
         valueAxisName: '金額(円)',
+        unavailableText: '表示できません',
         lineAxisName: '件数',
         categoryAxisName: '日',
       ),
@@ -272,6 +281,7 @@ class _GraphGalleryState extends State<GraphGallery> {
         data: rate,
         markRadius: _mark,
         valueAxisName: '率(%)',
+        unavailableText: '表示できません',
         categoryAxisName: '日',
         boxLabel: '偏差(四分位・最小〜最大)',
         valueFormat: (v) => v.toStringAsFixed(0),
@@ -279,6 +289,7 @@ class _GraphGalleryState extends State<GraphGallery> {
       RadarGraph(
         title: '力量',
         panels: skills,
+        unavailableText: '表示できません',
         columns: width == GraphWidth.full
             ? RadarGraph.columnsForFull
             : RadarGraph.columnsForHalf,

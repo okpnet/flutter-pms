@@ -24,7 +24,15 @@ class BoxLineGraph extends StatelessWidget {
     this.markRadius,
     this.valueAxisName,
     this.categoryAxisName,
+    this.minWidth = GraphFrame.defaultMinWidth,
+    this.unavailableText,
   });
+
+  /// 最小の幅(これより狭いときは「表示できません」)。
+  final double minWidth;
+
+  /// 「表示できません」の文字(ローカライズした文字を渡す)。
+  final String? unavailableText;
 
   /// 折れ線のマークの半径。null は [GraphTheme.pointRadius](標準)。
   final double? markRadius;
@@ -118,6 +126,8 @@ class BoxLineGraph extends StatelessWidget {
       title: title,
       leftAxisName: valueAxisName,
       bottomAxisName: categoryAxisName,
+      minWidth: minWidth,
+      unavailableText: unavailableText,
       legend: [
         if (boxLabel.isNotEmpty)
           GraphLegendEntry(label: boxLabel, color: boxColor),
