@@ -8,8 +8,8 @@ import 'graph_theme.dart';
 /// レーダーチャート(担当者の力量など)。複数のデータ([panels])を、横に並べた複数のレーダーチャートで出す。
 ///
 /// - 1 つのレーダーチャートに 1 つのサブタイトル([RadarData.subtitle])。
-/// - 並べる数(1 行)は [columns](幅が 1/2 のとき 2、1/1 のとき 4。使う側が決める。[RadarGraph.columnsForHalf]・
-///   [RadarGraph.columnsForFull])。[panels] がそれより多いときは、先頭から [columns] 個だけ出す。
+/// - 並べる数(1 行)は [columns](1 行に並べる最大の数。幅が 1/2 のとき 2、1/1 のとき 4。使う側が決める。[RadarGraph.columnsForHalf]・
+///   [RadarGraph.columnsForFull])。[panels] がそれより多いときは、次の行へ折り返して全部出す(高さが増える)。
 ///   幅が足りないときは、1 行の数を減らして**折り返す**(2 行以上のときの枠の高さは [GraphFrame.rows])。
 /// - 系列の色は [GraphTheme.palette] の順(系列の番号が同じなら、どのレーダーでも同じ色)。
 ///   凡例は枠で 1 つにまとめ、位置は [legendPosition](左・右・上)で選ぶ。
@@ -67,7 +67,7 @@ class RadarGraph extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final graph = GraphTheme.of(context);
-    final shown = panels.take(columns).toList();
+    final shown = panels;
     // 凡例は、系列がいちばん多いデータの並び(色は系列の番号)
     final legendSource = shown.isEmpty
         ? const <GraphSeries>[]

@@ -176,37 +176,37 @@ void main() {
       );
     });
 
-    testWidgets('レーダー: 複数のデータを並べ、サブタイトルが 1 つずつ出る。並べる数は columns まで', (
-      tester,
-    ) async {
-      RadarData p(String s) =>
-          RadarData(subtitle: s, axes: _radar.axes, series: _radar.series);
-      final panels = [p('A'), p('B'), p('C'), p('D'), p('E')];
-      await tester.pumpWidget(
-        _host(
-          RadarGraph(
-            title: '力量',
-            panels: panels,
-            columns: RadarGraph.columnsForHalf,
+    testWidgets(
+      'レーダー: 複数のデータを並べ、サブタイトルが 1 つずつ出る。1 行の数は columns まで(多いときは折り返して全部出す)',
+      (tester) async {
+        RadarData p(String s) =>
+            RadarData(subtitle: s, axes: _radar.axes, series: _radar.series);
+        final panels = [p('A'), p('B'), p('C'), p('D'), p('E')];
+        await tester.pumpWidget(
+          _host(
+            RadarGraph(
+              title: '力量',
+              panels: panels,
+              columns: RadarGraph.columnsForHalf,
+            ),
+            width: 600,
           ),
-          width: 600,
-        ),
-      );
-      expect(find.byKey(const ValueKey('radarSubtitle')), findsNWidgets(2));
-      await tester.pumpWidget(
-        _host(
-          RadarGraph(
-            title: '力量',
-            panels: panels,
-            columns: RadarGraph.columnsForFull,
+        );
+        expect(find.byKey(const ValueKey('radarSubtitle')), findsNWidgets(5));
+        await tester.pumpWidget(
+          _host(
+            RadarGraph(
+              title: '力量',
+              panels: panels,
+              columns: RadarGraph.columnsForFull,
+            ),
+            width: 900,
           ),
-          width: 900,
-        ),
-      );
-      expect(find.byKey(const ValueKey('radarSubtitle')), findsNWidgets(4));
-      expect(find.text('E'), findsNothing);
-      expect(tester.takeException(), isNull);
-    });
+        );
+        expect(find.byKey(const ValueKey('radarSubtitle')), findsNWidgets(5));
+        expect(tester.takeException(), isNull);
+      },
+    );
 
     testWidgets('レーダー: 凡例を左・右に選べる', (tester) async {
       for (final pos in [GraphLegendPosition.left, GraphLegendPosition.right]) {
@@ -319,11 +319,18 @@ void main() {
           tester.getCenter(find.text(t)).dy.round(),
       };
       expect(ys.length, 1);
-      // 幅 1/2 の設定(columns 2)は、2 つだけ
+      // 幅 1/2 の設定(columns 2)は、1 行 2 つで、4 つなら 2 × 2 に折り返す(全部出す)
       await tester.pumpWidget(
         _host(RadarGraph(title: '力量', panels: panels, columns: 2), width: 600),
       );
-      expect(find.byKey(const ValueKey('radarSubtitle')), findsNWidgets(2));
+      expect(find.byKey(const ValueKey('radarSubtitle')), findsNWidgets(4));
+      final rows = {
+        for (final t in ['A', 'B', 'C', 'D'])
+          tester.getCenter(find.text(t)).dy.round(),
+      };
+      expect(rows.length, 2);
+      s = tester.getSize(frame());
+      expect(s.height, greaterThan(s.width / 3 + 20));
       // 狭い(500 未満)ときは凡例が上になり、レーダーの高さが確保される
       await tester.pumpWidget(
         _host(RadarGraph(title: '力量', panels: panels, columns: 2), width: 420),
