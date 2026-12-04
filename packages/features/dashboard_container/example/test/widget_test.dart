@@ -24,5 +24,9 @@ void main() {
     expect(find.byKey(const ValueKey('count:h2')), findsOneWidget);
     expect(find.byKey(const ValueKey('count:h3')), findsNothing);
     expect(find.byKey(const ValueKey('count:q1')), findsOneWidget);
+    // グラフのコンテナ(1/1 のレーダー、1/2 のバー+ラインと箱ひげ+ライン)
+    expect(find.byKey(const ValueKey('graphContainer:skill')), findsOneWidget);
+    expect(find.byKey(const ValueKey('graphContainer:sales')), findsOneWidget);
+    expect(find.byKey(const ValueKey('graphContainer:rate')), findsOneWidget);
   });
 }

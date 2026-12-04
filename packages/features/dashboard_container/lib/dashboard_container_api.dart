@@ -7,6 +7,9 @@ library;
 
 export 'src/model/count_container_spec.dart';
 export 'src/model/count_source.dart';
+export 'src/model/graph_container_spec.dart';
+export 'src/model/graph_source.dart';
+export 'src/model/graph_sources_provider.dart';
 export 'src/model/metric_source.dart';
 export 'src/model/metric_sources_provider.dart';
 export 'src/i18n/strings_provider.dart'
@@ -17,3 +20,5 @@ export 'src/settings/dashboard_container_settings.dart';
 export 'src/view/count_container_view.dart';
 export 'src/view/dashboard_container_area.dart';
 export 'src/view/dashboard_container_editor.dart';
+export 'src/view/graph_container_editor.dart';
+export 'src/view/graph_container_view.dart';

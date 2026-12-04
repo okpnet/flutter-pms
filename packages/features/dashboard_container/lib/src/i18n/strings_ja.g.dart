@@ -55,6 +55,7 @@ class DashboardContainerStrings with BaseTranslations<DashboardContainerLocale, 
 	String get filter => '絞り込み';
 
 	late final DashboardContainerStrings$edit$ja edit = DashboardContainerStrings$edit$ja.internal(_root);
+	late final DashboardContainerStrings$graph$ja graph = DashboardContainerStrings$graph$ja.internal(_root);
 }
 
 // Path: edit
@@ -98,6 +99,31 @@ class DashboardContainerStrings$edit$ja {
 	String get hiddenTile => '表示しない(大きさの上限を超えています)';
 }
 
+// Path: graph
+class DashboardContainerStrings$graph$ja {
+	DashboardContainerStrings$graph$ja.internal(this._root);
+
+	final DashboardContainerStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '範囲'
+	String get range => '範囲';
+
+	late final DashboardContainerStrings$graph$unit$ja unit = DashboardContainerStrings$graph$unit$ja.internal(_root);
+
+	/// ja: '表示できません'
+	String get unavailable => '表示できません';
+
+	/// ja: '未設定のグラフです'
+	String get sourceMissing => '未設定のグラフです';
+
+	/// ja: 'データがありません'
+	String get noData => 'データがありません';
+
+	late final DashboardContainerStrings$graph$edit$ja edit = DashboardContainerStrings$graph$edit$ja.internal(_root);
+}
+
 // Path: edit.size
 class DashboardContainerStrings$edit$size$ja {
 	DashboardContainerStrings$edit$size$ja.internal(this._root);
@@ -114,6 +140,68 @@ class DashboardContainerStrings$edit$size$ja {
 
 	/// ja: '1/4'
 	String get quarter => '1/4';
+}
+
+// Path: graph.unit
+class DashboardContainerStrings$graph$unit$ja {
+	DashboardContainerStrings$graph$unit$ja.internal(this._root);
+
+	final DashboardContainerStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '時'
+	String get hour => '時';
+
+	/// ja: '日'
+	String get day => '日';
+
+	/// ja: '月'
+	String get month => '月';
+
+	/// ja: '年'
+	String get year => '年';
+}
+
+// Path: graph.edit
+class DashboardContainerStrings$graph$edit$ja {
+	DashboardContainerStrings$graph$edit$ja.internal(this._root);
+
+	final DashboardContainerStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: 'グラフ'
+	String get title => 'グラフ';
+
+	/// ja: 'グラフがありません。追加してください。'
+	String get empty => 'グラフがありません。追加してください。';
+
+	/// ja: 'グラフを追加'
+	String get add => 'グラフを追加';
+
+	/// ja: 'グラフの元'
+	String get source => 'グラフの元';
+
+	late final DashboardContainerStrings$graph$edit$size$ja size = DashboardContainerStrings$graph$edit$size$ja.internal(_root);
+
+	/// ja: '範囲'
+	String get range => '範囲';
+}
+
+// Path: graph.edit.size
+class DashboardContainerStrings$graph$edit$size$ja {
+	DashboardContainerStrings$graph$edit$size$ja.internal(this._root);
+
+	final DashboardContainerStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '1/1'
+	String get full => '1/1';
+
+	/// ja: '1/2'
+	String get half => '1/2';
 }
 
 /// The flat map containing all translations for locale <ja>.
@@ -143,6 +231,21 @@ extension on DashboardContainerStrings {
 			'edit.size.half' => '1/2',
 			'edit.size.quarter' => '1/4',
 			'edit.hiddenTile' => '表示しない(大きさの上限を超えています)',
+			'graph.range' => '範囲',
+			'graph.unit.hour' => '時',
+			'graph.unit.day' => '日',
+			'graph.unit.month' => '月',
+			'graph.unit.year' => '年',
+			'graph.unavailable' => '表示できません',
+			'graph.sourceMissing' => '未設定のグラフです',
+			'graph.noData' => 'データがありません',
+			'graph.edit.title' => 'グラフ',
+			'graph.edit.empty' => 'グラフがありません。追加してください。',
+			'graph.edit.add' => 'グラフを追加',
+			'graph.edit.source' => 'グラフの元',
+			'graph.edit.size.full' => '1/1',
+			'graph.edit.size.half' => '1/2',
+			'graph.edit.range' => '範囲',
 			_ => null,
 		};
 	}

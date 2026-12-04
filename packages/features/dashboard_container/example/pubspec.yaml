@@ -16,6 +16,8 @@ dependencies:
     path: ../../../core/settings_keeper
   theme_lib:
     path: ../../../ui/theme_lib
+  graph_provider:
+    path: ../../../ui/graph_provider
   dashboard_container:
     path: ..
 

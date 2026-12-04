@@ -18,6 +18,8 @@ dependencies:
     path: ../../core/page_mediator_extension
   settings_keeper:
     path: ../../core/settings_keeper
+  graph_provider:
+    path: ../../ui/graph_provider
   data_strategist:
     path: ../../foundation/data_strategist
   flutter_riverpod: ^3.4.3 # Managed by Melos, change it in the bootstrap config of the root pubspec.yaml

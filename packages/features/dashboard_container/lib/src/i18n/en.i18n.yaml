@@ -19,3 +19,22 @@ edit:
     half: 1/2
     quarter: 1/4
   hiddenTile: Hidden (over the size limit)
+graph:
+  range: Range
+  unit:
+    hour: Hour
+    day: Day
+    month: Month
+    year: Year
+  unavailable: Cannot be displayed
+  sourceMissing: Graph not configured
+  noData: No data
+  edit:
+    title: Graphs
+    empty: No graphs. Add one.
+    add: Add graph
+    source: Graph source
+    size:
+      full: 1/1
+      half: 1/2
+    range: Range

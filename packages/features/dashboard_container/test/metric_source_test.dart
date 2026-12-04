@@ -18,7 +18,9 @@ void main() {
   test('集計値の元は既定で空で、差し込める', () async {
     expect(ProviderContainer().read(metricSourcesProvider), isEmpty);
     final container = ProviderContainer(
-      overrides: [metricSourcesProvider.overrideWithValue([_Fixed()])],
+      overrides: [
+        metricSourcesProvider.overrideWithValue([_Fixed()]),
+      ],
     );
     addTearDown(container.dispose);
     final source = container.read(metricSourcesProvider).single;

@@ -4,6 +4,7 @@ import 'package:page_mediator_extension/page_mediator_extension.dart';
 
 import '../settings/dashboard_container_providers.dart';
 import 'count_container_view.dart';
+import 'graph_container_view.dart';
 
 /// ダッシュボードに置く、コンテナの領域。
 ///
@@ -35,12 +36,14 @@ class _DashboardContainerAreaState extends ConsumerState<DashboardContainerArea>
     // 表示するタイミングで、設定から読み込む(保存が無ければ、いまの配置のまま)
     Future<void>.microtask(() async {
       await ref.read(dashboardContainersProvider.notifier).restore();
+      await ref.read(dashboardGraphsProvider.notifier).restore();
     });
   }
 
   @override
   Widget build(BuildContext context) {
     final containers = ref.watch(dashboardContainersProvider);
+    final graphs = ref.watch(dashboardGraphsProvider);
     final spacing = widget.spacing;
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -61,6 +64,13 @@ class _DashboardContainerAreaState extends ConsumerState<DashboardContainerArea>
                 key: ValueKey('container:${c.id}'),
                 width: widthOf(c.size.fraction),
                 child: CountContainerView(spec: c),
+              ),
+            // 件数のコンテナの下に、グラフのコンテナ(幅 1/1・1/2。狭い画面では横幅いっぱい)
+            for (final g in graphs)
+              SizedBox(
+                key: ValueKey('graphContainer:${g.id}'),
+                width: widthOf(g.size.fraction),
+                child: GraphContainerView(spec: g),
               ),
           ],
         );

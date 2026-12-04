@@ -6,6 +6,7 @@ import '../model/count_container_spec.dart';
 import '../model/count_source.dart';
 import '../model/count_sources_provider.dart';
 import '../settings/dashboard_container_providers.dart';
+import 'graph_container_editor.dart';
 
 /// 配置の編集。コンテナと項目(タイル)の追加・削除、コンテナの並び替え・大きさを変える。
 /// 変更はすぐに設定として保存する(`dashboardContainersProvider`)。
@@ -60,6 +61,8 @@ class DashboardContainerEditor extends ConsumerWidget {
                   ),
           ),
         ),
+        const Divider(),
+        GraphContainerEditorSection(newId: newId),
       ],
     );
   }

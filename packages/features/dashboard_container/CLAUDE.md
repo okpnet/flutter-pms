@@ -1,6 +1,6 @@
 # dashboard_container
 
-ダッシュボードに表示するための件数のコンテナ(ウィジェット)。レコード数の合計を、幅(Full・1/2・1/4)に応じた数だけ表示する。`packages/features/CLAUDE.md` の[規則/仕様]を必ず適用する。
+ダッシュボードに表示するためのコンテナ(ウィジェット)。件数のコンテナ(レコード数の合計を、幅(Full・1/2・1/4)に応じた数だけ表示する)と、グラフのコンテナ(幅 1/1・1/2。種類は元が決める。範囲は時・日・月・年)を持つ。`packages/features/CLAUDE.md` の[規則/仕様]を必ず適用する。
 プロジェクト名は、ダッシュボードに置くコンテナであることから `dashboard_container` とした。ダッシュボードのページ(`app_core`)は、この領域(`DashboardContainerArea`)を置く。
 
 ## 仕様
@@ -11,14 +11,24 @@
 5.  件数の元(`ICountSource`)は、機能・アプリが提供して `countSourcesProvider` へ差し込む。`RepositoryCountSource` は、件数を返す取得元(`IDataRepository<int>`、GraphQL の `totalCount`)から `page_mediator_extension` のデータ取得で数える。元が登録されていない項目は「未設定」と表示する。
 6.  配置の編集は `DashboardContainerEditor`(コンテナ・項目の追加・削除、コンテナの並び替え・大きさ、項目の元とフィルタグループ)で行い、変更はすぐに設定として保存する(`dashboardContainersProvider` の `addContainer`・`removeContainer`・`moveContainer`・`setSize`・`setTiles`)。1つのコンテナに並べられる項目は 3つまで。大きさの上限を超える項目は「表示しない」と注記する。ダッシュボードのページ(`app_core`)が、領域と編集を切り替えて置く。
 
+### グラフのコンテナ
+グラフの部品は `packages/ui/graph_provider`(レーダー・バー+ライン・箱ひげ+ライン。見た目は `GraphTheme`)。このプロジェクトは、ダッシュボードに置く「カスタマイズできるウィジェット」(元・大きさ・範囲の設定と保存)を持つ。
+1.  大きさは 1/1・1/2(`GraphContainerSize`)。高さは幅の 1/3 を基準にグラフの枠が決める(レーダーは、行数に応じて高くなる)。狭い画面(既定は幅 600 未満)では、どれも全幅にする。件数のコンテナの下に並べる。
+1.  種類(`GraphKind`: レーダー・バー+ライン・箱ひげ+ライン)は元が決める。グラフにできるものだけが元になる。レーダーは、1 行に幅 1/1 で 4 つ・1/2 で 2 つ並べ(`RadarGraph.columns`)、多いデータは折り返して全部出す。
+1.  元(`IGraphSource`: `key`・`label`(表題)・`kind`・`load(GraphPeriod)`)は、機能・アプリが提供して `graphSourcesProvider` へ差し込む(件数の元・集計値の元と並ぶ)。データは DB の view・照会から取得する(足りないときは、利用者に追加を依頼する)。`load` が返す `GraphContent`(`RadarContent`・`BarLineContent`・`BoxLineContent`)に、軸の名前・値の書式・凡例・サブタイトルを入れる。**これらの文字は、元が使用言語に合わせて作る**(グラフの部品は文言を持たない)。このプロジェクトの固定の文字(範囲の名前・「表示できません」・編集の文)は slang(`graph` の節)で、`localeProvider` に従う。
+1.  範囲(`GraphRangeUnit`: 時・日・月・年)は、コンテナごとに選ぶ(標準は月)。選ぶとすぐ設定として保存し、その範囲で読み直す(`GraphQuery` = 元・単位・基準の日時(分まで))。横軸の区切りは `GraphPeriod.bucketCount`・`bucketLabels`。
+1.  配置(元・大きさ・範囲の並び)は、件数のコンテナとは別の保存先(`DashboardGraphOriginator`。キー `dashboard_graphs`・ユーザーごと)に保存し、領域の表示時に読み込む(`dashboardGraphsProvider` の `addGraph`・`removeGraph`・`moveGraph`・`update`)。保存の形は `DashboardGraphSettings`(JSON。読めない値は捨て、単位・大きさが不明なら月・1/2)。
+1.  編集は `DashboardContainerEditor` の下の「グラフ」(`GraphContainerEditorSection`: 追加・元・大きさ・範囲・並び替え・削除)。元が無いときは追加できない。元が登録されていない設定は「未設定のグラフです」と出す。
+1.  どんな大きさでもあふれない(小さすぎるときは、グラフの部品が「表示できません」を出す)。
+
 ## 構成
 | 種別 | ファイル | 内容 |
 |---|---|---|
 | 実装の入口 | `lib/dashboard_container.dart` | 契約の入口を公開する |
 | 契約の入口 | `lib/dashboard_container_api.dart` | 件数の元・フィルタグループ・配置の型と、ダッシュボードに置く部品(領域・編集)・配置の状態。このプロジェクトは部品を提供するため、部品も契約に含める(`app_core` などは、こちらだけを読み込む) |
-| 型 | `lib/src/model/` | 配置(`CountContainerSpec` など)・件数の元 |
+| 型 | `lib/src/model/` | 配置(`CountContainerSpec`・`GraphContainerSpec` など)・件数の元・グラフの元(`IGraphSource`) |
 | 設定 | `lib/src/settings/` | 保存する形・持ち主・状態(Provider) |
-| 画面 | `lib/src/view/` | 領域・コンテナ・項目 |
+| 画面 | `lib/src/view/` | 領域・コンテナ・項目・グラフのコンテナと編集 |
 | 文字列 | `lib/src/i18n` | slang の Yaml(日本語・英語) |
 
 ## example

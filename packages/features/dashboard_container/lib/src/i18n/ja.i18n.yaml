@@ -20,3 +20,22 @@ edit:
     half: 1/2
     quarter: 1/4
   hiddenTile: 表示しない(大きさの上限を超えています)
+graph:
+  range: 範囲
+  unit:
+    hour: 時
+    day: 日
+    month: 月
+    year: 年
+  unavailable: 表示できません
+  sourceMissing: 未設定のグラフです
+  noData: データがありません
+  edit:
+    title: グラフ
+    empty: グラフがありません。追加してください。
+    add: グラフを追加
+    source: グラフの元
+    size:
+      full: 1/1
+      half: 1/2
+    range: 範囲
