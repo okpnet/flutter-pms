@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../../schema.json
+
+# 異常のグラフ用(Issue 20261205_0001)。ダッシュボードのパレート図・異常率の元が、範囲(occurent_at・period)で絞って読む。
+# コストの集計・率の計算はアプリ側(純粋な関数)。DB の view が、実績・推計のコストと品目の明細を用意する。
+
+# 異常の種類別のコスト(DB のビュー v_complaint_kind_cost。1 行 = 異常 × 種類)。パレート図の元
+ComplaintKindCostPage:
+  kind: read
+  from: v_complaint_kind_cost
+  filter: true
+  columns:
+    - complaint_kind_id
+    - trans_complaint_id
+    - occurent_at
+    - kind_name
+    - cost_base
+    - has_cost
+    - estimated
+
+# 異常率の分母と分子(DB のビュー v_complaint_rate_item。1 行 = 納期のある品目 1 件)。異常率ラインの元
+ComplaintRateItemPage:
+  kind: read
+  from: v_complaint_rate_item
+  filter: true
+  columns:
+    - item_line_id
+    - is_purchase
+    - period
+    - amount_base
+    - amount_estimated
+    - has_complaint
+    - complaint_count
+    - complaint_cost_base

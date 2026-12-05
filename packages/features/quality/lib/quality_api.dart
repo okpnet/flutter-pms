@@ -4,3 +4,10 @@ library;
 export 'src/page/audit_run_destination.dart';
 export 'src/page/audit_plan_destination.dart';
 export 'src/page/complaint_register_destination.dart';
+export 'src/dashboard/complaint_graph_sources.dart'
+    show
+        ComplaintKindGraphRow,
+        ComplaintRateGraphRow,
+        complaintParetoContent,
+        complaintRateContent,
+        complaintGraphSources;

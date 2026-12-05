@@ -35,6 +35,10 @@ dependencies:
   loadux_lib:
     path: ../../ui/loadux_lib
   gql: ^1.0.1
+  dashboard_container:
+    path: ../dashboard_container
+  graph_provider:
+    path: ../../ui/graph_provider
 
 dev_dependencies:
   selection_result:

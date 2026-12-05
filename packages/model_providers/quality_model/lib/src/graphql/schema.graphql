@@ -1030,6 +1030,44 @@ enum VAuditAssignmentsOrderBy {
   PRIMARY_KEY_DESC
 }
 
+enum VComplaintKindCostsOrderBy {
+  NATURAL
+  COMPLAINT_KIND_ID_ASC
+  COMPLAINT_KIND_ID_DESC
+  TRANS_COMPLAINT_ID_ASC
+  TRANS_COMPLAINT_ID_DESC
+  SYMBOL_ASC
+  SYMBOL_DESC
+  OCCURENT_AT_ASC
+  OCCURENT_AT_DESC
+  KIND_SYMBOL_ASC
+  KIND_SYMBOL_DESC
+  KIND_NAME_ASC
+  KIND_NAME_DESC
+  IS_EXTERNAL_ASC
+  IS_EXTERNAL_DESC
+  IS_CLAIM_ASC
+  IS_CLAIM_DESC
+  TRANS_PURCHASE_REC_ID_ASC
+  TRANS_PURCHASE_REC_ID_DESC
+  TRANS_WORK_RECORD_ID_ASC
+  TRANS_WORK_RECORD_ID_DESC
+  TRANS_VISITER_ID_ASC
+  TRANS_VISITER_ID_DESC
+  ITEM_ID_ASC
+  ITEM_ID_DESC
+  QUANTITY_ASC
+  QUANTITY_DESC
+  COST_BASE_ASC
+  COST_BASE_DESC
+  HAS_COST_ASC
+  HAS_COST_DESC
+  ESTIMATED_ASC
+  ESTIMATED_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
 enum VComplaintKindsOrderBy {
   NATURAL
   COMPLAINT_KIND_ID_ASC
@@ -1074,6 +1112,32 @@ enum VComplaintKindsOrderBy {
   TRANS_WORK_RECORD_ID_DESC
   TARGET_SYMBOL_ASC
   TARGET_SYMBOL_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
+enum VComplaintRateItemsOrderBy {
+  NATURAL
+  ITEM_LINE_ID_ASC
+  ITEM_LINE_ID_DESC
+  IS_PURCHASE_ASC
+  IS_PURCHASE_DESC
+  PERIOD_ASC
+  PERIOD_DESC
+  ITEM_ID_ASC
+  ITEM_ID_DESC
+  AMOUNT_BASE_ASC
+  AMOUNT_BASE_DESC
+  AMOUNT_ESTIMATED_ASC
+  AMOUNT_ESTIMATED_DESC
+  HAS_COMPLAINT_ASC
+  HAS_COMPLAINT_DESC
+  COMPLAINT_COUNT_ASC
+  COMPLAINT_COUNT_DESC
+  COMPLAINT_COST_BASE_ASC
+  COMPLAINT_COST_BASE_DESC
+  SYMBOL_ASC
+  SYMBOL_DESC
   PRIMARY_KEY_ASC
   PRIMARY_KEY_DESC
 }
@@ -1637,6 +1701,8 @@ type Query {
   allVAuditAssignments(first: Int, offset: Int, orderBy: [VAuditAssignmentsOrderBy!] = [PRIMARY_KEY_ASC], filter: VAuditAssignmentFilter): VAuditAssignmentsConnection
   allVComplaints(first: Int, offset: Int, orderBy: [VComplaintsOrderBy!] = [PRIMARY_KEY_ASC], filter: VComplaintFilter): VComplaintsConnection
   allVComplaintKinds(first: Int, offset: Int, orderBy: [VComplaintKindsOrderBy!] = [PRIMARY_KEY_ASC], filter: VComplaintKindFilter): VComplaintKindsConnection
+  allVComplaintKindCosts(first: Int, offset: Int, orderBy: [VComplaintKindCostsOrderBy!] = [PRIMARY_KEY_ASC], filter: VComplaintKindCostFilter): VComplaintKindCostsConnection
+  allVComplaintRateItems(first: Int, offset: Int, orderBy: [VComplaintRateItemsOrderBy!] = [PRIMARY_KEY_ASC], filter: VComplaintRateItemFilter): VComplaintRateItemsConnection
   allVComplaintTargets(first: Int, offset: Int, orderBy: [VComplaintTargetsOrderBy!] = [PRIMARY_KEY_ASC], filter: VComplaintTargetFilter): VComplaintTargetsConnection
   allVComplaintTargetVisiters(first: Int, offset: Int, orderBy: [VComplaintTargetVisitersOrderBy!] = [PRIMARY_KEY_ASC], filter: VComplaintTargetVisiterFilter): VComplaintTargetVisitersConnection
   mstrAuditStdByMstrAuditStdId(mstrAuditStdId: UUID!): MstrAuditStd
@@ -2648,8 +2714,41 @@ type VComplaintKind {
   transVisiterId: UUID
 }
 
+type VComplaintKindCost {
+  complaintKindId: UUID!
+  transComplaintId: UUID
+  occurentAt: Datetime
+  kindName: String
+  costBase: BigFloat
+  hasCost: Boolean
+  estimated: Boolean
+}
+
+type VComplaintKindCostsConnection {
+  nodes: [VComplaintKindCost]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
 type VComplaintKindsConnection {
   nodes: [VComplaintKind]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type VComplaintRateItem {
+  itemLineId: UUID!
+  isPurchase: Boolean
+  period: Date
+  amountBase: BigFloat
+  amountEstimated: Boolean
+  hasComplaint: Boolean
+  complaintCount: Int
+  complaintCostBase: BigFloat
+}
+
+type VComplaintRateItemsConnection {
+  nodes: [VComplaintRateItem]!
   pageInfo: PageInfo!
   totalCount: Int!
 }
@@ -6017,6 +6116,31 @@ input VComplaintFilter {
   not: VComplaintFilter
 }
 
+input VComplaintKindCostFilter {
+  complaintKindId: UUIDFilter
+  transComplaintId: UUIDFilter
+  symbol: StringFilter
+  occurentAt: DatetimeFilter
+  kindSymbol: StringFilter
+  kindName: StringFilter
+  isExternal: BooleanFilter
+  isClaim: BooleanFilter
+  transPurchaseRecId: UUIDFilter
+  transWorkRecordId: UUIDFilter
+  transVisiterId: UUIDFilter
+  itemId: UUIDFilter
+  quantity: BigFloatFilter
+  costBase: BigFloatFilter
+  hasCost: BooleanFilter
+  estimated: BooleanFilter
+  vComplaintKindByComplaintKindIdExists: Boolean
+  transComplaintByTransComplaintIdExists: Boolean
+  mstrItemByItemIdExists: Boolean
+  and: [VComplaintKindCostFilter!]
+  or: [VComplaintKindCostFilter!]
+  not: VComplaintKindCostFilter
+}
+
 input VComplaintKindFilter {
   complaintKindId: UUIDFilter
   transComplaintId: UUIDFilter
@@ -6051,6 +6175,23 @@ input VComplaintKindFilter {
   and: [VComplaintKindFilter!]
   or: [VComplaintKindFilter!]
   not: VComplaintKindFilter
+}
+
+input VComplaintRateItemFilter {
+  itemLineId: UUIDFilter
+  isPurchase: BooleanFilter
+  period: DateFilter
+  itemId: UUIDFilter
+  amountBase: BigFloatFilter
+  amountEstimated: BooleanFilter
+  hasComplaint: BooleanFilter
+  complaintCount: IntFilter
+  complaintCostBase: BigFloatFilter
+  symbol: StringFilter
+  mstrItemByItemIdExists: Boolean
+  and: [VComplaintRateItemFilter!]
+  or: [VComplaintRateItemFilter!]
+  not: VComplaintRateItemFilter
 }
 
 input VComplaintTargetFilter {

@@ -3,6 +3,7 @@ import 'package:organization/organization_api.dart';
 import 'package:plan_change/plan_change_api.dart';
 import 'package:production_plan/production_plan_api.dart';
 import 'package:purchasing/purchasing_api.dart';
+import 'package:quality/quality_api.dart';
 import 'package:resource/resource_api.dart';
 import 'package:sales/sales_api.dart';
 
@@ -123,7 +124,7 @@ List<IMetricSource> _metricSources(Ref ref) {
   ];
 }
 
-/// グラフの元(売上・出荷納期遵守率・発注・発注納期遵守率・作業指示の進捗率・担当者の力量・計画変更)。
+/// グラフの元(売上・出荷納期遵守率・発注・発注納期遵守率・作業指示の進捗率・担当者の力量・計画変更・異常のパレート図と異常率)。
 /// GraphQL に接続するときだけ。接続しないときは空。文字は使用言語(`localeProvider`)に合わせる。
 List<IGraphSource> _graphSources(Ref ref) {
   final client = ref.watch(graphqlClientProvider);
@@ -135,6 +136,7 @@ List<IGraphSource> _graphSources(Ref ref) {
     ...productionPlanGraphSources(client, locale),
     ...organizationGraphSources(client, locale),
     ...planChangeGraphSources(client, locale),
+    ...complaintGraphSources(client, locale),
   ];
 }
 
