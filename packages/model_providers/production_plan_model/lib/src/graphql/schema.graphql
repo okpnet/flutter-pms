@@ -2013,6 +2013,8 @@ input MstrItemFilter {
   mstrItemTreesByMstrItemIdExist: Boolean
   mstrItemTreesByParentMstrItemIdExist: Boolean
   vCancelOpenItemsByItemIdExist: Boolean
+  vComplaintKindCostsByItemIdExist: Boolean
+  vComplaintRateItemsByItemIdExist: Boolean
   vExternalPropertiesByItemIdExist: Boolean
   vItemDescendantByAncestorMstrItemIdExists: Boolean
   vItemEquipmentCountByMstrItemIdExists: Boolean

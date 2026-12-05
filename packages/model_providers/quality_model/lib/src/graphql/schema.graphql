@@ -4620,6 +4620,7 @@ input TransComplaintFilter {
   vComplaintDisposalCountByTransComplaintId: VComplaintDisposalCountFilter
   vComplaintDisposalCountByTransComplaintIdExists: Boolean
   vComplaintKindsByTransComplaintIdExist: Boolean
+  vComplaintKindCostsByTransComplaintIdExist: Boolean
   vComplaintTargetsByTransComplaintIdExist: Boolean
   vComplaintTargetVisitersByTransComplaintIdExist: Boolean
   transLabelByTitles: TransLabelFilter
@@ -6038,6 +6039,7 @@ input VComplaintKindFilter {
   transVisiterId: UUIDFilter
   transWorkRecordId: UUIDFilter
   targetSymbol: StringFilter
+  vComplaintKindCostByComplaintKindIdExists: Boolean
   transComplaintByTransComplaintIdExists: Boolean
   mstrStakeholderByStakeholderIdExists: Boolean
   transOrderByTransOrderIdExists: Boolean

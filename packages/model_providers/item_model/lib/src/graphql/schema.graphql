@@ -1780,6 +1780,8 @@ input MstrItemFilter {
   mstrItemTreesByMstrItemIdExist: Boolean
   mstrItemTreesByParentMstrItemIdExist: Boolean
   vCancelOpenItemsByItemIdExist: Boolean
+  vComplaintKindCostsByItemIdExist: Boolean
+  vComplaintRateItemsByItemIdExist: Boolean
   vExternalPropertiesByItemIdExist: Boolean
   vItemDescendantByAncestorMstrItemId: VItemDescendantFilter
   vItemDescendantByAncestorMstrItemIdExists: Boolean
