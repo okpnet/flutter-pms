@@ -156,7 +156,11 @@ GraphRowFetch<ComplaintKindGraphRow> _fetchKinds(GraphQLClient client) {
   };
 }
 
-GraphRowFetch<ComplaintRateGraphRow> _fetchRates(GraphQLClient client) {
+/// [isPurchase] が null でないときは、発注明細(true。受入の異常)または作業指示(false。作業実績の異常)だけに絞る。
+GraphRowFetch<ComplaintRateGraphRow> _fetchRates(
+  GraphQLClient client, {
+  bool? isPurchase,
+}) {
   return ({required first, required offset, required filter}) async {
     final result = await client.query$ComplaintRateItemPageRead(
       Options$Query$ComplaintRateItemPageRead(
@@ -233,4 +237,42 @@ List<IGraphSource> complaintGraphSources(
     build: (period, rows) =>
         complaintRateContent(period, rows, locale, byCost: true),
   ),
+  // 種類別(品目の明細に対応づく種類だけ。発注明細 = 受入の異常、作業指示 = 作業実績の異常)
+  ..._rateSources(
+    client,
+    locale,
+    isPurchase: true,
+    keyPart: 'Purchase',
+    label: locale.pick(ja: '発注明細(受入)', en: 'Purchase (receipt)'),
+  ),
+  ..._rateSources(
+    client,
+    locale,
+    isPurchase: false,
+    keyPart: 'Work',
+    label: locale.pick(ja: '作業指示(作業実績)', en: 'Work order (work record)'),
+  ),
+];
+
+List<IGraphSource> _rateSources(
+  GraphQLClient client,
+  GraphLocale locale, {
+  required bool isPurchase,
+  required String keyPart,
+  required String label,
+}) => [
+  for (final byCost in [false, true])
+    RowGraphSource<ComplaintRateGraphRow>(
+      key: 'complaintRate$keyPart${byCost ? 'Cost' : 'Count'}',
+      label: locale.pick(
+        ja: '異常率 $label(${byCost ? 'コスト' : '品目の件数'})',
+        en: 'Anomaly rate $label (${byCost ? 'cost' : 'items'})',
+      ),
+      kind: GraphKind.boxLine,
+      dateField: 'period',
+      dateOnly: true,
+      fetch: _fetchRates(client, isPurchase: isPurchase),
+      build: (period, rows) =>
+          complaintRateContent(period, rows, locale, byCost: byCost),
+    ),
 ];

@@ -1,6 +1,7 @@
 import 'package:dashboard_container/dashboard_container_api.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:graph_provider/graph_provider.dart';
+import 'package:graphql/client.dart';
 import 'package:quality/quality_api.dart';
 
 void main() {
@@ -56,6 +57,21 @@ void main() {
             as BarLineContent;
     expect(c.data.categories.length, 1);
     expect(c.data.stacks.single.values, [0]);
+  });
+
+  test('種類別の元: 全体の 2 件に加え、発注明細・作業指示の 4 件(キーが重ならない)', () {
+    final keys = [
+      for (final s in complaintGraphSources(
+        GraphQLClient(
+          link: HttpLink('http://localhost/graphql'),
+          cache: GraphQLCache(),
+        ),
+        GraphLocale.ja,
+      ))
+        s.key,
+    ];
+    expect(keys.length, 8);
+    expect(keys.toSet().length, 8);
   });
 
   test('異常率: 件数の率とコストの率', () {
