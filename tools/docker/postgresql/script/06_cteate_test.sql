@@ -25409,6 +25409,155 @@ COMMENT ON COLUMN tests.v_item_supplier_cost.priority IS '優先順位';
 COMMENT ON COLUMN tests.v_item_supplier_cost.item_id IS '品目ID';
 COMMENT ON COLUMN tests.v_item_supplier_cost.supplier_id IS '仕入先ID';
 
+CREATE VIEW tests.v_complaint_kind_cost AS
+SELECT
+    k.complaint_kind_id
+    , k.trans_complaint_id
+    , k.symbol
+    , k.occurent_at
+    , k.kind_symbol
+    , k.kind_name
+    , k.is_external
+    , k.is_claim
+    , k.trans_purchase_rec_id
+    , k.trans_work_record_id
+    , k.trans_visiter_id
+    , q.item_id
+    , q.quantity
+    , q.cost_base
+    , (q.cost_base IS NOT NULL) AS has_cost
+    , COALESCE(q.estimated, FALSE) AS estimated
+FROM tests.v_complaint_kind AS k
+LEFT JOIN LATERAL (
+    -- 作業実績の異常: 数量 × 作業実績の単価(実績の原価)
+    SELECT wc.item_id, cw.quantity, (cw.quantity * wc.unit_cost)::numeric(14,2) AS cost_base, FALSE AS estimated
+    FROM tests.trans_complaint_work AS cw
+    INNER JOIN tests.v_work_record_cost AS wc ON wc.trans_work_record_id = cw.trans_work_record_id
+    WHERE cw.trans_complaint_work_id = k.complaint_kind_id
+    UNION ALL
+    -- 受入の異常: 数量 × 受入実績の単価(検収日のレートで換算した基準通貨。レートが無ければ NULL)
+    SELECT ra.item_id, cp.quantity
+        , (cp.quantity * ra.amount_base / NULLIF(ra.received_quantity, 0))::numeric(14,2), FALSE
+    FROM tests.trans_complaint_purchase_rec AS cp
+    INNER JOIN tests.v_purchase_rec_amount AS ra ON ra.trans_purchase_rec_id = cp.trans_purchase_rec_id
+    WHERE cp.trans_complaint_purchase_rec_id = k.complaint_kind_id
+    UNION ALL
+    -- 棚移動(ロット)の異常: 数量 × ロットの単価(標準原価での推計。社外の所有物は評価しない)
+    SELECT vv.item_id, cv.quantity, (cv.quantity * COALESCE(vv.unit_value, 0))::numeric(14,2), TRUE
+    FROM tests.trans_complaint_visiter AS cv
+    INNER JOIN tests.v_visiter_valuation AS vv ON vv.trans_visiter_id = cv.trans_visiter_id
+    WHERE cv.trans_complaint_visiter_id = k.complaint_kind_id
+) AS q ON TRUE;
+
+COMMENT ON VIEW tests.v_complaint_kind_cost IS '@primaryKey complaint_kind_id
+@foreignKey (complaint_kind_id) references v_complaint_kind (complaint_kind_id)
+@foreignKey (trans_complaint_id) references trans_complaint (trans_complaint_id)
+@foreignKey (item_id) references mstr_item (mstr_item_id)
+異常の種類別のコスト(1 行 = 異常 × 種類。v_complaint_kind と同じ行)。数量のある異常(作業実績・受入・棚移動)は 数量 × 単価。作業実績は実績の原価(v_work_record_cost の単価)、受入は実績の仕入単価(検収日のレートで換算した基準通貨)、棚移動のロットは標準原価での推計(estimated = true)。数量の無い異常(設備・工程・顧客クレーム・利害関係者の苦情)は cost_base が NULL(コストを持たない。件数だけ数える)。種類の名称は kind_name';
+
+COMMENT ON COLUMN tests.v_complaint_kind_cost.complaint_kind_id IS '異常の種類ID';
+
+COMMENT ON COLUMN tests.v_complaint_kind_cost.trans_complaint_id IS '異常ID';
+
+COMMENT ON COLUMN tests.v_complaint_kind_cost.symbol IS '異常のシンボル';
+
+COMMENT ON COLUMN tests.v_complaint_kind_cost.occurent_at IS '発生日時';
+
+COMMENT ON COLUMN tests.v_complaint_kind_cost.kind_symbol IS '種類の行のシンボル';
+
+COMMENT ON COLUMN tests.v_complaint_kind_cost.kind_name IS '種類の名称(パレート図の区分)';
+
+COMMENT ON COLUMN tests.v_complaint_kind_cost.is_external IS '外部の異常';
+
+COMMENT ON COLUMN tests.v_complaint_kind_cost.is_claim IS 'クレーム';
+
+COMMENT ON COLUMN tests.v_complaint_kind_cost.trans_purchase_rec_id IS '受入実績ID';
+
+COMMENT ON COLUMN tests.v_complaint_kind_cost.trans_work_record_id IS '作業実績ID';
+
+COMMENT ON COLUMN tests.v_complaint_kind_cost.trans_visiter_id IS '棚ビジターID';
+
+COMMENT ON COLUMN tests.v_complaint_kind_cost.item_id IS '品目ID(数量のある異常だけ)';
+
+COMMENT ON COLUMN tests.v_complaint_kind_cost.quantity IS '異常の数量';
+
+COMMENT ON COLUMN tests.v_complaint_kind_cost.cost_base IS 'コスト(基準通貨。数量の無い異常・レートが無いときは NULL)';
+
+COMMENT ON COLUMN tests.v_complaint_kind_cost.has_cost IS 'コストを持つ(cost_base が NULL でない)';
+
+COMMENT ON COLUMN tests.v_complaint_kind_cost.estimated IS '標準原価での推計(false は実績の原価・単価)';
+
+CREATE VIEW tests.v_complaint_rate_item AS
+SELECT
+    pd.trans_purchase_detail_id AS item_line_id
+    , TRUE AS is_purchase
+    , pd.period::date AS period
+    , pd.item_id
+    , pa.amount_base
+    , FALSE AS amount_estimated
+    , (c.complaint_count > 0) AS has_complaint
+    , c.complaint_count
+    , c.cost_base AS complaint_cost_base
+    , pd.symbol
+FROM tests.trans_purchase_detail AS pd
+INNER JOIN tests.v_purchase_detail_amount AS pa ON pa.trans_purchase_detail_id = pd.trans_purchase_detail_id
+CROSS JOIN LATERAL (
+    SELECT COUNT(DISTINCT kc.trans_complaint_id)::integer AS complaint_count
+        , COALESCE(SUM(kc.cost_base), 0)::numeric(14,2) AS cost_base
+    FROM tests.trans_purchase_rec AS pr
+    INNER JOIN tests.v_complaint_kind_cost AS kc ON kc.trans_purchase_rec_id = pr.trans_purchase_rec_id
+    WHERE pr.trans_purchase_detail_id = pd.trans_purchase_detail_id AND pr.remove IS FALSE
+) AS c
+WHERE pd.remove IS FALSE
+UNION ALL
+SELECT
+    wp.trans_work_plan_id AS item_line_id
+    , FALSE AS is_purchase
+    , op.deadline::date AS period
+    , rp.item_id
+    , (COALESCE(rp.quantity, 0) * COALESCE(uc.unit_cost, 0))::numeric(14,2) AS amount_base
+    , TRUE AS amount_estimated
+    , (c.complaint_count > 0) AS has_complaint
+    , c.complaint_count
+    , c.cost_base AS complaint_cost_base
+    , wp.symbol
+FROM tests.trans_work_plan AS wp
+INNER JOIN tests.trans_operations_plan AS op ON op.trans_operations_plan_id = wp.trans_operations_plan_id AND op.remove IS FALSE
+INNER JOIN tests.trans_resource_plan AS rp ON rp.trans_resource_plan_id = op.trans_resource_plan_id
+LEFT JOIN tests.v_item_unit_cost AS uc ON uc.item_id = rp.item_id
+CROSS JOIN LATERAL (
+    SELECT COUNT(DISTINCT kc.trans_complaint_id)::integer AS complaint_count
+        , COALESCE(SUM(kc.cost_base), 0)::numeric(14,2) AS cost_base
+    FROM tests.trans_work_record AS wr
+    INNER JOIN tests.v_complaint_kind_cost AS kc ON kc.trans_work_record_id = wr.trans_work_record_id
+    WHERE wr.trans_work_plan_id = wp.trans_work_plan_id AND wr.remove IS FALSE
+) AS c
+WHERE wp.remove IS FALSE;
+
+COMMENT ON VIEW tests.v_complaint_rate_item IS '@primaryKey item_line_id
+@foreignKey (item_id) references mstr_item (mstr_item_id)
+異常率の分母と分子(1 行 = 納期のある品目 1 件。発注明細と作業指示)。period は納期(日)、amount_base は品目の金額(発注明細 = 最新のレートで換算した発注金額、作業指示 = 計画数量 × 標準原価の目安)。has_complaint は、その品目に異常が 1 件以上ある(受入・作業実績の異常をたどる)。complaint_cost_base は、異常のコストの合計(コストを持たない異常は 0)。発注明細か(is_purchase)で見分ける。受注・ロット・設備・工程の異常は、品目の明細へ対応づけないため含めない';
+
+COMMENT ON COLUMN tests.v_complaint_rate_item.item_line_id IS '明細ID(発注明細ID または 作業指示ID)';
+
+COMMENT ON COLUMN tests.v_complaint_rate_item.is_purchase IS '発注明細か(false は作業指示)';
+
+COMMENT ON COLUMN tests.v_complaint_rate_item.period IS '納期(日)';
+
+COMMENT ON COLUMN tests.v_complaint_rate_item.item_id IS '品目ID';
+
+COMMENT ON COLUMN tests.v_complaint_rate_item.amount_base IS '品目の金額(基準通貨)';
+
+COMMENT ON COLUMN tests.v_complaint_rate_item.amount_estimated IS '金額が標準原価での目安(発注明細は false)';
+
+COMMENT ON COLUMN tests.v_complaint_rate_item.has_complaint IS '異常がある';
+
+COMMENT ON COLUMN tests.v_complaint_rate_item.complaint_count IS '異常の件数';
+
+COMMENT ON COLUMN tests.v_complaint_rate_item.complaint_cost_base IS '異常のコストの合計(基準通貨)';
+
+COMMENT ON COLUMN tests.v_complaint_rate_item.symbol IS '明細のシンボル';
+
 CREATE VIEW tests.v_report_for_screen AS
 SELECT
     r.mstr_report_id
