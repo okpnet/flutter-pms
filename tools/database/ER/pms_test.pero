@@ -2,7 +2,7 @@
   "formatVersion": 3,
   "appVersion": "0.1.0",
   "id": 538067658,
-  "nextId": 6299,
+  "nextId": 6301,
   "properties": {
     "outputFileName": "pms_test",
     "outputFolder": "",
@@ -69036,7 +69036,7 @@
       "postQuery": "COMMENT ON COLUMN tests.v_item_supplier_cost.mstr_currency_id IS '仕入先の通貨ID';\nCOMMENT ON COLUMN tests.v_item_supplier_cost.currency_code IS '通貨コード';\nCOMMENT ON COLUMN tests.v_item_supplier_cost.currency_symbol IS '通貨記号';\nCOMMENT ON COLUMN tests.v_item_supplier_cost.cost IS '単価(仕入先の通貨のまま)';\nCOMMENT ON COLUMN tests.v_item_supplier_cost.rate IS '換算のレート';\nCOMMENT ON COLUMN tests.v_item_supplier_cost.provisional IS '仮';\nCOMMENT ON COLUMN tests.v_item_supplier_cost.cost_base IS '基準通貨の単価(目安)';\nCOMMENT ON COLUMN tests.v_item_supplier_cost.priority IS '優先順位';\nCOMMENT ON COLUMN tests.v_item_supplier_cost.item_id IS '品目ID';\nCOMMENT ON COLUMN tests.v_item_supplier_cost.supplier_id IS '仕入先ID';"
     },
     {
-      "id": 6290,
+      "id": 6299,
       "kind": "view",
       "logicalName": "",
       "physicalName": "v_complaint_kind_cost",
@@ -69060,7 +69060,7 @@
       "postQuery": "COMMENT ON COLUMN tests.v_complaint_kind_cost.complaint_kind_id IS '異常の種類ID';\nCOMMENT ON COLUMN tests.v_complaint_kind_cost.trans_complaint_id IS '異常ID';\nCOMMENT ON COLUMN tests.v_complaint_kind_cost.symbol IS '異常のシンボル';\nCOMMENT ON COLUMN tests.v_complaint_kind_cost.occurent_at IS '発生日時';\nCOMMENT ON COLUMN tests.v_complaint_kind_cost.kind_symbol IS '種類の行のシンボル';\nCOMMENT ON COLUMN tests.v_complaint_kind_cost.kind_name IS '種類の名称(パレート図の区分)';\nCOMMENT ON COLUMN tests.v_complaint_kind_cost.is_external IS '外部の異常';\nCOMMENT ON COLUMN tests.v_complaint_kind_cost.is_claim IS 'クレーム';\nCOMMENT ON COLUMN tests.v_complaint_kind_cost.trans_purchase_rec_id IS '受入実績ID';\nCOMMENT ON COLUMN tests.v_complaint_kind_cost.trans_work_record_id IS '作業実績ID';\nCOMMENT ON COLUMN tests.v_complaint_kind_cost.trans_visiter_id IS '棚ビジターID';\nCOMMENT ON COLUMN tests.v_complaint_kind_cost.item_id IS '品目ID(数量のある異常だけ)';\nCOMMENT ON COLUMN tests.v_complaint_kind_cost.quantity IS '異常の数量';\nCOMMENT ON COLUMN tests.v_complaint_kind_cost.cost_base IS 'コスト(基準通貨。数量の無い異常・レートが無いときは NULL)';\nCOMMENT ON COLUMN tests.v_complaint_kind_cost.has_cost IS 'コストを持つ(cost_base が NULL でない)';\nCOMMENT ON COLUMN tests.v_complaint_kind_cost.estimated IS '標準原価での推計(false は実績の原価・単価)';"
     },
     {
-      "id": 6291,
+      "id": 6300,
       "kind": "view",
       "logicalName": "",
       "physicalName": "v_complaint_rate_item",
