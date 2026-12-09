@@ -88,6 +88,12 @@ final Map<String, _Operation> _operations = {
       a.cancelShippingOrderDetail(i.target, reason: i.reason),
   'actpurcancel': (a, i) =>
       a.cancelPurchaseDetail(i.target, quantity: i.quantity, reason: i.reason),
+  'actordercancel': (a, i) =>
+      a.cancelOrderDetail(i.target, quantity: i.quantity, reason: i.reason),
+  'actorderstop': (a, i) =>
+      a.setOrderDetailStop(i.target, stop: true, reason: i.reason),
+  'actorderresume': (a, i) =>
+      a.setOrderDetailStop(i.target, stop: false, reason: i.reason),
 };
 
 class _OperationRepository implements IEntityRepository {

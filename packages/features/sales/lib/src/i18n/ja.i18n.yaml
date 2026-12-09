@@ -39,6 +39,9 @@ entity:
       f_deadline: "個別完了期限"
       f_remarks: "備考"
       f_customer_property: "製品顧客所有"
+      f_do_order_cancel: "キャンセル"
+      f_do_order_stop: "停止"
+      f_do_order_resume: "再開"
   shipplan:
     title: "出荷予定"
     fields:

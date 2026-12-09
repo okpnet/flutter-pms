@@ -11,6 +11,8 @@ export 'src/graphql/plan_change_lot_deliver_page/plan_change_lot_deliver_page_ca
 export 'src/graphql/plan_change_lot_hold_page/plan_change_lot_hold_page_call.graphql.dart';
 export 'src/graphql/plan_change_lot_release_page/plan_change_lot_release_page_call.graphql.dart';
 export 'src/graphql/plan_change_lot_scrap_page/plan_change_lot_scrap_page_call.graphql.dart';
+export 'src/graphql/plan_change_order_detail_cancel_page/plan_change_order_detail_cancel_page_call.graphql.dart';
+export 'src/graphql/plan_change_order_detail_set_stop_page/plan_change_order_detail_set_stop_page_call.graphql.dart';
 export 'src/graphql/plan_change_page/plan_change_page_create.graphql.dart';
 export 'src/graphql/plan_change_page/plan_change_page_edit.graphql.dart';
 export 'src/graphql/plan_change_page/plan_change_page_read.graphql.dart';

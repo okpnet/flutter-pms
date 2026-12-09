@@ -630,4 +630,68 @@ const List<EntityDefinition> planChangeDefinitions = [
       FieldDefinition(key: 'reason', required: false),
     ],
   ),
+  EntityDefinition(
+    key: 'actordercancel',
+    inMenu: false,
+    confirmSave: true,
+    fields: [
+      FieldDefinition(
+        key: 'target',
+        required: false,
+        readOnly: true,
+        hidden: true,
+      ),
+      FieldDefinition(
+        key: 'item',
+        kind: FieldKind.reference,
+        required: false,
+        reference: 'item',
+        readOnly: true,
+      ),
+      FieldDefinition(key: 'quantity', kind: FieldKind.number, gt: 0),
+      FieldDefinition(key: 'reason', required: false),
+    ],
+  ),
+  EntityDefinition(
+    key: 'actorderstop',
+    inMenu: false,
+    confirmSave: true,
+    fields: [
+      FieldDefinition(
+        key: 'target',
+        required: false,
+        readOnly: true,
+        hidden: true,
+      ),
+      FieldDefinition(
+        key: 'item',
+        kind: FieldKind.reference,
+        required: false,
+        reference: 'item',
+        readOnly: true,
+      ),
+      FieldDefinition(key: 'reason', required: false),
+    ],
+  ),
+  EntityDefinition(
+    key: 'actorderresume',
+    inMenu: false,
+    confirmSave: true,
+    fields: [
+      FieldDefinition(
+        key: 'target',
+        required: false,
+        readOnly: true,
+        hidden: true,
+      ),
+      FieldDefinition(
+        key: 'item',
+        kind: FieldKind.reference,
+        required: false,
+        reference: 'item',
+        readOnly: true,
+      ),
+      FieldDefinition(key: 'reason', required: false),
+    ],
+  ),
 ];

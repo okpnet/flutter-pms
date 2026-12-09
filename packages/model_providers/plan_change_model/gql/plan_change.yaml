@@ -314,3 +314,31 @@ PlanChangePurchaseDetailCancelPageCall:
     - scrap
     - deliver
     - trans_container_id
+
+# 受注明細のキャンセル(一部・全部)。p_quantity は 0 より大きく、残以下。受注明細の台帳の行の操作から呼ぶ
+PlanChangeOrderDetailCancelPageCall:
+  kind: function
+  mutation: orderDetailCancel
+  returns: transPlanChange
+  columns:
+    - trans_plan_change_id
+    - symbol
+    - release
+    - hold
+    - scrap
+    - deliver
+    - trans_container_id
+
+# 受注明細の停止・再開(p_stop)。全部キャンセル済みは停止できない(OPR03)
+PlanChangeOrderDetailSetStopPageCall:
+  kind: function
+  mutation: orderDetailSetStop
+  returns: transPlanChange
+  columns:
+    - trans_plan_change_id
+    - symbol
+    - release
+    - hold
+    - scrap
+    - deliver
+    - trans_container_id

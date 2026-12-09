@@ -69,6 +69,9 @@ class PlanChangeStrings$entity$ja {
 	late final PlanChangeStrings$entity$actlotdeliver$ja actlotdeliver = PlanChangeStrings$entity$actlotdeliver$ja.internal(_root);
 	late final PlanChangeStrings$entity$actshipcancel$ja actshipcancel = PlanChangeStrings$entity$actshipcancel$ja.internal(_root);
 	late final PlanChangeStrings$entity$actpurcancel$ja actpurcancel = PlanChangeStrings$entity$actpurcancel$ja.internal(_root);
+	late final PlanChangeStrings$entity$actordercancel$ja actordercancel = PlanChangeStrings$entity$actordercancel$ja.internal(_root);
+	late final PlanChangeStrings$entity$actorderstop$ja actorderstop = PlanChangeStrings$entity$actorderstop$ja.internal(_root);
+	late final PlanChangeStrings$entity$actorderresume$ja actorderresume = PlanChangeStrings$entity$actorderresume$ja.internal(_root);
 }
 
 // Path: entity.planchange
@@ -223,6 +226,48 @@ class PlanChangeStrings$entity$actpurcancel$ja {
 	String get title => '外注発注のキャンセル';
 
 	late final PlanChangeStrings$entity$actpurcancel$fields$ja fields = PlanChangeStrings$entity$actpurcancel$fields$ja.internal(_root);
+}
+
+// Path: entity.actordercancel
+class PlanChangeStrings$entity$actordercancel$ja {
+	PlanChangeStrings$entity$actordercancel$ja.internal(this._root);
+
+	final PlanChangeStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '受注明細のキャンセル'
+	String get title => '受注明細のキャンセル';
+
+	late final PlanChangeStrings$entity$actordercancel$fields$ja fields = PlanChangeStrings$entity$actordercancel$fields$ja.internal(_root);
+}
+
+// Path: entity.actorderstop
+class PlanChangeStrings$entity$actorderstop$ja {
+	PlanChangeStrings$entity$actorderstop$ja.internal(this._root);
+
+	final PlanChangeStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '受注明細の停止'
+	String get title => '受注明細の停止';
+
+	late final PlanChangeStrings$entity$actorderstop$fields$ja fields = PlanChangeStrings$entity$actorderstop$fields$ja.internal(_root);
+}
+
+// Path: entity.actorderresume
+class PlanChangeStrings$entity$actorderresume$ja {
+	PlanChangeStrings$entity$actorderresume$ja.internal(this._root);
+
+	final PlanChangeStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '受注明細の再開'
+	String get title => '受注明細の再開';
+
+	late final PlanChangeStrings$entity$actorderresume$fields$ja fields = PlanChangeStrings$entity$actorderresume$fields$ja.internal(_root);
 }
 
 // Path: entity.planchange.fields
@@ -624,6 +669,63 @@ class PlanChangeStrings$entity$actpurcancel$fields$ja {
 	String get f_reason => '理由';
 }
 
+// Path: entity.actordercancel.fields
+class PlanChangeStrings$entity$actordercancel$fields$ja {
+	PlanChangeStrings$entity$actordercancel$fields$ja.internal(this._root);
+
+	final PlanChangeStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '対象'
+	String get f_target => '対象';
+
+	/// ja: '品目'
+	String get f_item => '品目';
+
+	/// ja: '数量'
+	String get f_quantity => '数量';
+
+	/// ja: '理由'
+	String get f_reason => '理由';
+}
+
+// Path: entity.actorderstop.fields
+class PlanChangeStrings$entity$actorderstop$fields$ja {
+	PlanChangeStrings$entity$actorderstop$fields$ja.internal(this._root);
+
+	final PlanChangeStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '対象'
+	String get f_target => '対象';
+
+	/// ja: '品目'
+	String get f_item => '品目';
+
+	/// ja: '理由'
+	String get f_reason => '理由';
+}
+
+// Path: entity.actorderresume.fields
+class PlanChangeStrings$entity$actorderresume$fields$ja {
+	PlanChangeStrings$entity$actorderresume$fields$ja.internal(this._root);
+
+	final PlanChangeStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '対象'
+	String get f_target => '対象';
+
+	/// ja: '品目'
+	String get f_item => '品目';
+
+	/// ja: '理由'
+	String get f_reason => '理由';
+}
+
 /// The flat map containing all translations for locale <ja>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -744,6 +846,19 @@ extension on PlanChangeStrings {
 			'entity.actpurcancel.fields.f_item' => '品目',
 			'entity.actpurcancel.fields.f_quantity' => '数量',
 			'entity.actpurcancel.fields.f_reason' => '理由',
+			'entity.actordercancel.title' => '受注明細のキャンセル',
+			'entity.actordercancel.fields.f_target' => '対象',
+			'entity.actordercancel.fields.f_item' => '品目',
+			'entity.actordercancel.fields.f_quantity' => '数量',
+			'entity.actordercancel.fields.f_reason' => '理由',
+			'entity.actorderstop.title' => '受注明細の停止',
+			'entity.actorderstop.fields.f_target' => '対象',
+			'entity.actorderstop.fields.f_item' => '品目',
+			'entity.actorderstop.fields.f_reason' => '理由',
+			'entity.actorderresume.title' => '受注明細の再開',
+			'entity.actorderresume.fields.f_target' => '対象',
+			'entity.actorderresume.fields.f_item' => '品目',
+			'entity.actorderresume.fields.f_reason' => '理由',
 			_ => null,
 		};
 	}

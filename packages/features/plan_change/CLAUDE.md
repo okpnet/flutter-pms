@@ -32,6 +32,9 @@
 ## example
 `example/`(Windows 向けのビジュアルテスト。`flutter run -d windows`。サンプルの取得元で、履歴・未処置一覧を開き、行を選んで、上部のメニューから操作の入力画面を確認できる。`flutter test` は起動と画面遷移を確認する)。
 
+## 受注明細の操作(キャンセル・停止・再開)
+受注明細の台帳(`sales` の `orderdetail`)の上部の「操作」メニューに、「キャンセル」「停止」「再開」を出す(`sales` の行の操作。開く先の実体 `actordercancel`・`actorderstop`・`actorderresume` は、この機能が持つ。機能同士はコンパイル時に依存しない)。保存は DB の関数 `order_detail_cancel`(数量 0 より大きく残以下)・`order_detail_set_stop`(`p_stop` = true で停止、false で再開)で、計画変更が追記される(`CancelOpenActions.cancelOrderDetail`・`setOrderDetailStop`。モデルは `PlanChangeOrderDetailCancelPageCall`・`PlanChangeOrderDetailSetStopPageCall`)。「再開」は停止中の行(`stop` の列)だけに出す。ほかは行の状態を画面で判定せず、すでに停止・全部キャンセル済み・残を超える数量などは DB が止める(`OPR02`・`OPR03`)。**生産計画の処置(打ち切り・停止・続ける)と品物の処置は、キャンセルの保存と同じ流れにせず、キャンセルのあとに未処置一覧から別の操作で行う**(生産計画の停止・打ち切りの操作画面は未作成)。
+
 ## 引き渡しの精算
 「顧客への引き渡し」(`actlotdeliver`)の入力は、任意で精算区分(`settlementkind`。DB の `mstr_settlement_kind`。読み取りだけの参照先。メニューには出さない)と精算の金額を持つ。区分と金額は、そろえて入れる(片方だけは項目のエラー)。受注明細は、未処置一覧の行(`v_cancel_open_item.trans_order_detail_id`。隠し項目 `order_detail`)から渡す。渡すと、DB の `lot_deliver` が、同じトランザクションで精算(請求書 1 行)も登録して、計画変更につなぐ(ロットの品目と受注明細の品目が違うと `OPR02`)。
 
@@ -50,7 +53,7 @@
 | 実体 | キー | 構造 | 項目数 | 参照先 |
 |---|---|---|---|---|
 | 計画変更の履歴 | `planchange` | テーブル構造 | 36 | `item` |
-| 未処置一覧 | `cancelopen` | テーブル構造 | 15 | `item` |
+| 未処置照会 | `cancelopen` | テーブル構造 | 15 | `item` |
 | 精算区分 | `settlementkind` | テーブル構造 | 3 |  |
 | 引当予約の解除 | `actreqrelease` | テーブル構造 | 3 | `item` |
 | 引当予約の保管 | `actreqhold` | テーブル構造 | 5 | `item`, `container`, `location` |
@@ -60,7 +63,11 @@
 | 顧客への引き渡し | `actlotdeliver` | テーブル構造 | 8 | `item`, `location`, `settlementkind` |
 | 出荷オーダーの取り消し | `actshipcancel` | テーブル構造 | 3 | `item` |
 | 外注発注のキャンセル | `actpurcancel` | テーブル構造 | 4 | `item` |
+| 受注明細のキャンセル | `actordercancel` | テーブル構造 | 4 | `item` |
+| 受注明細の停止 | `actorderstop` | テーブル構造 | 3 | `item` |
+| 受注明細の再開 | `actorderresume` | テーブル構造 | 3 | `item` |
 <!-- entity_gen:end -->
+
 
 
 ## 規則/仕様

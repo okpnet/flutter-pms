@@ -35,6 +35,28 @@ const List<EntityDefinition> salesDefinitions = [
   EntityDefinition(
     key: 'orderdetail',
     owner: 'order',
+    rowActions: [
+      RowAction(
+        key: 'do_order_cancel',
+        target: 'actordercancel',
+        initialValues: {
+          'target': RowAction.idSource,
+          'item': 'item_id',
+          'quantity': 'quantity',
+        },
+      ),
+      RowAction(
+        key: 'do_order_stop',
+        target: 'actorderstop',
+        initialValues: {'target': RowAction.idSource, 'item': 'item_id'},
+      ),
+      RowAction(
+        key: 'do_order_resume',
+        target: 'actorderresume',
+        initialValues: {'target': RowAction.idSource, 'item': 'item_id'},
+        whenAny: ['stop'],
+      ),
+    ],
     fields: [
       FieldDefinition(
         key: 'item_id',
@@ -42,7 +64,12 @@ const List<EntityDefinition> salesDefinitions = [
         reference: 'item',
       ),
       FieldDefinition(key: 'quantity', kind: FieldKind.number, required: false),
-      FieldDefinition(key: 'unit_price', kind: FieldKind.number, money: true, currencyKey: 'currency_symbol'),
+      FieldDefinition(
+        key: 'unit_price',
+        kind: FieldKind.number,
+        money: true,
+        currencyKey: 'currency_symbol',
+      ),
       FieldDefinition(
         key: 'price_adjustment',
         kind: FieldKind.number,

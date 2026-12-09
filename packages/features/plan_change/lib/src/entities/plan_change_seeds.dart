@@ -147,4 +147,7 @@ const Map<String, List<EntityRecord>> planChangeSeeds = {
   'actlotdeliver': [],
   'actshipcancel': [],
   'actpurcancel': [],
+  'actordercancel': [],
+  'actorderstop': [],
+  'actorderresume': [],
 };

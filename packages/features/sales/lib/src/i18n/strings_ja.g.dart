@@ -227,6 +227,15 @@ class SalesStrings$entity$orderdetail$fields$ja {
 
 	/// ja: '製品顧客所有'
 	String get f_customer_property => '製品顧客所有';
+
+	/// ja: 'キャンセル'
+	String get f_do_order_cancel => 'キャンセル';
+
+	/// ja: '停止'
+	String get f_do_order_stop => '停止';
+
+	/// ja: '再開'
+	String get f_do_order_resume => '再開';
 }
 
 // Path: entity.shipplan.fields
@@ -318,6 +327,9 @@ extension on SalesStrings {
 			'entity.orderdetail.fields.f_deadline' => '個別完了期限',
 			'entity.orderdetail.fields.f_remarks' => '備考',
 			'entity.orderdetail.fields.f_customer_property' => '製品顧客所有',
+			'entity.orderdetail.fields.f_do_order_cancel' => 'キャンセル',
+			'entity.orderdetail.fields.f_do_order_stop' => '停止',
+			'entity.orderdetail.fields.f_do_order_resume' => '再開',
 			'entity.shipplan.title' => '出荷予定',
 			'entity.shipplan.fields.f_order' => '受注',
 			'entity.shipplan.fields.f_code' => '出荷予定コード',

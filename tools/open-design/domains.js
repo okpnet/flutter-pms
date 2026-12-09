@@ -394,6 +394,19 @@
   ]);
   op("actshipcancel", "出荷オーダーの取り消し", []);
   op("actpurcancel", "外注発注のキャンセル", [qty]);
+  // 受注明細の操作(キャンセル・停止・再開。DB の関数 order_detail_cancel・order_detail_set_stop)。受注明細の台帳の上部の「操作」メニューから開く。
+  // キャンセル後の生産計画・品物の処置は、続けて未処置一覧から行う。停止は全行に出し、すでに停止・全部キャンセル済みなどは DB が止める(OPR03)。
+  op("actordercancel", "受注明細のキャンセル", [qty]);
+  op("actorderstop", "受注明細の停止", []);
+  op("actorderresume", "受注明細の再開", []);
+  const od = D.entities.find((e) => e.key === "orderdetail");
+  const odp = { target: "id", item: "item_id" };
+  od.actions = [
+    ...(od.actions ?? []),
+    { key: "do_order_cancel", label: "キャンセル", target: "actordercancel", params: { ...odp, quantity: "quantity" } },
+    { key: "do_order_stop", label: "停止", target: "actorderstop", params: odp },
+    { key: "do_order_resume", label: "再開", target: "actorderresume", params: odp, whenAny: ["stop"] },
+  ];
   const co = D.entities.find((e) => e.key === "cancelopen");
   // 列が多いため、真偽の列はオンのときだけ印を出す(行への操作は、台帳の上部のメニュー)
   co.compactFlags = true;

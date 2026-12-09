@@ -243,6 +243,48 @@ class CancelOpenActions {
     return _result(r.parsedData?.purchaseDetailCancel?.transPlanChange);
   }
 
+  /// 受注明細のキャンセル(一部・全部)。[quantity] は 0 より大きく、残以下。
+  Future<CancelOpenActionResult> cancelOrderDetail(
+    String orderDetailId, {
+    required String quantity,
+    String? changeReasonId,
+    String? reason,
+  }) async {
+    final r = await _client.mutate$PlanChangeOrderDetailCancelPageCall(
+      Options$Mutation$PlanChangeOrderDetailCancelPageCall(
+        variables: Variables$Mutation$PlanChangeOrderDetailCancelPageCall(
+          pOrderDetailId: orderDetailId,
+          pQuantity: quantity,
+          pChangeReasonId: changeReasonId,
+          pReason: reason,
+        ),
+      ),
+    );
+    _check(r.exception);
+    return _result(r.parsedData?.orderDetailCancel?.transPlanChange);
+  }
+
+  /// 受注明細の停止([stop] = true)・再開(false)。全部キャンセル済みは停止できない(`OPR03`)。
+  Future<CancelOpenActionResult> setOrderDetailStop(
+    String orderDetailId, {
+    required bool stop,
+    String? changeReasonId,
+    String? reason,
+  }) async {
+    final r = await _client.mutate$PlanChangeOrderDetailSetStopPageCall(
+      Options$Mutation$PlanChangeOrderDetailSetStopPageCall(
+        variables: Variables$Mutation$PlanChangeOrderDetailSetStopPageCall(
+          pOrderDetailId: orderDetailId,
+          pStop: stop,
+          pChangeReasonId: changeReasonId,
+          pReason: reason,
+        ),
+      ),
+    );
+    _check(r.exception);
+    return _result(r.parsedData?.orderDetailSetStop?.transPlanChange);
+  }
+
   static CancelOpenActionResult _result(dynamic n) {
     if (n == null) {
       throw const CancelOpenActionException('OPR01', '結果が返りませんでした');

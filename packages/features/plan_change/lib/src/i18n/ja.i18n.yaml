@@ -137,3 +137,22 @@ entity:
       f_item: "品目"
       f_quantity: "数量"
       f_reason: "理由"
+  actordercancel:
+    title: "受注明細のキャンセル"
+    fields:
+      f_target: "対象"
+      f_item: "品目"
+      f_quantity: "数量"
+      f_reason: "理由"
+  actorderstop:
+    title: "受注明細の停止"
+    fields:
+      f_target: "対象"
+      f_item: "品目"
+      f_reason: "理由"
+  actorderresume:
+    title: "受注明細の再開"
+    fields:
+      f_target: "対象"
+      f_item: "品目"
+      f_reason: "理由"

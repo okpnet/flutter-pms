@@ -300,8 +300,18 @@ type Mutation {
   lotHold(input: LotHoldInput!): LotHoldPayload
   lotRelease(input: LotReleaseInput!): LotReleasePayload
   lotScrap(input: LotScrapInput!): LotScrapPayload
+  orderDetailCancel(input: OrderDetailCancelInput!): OrderDetailCancelPayload
+  orderDetailSetStop(input: OrderDetailSetStopInput!): OrderDetailSetStopPayload
   purchaseDetailCancel(input: PurchaseDetailCancelInput!): PurchaseDetailCancelPayload
   shippingOrderDetailCancel(input: ShippingOrderDetailCancelInput!): ShippingOrderDetailCancelPayload
+}
+
+type OrderDetailCancelPayload {
+  transPlanChange: TransPlanChange
+}
+
+type OrderDetailSetStopPayload {
+  transPlanChange: TransPlanChange
 }
 
 type PageInfo {
@@ -720,6 +730,28 @@ input MstrItemFilter {
 
 input MstrSettlementKindFilter {
   remove: BooleanFilter
+}
+
+input OrderDetailCancelInput {
+  pOrderDetailId: UUID
+  pQuantity: BigFloat
+  pChangeReasonId: UUID
+  pReason: String
+  pStakeholderId: UUID
+  pStaffId: UUID
+  pParentPlanChangeId: UUID
+  pRemarks: String
+}
+
+input OrderDetailSetStopInput {
+  pOrderDetailId: UUID
+  pStop: Boolean
+  pChangeReasonId: UUID
+  pReason: String
+  pStakeholderId: UUID
+  pStaffId: UUID
+  pParentPlanChangeId: UUID
+  pRemarks: String
 }
 
 input PurchaseDetailCancelInput {
