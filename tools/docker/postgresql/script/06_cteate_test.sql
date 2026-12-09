@@ -25584,6 +25584,198 @@ COMMENT ON COLUMN tests.v_complaint_rate_item.complaint_count IS '異常の件�
 COMMENT ON COLUMN tests.v_complaint_rate_item.complaint_cost_base IS '異常のコストの合計(基準通貨)';
 COMMENT ON COLUMN tests.v_complaint_rate_item.symbol IS '明細のシンボル';
 
+CREATE VIEW tests.v_work_plan_efficiency AS
+SELECT
+    t.trans_work_plan_id
+    , t.mstr_task_id
+    , t.item_id
+    , t.period
+    , t.planned_quantity
+    , t.work_quantity
+    , t.complaint_quantity
+    , GREATEST(t.work_quantity - t.complaint_quantity, 0)::numeric(14,2) AS good_quantity
+    , t.work_seconds
+    , t.excess_quantity
+    , t.unit_seconds
+    , (COALESCE(t.unit_seconds, 0) * t.excess_quantity)::numeric(14,2) AS rework_seconds
+    , GREATEST(t.work_seconds - COALESCE(t.unit_seconds, 0) * t.excess_quantity, 0)::numeric(14,2) AS productive_seconds
+    , t.symbol
+FROM (
+    SELECT
+        wp.trans_work_plan_id
+        , wp.mstr_task_id
+        , rp.item_id
+        , wr.last_stop_at::date AS period
+        , rp.quantity AS planned_quantity
+        , wr.work_quantity
+        , COALESCE(cw.complaint_quantity, 0)::numeric(14,2) AS complaint_quantity
+        , wr.work_seconds::numeric(14,2) AS work_seconds
+        , CASE WHEN rp.quantity IS NULL THEN 0 ELSE GREATEST(wr.work_quantity - rp.quantity, 0) END::numeric(14,2) AS excess_quantity
+        , (wr.work_seconds / NULLIF(wr.work_quantity, 0))::numeric(14,4) AS unit_seconds
+        , wp.symbol
+    FROM tests.trans_work_plan AS wp
+    INNER JOIN tests.trans_operations_plan AS op ON op.trans_operations_plan_id = wp.trans_operations_plan_id AND op.remove IS FALSE
+    LEFT JOIN tests.trans_resource_plan AS rp ON rp.trans_resource_plan_id = op.trans_resource_plan_id AND rp.remove IS FALSE
+    CROSS JOIN LATERAL (
+        SELECT COUNT(w.trans_work_record_id) AS record_count
+            , COALESCE(SUM(w.qty), 0) AS work_quantity
+            , COALESCE(SUM(EXTRACT(EPOCH FROM (w.stop_at - w.start_at))), 0) AS work_seconds
+            , MAX(w.stop_at) AS last_stop_at
+        FROM tests.trans_work_record AS w
+        WHERE w.trans_work_plan_id = wp.trans_work_plan_id AND w.remove IS FALSE
+    ) AS wr
+    LEFT JOIN LATERAL (
+        SELECT SUM(c.quantity) AS complaint_quantity
+        FROM tests.trans_complaint_work AS c
+        INNER JOIN tests.trans_work_record AS w ON w.trans_work_record_id = c.trans_work_record_id AND w.remove IS FALSE
+        WHERE w.trans_work_plan_id = wp.trans_work_plan_id AND c.remove IS FALSE
+    ) AS cw ON TRUE
+    WHERE wp.remove IS FALSE AND wr.record_count > 0
+) AS t;
+
+COMMENT ON VIEW tests.v_work_plan_efficiency IS '@primaryKey trans_work_plan_id
+@foreignKey (trans_work_plan_id) references trans_work_plan (trans_work_plan_id)
+@foreignKey (mstr_task_id) references mstr_task (mstr_task_id)
+@foreignKey (item_id) references mstr_item (mstr_item_id)
+作業指示ごとの良品率・稼働率の元(1 行 = 作業実績のある作業指示)。良品数量 = 作業数量 − 異常の数量(作業実績の異常 trans_complaint_work)。手直しの時間は、注文数(計画数量)を超えた数量(excess_quantity)にかかった時間の推計: 1 個あたりの作業時間(作業時間の合計 ÷ 作業数量)× 超過数量。稼働の時間(productive_seconds)= 作業時間 − 手直しの時間。率は、行の合計から求める(良品率 = good_quantity の合計 ÷ work_quantity の合計、稼働率 = productive_seconds の合計 ÷ work_seconds の合計)。period は、最後の作業実績の終了日';
+
+COMMENT ON COLUMN tests.v_work_plan_efficiency.trans_work_plan_id IS '作業指示ID';
+COMMENT ON COLUMN tests.v_work_plan_efficiency.mstr_task_id IS '工程ID';
+COMMENT ON COLUMN tests.v_work_plan_efficiency.item_id IS '品目ID(生産計画の資材計画)';
+COMMENT ON COLUMN tests.v_work_plan_efficiency.period IS '最後の作業実績の終了日';
+COMMENT ON COLUMN tests.v_work_plan_efficiency.planned_quantity IS '注文数(計画数量)';
+COMMENT ON COLUMN tests.v_work_plan_efficiency.work_quantity IS '作業数量(作業実績の合計)';
+COMMENT ON COLUMN tests.v_work_plan_efficiency.complaint_quantity IS '異常の数量(作業実績の異常の合計)';
+COMMENT ON COLUMN tests.v_work_plan_efficiency.good_quantity IS '良品数量(作業数量 − 異常の数量。0 未満にしない)';
+COMMENT ON COLUMN tests.v_work_plan_efficiency.work_seconds IS '作業時間(秒。作業実績の終了 − 開始の合計)';
+COMMENT ON COLUMN tests.v_work_plan_efficiency.excess_quantity IS '超過数量(作業数量が注文数を超えた分。手直し・やり直しの数量)';
+COMMENT ON COLUMN tests.v_work_plan_efficiency.unit_seconds IS '1 個あたりの作業時間(秒。作業時間 ÷ 作業数量)';
+COMMENT ON COLUMN tests.v_work_plan_efficiency.rework_seconds IS '手直しの時間(秒。1 個あたりの作業時間 × 超過数量の推計)';
+COMMENT ON COLUMN tests.v_work_plan_efficiency.productive_seconds IS '稼働の時間(秒。作業時間 − 手直しの時間)';
+COMMENT ON COLUMN tests.v_work_plan_efficiency.symbol IS '作業指示のシンボル';
+
+CREATE VIEW tests.v_complaint_rate_series AS
+SELECT
+    md5('order_d:' || o.trans_order_id::text)::uuid AS series_row_id
+    , NULL::uuid AS trans_complaint_id
+    , TRUE AS is_denominator
+    , TRUE AS is_order, FALSE AS is_process, FALSE AS is_equipment, FALSE AS is_visiter, FALSE AS is_stakeholder
+    , o.delivery_date::date AS event_date
+    , 1::numeric(14,2) AS quantity
+FROM tests.trans_order AS o
+WHERE o.remove IS FALSE AND o.delivery_date IS NOT NULL
+UNION ALL
+SELECT
+    md5('order_n:' || co.trans_complaint_order_id::text)::uuid
+    , c.trans_complaint_id
+    , FALSE
+    , TRUE, FALSE, FALSE, FALSE, FALSE
+    , c.occurent_at::date
+    , 1::numeric(14,2)
+FROM tests.trans_complaint_order AS co
+INNER JOIN tests.trans_complaint AS c ON c.trans_complaint_id = co.trans_complaint_id AND c.remove IS FALSE
+WHERE co.remove IS FALSE AND c.occurent_at IS NOT NULL
+UNION ALL
+SELECT
+    md5('process_d:' || wp.trans_work_plan_id::text)::uuid
+    , NULL::uuid
+    , TRUE
+    , FALSE, TRUE, FALSE, FALSE, FALSE
+    , op.deadline::date
+    , 1::numeric(14,2)
+FROM tests.trans_work_plan AS wp
+INNER JOIN tests.trans_operations_plan AS op ON op.trans_operations_plan_id = wp.trans_operations_plan_id AND op.remove IS FALSE
+WHERE wp.remove IS FALSE AND op.deadline IS NOT NULL
+UNION ALL
+SELECT
+    md5('process_n:' || cp.trans_complaint_process_id::text)::uuid
+    , c.trans_complaint_id
+    , FALSE
+    , FALSE, TRUE, FALSE, FALSE, FALSE
+    , c.occurent_at::date
+    , 1::numeric(14,2)
+FROM tests.trans_complaint_process AS cp
+INNER JOIN tests.trans_complaint AS c ON c.trans_complaint_id = cp.trans_complaint_id AND c.remove IS FALSE
+WHERE cp.remove IS FALSE AND c.occurent_at IS NOT NULL
+UNION ALL
+SELECT
+    md5('equipment_d:' || w.trans_work_record_id::text)::uuid
+    , NULL::uuid
+    , TRUE
+    , FALSE, FALSE, TRUE, FALSE, FALSE
+    , w.start_at::date
+    , 1::numeric(14,2)
+FROM tests.trans_work_record AS w
+WHERE w.remove IS FALSE AND w.equipment_id IS NOT NULL AND w.start_at IS NOT NULL
+UNION ALL
+SELECT
+    md5('equipment_n:' || ce.trans_complaint_equipment_id::text)::uuid
+    , c.trans_complaint_id
+    , FALSE
+    , FALSE, FALSE, TRUE, FALSE, FALSE
+    , c.occurent_at::date
+    , 1::numeric(14,2)
+FROM tests.trans_complaint_equipment AS ce
+INNER JOIN tests.trans_complaint AS c ON c.trans_complaint_id = ce.trans_complaint_id AND c.remove IS FALSE
+WHERE ce.remove IS FALSE AND c.occurent_at IS NOT NULL
+UNION ALL
+SELECT
+    md5('visiter_d:' || v.trans_visiter_id::text)::uuid
+    , NULL::uuid
+    , TRUE
+    , FALSE, FALSE, FALSE, TRUE, FALSE
+    , v.update_at::date
+    , v.quantity::numeric(14,2)
+FROM tests.trans_visiter AS v
+WHERE v.remove IS FALSE AND v.quantity > 0 AND v.update_at IS NOT NULL
+UNION ALL
+SELECT
+    md5('visiter_n:' || cv.trans_complaint_visiter_id::text)::uuid
+    , c.trans_complaint_id
+    , FALSE
+    , FALSE, FALSE, FALSE, TRUE, FALSE
+    , c.occurent_at::date
+    , cv.quantity::numeric(14,2)
+FROM tests.trans_complaint_visiter AS cv
+INNER JOIN tests.trans_complaint AS c ON c.trans_complaint_id = cv.trans_complaint_id AND c.remove IS FALSE
+WHERE cv.remove IS FALSE AND c.occurent_at IS NOT NULL
+UNION ALL
+SELECT
+    md5('stakeholder_d:' || o.trans_order_id::text)::uuid
+    , NULL::uuid
+    , TRUE
+    , FALSE, FALSE, FALSE, FALSE, TRUE
+    , o.delivery_date::date
+    , 1::numeric(14,2)
+FROM tests.trans_order AS o
+WHERE o.remove IS FALSE AND o.delivery_date IS NOT NULL
+UNION ALL
+SELECT
+    md5('stakeholder_n:' || cs.trans_complaint_stakeholder_id::text)::uuid
+    , c.trans_complaint_id
+    , FALSE
+    , FALSE, FALSE, FALSE, FALSE, TRUE
+    , c.occurent_at::date
+    , 1::numeric(14,2)
+FROM tests.trans_complaint_stakeholder AS cs
+INNER JOIN tests.trans_complaint AS c ON c.trans_complaint_id = cs.trans_complaint_id AND c.remove IS FALSE
+WHERE cs.remove IS FALSE AND c.occurent_at IS NOT NULL;
+
+COMMENT ON VIEW tests.v_complaint_rate_series IS '@primaryKey series_row_id
+@foreignKey (trans_complaint_id) references trans_complaint (trans_complaint_id)
+異常区分ごとの異常率の元(1 行 = 分母の 1 件 または 異常の 1 件。UNION)。is_denominator が true の行が分母(区分ごとの対象の件数・数量)、false の行が分子(その区分の異常の件数・数量)。区分は boolean(is_order 受注・is_process 工程・is_equipment 設備・is_visiter ロット・is_stakeholder 利害関係者)。event_date は、分母は対象の日(受注 = 納期、工程 = 生産計画の納期、設備 = 作業実績の開始日、ロット = 登録日、利害関係者 = 受注の納期)、分子は異常の発生日。率 = 区分ごとに、分子の quantity の合計 ÷ 分母の quantity の合計(区切りごと)';
+
+COMMENT ON COLUMN tests.v_complaint_rate_series.series_row_id IS '行ID(分母・分子の行ごとに一意)';
+COMMENT ON COLUMN tests.v_complaint_rate_series.trans_complaint_id IS '異常ID(分子の行だけ)';
+COMMENT ON COLUMN tests.v_complaint_rate_series.is_denominator IS '分母の行(false は分子 = 異常の行)';
+COMMENT ON COLUMN tests.v_complaint_rate_series.is_order IS '受注の異常区分';
+COMMENT ON COLUMN tests.v_complaint_rate_series.is_process IS '工程の異常区分';
+COMMENT ON COLUMN tests.v_complaint_rate_series.is_equipment IS '設備の異常区分';
+COMMENT ON COLUMN tests.v_complaint_rate_series.is_visiter IS 'ロットの異常区分';
+COMMENT ON COLUMN tests.v_complaint_rate_series.is_stakeholder IS '利害関係者の異常区分';
+COMMENT ON COLUMN tests.v_complaint_rate_series.event_date IS '対象の日(分母)または異常の発生日(分子)';
+COMMENT ON COLUMN tests.v_complaint_rate_series.quantity IS '件数または数量(ロットは棚ビジターの数量。ほかは 1)';
+
 CREATE OR REPLACE FUNCTION tests.trg_01_updatetimes_shared_dictionary() RETURNS trigger AS
 $BODY$
 DECLARE
