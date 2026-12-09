@@ -5014,6 +5014,55 @@ $$ LANGUAGE plpgsql VOLATILE;
 
 COMMENT ON FUNCTION tests.work_plan_replace(uuid, uuid, uuid, uuid, interval, varchar, uuid) IS '作業指示の差し替え: 新しい行(新しい symbol)を、変更前と同じ工程順の位置に足し、変更前の行を論理削除する(変更前の行は履歴の代わりに残る)。生産計画の版(revision)を 1 つ上げる。1 回の呼び出し = 1 トランザクション。担当者は引数、省略時は JWT の staff_id。作業実績がある作業指示・外注発注済みの作業指示・打ち切り済みの生産計画は差し替えできない(OPR03)。errcode: OPR00 担当者が無い / OPR01 作業指示・作業が無い / OPR02 設備と外注先を両方指定した / OPR03 差し替えできない。戻り値は新しい作業指示';
 
+CREATE OR REPLACE FUNCTION tests.work_plan_add(
+    p_operations_plan_id uuid,
+    p_task_id uuid,
+    p_equipment_available_id uuid DEFAULT NULL,
+    p_outsource_available_id uuid DEFAULT NULL,
+    p_interval_plan interval DEFAULT NULL,
+    p_remarks varchar DEFAULT NULL,
+    p_staff_id uuid DEFAULT NULL
+) RETURNS tests.trans_work_plan AS $$
+DECLARE
+    v_st record; v_op tests.trans_operations_plan; v_new tests.trans_work_plan; v_seq integer;
+BEGIN
+    SELECT * INTO v_st FROM tests.op_staff(p_staff_id);
+    SELECT * INTO v_op FROM tests.trans_operations_plan WHERE trans_operations_plan_id = p_operations_plan_id AND remove IS FALSE FOR UPDATE;
+    IF NOT FOUND THEN
+        RAISE EXCEPTION '生産計画が見つかりません (%)', p_operations_plan_id USING ERRCODE = 'OPR01';
+    END IF;
+    IF COALESCE(v_op.discontinue, false) THEN
+        RAISE EXCEPTION '打ち切り済みの生産計画に、作業指示は追加できません' USING ERRCODE = 'OPR03';
+    END IF;
+    IF p_equipment_available_id IS NOT NULL AND p_outsource_available_id IS NOT NULL THEN
+        RAISE EXCEPTION '設備と外注先は、どちらか一方だけを指定できます' USING ERRCODE = 'OPR02';
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM tests.mstr_task AS t WHERE t.mstr_task_id = p_task_id AND t.remove IS FALSE) THEN
+        RAISE EXCEPTION '作業が見つかりません (%)', p_task_id USING ERRCODE = 'OPR01';
+    END IF;
+    -- 工程順の最後に足す(有効な作業指示の最大 + 1)。版の加算は、この関数が 1 回だけ行う
+    SELECT COALESCE(MAX(w.sequence), 0) + 1 INTO v_seq
+      FROM tests.trans_work_plan AS w WHERE w.trans_operations_plan_id = p_operations_plan_id AND w.remove IS FALSE;
+    INSERT INTO tests.trans_work_plan (
+        trans_operations_plan_id, mstr_task_id, sequence, interval_plan,
+        mstr_equipment_available_history_id, mstr_equipment_available_id,
+        mstr_outsource_available_history_id, mstr_outsource_available_id,
+        remarks, update_user_id, update_user_history_id)
+    VALUES (
+        p_operations_plan_id, p_task_id, v_seq, p_interval_plan,
+        CASE WHEN p_equipment_available_id IS NOT NULL THEN tests.mrp_hist_equipment_available(p_equipment_available_id) END, p_equipment_available_id,
+        CASE WHEN p_outsource_available_id IS NOT NULL THEN tests.mrp_hist_outsource_available(p_outsource_available_id) END, p_outsource_available_id,
+        p_remarks, v_st.staff_id, v_st.staff_history_id)
+    RETURNING * INTO v_new;
+    UPDATE tests.trans_operations_plan
+       SET revision = COALESCE(revision, 1) + 1, update_user_id = v_st.staff_id, update_user_history_id = v_st.staff_history_id
+     WHERE trans_operations_plan_id = p_operations_plan_id;
+    RETURN v_new;
+END
+$$ LANGUAGE plpgsql VOLATILE;
+
+COMMENT ON FUNCTION tests.work_plan_add(uuid, uuid, uuid, uuid, interval, varchar, uuid) IS '作業指示の追加: 生産計画の工程順の最後に、新しい作業指示(新しい symbol)を足す。生産計画の版(revision)を 1 つ上げる。1 回の呼び出し = 1 トランザクション。担当者は引数、省略時は JWT の staff_id。打ち切り済みの生産計画には追加できない(OPR03)。作業実績の有無は問わない(最後に足すだけで、実績のある作業指示の位置は変わらない)。errcode: OPR00 担当者が無い / OPR01 生産計画・作業が無い / OPR02 設備と外注先を両方指定した / OPR03 追加できない。戻り値は新しい作業指示';
+
 CREATE TABLE tests.trans_complaint_work (
   trans_complaint_work_id uuid DEFAULT gen_random_uuid() NOT NULL,
   trans_complaint_id uuid NOT NULL,
