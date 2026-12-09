@@ -86,6 +86,19 @@ BEGIN
     IF ABS(a.productive_seconds - (a.work_seconds - v_rework)) > 0.05 THEN RAISE EXCEPTION 'V2 稼働の時間が合わない(view %)', a.productive_seconds; END IF;
     RAISE NOTICE 'V2 ok(超過 %、手直し % 秒、稼働 % 秒)', a.excess_quantity, a.rework_seconds, a.productive_seconds;
 
+    -- V3(確実に確かめる) 注文数を作業数量より大きくして(ROLLBACK される)、届かない状態にする
+    UPDATE tests.trans_resource_plan SET quantity = a.work_quantity + 1000
+     WHERE trans_resource_plan_id = (
+        SELECT op.trans_resource_plan_id FROM tests.trans_work_plan AS w
+          INNER JOIN tests.trans_operations_plan AS op ON op.trans_operations_plan_id = w.trans_operations_plan_id
+         WHERE w.trans_work_plan_id = wp.trans_work_plan_id);
+    SELECT * INTO a FROM tests.v_work_plan_efficiency WHERE trans_work_plan_id = wp.trans_work_plan_id;
+    IF a.planned_quantity <> a.work_quantity + 1000 THEN RAISE EXCEPTION 'V3 注文数を変えたのに view に反映されない(%)', a.planned_quantity; END IF;
+    IF a.excess_quantity <> 0 THEN RAISE EXCEPTION 'V3 注文数に届かないのに超過数量がある(%)', a.excess_quantity; END IF;
+    IF a.rework_seconds <> 0 THEN RAISE EXCEPTION 'V3 注文数に届かないのに手直しの時間がある(%)', a.rework_seconds; END IF;
+    IF a.productive_seconds <> a.work_seconds THEN RAISE EXCEPTION 'V3 稼働の時間が作業時間と違う(% / %)', a.productive_seconds, a.work_seconds; END IF;
+    RAISE NOTICE 'V3(確実) ok(注文数 %、作業数量 %)', a.planned_quantity, a.work_quantity;
+
     -- V4 異常区分ごとに、異常を 1 件足して、その区分の分子だけが増えることを確かめる
     SELECT trans_order_id INTO v_order FROM tests.trans_order WHERE remove IS FALSE AND delivery_date IS NOT NULL LIMIT 1;
     SELECT mstr_stakeholder_id INTO v_stake FROM tests.mstr_stakeholder WHERE remove IS FALSE LIMIT 1;
