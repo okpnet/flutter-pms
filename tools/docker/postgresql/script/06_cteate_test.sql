@@ -5063,6 +5063,75 @@ $$ LANGUAGE plpgsql VOLATILE;
 
 COMMENT ON FUNCTION tests.work_plan_add(uuid, uuid, uuid, uuid, interval, varchar, uuid) IS '作業指示の追加: 生産計画の工程順の最後に、新しい作業指示(新しい symbol)を足す。生産計画の版(revision)を 1 つ上げる。1 回の呼び出し = 1 トランザクション。担当者は引数、省略時は JWT の staff_id。打ち切り済みの生産計画には追加できない(OPR03)。作業実績の有無は問わない(最後に足すだけで、実績のある作業指示の位置は変わらない)。errcode: OPR00 担当者が無い / OPR01 生産計画・作業が無い / OPR02 設備と外注先を両方指定した / OPR03 追加できない。戻り値は新しい作業指示';
 
+CREATE OR REPLACE FUNCTION tests.production_order_register(
+    p_quantity numeric,
+    p_order_detail_id uuid DEFAULT NULL,
+    p_unrecognized_detail_id uuid DEFAULT NULL,
+    p_deadline timestamp DEFAULT NULL,
+    p_task_ids uuid[] DEFAULT NULL,
+    p_remarks varchar DEFAULT NULL,
+    p_staff_id uuid DEFAULT NULL
+) RETURNS tests.trans_operations_plan AS $$
+DECLARE
+    v_st record; v_item uuid; v_rp tests.trans_resource_plan; v_op tests.trans_operations_plan; v_task uuid; v_seq integer := 0;
+BEGIN
+    SELECT * INTO v_st FROM tests.op_staff(p_staff_id);
+    IF (p_order_detail_id IS NULL) = (p_unrecognized_detail_id IS NULL) THEN
+        RAISE EXCEPTION '需要の元は、受注明細か非計上明細のどちらか 1 つを指定してください' USING ERRCODE = 'OPR02';
+    END IF;
+    IF p_quantity IS NULL OR p_quantity <= 0 THEN
+        RAISE EXCEPTION '生産数量は 0 より大きくしてください' USING ERRCODE = 'OPR02';
+    END IF;
+    IF p_order_detail_id IS NOT NULL THEN
+        SELECT od.item_id INTO v_item FROM tests.trans_order_detail AS od
+         WHERE od.trans_order_detail_id = p_order_detail_id AND od.remove IS FALSE;
+        IF NOT FOUND THEN
+            RAISE EXCEPTION '受注明細が見つかりません (%)', p_order_detail_id USING ERRCODE = 'OPR01';
+        END IF;
+        IF EXISTS (SELECT 1 FROM tests.v_order_detail_balance AS b
+                    WHERE b.trans_order_detail_id = p_order_detail_id AND b.cancel_closed) THEN
+            RAISE EXCEPTION '全部キャンセル済みの受注明細に、生産指示は登録できません' USING ERRCODE = 'OPR03';
+        END IF;
+    ELSE
+        SELECT ud.item_id INTO v_item FROM tests.trans_unrecognized_detail AS ud
+         WHERE ud.trans_unrecognized_detail_id = p_unrecognized_detail_id AND ud.remove IS FALSE;
+        IF NOT FOUND THEN
+            RAISE EXCEPTION '非計上明細が見つかりません (%)', p_unrecognized_detail_id USING ERRCODE = 'OPR01';
+        END IF;
+    END IF;
+    IF p_task_ids IS NOT NULL THEN
+        FOREACH v_task IN ARRAY p_task_ids LOOP
+            IF NOT EXISTS (SELECT 1 FROM tests.mstr_task AS t WHERE t.mstr_task_id = v_task AND t.remove IS FALSE) THEN
+                RAISE EXCEPTION '作業が見つかりません (%)', v_task USING ERRCODE = 'OPR01';
+            END IF;
+        END LOOP;
+    END IF;
+    INSERT INTO tests.trans_resource_plan (
+        trans_order_detail_id, trans_unrecognized_detail_id, quantity, deadline,
+        item_history_id, item_id, remarks, update_user_id, update_user_history_id)
+    VALUES (
+        p_order_detail_id, p_unrecognized_detail_id, p_quantity, p_deadline,
+        tests.mrp_hist_item(v_item), v_item, p_remarks, v_st.staff_id, v_st.staff_history_id)
+    RETURNING * INTO v_rp;
+    INSERT INTO tests.trans_operations_plan (
+        trans_resource_plan_id, quantity, deadline, remarks, update_user_id, update_user_history_id)
+    VALUES (
+        v_rp.trans_resource_plan_id, p_quantity, p_deadline, p_remarks, v_st.staff_id, v_st.staff_history_id)
+    RETURNING * INTO v_op;
+    IF p_task_ids IS NOT NULL THEN
+        FOREACH v_task IN ARRAY p_task_ids LOOP
+            v_seq := v_seq + 1;
+            INSERT INTO tests.trans_work_plan (
+                trans_operations_plan_id, mstr_task_id, sequence, update_user_id, update_user_history_id)
+            VALUES (v_op.trans_operations_plan_id, v_task, v_seq, v_st.staff_id, v_st.staff_history_id);
+        END LOOP;
+    END IF;
+    RETURN v_op;
+END
+$$ LANGUAGE plpgsql VOLATILE;
+
+COMMENT ON FUNCTION tests.production_order_register(numeric, uuid, uuid, timestamp, uuid[], varchar, uuid) IS '生産指示の新規登録: 資材計画(最上位。受注明細か非計上明細につなぐ)・生産計画・作業指示(p_task_ids の順)を 1 回の呼び出し(1 トランザクション)で作る。需要の元は受注明細か非計上明細のどちらか 1 つが必須(どちらも無い資材計画は安全在庫の枠と区別できない)。品目は需要の元の品目。受注明細に作ると、MRP はその受注明細の最新の最上位の資材計画として扱う(打ち切った前の資材計画は履歴として残る)。担当者は引数、省略時は JWT の staff_id。errcode: OPR00 担当者が無い / OPR01 受注明細・非計上明細・作業が無い / OPR02 需要の元の指定が不正・数量が 0 以下 / OPR03 全部キャンセル済みの受注明細。戻り値は作った生産計画';
+
 CREATE TABLE tests.trans_complaint_work (
   trans_complaint_work_id uuid DEFAULT gen_random_uuid() NOT NULL,
   trans_complaint_id uuid NOT NULL,
@@ -22756,7 +22825,7 @@ BEGIN
                             tests.mrp_hist_item(s.item_id), s.item_id, v_llc, 0, s.qty, s.avail_at,
                             s.pd_id, s.op_id,
                             CASE WHEN s.started AND s.kind = 2 THEN '一部受入済み。採用すると発注数量を受入済み数量に減らします'
-                                 WHEN s.started THEN '着手済み。採用すると生産数量を完成数量に減らします'
+                                 WHEN s.started THEN '着手済み。採用すると生産を打ち切ります(生産残 0。生産数量は書き換えません)'
                                  ELSE '需要が無くなりました' END,
                             v_staff, v_staff_hist)
                         RETURNING trans_mrp_suggestion_id INTO v_sug2;
