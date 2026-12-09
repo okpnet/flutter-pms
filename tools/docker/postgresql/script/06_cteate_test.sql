@@ -5069,11 +5069,12 @@ CREATE OR REPLACE FUNCTION tests.production_order_register(
     p_unrecognized_detail_id uuid DEFAULT NULL,
     p_deadline timestamp DEFAULT NULL,
     p_task_ids uuid[] DEFAULT NULL,
+    p_from_pattern boolean DEFAULT false,
     p_remarks varchar DEFAULT NULL,
     p_staff_id uuid DEFAULT NULL
 ) RETURNS tests.trans_operations_plan AS $$
 DECLARE
-    v_st record; v_item uuid; v_rp tests.trans_resource_plan; v_op tests.trans_operations_plan; v_task uuid; v_seq integer := 0;
+    v_st record; v_item uuid; v_rp tests.trans_resource_plan; v_op tests.trans_operations_plan; v_task uuid; v_seq integer := 0; v_pt record;
 BEGIN
     SELECT * INTO v_st FROM tests.op_staff(p_staff_id);
     IF (p_order_detail_id IS NULL) = (p_unrecognized_detail_id IS NULL) THEN
@@ -5081,6 +5082,9 @@ BEGIN
     END IF;
     IF p_quantity IS NULL OR p_quantity <= 0 THEN
         RAISE EXCEPTION '生産数量は 0 より大きくしてください' USING ERRCODE = 'OPR02';
+    END IF;
+    IF COALESCE(p_from_pattern, false) AND p_task_ids IS NOT NULL THEN
+        RAISE EXCEPTION '作業の指定(p_task_ids)と、品目の工程パターンからの作成(p_from_pattern)は、同時に指定できません' USING ERRCODE = 'OPR02';
     END IF;
     IF p_order_detail_id IS NOT NULL THEN
         SELECT od.item_id INTO v_item FROM tests.trans_order_detail AS od
@@ -5126,11 +5130,27 @@ BEGIN
             VALUES (v_op.trans_operations_plan_id, v_task, v_seq, v_st.staff_id, v_st.staff_history_id);
         END LOOP;
     END IF;
+    IF COALESCE(p_from_pattern, false) THEN
+        -- 品目の工程パターン: 品目の工程の作業(品目側の順 → 工程の作業の順)を、標準時間つきで、そのまま作業指示にする
+        FOR v_pt IN
+            SELECT ot.mstr_task_id, iot.default_interval
+              FROM tests.mstr_item_operation_task AS iot
+              JOIN tests.mstr_operation_task AS ot ON ot.mstr_operation_task_id = iot.mstr_operation_task_id AND ot.remove IS FALSE
+              JOIN tests.mstr_task AS t ON t.mstr_task_id = ot.mstr_task_id AND t.remove IS FALSE
+             WHERE iot.mstr_item_id = v_item AND iot.remove IS FALSE
+             ORDER BY iot.sequence, ot.sequence, iot.symbol
+        LOOP
+            v_seq := v_seq + 1;
+            INSERT INTO tests.trans_work_plan (
+                trans_operations_plan_id, mstr_task_id, sequence, interval_plan, update_user_id, update_user_history_id)
+            VALUES (v_op.trans_operations_plan_id, v_pt.mstr_task_id, v_seq, v_pt.default_interval, v_st.staff_id, v_st.staff_history_id);
+        END LOOP;
+    END IF;
     RETURN v_op;
 END
 $$ LANGUAGE plpgsql VOLATILE;
 
-COMMENT ON FUNCTION tests.production_order_register(numeric, uuid, uuid, timestamp, uuid[], varchar, uuid) IS '生産指示の新規登録: 資材計画(最上位。受注明細か非計上明細につなぐ)・生産計画・作業指示(p_task_ids の順)を 1 回の呼び出し(1 トランザクション)で作る。需要の元は受注明細か非計上明細のどちらか 1 つが必須(どちらも無い資材計画は安全在庫の枠と区別できない)。品目は需要の元の品目。受注明細に作ると、MRP はその受注明細の最新の最上位の資材計画として扱う(打ち切った前の資材計画は履歴として残る)。担当者は引数、省略時は JWT の staff_id。errcode: OPR00 担当者が無い / OPR01 受注明細・非計上明細・作業が無い / OPR02 需要の元の指定が不正・数量が 0 以下 / OPR03 全部キャンセル済みの受注明細。戻り値は作った生産計画';
+COMMENT ON FUNCTION tests.production_order_register(numeric, uuid, uuid, timestamp, uuid[], boolean, varchar, uuid) IS '生産指示の新規登録: 資材計画(最上位。受注明細か非計上明細につなぐ)・生産計画・作業指示(p_task_ids の順。p_from_pattern = true なら品目の工程パターン(品目の工程の作業)を標準時間つきで、工程パターンが無い品目・どちらも無ければ作業指示なし)を 1 回の呼び出し(1 トランザクション)で作る。需要の元は受注明細か非計上明細のどちらか 1 つが必須(どちらも無い資材計画は安全在庫の枠と区別できない)。品目は需要の元の品目。受注明細に作ると、MRP はその受注明細の最新の最上位の資材計画として扱う(打ち切った前の資材計画は履歴として残る)。担当者は引数、省略時は JWT の staff_id。errcode: OPR00 担当者が無い / OPR01 受注明細・非計上明細・作業が無い / OPR02 需要の元の指定が不正・数量が 0 以下・作業とパターンの両方を指定 / OPR03 全部キャンセル済みの受注明細。戻り値は作った生産計画';
 
 CREATE TABLE tests.trans_complaint_work (
   trans_complaint_work_id uuid DEFAULT gen_random_uuid() NOT NULL,

@@ -372,7 +372,7 @@ WorkPlanAddPageCall:
     - symbol
 
 # 生産指示の新規登録(DB 関数 production_order_register)。最上位の資材計画・生産計画・作業指示を 1 回で作る。
-# 引数: pQuantity・pOrderDetailId / pUnrecognizedDetailId(どちらか 1 つが必須)・pDeadline・pTaskIds(工程順)・pRemarks・pStaffId。
+# 引数: pQuantity・pOrderDetailId / pUnrecognizedDetailId(どちらか 1 つが必須)・pDeadline・pTaskIds(工程順)または pFromPattern(品目の工程パターンから作る。同時指定は OPR02)・pRemarks・pStaffId。
 # errcode: OPR01 受注明細・非計上明細・作業が無い / OPR02 需要の元の指定が不正・数量が 0 以下 / OPR03 全部キャンセル済みの受注明細。戻り値は作った生産計画。
 ProductionOrderRegisterPageCall:
   kind: function

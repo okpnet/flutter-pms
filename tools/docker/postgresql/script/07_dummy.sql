@@ -667,6 +667,23 @@ BEGIN
 END $$;
 
 -- ---------------------------------------------------------------------
+-- B2. 生産指示の新規登録 (production_order_register。品目の工程パターンから作業指示を作る)
+--     非計上(見込み生産 FC-001 = P100 を 10 台)に付け、P100 の工程パターン(組立 → 検査)がそのまま作業指示になる
+-- ---------------------------------------------------------------------
+DO $
+DECLARE ud uuid; adm uuid;
+BEGIN
+    SELECT info_staff_id INTO adm FROM tests.info_staff WHERE code = 'ADMIN' AND remove IS FALSE;
+    SELECT d.trans_unrecognized_detail_id INTO ud
+      FROM tests.trans_unrecognized_detail AS d
+      JOIN tests.trans_unrecognized AS u ON u.trans_unrecognized_id = d.trans_unrecognized_id AND u.control_code_1 = 'FC-001'
+     WHERE d.item_id = pg_temp.id('P100') AND d.remove IS FALSE;
+    IF ud IS NULL OR adm IS NULL THEN RETURN; END IF;
+    PERFORM tests.production_order_register(10, p_unrecognized_detail_id := ud, p_deadline := current_date + 45,
+                                            p_from_pattern := true, p_staff_id := adm);
+END $;
+
+-- ---------------------------------------------------------------------
 -- C. 異常(保留の棚ビジター + 解除されていない異常)
 --    10_mrp_dummy.sql で受け入れた鋼板(SPCC 30枚, RACK-A01)から、隔離棚 RACK-Q01 へ分けて移す
 --      ・5枚: 錆の発生。保留(release = false) + 未解除の異常を付ける  → 取り出し不可(complaint より先に hold)
