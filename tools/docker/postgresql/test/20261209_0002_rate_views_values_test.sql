@@ -1,5 +1,5 @@
 -- 20261209_0002 率の view の数値の検査(v_work_plan_efficiency・v_complaint_rate_series)
--- 決定: issue/20261207_0001.md。定義: packages/features/quality/doc/log/20261209_0001.md
+-- 決定: issue/202612.md#20261207_0001。定義: packages/features/quality/doc/log/20261209_0001.md
 -- 実行: 06 → 07_dummy → 09 で作った DB に対して(view は 06 に取り込み済み)。1 つのトランザクションで行い、最後に ROLLBACK する。
 --   psql -v ON_ERROR_STOP=1 -d postgres -f 20261209_0002_rate_views_values_test.sql
 -- 作業実績・異常を、数値の分かっているもので足し、足す前との差と、元の表からの再計算を view と比べる。

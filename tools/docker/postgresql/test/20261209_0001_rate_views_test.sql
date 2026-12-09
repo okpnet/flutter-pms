@@ -1,5 +1,5 @@
 -- 20261209_0001 率の view(v_work_plan_efficiency・v_complaint_rate_series)の SQL テスト
--- 決定: issue/20261207_0001.md。view は 06 に取り込み済み(DDL は不要)。
+-- 決定: issue/202612.md#20261207_0001。view は 06 に取り込み済み(DDL は不要)。
 -- 実行: 06 → 07_dummy → 09 で作った DB に対して。1 つのトランザクションで行い、最後に ROLLBACK する(DB は変わらない)。
 --   psql -v ON_ERROR_STOP=1 -d postgres -f 20261209_0001_rate_views_test.sql
 -- E1 v_work_plan_efficiency: 良品数量は作業数量を超えない・超過数量と手直しの時間は 0 以上・稼働の時間 + 手直しの時間 = 作業時間
