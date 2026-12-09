@@ -357,6 +357,20 @@ WorkPlanReplacePageCall:
     - sequence
     - symbol
 
+# 作業指示の追加(DB 関数 work_plan_add)。生産計画の工程順の最後に、新しい作業指示(新しい symbol)を足す。版を 1 つ上げる。
+# 引数: pOperationsPlanId・pTaskId・pEquipmentAvailableId / pOutsourceAvailableId(どちらか一方)・pIntervalPlan・pRemarks・pStaffId。
+# errcode: OPR01 生産計画・作業が無い / OPR02 設備と外注先の両方 / OPR03 打ち切り済み。戻り値は新しい作業指示。
+WorkPlanAddPageCall:
+  kind: function
+  mutation: workPlanAdd
+  returns: transWorkPlan
+  columns:
+    - trans_work_plan_id
+    - trans_operations_plan_id
+    - mstr_task_id
+    - sequence
+    - symbol
+
 # ---- 登録(kind: create)。生産計画の取得元(GraphQL 版)の「新規」で使う ----
 
 # trans_resource_planの登録(ID・symbol はトリガーが採番する)

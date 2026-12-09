@@ -759,6 +759,7 @@ type Mutation {
   mrpSetDecision(input: MrpSetDecisionInput!): MrpSetDecisionPayload
   operationsPlanDiscontinue(input: OperationsPlanDiscontinueInput!): OperationsPlanDiscontinuePayload
   operationsPlanSetStop(input: OperationsPlanSetStopInput!): OperationsPlanSetStopPayload
+  workPlanAdd(input: WorkPlanAddInput!): WorkPlanAddPayload
   workPlanReorder(input: WorkPlanReorderInput!): WorkPlanReorderPayload
   workPlanReplace(input: WorkPlanReplaceInput!): WorkPlanReplacePayload
 }
@@ -1335,6 +1336,10 @@ type VWorkPlanWorkRecordCount {
   allCount: BigInt
   enableCount: BigInt
   disableCount: BigInt
+}
+
+type WorkPlanAddPayload {
+  transWorkPlan: TransWorkPlan
 }
 
 type WorkPlanReorderPayload {
@@ -3235,6 +3240,16 @@ input VWorkPlanWorkRecordCountFilter {
   and: [VWorkPlanWorkRecordCountFilter!]
   or: [VWorkPlanWorkRecordCountFilter!]
   not: VWorkPlanWorkRecordCountFilter
+}
+
+input WorkPlanAddInput {
+  pOperationsPlanId: UUID
+  pTaskId: UUID
+  pEquipmentAvailableId: UUID
+  pOutsourceAvailableId: UUID
+  pIntervalPlan: IntervalInput
+  pRemarks: String
+  pStaffId: UUID
 }
 
 input WorkPlanReorderInput {

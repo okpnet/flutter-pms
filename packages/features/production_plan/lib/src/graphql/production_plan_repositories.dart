@@ -631,10 +631,19 @@ class _WorkPlanRepository extends _ReadOnlyRepository implements IWorkPlanOrderi
   /// 工程順・開始・完了・備考を更新する(登録済みの作業指示だけ。更新者は、ログイン中の担当者)。
   @override
   Future<EntityRecord> save(EntityRecord record) async {
-    if (record.id.isEmpty) {
-      throw UnsupportedError('作業指示の新規登録は、ここでは行いません');
-    }
     validate(record);
+    if (record.id.isEmpty) {
+      // 新規: DB の関数 work_plan_add(工程順の最後に足し、版を 1 つ上げる)。生産計画は親の ID
+      final parent = record.parentId;
+      if (parent == null || parent.isEmpty) {
+        throw const WorkPlanOrderException(WorkPlanOrderError.notFound);
+      }
+      return add(
+        parent,
+        taskId: record.valueOf('mstr_task_id'),
+        remarks: _ReadOnlyRepository.str(record, 'remarks'),
+      );
+    }
     final sequence = int.tryParse(record.valueOf('sequence').trim());
     final au = await updater();
     final result = await client.mutate(
@@ -689,6 +698,27 @@ class _WorkPlanRepository extends _ReadOnlyRepository implements IWorkPlanOrderi
     );
     final e = result.exception;
     if (e != null) throw _orderError(e);
+  }
+
+  /// 追加(DB の関数 `work_plan_add`。生産計画の工程順の最後に、新しい作業指示を足し、版を 1 つ上げる)。
+  @override
+  Future<EntityRecord> add(String operationsPlanId, {required String taskId, String? remarks}) async {
+    final au = await updater();
+    final result = await client.mutate$WorkPlanAddPageCall(
+      Options$Mutation$WorkPlanAddPageCall(
+        variables: Variables$Mutation$WorkPlanAddPageCall(
+          pOperationsPlanId: operationsPlanId,
+          pTaskId: taskId,
+          pRemarks: remarks,
+          pStaffId: au?.staffId,
+        ),
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw _orderError(e);
+    final id = result.parsedData?.workPlanAdd?.transWorkPlan?.transWorkPlanId;
+    if (id == null) throw const WorkPlanOrderException(WorkPlanOrderError.failed);
+    return (await findById(id)) ?? EntityRecord(id: id, values: const {});
   }
 
   /// 差し替え(DB の関数 `work_plan_replace`。新しい行を同じ工程順の位置に足し、変更前の行を論理削除する)。

@@ -32,6 +32,9 @@ abstract interface class IWorkPlanOrdering {
   /// 生産計画 [operationsPlanId] の作業指示を、[workPlanIds] の並びにする(過不足なく)。
   Future<void> reorder(String operationsPlanId, List<String> workPlanIds);
 
+  /// 生産計画 [operationsPlanId] の工程順の最後に、作業 [taskId] の新しい作業指示を足す(版が 1 つ上がる)。新しい作業指示を返す。
+  Future<EntityRecord> add(String operationsPlanId, {required String taskId, String? remarks});
+
   /// 作業指示 [workPlanId] を、作業 [taskId] の新しい作業指示に差し替える(変更前の行は論理削除で残る)。新しい作業指示を返す。
   Future<EntityRecord> replace(String workPlanId, {required String taskId, String? remarks});
 }
@@ -82,6 +85,14 @@ class InMemoryWorkPlanRepository extends InMemoryEntityRepository implements IWo
         await save(r.copyWith(values: {...r.values, 'sequence': '${i + 1}'}));
       }
     }
+  }
+
+  @override
+  Future<EntityRecord> add(String operationsPlanId, {required String taskId, String? remarks}) async {
+    final last = [for (final r in await findByParent(operationsPlanId)) _order(r)].fold<int>(0, (m, v) => v > m && v < (1 << 30) ? v : m);
+    return save(
+      EntityRecord(id: '', parentId: operationsPlanId, values: {'mstr_task_id': taskId, 'sequence': '${last + 1}', 'remarks': ?remarks}),
+    );
   }
 
   @override

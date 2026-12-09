@@ -162,4 +162,17 @@ void _lockedTests() {
     await expectLater(locked.reorder('p', [a.id]), throwsA(isA<WorkPlanOrderException>().having((e) => e.error, 'error', WorkPlanOrderError.invalid)));
     await expectLater(locked.replace('none', taskId: 't2'), throwsA(isA<WorkPlanOrderException>().having((e) => e.error, 'error', WorkPlanOrderError.notFound)));
   });
+
+  test('サンプルの取得元: 作業指示の追加は、生産計画の工程順の最後に足す(DB の work_plan_add と同じ)', () async {
+    final def = module.definitions.firstWhere((d) => d.key == 'workplan');
+    final repo = InMemoryWorkPlanRepository(def, null, const {});
+    await repo.save(const EntityRecord(id: '', parentId: 'p', values: {'mstr_task_id': 't', 'sequence': '1'}));
+    await repo.save(const EntityRecord(id: '', parentId: 'p', values: {'mstr_task_id': 't', 'sequence': '2'}));
+    final added = await repo.add('p', taskId: 't2', remarks: '追加');
+    expect(added.valueOf('sequence'), '3');
+    expect(added.valueOf('mstr_task_id'), 't2');
+    expect(added.parentId, 'p');
+    final other = await repo.add('q', taskId: 't');
+    expect(other.valueOf('sequence'), '1');
+  });
 }

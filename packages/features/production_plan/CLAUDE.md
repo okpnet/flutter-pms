@@ -40,7 +40,7 @@
 資材計画(`resplan`。名前は「生産指示」)1 件 = 生産する 1 つの品目。編集画面の下に、その品目の**生産計画(`opsplan`)と、それぞれの作業指示(`workplan`。作業・工程順・開始・完了)**を出す(`ProductionOrderSection`。`editSection`)。
 1.  作業指示の行は、ドラッグで並べ替えられる。工程順(`sequence`)を 1 から振り直し、変わった行だけ保存する(失敗したら、読み直して元に戻す)。行を押すと作業指示の編集、「作業指示を追加」でその生産計画に足す。
 1.  **閲覧のみの画面(「〜照会」)は含めない**。生産指示は編集する計画だけ(資材所要計算の結果・充足・マスタ不備などは、別の照会の画面)。
-1.  取得元: 作業指示の GraphQL 版(`_WorkPlanRepository`)は、生産計画ごとの読み込み(有効な作業実績の件数 `record_count` = `v_work_plan_work_record_count` の `enable_count` を含む)と、登録済みの作業指示の開始・完了・備考の更新。**並べ替え・差し替えは DB の関数**(`IWorkPlanOrdering`。`work_plan_reorder`・`work_plan_replace`。1 回の呼び出し = 1 トランザクション。errcode は `WorkPlanOrderError` の種類にする)。新規登録・削除は未対応(追加は、作業指示の編集画面)。
+1.  取得元: 作業指示の GraphQL 版(`_WorkPlanRepository`)は、生産計画ごとの読み込み(有効な作業実績の件数 `record_count` = `v_work_plan_work_record_count` の `enable_count` を含む)と、登録済みの作業指示の開始・完了・備考の更新。**並べ替え・差し替えは DB の関数**(`IWorkPlanOrdering`。`work_plan_reorder`・`work_plan_replace`。1 回の呼び出し = 1 トランザクション。errcode は `WorkPlanOrderError` の種類にする)。**追加は DB の関数**(`IWorkPlanOrdering.add` = `work_plan_add`。工程順の最後に足し、版を 1 つ上げる。作業指示の編集画面の新規の保存が呼ぶ。打ち切り済みの生産計画は `OPR03`)。削除(論理削除)は、実績のある作業指示を DB が止める(`OPR03`)。
 1.  **読み取り専用の行**: 作業実績がある作業指示(`record_count` が 1 以上)は、鍵の表示・ドラッグで動かせない・差し替えできない・行を押すと閲覧だけ(理由の表示)。位置が変わる並べ替えは、呼ばずにエラー(DB も止める)。
 1.  **差し替え**(「作業を差し替え」): 作業を選び、新しい作業指示(新しい symbol)に差し替える。変更前の行は論理削除で残り、生産計画の版(`revision`。作業指示書の版)が上がる。版は、生産計画のカードに「作業指示書 第 N 版」で出す。
 1.  サンプル(メモリ上)の取得元(`InMemoryWorkPlanRepository`)も、同じ規則で並べ替え・差し替えができる。

@@ -58,6 +58,7 @@ export 'src/graphql/resource_plan_page/resource_plan_page_read.graphql.dart';
 export 'src/graphql/resource_plan_page/resource_plan_page_remove.graphql.dart';
 export 'src/graphql/resource_plan_page/resource_plan_page_rfe.graphql.dart';
 export 'src/graphql/schema.graphql.dart';
+export 'src/graphql/work_plan_add_page/work_plan_add_page_call.graphql.dart';
 export 'src/graphql/work_plan_delay_page/work_plan_delay_page_read.graphql.dart';
 export 'src/graphql/work_plan_delivery_compliance_page/work_plan_delivery_compliance_page_read.graphql.dart';
 export 'src/graphql/work_plan_page/work_plan_page_edit.graphql.dart';
