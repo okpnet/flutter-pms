@@ -273,7 +273,7 @@ GraphQLから取得したデータのうち、イミュータブルな更新者�
 14. DB のビューなど、読み取り専用の実体は、定義の`viewOnly`(画面案の実体の属性`viewOnly`)で持たせる。台帳に「新規」を出さず、編集画面に保存・削除を出さない。項目はすべて読み取り専用(`readOnly`)で、必須にしない。例: 品目の在庫(`itemonhand`)、資材所要計算の結果(`mrppending`・`mrppurchase`・`mrpissue`・`mrpcoverage`)、ビジター品目(`mrpvisiter`)。
 
 ### 照会(閲覧のみの台帳)のタブ
-メニューのグループの中の閲覧のみの台帳(`viewOnly`。絞り込みの無い台帳の項目)が **2 つ以上**あるとき、アプリの枠(`pms_app` の `AppMainFrame`)が、1 つの「〇〇の照会」にまとめる。遷移先は `feature_shared` の `InquiryDestination(グループ, tabs: [実体のキー…])`、パスは `/inquiry/<グループ>?tabs=a,b&tab=a&title=…`(`InquiryFeatureModule`。ルートと遷移先だけ)。タブの中身は、機能が登録する(`EntityFeatureModule` が登録時に全実体を `inquiryTabSourcesProvider` へ書く。機能同士はコンパイル時に依存しない)。タブは、開いたときに作り、切り替えても状態を保つ。1 つしかないグループは、これまでどおりサブメニューに残す。台帳の `/e/<キー>` は残す(アクセスパス・レポートマスタ・バーコード・リンクはそのまま)。権限: タブは許可された台帳だけで作り、`/inquiry/…` を直接開くときは、タブの台帳がすべて許可されているときだけ(`routeAllowed`)。帳票はタブごと(台帳の見出しの「プレビュー」「印刷」。決定は `issue/20261202_0003.md`)。
+メニューのグループの中の閲覧のみの台帳(`viewOnly`。絞り込みの無い台帳の項目)が **2 つ以上**あるとき、アプリの枠(`pms_app` の `AppMainFrame`)が、1 つの「〇〇の照会」にまとめる。遷移先は `feature_shared` の `InquiryDestination(グループ, tabs: [実体のキー…])`、パスは `/inquiry/<グループ>?tabs=a,b&tab=a&title=…`(`InquiryFeatureModule`。ルートと遷移先だけ)。タブの中身は、機能が登録する(`EntityFeatureModule` が登録時に全実体を `inquiryTabSourcesProvider` へ書く。機能同士はコンパイル時に依存しない)。タブは、開いたときに作り、切り替えても状態を保つ。1 つしかないグループは、これまでどおりサブメニューに残す。台帳の `/e/<キー>` は残す(アクセスパス・レポートマスタ・バーコード・リンクはそのまま)。権限: タブは許可された台帳だけで作り、`/inquiry/…` を直接開くときは、タブの台帳がすべて許可されているときだけ(`routeAllowed`)。帳票はタブごと(台帳の見出しの「プレビュー」「印刷」。決定は `issue/202612.md#20261202_0003`)。
 
 ### アプリの枠(app_shell)とメニュー
 1.  タイトルバー・サイドバー・ハンバーガーメニュー・ログインユーザーは、見た目の部品として`packages/ui/app_shell`(1パッケージ)にまとめる。機能・認証の実体は知らず、表示用のモデル(`AppMenu`・`AppUser`)だけを受け取る。フレームは`MultiMainFrame`(タイトルバー + サイドバー + メイン)、`SingleMainFrame`、`SelectionFrame`。
