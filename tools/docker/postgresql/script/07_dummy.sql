@@ -670,7 +670,7 @@ END $$;
 -- B2. 生産指示の新規登録 (production_order_register。品目の工程パターンから作業指示を作る)
 --     非計上(見込み生産 FC-001 = P100 を 10 台)に付け、P100 の工程パターン(組立 → 検査)がそのまま作業指示になる
 -- ---------------------------------------------------------------------
-DO $
+DO $$
 DECLARE ud uuid; adm uuid;
 BEGIN
     SELECT info_staff_id INTO adm FROM tests.info_staff WHERE code = 'ADMIN' AND remove IS FALSE;
@@ -681,7 +681,7 @@ BEGIN
     IF ud IS NULL OR adm IS NULL THEN RETURN; END IF;
     PERFORM tests.production_order_register(10, p_unrecognized_detail_id := ud, p_deadline := current_date + 45,
                                             p_from_pattern := true, p_staff_id := adm);
-END $;
+END $$;
 
 -- ---------------------------------------------------------------------
 -- C. 異常(保留の棚ビジター + 解除されていない異常)
