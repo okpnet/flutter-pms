@@ -23,7 +23,7 @@ BEGIN
     IF adm IS NULL THEN RAISE EXCEPTION '準備 担当者 ADMIN が無い(07_dummy)'; END IF;
     -- 作ったロットがあり、単価が出る(unit_cost が NULL でない)既存の作業実績を使う
     SELECT trans_work_record_id INTO wr FROM tests.v_work_record_cost WHERE unit_cost IS NOT NULL AND unit_cost > 0 ORDER BY trans_work_record_id LIMIT 1;
-    IF wr IS NULL THEN RAISE EXCEPTION $$準備 単価の出る作業実績が無い(07_dummy)$$; END IF;
+    IF wr IS NULL THEN RAISE EXCEPTION '準備 単価の出る作業実績が無い(07_dummy)'; END IF;
 
     -- C1
     c := tests.complaint_register(p_titles := '{"ja":"C1"}'::jsonb, p_occurred_at := TIMESTAMP '2026-12-01 13:00',
