@@ -677,7 +677,7 @@ BEGIN
     SELECT d.trans_unrecognized_detail_id INTO ud
       FROM tests.trans_unrecognized_detail AS d
       JOIN tests.trans_unrecognized AS u ON u.trans_unrecognized_id = d.trans_unrecognized_id AND u.control_code_1 = 'FC-001'
-     WHERE d.item_id = pg_temp.id('P100') AND d.remove IS FALSE;
+     WHERE d.item_id = (SELECT mstr_item_id FROM tests.mstr_item WHERE code = 'P-100' AND remove IS FALSE) AND d.remove IS FALSE;
     IF ud IS NULL OR adm IS NULL THEN RETURN; END IF;
     PERFORM tests.production_order_register(10, p_unrecognized_detail_id := ud, p_deadline := current_date + 45,
                                             p_from_pattern := true, p_staff_id := adm);
