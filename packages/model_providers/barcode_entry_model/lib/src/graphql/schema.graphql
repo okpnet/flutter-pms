@@ -1625,6 +1625,7 @@ input MstrItemFilter {
   vSupplyDetailBalancesByItemIdExist: Boolean
   vVisiterItemsByMstrItemIdExist: Boolean
   vVisiterValuationsByItemIdExist: Boolean
+  vWorkPlanEfficienciesByItemIdExist: Boolean
   vWorkRecordCostsByItemIdExist: Boolean
   mstrManufacturerByMstrManufacturerIdExists: Boolean
   sharedAppellationByNames: SharedAppellationFilter
@@ -1669,6 +1670,7 @@ input MstrTaskFilter {
   vTaskTaskRiskCountByMstrTaskIdExists: Boolean
   vTaskWorkPlanCountByMstrTaskIdExists: Boolean
   vWorkPlanDeliveryCompliancesByMstrTaskIdExist: Boolean
+  vWorkPlanEfficienciesByMstrTaskIdExist: Boolean
   mstrTaskGroupByMstrTaskGroupIdExists: Boolean
   sharedAppellationByNames: SharedAppellationFilter
   sharedTextByDetailsExists: Boolean
@@ -2313,6 +2315,7 @@ input TransWorkPlanFilter {
   transWorkRecordsByTransWorkPlanIdExist: Boolean
   vRegisterTargetsByTransWorkPlanIdExist: Boolean
   vWorkPlanDeliveryComplianceByTransWorkPlanIdExists: Boolean
+  vWorkPlanEfficiencyByTransWorkPlanIdExists: Boolean
   vWorkPlanProductRezCountByTransWorkPlanIdExists: Boolean
   vWorkPlanRegistrableByTransWorkPlanId: VWorkPlanRegistrableFilter
   vWorkPlanRegistrableByTransWorkPlanIdExists: Boolean

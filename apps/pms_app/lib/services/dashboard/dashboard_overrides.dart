@@ -137,6 +137,7 @@ List<IGraphSource> _graphSources(Ref ref) {
     ...organizationGraphSources(client, locale),
     ...planChangeGraphSources(client, locale),
     ...complaintGraphSources(client, locale),
+    ...rateGraphSources(client, locale),
   ];
 }
 

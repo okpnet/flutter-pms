@@ -1828,6 +1828,7 @@ input MstrItemFilter {
   vSupplyDetailBalancesByItemIdExist: Boolean
   vVisiterItemsByMstrItemIdExist: Boolean
   vVisiterValuationsByItemIdExist: Boolean
+  vWorkPlanEfficienciesByItemIdExist: Boolean
   vWorkRecordCostsByItemIdExist: Boolean
   mstrItemKindByMstrItemKindId: MstrItemKindFilter
   mstrManufacturerByMstrManufacturerId: MstrManufacturerFilter
@@ -2356,6 +2357,7 @@ input MstrTaskFilter {
   vTaskWorkPlanCountByMstrTaskId: VTaskWorkPlanCountFilter
   vTaskWorkPlanCountByMstrTaskIdExists: Boolean
   vWorkPlanDeliveryCompliancesByMstrTaskIdExist: Boolean
+  vWorkPlanEfficienciesByMstrTaskIdExist: Boolean
   mstrTaskGroupByMstrTaskGroupId: MstrTaskGroupFilter
   mstrTaskGroupByMstrTaskGroupIdExists: Boolean
   sharedAppellationByNames: SharedAppellationFilter

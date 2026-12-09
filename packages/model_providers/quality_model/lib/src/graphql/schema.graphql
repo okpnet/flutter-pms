@@ -1142,6 +1142,32 @@ enum VComplaintRateItemsOrderBy {
   PRIMARY_KEY_DESC
 }
 
+enum VComplaintRateSeriesOrderBy {
+  NATURAL
+  SERIES_ROW_ID_ASC
+  SERIES_ROW_ID_DESC
+  TRANS_COMPLAINT_ID_ASC
+  TRANS_COMPLAINT_ID_DESC
+  IS_DENOMINATOR_ASC
+  IS_DENOMINATOR_DESC
+  IS_ORDER_ASC
+  IS_ORDER_DESC
+  IS_PROCESS_ASC
+  IS_PROCESS_DESC
+  IS_EQUIPMENT_ASC
+  IS_EQUIPMENT_DESC
+  IS_VISITER_ASC
+  IS_VISITER_DESC
+  IS_STAKEHOLDER_ASC
+  IS_STAKEHOLDER_DESC
+  EVENT_DATE_ASC
+  EVENT_DATE_DESC
+  QUANTITY_ASC
+  QUANTITY_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
 enum VComplaintTargetVisitersOrderBy {
   NATURAL
   COMPLAINT_TARGET_VISITER_KEY_ASC
@@ -1264,6 +1290,40 @@ enum VComplaintsOrderBy {
   PARTY_COUNT_DESC
   TARGET_SYMBOLS_ASC
   TARGET_SYMBOLS_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
+enum VWorkPlanEfficienciesOrderBy {
+  NATURAL
+  TRANS_WORK_PLAN_ID_ASC
+  TRANS_WORK_PLAN_ID_DESC
+  MSTR_TASK_ID_ASC
+  MSTR_TASK_ID_DESC
+  ITEM_ID_ASC
+  ITEM_ID_DESC
+  PERIOD_ASC
+  PERIOD_DESC
+  PLANNED_QUANTITY_ASC
+  PLANNED_QUANTITY_DESC
+  WORK_QUANTITY_ASC
+  WORK_QUANTITY_DESC
+  COMPLAINT_QUANTITY_ASC
+  COMPLAINT_QUANTITY_DESC
+  GOOD_QUANTITY_ASC
+  GOOD_QUANTITY_DESC
+  WORK_SECONDS_ASC
+  WORK_SECONDS_DESC
+  EXCESS_QUANTITY_ASC
+  EXCESS_QUANTITY_DESC
+  UNIT_SECONDS_ASC
+  UNIT_SECONDS_DESC
+  REWORK_SECONDS_ASC
+  REWORK_SECONDS_DESC
+  PRODUCTIVE_SECONDS_ASC
+  PRODUCTIVE_SECONDS_DESC
+  SYMBOL_ASC
+  SYMBOL_DESC
   PRIMARY_KEY_ASC
   PRIMARY_KEY_DESC
 }
@@ -1703,8 +1763,10 @@ type Query {
   allVComplaintKinds(first: Int, offset: Int, orderBy: [VComplaintKindsOrderBy!] = [PRIMARY_KEY_ASC], filter: VComplaintKindFilter): VComplaintKindsConnection
   allVComplaintKindCosts(first: Int, offset: Int, orderBy: [VComplaintKindCostsOrderBy!] = [PRIMARY_KEY_ASC], filter: VComplaintKindCostFilter): VComplaintKindCostsConnection
   allVComplaintRateItems(first: Int, offset: Int, orderBy: [VComplaintRateItemsOrderBy!] = [PRIMARY_KEY_ASC], filter: VComplaintRateItemFilter): VComplaintRateItemsConnection
+  allVComplaintRateSeries(first: Int, offset: Int, orderBy: [VComplaintRateSeriesOrderBy!] = [PRIMARY_KEY_ASC], filter: VComplaintRateSeryFilter): VComplaintRateSeriesConnection
   allVComplaintTargets(first: Int, offset: Int, orderBy: [VComplaintTargetsOrderBy!] = [PRIMARY_KEY_ASC], filter: VComplaintTargetFilter): VComplaintTargetsConnection
   allVComplaintTargetVisiters(first: Int, offset: Int, orderBy: [VComplaintTargetVisitersOrderBy!] = [PRIMARY_KEY_ASC], filter: VComplaintTargetVisiterFilter): VComplaintTargetVisitersConnection
+  allVWorkPlanEfficiencies(first: Int, offset: Int, orderBy: [VWorkPlanEfficienciesOrderBy!] = [PRIMARY_KEY_ASC], filter: VWorkPlanEfficiencyFilter): VWorkPlanEfficienciesConnection
   mstrAuditStdByMstrAuditStdId(mstrAuditStdId: UUID!): MstrAuditStd
   mstrAuditStdCheckitemByMstrAuditStdCheckitemId(mstrAuditStdCheckitemId: UUID!): MstrAuditStdCheckitem
   mstrReportByMstrReportId(mstrReportId: UUID!): MstrReport
@@ -2753,6 +2815,24 @@ type VComplaintRateItemsConnection {
   totalCount: Int!
 }
 
+type VComplaintRateSeriesConnection {
+  nodes: [VComplaintRateSery]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type VComplaintRateSery {
+  seriesRowId: UUID!
+  isDenominator: Boolean
+  isOrder: Boolean
+  isProcess: Boolean
+  isEquipment: Boolean
+  isVisiter: Boolean
+  isStakeholder: Boolean
+  eventDate: Date
+  quantity: BigFloat
+}
+
 type VComplaintTarget {
   targetLinkId: UUID!
   transComplaintId: UUID
@@ -2848,6 +2928,22 @@ type VStakeholderStakeholderContactCount {
 
 type VStakeholderStakeholderProvisionCount {
   mstrStakeholderId: UUID
+}
+
+type VWorkPlanEfficienciesConnection {
+  nodes: [VWorkPlanEfficiency]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type VWorkPlanEfficiency {
+  transWorkPlanId: UUID!
+  period: Date
+  workQuantity: BigFloat
+  goodQuantity: BigFloat
+  workSeconds: BigFloat
+  reworkSeconds: BigFloat
+  productiveSeconds: BigFloat
 }
 
 input AuditComplaintRegisterInput {
@@ -3905,6 +4001,7 @@ input MstrTaskFilter {
   vTaskTaskRiskCountByMstrTaskIdExists: Boolean
   vTaskWorkPlanCountByMstrTaskIdExists: Boolean
   vWorkPlanDeliveryCompliancesByMstrTaskIdExist: Boolean
+  vWorkPlanEfficienciesByMstrTaskIdExist: Boolean
   mstrTaskGroupByMstrTaskGroupId: MstrTaskGroupFilter
   mstrTaskGroupByMstrTaskGroupIdExists: Boolean
   sharedAppellationByNames: SharedAppellationFilter
@@ -4720,6 +4817,7 @@ input TransComplaintFilter {
   vComplaintDisposalCountByTransComplaintIdExists: Boolean
   vComplaintKindsByTransComplaintIdExist: Boolean
   vComplaintKindCostsByTransComplaintIdExist: Boolean
+  vComplaintRateSeriesByTransComplaintIdExist: Boolean
   vComplaintTargetsByTransComplaintIdExist: Boolean
   vComplaintTargetVisitersByTransComplaintIdExist: Boolean
   transLabelByTitles: TransLabelFilter
@@ -6194,6 +6292,23 @@ input VComplaintRateItemFilter {
   not: VComplaintRateItemFilter
 }
 
+input VComplaintRateSeryFilter {
+  seriesRowId: UUIDFilter
+  transComplaintId: UUIDFilter
+  isDenominator: BooleanFilter
+  isOrder: BooleanFilter
+  isProcess: BooleanFilter
+  isEquipment: BooleanFilter
+  isVisiter: BooleanFilter
+  isStakeholder: BooleanFilter
+  eventDate: DateFilter
+  quantity: BigFloatFilter
+  transComplaintByTransComplaintIdExists: Boolean
+  and: [VComplaintRateSeryFilter!]
+  or: [VComplaintRateSeryFilter!]
+  not: VComplaintRateSeryFilter
+}
+
 input VComplaintTargetFilter {
   targetLinkId: UUIDFilter
   transComplaintId: UUIDFilter
@@ -6367,6 +6482,29 @@ input VStakeholderStakeholderProvisionCountFilter {
   and: [VStakeholderStakeholderProvisionCountFilter!]
   or: [VStakeholderStakeholderProvisionCountFilter!]
   not: VStakeholderStakeholderProvisionCountFilter
+}
+
+input VWorkPlanEfficiencyFilter {
+  transWorkPlanId: UUIDFilter
+  mstrTaskId: UUIDFilter
+  itemId: UUIDFilter
+  period: DateFilter
+  plannedQuantity: BigFloatFilter
+  workQuantity: BigFloatFilter
+  complaintQuantity: BigFloatFilter
+  goodQuantity: BigFloatFilter
+  workSeconds: BigFloatFilter
+  excessQuantity: BigFloatFilter
+  unitSeconds: BigFloatFilter
+  reworkSeconds: BigFloatFilter
+  productiveSeconds: BigFloatFilter
+  symbol: StringFilter
+  transWorkPlanByTransWorkPlanIdExists: Boolean
+  mstrTaskByMstrTaskIdExists: Boolean
+  mstrItemByItemIdExists: Boolean
+  and: [VWorkPlanEfficiencyFilter!]
+  or: [VWorkPlanEfficiencyFilter!]
+  not: VWorkPlanEfficiencyFilter
 }
 
 input updateSharedAppellationOnMstrAuditStdCheckitemForMstrAuditStdCheckitemFk2Patch {

@@ -186,6 +186,41 @@ GraphRowFetch<BaseAmountGraphRow> _receiptAmountFetch(GraphQLClient client) {
   };
 }
 
+/// 発注明細の金額(基準通貨の目安。DB のビュー `v_purchase_detail_amount` が最新のレートで換算済み。納期の日で並べる)。
+GraphRowFetch<BaseAmountGraphRow> _orderedAmountFetch(GraphQLClient client) {
+  return ({required first, required offset, required filter}) async {
+    final result = await client.query$PurchaseDetailAmountGraphPageRead(
+      Options$Query$PurchaseDetailAmountGraphPageRead(
+        variables: Variables$Query$PurchaseDetailAmountGraphPageRead.fromJson({
+          'first': first,
+          'offset': offset,
+          'filter': filter,
+        }),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final exception = result.exception;
+    if (exception != null) throw exception;
+    final data = result.parsedData?.allVPurchaseDetailAmounts;
+    if (data == null) return const GraphRowPage(rows: [], totalCount: 0);
+    return GraphRowPage(
+      totalCount: data.totalCount,
+      rows: [
+        for (final n
+            in data.nodes
+                .whereType<
+                  Query$PurchaseDetailAmountGraphPageRead$allVPurchaseDetailAmounts$nodes
+                >())
+          BaseAmountGraphRow(
+            date: parseGraphDate(n.period),
+            amountBase: n.amountBase == null ? null : graphNum(n.amountBase),
+            provisional: n.provisional ?? false,
+          ),
+      ],
+    );
+  };
+}
+
 /// アプリが `graphSourcesProvider` へ差し込む、購買のグラフの元(発注・発注納期遵守率・受入金額(基準通貨))。
 List<IGraphSource> purchasingGraphSources(
   GraphQLClient client,
@@ -208,6 +243,26 @@ List<IGraphSource> purchasingGraphSources(
     dateOnly: true,
     fetch: _complianceFetch(client),
     build: (period, rows) => purchaseComplianceContent(period, rows, locale),
+  ),
+  RowGraphSource<BaseAmountGraphRow>(
+    key: 'purchaseOrderAmountBase',
+    label: locale.pick(
+      ja: '発注金額(基準通貨・目安)',
+      en: 'Ordered amount (base currency, estimate)',
+    ),
+    kind: GraphKind.barLine,
+    dateField: 'period',
+    dateOnly: true,
+    fetch: _orderedAmountFetch(client),
+    build: (period, rows) => baseAmountContent(
+      period,
+      rows,
+      locale,
+      confirmedLabel: locale.pick(
+        ja: '発注金額(目安)',
+        en: 'Ordered amount (estimate)',
+      ),
+    ),
   ),
   RowGraphSource<BaseAmountGraphRow>(
     key: 'receiptAmountBase',

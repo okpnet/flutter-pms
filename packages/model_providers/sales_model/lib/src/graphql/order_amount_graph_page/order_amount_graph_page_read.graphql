@@ -1,0 +1,30 @@
+# order_amount_graph_page画面 - Read(一覧取得クエリ)
+#
+# 画面仕様: gql/*.yaml #OrderAmountGraphPage
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+query OrderAmountGraphPageRead(
+  $first: Int!
+  $offset: Int
+  $filter: VOrderDetailAmountFilter = {and: []}
+  $orderBy: [VOrderDetailAmountsOrderBy!]
+) {
+  allVOrderDetailAmounts(
+    first: $first
+    offset: $offset
+    orderBy: $orderBy
+    filter: { and: [$filter] }
+  ) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      transOrderDetailId
+      deliveryDate
+      amountBase
+      provisional
+    }
+  }
+}

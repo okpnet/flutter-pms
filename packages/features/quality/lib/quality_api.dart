@@ -11,3 +11,11 @@ export 'src/dashboard/complaint_graph_sources.dart'
         complaintParetoContent,
         complaintRateContent,
         complaintGraphSources;
+export 'src/dashboard/rate_graph_sources.dart'
+    show
+        WorkEfficiencyGraphRow,
+        ComplaintSeriesGraphRow,
+        goodRateContent,
+        operatingRateContent,
+        complaintSeriesContent,
+        rateGraphSources;

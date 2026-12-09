@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../schema.json
+
+# 発注明細の金額の時系列(ダッシュボードのグラフ用。DB のビュー v_purchase_detail_amount。1 行 = 発注明細 1 件)。
+# 基準通貨の金額(amount_base)は最新のレートで換算した目安(レートが無ければ NULL)。provisional は仮のレート。
+# 換算は DB のビューで行い、画面・Dart では換算しない。period は納期の日。
+PurchaseDetailAmountGraphPage:
+  kind: read
+  from: v_purchase_detail_amount
+  filter: true
+  columns:
+    - trans_purchase_detail_id
+    - period
+    - amount_base
+    - provisional

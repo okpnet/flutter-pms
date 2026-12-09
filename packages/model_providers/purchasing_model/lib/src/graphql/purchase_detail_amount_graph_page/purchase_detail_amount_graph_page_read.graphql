@@ -1,0 +1,30 @@
+# purchase_detail_amount_graph_page画面 - Read(一覧取得クエリ)
+#
+# 画面仕様: gql/*.yaml #PurchaseDetailAmountGraphPage
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+query PurchaseDetailAmountGraphPageRead(
+  $first: Int!
+  $offset: Int
+  $filter: VPurchaseDetailAmountFilter = {and: []}
+  $orderBy: [VPurchaseDetailAmountsOrderBy!]
+) {
+  allVPurchaseDetailAmounts(
+    first: $first
+    offset: $offset
+    orderBy: $orderBy
+    filter: { and: [$filter] }
+  ) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      transPurchaseDetailId
+      period
+      amountBase
+      provisional
+    }
+  }
+}

@@ -1,0 +1,33 @@
+# work_plan_efficiency_page画面 - Read(一覧取得クエリ)
+#
+# 画面仕様: gql/*.yaml #WorkPlanEfficiencyPage
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+query WorkPlanEfficiencyPageRead(
+  $first: Int!
+  $offset: Int
+  $filter: VWorkPlanEfficiencyFilter = {and: []}
+  $orderBy: [VWorkPlanEfficienciesOrderBy!]
+) {
+  allVWorkPlanEfficiencies(
+    first: $first
+    offset: $offset
+    orderBy: $orderBy
+    filter: { and: [$filter] }
+  ) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      transWorkPlanId
+      period
+      workQuantity
+      goodQuantity
+      workSeconds
+      reworkSeconds
+      productiveSeconds
+    }
+  }
+}
