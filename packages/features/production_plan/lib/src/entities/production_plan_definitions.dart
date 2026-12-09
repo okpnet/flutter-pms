@@ -78,6 +78,12 @@ const List<EntityDefinition> productionPlanDefinitions = [
         required: false,
         readOnly: true,
       ),
+      FieldDefinition(
+        key: 'revision',
+        kind: FieldKind.number,
+        required: false,
+        readOnly: true,
+      ),
       FieldDefinition(key: 'deadline', kind: FieldKind.date, required: false),
       FieldDefinition(
         key: 'remarks',

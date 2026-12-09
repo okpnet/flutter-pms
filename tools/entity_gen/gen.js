@@ -258,6 +258,8 @@ const FIELD_ADDITIONS = {
     /* 停止・打ち切りは、操作の DB 関数(operations_plan_set_stop・operations_plan_discontinue)で変える */
     { after: 'quantity', field: { key: 'stop', label: '停止', kind: 'flag', required: false, readOnly: true }, sample: empty },
     { after: 'stop', field: { key: 'discontinue', label: '打ち切り', kind: 'flag', required: false, readOnly: true }, sample: empty },
+    /* 作業指示書の版(trans_operations_plan.revision)。作業指示の追加・差し替え・並べ替えで DB の関数が上げる。帳票(レコードレポート)に印字する */
+    { after: 'discontinue', field: { key: 'revision', label: '作業指示書の版', kind: 'number', required: false, readOnly: true }, sample: empty },
   ],
   workplan: [{ after: 'mstr_task_id', field: { key: 'sequence', label: '順', kind: 'number', required: false }, sample: empty }],
   resplan: [{ after: 'trans_unrecognized_detail_id', field: { key: 'item', label: '品目', kind: 'reference', required: false, ref: 'item' }, sample: (i) => 'item' + (i % 2 + 1) }, { after: 'item', field: { key: 'parent_trans_operations_plan_id', label: '親の生産計画', kind: 'reference', required: false, ref: 'opsplan' }, sample: empty }],

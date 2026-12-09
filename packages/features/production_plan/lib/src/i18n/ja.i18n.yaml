@@ -164,6 +164,7 @@ entity:
       f_quantity: "生産数量"
       f_stop: "停止"
       f_discontinue: "打ち切り"
+      f_revision: "作業指示書の版"
       f_deadline: "完了期限"
       f_remarks: "備考"
       f_reserve: "引当予約"

@@ -783,6 +783,9 @@ class ProductionPlanStrings$entity$opsplan$fields$ja {
 	/// ja: '打ち切り'
 	String get f_discontinue => '打ち切り';
 
+	/// ja: '作業指示書の版'
+	String get f_revision => '作業指示書の版';
+
 	/// ja: '完了期限'
 	String get f_deadline => '完了期限';
 
@@ -1182,6 +1185,7 @@ extension on ProductionPlanStrings {
 			'entity.opsplan.fields.f_quantity' => '生産数量',
 			'entity.opsplan.fields.f_stop' => '停止',
 			'entity.opsplan.fields.f_discontinue' => '打ち切り',
+			'entity.opsplan.fields.f_revision' => '作業指示書の版',
 			'entity.opsplan.fields.f_deadline' => '完了期限',
 			'entity.opsplan.fields.f_remarks' => '備考',
 			'entity.opsplan.fields.f_reserve' => '引当予約',
