@@ -25317,6 +25317,7 @@ SELECT
     , tests.currency_rate_provisional(h.mstr_currency_id, CURRENT_DATE) AS provisional
     , tests.currency_to_base(ROUND(GREATEST(COALESCE(od.quantity, 0) - COALESCE(od.cancel_quantity, 0), 0) * COALESCE(od.fixed_price, od.unit_price, 0) + COALESCE(od.price_adjustment, 0), 2), h.mstr_currency_id, CURRENT_DATE) AS amount_base
     , od.symbol
+    , COALESCE(od.delivery_date, o.delivery_date)::DATE AS delivery_date
 FROM tests.trans_order_detail AS od
 INNER JOIN tests.trans_order AS o ON o.trans_order_id = od.trans_order_id
 INNER JOIN tests.history_mstr_stakeholder AS h ON h.history_id = o.stakeholder_history_id AND h.mstr_stakeholder_id = o.stakeholder_id
@@ -25338,6 +25339,7 @@ COMMENT ON COLUMN tests.v_order_detail_amount.rate IS '換算のレート(1 単�
 COMMENT ON COLUMN tests.v_order_detail_amount.provisional IS '仮(その月のレートが無く、別の月のレートで代用している)';
 COMMENT ON COLUMN tests.v_order_detail_amount.amount_base IS '基準通貨の金額(レートが無ければ NULL)';
 COMMENT ON COLUMN tests.v_order_detail_amount.customer_id IS '顧客ID';
+COMMENT ON COLUMN tests.v_order_detail_amount.delivery_date IS '納期の日(受注明細の納期。無ければ受注の納期。グラフの時系列の軸)';
 
 CREATE VIEW tests.v_purchase_detail_amount AS
 SELECT
@@ -25352,6 +25354,7 @@ SELECT
     , tests.currency_rate_provisional(h.mstr_currency_id, CURRENT_DATE) AS provisional
     , tests.currency_to_base(ROUND(COALESCE(pd.quantity, 0) * COALESCE(pd.fixed_price, pd.unit_price, 0) + COALESCE(pd.price_adjustment, 0), 2), h.mstr_currency_id, CURRENT_DATE) AS amount_base
     , pd.symbol
+    , pd.period::DATE AS period
 FROM tests.trans_purchase_detail AS pd
 INNER JOIN tests.trans_purchase AS p ON p.trans_purchase_id = pd.trans_purchase_id
 INNER JOIN tests.history_mstr_stakeholder AS h ON h.history_id = p.stakeholder_history_id AND h.mstr_stakeholder_id = p.stakeholder_id
@@ -25373,6 +25376,7 @@ COMMENT ON COLUMN tests.v_purchase_detail_amount.rate IS '換算のレート(1 �
 COMMENT ON COLUMN tests.v_purchase_detail_amount.provisional IS '仮(その月のレートが無く、別の月のレートで代用している)';
 COMMENT ON COLUMN tests.v_purchase_detail_amount.amount_base IS '基準通貨の金額(レートが無ければ NULL)';
 COMMENT ON COLUMN tests.v_purchase_detail_amount.supplier_id IS '仕入先ID';
+COMMENT ON COLUMN tests.v_purchase_detail_amount.period IS '納期の日(発注明細の納期。グラフの時系列の軸)';
 
 CREATE VIEW tests.v_item_supplier_cost AS
 SELECT
