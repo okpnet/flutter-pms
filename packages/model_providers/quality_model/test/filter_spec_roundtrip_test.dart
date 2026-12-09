@@ -12,7 +12,6 @@ final _roundTrips =
           Input$MstrAuditStdCheckitemFilter.fromJson(j).toJson(),
       'MstrAuditStdFilter': (j) =>
           Input$MstrAuditStdFilter.fromJson(j).toJson(),
-      'MstrReportFilter': (j) => Input$MstrReportFilter.fromJson(j).toJson(),
       'TransAuditFilter': (j) => Input$TransAuditFilter.fromJson(j).toJson(),
       'TransAuditMemberFilter': (j) =>
           Input$TransAuditMemberFilter.fromJson(j).toJson(),
@@ -77,7 +76,6 @@ final _specs = <String, FlatFilterSpec>{
   'prevention_detail_page': PreventionDetailPageFilterSpec.spec,
   'prevention_page': PreventionPageFilterSpec.spec,
   'recurrence_prevention_page': RecurrencePreventionPageFilterSpec.spec,
-  'report_page': ReportPageFilterSpec.spec,
   'risk_page': RiskPageFilterSpec.spec,
   'task_risk_page': TaskRiskPageFilterSpec.spec,
 };

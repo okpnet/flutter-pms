@@ -122,40 +122,6 @@ enum MstrDocumentsOrderBy {
   PRIMARY_KEY_DESC
 }
 
-enum MstrReportsOrderBy {
-  NATURAL
-  MSTR_REPORT_ID_ASC
-  MSTR_REPORT_ID_DESC
-  TRANS_FILE_ID_ASC
-  TRANS_FILE_ID_DESC
-  NAMES_ASC
-  NAMES_DESC
-  CODE_ASC
-  CODE_DESC
-  IS_DEFAULT_ASC
-  IS_DEFAULT_DESC
-  IS_RECORD_ASC
-  IS_RECORD_DESC
-  INFO_ACCESS_PATH_ID_ASC
-  INFO_ACCESS_PATH_ID_DESC
-  REVISION_ASC
-  REVISION_DESC
-  SYMBOL_ASC
-  SYMBOL_DESC
-  REMARKS_ASC
-  REMARKS_DESC
-  UPDATE_AT_ASC
-  UPDATE_AT_DESC
-  UPDATE_USER_ID_ASC
-  UPDATE_USER_ID_DESC
-  UPDATE_USER_HISTORY_ID_ASC
-  UPDATE_USER_HISTORY_ID_DESC
-  REMOVE_ASC
-  REMOVE_DESC
-  PRIMARY_KEY_ASC
-  PRIMARY_KEY_DESC
-}
-
 enum SharedTextValuesOrderBy {
   NATURAL
   SHARED_TEXT_VALUE_ID_ASC
@@ -319,27 +285,6 @@ type MstrDocumentsConnection {
   totalCount: Int!
 }
 
-type MstrReport {
-  mstrReportId: UUID!
-  transFileId: UUID
-  code: String!
-  isDefault: Boolean
-  infoAccessPathId: UUID!
-  symbol: String
-  remarks: String
-  updateAt: Datetime
-  remove: Boolean
-  transFileByTransFileId: TransFile
-  sharedAppellationByNames: SharedAppellation
-  historyInfoStaffByUpdateUserHistoryIdAndUpdateUserId: HistoryInfoStaff
-}
-
-type MstrReportsConnection {
-  nodes: [MstrReport]!
-  pageInfo: PageInfo!
-  totalCount: Int!
-}
-
 type Mutation {
   updateMstrDocumentByMstrDocumentId(input: UpdateMstrDocumentByMstrDocumentIdInput!): UpdateMstrDocumentPayload
   updateMstrDocumentContentByMstrDocumentContentId(input: UpdateMstrDocumentContentByMstrDocumentContentIdInput!): UpdateMstrDocumentContentPayload
@@ -358,7 +303,6 @@ type Query {
   allMstrDocuments(first: Int, offset: Int, orderBy: [MstrDocumentsOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrDocumentFilter): MstrDocumentsConnection
   allMstrDocumentContents(first: Int, offset: Int, orderBy: [MstrDocumentContentsOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrDocumentContentFilter): MstrDocumentContentsConnection
   allMstrDocumentTiers(first: Int, offset: Int, orderBy: [MstrDocumentTiersOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrDocumentTierFilter): MstrDocumentTiersConnection
-  allMstrReports(first: Int, offset: Int, orderBy: [MstrReportsOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrReportFilter): MstrReportsConnection
   allSharedTextValues(first: Int, offset: Int, orderBy: [SharedTextValuesOrderBy!] = [PRIMARY_KEY_ASC], filter: SharedTextValueFilter): SharedTextValuesConnection
   mstrDocumentByMstrDocumentId(mstrDocumentId: UUID!): MstrDocument
   mstrDocumentContentByMstrDocumentContentId(mstrDocumentContentId: UUID!): MstrDocumentContent
@@ -1099,33 +1043,6 @@ input MstrDocumentTreePatch {
   parentMstrDocumentId: UUID
   remarks: String
   remove: Boolean
-}
-
-input MstrReportFilter {
-  mstrReportId: UUIDFilter
-  transFileId: UUIDFilter
-  names: UUIDFilter
-  code: StringFilter
-  isDefault: BooleanFilter
-  isRecord: BooleanFilter
-  infoAccessPathId: UUIDFilter
-  revision: IntFilter
-  symbol: StringFilter
-  remarks: StringFilter
-  updateAt: DatetimeFilter
-  updateUserId: UUIDFilter
-  updateUserHistoryId: UUIDFilter
-  remove: BooleanFilter
-  historyMstrReportsByMstrReportIdExist: Boolean
-  transInspectionReportsByMstrReportIdExist: Boolean
-  transFileByTransFileId: TransFileFilter
-  transFileByTransFileIdExists: Boolean
-  sharedAppellationByNames: SharedAppellationFilter
-  historyInfoStaffByUpdateUserHistoryIdAndUpdateUserId: HistoryInfoStaffFilter
-  historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
-  and: [MstrReportFilter!]
-  or: [MstrReportFilter!]
-  not: MstrReportFilter
 }
 
 input SharedAppellationFilter {

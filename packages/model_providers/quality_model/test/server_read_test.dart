@@ -470,18 +470,6 @@ void main() {
         Map<String, dynamic>.from((result as Ok<Map<dynamic, dynamic>>).value),
       );
     });
-    serverTest('ReportPageRead', (server) async {
-      final result = await server.provider.query(
-        QueryOptions(
-          document: documentNodeQueryReportPageRead,
-          variables: Variables$Query$ReportPageRead(first: 1, languageCodeId: _zeroId).toJson(),
-        ),
-      );
-      expect(result, isA<Ok<Map<dynamic, dynamic>>>(), reason: '$result');
-      Query$ReportPageRead.fromJson(
-        Map<String, dynamic>.from((result as Ok<Map<dynamic, dynamic>>).value),
-      );
-    });
     serverTest('RiskPageRead', (server) async {
       final result = await server.provider.query(
         QueryOptions(

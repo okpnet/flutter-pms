@@ -124,40 +124,6 @@ enum MstrAuditStdsOrderBy {
   PRIMARY_KEY_DESC
 }
 
-enum MstrReportsOrderBy {
-  NATURAL
-  MSTR_REPORT_ID_ASC
-  MSTR_REPORT_ID_DESC
-  TRANS_FILE_ID_ASC
-  TRANS_FILE_ID_DESC
-  NAMES_ASC
-  NAMES_DESC
-  CODE_ASC
-  CODE_DESC
-  IS_DEFAULT_ASC
-  IS_DEFAULT_DESC
-  IS_RECORD_ASC
-  IS_RECORD_DESC
-  INFO_ACCESS_PATH_ID_ASC
-  INFO_ACCESS_PATH_ID_DESC
-  REVISION_ASC
-  REVISION_DESC
-  SYMBOL_ASC
-  SYMBOL_DESC
-  REMARKS_ASC
-  REMARKS_DESC
-  UPDATE_AT_ASC
-  UPDATE_AT_DESC
-  UPDATE_USER_ID_ASC
-  UPDATE_USER_ID_DESC
-  UPDATE_USER_HISTORY_ID_ASC
-  UPDATE_USER_HISTORY_ID_DESC
-  REMOVE_ASC
-  REMOVE_DESC
-  PRIMARY_KEY_ASC
-  PRIMARY_KEY_DESC
-}
-
 enum TransAuditComplaintsOrderBy {
   NATURAL
   TRANS_AUDIT_COMPLAINT_ID_ASC
@@ -1575,28 +1541,6 @@ type MstrCurrency {
   mstrCurrencyId: UUID!
 }
 
-type MstrReport {
-  mstrReportId: UUID!
-  transFileId: UUID
-  code: String!
-  isDefault: Boolean
-  infoAccessPathId: UUID!
-  symbol: String
-  remarks: String
-  updateAt: Datetime
-  updateUserId: UUID
-  updateUserHistoryId: UUID
-  remove: Boolean
-  sharedAppellationByNames: SharedAppellation
-  historyInfoStaffByUpdateUserHistoryIdAndUpdateUserId: HistoryInfoStaff
-}
-
-type MstrReportsConnection {
-  nodes: [MstrReport]!
-  pageInfo: PageInfo!
-  totalCount: Int!
-}
-
 type MstrShippingKind {
   mstrShippingKindId: UUID!
   code: String!
@@ -1683,7 +1627,6 @@ type Mutation {
   createTransTextValue(input: CreateTransTextValueInput!): CreateTransTextValuePayload
   updateMstrAuditStdByMstrAuditStdId(input: UpdateMstrAuditStdByMstrAuditStdIdInput!): UpdateMstrAuditStdPayload
   updateMstrAuditStdCheckitemByMstrAuditStdCheckitemId(input: UpdateMstrAuditStdCheckitemByMstrAuditStdCheckitemIdInput!): UpdateMstrAuditStdCheckitemPayload
-  updateMstrReportByMstrReportId(input: UpdateMstrReportByMstrReportIdInput!): UpdateMstrReportPayload
   updateTransAuditByTransAuditId(input: UpdateTransAuditByTransAuditIdInput!): UpdateTransAuditPayload
   updateTransAuditComplaintByTransAuditComplaintId(input: UpdateTransAuditComplaintByTransAuditComplaintIdInput!): UpdateTransAuditComplaintPayload
   updateTransAuditDetailCheckItemByTransAuditDetailCheckItemsId(input: UpdateTransAuditDetailCheckItemByTransAuditDetailCheckItemsIdInput!): UpdateTransAuditDetailCheckItemPayload
@@ -1730,7 +1673,6 @@ type Query {
   allInfoStaffs(first: Int, offset: Int, orderBy: [InfoStaffsOrderBy!] = [PRIMARY_KEY_ASC], filter: InfoStaffFilter): InfoStaffsConnection
   allMstrAuditStds(first: Int, offset: Int, orderBy: [MstrAuditStdsOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrAuditStdFilter): MstrAuditStdsConnection
   allMstrAuditStdCheckitems(first: Int, offset: Int, orderBy: [MstrAuditStdCheckitemsOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrAuditStdCheckitemFilter): MstrAuditStdCheckitemsConnection
-  allMstrReports(first: Int, offset: Int, orderBy: [MstrReportsOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrReportFilter): MstrReportsConnection
   allTransAudits(first: Int, offset: Int, orderBy: [TransAuditsOrderBy!] = [PRIMARY_KEY_ASC], filter: TransAuditFilter): TransAuditsConnection
   allTransAuditDetailCheckItems(first: Int, offset: Int, orderBy: [TransAuditDetailCheckItemsOrderBy!] = [PRIMARY_KEY_ASC], filter: TransAuditDetailCheckItemFilter): TransAuditDetailCheckItemsConnection
   allTransAuditDetails(first: Int, offset: Int, orderBy: [TransAuditDetailsOrderBy!] = [PRIMARY_KEY_ASC], filter: TransAuditDetailFilter): TransAuditDetailsConnection
@@ -1769,7 +1711,6 @@ type Query {
   allVWorkPlanEfficiencies(first: Int, offset: Int, orderBy: [VWorkPlanEfficienciesOrderBy!] = [PRIMARY_KEY_ASC], filter: VWorkPlanEfficiencyFilter): VWorkPlanEfficienciesConnection
   mstrAuditStdByMstrAuditStdId(mstrAuditStdId: UUID!): MstrAuditStd
   mstrAuditStdCheckitemByMstrAuditStdCheckitemId(mstrAuditStdCheckitemId: UUID!): MstrAuditStdCheckitem
-  mstrReportByMstrReportId(mstrReportId: UUID!): MstrReport
   transAuditByTransAuditId(transAuditId: UUID!): TransAudit
   transAuditComplaintByTransAuditComplaintId(transAuditComplaintId: UUID!): TransAuditComplaint
   transAuditDetailCheckItemByTransAuditDetailCheckItemsId(transAuditDetailCheckItemsId: UUID!): TransAuditDetailCheckItem
@@ -2542,10 +2483,6 @@ type UpdateMstrAuditStdCheckitemPayload {
 
 type UpdateMstrAuditStdPayload {
   mstrAuditStd: MstrAuditStd
-}
-
-type UpdateMstrReportPayload {
-  mstrReport: MstrReport
 }
 
 type UpdateTransAuditComplaintPayload {
@@ -3842,46 +3779,6 @@ input MstrCurrencyFilter {
   not: MstrCurrencyFilter
 }
 
-input MstrReportFilter {
-  mstrReportId: UUIDFilter
-  transFileId: UUIDFilter
-  names: UUIDFilter
-  code: StringFilter
-  isDefault: BooleanFilter
-  isRecord: BooleanFilter
-  infoAccessPathId: UUIDFilter
-  revision: IntFilter
-  symbol: StringFilter
-  remarks: StringFilter
-  updateAt: DatetimeFilter
-  updateUserId: UUIDFilter
-  updateUserHistoryId: UUIDFilter
-  remove: BooleanFilter
-  historyMstrReportsByMstrReportIdExist: Boolean
-  transInspectionReportsByMstrReportIdExist: Boolean
-  transFileByTransFileIdExists: Boolean
-  sharedAppellationByNames: SharedAppellationFilter
-  historyInfoStaffByUpdateUserHistoryIdAndUpdateUserId: HistoryInfoStaffFilter
-  historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
-  and: [MstrReportFilter!]
-  or: [MstrReportFilter!]
-  not: MstrReportFilter
-}
-
-input MstrReportFk1Input {
-  updateBySharedAppellationsId: SharedAppellationOnMstrReportForMstrReportFk1UsingSharedAppellationsPkUpdate
-}
-
-input MstrReportPatch {
-  transFileId: UUID
-  code: String
-  isDefault: Boolean
-  infoAccessPathId: UUID
-  remarks: String
-  remove: Boolean
-  sharedAppellationToNames: MstrReportFk1Input
-}
-
 input MstrShippingKindFilter {
   mstrShippingKindId: UUIDFilter
   code: StringFilter
@@ -4123,11 +4020,6 @@ input SharedAppellationOnMstrAuditStdCheckitemForMstrAuditStdCheckitemFk2UsingSh
 
 input SharedAppellationOnMstrAuditStdForMstrAuditStdFk2UsingSharedAppellationsPkUpdate {
   sharedAppellationPatch: updateSharedAppellationOnMstrAuditStdForMstrAuditStdFk2Patch!
-  sharedAppellationsId: UUID!
-}
-
-input SharedAppellationOnMstrReportForMstrReportFk1UsingSharedAppellationsPkUpdate {
-  sharedAppellationPatch: updateSharedAppellationOnMstrReportForMstrReportFk1Patch!
   sharedAppellationsId: UUID!
 }
 
@@ -5881,11 +5773,6 @@ input UpdateMstrAuditStdCheckitemByMstrAuditStdCheckitemIdInput {
   mstrAuditStdCheckitemId: UUID!
 }
 
-input UpdateMstrReportByMstrReportIdInput {
-  mstrReportPatch: MstrReportPatch!
-  mstrReportId: UUID!
-}
-
 input UpdateTransAuditByTransAuditIdInput {
   transAuditPatch: TransAuditPatch!
   transAuditId: UUID!
@@ -6514,12 +6401,6 @@ input updateSharedAppellationOnMstrAuditStdCheckitemForMstrAuditStdCheckitemFk2P
 }
 
 input updateSharedAppellationOnMstrAuditStdForMstrAuditStdFk2Patch {
-  sharedDictionaryToSharedDictionaryNameId: SharedAppellationsFk1Input
-  sharedDictionaryToSharedDictionaryPronunciationId: SharedAppellationsFk3Input
-  sharedDictionaryToSharedDictionaryNicknameId: SharedAppellationsFk2Input
-}
-
-input updateSharedAppellationOnMstrReportForMstrReportFk1Patch {
   sharedDictionaryToSharedDictionaryNameId: SharedAppellationsFk1Input
   sharedDictionaryToSharedDictionaryPronunciationId: SharedAppellationsFk3Input
   sharedDictionaryToSharedDictionaryNicknameId: SharedAppellationsFk2Input
