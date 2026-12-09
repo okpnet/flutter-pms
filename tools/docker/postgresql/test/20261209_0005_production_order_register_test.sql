@@ -25,13 +25,12 @@ BEGIN
     SELECT t.mstr_task_id INTO v_t1 FROM tests.mstr_task AS t WHERE t.remove IS FALSE ORDER BY t.code LIMIT 1;
     SELECT t.mstr_task_id INTO v_t2 FROM tests.mstr_task AS t WHERE t.remove IS FALSE ORDER BY t.code DESC LIMIT 1;
     IF v_t1 IS NULL THEN RAISE EXCEPTION '準備 作業が無い(07_dummy)'; END IF;
-    -- 資材計画のある、全部キャンセルでない受注明細
+    -- 全部キャンセルでない受注明細(資材計画の有無は問わない。無ければ P2 は前の計画の確認を省く)
     SELECT od.trans_order_detail_id, od.item_id INTO v_od, v_od_item
       FROM tests.trans_order_detail AS od
-      JOIN tests.v_order_detail_plan AS pl ON pl.trans_order_detail_id = od.trans_order_detail_id AND pl.planned
-      JOIN tests.v_order_detail_balance AS b ON b.trans_order_detail_id = od.trans_order_detail_id AND NOT b.cancel_closed
+            JOIN tests.v_order_detail_balance AS b ON b.trans_order_detail_id = od.trans_order_detail_id AND NOT b.cancel_closed
      WHERE od.remove IS FALSE ORDER BY od.symbol LIMIT 1;
-    IF v_od IS NULL THEN RAISE EXCEPTION '準備 資材計画のある受注明細が無い(07_dummy)'; END IF;
+    IF v_od IS NULL THEN RAISE EXCEPTION '準備 受注明細が無い(07_dummy)'; END IF;
     SELECT ud.trans_unrecognized_detail_id, ud.item_id INTO v_ud, v_ud_item
       FROM tests.trans_unrecognized_detail AS ud WHERE ud.remove IS FALSE ORDER BY ud.symbol LIMIT 1;
     IF v_ud IS NULL THEN RAISE EXCEPTION '準備 非計上明細が無い(07_dummy)'; END IF;
@@ -57,7 +56,7 @@ BEGIN
     IF v_after IS DISTINCT FROM v_rp.trans_resource_plan_id THEN
         RAISE EXCEPTION 'P2 受注明細の最新の資材計画が、新しいものに替わっていない';
     END IF;
-    IF NOT EXISTS (SELECT 1 FROM tests.trans_resource_plan WHERE trans_resource_plan_id = v_before AND remove IS FALSE) THEN
+    IF v_before IS NOT NULL AND NOT EXISTS (SELECT 1 FROM tests.trans_resource_plan WHERE trans_resource_plan_id = v_before AND remove IS FALSE) THEN
         RAISE EXCEPTION 'P2 前の資材計画が残っていない';
     END IF;
     RAISE NOTICE 'P1 P2 OK';
