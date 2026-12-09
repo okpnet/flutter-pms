@@ -2249,6 +2249,7 @@ input ProductionOrderRegisterInput {
   pUnrecognizedDetailId: UUID
   pDeadline: Datetime
   pTaskIds: [UUID]
+  pFromPattern: Boolean
   pRemarks: String
   pStaffId: UUID
 }

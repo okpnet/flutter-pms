@@ -9,6 +9,7 @@ mutation ProductionOrderRegisterPageCall(
   $pUnrecognizedDetailId: UUID
   $pDeadline: Datetime
   $pTaskIds: [UUID]
+  $pFromPattern: Boolean
   $pRemarks: String
   $pStaffId: UUID
 ) {
@@ -19,6 +20,7 @@ mutation ProductionOrderRegisterPageCall(
       pUnrecognizedDetailId: $pUnrecognizedDetailId
       pDeadline: $pDeadline
       pTaskIds: $pTaskIds
+      pFromPattern: $pFromPattern
       pRemarks: $pRemarks
       pStaffId: $pStaffId
     }

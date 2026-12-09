@@ -397,6 +397,7 @@ class _ResourcePlanRepository extends _ReadOnlyRepository {
       Options$Mutation$ProductionOrderRegisterPageCall(
         variables: Variables$Mutation$ProductionOrderRegisterPageCall(
           pQuantity: _ReadOnlyRepository.str(record, 'quantity') ?? '0',
+          pFromPattern: true, // 品目の工程パターンから作業指示も作る(パターンが無い品目は作業指示なし)
           pOrderDetailId: hasOd ? od : null,
           pUnrecognizedDetailId: hasUd ? ud : null,
           pDeadline: DateTime.tryParse(_ReadOnlyRepository.isoDate(record, 'deadline') ?? ''),
