@@ -51,6 +51,52 @@ void main() {
     expect(c.data.stacks.single.values, [250, 150, 0]);
   });
 
+  test("パレート図(コスト): 推計は別の区分で積む。推計が無いときは区分を作らない", () {
+    final withEst =
+        complaintParetoContent(
+              [
+                const ComplaintKindGraphRow(
+                  occurentAt: null,
+                  kindName: "受入",
+                  cost: 100,
+                ),
+                const ComplaintKindGraphRow(
+                  occurentAt: null,
+                  kindName: "ロット",
+                  cost: 40,
+                  estimated: true,
+                ),
+                const ComplaintKindGraphRow(
+                  occurentAt: null,
+                  kindName: "受入",
+                  cost: 10,
+                  estimated: true,
+                ),
+              ],
+              GraphLocale.ja,
+              byCost: true,
+            )
+            as BarLineContent;
+    expect(withEst.data.stacks.length, 2);
+    expect(withEst.data.categories, ["受入", "ロット"]);
+    expect(withEst.data.stacks[0].values, [100, 0]);
+    expect(withEst.data.stacks[1].values, [10, 40]);
+    final noEst =
+        complaintParetoContent(
+              [
+                const ComplaintKindGraphRow(
+                  occurentAt: null,
+                  kindName: "受入",
+                  cost: 100,
+                ),
+              ],
+              GraphLocale.ja,
+              byCost: true,
+            )
+            as BarLineContent;
+    expect(noEst.data.stacks.length, 1);
+  });
+
   test('パレート図: 行が無くても描ける', () {
     final c =
         complaintParetoContent([], GraphLocale.ja, byCost: false)

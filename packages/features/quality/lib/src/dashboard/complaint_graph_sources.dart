@@ -9,6 +9,7 @@ class ComplaintKindGraphRow {
     required this.occurentAt,
     required this.kindName,
     required this.cost,
+    this.estimated = false,
   });
 
   final DateTime? occurentAt;
@@ -18,6 +19,9 @@ class ComplaintKindGraphRow {
 
   /// コスト(基準通貨)。数量の無い異常は 0(件数だけ数える)。
   final double cost;
+
+  /// 標準原価での推計か(false は実績の原価・単価)。ビューの boolean の列 `estimated`。
+  final bool estimated;
 }
 
 /// 異常の率の 1 行(DB のビュー `v_complaint_rate_item`。1 行 = 納期のある品目 1 件)。
@@ -50,38 +54,56 @@ GraphContent complaintParetoContent(
   GraphLocale locale, {
   required bool byCost,
 }) {
-  final totals = <String, double>{};
+  // 種類ごとの [実績, 推計]。件数のときは実績の側に数える。
+  final totals = <String, List<double>>{};
   final unknown = locale.pick(ja: '不明', en: 'Unknown');
   for (final r in rows) {
     final name = (r.kindName == null || r.kindName!.isEmpty)
         ? unknown
         : r.kindName!;
-    totals[name] = (totals[name] ?? 0) + (byCost ? r.cost : 1);
+    final t = totals.putIfAbsent(name, () => [0, 0]);
+    if (byCost) {
+      t[r.estimated ? 1 : 0] += r.cost;
+    } else {
+      t[0] += 1;
+    }
   }
+  double sumOf(List<double> t) => t[0] + t[1];
   final entries = totals.entries.toList()
-    ..sort((a, b) => b.value.compareTo(a.value));
-  final sum = entries.fold<double>(0, (a, e) => a + e.value);
+    ..sort((a, b) => sumOf(b.value).compareTo(sumOf(a.value)));
+  final sum = entries.fold<double>(0, (a, e) => a + sumOf(e.value));
   var running = 0.0;
   final cumulative = <double>[];
   for (final e in entries) {
-    running += e.value;
+    running += sumOf(e.value);
     cumulative.add(sum > 0 ? running / sum * 100 : 0);
   }
   // 空のときも、グラフの部品が描けるように 1 区分だけ持つ。
   final categories = entries.isEmpty
       ? [unknown]
       : [for (final e in entries) e.key];
-  final values = entries.isEmpty ? [0.0] : [for (final e in entries) e.value];
+  List<double> column(int i) =>
+      entries.isEmpty ? [0.0] : [for (final e in entries) e.value[i]];
+  final hasEstimated = byCost && entries.any((e) => e.value[1] > 0);
   return BarLineContent(
     data: BarLineData(
       categories: categories,
       stacks: [
         GraphSeries(
           label: byCost
-              ? locale.pick(ja: '異常のコスト', en: 'Anomaly cost')
+              ? locale.pick(ja: '異常のコスト(実績)', en: 'Anomaly cost (actual)')
               : locale.pick(ja: '異常の件数', en: 'Anomaly count'),
-          values: values,
+          values: column(0),
         ),
+        // 推計(ロットの異常は標準原価)があるときだけ、別の区分で積む。
+        if (hasEstimated)
+          GraphSeries(
+            label: locale.pick(
+              ja: '異常のコスト(推計)',
+              en: 'Anomaly cost (estimated)',
+            ),
+            values: column(1),
+          ),
       ],
       line: GraphSeries(
         label: locale.pick(ja: '累積率(%)', en: 'Cumulative (%)'),
@@ -150,6 +172,7 @@ GraphRowFetch<ComplaintKindGraphRow> _fetchKinds(GraphQLClient client) {
             occurentAt: n.occurentAt,
             kindName: n.kindName,
             cost: graphNum(n.costBase),
+            estimated: n.estimated ?? false,
           ),
       ],
     );
