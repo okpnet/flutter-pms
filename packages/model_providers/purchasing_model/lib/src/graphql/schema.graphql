@@ -388,6 +388,42 @@ enum VPurchaseDetailBalancesOrderBy {
   PRIMARY_KEY_DESC
 }
 
+enum VPurchaseRecAmountsOrderBy {
+  NATURAL
+  TRANS_PURCHASE_REC_ID_ASC
+  TRANS_PURCHASE_REC_ID_DESC
+  SUPPLIER_ID_ASC
+  SUPPLIER_ID_DESC
+  TRANS_PURCHASE_DETAIL_ID_ASC
+  TRANS_PURCHASE_DETAIL_ID_DESC
+  ITEM_ID_ASC
+  ITEM_ID_DESC
+  RECEIVE_AT_ASC
+  RECEIVE_AT_DESC
+  RECEIVED_QUANTITY_ASC
+  RECEIVED_QUANTITY_DESC
+  MSTR_CURRENCY_ID_ASC
+  MSTR_CURRENCY_ID_DESC
+  CURRENCY_CODE_ASC
+  CURRENCY_CODE_DESC
+  CURRENCY_SYMBOL_ASC
+  CURRENCY_SYMBOL_DESC
+  RATE_DATE_ASC
+  RATE_DATE_DESC
+  AMOUNT_ASC
+  AMOUNT_DESC
+  RATE_ASC
+  RATE_DESC
+  PROVISIONAL_ASC
+  PROVISIONAL_DESC
+  AMOUNT_BASE_ASC
+  AMOUNT_BASE_DESC
+  SYMBOL_ASC
+  SYMBOL_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
 type CreateTransComplaintPurchaseRecPayload {
   transComplaintPurchaseRec: TransComplaintPurchaseRec
 }
@@ -562,6 +598,7 @@ type Query {
   allVPurchaseAmounts(first: Int, offset: Int, orderBy: [VPurchaseAmountsOrderBy!] = [NATURAL], filter: VPurchaseAmountFilter): VPurchaseAmountsConnection
   allVPurchaseDeliveryCompliances(first: Int, offset: Int, orderBy: [VPurchaseDeliveryCompliancesOrderBy!] = [NATURAL], filter: VPurchaseDeliveryComplianceFilter): VPurchaseDeliveryCompliancesConnection
   allVPurchaseDetailBalances(first: Int, offset: Int, orderBy: [VPurchaseDetailBalancesOrderBy!] = [PRIMARY_KEY_ASC], filter: VPurchaseDetailBalanceFilter): VPurchaseDetailBalancesConnection
+  allVPurchaseRecAmounts(first: Int, offset: Int, orderBy: [VPurchaseRecAmountsOrderBy!] = [PRIMARY_KEY_ASC], filter: VPurchaseRecAmountFilter): VPurchaseRecAmountsConnection
   mstrItemSupplierByMstrItemSupplierId(mstrItemSupplierId: UUID!): MstrItemSupplier
   mstrStakeholderByMstrStakeholderId(mstrStakeholderId: UUID!): MstrStakeholder
   transPurchaseByTransPurchaseId(transPurchaseId: UUID!): TransPurchase
@@ -872,6 +909,19 @@ type VPurchaseDetailPurchaseRezCount {
 
 type VPurchasePurchaseDetailCount {
   transPurchaseId: UUID
+}
+
+type VPurchaseRecAmount {
+  transPurchaseRecId: UUID!
+  receiveAt: Datetime
+  provisional: Boolean
+  amountBase: BigFloat
+}
+
+type VPurchaseRecAmountsConnection {
+  nodes: [VPurchaseRecAmount]!
+  pageInfo: PageInfo!
+  totalCount: Int!
 }
 
 type VPurchaseRecPurchaseCertificationCount {
@@ -2330,6 +2380,31 @@ input VPurchasePurchaseDetailCountFilter {
   and: [VPurchasePurchaseDetailCountFilter!]
   or: [VPurchasePurchaseDetailCountFilter!]
   not: VPurchasePurchaseDetailCountFilter
+}
+
+input VPurchaseRecAmountFilter {
+  transPurchaseRecId: UUIDFilter
+  supplierId: UUIDFilter
+  transPurchaseDetailId: UUIDFilter
+  itemId: UUIDFilter
+  receiveAt: DatetimeFilter
+  receivedQuantity: BigFloatFilter
+  mstrCurrencyId: UUIDFilter
+  currencyCode: StringFilter
+  currencySymbol: StringFilter
+  rateDate: DateFilter
+  amount: BigFloatFilter
+  rate: BigFloatFilter
+  provisional: BooleanFilter
+  amountBase: BigFloatFilter
+  symbol: StringFilter
+  mstrStakeholderBySupplierIdExists: Boolean
+  transPurchaseDetailByTransPurchaseDetailIdExists: Boolean
+  mstrItemByItemIdExists: Boolean
+  mstrCurrencyByMstrCurrencyIdExists: Boolean
+  and: [VPurchaseRecAmountFilter!]
+  or: [VPurchaseRecAmountFilter!]
+  not: VPurchaseRecAmountFilter
 }
 
 input VPurchaseRecPurchaseCertificationCountFilter {

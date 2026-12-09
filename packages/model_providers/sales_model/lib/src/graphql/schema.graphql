@@ -418,6 +418,42 @@ enum VShippingOrderStatusesOrderBy {
   SHIPPED_AMOUNT_DESC
 }
 
+enum VShippingRecordAmountsOrderBy {
+  NATURAL
+  TRANS_SHIPPING_ORDER_DETAIL_RECORD_ID_ASC
+  TRANS_SHIPPING_ORDER_DETAIL_RECORD_ID_DESC
+  CUSTOMER_ID_ASC
+  CUSTOMER_ID_DESC
+  TRANS_ORDER_DETAIL_ID_ASC
+  TRANS_ORDER_DETAIL_ID_DESC
+  ITEM_ID_ASC
+  ITEM_ID_DESC
+  SHIPPING_DATE_ASC
+  SHIPPING_DATE_DESC
+  SHIPPING_QUANTITY_ASC
+  SHIPPING_QUANTITY_DESC
+  MSTR_CURRENCY_ID_ASC
+  MSTR_CURRENCY_ID_DESC
+  CURRENCY_CODE_ASC
+  CURRENCY_CODE_DESC
+  CURRENCY_SYMBOL_ASC
+  CURRENCY_SYMBOL_DESC
+  RATE_DATE_ASC
+  RATE_DATE_DESC
+  AMOUNT_ASC
+  AMOUNT_DESC
+  RATE_ASC
+  RATE_DESC
+  PROVISIONAL_ASC
+  PROVISIONAL_DESC
+  AMOUNT_BASE_ASC
+  AMOUNT_BASE_DESC
+  SYMBOL_ASC
+  SYMBOL_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
 type CreateTransOrderDetailPayload {
   transOrderDetail: TransOrderDetail
 }
@@ -573,6 +609,7 @@ type Query {
   allVSalesRecords(first: Int, offset: Int, orderBy: [VSalesRecordsOrderBy!] = [NATURAL], filter: VSalesRecordFilter): VSalesRecordsConnection
   allVShippingDeliveryCompliances(first: Int, offset: Int, orderBy: [VShippingDeliveryCompliancesOrderBy!] = [NATURAL], filter: VShippingDeliveryComplianceFilter): VShippingDeliveryCompliancesConnection
   allVShippingOrderStatuses(first: Int, offset: Int, orderBy: [VShippingOrderStatusesOrderBy!] = [NATURAL], filter: VShippingOrderStatusFilter): VShippingOrderStatusesConnection
+  allVShippingRecordAmounts(first: Int, offset: Int, orderBy: [VShippingRecordAmountsOrderBy!] = [PRIMARY_KEY_ASC], filter: VShippingRecordAmountFilter): VShippingRecordAmountsConnection
   mstrStakeholderByMstrStakeholderId(mstrStakeholderId: UUID!): MstrStakeholder
   transOrderByTransOrderId(transOrderId: UUID!): TransOrder
   transOrderDetailByTransOrderDetailId(transOrderDetailId: UUID!): TransOrderDetail
@@ -934,6 +971,19 @@ type VShippingOrderStatus {
 
 type VShippingOrderStatusesConnection {
   nodes: [VShippingOrderStatus]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type VShippingRecordAmount {
+  transShippingOrderDetailRecordId: UUID!
+  shippingDate: Datetime
+  provisional: Boolean
+  amountBase: BigFloat
+}
+
+type VShippingRecordAmountsConnection {
+  nodes: [VShippingRecordAmount]!
   pageInfo: PageInfo!
   totalCount: Int!
 }
@@ -2508,6 +2558,31 @@ input VShippingOrderStatusFilter {
   and: [VShippingOrderStatusFilter!]
   or: [VShippingOrderStatusFilter!]
   not: VShippingOrderStatusFilter
+}
+
+input VShippingRecordAmountFilter {
+  transShippingOrderDetailRecordId: UUIDFilter
+  customerId: UUIDFilter
+  transOrderDetailId: UUIDFilter
+  itemId: UUIDFilter
+  shippingDate: DatetimeFilter
+  shippingQuantity: BigFloatFilter
+  mstrCurrencyId: UUIDFilter
+  currencyCode: StringFilter
+  currencySymbol: StringFilter
+  rateDate: DateFilter
+  amount: BigFloatFilter
+  rate: BigFloatFilter
+  provisional: BooleanFilter
+  amountBase: BigFloatFilter
+  symbol: StringFilter
+  mstrStakeholderByCustomerIdExists: Boolean
+  transOrderDetailByTransOrderDetailIdExists: Boolean
+  mstrItemByItemIdExists: Boolean
+  mstrCurrencyByMstrCurrencyIdExists: Boolean
+  and: [VShippingRecordAmountFilter!]
+  or: [VShippingRecordAmountFilter!]
+  not: VShippingRecordAmountFilter
 }
 
 input VStakeholderOutsourceAvailableCountFilter {

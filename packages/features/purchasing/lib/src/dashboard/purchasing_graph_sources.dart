@@ -151,7 +151,42 @@ GraphRowFetch<PurchaseComplianceGraphRow> _complianceFetch(
   };
 }
 
-/// アプリが `graphSourcesProvider` へ差し込む、購買のグラフの元(発注・発注納期遵守率)。
+/// 受入実績の金額(基準通貨。DB のビュー `v_purchase_rec_amount` が検収日のレートで換算済み)。
+GraphRowFetch<BaseAmountGraphRow> _receiptAmountFetch(GraphQLClient client) {
+  return ({required first, required offset, required filter}) async {
+    final result = await client.query$PurchaseRecAmountGraphPageRead(
+      Options$Query$PurchaseRecAmountGraphPageRead(
+        variables: Variables$Query$PurchaseRecAmountGraphPageRead.fromJson({
+          'first': first,
+          'offset': offset,
+          'filter': filter,
+        }),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final exception = result.exception;
+    if (exception != null) throw exception;
+    final data = result.parsedData?.allVPurchaseRecAmounts;
+    if (data == null) return const GraphRowPage(rows: [], totalCount: 0);
+    return GraphRowPage(
+      totalCount: data.totalCount,
+      rows: [
+        for (final n
+            in data.nodes
+                .whereType<
+                  Query$PurchaseRecAmountGraphPageRead$allVPurchaseRecAmounts$nodes
+                >())
+          BaseAmountGraphRow(
+            date: n.receiveAt,
+            amountBase: n.amountBase == null ? null : graphNum(n.amountBase),
+            provisional: n.provisional ?? false,
+          ),
+      ],
+    );
+  };
+}
+
+/// アプリが `graphSourcesProvider` へ差し込む、購買のグラフの元(発注・発注納期遵守率・受入金額(基準通貨))。
 List<IGraphSource> purchasingGraphSources(
   GraphQLClient client,
   GraphLocale locale,
@@ -173,5 +208,18 @@ List<IGraphSource> purchasingGraphSources(
     dateOnly: true,
     fetch: _complianceFetch(client),
     build: (period, rows) => purchaseComplianceContent(period, rows, locale),
+  ),
+  RowGraphSource<BaseAmountGraphRow>(
+    key: 'receiptAmountBase',
+    label: locale.pick(ja: '受入金額(基準通貨)', en: 'Received amount (base currency)'),
+    kind: GraphKind.barLine,
+    dateField: 'receiveAt',
+    fetch: _receiptAmountFetch(client),
+    build: (period, rows) => baseAmountContent(
+      period,
+      rows,
+      locale,
+      confirmedLabel: locale.pick(ja: '受入金額', en: 'Received amount'),
+    ),
   ),
 ];

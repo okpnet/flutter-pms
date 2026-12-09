@@ -154,7 +154,42 @@ GraphRowFetch<ShippingComplianceGraphRow> _shippingComplianceFetch(
   };
 }
 
-/// アプリが `graphSourcesProvider` へ差し込む、営業のグラフの元(売上・出荷納期遵守率)。
+/// 出荷実績の金額(基準通貨。DB のビュー `v_shipping_record_amount` が検収日のレートで換算済み)。
+GraphRowFetch<BaseAmountGraphRow> _shippingAmountFetch(GraphQLClient client) {
+  return ({required first, required offset, required filter}) async {
+    final result = await client.query$ShippingAmountGraphPageRead(
+      Options$Query$ShippingAmountGraphPageRead(
+        variables: Variables$Query$ShippingAmountGraphPageRead.fromJson({
+          'first': first,
+          'offset': offset,
+          'filter': filter,
+        }),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final exception = result.exception;
+    if (exception != null) throw exception;
+    final data = result.parsedData?.allVShippingRecordAmounts;
+    if (data == null) return const GraphRowPage(rows: [], totalCount: 0);
+    return GraphRowPage(
+      totalCount: data.totalCount,
+      rows: [
+        for (final n
+            in data.nodes
+                .whereType<
+                  Query$ShippingAmountGraphPageRead$allVShippingRecordAmounts$nodes
+                >())
+          BaseAmountGraphRow(
+            date: n.shippingDate,
+            amountBase: n.amountBase == null ? null : graphNum(n.amountBase),
+            provisional: n.provisional ?? false,
+          ),
+      ],
+    );
+  };
+}
+
+/// アプリが `graphSourcesProvider` へ差し込む、営業のグラフの元(売上・出荷納期遵守率・出荷金額(基準通貨))。
 List<IGraphSource> salesGraphSources(
   GraphQLClient client,
   GraphLocale locale,
@@ -176,5 +211,18 @@ List<IGraphSource> salesGraphSources(
     dateOnly: true,
     fetch: _shippingComplianceFetch(client),
     build: (period, rows) => shippingComplianceContent(period, rows, locale),
+  ),
+  RowGraphSource<BaseAmountGraphRow>(
+    key: 'shippingAmountBase',
+    label: locale.pick(ja: '出荷金額(基準通貨)', en: 'Shipped amount (base currency)'),
+    kind: GraphKind.barLine,
+    dateField: 'shippingDate',
+    fetch: _shippingAmountFetch(client),
+    build: (period, rows) => baseAmountContent(
+      period,
+      rows,
+      locale,
+      confirmedLabel: locale.pick(ja: '出荷金額', en: 'Shipped amount'),
+    ),
   ),
 ];

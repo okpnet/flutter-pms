@@ -5,6 +5,7 @@
 ///   部品も契約に含める(実装の詳細は `lib/src` にあり、参照しない)。
 library;
 
+export 'src/model/base_amount_graph.dart';
 export 'src/model/count_container_spec.dart';
 export 'src/model/count_source.dart';
 export 'src/model/graph_container_spec.dart';

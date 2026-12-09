@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../schema.json
+
+# 出荷実績の金額(ダッシュボードのグラフ用。DB のビュー v_shipping_record_amount。1 行 = 出荷実績 1 件)。
+# 金額は顧客の通貨のまま(amount)と、検収日のレートで換算した基準通貨(amount_base。レートが無ければ NULL)。
+# provisional は、その月のレートが無く前の月以前で代用している(仮)。換算は DB のビューで行い、画面・Dart では換算しない。
+ShippingAmountGraphPage:
+  kind: read
+  from: v_shipping_record_amount
+  filter: true
+  columns:
+    - trans_shipping_order_detail_record_id
+    - shipping_date
+    - amount_base
+    - provisional

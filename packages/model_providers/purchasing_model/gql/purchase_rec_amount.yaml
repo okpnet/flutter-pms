@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../schema.json
+
+# 受入実績の金額(ダッシュボードのグラフ用。DB のビュー v_purchase_rec_amount。1 行 = 受入実績 1 件)。
+# 基準通貨の金額(amount_base)は、検収日のレートで換算した値(レートが無ければ NULL)。provisional は仮のレート。
+# 換算は DB のビューで行い、画面・Dart では換算しない。
+PurchaseRecAmountGraphPage:
+  kind: read
+  from: v_purchase_rec_amount
+  filter: true
+  columns:
+    - trans_purchase_rec_id
+    - receive_at
+    - amount_base
+    - provisional
