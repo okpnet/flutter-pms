@@ -9523,6 +9523,7 @@ COMMENT ON COLUMN tests.mstr_report.names IS '名前';
 COMMENT ON COLUMN tests.mstr_report.code IS 'コード';
 
 COMMENT ON COLUMN tests.mstr_report.is_default IS 'デフォルト';
+
 COMMENT ON COLUMN tests.mstr_report.is_record IS 'レコードレポート(1 件を出す。子を含む)。false はリストレポート(一覧)。標準は画面と種類(is_record)ごとに 1 件';
 
 COMMENT ON COLUMN tests.mstr_report.info_access_path_id IS 'アクセスパスID';
@@ -9606,6 +9607,7 @@ COMMENT ON COLUMN tests.history_mstr_report.names IS '名前';
 COMMENT ON COLUMN tests.history_mstr_report.code IS 'コード';
 
 COMMENT ON COLUMN tests.history_mstr_report.is_default IS 'デフォルト';
+
 COMMENT ON COLUMN tests.history_mstr_report.is_record IS 'レコードレポート(1 件を出す。子を含む)。false はリストレポート(一覧)。標準は画面と種類(is_record)ごとに 1 件';
 
 COMMENT ON COLUMN tests.history_mstr_report.info_access_path_id IS 'アクセスパスID';
@@ -25409,6 +25411,50 @@ COMMENT ON COLUMN tests.v_item_supplier_cost.priority IS '優先順位';
 COMMENT ON COLUMN tests.v_item_supplier_cost.item_id IS '品目ID';
 COMMENT ON COLUMN tests.v_item_supplier_cost.supplier_id IS '仕入先ID';
 
+CREATE VIEW tests.v_report_for_screen AS
+SELECT
+    r.mstr_report_id
+    , r.symbol
+    , r.code
+    , r.is_default
+    , r.is_record
+    , r.revision
+    , r.info_access_path_id
+    , p.usecase_path
+    , r.names
+    , r.trans_file_id
+    , f.name AS file_name
+    , f.media_type AS file_media_type
+    , (r.trans_file_id IS NOT NULL) AS has_file
+    , r.remarks
+    , r.update_at
+FROM tests.mstr_report AS r
+INNER JOIN tests.info_access_path AS p ON p.info_access_path_id = r.info_access_path_id AND p.remove IS FALSE
+LEFT JOIN tests.trans_file AS f ON f.trans_file_id = r.trans_file_id AND f.remove IS FALSE
+WHERE r.remove IS FALSE;
+
+COMMENT ON VIEW tests.v_report_for_screen IS '@primaryKey mstr_report_id
+@foreignKey (names) references shared_appellations (shared_appellations_id)
+@foreignKey (info_access_path_id) references info_access_path (info_access_path_id)
+@foreignKey (trans_file_id) references trans_file (trans_file_id)
+画面ごとのレポートの一覧(1 行 = 削除していないレポート)。画面(アクセスパス usecase_path)ごとに、標準(is_default = true。1 件まで)と、使えるレポートを引く。レポートの定義のファイルは trans_file(実体は PocketBase)。標準の判定・ファイルの有無は、この列で行う(画面で判定しない)';
+
+COMMENT ON COLUMN tests.v_report_for_screen.mstr_report_id IS 'レポートID';
+COMMENT ON COLUMN tests.v_report_for_screen.symbol IS 'リニアシンボル';
+COMMENT ON COLUMN tests.v_report_for_screen.code IS 'コード';
+COMMENT ON COLUMN tests.v_report_for_screen.is_default IS '標準(画面ごとに 1 件まで)';
+COMMENT ON COLUMN tests.v_report_for_screen.is_record IS 'レコードレポート(1 件を出す。false はリストレポート)';
+COMMENT ON COLUMN tests.v_report_for_screen.revision IS 'レビジョン';
+COMMENT ON COLUMN tests.v_report_for_screen.info_access_path_id IS 'アクセスパスID';
+COMMENT ON COLUMN tests.v_report_for_screen.usecase_path IS '画面のパス(アクセスパス)';
+COMMENT ON COLUMN tests.v_report_for_screen.names IS '名前(呼称)ID';
+COMMENT ON COLUMN tests.v_report_for_screen.trans_file_id IS 'ファイルID';
+COMMENT ON COLUMN tests.v_report_for_screen.file_name IS 'ファイル名';
+COMMENT ON COLUMN tests.v_report_for_screen.file_media_type IS 'ファイルの種類';
+COMMENT ON COLUMN tests.v_report_for_screen.has_file IS 'ファイルがある';
+COMMENT ON COLUMN tests.v_report_for_screen.remarks IS '備考';
+COMMENT ON COLUMN tests.v_report_for_screen.update_at IS '更新日時';
+
 CREATE VIEW tests.v_complaint_kind_cost AS
 SELECT
     k.complaint_kind_id
@@ -25456,35 +25502,20 @@ COMMENT ON VIEW tests.v_complaint_kind_cost IS '@primaryKey complaint_kind_id
 異常の種類別のコスト(1 行 = 異常 × 種類。v_complaint_kind と同じ行)。数量のある異常(作業実績・受入・棚移動)は 数量 × 単価。作業実績は実績の原価(v_work_record_cost の単価)、受入は実績の仕入単価(検収日のレートで換算した基準通貨)、棚移動のロットは標準原価での推計(estimated = true)。数量の無い異常(設備・工程・顧客クレーム・利害関係者の苦情)は cost_base が NULL(コストを持たない。件数だけ数える)。種類の名称は kind_name';
 
 COMMENT ON COLUMN tests.v_complaint_kind_cost.complaint_kind_id IS '異常の種類ID';
-
 COMMENT ON COLUMN tests.v_complaint_kind_cost.trans_complaint_id IS '異常ID';
-
 COMMENT ON COLUMN tests.v_complaint_kind_cost.symbol IS '異常のシンボル';
-
 COMMENT ON COLUMN tests.v_complaint_kind_cost.occurent_at IS '発生日時';
-
 COMMENT ON COLUMN tests.v_complaint_kind_cost.kind_symbol IS '種類の行のシンボル';
-
 COMMENT ON COLUMN tests.v_complaint_kind_cost.kind_name IS '種類の名称(パレート図の区分)';
-
 COMMENT ON COLUMN tests.v_complaint_kind_cost.is_external IS '外部の異常';
-
 COMMENT ON COLUMN tests.v_complaint_kind_cost.is_claim IS 'クレーム';
-
 COMMENT ON COLUMN tests.v_complaint_kind_cost.trans_purchase_rec_id IS '受入実績ID';
-
 COMMENT ON COLUMN tests.v_complaint_kind_cost.trans_work_record_id IS '作業実績ID';
-
 COMMENT ON COLUMN tests.v_complaint_kind_cost.trans_visiter_id IS '棚ビジターID';
-
 COMMENT ON COLUMN tests.v_complaint_kind_cost.item_id IS '品目ID(数量のある異常だけ)';
-
 COMMENT ON COLUMN tests.v_complaint_kind_cost.quantity IS '異常の数量';
-
 COMMENT ON COLUMN tests.v_complaint_kind_cost.cost_base IS 'コスト(基準通貨。数量の無い異常・レートが無いときは NULL)';
-
 COMMENT ON COLUMN tests.v_complaint_kind_cost.has_cost IS 'コストを持つ(cost_base が NULL でない)';
-
 COMMENT ON COLUMN tests.v_complaint_kind_cost.estimated IS '標準原価での推計(false は実績の原価・単価)';
 
 CREATE VIEW tests.v_complaint_rate_item AS
@@ -25539,68 +25570,15 @@ COMMENT ON VIEW tests.v_complaint_rate_item IS '@primaryKey item_line_id
 異常率の分母と分子(1 行 = 納期のある品目 1 件。発注明細と作業指示)。period は納期(日)、amount_base は品目の金額(発注明細 = 最新のレートで換算した発注金額、作業指示 = 計画数量 × 標準原価の目安)。has_complaint は、その品目に異常が 1 件以上ある(受入・作業実績の異常をたどる)。complaint_cost_base は、異常のコストの合計(コストを持たない異常は 0)。発注明細か(is_purchase)で見分ける。受注・ロット・設備・工程の異常は、品目の明細へ対応づけないため含めない';
 
 COMMENT ON COLUMN tests.v_complaint_rate_item.item_line_id IS '明細ID(発注明細ID または 作業指示ID)';
-
 COMMENT ON COLUMN tests.v_complaint_rate_item.is_purchase IS '発注明細か(false は作業指示)';
-
 COMMENT ON COLUMN tests.v_complaint_rate_item.period IS '納期(日)';
-
 COMMENT ON COLUMN tests.v_complaint_rate_item.item_id IS '品目ID';
-
 COMMENT ON COLUMN tests.v_complaint_rate_item.amount_base IS '品目の金額(基準通貨)';
-
 COMMENT ON COLUMN tests.v_complaint_rate_item.amount_estimated IS '金額が標準原価での目安(発注明細は false)';
-
 COMMENT ON COLUMN tests.v_complaint_rate_item.has_complaint IS '異常がある';
-
 COMMENT ON COLUMN tests.v_complaint_rate_item.complaint_count IS '異常の件数';
-
 COMMENT ON COLUMN tests.v_complaint_rate_item.complaint_cost_base IS '異常のコストの合計(基準通貨)';
-
 COMMENT ON COLUMN tests.v_complaint_rate_item.symbol IS '明細のシンボル';
-
-CREATE VIEW tests.v_report_for_screen AS
-SELECT
-    r.mstr_report_id
-    , r.symbol
-    , r.code
-    , r.is_default
-    , r.is_record
-    , r.revision
-    , r.info_access_path_id
-    , p.usecase_path
-    , r.names
-    , r.trans_file_id
-    , f.name AS file_name
-    , f.media_type AS file_media_type
-    , (r.trans_file_id IS NOT NULL) AS has_file
-    , r.remarks
-    , r.update_at
-FROM tests.mstr_report AS r
-INNER JOIN tests.info_access_path AS p ON p.info_access_path_id = r.info_access_path_id AND p.remove IS FALSE
-LEFT JOIN tests.trans_file AS f ON f.trans_file_id = r.trans_file_id AND f.remove IS FALSE
-WHERE r.remove IS FALSE;
-
-COMMENT ON VIEW tests.v_report_for_screen IS '@primaryKey mstr_report_id
-@foreignKey (names) references shared_appellations (shared_appellations_id)
-@foreignKey (info_access_path_id) references info_access_path (info_access_path_id)
-@foreignKey (trans_file_id) references trans_file (trans_file_id)
-画面ごとのレポートの一覧(1 行 = 削除していないレポート)。画面(アクセスパス usecase_path)ごとに、標準(is_default = true。1 件まで)と、使えるレポートを引く。レポートの定義のファイルは trans_file(実体は PocketBase)。標準の判定・ファイルの有無は、この列で行う(画面で判定しない)';
-
-COMMENT ON COLUMN tests.v_report_for_screen.mstr_report_id IS 'レポートID';
-COMMENT ON COLUMN tests.v_report_for_screen.symbol IS 'リニアシンボル';
-COMMENT ON COLUMN tests.v_report_for_screen.code IS 'コード';
-COMMENT ON COLUMN tests.v_report_for_screen.is_default IS '標準(画面ごとに 1 件まで)';
-COMMENT ON COLUMN tests.v_report_for_screen.is_record IS 'レコードレポート(1 件を出す。false はリストレポート)';
-COMMENT ON COLUMN tests.v_report_for_screen.revision IS 'レビジョン';
-COMMENT ON COLUMN tests.v_report_for_screen.info_access_path_id IS 'アクセスパスID';
-COMMENT ON COLUMN tests.v_report_for_screen.usecase_path IS '画面のパス(アクセスパス)';
-COMMENT ON COLUMN tests.v_report_for_screen.names IS '名前(呼称)ID';
-COMMENT ON COLUMN tests.v_report_for_screen.trans_file_id IS 'ファイルID';
-COMMENT ON COLUMN tests.v_report_for_screen.file_name IS 'ファイル名';
-COMMENT ON COLUMN tests.v_report_for_screen.file_media_type IS 'ファイルの種類';
-COMMENT ON COLUMN tests.v_report_for_screen.has_file IS 'ファイルがある';
-COMMENT ON COLUMN tests.v_report_for_screen.remarks IS '備考';
-COMMENT ON COLUMN tests.v_report_for_screen.update_at IS '更新日時';
 
 CREATE OR REPLACE FUNCTION tests.trg_01_updatetimes_shared_dictionary() RETURNS trigger AS
 $BODY$
