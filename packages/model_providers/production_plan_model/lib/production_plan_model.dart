@@ -47,6 +47,7 @@ export 'src/graphql/product_rez_page/product_rez_page_edit.graphql.dart';
 export 'src/graphql/product_rez_page/product_rez_page_read.graphql.dart';
 export 'src/graphql/product_rez_page/product_rez_page_remove.graphql.dart';
 export 'src/graphql/product_rez_page/product_rez_page_rfe.graphql.dart';
+export 'src/graphql/production_order_register_page/production_order_register_page_call.graphql.dart';
 export 'src/graphql/purchase_rez_page/purchase_rez_page_edit.graphql.dart';
 export 'src/graphql/purchase_rez_page/purchase_rez_page_read.graphql.dart';
 export 'src/graphql/purchase_rez_page/purchase_rez_page_remove.graphql.dart';

@@ -313,6 +313,12 @@ class _ResourcePlanRepository extends _ReadOnlyRepository {
   @override
   Future<EntityRecord> save(EntityRecord record) async {
     validate(record);
+    // 最上位の資材計画の新規登録(生産指示)は DB の関数 production_order_register で行う。
+    // 需要の元(受注明細か非計上明細)のどちらか 1 つが必須(どちらも無い資材計画は安全在庫の枠と区別できない)。
+    if (record.id.isEmpty &&
+        (_ReadOnlyRepository.str(record, 'parent_trans_operations_plan_id') ?? '').isEmpty) {
+      return _register(record);
+    }
     final itemId = _ReadOnlyRepository.str(record, 'item_id')!;
     final vars = <String, dynamic>{
       'transOrderDetailId': _ReadOnlyRepository.str(
@@ -371,6 +377,39 @@ class _ResourcePlanRepository extends _ReadOnlyRepository {
       id = record.id;
     }
     return (await findById(id)) ?? record;
+  }
+
+  /// 生産指示の新規登録(DB の関数 `production_order_register`。資材計画・生産計画を 1 回で作る。品目は需要の元の品目)。
+  Future<EntityRecord> _register(EntityRecord record) async {
+    final od = _ReadOnlyRepository.str(record, 'trans_order_detail_id');
+    final ud = _ReadOnlyRepository.str(record, 'trans_unrecognized_detail_id');
+    final hasOd = od != null && od.isNotEmpty;
+    final hasUd = ud != null && ud.isNotEmpty;
+    if (hasOd == hasUd) {
+      final error = hasOd ? EntityFieldError.invalidChoice : EntityFieldError.required;
+      throw EntityValidationException({
+        'trans_order_detail_id': error,
+        'trans_unrecognized_detail_id': error,
+      });
+    }
+    final au = await updater();
+    final result = await client.mutate$ProductionOrderRegisterPageCall(
+      Options$Mutation$ProductionOrderRegisterPageCall(
+        variables: Variables$Mutation$ProductionOrderRegisterPageCall(
+          pQuantity: _ReadOnlyRepository.str(record, 'quantity') ?? '0',
+          pOrderDetailId: hasOd ? od : null,
+          pUnrecognizedDetailId: hasUd ? ud : null,
+          pDeadline: DateTime.tryParse(_ReadOnlyRepository.isoDate(record, 'deadline') ?? ''),
+          pRemarks: _ReadOnlyRepository.str(record, 'remarks'),
+          pStaffId: au?.staffId,
+        ),
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    final id = result.parsedData?.productionOrderRegister?.transOperationsPlan?.transResourcePlanId;
+    if (id == null) throw StateError('生産指示の登録の応答に資材計画の ID が無い');
+    return (await findById(id)) ?? EntityRecord(id: id, values: const {});
   }
 
   /// 論理削除(`remove = true`)。物理削除はしない。

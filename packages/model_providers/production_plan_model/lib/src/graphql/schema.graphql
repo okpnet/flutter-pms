@@ -759,6 +759,7 @@ type Mutation {
   mrpSetDecision(input: MrpSetDecisionInput!): MrpSetDecisionPayload
   operationsPlanDiscontinue(input: OperationsPlanDiscontinueInput!): OperationsPlanDiscontinuePayload
   operationsPlanSetStop(input: OperationsPlanSetStopInput!): OperationsPlanSetStopPayload
+  productionOrderRegister(input: ProductionOrderRegisterInput!): ProductionOrderRegisterPayload
   workPlanAdd(input: WorkPlanAddInput!): WorkPlanAddPayload
   workPlanReorder(input: WorkPlanReorderInput!): WorkPlanReorderPayload
   workPlanReplace(input: WorkPlanReplaceInput!): WorkPlanReplacePayload
@@ -775,6 +776,10 @@ type OperationsPlanSetStopPayload {
 type PageInfo {
   hasNextPage: Boolean!
   endCursor: Cursor
+}
+
+type ProductionOrderRegisterPayload {
+  transOperationsPlan: TransOperationsPlan
 }
 
 type Query {
@@ -2236,6 +2241,16 @@ input OperationsPlanSetStopInput {
   pStaffId: UUID
   pParentPlanChangeId: UUID
   pRemarks: String
+}
+
+input ProductionOrderRegisterInput {
+  pQuantity: BigFloat
+  pOrderDetailId: UUID
+  pUnrecognizedDetailId: UUID
+  pDeadline: Datetime
+  pTaskIds: [UUID]
+  pRemarks: String
+  pStaffId: UUID
 }
 
 input SharedAppellationFilter {

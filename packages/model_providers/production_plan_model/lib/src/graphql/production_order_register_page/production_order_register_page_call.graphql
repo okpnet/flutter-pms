@@ -1,0 +1,33 @@
+# production_order_register_page画面 - Call(DBの関数の呼び出し)
+#
+# 画面仕様: gql/*.yaml #ProductionOrderRegisterPageCall
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+mutation ProductionOrderRegisterPageCall(
+  $pQuantity: BigFloat
+  $pOrderDetailId: UUID
+  $pUnrecognizedDetailId: UUID
+  $pDeadline: Datetime
+  $pTaskIds: [UUID]
+  $pRemarks: String
+  $pStaffId: UUID
+) {
+  productionOrderRegister(
+    input: {
+      pQuantity: $pQuantity
+      pOrderDetailId: $pOrderDetailId
+      pUnrecognizedDetailId: $pUnrecognizedDetailId
+      pDeadline: $pDeadline
+      pTaskIds: $pTaskIds
+      pRemarks: $pRemarks
+      pStaffId: $pStaffId
+    }
+  ) {
+    transOperationsPlan {
+      transOperationsPlanId
+      transResourcePlanId
+      quantity
+      symbol
+    }
+  }
+}
