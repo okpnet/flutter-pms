@@ -34,7 +34,7 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
   Listenable? _delegate;
   Timer? _wait;
   List<Map<String, dynamic>> _screens = [];
-  bool _showAll = false;
+  List<Map<String, dynamic>> _all = [];
   String? _screenId;
   String? _test;
   String _grade = gradeC;
@@ -104,12 +104,12 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
     final all = store?.list() ?? const <Map<String, dynamic>>[];
     final matched = store?.forLocation(_location) ?? const <Map<String, dynamic>>[];
     String? id = keepSelection ? _screenId : null;
-    if (id != null && !all.any((d) => d['id'] == id)) id = null;
+    if (id != null && !matched.any((d) => d['id'] == id)) id = null;
     id ??= matched.firstOrNull?['id'] as String?;
     if (!mounted) return;
     setState(() {
-      _screens = (_showAll || matched.isEmpty) ? all : matched;
-      if (id != null && !_screens.any((d) => d['id'] == id)) _screens = all;
+      _all = all;
+      _screens = matched;
       if (id != _screenId || !keepSelection) _test = null;
       _screenId = id;
     });
@@ -376,9 +376,19 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      if (_screens.isEmpty)
-                        const Text('この画面の評価ファイルがありません。')
-                      else if (_screens.length == 1 && !_showAll)
+                      if (_screens.isEmpty) ...[
+                        Text('この画面の評価ファイルは、まだありません。', style: theme.textTheme.titleSmall),
+                        const SizedBox(height: 4),
+                        Text('評価ファイルがある画面(押すと開く):', style: theme.textTheme.bodySmall),
+                        for (final s in _all)
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: TextButton(
+                              onPressed: () => ref.read(rootRouterProvider).go(s['path'] as String),
+                              child: Text('${s['name']}  ${s['path']}'),
+                            ),
+                          ),
+                      ] else if (_screens.length == 1)
                         Text('${_screens.first['name']}', style: theme.textTheme.titleSmall)
                       else
                         DropdownButtonFormField<String>(
@@ -397,17 +407,6 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
                             _test = null;
                           }),
                         ),
-                      CheckboxListTile(
-                        dense: true,
-                        contentPadding: EdgeInsets.zero,
-                        controlAffinity: ListTileControlAffinity.leading,
-                        title: const Text('すべての画面から選ぶ'),
-                        value: _showAll,
-                        onChanged: (v) {
-                          _showAll = v ?? false;
-                          _reload();
-                        },
-                      ),
                       if (d != null) _screenInfo(theme, d),
                       const Divider(),
                       if (d != null)

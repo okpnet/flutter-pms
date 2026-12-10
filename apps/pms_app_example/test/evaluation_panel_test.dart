@@ -152,6 +152,21 @@ void main() {
     expect(historyOf('プロパティ/title'), hasLength(2));
   });
 
+  testWidgets('パネル: 評価ファイルが無い画面では、画面の選択ではなく案内を出し、ファイルがある画面へ移れる', (tester) async {
+    final h = await pump(tester);
+    h.container.read(rootRouterProvider).go('/auth/register');
+    await h.settle(3);
+    expect(find.textContaining('いまの画面: /auth/register'), findsOneWidget);
+    expect(find.text('この画面の評価ファイルは、まだありません。'), findsOneWidget);
+    expect(find.widgetWithText(DropdownButtonFormField<String>, '画面'), findsNothing);
+    expect(find.text('モデルクラスとプロパティのチェック項目付ツリー'), findsNothing);
+    await tester.tap(find.text('ログイン  /auth/login'));
+    await h.settle(3);
+    expect(find.textContaining('いまの画面: /auth/login'), findsOneWidget);
+    expect(find.text('モデルクラスとプロパティのチェック項目付ツリー'), findsOneWidget);
+    expect(find.textContaining('title / 名称'), findsOneWidget);
+  });
+
   testWidgets('パネル: 「画面に必要」の切り替えが、ファイルに保存される', (tester) async {
     final h = await pump(tester);
     final before = jsonDecode(store.fileOf('auth_login').readAsStringSync())['model']['queries'][0]['tree'] as List;
