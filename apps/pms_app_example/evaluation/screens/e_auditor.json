@@ -10,6 +10,25 @@
     "queries": [
       {
         "file": "packages/model_providers/quality_model/lib/src/graphql/auditor_page/auditor_page_read.graphql",
+        "rowType": "TransAuditor",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "transAuditorId",

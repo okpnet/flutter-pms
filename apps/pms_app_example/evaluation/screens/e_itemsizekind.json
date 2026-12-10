@@ -10,6 +10,28 @@
     "queries": [
       {
         "file": "packages/model_providers/item_model/lib/src/graphql/item_size_kind_page/item_size_kind_page_read.graphql",
+        "rowType": "MstrItemSizeKind",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [
+            "revision"
+          ],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "mstrItemSizeKindId",

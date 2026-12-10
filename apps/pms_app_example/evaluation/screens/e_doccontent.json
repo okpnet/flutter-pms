@@ -10,6 +10,28 @@
     "queries": [
       {
         "file": "packages/model_providers/quality_document_model/lib/src/graphql/document_content_page/document_content_page_read.graphql",
+        "rowType": "MstrDocumentContent",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [
+            "revision"
+          ],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "mstrDocumentContentId",

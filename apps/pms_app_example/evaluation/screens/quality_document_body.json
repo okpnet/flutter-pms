@@ -10,6 +10,27 @@
     "queries": [
       {
         "file": "packages/model_providers/quality_document_model/lib/src/graphql/document_content_body_page/document_content_body_page_read.graphql",
+        "rowType": "SharedTextValue",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [],
+          "missing": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "sharedTextValueId",

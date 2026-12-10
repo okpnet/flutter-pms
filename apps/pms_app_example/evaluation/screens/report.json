@@ -10,6 +10,23 @@
     "queries": [
       {
         "file": "packages/model_providers/report_model/lib/src/graphql/report_for_screen_page/report_for_screen_page_read.graphql",
+        "rowType": "VReportForScreen",
+        "common": {
+          "required": [
+            "remarks",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "remarks",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "mstrReportId",

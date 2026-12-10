@@ -10,6 +10,26 @@
     "queries": [
       {
         "file": "packages/model_providers/work_record_model/lib/src/graphql/work_record_pick_page/work_record_pick_page_read.graphql",
+        "rowType": "TransWorkRecord",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "symbol"
+          ],
+          "missing": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "updateAt"
+          ],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "transWorkRecordId",

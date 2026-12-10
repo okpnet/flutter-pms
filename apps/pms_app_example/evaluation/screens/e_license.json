@@ -10,6 +10,28 @@
     "queries": [
       {
         "file": "packages/model_providers/resource_model/lib/src/graphql/license_page/license_page_read.graphql",
+        "rowType": "MstrLicense",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [
+            "revision"
+          ],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "mstrLicenseId",

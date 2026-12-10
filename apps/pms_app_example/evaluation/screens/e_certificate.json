@@ -10,6 +10,25 @@
     "queries": [
       {
         "file": "packages/model_providers/work_record_model/lib/src/graphql/certificate_page/certificate_page_read.graphql",
+        "rowType": "TransCertificate",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "transCertificateId",

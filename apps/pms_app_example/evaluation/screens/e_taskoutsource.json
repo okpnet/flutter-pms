@@ -10,6 +10,28 @@
     "queries": [
       {
         "file": "packages/model_providers/item_model/lib/src/graphql/task_outsource_available_page/task_outsource_available_page_read.graphql",
+        "rowType": "MstrOutsourceAvailable",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [
+            "historyInfoStaffByUpdateUser"
+          ],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "mstrOutsourceAvailableId",

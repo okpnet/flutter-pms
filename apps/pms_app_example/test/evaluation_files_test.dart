@@ -271,6 +271,36 @@ scalar UUID
     });
   });
 
+  group('複数のモデルの読み込み(2 つ目以降はパスの先頭に名前を付ける)', () {
+    test('ツリー・テスト項目・「画面に必要」の変更が、先頭の名前つきで分かれる', () {
+      final tmp = Directory.systemTemp.createTempSync('eval_multi_');
+      addTearDown(() => tmp.deleteSync(recursive: true));
+      const q = 'query Q { allThings(first: 1) { nodes { title symbol } } }';
+      final doc = buildScreenDoc(
+        entry: {'id': 'm', 'path': '/m', 'name': 'm', 'feature': 'f', 'query': 'a.graphql'},
+        queryText: q,
+        schema: SchemaIndex(_schema),
+        displayed: {},
+        screenCode: '',
+        extra: [ExtraQuery(file: 'b.graphql', prefix: 'other', queryText: q, schema: SchemaIndex(_schema))],
+      );
+      final queries = (doc['model'] as Map)['queries'] as List;
+      expect(queries, hasLength(2));
+      expect((queries[1] as Map)['prefix'], 'other');
+      expect((queries[1] as Map)['rowType'], 'Thing');
+      final names = (doc['tests'] as List).map((t) => (t as Map)['name']).toSet();
+      expect(names, containsAll(['プロパティ/symbol', 'プロパティ/other.symbol']));
+      final store = ScreensStore(Directory('${tmp.path}/screens')..createSync());
+      store.write(Map<String, dynamic>.from(doc));
+      store.setNeeded('m', 'other.title', true);
+      final after = store.load('m')!['model']['queries'] as List;
+      Object? needed(Map q, String prop) =>
+          ((q['tree'] as List).cast<Map>().firstWhere((n) => n['property'] == prop))['needed'];
+      expect(needed(after[1] as Map, 'title'), true);
+      expect(needed(after[0] as Map, 'title'), false, reason: '先頭の名前が無い方は変わらない');
+    });
+  });
+
   group('評価の記録の規則', () {
     Map<String, dynamic> rec(String grade, {List<String> nc = const [], String comment = ''}) => {
       'at': '2026-12-10T10:00:00',
@@ -457,7 +487,7 @@ scalar UUID
         }
 
         for (final q in (d['model']?['queries'] as List?) ?? const []) {
-          walk((q as Map)['tree'] as List, '');
+          walk((q as Map)['tree'] as List, (q['prefix'] as String?) ?? '');
         }
         expect(File('${evalDir.path}/screens/$id.md').readAsStringSync(), screenToMarkdown(d));
       });

@@ -10,6 +10,28 @@
     "queries": [
       {
         "file": "packages/model_providers/plan_change_model/lib/src/graphql/plan_change_settlement_kind_page/plan_change_settlement_kind_page_read.graphql",
+        "rowType": "MstrSettlementKind",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "symbol"
+          ],
+          "missing": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "updateAt"
+          ],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "mstrSettlementKindId",

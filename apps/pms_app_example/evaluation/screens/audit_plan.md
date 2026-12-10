@@ -340,6 +340,26 @@
 		- phone / 電話 [定義:無 必要:無]
 		- symbol / リニアシンボル [定義:無 必要:有] (共通列)
 		- privatePhone / 緊急電話 [定義:無 必要:無]
+- packages/model_providers/quality_model/lib/src/graphql/audit_plan_staff_option_page/audit_plan_staff_option_page_read.graphql(パスの先頭: audit_plan_staff_option)
+	- infoStaffId / 担当者ID [定義:無 必要:無]
+	- code / 担当者コード [定義:無 必要:無]
+	- labels [定義:無 必要:無]
+		- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+		- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+			- value [定義:無 必要:無]
+				- nodes [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:無 必要:無]
+- packages/model_providers/quality_model/lib/src/graphql/audit_plan_std_option_page/audit_plan_std_option_page_read.graphql(パスの先頭: audit_plan_std_option)
+	- mstrAuditStdId / 監査標準ID [定義:無 必要:無]
+	- code / 監査標準コード [定義:無 必要:無]
+	- labels [定義:無 必要:無]
+		- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+		- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+			- value [定義:無 必要:無]
+				- nodes [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:無 必要:無]
 
 ## 共通列
 - 必要: historyInfoStaffByUpdateUser, remarks, remove, symbol, updateAt

@@ -10,6 +10,28 @@
     "queries": [
       {
         "file": "packages/model_providers/organization_model/lib/src/graphql/approval_step_page/approval_step_page_read.graphql",
+        "rowType": "MstrApprovalPatternDetail",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "remarks"
+          ],
+          "missing": [
+            "historyInfoStaffByUpdateUser",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "mstrApprovalPatternDetailId",

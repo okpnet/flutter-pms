@@ -10,6 +10,13 @@
     "queries": [
       {
         "file": "packages/model_providers/document_approval_model/lib/src/graphql/approval_pending_page/approval_pending_page_read.graphql",
+        "rowType": "VApprovalPending",
+        "common": {
+          "required": [],
+          "present": [],
+          "missing": [],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "transPreapprovalId",

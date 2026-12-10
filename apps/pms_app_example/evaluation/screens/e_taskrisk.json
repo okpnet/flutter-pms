@@ -10,6 +10,25 @@
     "queries": [
       {
         "file": "packages/model_providers/quality_model/lib/src/graphql/task_risk_page/task_risk_page_read.graphql",
+        "rowType": "TransTaskRisk",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "transTaskRiskId",

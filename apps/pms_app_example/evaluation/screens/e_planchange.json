@@ -10,6 +10,21 @@
     "queries": [
       {
         "file": "packages/model_providers/plan_change_model/lib/src/graphql/plan_change_page/plan_change_page_read.graphql",
+        "rowType": "VPlanChange",
+        "common": {
+          "required": [
+            "remarks",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "remarks",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "transPlanChangeId",

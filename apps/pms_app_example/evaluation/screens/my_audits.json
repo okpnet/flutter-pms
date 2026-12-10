@@ -10,6 +10,17 @@
     "queries": [
       {
         "file": "packages/model_providers/quality_model/lib/src/graphql/audit_assignment_page/audit_assignment_page_read.graphql",
+        "rowType": "VAuditAssignment",
+        "common": {
+          "required": [
+            "symbol"
+          ],
+          "present": [
+            "symbol"
+          ],
+          "missing": [],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "transAuditorId",

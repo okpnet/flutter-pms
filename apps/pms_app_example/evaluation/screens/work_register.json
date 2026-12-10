@@ -10,6 +10,26 @@
     "queries": [
       {
         "file": "packages/model_providers/work_record_model/lib/src/graphql/register_work_plan_page/register_work_plan_page_read.graphql",
+        "rowType": "TransWorkPlan",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "symbol"
+          ],
+          "missing": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "updateAt"
+          ],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "transWorkPlanId",
@@ -251,6 +271,1137 @@
             ]
           }
         ]
+      },
+      {
+        "file": "packages/model_providers/work_record_model/lib/src/graphql/register_work_record_page/register_work_record_page_read.graphql",
+        "prefix": "register_work_record",
+        "rowType": "TransWorkRecord",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "symbol"
+          ],
+          "missing": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "updateAt"
+          ],
+          "duplicated": []
+        },
+        "tree": [
+          {
+            "property": "transWorkRecordId",
+            "field": "transWorkRecordId",
+            "type": "UUID",
+            "logical": "作業実績ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "transWorkPlanId",
+            "field": "transWorkPlanId",
+            "type": "UUID",
+            "logical": "生産計画詳細ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "nthTime",
+            "field": "nthTime",
+            "type": "Int",
+            "logical": "回数",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "startAt",
+            "field": "startAt",
+            "type": "Datetime",
+            "logical": "開始",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "stopAt",
+            "field": "stopAt",
+            "type": "Datetime",
+            "logical": "終了",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "qty",
+            "field": "qty",
+            "type": "BigFloat",
+            "logical": "作業数量",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "symbol",
+            "field": "symbol",
+            "type": "String",
+            "logical": "リニアシンボル",
+            "common": true,
+            "onScreen": false,
+            "needed": true
+          },
+          {
+            "property": "staffId",
+            "field": "staffId",
+            "type": "UUID",
+            "logical": "作業担当者ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          }
+        ]
+      },
+      {
+        "file": "packages/model_providers/work_record_model/lib/src/graphql/register_container_page/register_container_page_read.graphql",
+        "prefix": "register_container",
+        "rowType": "TransContainer",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "symbol"
+          ],
+          "missing": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "updateAt"
+          ],
+          "duplicated": []
+        },
+        "tree": [
+          {
+            "property": "transContainerId",
+            "field": "transContainerId",
+            "type": "UUID",
+            "logical": "コンテナID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "code",
+            "field": "code",
+            "type": "String",
+            "logical": "コード",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "symbol",
+            "field": "symbol",
+            "type": "String",
+            "logical": "リニアシンボル",
+            "common": true,
+            "onScreen": false,
+            "needed": true
+          },
+          {
+            "property": "labels",
+            "field": "transLabelByNames",
+            "type": "TransLabel",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "transLabelId",
+                "field": "transLabelId",
+                "type": "UUID",
+                "logical": "ラベル辞書ID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "value",
+                "field": "transLabelValuesByTransLabelId",
+                "type": "TransLabelValuesConnection",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "nodes",
+                    "field": "nodes",
+                    "type": "TransLabelValue",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "labelValue",
+                        "field": "labelValue",
+                        "type": "String",
+                        "logical": "値",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "file": "packages/model_providers/work_record_model/lib/src/graphql/register_item_page/register_item_page_read.graphql",
+        "prefix": "register_item",
+        "rowType": "MstrItem",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "symbol"
+          ],
+          "missing": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "updateAt"
+          ],
+          "duplicated": []
+        },
+        "tree": [
+          {
+            "property": "mstrItemId",
+            "field": "mstrItemId",
+            "type": "UUID",
+            "logical": "品目ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "code",
+            "field": "code",
+            "type": "String",
+            "logical": "品目コード",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "symbol",
+            "field": "symbol",
+            "type": "String",
+            "logical": "リニアシンボル",
+            "common": true,
+            "onScreen": false,
+            "needed": true
+          },
+          {
+            "property": "labels",
+            "field": "sharedAppellationByNames",
+            "type": "SharedAppellation",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "sharedAppellationsId",
+                "field": "sharedAppellationsId",
+                "type": "UUID",
+                "logical": "呼称セットID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "sharedDictionaryBySharedDictionaryNameId",
+                "field": "sharedDictionaryBySharedDictionaryNameId",
+                "type": "SharedDictionary",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "sharedDictionaryId",
+                    "field": "sharedDictionaryId",
+                    "type": "UUID",
+                    "logical": "共有辞書ID",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "value",
+                    "field": "sharedDictionaryValuesBySharedDictionaryId",
+                    "type": "SharedDictionaryValuesConnection",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "nodes",
+                        "field": "nodes",
+                        "type": "SharedDictionaryValue",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "dictionaryValue",
+                            "field": "dictionaryValue",
+                            "type": "String",
+                            "logical": "値",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "file": "packages/model_providers/work_record_model/lib/src/graphql/register_lot_page/register_lot_page_read.graphql",
+        "prefix": "register_lot",
+        "rowType": "VVisiterIssuable",
+        "common": {
+          "required": [
+            "symbol"
+          ],
+          "present": [
+            "symbol"
+          ],
+          "missing": [],
+          "duplicated": []
+        },
+        "tree": [
+          {
+            "property": "transVisiterId",
+            "field": "transVisiterId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "symbol",
+            "field": "symbol",
+            "type": "String",
+            "logical": "",
+            "common": true,
+            "onScreen": false,
+            "needed": true
+          },
+          {
+            "property": "transContainerId",
+            "field": "transContainerId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "quantity",
+            "field": "quantity",
+            "type": "BigFloat",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "release",
+            "field": "release",
+            "type": "Boolean",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "issuable",
+            "field": "issuable",
+            "type": "Boolean",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "blockReason",
+            "field": "blockReason",
+            "type": "String",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "container",
+            "field": "transContainerByTransContainerId",
+            "type": "TransContainer",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "transContainerId",
+                "field": "transContainerId",
+                "type": "UUID",
+                "logical": "コンテナID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "code",
+                "field": "code",
+                "type": "String",
+                "logical": "コード",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "symbol",
+                "field": "symbol",
+                "type": "String",
+                "logical": "リニアシンボル",
+                "common": true,
+                "onScreen": false,
+                "needed": true
+              },
+              {
+                "property": "labels",
+                "field": "transLabelByNames",
+                "type": "TransLabel",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "transLabelId",
+                    "field": "transLabelId",
+                    "type": "UUID",
+                    "logical": "ラベル辞書ID",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "value",
+                    "field": "transLabelValuesByTransLabelId",
+                    "type": "TransLabelValuesConnection",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "nodes",
+                        "field": "nodes",
+                        "type": "TransLabelValue",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "labelValue",
+                            "field": "labelValue",
+                            "type": "String",
+                            "logical": "値",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "file": "packages/model_providers/work_record_model/lib/src/graphql/register_lot_item_page/register_lot_item_page_read.graphql",
+        "prefix": "register_lot_item",
+        "rowType": "VVisiterItem",
+        "common": {
+          "required": [
+            "symbol"
+          ],
+          "present": [],
+          "missing": [
+            "symbol"
+          ],
+          "duplicated": []
+        },
+        "tree": [
+          {
+            "property": "transVisiterId",
+            "field": "transVisiterId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "mstrItemId",
+            "field": "mstrItemId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          }
+        ]
+      },
+      {
+        "file": "packages/model_providers/work_record_model/lib/src/graphql/register_plan_page/register_plan_page_read.graphql",
+        "prefix": "register_plan",
+        "rowType": "TransOperationsPlan",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "symbol"
+          ],
+          "missing": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "updateAt"
+          ],
+          "duplicated": []
+        },
+        "tree": [
+          {
+            "property": "transOperationsPlanId",
+            "field": "transOperationsPlanId",
+            "type": "UUID",
+            "logical": "生産計画ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "symbol",
+            "field": "symbol",
+            "type": "String",
+            "logical": "リニアシンボル",
+            "common": true,
+            "onScreen": false,
+            "needed": true
+          },
+          {
+            "property": "quantity",
+            "field": "quantity",
+            "type": "BigFloat",
+            "logical": "生産数量",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "deadline",
+            "field": "deadline",
+            "type": "Datetime",
+            "logical": "完了期限",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "stop",
+            "field": "stop",
+            "type": "Boolean",
+            "logical": "停止",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "discontinue",
+            "field": "discontinue",
+            "type": "Boolean",
+            "logical": "打ち切り",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "resource_plan",
+            "field": "transResourcePlanByTransResourcePlanId",
+            "type": "TransResourcePlan",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "transResourcePlanId",
+                "field": "transResourcePlanId",
+                "type": "UUID",
+                "logical": "資材計画ID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "itemId",
+                "field": "itemId",
+                "type": "UUID",
+                "logical": "品目ID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "transOrderDetailId",
+                "field": "transOrderDetailId",
+                "type": "UUID",
+                "logical": "受注明細ID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "order_detail",
+                "field": "transOrderDetailByTransOrderDetailId",
+                "type": "TransOrderDetail",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "transOrderDetailId",
+                    "field": "transOrderDetailId",
+                    "type": "UUID",
+                    "logical": "受注明細ID",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "transOrderId",
+                    "field": "transOrderId",
+                    "type": "UUID",
+                    "logical": "受注ID",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "order",
+                    "field": "transOrderByTransOrderId",
+                    "type": "TransOrder",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "transOrderId",
+                        "field": "transOrderId",
+                        "type": "UUID",
+                        "logical": "受注ID",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "orderNumber",
+                        "field": "orderNumber",
+                        "type": "String",
+                        "logical": "注文番号",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "stakeholderId",
+                        "field": "stakeholderId",
+                        "type": "UUID",
+                        "logical": "顧客ID",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "file": "packages/model_providers/work_record_model/lib/src/graphql/register_record_complaint_page/register_record_complaint_page_read.graphql",
+        "prefix": "register_record_complaint",
+        "rowType": "TransComplaintWork",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [],
+          "missing": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "duplicated": []
+        },
+        "tree": [
+          {
+            "property": "transComplaintWorkId",
+            "field": "transComplaintWorkId",
+            "type": "UUID",
+            "logical": "作業異常ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "transComplaintId",
+            "field": "transComplaintId",
+            "type": "UUID",
+            "logical": "異常ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "transWorkRecordId",
+            "field": "transWorkRecordId",
+            "type": "UUID",
+            "logical": "作業実績ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "quantity",
+            "field": "quantity",
+            "type": "BigFloat",
+            "logical": "異常数量",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          }
+        ]
+      },
+      {
+        "file": "packages/model_providers/work_record_model/lib/src/graphql/register_record_visiter_page/register_record_visiter_page_read.graphql",
+        "prefix": "register_record_visiter",
+        "rowType": "TransWorkRecordVisiter",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [],
+          "missing": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "duplicated": []
+        },
+        "tree": [
+          {
+            "property": "transWorkRecordVisiterId",
+            "field": "transWorkRecordVisiterId",
+            "type": "UUID",
+            "logical": "作業実績ビジターID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "transWorkRecordId",
+            "field": "transWorkRecordId",
+            "type": "UUID",
+            "logical": "作業実績ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "transVisiterId",
+            "field": "transVisiterId",
+            "type": "UUID",
+            "logical": "棚ビジターID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "visiter",
+            "field": "transVisiterByTransVisiterId",
+            "type": "TransVisiter",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "transVisiterId",
+                "field": "transVisiterId",
+                "type": "UUID",
+                "logical": "棚ビジターID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "parentTransVisiterId",
+                "field": "parentTransVisiterId",
+                "type": "UUID",
+                "logical": "出庫分割元",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "transContainerId",
+                "field": "transContainerId",
+                "type": "UUID",
+                "logical": "コンテナID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "quantity",
+                "field": "quantity",
+                "type": "BigFloat",
+                "logical": "数量",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "file": "packages/model_providers/work_record_model/lib/src/graphql/register_staff_page/register_staff_page_read.graphql",
+        "prefix": "register_staff",
+        "rowType": "InfoStaff",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "symbol"
+          ],
+          "missing": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "updateAt"
+          ],
+          "duplicated": []
+        },
+        "tree": [
+          {
+            "property": "infoStaffId",
+            "field": "infoStaffId",
+            "type": "UUID",
+            "logical": "担当者ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "code",
+            "field": "code",
+            "type": "String",
+            "logical": "担当者コード",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "symbol",
+            "field": "symbol",
+            "type": "String",
+            "logical": "リニアシンボル",
+            "common": true,
+            "onScreen": false,
+            "needed": true
+          },
+          {
+            "property": "labels",
+            "field": "sharedAppellationByNames",
+            "type": "SharedAppellation",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "sharedAppellationsId",
+                "field": "sharedAppellationsId",
+                "type": "UUID",
+                "logical": "呼称セットID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "sharedDictionaryBySharedDictionaryNameId",
+                "field": "sharedDictionaryBySharedDictionaryNameId",
+                "type": "SharedDictionary",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "sharedDictionaryId",
+                    "field": "sharedDictionaryId",
+                    "type": "UUID",
+                    "logical": "共有辞書ID",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "value",
+                    "field": "sharedDictionaryValuesBySharedDictionaryId",
+                    "type": "SharedDictionaryValuesConnection",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "nodes",
+                        "field": "nodes",
+                        "type": "SharedDictionaryValue",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "dictionaryValue",
+                            "field": "dictionaryValue",
+                            "type": "String",
+                            "logical": "値",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "file": "packages/model_providers/work_record_model/lib/src/graphql/register_stakeholder_page/register_stakeholder_page_read.graphql",
+        "prefix": "register_stakeholder",
+        "rowType": "MstrStakeholder",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "symbol"
+          ],
+          "missing": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "updateAt"
+          ],
+          "duplicated": []
+        },
+        "tree": [
+          {
+            "property": "mstrStakeholderId",
+            "field": "mstrStakeholderId",
+            "type": "UUID",
+            "logical": "利害関係者ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "code",
+            "field": "code",
+            "type": "String",
+            "logical": "利害関係者コード",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "symbol",
+            "field": "symbol",
+            "type": "String",
+            "logical": "リニアシンボル",
+            "common": true,
+            "onScreen": false,
+            "needed": true
+          },
+          {
+            "property": "labels",
+            "field": "sharedAppellationByNames",
+            "type": "SharedAppellation",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "sharedAppellationsId",
+                "field": "sharedAppellationsId",
+                "type": "UUID",
+                "logical": "呼称セットID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "sharedDictionaryBySharedDictionaryNameId",
+                "field": "sharedDictionaryBySharedDictionaryNameId",
+                "type": "SharedDictionary",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "sharedDictionaryId",
+                    "field": "sharedDictionaryId",
+                    "type": "UUID",
+                    "logical": "共有辞書ID",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "value",
+                    "field": "sharedDictionaryValuesBySharedDictionaryId",
+                    "type": "SharedDictionaryValuesConnection",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "nodes",
+                        "field": "nodes",
+                        "type": "SharedDictionaryValue",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "dictionaryValue",
+                            "field": "dictionaryValue",
+                            "type": "String",
+                            "logical": "値",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       }
     ],
     "common": {
@@ -282,6 +1433,38 @@
   "tests": [
     {
       "name": "プロパティ/symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/register_work_record.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/register_container.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/register_item.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/register_lot.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/register_lot.container.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/register_plan.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/register_staff.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/register_stakeholder.symbol",
       "history": []
     },
     {

@@ -10,6 +10,28 @@
     "queries": [
       {
         "file": "packages/model_providers/purchasing_model/lib/src/graphql/item_supplier_page/item_supplier_page_read.graphql",
+        "rowType": "MstrItemSupplier",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [
+            "historyInfoStaffByUpdateUser"
+          ],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "mstrItemSupplierId",

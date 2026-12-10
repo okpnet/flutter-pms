@@ -10,6 +10,25 @@
     "queries": [
       {
         "file": "packages/model_providers/quality_model/lib/src/graphql/order_detail_risk_page/order_detail_risk_page_read.graphql",
+        "rowType": "TransOrderDetailRisk",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "transOrderDetailRiskId",

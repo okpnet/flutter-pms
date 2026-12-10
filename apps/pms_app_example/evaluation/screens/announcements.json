@@ -10,6 +10,26 @@
     "queries": [
       {
         "file": "packages/model_providers/announcement_model/lib/src/graphql/announcement_page/announcement_page_read.graphql",
+        "rowType": "TransAnnouncement",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [
+            "historyInfoStaffByUpdateUser",
+            "remarks"
+          ],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "transAnnouncementId",

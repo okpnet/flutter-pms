@@ -10,6 +10,17 @@
     "queries": [
       {
         "file": "packages/model_providers/work_record_model/lib/src/graphql/shelf_inventory_status_page/shelf_inventory_status_page_read.graphql",
+        "rowType": "VShelfInventoryStatus",
+        "common": {
+          "required": [
+            "symbol"
+          ],
+          "present": [],
+          "missing": [
+            "symbol"
+          ],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "transVisiterId",

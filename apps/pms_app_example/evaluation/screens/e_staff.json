@@ -10,6 +10,28 @@
     "queries": [
       {
         "file": "packages/model_providers/organization_model/lib/src/graphql/staff_page/staff_page_read.graphql",
+        "rowType": "InfoStaff",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [
+            "revision"
+          ],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "infoStaffId",

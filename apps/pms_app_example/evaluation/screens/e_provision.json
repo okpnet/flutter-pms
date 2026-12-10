@@ -10,6 +10,28 @@
     "queries": [
       {
         "file": "packages/model_providers/organization_model/lib/src/graphql/provision_page/provision_page_read.graphql",
+        "rowType": "InfoProvision",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [
+            "revision"
+          ],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "infoProvisionId",

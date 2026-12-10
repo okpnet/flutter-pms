@@ -10,6 +10,28 @@
     "queries": [
       {
         "file": "packages/model_providers/resource_model/lib/src/graphql/equipment_category_page/equipment_category_page_read.graphql",
+        "rowType": "MstrEquipmentKind",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [
+            "revision"
+          ],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "mstrEquipmentKindId",

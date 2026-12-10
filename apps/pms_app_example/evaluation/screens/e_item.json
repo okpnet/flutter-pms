@@ -10,6 +10,30 @@
     "queries": [
       {
         "file": "packages/model_providers/item_model/lib/src/graphql/item_page/item_page_read.graphql",
+        "rowType": "MstrItem",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [
+            "revision"
+          ],
+          "duplicated": [
+            "sharedUnitBySharedUnitId"
+          ]
+        },
         "tree": [
           {
             "property": "mstrItemId",

@@ -10,6 +10,25 @@
     "queries": [
       {
         "file": "packages/model_providers/quality_model/lib/src/graphql/audit_team_page/audit_team_page_read.graphql",
+        "rowType": "TransAuditTeam",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "transAuditTeamId",

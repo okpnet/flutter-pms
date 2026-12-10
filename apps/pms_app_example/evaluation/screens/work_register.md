@@ -30,6 +30,109 @@
 			- registrable [定義:無 必要:無]
 			- stopped [定義:無 必要:無]
 			- closed [定義:無 必要:無]
+- packages/model_providers/work_record_model/lib/src/graphql/register_work_record_page/register_work_record_page_read.graphql(パスの先頭: register_work_record)
+	- transWorkRecordId / 作業実績ID [定義:無 必要:無]
+	- transWorkPlanId / 生産計画詳細ID [定義:無 必要:無]
+	- nthTime / 回数 [定義:無 必要:無]
+	- startAt / 開始 [定義:無 必要:無]
+	- stopAt / 終了 [定義:無 必要:無]
+	- qty / 作業数量 [定義:無 必要:無]
+	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+	- staffId / 作業担当者ID [定義:無 必要:無]
+- packages/model_providers/work_record_model/lib/src/graphql/register_container_page/register_container_page_read.graphql(パスの先頭: register_container)
+	- transContainerId / コンテナID [定義:無 必要:無]
+	- code / コード [定義:無 必要:無]
+	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+	- labels [定義:無 必要:無]
+		- transLabelId / ラベル辞書ID [定義:無 必要:無]
+		- value [定義:無 必要:無]
+			- nodes [定義:無 必要:無]
+				- labelValue / 値 [定義:無 必要:無]
+- packages/model_providers/work_record_model/lib/src/graphql/register_item_page/register_item_page_read.graphql(パスの先頭: register_item)
+	- mstrItemId / 品目ID [定義:無 必要:無]
+	- code / 品目コード [定義:無 必要:無]
+	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+	- labels [定義:無 必要:無]
+		- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+		- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+			- value [定義:無 必要:無]
+				- nodes [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:無 必要:無]
+- packages/model_providers/work_record_model/lib/src/graphql/register_lot_page/register_lot_page_read.graphql(パスの先頭: register_lot)
+	- transVisiterId [定義:無 必要:無]
+	- symbol [定義:無 必要:有] (共通列)
+	- transContainerId [定義:無 必要:無]
+	- quantity [定義:無 必要:無]
+	- release [定義:無 必要:無]
+	- issuable [定義:無 必要:無]
+	- blockReason [定義:無 必要:無]
+	- container [定義:無 必要:無]
+		- transContainerId / コンテナID [定義:無 必要:無]
+		- code / コード [定義:無 必要:無]
+		- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+		- labels [定義:無 必要:無]
+			- transLabelId / ラベル辞書ID [定義:無 必要:無]
+			- value [定義:無 必要:無]
+				- nodes [定義:無 必要:無]
+					- labelValue / 値 [定義:無 必要:無]
+- packages/model_providers/work_record_model/lib/src/graphql/register_lot_item_page/register_lot_item_page_read.graphql(パスの先頭: register_lot_item)
+	- transVisiterId [定義:無 必要:無]
+	- mstrItemId [定義:無 必要:無]
+- packages/model_providers/work_record_model/lib/src/graphql/register_plan_page/register_plan_page_read.graphql(パスの先頭: register_plan)
+	- transOperationsPlanId / 生産計画ID [定義:無 必要:無]
+	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+	- quantity / 生産数量 [定義:無 必要:無]
+	- deadline / 完了期限 [定義:無 必要:無]
+	- stop / 停止 [定義:無 必要:無]
+	- discontinue / 打ち切り [定義:無 必要:無]
+	- resource_plan [定義:無 必要:無]
+		- transResourcePlanId / 資材計画ID [定義:無 必要:無]
+		- itemId / 品目ID [定義:無 必要:無]
+		- transOrderDetailId / 受注明細ID [定義:無 必要:無]
+		- order_detail [定義:無 必要:無]
+			- transOrderDetailId / 受注明細ID [定義:無 必要:無]
+			- transOrderId / 受注ID [定義:無 必要:無]
+			- order [定義:無 必要:無]
+				- transOrderId / 受注ID [定義:無 必要:無]
+				- orderNumber / 注文番号 [定義:無 必要:無]
+				- stakeholderId / 顧客ID [定義:無 必要:無]
+- packages/model_providers/work_record_model/lib/src/graphql/register_record_complaint_page/register_record_complaint_page_read.graphql(パスの先頭: register_record_complaint)
+	- transComplaintWorkId / 作業異常ID [定義:無 必要:無]
+	- transComplaintId / 異常ID [定義:無 必要:無]
+	- transWorkRecordId / 作業実績ID [定義:無 必要:無]
+	- quantity / 異常数量 [定義:無 必要:無]
+- packages/model_providers/work_record_model/lib/src/graphql/register_record_visiter_page/register_record_visiter_page_read.graphql(パスの先頭: register_record_visiter)
+	- transWorkRecordVisiterId / 作業実績ビジターID [定義:無 必要:無]
+	- transWorkRecordId / 作業実績ID [定義:無 必要:無]
+	- transVisiterId / 棚ビジターID [定義:無 必要:無]
+	- visiter [定義:無 必要:無]
+		- transVisiterId / 棚ビジターID [定義:無 必要:無]
+		- parentTransVisiterId / 出庫分割元 [定義:無 必要:無]
+		- transContainerId / コンテナID [定義:無 必要:無]
+		- quantity / 数量 [定義:無 必要:無]
+- packages/model_providers/work_record_model/lib/src/graphql/register_staff_page/register_staff_page_read.graphql(パスの先頭: register_staff)
+	- infoStaffId / 担当者ID [定義:無 必要:無]
+	- code / 担当者コード [定義:無 必要:無]
+	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+	- labels [定義:無 必要:無]
+		- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+		- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+			- value [定義:無 必要:無]
+				- nodes [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:無 必要:無]
+- packages/model_providers/work_record_model/lib/src/graphql/register_stakeholder_page/register_stakeholder_page_read.graphql(パスの先頭: register_stakeholder)
+	- mstrStakeholderId / 利害関係者ID [定義:無 必要:無]
+	- code / 利害関係者コード [定義:無 必要:無]
+	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+	- labels [定義:無 必要:無]
+		- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+		- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+			- value [定義:無 必要:無]
+				- nodes [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:無 必要:無]
 
 ## 共通列
 - 必要: historyInfoStaffByUpdateUser, remarks, remove, symbol, updateAt
@@ -44,6 +147,14 @@
 
 ## テストの実行(履歴)
 - プロパティ/symbol: 未実施
+- プロパティ/register_work_record.symbol: 未実施
+- プロパティ/register_container.symbol: 未実施
+- プロパティ/register_item.symbol: 未実施
+- プロパティ/register_lot.symbol: 未実施
+- プロパティ/register_lot.container.symbol: 未実施
+- プロパティ/register_plan.symbol: 未実施
+- プロパティ/register_staff.symbol: 未実施
+- プロパティ/register_stakeholder.symbol: 未実施
 - モデル/共通列(モレ・ダブリ): 未実施
 - モデル/画面の項目との一致(モレ・ダブリ): 未実施
 - 機能/テーブル・行・セル: 未実施

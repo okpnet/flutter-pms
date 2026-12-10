@@ -10,6 +10,25 @@
     "queries": [
       {
         "file": "packages/model_providers/resource_model/lib/src/graphql/inspect_sch_page/inspect_sch_page_read.graphql",
+        "rowType": "TransInspectSch",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "transInspectSchId",

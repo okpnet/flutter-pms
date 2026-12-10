@@ -10,6 +10,17 @@
     "queries": [
       {
         "file": "packages/model_providers/cost_model/lib/src/graphql/cost_work_record_page/cost_work_record_page_read.graphql",
+        "rowType": "VWorkRecordCost",
+        "common": {
+          "required": [
+            "symbol"
+          ],
+          "present": [
+            "symbol"
+          ],
+          "missing": [],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "transWorkRecordId",

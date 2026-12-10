@@ -10,6 +10,25 @@
     "queries": [
       {
         "file": "packages/model_providers/work_record_model/lib/src/graphql/purchase_certification_page/purchase_certification_page_read.graphql",
+        "rowType": "TransPurchaseCertification",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "transPurchaseCertificationId",

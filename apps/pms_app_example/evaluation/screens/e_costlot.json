@@ -10,6 +10,17 @@
     "queries": [
       {
         "file": "packages/model_providers/cost_model/lib/src/graphql/cost_visiter_valuation_page/cost_visiter_valuation_page_read.graphql",
+        "rowType": "VVisiterValuation",
+        "common": {
+          "required": [
+            "symbol"
+          ],
+          "present": [
+            "symbol"
+          ],
+          "missing": [],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "transVisiterId",

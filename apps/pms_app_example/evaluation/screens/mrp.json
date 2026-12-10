@@ -10,6 +10,24 @@
     "queries": [
       {
         "file": "packages/model_providers/production_plan_model/lib/src/graphql/mrp_suggestion_page/mrp_suggestion_page_read.graphql",
+        "rowType": "VMrpSuggestion",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "remarks",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [
+            "historyInfoStaffByUpdateUser"
+          ],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "transMrpSuggestionId",
@@ -1333,6 +1351,359 @@
             "needed": false
           }
         ]
+      },
+      {
+        "file": "packages/model_providers/production_plan_model/lib/src/graphql/mrp_run_page/mrp_run_page_read.graphql",
+        "prefix": "mrp_run",
+        "rowType": "VMrpRun",
+        "common": {
+          "required": [
+            "remarks",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "remarks",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [],
+          "duplicated": []
+        },
+        "tree": [
+          {
+            "property": "transMrpRunId",
+            "field": "transMrpRunId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "isCalculated",
+            "field": "isCalculated",
+            "type": "Boolean",
+            "logical": "計算済み(確定・破棄を待っている)",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "isCommitted",
+            "field": "isCommitted",
+            "type": "Boolean",
+            "logical": "確定済み",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "isDiscarded",
+            "field": "isDiscarded",
+            "type": "Boolean",
+            "logical": "破棄",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "isExpired",
+            "field": "isExpired",
+            "type": "Boolean",
+            "logical": "失効(新しい計算があり、確定できない)",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "isOrderRun",
+            "field": "isOrderRun",
+            "type": "Boolean",
+            "logical": "受注 MRP",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "isRerun",
+            "field": "isRerun",
+            "type": "Boolean",
+            "logical": "再 MRP",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "runAt",
+            "field": "runAt",
+            "type": "Datetime",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "committedAt",
+            "field": "committedAt",
+            "type": "Datetime",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "staffHistoryId",
+            "field": "staffHistoryId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "staffId",
+            "field": "staffId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "params",
+            "field": "params",
+            "type": "JSON",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "suggestionCount",
+            "field": "suggestionCount",
+            "type": "Int",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "pendingCount",
+            "field": "pendingCount",
+            "type": "Int",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "lateCount",
+            "field": "lateCount",
+            "type": "Int",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "overloadCount",
+            "field": "overloadCount",
+            "type": "Int",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "symbol",
+            "field": "symbol",
+            "type": "String",
+            "logical": "",
+            "common": true,
+            "onScreen": false,
+            "needed": true
+          },
+          {
+            "property": "remarks",
+            "field": "remarks",
+            "type": "String",
+            "logical": "",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "updateAt",
+            "field": "updateAt",
+            "type": "Datetime",
+            "logical": "",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          }
+        ]
+      },
+      {
+        "file": "packages/model_providers/production_plan_model/lib/src/graphql/mrp_pegging_page/mrp_pegging_page_read.graphql",
+        "prefix": "mrp_pegging",
+        "rowType": "TransMrpPegging",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [
+            "historyInfoStaffByUpdateUser"
+          ],
+          "duplicated": []
+        },
+        "tree": [
+          {
+            "property": "transMrpPeggingId",
+            "field": "transMrpPeggingId",
+            "type": "UUID",
+            "logical": "MRPペギングID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "transMrpRunId",
+            "field": "transMrpRunId",
+            "type": "UUID",
+            "logical": "MRP実行ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "demandTransMrpSuggestionId",
+            "field": "demandTransMrpSuggestionId",
+            "type": "UUID",
+            "logical": "需要のMRP提案ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "supplyKind",
+            "field": "supplyKind",
+            "type": "Int",
+            "logical": "供給区分(1:在庫 2:発注残 3:生産残 4:新規発注 5:新規生産 6:顧客の支給予定)",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "supplyTransMrpSuggestionId",
+            "field": "supplyTransMrpSuggestionId",
+            "type": "UUID",
+            "logical": "供給のMRP提案ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "transPurchaseDetailId",
+            "field": "transPurchaseDetailId",
+            "type": "UUID",
+            "logical": "発注明細ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "transOperationsPlanId",
+            "field": "transOperationsPlanId",
+            "type": "UUID",
+            "logical": "生産計画ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "transSupplyDetailId",
+            "field": "transSupplyDetailId",
+            "type": "UUID",
+            "logical": "支給明細ID(顧客支給)",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "quantity",
+            "field": "quantity",
+            "type": "BigFloat",
+            "logical": "数量",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "needAt",
+            "field": "needAt",
+            "type": "Datetime",
+            "logical": "必要日時",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "availableAt",
+            "field": "availableAt",
+            "type": "Datetime",
+            "logical": "供給日時",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "symbol",
+            "field": "symbol",
+            "type": "String",
+            "logical": "リニアシンボル",
+            "common": true,
+            "onScreen": false,
+            "needed": true
+          },
+          {
+            "property": "remarks",
+            "field": "remarks",
+            "type": "String",
+            "logical": "備考",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "updateAt",
+            "field": "updateAt",
+            "type": "Datetime",
+            "logical": "更新日時",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "remove",
+            "field": "remove",
+            "type": "Boolean",
+            "logical": "削除",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          }
+        ]
       }
     ],
     "common": {
@@ -1406,6 +1777,14 @@
     },
     {
       "name": "プロパティ/symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/mrp_run.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/mrp_pegging.symbol",
       "history": []
     },
     {

@@ -146,6 +146,42 @@
 	- symbol [定義:無 必要:有] (共通列)
 	- remarks [定義:無 必要:無] (共通列)
 	- updateAt [定義:無 必要:無] (共通列)
+- packages/model_providers/production_plan_model/lib/src/graphql/mrp_run_page/mrp_run_page_read.graphql(パスの先頭: mrp_run)
+	- transMrpRunId [定義:無 必要:無]
+	- isCalculated / 計算済み(確定・破棄を待っている) [定義:無 必要:無]
+	- isCommitted / 確定済み [定義:無 必要:無]
+	- isDiscarded / 破棄 [定義:無 必要:無]
+	- isExpired / 失効(新しい計算があり、確定できない) [定義:無 必要:無]
+	- isOrderRun / 受注 MRP [定義:無 必要:無]
+	- isRerun / 再 MRP [定義:無 必要:無]
+	- runAt [定義:無 必要:無]
+	- committedAt [定義:無 必要:無]
+	- staffHistoryId [定義:無 必要:無]
+	- staffId [定義:無 必要:無]
+	- params [定義:無 必要:無]
+	- suggestionCount [定義:無 必要:無]
+	- pendingCount [定義:無 必要:無]
+	- lateCount [定義:無 必要:無]
+	- overloadCount [定義:無 必要:無]
+	- symbol [定義:無 必要:有] (共通列)
+	- remarks [定義:無 必要:無] (共通列)
+	- updateAt [定義:無 必要:無] (共通列)
+- packages/model_providers/production_plan_model/lib/src/graphql/mrp_pegging_page/mrp_pegging_page_read.graphql(パスの先頭: mrp_pegging)
+	- transMrpPeggingId / MRPペギングID [定義:無 必要:無]
+	- transMrpRunId / MRP実行ID [定義:無 必要:無]
+	- demandTransMrpSuggestionId / 需要のMRP提案ID [定義:無 必要:無]
+	- supplyKind / 供給区分(1:在庫 2:発注残 3:生産残 4:新規発注 5:新規生産 6:顧客の支給予定) [定義:無 必要:無]
+	- supplyTransMrpSuggestionId / 供給のMRP提案ID [定義:無 必要:無]
+	- transPurchaseDetailId / 発注明細ID [定義:無 必要:無]
+	- transOperationsPlanId / 生産計画ID [定義:無 必要:無]
+	- transSupplyDetailId / 支給明細ID(顧客支給) [定義:無 必要:無]
+	- quantity / 数量 [定義:無 必要:無]
+	- needAt / 必要日時 [定義:無 必要:無]
+	- availableAt / 供給日時 [定義:無 必要:無]
+	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+	- remarks / 備考 [定義:無 必要:無] (共通列)
+	- updateAt / 更新日時 [定義:無 必要:無] (共通列)
+	- remove / 削除 [定義:無 必要:無] (共通列)
 
 ## 共通列
 - 必要: historyInfoStaffByUpdateUser, remarks, symbol, updateAt
@@ -171,6 +207,8 @@
 - プロパティ/equipment.symbol: 未実施
 - プロパティ/equipment.item.symbol: 未実施
 - プロパティ/symbol: 未実施
+- プロパティ/mrp_run.symbol: 未実施
+- プロパティ/mrp_pegging.symbol: 未実施
 - モデル/共通列(モレ・ダブリ): 未実施
 - モデル/画面の項目との一致(モレ・ダブリ): 未実施
 - 機能/テーブル・行・セル: 未実施

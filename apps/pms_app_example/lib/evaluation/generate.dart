@@ -38,6 +38,20 @@ Map<String, Map<String, Object?>> generateScreenDocs({
           : (full.existsSync() && useFullSchema
                 ? (fullIndex ??= SchemaIndex(full.readAsStringSync()))
                 : schemas.putIfAbsent(s, () => SchemaIndex(File('${repoRoot.path}/$s').readAsStringSync()))),
+      extra: [
+        for (final x in ((e['extra'] as List?) ?? const []).cast<Map<String, dynamic>>())
+          ExtraQuery(
+            file: x['query'] as String,
+            prefix: x['prefix'] as String,
+            queryText: File('${repoRoot.path}/${x['query']}').readAsStringSync(),
+            schema: full.existsSync() && useFullSchema
+                ? (fullIndex ??= SchemaIndex(full.readAsStringSync()))
+                : schemas.putIfAbsent(
+                    x['schema'] as String,
+                    () => SchemaIndex(File('${repoRoot.path}/${x['schema']}').readAsStringSync()),
+                  ),
+          ),
+      ],
       displayed: e['entity'] == null ? <String>{} : displayedOf(e['entity'] as String),
       screenCode: screenCodeOf(codes, e['screen'] as String? ?? ''),
       existing: existing,

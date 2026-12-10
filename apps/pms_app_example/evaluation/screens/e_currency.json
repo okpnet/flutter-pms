@@ -10,6 +10,28 @@
     "queries": [
       {
         "file": "packages/model_providers/system_model/lib/src/graphql/currency_page/currency_page_read.graphql",
+        "rowType": "MstrCurrency",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [
+            "revision"
+          ],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "mstrCurrencyId",

@@ -10,6 +10,28 @@
     "queries": [
       {
         "file": "packages/model_providers/organization_model/lib/src/graphql/staff_icon_page/staff_icon_page_read.graphql",
+        "rowType": "InfoStaffIcon",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [
+            "historyInfoStaffByUpdateUser",
+            "revision"
+          ],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "infoStaffIconId",

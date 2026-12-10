@@ -311,15 +311,15 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
                 children: [
                   Expanded(
                     child: SelectableText(
-                      'モデルクラス: ${model['rowType']}(${((q as Map)['file'] as String).split('/').last})',
+                      'モデルクラス: ${(q as Map)['rowType'] ?? model['rowType']}(${(q['file'] as String).split('/').last})',
                       style: theme.textTheme.labelMedium,
                     ),
                   ),
-                  _CopyButton(text: '${model['rowType']}', tooltip: 'モデルクラス名をコピー(${model['rowType']})'),
+                  _CopyButton(text: '${q['rowType'] ?? model['rowType']}', tooltip: 'モデルクラス名をコピー(${q['rowType'] ?? model['rowType']})'),
                 ],
               ),
             ),
-            for (final n in (q['tree'] as List).cast<Map<String, dynamic>>()) _treeNode(n, '', 0),
+            for (final n in (q['tree'] as List).cast<Map<String, dynamic>>()) _treeNode(n, (q['prefix'] as String?) ?? '', 0),
           ]
         else
           for (final c in (d['classes'] as List)) Text('対応するクラス(モデルなし): $c', style: theme.textTheme.bodySmall),

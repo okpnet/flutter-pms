@@ -10,6 +10,28 @@
     "queries": [
       {
         "file": "packages/model_providers/organization_model/lib/src/graphql/department_category_page/department_category_page_read.graphql",
+        "rowType": "InfoDepartmentKindValue",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [
+            "revision"
+          ],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "infoDepartmentKindValueId",

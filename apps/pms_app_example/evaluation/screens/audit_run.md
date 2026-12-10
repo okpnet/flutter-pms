@@ -42,6 +42,85 @@
 	- remarks / 備考 [定義:無 必要:無] (共通列)
 	- updateAt / 更新日時 [定義:無 必要:無] (共通列)
 	- remove / 削除 [定義:無 必要:無] (共通列)
+- packages/model_providers/quality_model/lib/src/graphql/audit_item_page/audit_item_page_read.graphql(パスの先頭: audit_item)
+	- transAuditDetailCheckItemsId / 監査実施詳細項目ID [定義:無 必要:無]
+	- transAuditDetailsId / 監査実施詳細ID [定義:無 必要:無]
+	- auditStdCheckitemHistoryId / 監査標準項目履歴ID [定義:無 必要:無]
+	- auditStdCheckitemId / 監査標準項目ID [定義:無 必要:無]
+	- formulaValue / 式に対する値(JSON。監査標準項目の式 formula_class に対する実測・判定の値) [定義:無 必要:無]
+	- findingsText [定義:無 必要:無]
+		- transTextId / テキストID [定義:無 必要:無]
+		- value [定義:無 必要:無]
+			- nodes [定義:無 必要:無]
+				- textValue / テキスト [定義:無 必要:無]
+	- standard [定義:無 必要:無]
+		- historyId / 履歴ID [定義:無 必要:無]
+		- mstrAuditStdCheckitemId / 項目ID [定義:無 必要:無]
+		- code / 監査標準項目コード [定義:無 必要:無]
+		- typeClass / 型 [定義:無 必要:無]
+		- formulaClass / 式 [定義:無 必要:無]
+		- argClass / 引数 [定義:無 必要:無]
+		- labels [定義:無 必要:無]
+			- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+			- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+				- value [定義:無 必要:無]
+					- nodes [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:無 必要:無]
+	- complaints [定義:無 必要:無]
+		- totalCount [定義:無 必要:無]
+		- pageInfo [定義:無 必要:無]
+			- hasNextPage [定義:無 必要:無]
+			- endCursor [定義:無 必要:無]
+		- nodes [定義:無 必要:無]
+			- transAuditComplaintId / 監査の異常ID [定義:無 必要:無]
+			- transComplaintId / 異常ID [定義:無 必要:無]
+			- complaint [定義:無 必要:無]
+				- transComplaintId / 異常ID [定義:無 必要:無]
+				- labels [定義:無 必要:無]
+					- transLabelId / ラベル辞書ID [定義:無 必要:無]
+					- value [定義:無 必要:無]
+						- nodes [定義:無 必要:無]
+							- labelValue / 値 [定義:無 必要:無]
+	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+	- remarks / 備考 [定義:無 必要:無] (共通列)
+	- updateAt / 更新日時 [定義:無 必要:無] (共通列)
+	- remove / 削除 [定義:無 必要:無] (共通列)
+- packages/model_providers/quality_model/lib/src/graphql/audit_checkitem_ledger_page/audit_checkitem_ledger_page_read.graphql(パスの先頭: audit_checkitem_ledger)
+	- mstrAuditStdCheckitemId / 項目ID [定義:無 必要:無]
+	- mstrAuditStdId / 監査標準ID [定義:無 必要:無]
+	- code / 監査標準項目コード [定義:無 必要:無]
+	- controlCode / 管理コード [定義:無 必要:無]
+	- labels [定義:無 必要:無]
+		- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+		- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+			- value [定義:無 必要:無]
+				- nodes [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:無 必要:無]
+		- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+			- value [定義:無 必要:無]
+				- nodes [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:無 必要:無]
+		- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
+			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+			- value [定義:無 必要:無]
+				- nodes [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:無 必要:無]
+	- detailTexts [定義:無 必要:無]
+		- sharedTextId / 共有テキストID [定義:無 必要:無]
+		- value [定義:無 必要:無]
+			- nodes [定義:無 必要:無]
+				- charCount / 文字数 [定義:無 必要:無]
+				- leadText / 導入文 [定義:無 必要:無]
+	- typeClass / 型 [定義:無 必要:無]
+	- formulaClass / 式 [定義:無 必要:無]
+	- argClass / 引数 [定義:無 必要:無]
+	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+	- remarks / 備考 [定義:無 必要:無] (共通列)
+	- updateAt / 更新日時 [定義:無 必要:無] (共通列)
+	- remove / 削除 [定義:無 必要:無] (共通列)
 
 ## 共通列
 - 必要: historyInfoStaffByUpdateUser, remarks, remove, symbol, updateAt
@@ -56,6 +135,8 @@
 
 ## テストの実行(履歴)
 - プロパティ/symbol: 未実施
+- プロパティ/audit_item.symbol: 未実施
+- プロパティ/audit_checkitem_ledger.symbol: 未実施
 - モデル/共通列(モレ・ダブリ): 未実施
 - モデル/画面の項目との一致(モレ・ダブリ): 未実施
 - 機能/テーブル・行・セル: 未実施

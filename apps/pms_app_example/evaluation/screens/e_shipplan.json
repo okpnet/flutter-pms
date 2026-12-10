@@ -10,6 +10,25 @@
     "queries": [
       {
         "file": "packages/model_providers/sales_model/lib/src/graphql/shipping_order_page/shipping_order_page_read.graphql",
+        "rowType": "TransShippingOrder",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "transShippingOrderId",

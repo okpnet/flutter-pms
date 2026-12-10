@@ -10,6 +10,28 @@
     "queries": [
       {
         "file": "packages/model_providers/document_approval_model/lib/src/graphql/app_settings_page/app_settings_page_read.graphql",
+        "rowType": "InfoApp",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [
+            "historyInfoStaffByUpdateUser",
+            "remarks"
+          ],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "infoAppId",

@@ -10,6 +10,25 @@
     "queries": [
       {
         "file": "packages/model_providers/work_record_model/lib/src/graphql/container_page/container_page_read.graphql",
+        "rowType": "TransContainer",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "transContainerId",

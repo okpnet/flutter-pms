@@ -10,6 +10,28 @@
     "queries": [
       {
         "file": "packages/model_providers/organization_model/lib/src/graphql/access_path_approval_ledger_page/access_path_approval_ledger_page_read.graphql",
+        "rowType": "InfoAccessPathApproval",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [
+            "historyInfoStaffByUpdateUser",
+            "revision"
+          ],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "infoAccessPathApprovalId",

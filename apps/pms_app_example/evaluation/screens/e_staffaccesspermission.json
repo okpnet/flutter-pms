@@ -10,6 +10,28 @@
     "queries": [
       {
         "file": "packages/model_providers/access_control_model/lib/src/graphql/staff_access_permission_page/staff_access_permission_page_read.graphql",
+        "rowType": "InfoStaffAccessPermission",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [
+            "revision"
+          ],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "infoStaffAccessPermissionId",

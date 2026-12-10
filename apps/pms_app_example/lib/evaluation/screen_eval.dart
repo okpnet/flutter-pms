@@ -105,6 +105,16 @@ void _collectNeeded(List<dynamic> nodes, String parent, Map<String, bool> out) {
   }
 }
 
+/// 1 画面が使う、2 つ目以降のモデルの読み込み([prefix] はパス・テスト項目の先頭に付ける名前)。
+class ExtraQuery {
+  const ExtraQuery({required this.file, required this.prefix, required this.queryText, required this.schema});
+
+  final String file;
+  final String prefix;
+  final String queryText;
+  final SchemaIndex schema;
+}
+
 /// 画面のファイルの内容(JSON の元)を作る。[existing] があれば、「画面に必要」(`needed`)と
 /// テスト項目の履歴を引き継ぐ(ツリーは作り直す)。
 Map<String, Object?> buildScreenDoc({
@@ -114,6 +124,7 @@ Map<String, Object?> buildScreenDoc({
   required Set<String> displayed,
   required String screenCode,
   Map<String, dynamic>? existing,
+  List<ExtraQuery> extra = const [],
 }) {
   final bind = {
     for (final e in ((entry['bind'] as Map?) ?? const {}).entries)
@@ -121,50 +132,66 @@ Map<String, Object?> buildScreenDoc({
   };
   final neededBefore = <String, bool>{};
   for (final q in (existing?['model']?['queries'] as List?) ?? const []) {
-    _collectNeeded((q as Map)['tree'] as List, '', neededBefore);
+    _collectNeeded((q as Map)['tree'] as List, (q['prefix'] as String?) ?? '', neededBefore);
   }
   final boundKeys = <String>{};
   final boundTwice = <String>[];
   Map<String, Object?>? model;
   final propertyPaths = <String>[];
-  if (queryText != null && schema != null) {
-    final r = buildModelTree(query: queryText, schema: schema);
-    final tree = [
-      for (final n in r.tree) _nodeJson(n, '', displayed, bind, neededBefore, boundKeys, boundTwice),
-    ];
-    void walk(List<dynamic> ns, String parent) {
-      for (final n in ns.cast<Map<String, dynamic>>()) {
-        final p = parent.isEmpty ? n['property'] as String : '$parent.${n['property']}';
-        if ((n['children'] as List?) == null && (n['onScreen'] == true || n['needed'] == true)) {
-          propertyPaths.add(p);
+  // 1 画面が複数のモデルの読み込みを使うとき、2 つ目以降は [extra](パスの先頭に [ExtraQuery.prefix] を付ける)
+  final specs = <({String file, String prefix, String queryText, SchemaIndex schema})>[
+    if (queryText != null && schema != null)
+      (file: entry['query'] as String, prefix: '', queryText: queryText, schema: schema),
+    if (queryText != null && schema != null)
+      for (final x in extra) (file: x.file, prefix: x.prefix, queryText: x.queryText, schema: x.schema),
+  ];
+  if (specs.isNotEmpty) {
+    final queries = <Map<String, Object?>>[];
+    String? firstRowType;
+    Map<String, Object?>? firstCommon;
+    for (final spec in specs) {
+      final r = buildModelTree(query: spec.queryText, schema: spec.schema);
+      final tree = [
+        for (final n in r.tree) _nodeJson(n, spec.prefix, displayed, bind, neededBefore, boundKeys, boundTwice),
+      ];
+      void walk(List<dynamic> ns, String parent) {
+        for (final n in ns.cast<Map<String, dynamic>>()) {
+          final p = parent.isEmpty ? n['property'] as String : '$parent.${n['property']}';
+          if ((n['children'] as List?) == null && (n['onScreen'] == true || n['needed'] == true)) {
+            propertyPaths.add(p);
+          }
+          walk((n['children'] as List?) ?? const [], p);
         }
-        walk((n['children'] as List?) ?? const [], p);
       }
-    }
 
-    walk(tree, '');
-    final required = schema.commonFieldsOf(r.rowType)..sort();
-    final top = [for (final n in r.tree) n.field];
-    bool has(String f) => f == updateUserFieldPrefix
-        ? top.any((t) => t.startsWith(updateUserFieldPrefix))
-        : top.contains(f);
-    final dup = <String>{};
-    final seen = <String>{};
-    for (final f in top) {
-      if (!seen.add(f)) dup.add(f);
-    }
-    model = {
-      'rowType': r.rowType,
-      'queries': [
-        {'file': entry['query'], 'tree': tree},
-      ],
-      'common': {
+      walk(tree, spec.prefix);
+      final required = spec.schema.commonFieldsOf(r.rowType)..sort();
+      final top = [for (final n in r.tree) n.field];
+      bool has(String f) => f == updateUserFieldPrefix
+          ? top.any((t) => t.startsWith(updateUserFieldPrefix))
+          : top.contains(f);
+      final dup = <String>{};
+      final seen = <String>{};
+      for (final f in top) {
+        if (!seen.add(f)) dup.add(f);
+      }
+      final common = <String, Object?>{
         'required': required,
         'present': [for (final f in required) if (has(f)) f],
         'missing': [for (final f in required) if (!has(f)) f],
         'duplicated': dup.toList()..sort(),
-      },
-    };
+      };
+      firstRowType ??= r.rowType;
+      firstCommon ??= common;
+      queries.add({
+        'file': spec.file,
+        if (spec.prefix.isNotEmpty) 'prefix': spec.prefix,
+        'rowType': r.rowType,
+        'common': common,
+        'tree': tree,
+      });
+    }
+    model = {'rowType': firstRowType, 'queries': queries, 'common': firstCommon};
   }
   final unbound = [for (final k in displayed.toList()..sort()) if (!boundKeys.contains(k)) k];
   final tests = <Map<String, Object?>>[
@@ -294,7 +321,7 @@ String screenToMarkdown(Map<String, dynamic> d) {
     }
 
     for (final q in model['queries'] as List) {
-      b.writeln('- ${(q as Map)['file']}');
+      b.writeln('- ${(q as Map)['file']}${q['prefix'] == null ? '' : '(パスの先頭: ${q['prefix']})'}');
       walk(q['tree'] as List, 1);
     }
     final c = model['common'] as Map<String, dynamic>;
@@ -393,7 +420,10 @@ class ScreensStore {
     for (final q in (doc['model']?['queries'] as List?) ?? const []) {
       var level = (q as Map)['tree'] as List;
       Map<String, dynamic>? cur;
-      for (final p in nodePath.split('.')) {
+      final prefix = (q['prefix'] as String?) ?? '';
+      if (prefix.isNotEmpty && !nodePath.startsWith('$prefix.')) continue;
+      final inner = prefix.isEmpty ? nodePath : nodePath.substring(prefix.length + 1);
+      for (final p in inner.split('.')) {
         cur = level.cast<Map<String, dynamic>>().where((n) => n['property'] == p).firstOrNull;
         if (cur == null) break;
         level = (cur['children'] as List?) ?? const [];

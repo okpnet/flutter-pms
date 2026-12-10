@@ -10,6 +10,13 @@
     "queries": [
       {
         "file": "packages/model_providers/cost_model/lib/src/graphql/cost_item_valuation_page/cost_item_valuation_page_read.graphql",
+        "rowType": "VItemValuation",
+        "common": {
+          "required": [],
+          "present": [],
+          "missing": [],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "itemId",

@@ -10,6 +10,13 @@
     "queries": [
       {
         "file": "packages/model_providers/access_control_model/lib/src/graphql/staff_effective_access_path_page/staff_effective_access_path_page_read.graphql",
+        "rowType": "VStaffEffectiveAccessPath",
+        "common": {
+          "required": [],
+          "present": [],
+          "missing": [],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "infoStaffId",

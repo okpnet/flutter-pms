@@ -10,6 +10,17 @@
     "queries": [
       {
         "file": "packages/model_providers/plan_change_model/lib/src/graphql/cancel_open_item_page/cancel_open_item_page_read.graphql",
+        "rowType": "VCancelOpenItem",
+        "common": {
+          "required": [
+            "symbol"
+          ],
+          "present": [
+            "symbol"
+          ],
+          "missing": [],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "openItemId",

@@ -10,6 +10,28 @@
     "queries": [
       {
         "file": "packages/model_providers/resource_model/lib/src/graphql/work_calendar_page/work_calendar_page_read.graphql",
+        "rowType": "MstrWorkCalendar",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [
+            "historyInfoStaffByUpdateUser"
+          ],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "mstrWorkCalendarId",

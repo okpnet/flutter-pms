@@ -10,6 +10,28 @@
     "queries": [
       {
         "file": "packages/model_providers/resource_model/lib/src/graphql/equipment_tag_page/equipment_tag_page_read.graphql",
+        "rowType": "MstrEquipmentTag",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [
+            "historyInfoStaffByUpdateUser",
+            "revision"
+          ],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "mstrEquipmentTagId",

@@ -10,6 +10,28 @@
     "queries": [
       {
         "file": "packages/model_providers/resource_model/lib/src/graphql/item_task_cost_page/item_task_cost_page_read.graphql",
+        "rowType": "MstrItemTaskCost",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [
+            "historyInfoStaffByUpdateUser"
+          ],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "mstrItemTaskCostId",

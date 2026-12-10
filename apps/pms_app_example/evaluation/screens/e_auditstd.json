@@ -10,6 +10,28 @@
     "queries": [
       {
         "file": "packages/model_providers/quality_model/lib/src/graphql/audit_std_page/audit_std_page_read.graphql",
+        "rowType": "MstrAuditStd",
+        "common": {
+          "required": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "revision",
+            "symbol",
+            "updateAt"
+          ],
+          "present": [
+            "historyInfoStaffByUpdateUser",
+            "remarks",
+            "remove",
+            "symbol",
+            "updateAt"
+          ],
+          "missing": [
+            "revision"
+          ],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "mstrAuditStdId",

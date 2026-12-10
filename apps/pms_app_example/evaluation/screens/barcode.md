@@ -2,7 +2,207 @@
 
 - 機能: barcode_entry
 - 画面のコード: ET
-- 対応するクラス: barcode_entry: BarcodeEntryPage(Widget。packages/features/barcode_entry/lib/src/page/barcode_entry_page.dart)
+
+## モデルのプロパティ(物理名 / 論理名 / 画面に定義 / 画面に必要)
+- packages/model_providers/barcode_entry_model/lib/src/graphql/scan_work_plan_page/scan_work_plan_page_read.graphql
+	- transWorkPlanId / 生産計画詳細ID [定義:無 必要:無]
+	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+	- sequence / 工程順 [定義:無 必要:無]
+	- registrable [定義:無 必要:無]
+		- transWorkPlanId [定義:無 必要:無]
+		- registrable [定義:無 必要:無]
+		- stopped [定義:無 必要:無]
+		- closed [定義:無 必要:無]
+	- mstrTaskId / 工程ID [定義:無 必要:無]
+	- task [定義:無 必要:無]
+		- mstrTaskId / 工程ID [定義:無 必要:無]
+		- labels [定義:無 必要:無]
+			- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+			- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+				- value [定義:無 必要:無]
+					- nodes [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:無 必要:無]
+	- transOperationsPlanId / 生産計画ID [定義:無 必要:無]
+	- operations_plan [定義:無 必要:無]
+		- transOperationsPlanId / 生産計画ID [定義:無 必要:無]
+		- quantity / 生産数量 [定義:無 必要:無]
+		- transResourcePlanId / 資材計画ID [定義:無 必要:無]
+		- resource_plan [定義:無 必要:無]
+			- transResourcePlanId / 資材計画ID [定義:無 必要:無]
+			- itemId / 品目ID [定義:無 必要:無]
+			- itemHistoryId / 品目履歴ID [定義:無 必要:無]
+- packages/model_providers/barcode_entry_model/lib/src/graphql/scan_container_child_page/scan_container_child_page_read.graphql(パスの先頭: scan_container_child)
+	- transContainerTreeId / コンテナ体系ID [定義:無 必要:無]
+	- transContainerId / 自コンテナID [定義:無 必要:無]
+	- parentTransContainerId / 親コンテナID [定義:無 必要:無]
+- packages/model_providers/barcode_entry_model/lib/src/graphql/scan_container_page/scan_container_page_read.graphql(パスの先頭: scan_container)
+	- transContainerId / コンテナID [定義:無 必要:無]
+	- code / コード [定義:無 必要:無]
+	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+	- mstrLocationId / 場所ID [定義:無 必要:無]
+	- labels [定義:無 必要:無]
+		- transLabelId / ラベル辞書ID [定義:無 必要:無]
+		- value [定義:無 必要:無]
+			- nodes [定義:無 必要:無]
+				- labelValue / 値 [定義:無 必要:無]
+- packages/model_providers/barcode_entry_model/lib/src/graphql/scan_contents_page/scan_contents_page_read.graphql(パスの先頭: scan_contents)
+	- transVisiterId [定義:無 必要:無]
+	- symbol [定義:無 必要:有] (共通列)
+	- transContainerId [定義:無 必要:無]
+	- quantity [定義:無 必要:無]
+	- release [定義:無 必要:無]
+	- issuable [定義:無 必要:無]
+	- openComplaintCount [定義:無 必要:無]
+- packages/model_providers/barcode_entry_model/lib/src/graphql/scan_equipment_page/scan_equipment_page_read.graphql(パスの先頭: scan_equipment)
+	- mstrEquipmentId / 設備ID [定義:無 必要:無]
+	- code / 設備コード [定義:無 必要:無]
+	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+	- mstrItemId / 品目ID [定義:無 必要:無]
+- packages/model_providers/barcode_entry_model/lib/src/graphql/scan_inspection_formula_page/scan_inspection_formula_page_read.graphql(パスの先頭: scan_inspection_formula)
+	- mstrInspectionFormulaId / 点検整備項目ID [定義:無 必要:無]
+	- formulaClass / 式 [定義:無 必要:無]
+	- argClass / 引数 [定義:無 必要:無]
+	- typeClass / 型 [定義:無 必要:無]
+	- formatClass / フォーマット [定義:無 必要:無]
+- packages/model_providers/barcode_entry_model/lib/src/graphql/scan_inspection_page/scan_inspection_page_read.graphql(パスの先頭: scan_inspection)
+	- mstrInspectionId / 点検整備マスタID [定義:無 必要:無]
+	- code / 点検コード [定義:無 必要:無]
+	- labels [定義:無 必要:無]
+		- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+		- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+			- value [定義:無 必要:無]
+				- nodes [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:無 必要:無]
+- packages/model_providers/barcode_entry_model/lib/src/graphql/scan_inspect_record_page/scan_inspect_record_page_read.graphql(パスの先頭: scan_inspect_record)
+	- transInspectRecordId / 点検整備実施ID [定義:無 必要:無]
+	- transInspectSchDetailId / 点検整備予定明細ID [定義:無 必要:無]
+	- result / 結果 [定義:無 必要:無]
+	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+- packages/model_providers/barcode_entry_model/lib/src/graphql/scan_inspect_sch_detail_page/scan_inspect_sch_detail_page_read.graphql(パスの先頭: scan_inspect_sch_detail)
+	- transInspectSchDetailId / 点検整備予定明細ID [定義:無 必要:無]
+	- transInspectSchId / 点検整備予定ID [定義:無 必要:無]
+	- scheduledStartDate / 開始予定日 [定義:無 必要:無]
+	- scheduledEndDate / 終了予定日 [定義:無 必要:無]
+	- inspectionHistoryId / 点検整備マスタ履歴ID [定義:無 必要:無]
+	- inspectionId / 点検整備マスタID [定義:無 必要:無]
+	- inspectionFormulaHistoryId / 点検整備項目履歴ID [定義:無 必要:無]
+	- inspectionFormulaId / 点検整備項目ID [定義:無 必要:無]
+	- inspectionKindHistoryId / 点検整備区分履歴ID [定義:無 必要:無]
+	- inspectionKindId / 点検整備区分ID [定義:無 必要:無]
+	- inspectionOperationTaskHistoryId / 点検整備運用明細履歴ID [定義:無 必要:無]
+	- inspectionOperationTaskId / 点検整備運用明細ID [定義:無 必要:無]
+	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+- packages/model_providers/barcode_entry_model/lib/src/graphql/scan_inspect_sch_page/scan_inspect_sch_page_read.graphql(パスの先頭: scan_inspect_sch)
+	- transInspectSchId / 点検整備予定ID [定義:無 必要:無]
+	- code / 管理コード [定義:無 必要:無]
+	- equipmentHistoryId / 設備履歴ID [定義:無 必要:無]
+	- equipmentId / 設備ID [定義:無 必要:無]
+	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+- packages/model_providers/barcode_entry_model/lib/src/graphql/scan_item_page/scan_item_page_read.graphql(パスの先頭: scan_item)
+	- mstrItemId / 品目ID [定義:無 必要:無]
+	- code / 品目コード [定義:無 必要:無]
+	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+	- labels [定義:無 必要:無]
+		- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+		- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+			- value [定義:無 必要:無]
+				- nodes [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:無 必要:無]
+	- unit [定義:無 必要:無]
+		- sharedUnitId / 単位ID [定義:無 必要:無]
+		- labels [定義:無 必要:無]
+			- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+			- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+				- value [定義:無 必要:無]
+					- nodes [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:無 必要:無]
+			- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+				- value [定義:無 必要:無]
+					- nodes [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:無 必要:無]
+			- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
+				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+				- value [定義:無 必要:無]
+					- nodes [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:無 必要:無]
+- packages/model_providers/barcode_entry_model/lib/src/graphql/scan_location_history_page/scan_location_history_page_read.graphql(パスの先頭: scan_location_history)
+	- historyId / 履歴ID [定義:無 必要:無]
+	- mstrLocationId / 場所ID [定義:無 必要:無]
+	- revision / レビジョン [定義:無 必要:無] (共通列)
+- packages/model_providers/barcode_entry_model/lib/src/graphql/scan_lot_item_page/scan_lot_item_page_read.graphql(パスの先頭: scan_lot_item)
+	- transVisiterId [定義:無 必要:無]
+	- mstrItemId [定義:無 必要:無]
+- packages/model_providers/barcode_entry_model/lib/src/graphql/scan_purchase_detail_page/scan_purchase_detail_page_read.graphql(パスの先頭: scan_purchase_detail)
+	- transPurchaseDetailId / 発注明細ID [定義:無 必要:無]
+	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+	- quantity / 数量 [定義:無 必要:無]
+	- cancelQuantity / キャンセル数量 [定義:無 必要:無]
+	- stop / 停止 [定義:無 必要:無]
+	- itemId / 品目ID [定義:無 必要:無]
+	- itemHistoryId / 品目履歴ID [定義:無 必要:無]
+- packages/model_providers/barcode_entry_model/lib/src/graphql/scan_purchase_rec_page/scan_purchase_rec_page_read.graphql(パスの先頭: scan_purchase_rec)
+	- transPurchaseRecId / 受入実績ID [定義:無 必要:無]
+	- transPurchaseDetailId / 発注明細ID [定義:無 必要:無]
+	- receiveAt / 受入日時 [定義:無 必要:無]
+	- quantity / 数量 [定義:無 必要:無]
+- packages/model_providers/barcode_entry_model/lib/src/graphql/scan_replaced_work_plan_page/scan_replaced_work_plan_page_read.graphql(パスの先頭: scan_replaced_work_plan)
+	- transWorkPlanId / 生産計画詳細ID [定義:無 必要:無]
+	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+	- sequence / 工程順 [定義:無 必要:無]
+	- mstrTaskId / 工程ID [定義:無 必要:無]
+	- task [定義:無 必要:無]
+		- mstrTaskId / 工程ID [定義:無 必要:無]
+		- labels [定義:無 必要:無]
+			- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+			- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+				- value [定義:無 必要:無]
+					- nodes [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:無 必要:無]
+	- transOperationsPlanId / 生産計画ID [定義:無 必要:無]
+	- operations_plan [定義:無 必要:無]
+		- transOperationsPlanId / 生産計画ID [定義:無 必要:無]
+		- remove / 削除 [定義:無 必要:無] (共通列)
+- packages/model_providers/barcode_entry_model/lib/src/graphql/scan_staff_history_page/scan_staff_history_page_read.graphql(パスの先頭: scan_staff_history)
+	- historyId / 履歴ID [定義:無 必要:無]
+	- infoStaffId / 担当者ID [定義:無 必要:無]
+	- code / 担当者コード [定義:無 必要:無]
+	- revision / レビジョン [定義:無 必要:無] (共通列)
+- packages/model_providers/barcode_entry_model/lib/src/graphql/scan_staff_page/scan_staff_page_read.graphql(パスの先頭: scan_staff)
+	- infoStaffId / 担当者ID [定義:無 必要:無]
+	- code / 担当者コード [定義:無 必要:無]
+	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+	- labels [定義:無 必要:無]
+		- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+		- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+			- value [定義:無 必要:無]
+				- nodes [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:無 必要:無]
+- packages/model_providers/barcode_entry_model/lib/src/graphql/scan_visiter_page/scan_visiter_page_read.graphql(パスの先頭: scan_visiter)
+	- transVisiterId / 棚ビジターID [定義:無 必要:無]
+	- transContainerId / コンテナID [定義:無 必要:無]
+	- release / 入出庫許可 [定義:無 必要:無]
+	- quantity / 数量 [定義:無 必要:無]
+	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+- packages/model_providers/barcode_entry_model/lib/src/graphql/scan_work_record_page/scan_work_record_page_read.graphql(パスの先頭: scan_work_record)
+	- transWorkRecordId / 作業実績ID [定義:無 必要:無]
+	- transWorkPlanId / 生産計画詳細ID [定義:無 必要:無]
+	- nthTime / 回数 [定義:無 必要:無]
+	- startAt / 開始 [定義:無 必要:無]
+	- stopAt / 終了 [定義:無 必要:無]
+	- qty / 作業数量 [定義:無 必要:無]
+
+## 共通列
+- 必要: historyInfoStaffByUpdateUser, remarks, remove, symbol, updateAt
+- 含む: symbol
+- モレ: historyInfoStaffByUpdateUser, remarks, remove, updateAt
+- ダブリ: 
 
 ## 画面の項目
 - 表示: 
@@ -10,7 +210,20 @@
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)
-- モデル/対応するクラス: 未実施
+- プロパティ/symbol: 未実施
+- プロパティ/scan_container.symbol: 未実施
+- プロパティ/scan_contents.symbol: 未実施
+- プロパティ/scan_equipment.symbol: 未実施
+- プロパティ/scan_inspect_record.symbol: 未実施
+- プロパティ/scan_inspect_sch_detail.symbol: 未実施
+- プロパティ/scan_inspect_sch.symbol: 未実施
+- プロパティ/scan_item.symbol: 未実施
+- プロパティ/scan_purchase_detail.symbol: 未実施
+- プロパティ/scan_replaced_work_plan.symbol: 未実施
+- プロパティ/scan_staff.symbol: 未実施
+- プロパティ/scan_visiter.symbol: 未実施
+- モデル/共通列(モレ・ダブリ): 未実施
+- モデル/画面の項目との一致(モレ・ダブリ): 未実施
 - 機能/テーブル・行・セル: 未実施
 - 機能/インプット(テキスト・チェックボックス・セレクトなど): 未実施
 - 機能/ダイアログ: 未実施

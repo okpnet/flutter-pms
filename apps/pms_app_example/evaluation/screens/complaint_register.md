@@ -208,6 +208,170 @@
 			- symbol / リニアシンボル [定義:無 必要:有] (共通列)
 			- privatePhone / 緊急電話 [定義:無 必要:無]
 	- remarks / 備考 [定義:無 必要:無] (共通列)
+- packages/model_providers/quality_model/lib/src/graphql/complaint_kind_page/complaint_kind_page_read.graphql(パスの先頭: complaint_kind)
+	- complaintKindId / 異常の種類の行ID(子の表の主キー) [定義:無 必要:無]
+	- transComplaintId / 異常ID [定義:無 必要:無]
+	- symbol / 異常のシンボル [定義:無 必要:有] (共通列)
+	- occurentAt / 発生日時 [定義:無 必要:無]
+	- titles / 題名(ラベルID) [定義:無 必要:無]
+	- details / 内容(文章ID) [定義:無 必要:無]
+	- approvals / 承認実行パターンID [定義:無 必要:無]
+	- reporterStaffId / 報告者の担当者ID [定義:無 必要:無]
+	- remarks / 備考 [定義:無 必要:無] (共通列)
+	- kindSymbol / 種類の行のシンボル [定義:無 必要:無]
+	- kindName / 種類の名称 [定義:無 必要:無]
+	- isExternal / 外部の異常(顧客クレーム・利害関係者の苦情) [定義:無 必要:無]
+	- isClaim / クレーム(顧客クレームだけ。利害関係者の苦情はクレームではない) [定義:無 必要:無]
+	- stakeholderId / 利害関係者ID(利害関係者の苦情・顧客クレームの受注の顧客) [定義:無 必要:無]
+	- transOrderId / 受注ID [定義:無 必要:無]
+	- mstrEquipmentId / 設備ID [定義:無 必要:無]
+	- mstrTaskId / 工程ID [定義:無 必要:無]
+	- transPurchaseRecId / 受入実績ID [定義:無 必要:無]
+	- transVisiterId / 棚ビジターID [定義:無 必要:無]
+- packages/model_providers/quality_model/lib/src/graphql/complaint_target_page/complaint_target_page_read.graphql(パスの先頭: complaint_target)
+	- targetLinkId [定義:無 必要:無]
+	- transComplaintId [定義:無 必要:無]
+	- targetKind [定義:無 必要:無]
+	- transPurchaseRecId [定義:無 必要:無]
+	- transWorkRecordId [定義:無 必要:無]
+	- transSupplyDetailId [定義:無 必要:無]
+	- complaintQuantity [定義:無 必要:無]
+	- visiterCount [定義:無 必要:無]
+	- visiterQuantity [定義:無 必要:無]
+	- linkedCount [定義:無 必要:無]
+	- openCount [定義:無 必要:無]
+	- missingCount [定義:無 必要:無]
+	- missingIssuableCount [定義:無 必要:無]
+	- missingEmptyCount [定義:無 必要:無]
+- packages/model_providers/quality_model/lib/src/graphql/complaint_target_visiter_page/complaint_target_visiter_page_read.graphql(パスの先頭: complaint_target_visiter)
+	- complaintTargetVisiterKey [定義:無 必要:無]
+	- transComplaintId [定義:無 必要:無]
+	- targetKind [定義:無 必要:無]
+	- targetLinkId [定義:無 必要:無]
+	- transPurchaseRecId [定義:無 必要:無]
+	- transWorkRecordId [定義:無 必要:無]
+	- transSupplyDetailId [定義:無 必要:無]
+	- complaintQuantity [定義:無 必要:無]
+	- transVisiterId [定義:無 必要:無]
+	- visiterQuantity [定義:無 必要:無]
+	- release [定義:無 必要:無]
+	- transComplaintVisiterId [定義:無 必要:無]
+	- linked [定義:無 必要:無]
+	- releaseAt [定義:無 必要:無]
+	- visiterStatus [定義:無 必要:無]
+- packages/model_providers/quality_model/lib/src/graphql/complaint_visiter_lookup_page/complaint_visiter_lookup_page_read.graphql(パスの先頭: complaint_visiter_lookup)
+	- transVisiterId / 棚ビジターID [定義:無 必要:無]
+	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+- packages/model_providers/quality_model/lib/src/graphql/complaint_work_record_lookup_page/complaint_work_record_lookup_page_read.graphql(パスの先頭: complaint_work_record_lookup)
+	- transWorkRecordId / 作業実績ID [定義:無 必要:無]
+	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+- packages/model_providers/quality_model/lib/src/graphql/complaint_order_page/complaint_order_page_read.graphql(パスの先頭: complaint_order)
+	- transComplaintOrderId / 注文苦情ID [定義:無 必要:無]
+	- transComplaintId / 異常ID [定義:無 必要:無]
+	- transOrderId / 注文ID [定義:無 必要:無]
+	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+	- remarks / 備考 [定義:無 必要:無] (共通列)
+	- updateAt / 更新日時 [定義:無 必要:無] (共通列)
+	- remove / 削除 [定義:無 必要:無] (共通列)
+	- update_user [定義:無 必要:無] (共通列)
+		- historyId / 履歴ID [定義:無 必要:無]
+		- infoStaffId / 担当者ID [定義:無 必要:無]
+		- infoCompanyId / 会社ID [定義:無 必要:無]
+		- code / 担当者コード [定義:無 必要:無]
+		- name [定義:無 必要:無]
+			- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+			- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+				- value [定義:無 必要:無]
+					- nodes [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:無 必要:無]
+			- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+				- value [定義:無 必要:無]
+					- nodes [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:無 必要:無]
+			- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
+				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+				- value [定義:無 必要:無]
+					- nodes [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:無 必要:無]
+		- sex / 性別 [定義:無 必要:無]
+		- phone / 電話 [定義:無 必要:無]
+		- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+		- privatePhone / 緊急電話 [定義:無 必要:無]
+- packages/model_providers/quality_model/lib/src/graphql/complaint_equipment_page/complaint_equipment_page_read.graphql(パスの先頭: complaint_equipment)
+	- transComplaintEquipmentId / 設備苦情ID [定義:無 必要:無]
+	- transComplaintId / 異常ID [定義:無 必要:無]
+	- equipmentHistoryId / 設備履歴ID [定義:無 必要:無]
+	- equipmentId / 設備ID [定義:無 必要:無]
+	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+	- remarks / 備考 [定義:無 必要:無] (共通列)
+	- updateAt / 更新日時 [定義:無 必要:無] (共通列)
+	- remove / 削除 [定義:無 必要:無] (共通列)
+	- update_user [定義:無 必要:無] (共通列)
+		- historyId / 履歴ID [定義:無 必要:無]
+		- infoStaffId / 担当者ID [定義:無 必要:無]
+		- infoCompanyId / 会社ID [定義:無 必要:無]
+		- code / 担当者コード [定義:無 必要:無]
+		- name [定義:無 必要:無]
+			- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+			- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+				- value [定義:無 必要:無]
+					- nodes [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:無 必要:無]
+			- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+				- value [定義:無 必要:無]
+					- nodes [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:無 必要:無]
+			- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
+				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+				- value [定義:無 必要:無]
+					- nodes [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:無 必要:無]
+		- sex / 性別 [定義:無 必要:無]
+		- phone / 電話 [定義:無 必要:無]
+		- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+		- privatePhone / 緊急電話 [定義:無 必要:無]
+- packages/model_providers/quality_model/lib/src/graphql/complaint_file_page/complaint_file_page_read.graphql(パスの先頭: complaint_file)
+	- transComplaintFileId / 異常報告書ID [定義:無 必要:無]
+	- transComplaintId / 異常ID [定義:無 必要:無]
+	- transFileId / ファイルID [定義:無 必要:無]
+	- file [定義:無 必要:無]
+		- transFileId / ファイルID [定義:無 必要:無]
+		- name / ファイル名 [定義:無 必要:無]
+		- mediaType / メディアタイプ [定義:無 必要:無]
+	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+	- remarks / 備考 [定義:無 必要:無] (共通列)
+	- updateAt / 更新日時 [定義:無 必要:無] (共通列)
+	- remove / 削除 [定義:無 必要:無] (共通列)
+	- update_user [定義:無 必要:無] (共通列)
+		- historyId / 履歴ID [定義:無 必要:無]
+		- infoStaffId / 担当者ID [定義:無 必要:無]
+		- infoCompanyId / 会社ID [定義:無 必要:無]
+		- code / 担当者コード [定義:無 必要:無]
+		- name [定義:無 必要:無]
+			- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+			- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+				- value [定義:無 必要:無]
+					- nodes [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:無 必要:無]
+			- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+				- value [定義:無 必要:無]
+					- nodes [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:無 必要:無]
+			- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
+				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+				- value [定義:無 必要:無]
+					- nodes [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:無 必要:無]
+		- sex / 性別 [定義:無 必要:無]
+		- phone / 電話 [定義:無 必要:無]
+		- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+		- privatePhone / 緊急電話 [定義:無 必要:無]
 
 ## 共通列
 - 必要: remarks, symbol
@@ -226,6 +390,15 @@
 - プロパティ/party.shippingKinds.update_user.symbol: 未実施
 - プロパティ/party.symbol: 未実施
 - プロパティ/party.update_user.symbol: 未実施
+- プロパティ/complaint_kind.symbol: 未実施
+- プロパティ/complaint_visiter_lookup.symbol: 未実施
+- プロパティ/complaint_work_record_lookup.symbol: 未実施
+- プロパティ/complaint_order.symbol: 未実施
+- プロパティ/complaint_order.update_user.symbol: 未実施
+- プロパティ/complaint_equipment.symbol: 未実施
+- プロパティ/complaint_equipment.update_user.symbol: 未実施
+- プロパティ/complaint_file.symbol: 未実施
+- プロパティ/complaint_file.update_user.symbol: 未実施
 - モデル/共通列(モレ・ダブリ): 未実施
 - モデル/画面の項目との一致(モレ・ダブリ): 未実施
 - 機能/テーブル・行・セル: 未実施

@@ -10,6 +10,13 @@
     "queries": [
       {
         "file": "packages/model_providers/item_model/lib/src/graphql/item_on_hand_page/item_on_hand_page_read.graphql",
+        "rowType": "VItemOnHand",
+        "common": {
+          "required": [],
+          "present": [],
+          "missing": [],
+          "duplicated": []
+        },
         "tree": [
           {
             "property": "itemId",

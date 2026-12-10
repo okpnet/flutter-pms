@@ -1799,7 +1799,19 @@
       "feature": "production_plan",
       "screen": "mrp",
       "query": "packages/model_providers/production_plan_model/lib/src/graphql/mrp_suggestion_page/mrp_suggestion_page_read.graphql",
-      "schema": "packages/model_providers/production_plan_model/lib/src/graphql/schema.graphql"
+      "schema": "packages/model_providers/production_plan_model/lib/src/graphql/schema.graphql",
+      "extra": [
+        {
+          "prefix": "mrp_run",
+          "query": "packages/model_providers/production_plan_model/lib/src/graphql/mrp_run_page/mrp_run_page_read.graphql",
+          "schema": "packages/model_providers/production_plan_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "mrp_pegging",
+          "query": "packages/model_providers/production_plan_model/lib/src/graphql/mrp_pegging_page/mrp_pegging_page_read.graphql",
+          "schema": "packages/model_providers/production_plan_model/lib/src/graphql/schema.graphql"
+        }
+      ]
     },
     {
       "id": "work_register",
@@ -1808,7 +1820,59 @@
       "feature": "work_record",
       "screen": "wr",
       "query": "packages/model_providers/work_record_model/lib/src/graphql/register_work_plan_page/register_work_plan_page_read.graphql",
-      "schema": "packages/model_providers/work_record_model/lib/src/graphql/schema.graphql"
+      "schema": "packages/model_providers/work_record_model/lib/src/graphql/schema.graphql",
+      "extra": [
+        {
+          "prefix": "register_work_record",
+          "query": "packages/model_providers/work_record_model/lib/src/graphql/register_work_record_page/register_work_record_page_read.graphql",
+          "schema": "packages/model_providers/work_record_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "register_container",
+          "query": "packages/model_providers/work_record_model/lib/src/graphql/register_container_page/register_container_page_read.graphql",
+          "schema": "packages/model_providers/work_record_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "register_item",
+          "query": "packages/model_providers/work_record_model/lib/src/graphql/register_item_page/register_item_page_read.graphql",
+          "schema": "packages/model_providers/work_record_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "register_lot",
+          "query": "packages/model_providers/work_record_model/lib/src/graphql/register_lot_page/register_lot_page_read.graphql",
+          "schema": "packages/model_providers/work_record_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "register_lot_item",
+          "query": "packages/model_providers/work_record_model/lib/src/graphql/register_lot_item_page/register_lot_item_page_read.graphql",
+          "schema": "packages/model_providers/work_record_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "register_plan",
+          "query": "packages/model_providers/work_record_model/lib/src/graphql/register_plan_page/register_plan_page_read.graphql",
+          "schema": "packages/model_providers/work_record_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "register_record_complaint",
+          "query": "packages/model_providers/work_record_model/lib/src/graphql/register_record_complaint_page/register_record_complaint_page_read.graphql",
+          "schema": "packages/model_providers/work_record_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "register_record_visiter",
+          "query": "packages/model_providers/work_record_model/lib/src/graphql/register_record_visiter_page/register_record_visiter_page_read.graphql",
+          "schema": "packages/model_providers/work_record_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "register_staff",
+          "query": "packages/model_providers/work_record_model/lib/src/graphql/register_staff_page/register_staff_page_read.graphql",
+          "schema": "packages/model_providers/work_record_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "register_stakeholder",
+          "query": "packages/model_providers/work_record_model/lib/src/graphql/register_stakeholder_page/register_stakeholder_page_read.graphql",
+          "schema": "packages/model_providers/work_record_model/lib/src/graphql/schema.graphql"
+        }
+      ]
     },
     {
       "id": "barcode",
@@ -1816,8 +1880,104 @@
       "name": "バーコード",
       "feature": "barcode_entry",
       "screen": "top",
-      "classes": [
-        "barcode_entry: BarcodeEntryPage(Widget。packages/features/barcode_entry/lib/src/page/barcode_entry_page.dart)"
+      "query": "packages/model_providers/barcode_entry_model/lib/src/graphql/scan_work_plan_page/scan_work_plan_page_read.graphql",
+      "schema": "packages/model_providers/barcode_entry_model/lib/src/graphql/schema.graphql",
+      "extra": [
+        {
+          "prefix": "scan_container_child",
+          "query": "packages/model_providers/barcode_entry_model/lib/src/graphql/scan_container_child_page/scan_container_child_page_read.graphql",
+          "schema": "packages/model_providers/barcode_entry_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "scan_container",
+          "query": "packages/model_providers/barcode_entry_model/lib/src/graphql/scan_container_page/scan_container_page_read.graphql",
+          "schema": "packages/model_providers/barcode_entry_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "scan_contents",
+          "query": "packages/model_providers/barcode_entry_model/lib/src/graphql/scan_contents_page/scan_contents_page_read.graphql",
+          "schema": "packages/model_providers/barcode_entry_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "scan_equipment",
+          "query": "packages/model_providers/barcode_entry_model/lib/src/graphql/scan_equipment_page/scan_equipment_page_read.graphql",
+          "schema": "packages/model_providers/barcode_entry_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "scan_inspection_formula",
+          "query": "packages/model_providers/barcode_entry_model/lib/src/graphql/scan_inspection_formula_page/scan_inspection_formula_page_read.graphql",
+          "schema": "packages/model_providers/barcode_entry_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "scan_inspection",
+          "query": "packages/model_providers/barcode_entry_model/lib/src/graphql/scan_inspection_page/scan_inspection_page_read.graphql",
+          "schema": "packages/model_providers/barcode_entry_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "scan_inspect_record",
+          "query": "packages/model_providers/barcode_entry_model/lib/src/graphql/scan_inspect_record_page/scan_inspect_record_page_read.graphql",
+          "schema": "packages/model_providers/barcode_entry_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "scan_inspect_sch_detail",
+          "query": "packages/model_providers/barcode_entry_model/lib/src/graphql/scan_inspect_sch_detail_page/scan_inspect_sch_detail_page_read.graphql",
+          "schema": "packages/model_providers/barcode_entry_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "scan_inspect_sch",
+          "query": "packages/model_providers/barcode_entry_model/lib/src/graphql/scan_inspect_sch_page/scan_inspect_sch_page_read.graphql",
+          "schema": "packages/model_providers/barcode_entry_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "scan_item",
+          "query": "packages/model_providers/barcode_entry_model/lib/src/graphql/scan_item_page/scan_item_page_read.graphql",
+          "schema": "packages/model_providers/barcode_entry_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "scan_location_history",
+          "query": "packages/model_providers/barcode_entry_model/lib/src/graphql/scan_location_history_page/scan_location_history_page_read.graphql",
+          "schema": "packages/model_providers/barcode_entry_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "scan_lot_item",
+          "query": "packages/model_providers/barcode_entry_model/lib/src/graphql/scan_lot_item_page/scan_lot_item_page_read.graphql",
+          "schema": "packages/model_providers/barcode_entry_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "scan_purchase_detail",
+          "query": "packages/model_providers/barcode_entry_model/lib/src/graphql/scan_purchase_detail_page/scan_purchase_detail_page_read.graphql",
+          "schema": "packages/model_providers/barcode_entry_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "scan_purchase_rec",
+          "query": "packages/model_providers/barcode_entry_model/lib/src/graphql/scan_purchase_rec_page/scan_purchase_rec_page_read.graphql",
+          "schema": "packages/model_providers/barcode_entry_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "scan_replaced_work_plan",
+          "query": "packages/model_providers/barcode_entry_model/lib/src/graphql/scan_replaced_work_plan_page/scan_replaced_work_plan_page_read.graphql",
+          "schema": "packages/model_providers/barcode_entry_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "scan_staff_history",
+          "query": "packages/model_providers/barcode_entry_model/lib/src/graphql/scan_staff_history_page/scan_staff_history_page_read.graphql",
+          "schema": "packages/model_providers/barcode_entry_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "scan_staff",
+          "query": "packages/model_providers/barcode_entry_model/lib/src/graphql/scan_staff_page/scan_staff_page_read.graphql",
+          "schema": "packages/model_providers/barcode_entry_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "scan_visiter",
+          "query": "packages/model_providers/barcode_entry_model/lib/src/graphql/scan_visiter_page/scan_visiter_page_read.graphql",
+          "schema": "packages/model_providers/barcode_entry_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "scan_work_record",
+          "query": "packages/model_providers/barcode_entry_model/lib/src/graphql/scan_work_record_page/scan_work_record_page_read.graphql",
+          "schema": "packages/model_providers/barcode_entry_model/lib/src/graphql/schema.graphql"
+        }
       ]
     },
     {
@@ -1836,7 +1996,19 @@
       "feature": "quality",
       "screen": "auditplan",
       "query": "packages/model_providers/quality_model/lib/src/graphql/audit_page/audit_page_read.graphql",
-      "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql"
+      "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql",
+      "extra": [
+        {
+          "prefix": "audit_plan_staff_option",
+          "query": "packages/model_providers/quality_model/lib/src/graphql/audit_plan_staff_option_page/audit_plan_staff_option_page_read.graphql",
+          "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "audit_plan_std_option",
+          "query": "packages/model_providers/quality_model/lib/src/graphql/audit_plan_std_option_page/audit_plan_std_option_page_read.graphql",
+          "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql"
+        }
+      ]
     },
     {
       "id": "complaint_register",
@@ -1845,7 +2017,49 @@
       "feature": "quality",
       "screen": "complaintregister",
       "query": "packages/model_providers/quality_model/lib/src/graphql/complaint_list_page/complaint_list_page_read.graphql",
-      "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql"
+      "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql",
+      "extra": [
+        {
+          "prefix": "complaint_kind",
+          "query": "packages/model_providers/quality_model/lib/src/graphql/complaint_kind_page/complaint_kind_page_read.graphql",
+          "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "complaint_target",
+          "query": "packages/model_providers/quality_model/lib/src/graphql/complaint_target_page/complaint_target_page_read.graphql",
+          "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "complaint_target_visiter",
+          "query": "packages/model_providers/quality_model/lib/src/graphql/complaint_target_visiter_page/complaint_target_visiter_page_read.graphql",
+          "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "complaint_visiter_lookup",
+          "query": "packages/model_providers/quality_model/lib/src/graphql/complaint_visiter_lookup_page/complaint_visiter_lookup_page_read.graphql",
+          "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "complaint_work_record_lookup",
+          "query": "packages/model_providers/quality_model/lib/src/graphql/complaint_work_record_lookup_page/complaint_work_record_lookup_page_read.graphql",
+          "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "complaint_order",
+          "query": "packages/model_providers/quality_model/lib/src/graphql/complaint_order_page/complaint_order_page_read.graphql",
+          "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "complaint_equipment",
+          "query": "packages/model_providers/quality_model/lib/src/graphql/complaint_equipment_page/complaint_equipment_page_read.graphql",
+          "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "complaint_file",
+          "query": "packages/model_providers/quality_model/lib/src/graphql/complaint_file_page/complaint_file_page_read.graphql",
+          "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql"
+        }
+      ]
     },
     {
       "id": "audit_run",
@@ -1854,7 +2068,19 @@
       "feature": "quality",
       "screen": "auditrun",
       "query": "packages/model_providers/quality_model/lib/src/graphql/audit_detail_page/audit_detail_page_read.graphql",
-      "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql"
+      "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql",
+      "extra": [
+        {
+          "prefix": "audit_item",
+          "query": "packages/model_providers/quality_model/lib/src/graphql/audit_item_page/audit_item_page_read.graphql",
+          "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "audit_checkitem_ledger",
+          "query": "packages/model_providers/quality_model/lib/src/graphql/audit_checkitem_ledger_page/audit_checkitem_ledger_page_read.graphql",
+          "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql"
+        }
+      ]
     },
     {
       "id": "manual",
@@ -1863,7 +2089,49 @@
       "feature": "manual",
       "screen": "manual",
       "query": "packages/model_providers/manual_model/lib/src/graphql/manual_document_page/manual_document_page_read.graphql",
-      "schema": "packages/model_providers/manual_model/lib/src/graphql/schema.graphql"
+      "schema": "packages/model_providers/manual_model/lib/src/graphql/schema.graphql",
+      "extra": [
+        {
+          "prefix": "manual_content",
+          "query": "packages/model_providers/manual_model/lib/src/graphql/manual_content_page/manual_content_page_read.graphql",
+          "schema": "packages/model_providers/manual_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "manual_language",
+          "query": "packages/model_providers/manual_model/lib/src/graphql/manual_language_page/manual_language_page_read.graphql",
+          "schema": "packages/model_providers/manual_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "manual_tier",
+          "query": "packages/model_providers/manual_model/lib/src/graphql/manual_tier_page/manual_tier_page_read.graphql",
+          "schema": "packages/model_providers/manual_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "manual_publication",
+          "query": "packages/model_providers/manual_model/lib/src/graphql/manual_publication_page/manual_publication_page_read.graphql",
+          "schema": "packages/model_providers/manual_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "manual_approval_stamp",
+          "query": "packages/model_providers/manual_model/lib/src/graphql/manual_approval_stamp_page/manual_approval_stamp_page_read.graphql",
+          "schema": "packages/model_providers/manual_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "manual_approval_style",
+          "query": "packages/model_providers/manual_model/lib/src/graphql/manual_approval_style_page/manual_approval_style_page_read.graphql",
+          "schema": "packages/model_providers/manual_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "manual_text_history",
+          "query": "packages/model_providers/manual_model/lib/src/graphql/manual_text_history_page/manual_text_history_page_read.graphql",
+          "schema": "packages/model_providers/manual_model/lib/src/graphql/schema.graphql"
+        },
+        {
+          "prefix": "manual_text_value",
+          "query": "packages/model_providers/manual_model/lib/src/graphql/manual_text_value_page/manual_text_value_page_read.graphql",
+          "schema": "packages/model_providers/manual_model/lib/src/graphql/schema.graphql"
+        }
+      ]
     },
     {
       "id": "quality_document_body",
