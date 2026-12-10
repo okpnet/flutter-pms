@@ -38,7 +38,7 @@
 	- remarks / 備考 [定義:有 必要:有] (共通列)
 	- staff_capability_count [定義:無 必要:無]
 		- mstrCapabilityId [定義:無 必要:無]
-	- updateAt / 更新日時 [定義:無 必要:無] (共通列)
+	- updateAt / 更新日時 [定義:無 必要:有] (共通列)
 	- remove / 削除 [定義:無 必要:無] (共通列)
 	- update_user [定義:無 必要:無] (共通列)
 		- historyId / 履歴ID [定義:無 必要:無]
@@ -49,12 +49,12 @@
 			- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
 			- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
 				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
-				- value [定義:無 必要:無]
+				- value [定義:無 必要:有]
 					- nodes [定義:無 必要:無]
 						- dictionaryValue / 値 [定義:無 必要:無]
 			- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
 				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
-				- value [定義:無 必要:無]
+				- value [定義:無 必要:有]
 					- nodes [定義:無 必要:無]
 						- dictionaryValue / 値 [定義:無 必要:無]
 			- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
@@ -90,6 +90,7 @@
 - プロパティ/step: 未実施
 - プロパティ/symbol: 未実施
 - プロパティ/remarks: 未実施
+- プロパティ/updateAt: 未実施
 - プロパティ/update_user.symbol: 未実施
 - モデル/共通列(モレ・ダブリ): 未実施
 - モデル/画面の項目との一致(モレ・ダブリ): 未実施
@@ -100,4 +101,5 @@
 - 動作/クリック・タップ: 未実施
 - 動作/スクロール・スライド: 未実施
 - 動作/フォーカス: 未実施
-- その他: 未実施
+- その他: NC
+	- 2026-12-10T23:48:21.708283 NC [不足・改善] ・update_user.name.sharedDictionaryBySharedDictionaryPronunciationId.valueが不足。これと同じ該当するプロパティを持つモデルは全て表示にふくめるとUX向上 ・max、min、stepの数字型の列は右寄せにすると、これと同じ数字型に該当するプロパティを持つモデルのテーブルの列は全て右寄せすることでUX向上。 ・labelsの右でテーブル列固定する

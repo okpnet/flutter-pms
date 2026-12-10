@@ -467,6 +467,7 @@ class _EntityListPageState extends State<EntityListPage> {
           ? RowSelectionMode.single
           : RowSelectionMode.none,
       dragEnabled: loaded.definition.isTree && widget.onReparent != null,
+      frozenColumnKey: _frozenKey(loaded.definition),
     );
     final events = TableEvents<EntityRecord>(
       onRowActivated: _canEdit ? _open : null,
@@ -716,4 +717,14 @@ class _Loaded {
 
   /// 木の行のタグ(親の id → タグの文字)。
   final Map<String, List<String>> tags;
+}
+
+/// 台帳で左に固定する列のキー(名称・読みの右まで。名称の列が無い実体は固定しない)。
+/// 画面が狭いときは、表が自動で固定を外す。
+String? _frozenKey(EntityDefinition definition) {
+  final keys = [for (final f in definition.fields) if (f.inList) f.key];
+  for (final k in const ['pronunciation', 'name']) {
+    if (keys.contains(k)) return k;
+  }
+  return null;
 }

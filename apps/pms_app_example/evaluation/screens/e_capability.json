@@ -365,7 +365,7 @@
             "logical": "更新日時",
             "common": true,
             "onScreen": false,
-            "needed": false
+            "needed": true
           },
           {
             "property": "remove",
@@ -464,7 +464,7 @@
                         "logical": "",
                         "common": false,
                         "onScreen": false,
-                        "needed": false,
+                        "needed": true,
                         "children": [
                           {
                             "property": "nodes",
@@ -515,7 +515,7 @@
                         "logical": "",
                         "common": false,
                         "onScreen": false,
-                        "needed": false,
+                        "needed": true,
                         "children": [
                           {
                             "property": "nodes",
@@ -719,6 +719,10 @@
       "history": []
     },
     {
+      "name": "プロパティ/updateAt",
+      "history": []
+    },
+    {
       "name": "プロパティ/update_user.symbol",
       "history": []
     },
@@ -760,7 +764,18 @@
     },
     {
       "name": "その他",
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-10T23:48:21.708283",
+          "grade": "NC",
+          "nc": [
+            "不足",
+            "改善"
+          ],
+          "comment": "・update_user.name.sharedDictionaryBySharedDictionaryPronunciationId.valueが不足。これと同じ該当するプロパティを持つモデルは全て表示にふくめるとUX向上\n・max、min、stepの数字型の列は右寄せにすると、これと同じ数字型に該当するプロパティを持つモデルのテーブルの列は全て右寄せすることでUX向上。\n・labelsの右でテーブル列固定する",
+          "location": "/e/capability"
+        }
+      ]
     }
   ]
 }

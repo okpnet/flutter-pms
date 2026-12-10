@@ -46,6 +46,12 @@ String screenCodeOf(String pageCodeListText, String screen) {
   return '';
 }
 
+/// 更新者の名前・読みの値。どの画面にも出す(「画面に必要」の初期値を有にする)。
+final _updaterNameValue = RegExp(
+  r'(^|\.)update_user\.name\.sharedDictionaryBySharedDictionary(Name|Pronunciation)Id\.value$',
+);
+bool _isUpdaterNameValue(String path) => _updaterNameValue.hasMatch(path);
+
 Map<String, Object?> _nodeJson(
   ModelNode n,
   String parentPath,
@@ -92,7 +98,7 @@ Map<String, Object?> _nodeJson(
     'logical': n.logical,
     'common': n.common,
     'onScreen': on,
-    'needed': neededBefore[path] ?? (on || n.property == 'symbol'),
+    'needed': neededBefore[path] ?? (on || n.property == 'symbol' || _isUpdaterNameValue(path)),
     if (children.isNotEmpty) 'children': children,
   };
 }
