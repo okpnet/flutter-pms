@@ -87,14 +87,16 @@ void main() {
           as List;
 
   testWidgets('パネル: 閉じている間はタブだけ。開くと、いまの画面のファイルとプロパティのツリーを出す', (tester) async {
-    final h = await pump(tester);
+    await pump(tester);
     expect(find.text('画面の評価'), findsOneWidget);
     expect(find.textContaining('いまの画面: /auth/login'), findsOneWidget);
     expect(find.textContaining('画面のコード: LG'), findsOneWidget);
     expect(find.textContaining('共通列 モレ:'), findsOneWidget);
-    expect(find.text('ログイン  /auth/login'), findsOneWidget);
-    await tester.tap(find.text('モデルのプロパティ(定義 / 必要)'));
-    await h.settle(2);
+    expect(find.widgetWithText(DropdownButtonFormField<String>, '画面'), findsNothing, reason: '候補が 1 つのときは、画面の選択を出さない');
+    expect(find.byType(DropdownButtonFormField<String>), findsOneWidget, reason: 'テスト項目の選択だけ');
+    // モデルクラスとプロパティのチェック項目付ツリーは、閉じずに出ている
+    expect(find.text('モデルクラスとプロパティのチェック項目付ツリー'), findsOneWidget);
+    expect(find.textContaining('モデルクラス: Thing'), findsOneWidget);
     expect(find.textContaining('title / 名称'), findsOneWidget);
     expect(find.textContaining('symbol  (共通列)'), findsOneWidget);
   });
@@ -132,10 +134,26 @@ void main() {
     expect([nc['grade'], nc['nc'], nc['comment'], nc['location']], ['NC', ['モレ', '相違'], 'ラベルが違う', '/auth/login']);
   });
 
+  testWidgets('パネル: ツリーの行を押すとテスト項目になり、記録した結果(○ C / × NC)が行に出る', (tester) async {
+    final h = await pump(tester);
+    await tester.tap(find.textContaining('title / 名称'));
+    await h.settle(2);
+    await tester.tap(find.text('保存(履歴に追記)'));
+    await h.settle(3);
+    expect(historyOf('プロパティ/title'), hasLength(1));
+    expect(find.text('○'), findsOneWidget);
+    await tester.tap(find.text('NC 問題あり'));
+    await h.settle(2);
+    await tester.tap(find.widgetWithText(FilterChip, '不足'));
+    await tester.enterText(find.widgetWithText(TextField, 'NC コメント(具体的な状態)'), '足りない');
+    await tester.tap(find.text('保存(履歴に追記)'));
+    await h.settle(3);
+    expect(find.text('×'), findsOneWidget, reason: '最新の結果。C の記録は履歴に残る');
+    expect(historyOf('プロパティ/title'), hasLength(2));
+  });
+
   testWidgets('パネル: 「画面に必要」の切り替えが、ファイルに保存される', (tester) async {
     final h = await pump(tester);
-    await tester.tap(find.text('モデルのプロパティ(定義 / 必要)'));
-    await h.settle(2);
     final before = jsonDecode(store.fileOf('auth_login').readAsStringSync())['model']['queries'][0]['tree'] as List;
     expect((before.first as Map)['needed'], true);
     final need = find.byTooltip('画面に必要(押して切り替え)').first;

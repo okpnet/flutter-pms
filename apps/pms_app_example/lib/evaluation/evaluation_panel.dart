@@ -202,14 +202,39 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
     ),
   );
 
+  /// プロパティのテスト項目の、最新の結果(未実施 = ・、C = ○、NC = ×)。
+  String _mark(String path) {
+    final d = _screen;
+    final t = (d?['tests'] as List?)?.cast<Map<String, dynamic>>().where((t) => t['name'] == 'プロパティ/$path').firstOrNull;
+    if (t == null) return ' ';
+    final h = (t['history'] as List);
+    if (h.isEmpty) return '・';
+    return (h.last as Map)['grade'] == gradeC ? '○' : '×';
+  }
+
   Widget _treeNode(Map<String, dynamic> n, String parent, int depth) {
     final path = parent.isEmpty ? n['property'] as String : '$parent.${n['property']}';
     final kids = ((n['children'] as List?) ?? const []).cast<Map<String, dynamic>>();
     final logical = (n['logical'] as String).isEmpty ? '' : ' / ${n['logical']}';
-    final label = Text(
-      '${n['property']}$logical${n['common'] == true ? '  (共通列)' : ''}',
-      style: TextStyle(fontSize: 12, color: n['onScreen'] == true ? null : Colors.grey.shade700),
-      overflow: TextOverflow.ellipsis,
+    final selected = _test == 'プロパティ/$path';
+    final label = InkWell(
+      onTap: () => setState(() => _test = 'プロパティ/$path'),
+      child: Container(
+        color: selected ? Colors.indigo.withValues(alpha: 0.12) : null,
+        padding: const EdgeInsets.symmetric(vertical: 2),
+        child: Row(
+          children: [
+            SizedBox(width: 16, child: Text(_mark(path), style: const TextStyle(fontSize: 12))),
+            Expanded(
+              child: Text(
+                '${n['property']}$logical${n['common'] == true ? '  (共通列)' : ''}',
+                style: TextStyle(fontSize: 12, color: n['onScreen'] == true ? null : Colors.grey.shade700),
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
     final flags = Row(
       mainAxisSize: MainAxisSize.min,
@@ -262,8 +287,6 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('画面のコード: ${d['screenCode']}   パス: ${d['path']}', style: theme.textTheme.bodySmall),
-        if (model == null)
-          for (final c in (d['classes'] as List)) Text('対応するクラス: $c', style: theme.textTheme.bodySmall),
         if (common != null) ...[
           Text('共通列 モレ: ${(common['missing'] as List).join(', ')}', style: theme.textTheme.bodySmall),
           Text('共通列 ダブリ: ${(common['duplicated'] as List).join(', ')}', style: theme.textTheme.bodySmall),
@@ -272,15 +295,25 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
           Text('画面の項目でモデルに無い(モレ): ${(sf['unbound'] as List).join(', ')}', style: theme.textTheme.bodySmall),
         if ((sf['boundTwice'] as List).isNotEmpty)
           Text('画面の項目の重複(ダブリ): ${(sf['boundTwice'] as List).join(', ')}', style: theme.textTheme.bodySmall),
+        const SizedBox(height: 8),
+        Text('モデルクラスとプロパティのチェック項目付ツリー', style: theme.textTheme.titleSmall),
+        Text(
+          '○ = C / × = NC / ・ = 未実施。行を押すとテスト項目になる。右の印: 画面に定義 / 画面に必要(押して切り替え)',
+          style: theme.textTheme.bodySmall,
+        ),
         if (model != null)
-          ExpansionTile(
-            tilePadding: EdgeInsets.zero,
-            title: const Text('モデルのプロパティ(定義 / 必要)'),
-            children: [
-              for (final q in model['queries'] as List)
-                for (final n in ((q as Map)['tree'] as List).cast<Map<String, dynamic>>()) _treeNode(n, '', 0),
-            ],
-          ),
+          for (final q in model['queries'] as List) ...[
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: SelectableText(
+                'モデルクラス: ${model['rowType']}(${((q as Map)['file'] as String).split('/').last})',
+                style: theme.textTheme.labelMedium,
+              ),
+            ),
+            for (final n in (q['tree'] as List).cast<Map<String, dynamic>>()) _treeNode(n, '', 0),
+          ]
+        else
+          for (final c in (d['classes'] as List)) Text('対応するクラス(モデルなし): $c', style: theme.textTheme.bodySmall),
       ],
     );
   }
@@ -345,6 +378,8 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
                     children: [
                       if (_screens.isEmpty)
                         const Text('この画面の評価ファイルがありません。')
+                      else if (_screens.length == 1 && !_showAll)
+                        Text('${_screens.first['name']}', style: theme.textTheme.titleSmall)
                       else
                         DropdownButtonFormField<String>(
                           isExpanded: true,
