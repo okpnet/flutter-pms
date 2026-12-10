@@ -1,0 +1,112 @@
+# 受注明細(台帳・編集)(/e/orderdetail)
+
+- 機能: sales
+- 画面のコード: SR
+
+## モデルのプロパティ(物理名 / 論理名 / 画面に定義 / 画面に必要)
+- packages/model_providers/sales_model/lib/src/graphql/order_detail_page/order_detail_page_read.graphql
+	- transOrderDetailId / 受注明細ID [定義:無 必要:無]
+	- transOrderId / 受注ID [定義:無 必要:無]
+	- itemHistoryId / 品目履歴ID [定義:無 必要:無]
+	- itemId / 品目ID [定義:有 必要:有]
+	- quantity / 数量 [定義:有 必要:有]
+	- unitPrice / 単価 [定義:有 必要:有]
+	- priceAdjustment / 価格調整 [定義:有 必要:有]
+	- fixedPrice / 確定単価 [定義:有 必要:有]
+	- deliveryDate / 個別納期 [定義:有 必要:有]
+	- deadline / 個別完了期限 [定義:有 必要:有]
+	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+	- remarks / 備考 [定義:有 必要:有] (共通列)
+	- cancelQuantity / キャンセル数量 [定義:有 必要:有]
+	- stop / 停止 [定義:有 必要:有]
+	- customerProperty / 製品顧客所有 [定義:有 必要:有]
+	- balance [定義:有 必要:有]
+		- transOrderDetailId [定義:無 必要:無]
+		- remainingQuantity [定義:有 必要:有]
+		- openQuantity [定義:有 必要:有]
+		- cancelClosed [定義:有 必要:有]
+		- shippedQuantity [定義:無 必要:無]
+		- returnedQuantity [定義:無 必要:無]
+		- replacementQuantity [定義:無 必要:無]
+		- settlementAmount [定義:有 必要:有]
+	- amount [定義:有 必要:有]
+		- transOrderDetailId [定義:無 必要:無]
+		- currencySymbol / 通貨記号 [定義:無 必要:無]
+		- amountBase / 基準通貨の金額(レートが無ければ NULL) [定義:有 必要:有]
+		- provisional / 仮(その月のレートが無く、別の月のレートで代用している) [定義:有 必要:有]
+	- masterErrorCount / 品目(下位含む)のマスタ不備(エラー)件数 [定義:有 必要:有]
+	- shipping_order_detail_count [定義:無 必要:無]
+		- transOrderDetailId [定義:無 必要:無]
+	- order_detail_risk_count [定義:無 必要:無]
+		- transOrderDetailId [定義:無 必要:無]
+	- updateAt / 更新日時 [定義:無 必要:無] (共通列)
+	- remove / 削除 [定義:無 必要:無] (共通列)
+	- update_user [定義:無 必要:無] (共通列)
+		- historyId / 履歴ID [定義:無 必要:無]
+		- infoStaffId / 担当者ID [定義:無 必要:無]
+		- infoCompanyId / 会社ID [定義:無 必要:無]
+		- code / 担当者コード [定義:無 必要:無]
+		- name [定義:無 必要:無]
+			- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+			- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+				- value [定義:無 必要:無]
+					- nodes [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:無 必要:無]
+			- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+				- value [定義:無 必要:無]
+					- nodes [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:無 必要:無]
+			- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
+				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+				- value [定義:無 必要:無]
+					- nodes [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:無 必要:無]
+		- sex / 性別 [定義:無 必要:無]
+		- phone / 電話 [定義:無 必要:無]
+		- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+		- privatePhone / 緊急電話 [定義:無 必要:無]
+
+## 共通列
+- 必要: historyInfoStaffByUpdateUser, remarks, remove, symbol, updateAt
+- 含む: historyInfoStaffByUpdateUser, remarks, remove, symbol, updateAt
+- モレ: 
+- ダブリ: 
+
+## 画面の項目
+- 表示: amount_base, cancel_closed, cancel_quantity, customer_property, deadline, delivery_date, fixed_price, item_id, master_error_count, open_quantity, price_adjustment, quantity, rate_provisional, remaining_quantity, remarks, settlement_amount, stop, unit_price
+- モデルに無い(モレ): 
+- 重複して結び付く(ダブリ): 
+
+## テストの実行(履歴)
+- プロパティ/itemId: 未実施
+- プロパティ/quantity: 未実施
+- プロパティ/unitPrice: 未実施
+- プロパティ/priceAdjustment: 未実施
+- プロパティ/fixedPrice: 未実施
+- プロパティ/deliveryDate: 未実施
+- プロパティ/deadline: 未実施
+- プロパティ/symbol: 未実施
+- プロパティ/remarks: 未実施
+- プロパティ/cancelQuantity: 未実施
+- プロパティ/stop: 未実施
+- プロパティ/customerProperty: 未実施
+- プロパティ/balance.remainingQuantity: 未実施
+- プロパティ/balance.openQuantity: 未実施
+- プロパティ/balance.cancelClosed: 未実施
+- プロパティ/balance.settlementAmount: 未実施
+- プロパティ/amount.amountBase: 未実施
+- プロパティ/amount.provisional: 未実施
+- プロパティ/masterErrorCount: 未実施
+- プロパティ/update_user.symbol: 未実施
+- モデル/共通列(モレ・ダブリ): 未実施
+- モデル/画面の項目との一致(モレ・ダブリ): 未実施
+- 機能/テーブル・行・セル: 未実施
+- 機能/インプット(テキスト・チェックボックス・セレクトなど): 未実施
+- 機能/ダイアログ: 未実施
+- 機能/ローディング: 未実施
+- 動作/クリック・タップ: 未実施
+- 動作/スクロール・スライド: 未実施
+- 動作/フォーカス: 未実施
+- その他: 未実施

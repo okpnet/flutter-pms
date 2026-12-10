@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "note": "画面の評価の対象。1 画面 = evaluation/screens/<id>.json。生成: flutter test test/evaluation_generate_test.dart --dart-define=EVAL_GEN=true(docs: apps/pms_app_example/CLAUDE.md)",
+  "screens": [
+    {
+      "id": "e_currency",
+      "path": "/e/currency",
+      "name": "通貨(台帳・編集)",
+      "feature": "system",
+      "screen": "currency",
+      "entity": "currency",
+      "query": "packages/model_providers/system_model/lib/src/graphql/currency_page/currency_page_read.graphql",
+      "schema": "packages/model_providers/system_model/lib/src/graphql/schema.graphql",
+      "bind": {
+        "labels": ["name", "pronunciation", "nickname"],
+        "latest.isBase": ["is_base"],
+        "latest.rate": ["latest_rate"],
+        "latest.rateDate": ["latest_rate_date"]
+      }
+    },
+    {
+      "id": "e_orderdetail",
+      "path": "/e/orderdetail",
+      "name": "受注明細(台帳・編集)",
+      "feature": "sales",
+      "screen": "orderdetail",
+      "entity": "orderdetail",
+      "query": "packages/model_providers/sales_model/lib/src/graphql/order_detail_page/order_detail_page_read.graphql",
+      "schema": "packages/model_providers/sales_model/lib/src/graphql/schema.graphql",
+      "bind": {
+        "balance.remainingQuantity": ["remaining_quantity"],
+        "balance.openQuantity": ["open_quantity"],
+        "balance.cancelClosed": ["cancel_closed"],
+        "balance.settlementAmount": ["settlement_amount"],
+        "amount.amountBase": ["amount_base"],
+        "amount.provisional": ["rate_provisional"]
+      }
+    },
+    {
+      "id": "settings",
+      "path": "/settings",
+      "name": "設定",
+      "feature": "app_core",
+      "screen": "settings",
+      "classes": [
+        "app_core: SettingsPage(Widget。packages/features/app_core/lib/src/pages/app_core_pages.dart)",
+        "app_core: UserSettingsModel(モデル。保存の形式。packages/features/app_core/lib/src/settings/user_settings_model.dart)"
+      ]
+    }
+  ]
+}

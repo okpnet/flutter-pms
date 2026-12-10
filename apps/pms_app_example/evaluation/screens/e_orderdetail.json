@@ -1,0 +1,771 @@
+{
+  "version": 1,
+  "id": "e_orderdetail",
+  "path": "/e/orderdetail",
+  "name": "受注明細(台帳・編集)",
+  "feature": "sales",
+  "screenCode": "SR",
+  "model": {
+    "rowType": "TransOrderDetail",
+    "queries": [
+      {
+        "file": "packages/model_providers/sales_model/lib/src/graphql/order_detail_page/order_detail_page_read.graphql",
+        "tree": [
+          {
+            "property": "transOrderDetailId",
+            "field": "transOrderDetailId",
+            "type": "UUID",
+            "logical": "受注明細ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "transOrderId",
+            "field": "transOrderId",
+            "type": "UUID",
+            "logical": "受注ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "itemHistoryId",
+            "field": "itemHistoryId",
+            "type": "UUID",
+            "logical": "品目履歴ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "itemId",
+            "field": "itemId",
+            "type": "UUID",
+            "logical": "品目ID",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "quantity",
+            "field": "quantity",
+            "type": "BigFloat",
+            "logical": "数量",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "unitPrice",
+            "field": "unitPrice",
+            "type": "BigFloat",
+            "logical": "単価",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "priceAdjustment",
+            "field": "priceAdjustment",
+            "type": "BigFloat",
+            "logical": "価格調整",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "fixedPrice",
+            "field": "fixedPrice",
+            "type": "BigFloat",
+            "logical": "確定単価",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "deliveryDate",
+            "field": "deliveryDate",
+            "type": "Datetime",
+            "logical": "個別納期",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "deadline",
+            "field": "deadline",
+            "type": "Datetime",
+            "logical": "個別完了期限",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "symbol",
+            "field": "symbol",
+            "type": "String",
+            "logical": "リニアシンボル",
+            "common": true,
+            "onScreen": false,
+            "needed": true
+          },
+          {
+            "property": "remarks",
+            "field": "remarks",
+            "type": "String",
+            "logical": "備考",
+            "common": true,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "cancelQuantity",
+            "field": "cancelQuantity",
+            "type": "BigFloat",
+            "logical": "キャンセル数量",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "stop",
+            "field": "stop",
+            "type": "Boolean",
+            "logical": "停止",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "customerProperty",
+            "field": "customerProperty",
+            "type": "Boolean",
+            "logical": "製品顧客所有",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "balance",
+            "field": "vOrderDetailBalanceByTransOrderDetailId",
+            "type": "VOrderDetailBalance",
+            "logical": "",
+            "common": false,
+            "onScreen": true,
+            "needed": true,
+            "children": [
+              {
+                "property": "transOrderDetailId",
+                "field": "transOrderDetailId",
+                "type": "UUID",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "remainingQuantity",
+                "field": "remainingQuantity",
+                "type": "BigFloat",
+                "logical": "",
+                "common": false,
+                "onScreen": true,
+                "needed": true
+              },
+              {
+                "property": "openQuantity",
+                "field": "openQuantity",
+                "type": "BigFloat",
+                "logical": "",
+                "common": false,
+                "onScreen": true,
+                "needed": true
+              },
+              {
+                "property": "cancelClosed",
+                "field": "cancelClosed",
+                "type": "Boolean",
+                "logical": "",
+                "common": false,
+                "onScreen": true,
+                "needed": true
+              },
+              {
+                "property": "shippedQuantity",
+                "field": "shippedQuantity",
+                "type": "BigFloat",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "returnedQuantity",
+                "field": "returnedQuantity",
+                "type": "BigFloat",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "replacementQuantity",
+                "field": "replacementQuantity",
+                "type": "BigFloat",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "settlementAmount",
+                "field": "settlementAmount",
+                "type": "BigFloat",
+                "logical": "",
+                "common": false,
+                "onScreen": true,
+                "needed": true
+              }
+            ]
+          },
+          {
+            "property": "amount",
+            "field": "vOrderDetailAmountByTransOrderDetailId",
+            "type": "VOrderDetailAmount",
+            "logical": "",
+            "common": false,
+            "onScreen": true,
+            "needed": true,
+            "children": [
+              {
+                "property": "transOrderDetailId",
+                "field": "transOrderDetailId",
+                "type": "UUID",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "currencySymbol",
+                "field": "currencySymbol",
+                "type": "String",
+                "logical": "通貨記号",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "amountBase",
+                "field": "amountBase",
+                "type": "BigFloat",
+                "logical": "基準通貨の金額(レートが無ければ NULL)",
+                "common": false,
+                "onScreen": true,
+                "needed": true
+              },
+              {
+                "property": "provisional",
+                "field": "provisional",
+                "type": "Boolean",
+                "logical": "仮(その月のレートが無く、別の月のレートで代用している)",
+                "common": false,
+                "onScreen": true,
+                "needed": true
+              }
+            ]
+          },
+          {
+            "property": "masterErrorCount",
+            "field": "masterErrorCount",
+            "type": "Int",
+            "logical": "品目(下位含む)のマスタ不備(エラー)件数",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "shipping_order_detail_count",
+            "field": "vOrderDetailShippingOrderDetailCountByTransOrderDetailId",
+            "type": "VOrderDetailShippingOrderDetailCount",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "transOrderDetailId",
+                "field": "transOrderDetailId",
+                "type": "UUID",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              }
+            ]
+          },
+          {
+            "property": "order_detail_risk_count",
+            "field": "vOrderDetailOrderDetailRiskCountByTransOrderDetailId",
+            "type": "VOrderDetailOrderDetailRiskCount",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "transOrderDetailId",
+                "field": "transOrderDetailId",
+                "type": "UUID",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              }
+            ]
+          },
+          {
+            "property": "updateAt",
+            "field": "updateAt",
+            "type": "Datetime",
+            "logical": "更新日時",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "remove",
+            "field": "remove",
+            "type": "Boolean",
+            "logical": "削除",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "update_user",
+            "field": "historyInfoStaffByUpdateUserHistoryIdAndUpdateUserId",
+            "type": "HistoryInfoStaff",
+            "logical": "",
+            "common": true,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "historyId",
+                "field": "historyId",
+                "type": "UUID",
+                "logical": "履歴ID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "infoStaffId",
+                "field": "infoStaffId",
+                "type": "UUID",
+                "logical": "担当者ID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "infoCompanyId",
+                "field": "infoCompanyId",
+                "type": "UUID",
+                "logical": "会社ID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "code",
+                "field": "code",
+                "type": "String",
+                "logical": "担当者コード",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "name",
+                "field": "sharedAppellationByNames",
+                "type": "SharedAppellation",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "sharedAppellationsId",
+                    "field": "sharedAppellationsId",
+                    "type": "UUID",
+                    "logical": "呼称セットID",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "sharedDictionaryBySharedDictionaryNameId",
+                    "field": "sharedDictionaryBySharedDictionaryNameId",
+                    "type": "SharedDictionary",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "sharedDictionaryId",
+                        "field": "sharedDictionaryId",
+                        "type": "UUID",
+                        "logical": "共有辞書ID",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "value",
+                        "field": "sharedDictionaryValuesBySharedDictionaryId",
+                        "type": "SharedDictionaryValuesConnection",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "nodes",
+                            "field": "nodes",
+                            "type": "SharedDictionaryValue",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "dictionaryValue",
+                                "field": "dictionaryValue",
+                                "type": "String",
+                                "logical": "値",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "property": "sharedDictionaryBySharedDictionaryPronunciationId",
+                    "field": "sharedDictionaryBySharedDictionaryPronunciationId",
+                    "type": "SharedDictionary",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "sharedDictionaryId",
+                        "field": "sharedDictionaryId",
+                        "type": "UUID",
+                        "logical": "共有辞書ID",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "value",
+                        "field": "sharedDictionaryValuesBySharedDictionaryId",
+                        "type": "SharedDictionaryValuesConnection",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "nodes",
+                            "field": "nodes",
+                            "type": "SharedDictionaryValue",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "dictionaryValue",
+                                "field": "dictionaryValue",
+                                "type": "String",
+                                "logical": "値",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "property": "sharedDictionaryBySharedDictionaryNicknameId",
+                    "field": "sharedDictionaryBySharedDictionaryNicknameId",
+                    "type": "SharedDictionary",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "sharedDictionaryId",
+                        "field": "sharedDictionaryId",
+                        "type": "UUID",
+                        "logical": "共有辞書ID",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "value",
+                        "field": "sharedDictionaryValuesBySharedDictionaryId",
+                        "type": "SharedDictionaryValuesConnection",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "nodes",
+                            "field": "nodes",
+                            "type": "SharedDictionaryValue",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "dictionaryValue",
+                                "field": "dictionaryValue",
+                                "type": "String",
+                                "logical": "値",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "sex",
+                "field": "sex",
+                "type": "String",
+                "logical": "性別",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "phone",
+                "field": "phone",
+                "type": "String",
+                "logical": "電話",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "symbol",
+                "field": "symbol",
+                "type": "String",
+                "logical": "リニアシンボル",
+                "common": true,
+                "onScreen": false,
+                "needed": true
+              },
+              {
+                "property": "privatePhone",
+                "field": "privatePhone",
+                "type": "String",
+                "logical": "緊急電話",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "common": {
+      "required": [
+        "historyInfoStaffByUpdateUser",
+        "remarks",
+        "remove",
+        "symbol",
+        "updateAt"
+      ],
+      "present": [
+        "historyInfoStaffByUpdateUser",
+        "remarks",
+        "remove",
+        "symbol",
+        "updateAt"
+      ],
+      "missing": [],
+      "duplicated": []
+    }
+  },
+  "classes": [],
+  "screenFields": {
+    "displayed": [
+      "amount_base",
+      "cancel_closed",
+      "cancel_quantity",
+      "customer_property",
+      "deadline",
+      "delivery_date",
+      "fixed_price",
+      "item_id",
+      "master_error_count",
+      "open_quantity",
+      "price_adjustment",
+      "quantity",
+      "rate_provisional",
+      "remaining_quantity",
+      "remarks",
+      "settlement_amount",
+      "stop",
+      "unit_price"
+    ],
+    "unbound": [],
+    "boundTwice": []
+  },
+  "tests": [
+    {
+      "name": "プロパティ/itemId",
+      "history": []
+    },
+    {
+      "name": "プロパティ/quantity",
+      "history": []
+    },
+    {
+      "name": "プロパティ/unitPrice",
+      "history": []
+    },
+    {
+      "name": "プロパティ/priceAdjustment",
+      "history": []
+    },
+    {
+      "name": "プロパティ/fixedPrice",
+      "history": []
+    },
+    {
+      "name": "プロパティ/deliveryDate",
+      "history": []
+    },
+    {
+      "name": "プロパティ/deadline",
+      "history": []
+    },
+    {
+      "name": "プロパティ/symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/remarks",
+      "history": []
+    },
+    {
+      "name": "プロパティ/cancelQuantity",
+      "history": []
+    },
+    {
+      "name": "プロパティ/stop",
+      "history": []
+    },
+    {
+      "name": "プロパティ/customerProperty",
+      "history": []
+    },
+    {
+      "name": "プロパティ/balance.remainingQuantity",
+      "history": []
+    },
+    {
+      "name": "プロパティ/balance.openQuantity",
+      "history": []
+    },
+    {
+      "name": "プロパティ/balance.cancelClosed",
+      "history": []
+    },
+    {
+      "name": "プロパティ/balance.settlementAmount",
+      "history": []
+    },
+    {
+      "name": "プロパティ/amount.amountBase",
+      "history": []
+    },
+    {
+      "name": "プロパティ/amount.provisional",
+      "history": []
+    },
+    {
+      "name": "プロパティ/masterErrorCount",
+      "history": []
+    },
+    {
+      "name": "プロパティ/update_user.symbol",
+      "history": []
+    },
+    {
+      "name": "モデル/共通列(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "モデル/画面の項目との一致(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "機能/テーブル・行・セル",
+      "history": []
+    },
+    {
+      "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",
+      "history": []
+    },
+    {
+      "name": "機能/ダイアログ",
+      "history": []
+    },
+    {
+      "name": "機能/ローディング",
+      "history": []
+    },
+    {
+      "name": "動作/クリック・タップ",
+      "history": []
+    },
+    {
+      "name": "動作/スクロール・スライド",
+      "history": []
+    },
+    {
+      "name": "動作/フォーカス",
+      "history": []
+    },
+    {
+      "name": "その他",
+      "history": []
+    }
+  ]
+}
