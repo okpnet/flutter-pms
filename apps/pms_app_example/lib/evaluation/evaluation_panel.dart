@@ -223,13 +223,14 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
         color: selected ? Colors.indigo.withValues(alpha: 0.12) : null,
         padding: const EdgeInsets.symmetric(vertical: 2),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(width: 16, child: Text(_mark(path), style: const TextStyle(fontSize: 12))),
             Expanded(
               child: Text(
                 '${n['property']}$logical${n['common'] == true ? '  (共通列)' : ''}',
                 style: TextStyle(fontSize: 12, color: n['onScreen'] == true ? null : Colors.grey.shade700),
-                overflow: TextOverflow.ellipsis,
+                softWrap: true,
               ),
             ),
           ],
