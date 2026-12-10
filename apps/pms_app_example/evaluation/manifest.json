@@ -30,7 +30,8 @@
         "labels.sharedDictionaryBySharedDictionaryNicknameId": [
           "nickname"
         ]
-      }
+      },
+      "updater": true
     },
     {
       "id": "e_orderdetail",
@@ -60,7 +61,8 @@
         "amount.provisional": [
           "rate_provisional"
         ]
-      }
+      },
+      "updater": true
     },
     {
       "id": "settings",
@@ -149,7 +151,8 @@
         "labels.sharedDictionaryBySharedDictionaryNicknameId": [
           "nickname"
         ]
-      }
+      },
+      "updater": true
     },
     {
       "id": "e_staff",
@@ -167,7 +170,8 @@
         "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
           "pronunciation"
         ]
-      }
+      },
+      "updater": true
     },
     {
       "id": "e_stafficon",
@@ -223,7 +227,8 @@
         "labels.sharedDictionaryBySharedDictionaryNicknameId": [
           "nickname"
         ]
-      }
+      },
+      "updater": true
     },
     {
       "id": "e_item",
@@ -247,7 +252,8 @@
         "labels.sharedDictionaryBySharedDictionaryNicknameId": [
           "nickname"
         ]
-      }
+      },
+      "updater": true
     },
     {
       "id": "e_itemsizekind",
@@ -331,7 +337,8 @@
         "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
           "pronunciation"
         ]
-      }
+      },
+      "updater": true
     },
     {
       "id": "e_license",
@@ -352,7 +359,8 @@
         "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
           "pronunciation"
         ]
-      }
+      },
+      "updater": true
     },
     {
       "id": "e_location",
@@ -370,7 +378,8 @@
         "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
           "pronunciation"
         ]
-      }
+      },
+      "updater": true
     },
     {
       "id": "e_equipmentcategory",
@@ -398,7 +407,8 @@
       "screen": "equipment",
       "entity": "equipment",
       "query": "packages/model_providers/resource_model/lib/src/graphql/equipment_page/equipment_page_read.graphql",
-      "schema": "packages/model_providers/resource_model/lib/src/graphql/schema.graphql"
+      "schema": "packages/model_providers/resource_model/lib/src/graphql/schema.graphql",
+      "updater": true
     },
     {
       "id": "e_inspectionkind",
@@ -469,7 +479,8 @@
       "screen": "order",
       "entity": "order",
       "query": "packages/model_providers/sales_model/lib/src/graphql/order_page/order_page_read.graphql",
-      "schema": "packages/model_providers/sales_model/lib/src/graphql/schema.graphql"
+      "schema": "packages/model_providers/sales_model/lib/src/graphql/schema.graphql",
+      "updater": true
     },
     {
       "id": "e_purchase",
@@ -479,7 +490,8 @@
       "screen": "purchase",
       "entity": "purchase",
       "query": "packages/model_providers/purchasing_model/lib/src/graphql/purchase_page/purchase_page_read.graphql",
-      "schema": "packages/model_providers/purchasing_model/lib/src/graphql/schema.graphql"
+      "schema": "packages/model_providers/purchasing_model/lib/src/graphql/schema.graphql",
+      "updater": true
     },
     {
       "id": "e_purchaserec",
@@ -538,7 +550,8 @@
         "labels.sharedDictionaryBySharedDictionaryNicknameId": [
           "nickname"
         ]
-      }
+      },
+      "updater": true
     },
     {
       "id": "e_operation",
@@ -562,7 +575,8 @@
         "labels.sharedDictionaryBySharedDictionaryNicknameId": [
           "nickname"
         ]
-      }
+      },
+      "updater": true
     },
     {
       "id": "e_container",
@@ -577,7 +591,8 @@
         "labels": [
           "name"
         ]
-      }
+      },
+      "updater": true
     },
     {
       "id": "e_certificate",
@@ -592,7 +607,8 @@
         "labels": [
           "title"
         ]
-      }
+      },
+      "updater": true
     },
     {
       "id": "e_lotpick",
@@ -674,7 +690,8 @@
         "labels.sharedDictionaryBySharedDictionaryNicknameId": [
           "nickname"
         ]
-      }
+      },
+      "updater": true
     },
     {
       "id": "e_auditteam",
@@ -717,7 +734,8 @@
         "detailTexts": [
           "detail"
         ]
-      }
+      },
+      "updater": true
     },
     {
       "id": "e_auditmember",
@@ -763,7 +781,8 @@
         "detailTexts": [
           "detail"
         ]
-      }
+      },
+      "updater": true
     },
     {
       "id": "e_prevention",
@@ -823,7 +842,8 @@
         "labels.sharedDictionaryBySharedDictionaryNicknameId": [
           "nickname"
         ]
-      }
+      },
+      "updater": true
     },
     {
       "id": "e_accesspath",
@@ -874,7 +894,8 @@
         "labels.sharedDictionaryBySharedDictionaryNicknameId": [
           "nickname"
         ]
-      }
+      },
+      "updater": true
     },
     {
       "id": "e_deptkind",
@@ -1053,7 +1074,8 @@
         "labels": [
           "name"
         ]
-      }
+      },
+      "updater": true
     },
     {
       "id": "e_scheduledetail",
@@ -1063,7 +1085,8 @@
       "screen": "scheduledetail",
       "entity": "scheduledetail",
       "query": "packages/model_providers/resource_model/lib/src/graphql/inspect_sch_detail_page/inspect_sch_detail_page_read.graphql",
-      "schema": "packages/model_providers/resource_model/lib/src/graphql/schema.graphql"
+      "schema": "packages/model_providers/resource_model/lib/src/graphql/schema.graphql",
+      "updater": true
     },
     {
       "id": "e_inspectionresult",
@@ -1073,7 +1096,8 @@
       "screen": "inspectionresult",
       "entity": "inspectionresult",
       "query": "packages/model_providers/resource_model/lib/src/graphql/inspect_record_page/inspect_record_page_read.graphql",
-      "schema": "packages/model_providers/resource_model/lib/src/graphql/schema.graphql"
+      "schema": "packages/model_providers/resource_model/lib/src/graphql/schema.graphql",
+      "updater": true
     },
     {
       "id": "e_inspectionfile",
@@ -1083,7 +1107,8 @@
       "screen": "inspectionfile",
       "entity": "inspectionfile",
       "query": "packages/model_providers/resource_model/lib/src/graphql/inspect_imp_file_page/inspect_imp_file_page_read.graphql",
-      "schema": "packages/model_providers/resource_model/lib/src/graphql/schema.graphql"
+      "schema": "packages/model_providers/resource_model/lib/src/graphql/schema.graphql",
+      "updater": true
     },
     {
       "id": "e_equiptag",
@@ -1108,7 +1133,8 @@
       "screen": "shipplan",
       "entity": "shipplan",
       "query": "packages/model_providers/sales_model/lib/src/graphql/shipping_order_page/shipping_order_page_read.graphql",
-      "schema": "packages/model_providers/sales_model/lib/src/graphql/schema.graphql"
+      "schema": "packages/model_providers/sales_model/lib/src/graphql/schema.graphql",
+      "updater": true
     },
     {
       "id": "e_shipline",
@@ -1118,7 +1144,8 @@
       "screen": "shipline",
       "entity": "shipline",
       "query": "packages/model_providers/sales_model/lib/src/graphql/shipping_order_detail_page/shipping_order_detail_page_read.graphql",
-      "schema": "packages/model_providers/sales_model/lib/src/graphql/schema.graphql"
+      "schema": "packages/model_providers/sales_model/lib/src/graphql/schema.graphql",
+      "updater": true
     },
     {
       "id": "e_unrec",
@@ -1148,7 +1175,8 @@
       "screen": "purdetail",
       "entity": "purdetail",
       "query": "packages/model_providers/purchasing_model/lib/src/graphql/purchase_detail_page/purchase_detail_page_read.graphql",
-      "schema": "packages/model_providers/purchasing_model/lib/src/graphql/schema.graphql"
+      "schema": "packages/model_providers/purchasing_model/lib/src/graphql/schema.graphql",
+      "updater": true
     },
     {
       "id": "e_purchaseline",
@@ -1512,7 +1540,8 @@
       "screen": "compfile",
       "entity": "compfile",
       "query": "packages/model_providers/quality_model/lib/src/graphql/complaint_file_page/complaint_file_page_read.graphql",
-      "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql"
+      "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql",
+      "updater": true
     },
     {
       "id": "e_odrimp",
@@ -1639,7 +1668,8 @@
         "labels.sharedDictionaryBySharedDictionaryNicknameId": [
           "nickname"
         ]
-      }
+      },
+      "updater": true
     },
     {
       "id": "e_doc",
@@ -1660,7 +1690,8 @@
         "labels.sharedDictionaryBySharedDictionaryNicknameId": [
           "nickname"
         ]
-      }
+      },
+      "updater": true
     },
     {
       "id": "e_doccontent",
@@ -1681,7 +1712,8 @@
         "labels.sharedDictionaryBySharedDictionaryNicknameId": [
           "nickname"
         ]
-      }
+      },
+      "updater": true
     },
     {
       "id": "e_report",
@@ -1702,7 +1734,8 @@
       "screen": "exchangerate",
       "entity": "exchangerate",
       "query": "packages/model_providers/system_model/lib/src/graphql/currency_rate_page/currency_rate_page_read.graphql",
-      "schema": "packages/model_providers/system_model/lib/src/graphql/schema.graphql"
+      "schema": "packages/model_providers/system_model/lib/src/graphql/schema.graphql",
+      "updater": true
     },
     {
       "id": "e_deptaccesspath",
@@ -2008,7 +2041,8 @@
           "query": "packages/model_providers/quality_model/lib/src/graphql/audit_plan_std_option_page/audit_plan_std_option_page_read.graphql",
           "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql"
         }
-      ]
+      ],
+      "updater": true
     },
     {
       "id": "complaint_register",
@@ -2059,7 +2093,8 @@
           "query": "packages/model_providers/quality_model/lib/src/graphql/complaint_file_page/complaint_file_page_read.graphql",
           "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql"
         }
-      ]
+      ],
+      "updater": true
     },
     {
       "id": "audit_run",

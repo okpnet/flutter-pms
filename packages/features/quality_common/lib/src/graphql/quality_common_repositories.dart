@@ -20,12 +20,20 @@ import 'audit_checkitem_repository.dart';
 /// 抽出条件・並び順は無視する(サンプルと同じ)。
 ///
 /// パターン: Adapter(生成された読み込みの結果と、画面の [EntityRecord] を変換する)
-List<IEntityRepository> qualityCommonRepositories(GraphQLClient client, {AuditUserSource? auditUser}) {
+List<IEntityRepository> qualityCommonRepositories(
+  GraphQLClient client, {
+  AuditUserSource? auditUser,
+}) {
   final language = _LanguageCode(client);
   return [
     _RiskRepository(_readOnly('risk'), client, language),
     // 監査標準の項目(書き込みできる。判定の式は条件の JSON)
-    AuditCheckitemRepository(auditCheckitemDefinition, client, () => language.id, auditUser),
+    AuditCheckitemRepository(
+      auditCheckitemDefinition,
+      client,
+      () => language.id,
+      auditUser,
+    ),
   ];
 }
 
@@ -132,6 +140,7 @@ class _RiskRepository extends _ReadOnlyRepository {
       EntityRecord(
         id: n.transRiskId,
         values: {
+          ...entityUpdaterValue(n),
           'title': _ReadOnlyRepository.label(n.labels),
           'detail': _ReadOnlyRepository.lead(n.detailTexts),
           'frequency': _ReadOnlyRepository.number(n.frequency),

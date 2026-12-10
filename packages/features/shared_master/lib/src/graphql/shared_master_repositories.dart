@@ -294,6 +294,7 @@ class _StakeholderRepository implements IEntityRepository {
     return EntityRecord(
       id: n.mstrStakeholderId,
       values: {
+        ...entityUpdaterValue(n),
         'code': _text(n.code),
         'control_code': _text(n.controlCode),
         'name': _dict(labels?.sharedDictionaryBySharedDictionaryNameId),

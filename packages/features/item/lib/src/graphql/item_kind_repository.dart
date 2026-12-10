@@ -62,6 +62,7 @@ class ItemKindRepository implements IEntityRepository {
     return EntityRecord(
       id: n.mstrItemKindId,
       values: {
+        ...entityUpdaterValue(n),
         'code': _text(n.code),
         'name': _dict(l?.sharedDictionaryBySharedDictionaryNameId),
         'pronunciation': _dict(

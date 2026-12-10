@@ -36,7 +36,12 @@ List<IEntityRepository> systemRepositories(
   return [
     _UnitRepository(_unitDefinition, client, language, auditUser),
     _CurrencyRepository(_definition('currency'), client, language, auditUser),
-    _ExchangeRateRepository(_definition('exchangerate'), client, language, auditUser),
+    _ExchangeRateRepository(
+      _definition('exchangerate'),
+      client,
+      language,
+      auditUser,
+    ),
   ];
 }
 
@@ -267,6 +272,7 @@ class _UnitRepository implements IEntityRepository {
     return EntityRecord(
       id: n.sharedUnitId,
       values: {
+        ...entityUpdaterValue(n),
         'name': _dict(labels?.sharedDictionaryBySharedDictionaryNameId),
         'pronunciation': _dict(
           labels?.sharedDictionaryBySharedDictionaryPronunciationId,
@@ -504,6 +510,7 @@ class _CurrencyRepository implements IEntityRepository {
     return EntityRecord(
       id: n.mstrCurrencyId,
       values: {
+        ...entityUpdaterValue(n),
         'code': _text(n.code),
         'name': _dict(labels?.sharedDictionaryBySharedDictionaryNameId),
         'pronunciation': _dict(
@@ -702,6 +709,7 @@ class _ExchangeRateRepository implements IEntityRepository {
   ) => EntityRecord(
     id: n.transExchangeRateId,
     values: {
+      ...entityUpdaterValue(n),
       'mstr_currency_id': _text(n.mstrCurrencyId),
       'rate_date': _text(n.rateDate),
       'rate': _text(n.rate),

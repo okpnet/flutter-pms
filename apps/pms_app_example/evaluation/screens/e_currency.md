@@ -36,23 +36,23 @@
 	- remarks / 備考 [定義:有 必要:有] (共通列)
 	- updateAt / 更新日時 [定義:無 必要:無] (共通列)
 	- remove / 削除 [定義:無 必要:無] (共通列)
-	- update_user [定義:無 必要:無] (共通列)
+	- update_user [定義:有 必要:無] (共通列)
 		- historyId / 履歴ID [定義:無 必要:無]
 		- infoStaffId / 担当者ID [定義:無 必要:無]
 		- infoCompanyId / 会社ID [定義:無 必要:無]
 		- code / 担当者コード [定義:無 必要:無]
-		- name [定義:無 必要:無]
+		- name [定義:有 必要:無]
 			- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
-			- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+			- sharedDictionaryBySharedDictionaryNameId [定義:有 必要:無]
 				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 				- value [定義:無 必要:有]
 					- nodes [定義:無 必要:無]
-						- dictionaryValue / 値 [定義:無 必要:無]
-			- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:有 必要:無]
+			- sharedDictionaryBySharedDictionaryPronunciationId [定義:有 必要:無]
 				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 				- value [定義:無 必要:有]
 					- nodes [定義:無 必要:無]
-						- dictionaryValue / 値 [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:有 必要:無]
 			- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
 				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 				- value [定義:無 必要:無]
@@ -70,7 +70,7 @@
 - ダブリ: 
 
 ## 画面の項目
-- 表示: code, currency_symbol, is_base, latest_rate, latest_rate_date, minor_unit, name, nickname, pronunciation, rate_auto, remarks
+- 表示: code, currency_symbol, is_base, latest_rate, latest_rate_date, minor_unit, name, nickname, pronunciation, rate_auto, remarks, update_user_name, update_user_pronunciation
 - モデルに無い(モレ): 
 - 重複して結び付く(ダブリ): 
 
@@ -87,6 +87,8 @@
 - プロパティ/latest.rateDate: 未実施
 - プロパティ/symbol: 未実施
 - プロパティ/remarks: 未実施
+- プロパティ/update_user.name.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施
+- プロパティ/update_user.name.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue: 未実施
 - プロパティ/update_user.symbol: 未実施
 - モデル/共通列(モレ・ダブリ): 未実施
 - モデル/画面の項目との一致(モレ・ダブリ): 未実施

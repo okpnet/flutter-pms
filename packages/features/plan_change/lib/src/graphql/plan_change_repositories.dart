@@ -110,6 +110,7 @@ class _PlanChangeRepository extends _ReadOnlyRepository {
   ) => EntityRecord(
     id: n.transPlanChangeId,
     values: {
+      ...entityUpdaterValue(n),
       'change_at': _ReadOnlyRepository.date(n.changeAt),
       'symbol': _ReadOnlyRepository.text(n.symbol),
       'is_order_detail': _ReadOnlyRepository.flag(n.isOrderDetail),
@@ -204,6 +205,7 @@ class _CancelOpenRepository extends _ReadOnlyRepository {
   ) => EntityRecord(
     id: n.openItemId,
     values: {
+      ...entityUpdaterValue(n),
       'symbol': _ReadOnlyRepository.text(n.symbol),
       'is_inventory_request': _ReadOnlyRepository.flag(n.isInventoryRequest),
       'is_work_in_process': _ReadOnlyRepository.flag(n.isWorkInProcess),
@@ -285,6 +287,7 @@ class _SettlementKindRepository extends _ReadOnlyRepository {
     return EntityRecord(
       id: n.mstrSettlementKindId,
       values: {
+        ...entityUpdaterValue(n),
         'code': _ReadOnlyRepository.text(n.code),
         'name': name,
         'delivery': _ReadOnlyRepository.flag(n.delivery),

@@ -380,8 +380,8 @@
 - ダブリ: 
 
 ## 画面の項目
-- 表示: 
-- モデルに無い(モレ): 
+- 表示: update_user_name, update_user_pronunciation
+- モデルに無い(モレ): update_user_name, update_user_pronunciation
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)

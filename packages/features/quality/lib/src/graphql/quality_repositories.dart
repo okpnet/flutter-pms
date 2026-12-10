@@ -39,7 +39,12 @@ List<IEntityRepository> qualityRepositories(
     _ComplaintRepository(_readOnly('complaint'), client, language),
     _AuditRepository(_readOnly('audit'), client, language),
     // 監査標準(書き込みできる。項目の登録は別の作業)
-    AuditStdRepository(qualityDefinitions.firstWhere((d) => d.key == 'auditstd'), client, () => language.id, auditUser),
+    AuditStdRepository(
+      qualityDefinitions.firstWhere((d) => d.key == 'auditstd'),
+      client,
+      () => language.id,
+      auditUser,
+    ),
   ];
 }
 
@@ -145,6 +150,7 @@ class _ComplaintRepository extends _ReadOnlyRepository {
     return EntityRecord(
       id: n.transComplaintId,
       values: {
+        ...entityUpdaterValue(n),
         'occurent_at': _ReadOnlyRepository.date(n.occurentAt),
         'title': _ReadOnlyRepository.label(n.labels),
         'detail': _ReadOnlyRepository.lead(n.detailTexts),
@@ -162,8 +168,11 @@ class _ComplaintRepository extends _ReadOnlyRepository {
 
   /// 利害関係者の名称(言語 ja の辞書の値)。2 件以上あるときは、最初の 1 つの名称に件数を添える(例: 北斗機械 (2))。
   static String _party(Query$ComplaintListPageRead$allVComplaints$nodes n) {
-    final nodes = n.party?.labels?.sharedDictionaryBySharedDictionaryNameId?.value.nodes;
-    final name = nodes == null || nodes.isEmpty ? '' : _ReadOnlyRepository.text(nodes.first?.dictionaryValue);
+    final nodes =
+        n.party?.labels?.sharedDictionaryBySharedDictionaryNameId?.value.nodes;
+    final name = nodes == null || nodes.isEmpty
+        ? ''
+        : _ReadOnlyRepository.text(nodes.first?.dictionaryValue);
     final count = n.partyCount ?? 0;
     return count > 1 && name.isNotEmpty ? '$name ($count)' : name;
   }
@@ -221,6 +230,7 @@ class _AuditRepository extends _ReadOnlyRepository {
     return EntityRecord(
       id: n.transAuditId,
       values: {
+        ...entityUpdaterValue(n),
         'audit_std_id': _ReadOnlyRepository.text(n.auditStdId),
         'staff_id': _ReadOnlyRepository.text(n.staffId),
         'scheduled_start_date': _ReadOnlyRepository.date(n.scheduledStartDate),
@@ -279,4 +289,3 @@ class _AuditRepository extends _ReadOnlyRepository {
   @override
   Future<List<EntityRecord>> findByParent(String? parentId) async => const [];
 }
-

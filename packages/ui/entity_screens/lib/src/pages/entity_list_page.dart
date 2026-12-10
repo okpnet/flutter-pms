@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../catalog.dart';
 import '../definition.dart';
 import '../record.dart';
+import '../updater.dart';
 import 'entity_scope.dart';
 
 /// 実体の台帳(テーブル構造。ツリーの実体はツリー構造)。
@@ -456,6 +457,14 @@ class _EntityListPageState extends State<EntityListPage> {
         languageCode: scope.languageCode,
         provisionalMark: scope.strings.provisionalMark,
       ),
+      // 更新者(取得元が値を入れた行があるときだけ。編集・保存の対象ではない)
+      if (records.any((r) => r.values.containsKey(entityUpdaterKey)))
+        ColumnDefinition<EntityRecord>(
+          key: entityUpdaterKey,
+          label: scope.strings.updaterLabel,
+          readOnly: true,
+          getter: (r) => r.valueOf(entityUpdaterKey),
+        ),
     ];
     final hasActions =
         widget.onAction != null && loaded.definition.rowActions.isNotEmpty;

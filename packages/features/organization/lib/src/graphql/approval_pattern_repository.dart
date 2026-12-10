@@ -19,7 +19,12 @@ import 'package:pms_graphql/pms_graphql.dart' show AuditUser, AuditUserSource;
 ///
 /// パターン: Adapter(生成された読み込みの結果と、画面の [EntityRecord] を変換する)
 class ApprovalPatternRepository implements IEntityRepository {
-  ApprovalPatternRepository(this.definition, this.client, this._language, this.auditUser);
+  ApprovalPatternRepository(
+    this.definition,
+    this.client,
+    this._language,
+    this.auditUser,
+  );
 
   @override
   final EntityDefinition definition;
@@ -27,12 +32,29 @@ class ApprovalPatternRepository implements IEntityRepository {
   final Future<String> Function() _language;
   final AuditUserSource? auditUser;
 
-  Future<AuditUser?> _updater() async => auditUser == null ? null : auditUser!();
+  Future<AuditUser?> _updater() async =>
+      auditUser == null ? null : auditUser!();
 
-  Future<Map<String, dynamic>> _run(DocumentNode document, Map<String, dynamic> variables, {bool mutation = false}) async {
+  Future<Map<String, dynamic>> _run(
+    DocumentNode document,
+    Map<String, dynamic> variables, {
+    bool mutation = false,
+  }) async {
     final result = mutation
-        ? await client.mutate(MutationOptions(document: document, variables: variables, fetchPolicy: FetchPolicy.noCache))
-        : await client.query(QueryOptions(document: document, variables: variables, fetchPolicy: FetchPolicy.noCache));
+        ? await client.mutate(
+            MutationOptions(
+              document: document,
+              variables: variables,
+              fetchPolicy: FetchPolicy.noCache,
+            ),
+          )
+        : await client.query(
+            QueryOptions(
+              document: document,
+              variables: variables,
+              fetchPolicy: FetchPolicy.noCache,
+            ),
+          );
     final e = result.exception;
     if (e != null) _throwMapped(e);
     return result.data ?? const {};
@@ -41,7 +63,9 @@ class ApprovalPatternRepository implements IEntityRepository {
   Never _throwMapped(OperationException e) {
     final message = e.graphqlErrors.map((x) => x.message).join(' ');
     if (message.contains('名称には、いずれかの言語に値が必要')) {
-      throw const EntityValidationException({'name': EntityFieldError.required});
+      throw const EntityValidationException({
+        'name': EntityFieldError.required,
+      });
     }
     throw e;
   }
@@ -61,37 +85,56 @@ class ApprovalPatternRepository implements IEntityRepository {
     return EntityRecord(
       id: '${n['mstrApprovalPatternId']}',
       values: {
-        'name': _dict(l is Map ? l['sharedDictionaryBySharedDictionaryNameId'] : null),
-        'pronunciation': _dict(l is Map ? l['sharedDictionaryBySharedDictionaryPronunciationId'] : null),
+        ...entityUpdaterValue(n),
+        'name': _dict(
+          l is Map ? l['sharedDictionaryBySharedDictionaryNameId'] : null,
+        ),
+        'pronunciation': _dict(
+          l is Map
+              ? l['sharedDictionaryBySharedDictionaryPronunciationId']
+              : null,
+        ),
         'remarks': _text(n['remarks']),
       },
     );
   }
 
-  Future<List<Map<dynamic, dynamic>>> _nodes(int first, int offset, Map<String, dynamic> filter) async {
+  Future<List<Map<dynamic, dynamic>>> _nodes(
+    int first,
+    int offset,
+    Map<String, dynamic> filter,
+  ) async {
     final data = await _run(documentNodeQueryApprovalPatternLedgerPageRead, {
       'first': first,
       'offset': offset,
       'languageCodeId': await _language(),
       if (filter.isNotEmpty) 'filter': filter,
     });
-    final nodes = (data['allMstrApprovalPatterns'] as Map?)?['nodes'] as List? ?? const [];
+    final nodes =
+        (data['allMstrApprovalPatterns'] as Map?)?['nodes'] as List? ??
+        const [];
     return [...nodes.whereType<Map>()];
   }
 
-  Future<String> _saveAppellation(String? existingId, {Object? name, Object? pronunciation, AuditUser? au}) async {
-    final data = await _run(
-      documentNodeMutationApprovalPatternAppellationSavePageCall,
-      {
-        'pAppellationId': existingId,
-        'pName': name == null ? null : jsonEncode(name),
-        'pPronunciation': pronunciation == null ? null : jsonEncode(pronunciation),
-        'pStaffId': au?.staffId,
-        'pStaffHistoryId': au?.staffHistoryId,
-      },
-      mutation: true,
-    );
-    final id = ((data['sharedAppellationSave'] as Map?)?['sharedAppellation'] as Map?)?['sharedAppellationsId'];
+  Future<String> _saveAppellation(
+    String? existingId, {
+    Object? name,
+    Object? pronunciation,
+    AuditUser? au,
+  }) async {
+    final data =
+        await _run(documentNodeMutationApprovalPatternAppellationSavePageCall, {
+          'pAppellationId': existingId,
+          'pName': name == null ? null : jsonEncode(name),
+          'pPronunciation': pronunciation == null
+              ? null
+              : jsonEncode(pronunciation),
+          'pStaffId': au?.staffId,
+          'pStaffHistoryId': au?.staffHistoryId,
+        }, mutation: true);
+    final id =
+        ((data['sharedAppellationSave'] as Map?)?['sharedAppellation']
+            as Map?)?['sharedAppellationsId'];
     if (id == null) throw StateError('呼称を保存できませんでした');
     return '$id';
   }
@@ -99,52 +142,59 @@ class ApprovalPatternRepository implements IEntityRepository {
   @override
   Future<EntityRecord> save(EntityRecord record) async {
     String t(String key) => record.valueOf(key).trim();
-    if (t('name').isEmpty) throw const EntityValidationException({'name': EntityFieldError.required});
+    if (t('name').isEmpty)
+      throw const EntityValidationException({
+        'name': EntityFieldError.required,
+      });
 
     final isNew = record.id.isEmpty;
-    final node = isNew ? null : (await _nodes(1, 0, {'mstrApprovalPatternId': {'equalTo': record.id}})).firstOrNull;
+    final node = isNew
+        ? null
+        : (await _nodes(1, 0, {
+            'mstrApprovalPatternId': {'equalTo': record.id},
+          })).firstOrNull;
     if (!isNew && node == null) throw StateError('承認パターンが見つかりません');
     final before = node == null ? null : _record(node);
-    bool changed(String key) => isNew ? t(key).isNotEmpty : t(key) != (before?.valueOf(key) ?? '');
+    bool changed(String key) =>
+        isNew ? t(key).isNotEmpty : t(key) != (before?.valueOf(key) ?? '');
     final au = await _updater();
     final labels = node?['labels'];
 
     final namesId = await _saveAppellation(
       labels is Map ? labels['sharedAppellationsId'] as String? : null,
       name: isNew || changed('name') ? {'ja': t('name')} : null,
-      pronunciation: changed('pronunciation') ? {'ja': t('pronunciation')} : null,
+      pronunciation: changed('pronunciation')
+          ? {'ja': t('pronunciation')}
+          : null,
       au: au,
     );
 
     final String id;
     if (isNew) {
-      final data = await _run(
-        documentNodeMutationApprovalPatternLedgerPageCreate,
-        {
-          'names': namesId,
-          'remarks': t('remarks').isEmpty ? null : t('remarks'),
-          'updateUserId': ?au?.staffId,
-          'updateUserHistoryId': ?au?.staffHistoryId,
-        },
-        mutation: true,
-      );
-      final created = (data['createMstrApprovalPattern'] as Map?)?['mstrApprovalPattern'] as Map?;
+      final data =
+          await _run(documentNodeMutationApprovalPatternLedgerPageCreate, {
+            'names': namesId,
+            'remarks': t('remarks').isEmpty ? null : t('remarks'),
+            'updateUserId': ?au?.staffId,
+            'updateUserHistoryId': ?au?.staffHistoryId,
+          }, mutation: true);
+      final created =
+          (data['createMstrApprovalPattern'] as Map?)?['mstrApprovalPattern']
+              as Map?;
       if (created == null) throw StateError('承認パターンを登録できませんでした');
       id = '${created['mstrApprovalPatternId']}';
     } else {
       id = record.id;
-      if (changed('remarks') || namesId != (labels is Map ? labels['sharedAppellationsId'] : null)) {
-        await _run(
-          documentNodeMutationApprovalPatternLedgerPageEdit,
-          {
-            'mstrApprovalPatternId': id,
-            'names': namesId,
-            if (changed('remarks')) 'remarks': t('remarks').isEmpty ? null : t('remarks'),
-            'updateUserId': ?au?.staffId,
-            'updateUserHistoryId': ?au?.staffHistoryId,
-          },
-          mutation: true,
-        );
+      if (changed('remarks') ||
+          namesId != (labels is Map ? labels['sharedAppellationsId'] : null)) {
+        await _run(documentNodeMutationApprovalPatternLedgerPageEdit, {
+          'mstrApprovalPatternId': id,
+          'names': namesId,
+          if (changed('remarks'))
+            'remarks': t('remarks').isEmpty ? null : t('remarks'),
+          'updateUserId': ?au?.staffId,
+          'updateUserHistoryId': ?au?.staffHistoryId,
+        }, mutation: true);
       }
     }
     return (await findById(id)) ?? record;
@@ -154,38 +204,49 @@ class ApprovalPatternRepository implements IEntityRepository {
   /// ([EntityInUseException]。削除すると、その対象は承認不要として扱われてしまうため)。ほかの実体からの参照は、呼び出し側([EntityCatalog])が判定する。
   @override
   Future<void> remove(String id) async {
-    if (await _usedAsDefault(id)) throw EntityInUseException(definition.key, id, EntityBlockReason.referenced);
+    if (await _usedAsDefault(id))
+      throw EntityInUseException(
+        definition.key,
+        id,
+        EntityBlockReason.referenced,
+      );
     final au = await _updater();
-    await _run(
-      documentNodeMutationApprovalPatternLedgerPageRemove,
-      {
-        'mstrApprovalPatternId': id,
-        'remove': true,
-        'updateUserId': ?au?.staffId,
-        'updateUserHistoryId': ?au?.staffHistoryId,
-      },
-      mutation: true,
-    );
+    await _run(documentNodeMutationApprovalPatternLedgerPageRemove, {
+      'mstrApprovalPatternId': id,
+      'remove': true,
+      'updateUserId': ?au?.staffId,
+      'updateUserHistoryId': ?au?.staffHistoryId,
+    }, mutation: true);
   }
 
   /// 標準の承認パターン(`info_app` の対象ごとの列)のどれかが [id] か。
   Future<bool> _usedAsDefault(String id) async {
-    final data = await _run(documentNodeQueryApprovalDefaultsPageRead, {'first': 1});
+    final data = await _run(documentNodeQueryApprovalDefaultsPageRead, {
+      'first': 1,
+    });
     final apps = (data['allInfoApps'] as Map?)?['nodes'] as List? ?? const [];
     for (final app in apps.whereType<Map>()) {
-      if (app.entries.any((e) => e.key.toString().endsWith('ApprovalPatternId') && e.value == id)) return true;
+      if (app.entries.any(
+        (e) => e.key.toString().endsWith('ApprovalPatternId') && e.value == id,
+      ))
+        return true;
     }
     return false;
   }
 
   @override
-  Future<List<EntityRecord>> find({required int take, int skip = 0, Expression? predicate, SortExpression? orders}) async => [
-    for (final n in await _nodes(take, skip, const {})) _record(n),
-  ];
+  Future<List<EntityRecord>> find({
+    required int take,
+    int skip = 0,
+    Expression? predicate,
+    SortExpression? orders,
+  }) async => [for (final n in await _nodes(take, skip, const {})) _record(n)];
 
   @override
   Future<EntityRecord?> findById(String id) async {
-    final rows = await _nodes(1, 0, {'mstrApprovalPatternId': {'equalTo': id}});
+    final rows = await _nodes(1, 0, {
+      'mstrApprovalPatternId': {'equalTo': id},
+    });
     return rows.isEmpty ? null : _record(rows.first);
   }
 

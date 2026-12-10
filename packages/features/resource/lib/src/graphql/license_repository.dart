@@ -77,6 +77,7 @@ class LicenseRepository implements IEntityRepository {
     return EntityRecord(
       id: n.mstrLicenseId,
       values: {
+        ...entityUpdaterValue(n),
         'code': _text(n.code),
         'name': _dict(l?.sharedDictionaryBySharedDictionaryNameId),
         'pronunciation': _dict(

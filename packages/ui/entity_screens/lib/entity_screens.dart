@@ -20,3 +20,4 @@ export 'src/pages/entity_scope.dart'
 export 'src/record.dart';
 export 'src/repository.dart';
 export 'src/tree_cycle_guard.dart';
+export 'src/updater.dart';

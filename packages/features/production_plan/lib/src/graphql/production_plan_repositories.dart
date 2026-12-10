@@ -249,6 +249,7 @@ class _ResourcePlanRepository extends _ReadOnlyRepository {
   ) => EntityRecord(
     id: n.transResourcePlanId,
     values: {
+      ...entityUpdaterValue(n),
       'trans_order_detail_id': _ReadOnlyRepository.text(n.transOrderDetailId),
       'trans_unrecognized_detail_id': _ReadOnlyRepository.text(
         n.transUnrecognizedDetailId,
@@ -316,7 +317,9 @@ class _ResourcePlanRepository extends _ReadOnlyRepository {
     // 最上位の資材計画の新規登録(生産指示)は DB の関数 production_order_register で行う。
     // 需要の元(受注明細か非計上明細)のどちらか 1 つが必須(どちらも無い資材計画は安全在庫の枠と区別できない)。
     if (record.id.isEmpty &&
-        (_ReadOnlyRepository.str(record, 'parent_trans_operations_plan_id') ?? '').isEmpty) {
+        (_ReadOnlyRepository.str(record, 'parent_trans_operations_plan_id') ??
+                '')
+            .isEmpty) {
       return _register(record);
     }
     final itemId = _ReadOnlyRepository.str(record, 'item_id')!;
@@ -386,7 +389,9 @@ class _ResourcePlanRepository extends _ReadOnlyRepository {
     final hasOd = od != null && od.isNotEmpty;
     final hasUd = ud != null && ud.isNotEmpty;
     if (hasOd == hasUd) {
-      final error = hasOd ? EntityFieldError.invalidChoice : EntityFieldError.required;
+      final error = hasOd
+          ? EntityFieldError.invalidChoice
+          : EntityFieldError.required;
       throw EntityValidationException({
         'trans_order_detail_id': error,
         'trans_unrecognized_detail_id': error,
@@ -400,7 +405,9 @@ class _ResourcePlanRepository extends _ReadOnlyRepository {
           pFromPattern: true, // 品目の工程パターンから作業指示も作る(パターンが無い品目は作業指示なし)
           pOrderDetailId: hasOd ? od : null,
           pUnrecognizedDetailId: hasUd ? ud : null,
-          pDeadline: DateTime.tryParse(_ReadOnlyRepository.isoDate(record, 'deadline') ?? ''),
+          pDeadline: DateTime.tryParse(
+            _ReadOnlyRepository.isoDate(record, 'deadline') ?? '',
+          ),
           pRemarks: _ReadOnlyRepository.str(record, 'remarks'),
           pStaffId: au?.staffId,
         ),
@@ -408,7 +415,11 @@ class _ResourcePlanRepository extends _ReadOnlyRepository {
     );
     final e = result.exception;
     if (e != null) throw e;
-    final id = result.parsedData?.productionOrderRegister?.transOperationsPlan?.transResourcePlanId;
+    final id = result
+        .parsedData
+        ?.productionOrderRegister
+        ?.transOperationsPlan
+        ?.transResourcePlanId;
     if (id == null) throw StateError('生産指示の登録の応答に資材計画の ID が無い');
     return (await findById(id)) ?? EntityRecord(id: id, values: const {});
   }
@@ -446,6 +457,7 @@ class _OperationsPlanRepository extends _ReadOnlyRepository {
     id: n.transOperationsPlanId,
     parentId: n.transResourcePlanId,
     values: {
+      ...entityUpdaterValue(n),
       'deadline': _ReadOnlyRepository.date(n.deadline),
       'quantity': _ReadOnlyRepository.number(n.quantity),
       'remarks': _ReadOnlyRepository.text(n.remarks),
@@ -582,7 +594,8 @@ class _OperationsPlanRepository extends _ReadOnlyRepository {
 
 /// 作業指示(生産計画の下の作業・工程順)。生産指示の画面で、親の生産計画ごとに読み、工程順(`sequence`)をドラッグで変える。
 /// 登録済みの作業指示の工程順・開始・完了・備考を保存できる(新規の登録・削除は、ここでは行わない)。
-class _WorkPlanRepository extends _ReadOnlyRepository implements IWorkPlanOrdering {
+class _WorkPlanRepository extends _ReadOnlyRepository
+    implements IWorkPlanOrdering {
   _WorkPlanRepository(
     super.definition,
     super.client,
@@ -595,13 +608,16 @@ class _WorkPlanRepository extends _ReadOnlyRepository implements IWorkPlanOrderi
         id: n.transWorkPlanId,
         parentId: n.transOperationsPlanId,
         values: {
+          ...entityUpdaterValue(n),
           'mstr_task_id': _ReadOnlyRepository.text(n.mstrTaskId),
           'sequence': _ReadOnlyRepository.text(n.sequence),
           'start_at': _ReadOnlyRepository.date(n.startAt),
           'completion_at': _ReadOnlyRepository.date(n.completionAt),
           'remarks': _ReadOnlyRepository.text(n.remarks),
           // 有効な作業実績の件数(DB のビュー)。1 件以上は変更できない
-          workPlanRecordCountKey: _ReadOnlyRepository.text(n.work_record_count?.enableCount),
+          workPlanRecordCountKey: _ReadOnlyRepository.text(
+            n.work_record_count?.enableCount,
+          ),
         },
       );
 
@@ -663,7 +679,10 @@ class _WorkPlanRepository extends _ReadOnlyRepository implements IWorkPlanOrderi
         'start_at': _ReadOnlyRepository.date(n['startAt']),
         'completion_at': _ReadOnlyRepository.date(n['completionAt']),
         'remarks': _ReadOnlyRepository.text(n['remarks']),
-        workPlanRecordCountKey: _ReadOnlyRepository.text((n['vWorkPlanWorkRecordCountByTransWorkPlanId'] as Map?)?['enableCount']),
+        workPlanRecordCountKey: _ReadOnlyRepository.text(
+          (n['vWorkPlanWorkRecordCountByTransWorkPlanId']
+              as Map?)?['enableCount'],
+        ),
       },
     );
   }
@@ -716,16 +735,22 @@ class _WorkPlanRepository extends _ReadOnlyRepository implements IWorkPlanOrderi
   WorkPlanOrderException _orderError(OperationException e) {
     for (final g in e.graphqlErrors) {
       final code = (g.extensions?['exception'] as Map?)?['errcode'];
-      if (code == 'OPR01') return const WorkPlanOrderException(WorkPlanOrderError.notFound);
-      if (code == 'OPR02') return const WorkPlanOrderException(WorkPlanOrderError.invalid);
-      if (code == 'OPR03') return const WorkPlanOrderException(WorkPlanOrderError.notAllowed);
+      if (code == 'OPR01')
+        return const WorkPlanOrderException(WorkPlanOrderError.notFound);
+      if (code == 'OPR02')
+        return const WorkPlanOrderException(WorkPlanOrderError.invalid);
+      if (code == 'OPR03')
+        return const WorkPlanOrderException(WorkPlanOrderError.notAllowed);
     }
     return const WorkPlanOrderException(WorkPlanOrderError.failed);
   }
 
   /// 並べ替え(DB の関数 `work_plan_reorder`。1 トランザクション。作業実績がある作業指示は動かせない)。
   @override
-  Future<void> reorder(String operationsPlanId, List<String> workPlanIds) async {
+  Future<void> reorder(
+    String operationsPlanId,
+    List<String> workPlanIds,
+  ) async {
     final au = await updater();
     final result = await client.mutate$WorkPlanReorderPageCall(
       Options$Mutation$WorkPlanReorderPageCall(
@@ -742,7 +767,11 @@ class _WorkPlanRepository extends _ReadOnlyRepository implements IWorkPlanOrderi
 
   /// 追加(DB の関数 `work_plan_add`。生産計画の工程順の最後に、新しい作業指示を足し、版を 1 つ上げる)。
   @override
-  Future<EntityRecord> add(String operationsPlanId, {required String taskId, String? remarks}) async {
+  Future<EntityRecord> add(
+    String operationsPlanId, {
+    required String taskId,
+    String? remarks,
+  }) async {
     final au = await updater();
     final result = await client.mutate$WorkPlanAddPageCall(
       Options$Mutation$WorkPlanAddPageCall(
@@ -757,13 +786,18 @@ class _WorkPlanRepository extends _ReadOnlyRepository implements IWorkPlanOrderi
     final e = result.exception;
     if (e != null) throw _orderError(e);
     final id = result.parsedData?.workPlanAdd?.transWorkPlan?.transWorkPlanId;
-    if (id == null) throw const WorkPlanOrderException(WorkPlanOrderError.failed);
+    if (id == null)
+      throw const WorkPlanOrderException(WorkPlanOrderError.failed);
     return (await findById(id)) ?? EntityRecord(id: id, values: const {});
   }
 
   /// 差し替え(DB の関数 `work_plan_replace`。新しい行を同じ工程順の位置に足し、変更前の行を論理削除する)。
   @override
-  Future<EntityRecord> replace(String workPlanId, {required String taskId, String? remarks}) async {
+  Future<EntityRecord> replace(
+    String workPlanId, {
+    required String taskId,
+    String? remarks,
+  }) async {
     final au = await updater();
     final result = await client.mutate$WorkPlanReplacePageCall(
       Options$Mutation$WorkPlanReplacePageCall(
@@ -777,8 +811,10 @@ class _WorkPlanRepository extends _ReadOnlyRepository implements IWorkPlanOrderi
     );
     final e = result.exception;
     if (e != null) throw _orderError(e);
-    final id = result.parsedData?.workPlanReplace?.transWorkPlan?.transWorkPlanId;
-    if (id == null) throw const WorkPlanOrderException(WorkPlanOrderError.failed);
+    final id =
+        result.parsedData?.workPlanReplace?.transWorkPlan?.transWorkPlanId;
+    if (id == null)
+      throw const WorkPlanOrderException(WorkPlanOrderError.failed);
     return (await findById(id)) ?? EntityRecord(id: id, values: const {});
   }
 }

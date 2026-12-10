@@ -132,6 +132,7 @@ class _ItemRepository extends _ReadOnlyRepository {
       id: n.mstrItemId,
       parentId: parents.isEmpty ? null : parents.first?.parentMstrItemId,
       values: {
+        ...entityUpdaterValue(n),
         'code': _ReadOnlyRepository.text(n.code),
         'identification': _ReadOnlyRepository.text(n.identification),
         'control_code': _ReadOnlyRepository.text(n.controlCode),

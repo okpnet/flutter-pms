@@ -139,6 +139,7 @@ class _TaskRepository extends _ReadOnlyRepository {
       id: n.mstrTaskId,
       parentId: parents.isEmpty ? null : parents.first?.parentMstrTaskId,
       values: {
+        ...entityUpdaterValue(n),
         'code': _ReadOnlyRepository.text(n.code),
         'name': _ReadOnlyRepository.dict(
           l?.sharedDictionaryBySharedDictionaryNameId,
@@ -220,6 +221,7 @@ class _OperationRepository extends _ReadOnlyRepository {
     return EntityRecord(
       id: n.mstrOperationId,
       values: {
+        ...entityUpdaterValue(n),
         'control_code': _ReadOnlyRepository.text(n.controlCode),
         'name': _ReadOnlyRepository.dict(
           l?.sharedDictionaryBySharedDictionaryNameId,

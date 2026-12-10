@@ -14,8 +14,15 @@ import 'graphql_access.dart';
 /// (アクセスパスの画面は別の機能)。削除は論理削除。承認の範囲から参照されているものは、削除できない(使用中)。
 ///
 /// パターン: Adapter(生成された読み込みの結果と、画面の [EntityRecord] を変換する)
-class AccessPathApprovalRepository with GraphqlAccess implements IEntityRepository {
-  AccessPathApprovalRepository(this.definition, this.client, this._language, this.auditUser);
+class AccessPathApprovalRepository
+    with GraphqlAccess
+    implements IEntityRepository {
+  AccessPathApprovalRepository(
+    this.definition,
+    this.client,
+    this._language,
+    this.auditUser,
+  );
 
   @override
   final EntityDefinition definition;
@@ -38,20 +45,29 @@ class AccessPathApprovalRepository with GraphqlAccess implements IEntityReposito
   EntityRecord _record(Map<dynamic, dynamic> n) => EntityRecord(
     id: '${n['infoAccessPathApprovalId']}',
     values: {
+      ...entityUpdaterValue(n),
       'name': _dict(n['labels']),
       'access_path': GraphqlAccess.text(n['infoAccessPathId']),
       'remarks': GraphqlAccess.text(n['remarks']),
     },
   );
 
-  Future<List<Map<dynamic, dynamic>>> _nodes(int first, int offset, Map<String, dynamic> filter) async {
+  Future<List<Map<dynamic, dynamic>>> _nodes(
+    int first,
+    int offset,
+    Map<String, dynamic> filter,
+  ) async {
     final data = await run(documentNodeQueryAccessPathApprovalLedgerPageRead, {
       'first': first,
       'offset': offset,
       'languageCodeId': await _language(),
       if (filter.isNotEmpty) 'filter': filter,
     });
-    return [...((data['allInfoAccessPathApprovals'] as Map?)?['nodes'] as List? ?? const []).whereType<Map>()];
+    return [
+      ...((data['allInfoAccessPathApprovals'] as Map?)?['nodes'] as List? ??
+              const [])
+          .whereType<Map>(),
+    ];
   }
 
   @override
@@ -63,13 +79,20 @@ class AccessPathApprovalRepository with GraphqlAccess implements IEntityReposito
     };
     if (errors.isNotEmpty) throw EntityValidationException(errors);
     final isNew = record.id.isEmpty;
-    final node = isNew ? null : (await _nodes(1, 0, {'infoAccessPathApprovalId': {'equalTo': record.id}})).firstOrNull;
+    final node = isNew
+        ? null
+        : (await _nodes(1, 0, {
+            'infoAccessPathApprovalId': {'equalTo': record.id},
+          })).firstOrNull;
     if (!isNew && node == null) throw StateError('アクセスパスの承認が見つかりません');
     final before = node == null ? null : _record(node);
-    bool changed(String key) => isNew ? t(key).isNotEmpty : t(key) != (before?.valueOf(key) ?? '');
+    bool changed(String key) =>
+        isNew ? t(key).isNotEmpty : t(key) != (before?.valueOf(key) ?? '');
     final au = await updater();
     final labels = node?['labels'];
-    final existingNames = labels is Map ? labels['sharedAppellationsId'] as String? : null;
+    final existingNames = labels is Map
+        ? labels['sharedAppellationsId'] as String?
+        : null;
     String? namesId = existingNames;
     if (isNew || changed('name')) {
       final saved = await run(
@@ -82,40 +105,42 @@ class AccessPathApprovalRepository with GraphqlAccess implements IEntityReposito
         },
         mutation: true,
       );
-      namesId = ((saved['sharedAppellationSave'] as Map?)?['sharedAppellation'] as Map?)?['sharedAppellationsId'] as String?;
+      namesId =
+          ((saved['sharedAppellationSave'] as Map?)?['sharedAppellation']
+                  as Map?)?['sharedAppellationsId']
+              as String?;
       if (namesId == null) throw StateError('呼称を保存できませんでした');
     }
     final String id;
     if (isNew) {
-      final data = await run(
-        documentNodeMutationAccessPathApprovalLedgerPageCreate,
-        {
-          'infoAccessPathId': t('access_path'),
-          'names': namesId,
-          'remarks': GraphqlAccess.nullable(t('remarks')),
-          'updateUserId': ?au?.staffId,
-          'updateUserHistoryId': ?au?.staffHistoryId,
-        },
-        mutation: true,
-      );
-      final created = (data['createInfoAccessPathApproval'] as Map?)?['infoAccessPathApproval'] as Map?;
+      final data =
+          await run(documentNodeMutationAccessPathApprovalLedgerPageCreate, {
+            'infoAccessPathId': t('access_path'),
+            'names': namesId,
+            'remarks': GraphqlAccess.nullable(t('remarks')),
+            'updateUserId': ?au?.staffId,
+            'updateUserHistoryId': ?au?.staffHistoryId,
+          }, mutation: true);
+      final created =
+          (data['createInfoAccessPathApproval']
+                  as Map?)?['infoAccessPathApproval']
+              as Map?;
       if (created == null) throw StateError('アクセスパスの承認を登録できませんでした');
       id = '${created['infoAccessPathApprovalId']}';
     } else {
       id = record.id;
-      if (changed('access_path') || changed('remarks') || namesId != existingNames) {
-        await run(
-          documentNodeMutationAccessPathApprovalLedgerPageEdit,
-          {
-            'infoAccessPathApprovalId': id,
-            if (changed('access_path')) 'infoAccessPathId': t('access_path'),
-            if (namesId != existingNames) 'names': namesId,
-            if (changed('remarks')) 'remarks': GraphqlAccess.nullable(t('remarks')),
-            'updateUserId': ?au?.staffId,
-            'updateUserHistoryId': ?au?.staffHistoryId,
-          },
-          mutation: true,
-        );
+      if (changed('access_path') ||
+          changed('remarks') ||
+          namesId != existingNames) {
+        await run(documentNodeMutationAccessPathApprovalLedgerPageEdit, {
+          'infoAccessPathApprovalId': id,
+          if (changed('access_path')) 'infoAccessPathId': t('access_path'),
+          if (namesId != existingNames) 'names': namesId,
+          if (changed('remarks'))
+            'remarks': GraphqlAccess.nullable(t('remarks')),
+          'updateUserId': ?au?.staffId,
+          'updateUserHistoryId': ?au?.staffHistoryId,
+        }, mutation: true);
       }
     }
     return (await findById(id)) ?? record;
@@ -130,25 +155,31 @@ class AccessPathApprovalRepository with GraphqlAccess implements IEntityReposito
         'infoAccessPathApprovalId': {'equalTo': id},
       },
     });
-    final nodes = (used['allMstrApprovalScopePatterns'] as Map?)?['nodes'] as List? ?? const [];
-    if (nodes.isNotEmpty) throw EntityInUseException(definition.key, id, EntityBlockReason.referenced);
+    final nodes =
+        (used['allMstrApprovalScopePatterns'] as Map?)?['nodes'] as List? ??
+        const [];
+    if (nodes.isNotEmpty)
+      throw EntityInUseException(
+        definition.key,
+        id,
+        EntityBlockReason.referenced,
+      );
     final au = await updater();
-    await run(
-      documentNodeMutationAccessPathApprovalLedgerPageRemove,
-      {
-        'infoAccessPathApprovalId': id,
-        'remove': true,
-        'updateUserId': ?au?.staffId,
-        'updateUserHistoryId': ?au?.staffHistoryId,
-      },
-      mutation: true,
-    );
+    await run(documentNodeMutationAccessPathApprovalLedgerPageRemove, {
+      'infoAccessPathApprovalId': id,
+      'remove': true,
+      'updateUserId': ?au?.staffId,
+      'updateUserHistoryId': ?au?.staffHistoryId,
+    }, mutation: true);
   }
 
   @override
-  Future<List<EntityRecord>> find({required int take, int skip = 0, Expression? predicate, SortExpression? orders}) async => [
-    for (final n in await _nodes(take, skip, const {})) _record(n),
-  ];
+  Future<List<EntityRecord>> find({
+    required int take,
+    int skip = 0,
+    Expression? predicate,
+    SortExpression? orders,
+  }) async => [for (final n in await _nodes(take, skip, const {})) _record(n)];
 
   @override
   Future<EntityRecord?> findById(String id) async {
@@ -181,18 +212,27 @@ class ApprovalScopeRepository with GraphqlAccess implements IEntityRepository {
     id: '${n['mstrApprovalScopePatternId']}',
     parentId: '${n['mstrApprovalPatternId']}',
     values: {
+      ...entityUpdaterValue(n),
       'access_path_approval': GraphqlAccess.text(n['infoAccessPathApprovalId']),
       'remarks': GraphqlAccess.text(n['remarks']),
     },
   );
 
-  Future<List<Map<dynamic, dynamic>>> _nodes(int first, int offset, Map<String, dynamic> filter) async {
+  Future<List<Map<dynamic, dynamic>>> _nodes(
+    int first,
+    int offset,
+    Map<String, dynamic> filter,
+  ) async {
     final data = await run(documentNodeQueryApprovalScopeLedgerPageRead, {
       'first': first,
       'offset': offset,
       if (filter.isNotEmpty) 'filter': filter,
     });
-    return [...((data['allMstrApprovalScopePatterns'] as Map?)?['nodes'] as List? ?? const []).whereType<Map>()];
+    return [
+      ...((data['allMstrApprovalScopePatterns'] as Map?)?['nodes'] as List? ??
+              const [])
+          .whereType<Map>(),
+    ];
   }
 
   @override
@@ -200,10 +240,13 @@ class ApprovalScopeRepository with GraphqlAccess implements IEntityRepository {
     String t(String key) => record.valueOf(key).trim();
     final isNew = record.id.isEmpty;
     final errors = <String, EntityFieldError>{
-      if (t('access_path_approval').isEmpty) 'access_path_approval': EntityFieldError.required,
+      if (t('access_path_approval').isEmpty)
+        'access_path_approval': EntityFieldError.required,
     };
     if (errors.isNotEmpty) throw EntityValidationException(errors);
-    final parent = isNew ? record.parentId : (await findById(record.id))?.parentId;
+    final parent = isNew
+        ? record.parentId
+        : (await findById(record.id))?.parentId;
     if (parent == null || parent.isEmpty) throw StateError('承認パターンが指定されていません');
     // 同じ承認パターンに、同じアクセスパスの承認は 1 件
     final same = await _nodes(2, 0, {
@@ -211,38 +254,36 @@ class ApprovalScopeRepository with GraphqlAccess implements IEntityRepository {
       'infoAccessPathApprovalId': {'equalTo': t('access_path_approval')},
     });
     if (same.any((n) => '${n['mstrApprovalScopePatternId']}' != record.id)) {
-      throw const EntityValidationException({'access_path_approval': EntityFieldError.duplicate});
+      throw const EntityValidationException({
+        'access_path_approval': EntityFieldError.duplicate,
+      });
     }
     final au = await updater();
     final String id;
     if (isNew) {
-      final data = await run(
-        documentNodeMutationApprovalScopeLedgerPageCreate,
-        {
-          'mstrApprovalPatternId': parent,
-          'infoAccessPathApprovalId': t('access_path_approval'),
-          'remarks': GraphqlAccess.nullable(t('remarks')),
-          'updateUserId': ?au?.staffId,
-          'updateUserHistoryId': ?au?.staffHistoryId,
-        },
-        mutation: true,
-      );
-      final created = (data['createMstrApprovalScopePattern'] as Map?)?['mstrApprovalScopePattern'] as Map?;
+      final data =
+          await run(documentNodeMutationApprovalScopeLedgerPageCreate, {
+            'mstrApprovalPatternId': parent,
+            'infoAccessPathApprovalId': t('access_path_approval'),
+            'remarks': GraphqlAccess.nullable(t('remarks')),
+            'updateUserId': ?au?.staffId,
+            'updateUserHistoryId': ?au?.staffHistoryId,
+          }, mutation: true);
+      final created =
+          (data['createMstrApprovalScopePattern']
+                  as Map?)?['mstrApprovalScopePattern']
+              as Map?;
       if (created == null) throw StateError('承認の範囲を登録できませんでした');
       id = '${created['mstrApprovalScopePatternId']}';
     } else {
       id = record.id;
-      await run(
-        documentNodeMutationApprovalScopeLedgerPageEdit,
-        {
-          'mstrApprovalScopePatternId': id,
-          'infoAccessPathApprovalId': t('access_path_approval'),
-          'remarks': GraphqlAccess.nullable(t('remarks')),
-          'updateUserId': ?au?.staffId,
-          'updateUserHistoryId': ?au?.staffHistoryId,
-        },
-        mutation: true,
-      );
+      await run(documentNodeMutationApprovalScopeLedgerPageEdit, {
+        'mstrApprovalScopePatternId': id,
+        'infoAccessPathApprovalId': t('access_path_approval'),
+        'remarks': GraphqlAccess.nullable(t('remarks')),
+        'updateUserId': ?au?.staffId,
+        'updateUserHistoryId': ?au?.staffHistoryId,
+      }, mutation: true);
     }
     return (await findById(id)) ?? record;
   }
@@ -250,22 +291,21 @@ class ApprovalScopeRepository with GraphqlAccess implements IEntityRepository {
   @override
   Future<void> remove(String id) async {
     final au = await updater();
-    await run(
-      documentNodeMutationApprovalScopeLedgerPageRemove,
-      {
-        'mstrApprovalScopePatternId': id,
-        'remove': true,
-        'updateUserId': ?au?.staffId,
-        'updateUserHistoryId': ?au?.staffHistoryId,
-      },
-      mutation: true,
-    );
+    await run(documentNodeMutationApprovalScopeLedgerPageRemove, {
+      'mstrApprovalScopePatternId': id,
+      'remove': true,
+      'updateUserId': ?au?.staffId,
+      'updateUserHistoryId': ?au?.staffHistoryId,
+    }, mutation: true);
   }
 
   @override
-  Future<List<EntityRecord>> find({required int take, int skip = 0, Expression? predicate, SortExpression? orders}) async => [
-    for (final n in await _nodes(take, skip, const {})) _record(n),
-  ];
+  Future<List<EntityRecord>> find({
+    required int take,
+    int skip = 0,
+    Expression? predicate,
+    SortExpression? orders,
+  }) async => [for (final n in await _nodes(take, skip, const {})) _record(n)];
 
   @override
   Future<EntityRecord?> findById(String id) async {

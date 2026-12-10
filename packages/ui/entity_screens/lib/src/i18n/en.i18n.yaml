@@ -5,6 +5,7 @@ editHint: Double-click (long press) a row to edit it.
 editTitle: Edit ${name}
 newTitle: New ${name}
 belowLabel: Below
+updaterLabel: Updated by
 belowCount: ${count} below
 requiredMark: Required
 back: Back

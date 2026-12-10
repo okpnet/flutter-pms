@@ -44,9 +44,16 @@ class StaffRepository with GraphqlAccess implements IEntityRepository {
     return EntityRecord(
       id: '${n['infoStaffId']}',
       values: {
+        ...entityUpdaterValue(n),
         'no': GraphqlAccess.text(n['code']),
-        'name': _dict(l is Map ? l['sharedDictionaryBySharedDictionaryNameId'] : null),
-        'pronunciation': _dict(l is Map ? l['sharedDictionaryBySharedDictionaryPronunciationId'] : null),
+        'name': _dict(
+          l is Map ? l['sharedDictionaryBySharedDictionaryNameId'] : null,
+        ),
+        'pronunciation': _dict(
+          l is Map
+              ? l['sharedDictionaryBySharedDictionaryPronunciationId']
+              : null,
+        ),
         'sex': GraphqlAccess.text(n['sex']),
         'phone': GraphqlAccess.text(n['phone']),
         'private_phone': GraphqlAccess.text(n['privatePhone']),
@@ -56,20 +63,32 @@ class StaffRepository with GraphqlAccess implements IEntityRepository {
     );
   }
 
-  Future<List<Map<dynamic, dynamic>>> _nodes(int first, int offset, Map<String, dynamic> filter) async {
+  Future<List<Map<dynamic, dynamic>>> _nodes(
+    int first,
+    int offset,
+    Map<String, dynamic> filter,
+  ) async {
     final data = await run(documentNodeQueryStaffPageRead, {
       'first': first,
       'offset': offset,
       'languageCodeId': await _language(),
       if (filter.isNotEmpty) 'filter': filter,
     });
-    return [...((data['allInfoStaffs'] as Map?)?['nodes'] as List? ?? const []).whereType<Map>()];
+    return [
+      ...((data['allInfoStaffs'] as Map?)?['nodes'] as List? ?? const [])
+          .whereType<Map>(),
+    ];
   }
 
   /// 会社(1 社だけの前提)の ID。
   Future<String> _companyId() async {
-    final data = await run(documentNodeQueryCompanyPageRead, {'first': 1, 'offset': 0, 'languageCodeId': await _language()});
-    final nodes = (data['allInfoCompanies'] as Map?)?['nodes'] as List? ?? const [];
+    final data = await run(documentNodeQueryCompanyPageRead, {
+      'first': 1,
+      'offset': 0,
+      'languageCodeId': await _language(),
+    });
+    final nodes =
+        (data['allInfoCompanies'] as Map?)?['nodes'] as List? ?? const [];
     final id = nodes.isEmpty ? null : (nodes.first as Map)['infoCompanyId'];
     if (id == null) throw StateError('会社が登録されていません');
     return '$id';
@@ -85,13 +104,20 @@ class StaffRepository with GraphqlAccess implements IEntityRepository {
     if (errors.isNotEmpty) throw EntityValidationException(errors);
 
     final isNew = record.id.isEmpty;
-    final node = isNew ? null : (await _nodes(1, 0, {'infoStaffId': {'equalTo': record.id}})).firstOrNull;
+    final node = isNew
+        ? null
+        : (await _nodes(1, 0, {
+            'infoStaffId': {'equalTo': record.id},
+          })).firstOrNull;
     if (!isNew && node == null) throw StateError('作業者が見つかりません');
     final before = node == null ? null : _record(node);
-    bool changed(String key) => isNew ? t(key).isNotEmpty : t(key) != (before?.valueOf(key) ?? '');
+    bool changed(String key) =>
+        isNew ? t(key).isNotEmpty : t(key) != (before?.valueOf(key) ?? '');
     final au = await updater();
     final labels = node?['labels'];
-    final existingNames = labels is Map ? labels['sharedAppellationsId'] as String? : null;
+    final existingNames = labels is Map
+        ? labels['sharedAppellationsId'] as String?
+        : null;
 
     // 1. 名称・読みの呼称
     String? namesId = existingNames;
@@ -101,13 +127,17 @@ class StaffRepository with GraphqlAccess implements IEntityRepository {
         {
           'pAppellationId': existingNames,
           if (isNew || changed('name')) 'pName': jsonEncode({'ja': t('name')}),
-          if (changed('pronunciation')) 'pPronunciation': jsonEncode({'ja': t('pronunciation')}),
+          if (changed('pronunciation'))
+            'pPronunciation': jsonEncode({'ja': t('pronunciation')}),
           'pStaffId': au?.staffId,
           'pStaffHistoryId': au?.staffHistoryId,
         },
         mutation: true,
       );
-      namesId = ((saved['sharedAppellationSave'] as Map?)?['sharedAppellation'] as Map?)?['sharedAppellationsId'] as String?;
+      namesId =
+          ((saved['sharedAppellationSave'] as Map?)?['sharedAppellation']
+                  as Map?)?['sharedAppellationsId']
+              as String?;
       if (namesId == null) throw StateError('呼称を保存できませんでした');
     }
 
@@ -116,21 +146,17 @@ class StaffRepository with GraphqlAccess implements IEntityRepository {
     final String id;
     try {
       if (isNew) {
-        final data = await run(
-          documentNodeMutationStaffLedgerPageCreate,
-          {
-            'infoCompanyId': await _companyId(),
-            'code': t('no'),
-            'names': namesId,
-            'sex': n('sex'),
-            'phone': n('phone'),
-            'privatePhone': n('private_phone'),
-            'remarks': n('remarks'),
-            'updateUserId': ?au?.staffId,
-            'updateUserHistoryId': ?au?.staffHistoryId,
-          },
-          mutation: true,
-        );
+        final data = await run(documentNodeMutationStaffLedgerPageCreate, {
+          'infoCompanyId': await _companyId(),
+          'code': t('no'),
+          'names': namesId,
+          'sex': n('sex'),
+          'phone': n('phone'),
+          'privatePhone': n('private_phone'),
+          'remarks': n('remarks'),
+          'updateUserId': ?au?.staffId,
+          'updateUserHistoryId': ?au?.staffHistoryId,
+        }, mutation: true);
         final created = (data['createInfoStaff'] as Map?)?['infoStaff'] as Map?;
         if (created == null) throw StateError('作業者を登録できませんでした');
         id = '${created['infoStaffId']}';
@@ -145,16 +171,21 @@ class StaffRepository with GraphqlAccess implements IEntityRepository {
           if (changed('remarks')) 'remarks': n('remarks'),
         };
         if (patch.isNotEmpty) {
-          await run(
-            documentNodeMutationStaffLedgerPageEdit,
-            {'infoStaffId': id, ...patch, 'updateUserId': ?au?.staffId, 'updateUserHistoryId': ?au?.staffHistoryId},
-            mutation: true,
-          );
+          await run(documentNodeMutationStaffLedgerPageEdit, {
+            'infoStaffId': id,
+            ...patch,
+            'updateUserId': ?au?.staffId,
+            'updateUserHistoryId': ?au?.staffHistoryId,
+          }, mutation: true);
         }
       }
     } on OperationException catch (e) {
-      if (e.graphqlErrors.any((x) => x.message.contains('info_staff_ix_code_active'))) {
-        throw const EntityValidationException({'no': EntityFieldError.duplicate});
+      if (e.graphqlErrors.any(
+        (x) => x.message.contains('info_staff_ix_code_active'),
+      )) {
+        throw const EntityValidationException({
+          'no': EntityFieldError.duplicate,
+        });
       }
       rethrow;
     }
@@ -165,17 +196,21 @@ class StaffRepository with GraphqlAccess implements IEntityRepository {
   @override
   Future<void> remove(String id) async {
     final au = await updater();
-    await run(
-      documentNodeMutationStaffLedgerPageRemove,
-      {'infoStaffId': id, 'remove': true, 'updateUserId': ?au?.staffId, 'updateUserHistoryId': ?au?.staffHistoryId},
-      mutation: true,
-    );
+    await run(documentNodeMutationStaffLedgerPageRemove, {
+      'infoStaffId': id,
+      'remove': true,
+      'updateUserId': ?au?.staffId,
+      'updateUserHistoryId': ?au?.staffHistoryId,
+    }, mutation: true);
   }
 
   @override
-  Future<List<EntityRecord>> find({required int take, int skip = 0, Expression? predicate, SortExpression? orders}) async => [
-    for (final n in await _nodes(take, skip, const {})) _record(n),
-  ];
+  Future<List<EntityRecord>> find({
+    required int take,
+    int skip = 0,
+    Expression? predicate,
+    SortExpression? orders,
+  }) async => [for (final n in await _nodes(take, skip, const {})) _record(n)];
 
   @override
   Future<EntityRecord?> findById(String id) async {

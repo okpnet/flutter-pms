@@ -86,11 +86,14 @@ class ReportMasterRepository implements IEntityRepository {
     throw e;
   }
 
-  EntityRecord _record(Query$ReportForScreenPageRead$allVReportForScreens$nodes n) {
+  EntityRecord _record(
+    Query$ReportForScreenPageRead$allVReportForScreens$nodes n,
+  ) {
     final hasFile = n.hasFile == true && (n.transFileId ?? '').isNotEmpty;
     return EntityRecord(
       id: n.mstrReportId,
       values: {
+        ...entityUpdaterValue(n),
         'accesspath': n.infoAccessPathId ?? '',
         'code': n.code ?? '',
         'name': LocalizedValues.fromDictionary(
@@ -111,11 +114,7 @@ class ReportMasterRepository implements IEntityRepository {
     );
   }
 
-  Future<List<EntityRecord>> _read(
-    int first,
-    int offset, {
-    String? id,
-  }) async {
+  Future<List<EntityRecord>> _read(int first, int offset, {String? id}) async {
     final result = await client.query$ReportForScreenPageRead(
       Options$Query$ReportForScreenPageRead(
         variables: Variables$Query$ReportForScreenPageRead(
@@ -136,7 +135,9 @@ class ReportMasterRepository implements IEntityRepository {
     return [
       for (final n
           in result.parsedData?.allVReportForScreens?.nodes ??
-              const <Query$ReportForScreenPageRead$allVReportForScreens$nodes?>[])
+              const <
+                Query$ReportForScreenPageRead$allVReportForScreens$nodes?
+              >[])
         if (n != null) _record(n),
     ];
   }
@@ -216,7 +217,12 @@ class ReportMasterRepository implements IEntityRepository {
     final au = await auditUser?.call();
 
     if (record.id.isEmpty) {
-      final namesId = await _saveName(null, name, au?.staffId, au?.staffHistoryId);
+      final namesId = await _saveName(
+        null,
+        name,
+        au?.staffId,
+        au?.staffHistoryId,
+      );
       String id;
       var fileValue = '';
       if (file == null) {
@@ -236,7 +242,8 @@ class ReportMasterRepository implements IEntityRepository {
         );
         final e = r.exception;
         if (e != null) _throwMapped(e);
-        final created = r.parsedData?.createMstrReport?.mstrReport?.mstrReportId;
+        final created =
+            r.parsedData?.createMstrReport?.mstrReport?.mstrReportId;
         if (created == null) throw StateError('レポートを保存できませんでした');
         id = created;
       } else {
@@ -288,7 +295,8 @@ class ReportMasterRepository implements IEntityRepository {
     final currentFileId = EntityFile.tryParse(current.valueOf('file'))?.id;
     final fileChanged = file != null && currentFileId != file.id;
     final revision =
-        (int.tryParse(current.valueOf('revision')) ?? 1) + (fileChanged ? 1 : 0);
+        (int.tryParse(current.valueOf('revision')) ?? 1) +
+        (fileChanged ? 1 : 0);
     final r = await client.mutate$ReportMasterPageEdit(
       Options$Mutation$ReportMasterPageEdit(
         variables: Variables$Mutation$ReportMasterPageEdit(
@@ -353,9 +361,7 @@ class ReportMasterRepository implements IEntityRepository {
   Future<void> setDefault(String id) async {
     final r = await client.mutate$ReportSetDefaultPageCall(
       Options$Mutation$ReportSetDefaultPageCall(
-        variables: Variables$Mutation$ReportSetDefaultPageCall(
-          pReportId: id,
-        ),
+        variables: Variables$Mutation$ReportSetDefaultPageCall(pReportId: id),
       ),
     );
     final e = r.exception;

@@ -42,7 +42,12 @@ List<IEntityRepository> organizationRepositories(
       fileTransfer,
     ),
     // 作業者(書き込みできる。ユーザーの作成は別の操作)
-    StaffRepository(organizationDefinitions.firstWhere((d) => d.key == 'staff'), client, () => language.id, auditUser),
+    StaffRepository(
+      organizationDefinitions.firstWhere((d) => d.key == 'staff'),
+      client,
+      () => language.id,
+      auditUser,
+    ),
     SiteRepository(
       organizationDefinitions.firstWhere((d) => d.key == 'site'),
       client,
@@ -64,7 +69,11 @@ List<IEntityRepository> organizationRepositories(
       () => language.id,
       auditUser,
     ),
-    ApprovalScopeRepository(organizationDefinitions.firstWhere((d) => d.key == 'approvalscope'), client, auditUser),
+    ApprovalScopeRepository(
+      organizationDefinitions.firstWhere((d) => d.key == 'approvalscope'),
+      client,
+      auditUser,
+    ),
   ];
 }
 
@@ -159,6 +168,7 @@ class _DepartmentRepository extends _ReadOnlyRepository {
       id: n.infoDepartmentId,
       parentId: parents.isEmpty ? null : parents.first?.parentInfoDepartmentId,
       values: {
+        ...entityUpdaterValue(n),
         'code': _ReadOnlyRepository.text(n.code),
         'name': _ReadOnlyRepository.dict(
           l?.sharedDictionaryBySharedDictionaryNameId,

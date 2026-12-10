@@ -156,6 +156,7 @@ class _LocationRepository extends _ReadOnlyRepository {
       id: n.mstrLocationId,
       parentId: parents.isEmpty ? null : parents.first?.parentMstrLocationId,
       values: {
+        ...entityUpdaterValue(n),
         'code': _ReadOnlyRepository.text(n.code),
         'control_code': _ReadOnlyRepository.text(n.controlCode),
         'name': _ReadOnlyRepository.dict(
@@ -230,6 +231,7 @@ class _EquipmentRepository extends _ReadOnlyRepository {
     return EntityRecord(
       id: n.mstrEquipmentId,
       values: {
+        ...entityUpdaterValue(n),
         'code': _ReadOnlyRepository.text(n.code),
         'control_code': _ReadOnlyRepository.text(n.controlCode),
         'label_code': _ReadOnlyRepository.text(n.labelCode),

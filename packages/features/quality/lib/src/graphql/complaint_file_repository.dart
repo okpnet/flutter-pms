@@ -69,6 +69,7 @@ class ComplaintFileRepository implements IEntityRepository {
       id: n.transComplaintFileId,
       parentId: n.transComplaintId,
       values: {
+        ...entityUpdaterValue(n),
         'file': f == null
             ? ''
             : EntityFile(

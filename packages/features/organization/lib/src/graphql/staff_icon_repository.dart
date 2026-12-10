@@ -53,6 +53,7 @@ class StaffIconRepository implements IEntityRepository {
       id: n.infoStaffIconId,
       parentId: n.staffId,
       values: {
+        ...entityUpdaterValue(n),
         'name': LocalizedValues.fromDictionary(
           n.labels?.sharedDictionaryBySharedDictionaryNameId,
         ).resolve('ja'),

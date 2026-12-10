@@ -302,6 +302,7 @@ class _OrderRepository extends _ReadOnlyRepository {
   ) => EntityRecord(
     id: n.transOrderId,
     values: {
+      ...entityUpdaterValue(n),
       'order_number': _ReadOnlyRepository.text(n.orderNumber),
       'customer_order_number': _ReadOnlyRepository.text(n.customerOrderNumber),
       'stakeholder_id': _ReadOnlyRepository.text(n.stakeholderId),
@@ -444,6 +445,7 @@ class _OrderDetailRepository extends _ReadOnlyRepository {
       id: n.transOrderDetailId,
       parentId: n.transOrderId,
       values: {
+        ...entityUpdaterValue(n),
         'item_id': _ReadOnlyRepository.text(n.itemId),
         'quantity': _ReadOnlyRepository.number(n.quantity),
         'unit_price': _ReadOnlyRepository.number(n.unitPrice),
@@ -627,6 +629,7 @@ class _ShippingOrderRepository extends _ReadOnlyRepository {
   ) => EntityRecord(
     id: n.transShippingOrderId,
     values: {
+      ...entityUpdaterValue(n),
       'order': _ReadOnlyRepository.text(n.transOrderId),
       'code': _ReadOnlyRepository.text(n.code),
       'date': _ReadOnlyRepository.date(n.estimatedShippingDate),
@@ -766,6 +769,7 @@ class _ShippingOrderDetailRepository extends _ReadOnlyRepository {
     id: n.transShippingOrderDetailId,
     parentId: n.transShippingOrderId,
     values: {
+      ...entityUpdaterValue(n),
       'orderdetail': _ReadOnlyRepository.text(n.transOrderDetailId),
       'qty': _ReadOnlyRepository.number(n.shippingQuantity),
       'date': _ReadOnlyRepository.date(n.estimatedShippingDate),

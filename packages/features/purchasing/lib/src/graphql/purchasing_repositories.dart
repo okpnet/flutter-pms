@@ -276,6 +276,7 @@ class _PurchaseRepository extends _ReadOnlyRepository {
       EntityRecord(
         id: n.transPurchaseId,
         values: {
+          ...entityUpdaterValue(n),
           'stakeholder_id': _ReadOnlyRepository.text(n.stakeholderId),
           'register_at': _ReadOnlyRepository.date(n.registerAt),
           'purchase_order_date': _ReadOnlyRepository.date(n.purchaseOrderDate),
@@ -416,6 +417,7 @@ class _PurchaseDetailRepository extends _ReadOnlyRepository {
       id: n.transPurchaseDetailId,
       parentId: n.transPurchaseId,
       values: {
+        ...entityUpdaterValue(n),
         'trans_resource_plan_id': _ReadOnlyRepository.text(
           n.transResourcePlanId,
         ),

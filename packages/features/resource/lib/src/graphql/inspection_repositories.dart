@@ -122,6 +122,7 @@ class _ScheduleRepository extends _ReadOnlyChildRepository {
       EntityRecord(
         id: n.transInspectSchId,
         values: {
+          ...entityUpdaterValue(n),
           'code': _text(n.code),
           'name': _label(n.labels),
           'operation': _text(n.inspectionOperationId),
@@ -183,6 +184,7 @@ class _ScheduleDetailRepository extends _ReadOnlyChildRepository {
     id: n.transInspectSchDetailId,
     parentId: n.transInspectSchId,
     values: {
+      ...entityUpdaterValue(n),
       'item': _text(n.inspectionId),
       'start': _date(n.scheduledStartDate),
       'end': _date(n.scheduledEndDate),
@@ -255,6 +257,7 @@ class _ResultRepository extends _ReadOnlyChildRepository {
       id: n.transInspectRecordId,
       parentId: n.transInspectSchDetailId,
       values: {
+        ...entityUpdaterValue(n),
         'date': _date(n.implementStartDate),
         'staff': '',
         'result': n.result == null ? '' : (n.result! ? '合格' : '不合格'),
@@ -358,6 +361,7 @@ class InspectionFileRepository implements IEntityRepository {
       id: n.transInspectImpFileId,
       parentId: n.transInspectRecordId,
       values: {
+        ...entityUpdaterValue(n),
         'file': f == null
             ? ''
             : EntityFile(

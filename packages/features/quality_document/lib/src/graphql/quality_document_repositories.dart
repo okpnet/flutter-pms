@@ -150,6 +150,7 @@ class _DocumentTierRepository extends _ReadOnlyRepository {
     return EntityRecord(
       id: n.mstrDocumentTierId,
       values: {
+        ...entityUpdaterValue(n),
         'code': _ReadOnlyRepository.text(n.code),
         'identifier': _ReadOnlyRepository.text(n.identifier),
         'name': _ReadOnlyRepository.dict(
@@ -225,6 +226,7 @@ class _DocumentRepository extends _ReadOnlyRepository {
       id: n.mstrDocumentId,
       parentId: parents.isEmpty ? null : parents.first?.parentMstrDocumentId,
       values: {
+        ...entityUpdaterValue(n),
         'code': _ReadOnlyRepository.text(n.code),
         'control_number': _ReadOnlyRepository.text(n.controlNumber),
         'version_code': _ReadOnlyRepository.text(n.versionCode),
@@ -319,6 +321,7 @@ class _DocumentContentRepository extends _ReadOnlyRepository {
           ? null
           : parents.first?.parentMstrDocumentContentId,
       values: {
+        ...entityUpdaterValue(n),
         'doc': _ReadOnlyRepository.text(n.mstrDocumentId),
         'code': _ReadOnlyRepository.text(n.code),
         'name': _ReadOnlyRepository.dict(

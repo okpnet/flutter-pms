@@ -44,6 +44,7 @@ class EquipmentTagRepository implements IEntityRepository {
     return EntityRecord(
       id: n.mstrEquipmentTagId,
       values: {
+        ...entityUpdaterValue(n),
         'name': LocalizedValues.fromDictionary(
           n.labels?.sharedDictionaryBySharedDictionaryNameId,
         ).resolve('ja'),

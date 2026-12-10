@@ -31,7 +31,17 @@ Map<String, Map<String, Object?>> generateScreenDocs({
     final q = e['query'] as String?;
     final s = e['schema'] as String?;
     out[id] = buildScreenDoc(
-      entry: e,
+      entry: e['updater'] == true
+          ? {
+              ...e,
+              // 台帳の「更新者」の列(名前・読み)。取得元が更新者の名前と読みを渡している画面
+              'bind': {
+                ...((e['bind'] as Map?) ?? const {}),
+                'update_user.name.sharedDictionaryBySharedDictionaryNameId': ['update_user_name'],
+                'update_user.name.sharedDictionaryBySharedDictionaryPronunciationId': ['update_user_pronunciation'],
+              },
+            }
+          : e,
       queryText: q == null ? null : File('${repoRoot.path}/$q').readAsStringSync(),
       schema: s == null
           ? null
@@ -52,7 +62,10 @@ Map<String, Map<String, Object?>> generateScreenDocs({
                   ),
           ),
       ],
-      displayed: e['entity'] == null ? <String>{} : displayedOf(e['entity'] as String),
+      displayed: {
+        if (e['entity'] != null) ...displayedOf(e['entity'] as String),
+        if (e['updater'] == true) ...['update_user_name', 'update_user_pronunciation'],
+      },
       screenCode: screenCodeOf(codes, e['screen'] as String? ?? ''),
       existing: existing,
     );

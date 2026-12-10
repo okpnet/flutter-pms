@@ -127,6 +127,7 @@ class _ContainerRepository extends _ReadOnlyRepository {
     return EntityRecord(
       id: n.transContainerId,
       values: {
+        ...entityUpdaterValue(n),
         'code': _ReadOnlyRepository.text(n.code),
         'name': _ReadOnlyRepository.label(l),
         'remarks': _ReadOnlyRepository.text(n.remarks),
@@ -189,6 +190,7 @@ class _CertificateRepository extends _ReadOnlyRepository {
     return EntityRecord(
       id: n.transCertificateId,
       values: {
+        ...entityUpdaterValue(n),
         'serial': _ReadOnlyRepository.text(n.serial),
         'title': _ReadOnlyRepository.label(l),
         'class': _ReadOnlyRepository.text(n.$class),

@@ -41,23 +41,23 @@
 		- transOrderDetailId [定義:無 必要:無]
 	- updateAt / 更新日時 [定義:無 必要:無] (共通列)
 	- remove / 削除 [定義:無 必要:無] (共通列)
-	- update_user [定義:無 必要:無] (共通列)
+	- update_user [定義:有 必要:無] (共通列)
 		- historyId / 履歴ID [定義:無 必要:無]
 		- infoStaffId / 担当者ID [定義:無 必要:無]
 		- infoCompanyId / 会社ID [定義:無 必要:無]
 		- code / 担当者コード [定義:無 必要:無]
-		- name [定義:無 必要:無]
+		- name [定義:有 必要:無]
 			- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
-			- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+			- sharedDictionaryBySharedDictionaryNameId [定義:有 必要:無]
 				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 				- value [定義:無 必要:有]
 					- nodes [定義:無 必要:無]
-						- dictionaryValue / 値 [定義:無 必要:無]
-			- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:有 必要:無]
+			- sharedDictionaryBySharedDictionaryPronunciationId [定義:有 必要:無]
 				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 				- value [定義:無 必要:有]
 					- nodes [定義:無 必要:無]
-						- dictionaryValue / 値 [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:有 必要:無]
 			- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
 				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 				- value [定義:無 必要:無]
@@ -75,7 +75,7 @@
 - ダブリ: 
 
 ## 画面の項目
-- 表示: amount_base, cancel_closed, cancel_quantity, customer_property, deadline, delivery_date, fixed_price, item_id, master_error_count, open_quantity, price_adjustment, quantity, rate_provisional, remaining_quantity, remarks, settlement_amount, stop, unit_price
+- 表示: amount_base, cancel_closed, cancel_quantity, customer_property, deadline, delivery_date, fixed_price, item_id, master_error_count, open_quantity, price_adjustment, quantity, rate_provisional, remaining_quantity, remarks, settlement_amount, stop, unit_price, update_user_name, update_user_pronunciation
 - モデルに無い(モレ): 
 - 重複して結び付く(ダブリ): 
 
@@ -99,6 +99,8 @@
 - プロパティ/amount.amountBase: 未実施
 - プロパティ/amount.provisional: 未実施
 - プロパティ/masterErrorCount: 未実施
+- プロパティ/update_user.name.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施
+- プロパティ/update_user.name.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue: 未実施
 - プロパティ/update_user.symbol: 未実施
 - モデル/共通列(モレ・ダブリ): 未実施
 - モデル/画面の項目との一致(モレ・ダブリ): 未実施
