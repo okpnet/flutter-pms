@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "barcode",
+  "path": "/barcode",
+  "name": "バーコード",
+  "feature": "barcode_entry",
+  "screenCode": "ET",
+  "model": null,
+  "classes": [
+    "barcode_entry: BarcodeEntryPage(Widget。packages/features/barcode_entry/lib/src/page/barcode_entry_page.dart)"
+  ],
+  "screenFields": {
+    "displayed": [],
+    "unbound": [],
+    "boundTwice": []
+  },
+  "tests": [
+    {
+      "name": "モデル/対応するクラス",
+      "history": []
+    },
+    {
+      "name": "機能/テーブル・行・セル",
+      "history": []
+    },
+    {
+      "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",
+      "history": []
+    },
+    {
+      "name": "機能/ダイアログ",
+      "history": []
+    },
+    {
+      "name": "機能/ローディング",
+      "history": []
+    },
+    {
+      "name": "動作/クリック・タップ",
+      "history": []
+    },
+    {
+      "name": "動作/スクロール・スライド",
+      "history": []
+    },
+    {
+      "name": "動作/フォーカス",
+      "history": []
+    },
+    {
+      "name": "その他",
+      "history": []
+    }
+  ]
+}

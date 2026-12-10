@@ -1643,6 +1643,358 @@
       "entity": "effectiveaccesspath",
       "query": "packages/model_providers/access_control_model/lib/src/graphql/staff_effective_access_path_page/staff_effective_access_path_page_read.graphql",
       "schema": "packages/model_providers/access_control_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "boot",
+      "path": "/boot",
+      "name": "起動",
+      "feature": "app_core",
+      "screen": "boot",
+      "classes": [
+        "app_core: BootPage(Widget。packages/features/app_core/lib/src/pages/app_core_pages.dart)"
+      ]
+    },
+    {
+      "id": "dashboard",
+      "path": "/dashboard",
+      "name": "ダッシュボード",
+      "feature": "app_core",
+      "screen": "dashboard",
+      "classes": [
+        "app_core: DashboardPage(Widget。packages/features/app_core/lib/src/pages/dashboard_page.dart)"
+      ]
+    },
+    {
+      "id": "error",
+      "path": "/error",
+      "name": "エラー",
+      "feature": "app_core",
+      "screen": "error",
+      "classes": [
+        "app_core: ErrorPage(Widget。packages/features/app_core/lib/src/pages/app_core_pages.dart)"
+      ]
+    },
+    {
+      "id": "access_denied",
+      "path": "/access-denied",
+      "name": "アクセス権なし",
+      "feature": "app_core",
+      "screen": "access_denied",
+      "classes": [
+        "app_core: AccessDeniedPage(Widget。packages/features/app_core/lib/src/pages/app_core_pages.dart)"
+      ]
+    },
+    {
+      "id": "unavailable",
+      "path": "/unavailable",
+      "name": "利用できない",
+      "feature": "app_core",
+      "screen": "unavailable",
+      "classes": [
+        "app_core: UnavailablePage(Widget。packages/features/app_core/lib/src/pages/app_core_pages.dart)"
+      ]
+    },
+    {
+      "id": "approval_defaults",
+      "path": "/organization/approval-defaults",
+      "name": "承認の標準",
+      "feature": "organization",
+      "screen": "approvaldefaults",
+      "classes": [
+        "organization: ApprovalDefaultsPage(Widget。packages/features/organization/lib/src/page/approval_defaults_page.dart)"
+      ]
+    },
+    {
+      "id": "approval_steps",
+      "path": "/organization/approval-steps",
+      "name": "承認の段",
+      "feature": "organization",
+      "screen": "approvalsteps",
+      "classes": [
+        "organization: ApprovalStepsPage(Widget。packages/features/organization/lib/src/page/approval_steps_page.dart)"
+      ]
+    },
+    {
+      "id": "mrp",
+      "path": "/mrp",
+      "name": "MRP",
+      "feature": "production_plan",
+      "screen": "mrp",
+      "classes": [
+        "production_plan: MrpPage(Widget。packages/features/production_plan/lib/src/mrp/mrp_page.dart)"
+      ]
+    },
+    {
+      "id": "work_register",
+      "path": "/wr",
+      "name": "実績登録",
+      "feature": "work_record",
+      "screen": "wr",
+      "classes": [
+        "work_record: WorkRegisterPage(Widget。packages/features/work_record/lib/src/register/register_page.dart)"
+      ]
+    },
+    {
+      "id": "barcode",
+      "path": "/barcode",
+      "name": "バーコード",
+      "feature": "barcode_entry",
+      "screen": "top",
+      "classes": [
+        "barcode_entry: BarcodeEntryPage(Widget。packages/features/barcode_entry/lib/src/page/barcode_entry_page.dart)"
+      ]
+    },
+    {
+      "id": "my_audits",
+      "path": "/quality/my-audits",
+      "name": "自分の監査",
+      "feature": "quality",
+      "screen": "myaudits",
+      "classes": [
+        "quality: MyAuditsPage(Widget。packages/features/quality/lib/src/page/my_audits_page.dart)"
+      ]
+    },
+    {
+      "id": "audit_plan",
+      "path": "/quality/audit-plan",
+      "name": "監査計画",
+      "feature": "quality",
+      "screen": "auditplan",
+      "classes": [
+        "quality: AuditPlanPage(Widget。packages/features/quality/lib/src/page/audit_plan_page.dart)"
+      ]
+    },
+    {
+      "id": "complaint_register",
+      "path": "/quality/complaint-register",
+      "name": "異常の登録",
+      "feature": "quality",
+      "screen": "complaintregister",
+      "classes": [
+        "quality: ComplaintRegisterPage(Widget。packages/features/quality/lib/src/page/complaint_register_page.dart)"
+      ]
+    },
+    {
+      "id": "audit_run",
+      "path": "/quality/audit-run",
+      "name": "監査の実施",
+      "feature": "quality",
+      "screen": "auditrun",
+      "classes": [
+        "quality: AuditRunPage(Widget。packages/features/quality/lib/src/page/audit_run_page.dart)"
+      ]
+    },
+    {
+      "id": "manual",
+      "path": "/manual",
+      "name": "マニュアル",
+      "feature": "manual",
+      "screen": "manual",
+      "classes": [
+        "manual: ManualLedgerPage(Widget。packages/features/manual/lib/src/page/manual_ledger_page.dart)",
+        "manual: ManualViewPage(Widget。packages/features/manual/lib/src/page/manual_view_page.dart)"
+      ]
+    },
+    {
+      "id": "quality_document_body",
+      "path": "/quality-document/body",
+      "name": "文書の本文",
+      "feature": "quality_document",
+      "screen": "body",
+      "classes": [
+        "quality_document: DocumentBodyPage(Widget。packages/features/quality_document/lib/src/page/document_body_page.dart)"
+      ]
+    },
+    {
+      "id": "document_settings",
+      "path": "/auth/admin/document-settings",
+      "name": "文書の設定",
+      "feature": "document_settings",
+      "screen": "document_settings",
+      "classes": [
+        "document_settings: DocumentSettingsPage(Widget。packages/features/document_settings/lib/src/page/document_settings_page.dart)"
+      ]
+    },
+    {
+      "id": "access_bulk",
+      "path": "/access-control/bulk",
+      "name": "アクセス権の一括設定",
+      "feature": "access_control",
+      "screen": "accessbulk",
+      "classes": [
+        "access_control: AccessBulkPage(Widget。packages/features/access_control/lib/src/page/access_bulk_page.dart)"
+      ]
+    },
+    {
+      "id": "auth_files",
+      "path": "/auth/files",
+      "name": "共有ファイル",
+      "feature": "auth_files",
+      "screen": "files",
+      "classes": [
+        "auth_files: SharedFilesPage(Widget。packages/features/auth_files/lib/src/pages/shared_files_page.dart)"
+      ]
+    },
+    {
+      "id": "auth_admin_signups",
+      "path": "/auth/admin/signups",
+      "name": "アカウント管理(新規申請)",
+      "feature": "auth_files",
+      "screen": "adminsignups",
+      "classes": [
+        "auth_files: AdminSignupsPage(Widget。packages/features/auth_files/lib/src/pages/admin_pages.dart)"
+      ]
+    },
+    {
+      "id": "auth_admin_resets",
+      "path": "/auth/admin/resets",
+      "name": "アカウント管理(パスワード再設定)",
+      "feature": "auth_files",
+      "screen": "adminresets",
+      "classes": [
+        "auth_files: AdminResetsPage(Widget。packages/features/auth_files/lib/src/pages/admin_pages.dart)"
+      ]
+    },
+    {
+      "id": "auth_admin_create_user",
+      "path": "/auth/admin/users/new",
+      "name": "ユーザーの作成",
+      "feature": "auth_files",
+      "screen": "admincreateuser",
+      "classes": [
+        "auth_files: AdminCreateUserPage(Widget。packages/features/auth_files/lib/src/pages/admin_pages.dart)"
+      ]
+    },
+    {
+      "id": "profile_image",
+      "path": "/profile/image",
+      "name": "自分のイメージ",
+      "feature": "user_profile",
+      "screen": "image",
+      "classes": [
+        "user_profile: MyImagePage(Widget。packages/features/user_profile/lib/src/pages/my_image_page.dart)"
+      ]
+    },
+    {
+      "id": "profile_display",
+      "path": "/profile/display",
+      "name": "ユーザー情報",
+      "feature": "user_profile",
+      "screen": "profiledisplay",
+      "classes": [
+        "user_profile: UserDisplayPage(Widget。packages/features/user_profile/lib/src/pages/user_display_page.dart)"
+      ]
+    },
+    {
+      "id": "report",
+      "path": "/report",
+      "name": "帳票",
+      "feature": "report",
+      "screen": "report",
+      "classes": [
+        "report: ReportPrintView(Widget。packages/features/report/lib/src/report_print_view.dart)",
+        "report: ReportPrintViewModel(ViewModel。packages/features/report/lib/src/report_print_view_model.dart)"
+      ]
+    },
+    {
+      "id": "approval",
+      "path": "/approval",
+      "name": "承認一覧",
+      "feature": "approval",
+      "screen": "approval",
+      "classes": [
+        "approval: ApprovalListPage(Widget。packages/features/approval/lib/src/page/approval_list_page.dart)"
+      ]
+    },
+    {
+      "id": "inquiry",
+      "path": "/inquiry",
+      "name": "照会",
+      "feature": "feature_shared",
+      "screen": "inquiry",
+      "classes": [
+        "feature_shared: InquiryFeatureModule(Module。照会のタブ。packages/core/feature_shared/lib/src/inquiry.dart)"
+      ]
+    },
+    {
+      "id": "maintenance",
+      "path": "/maintenance",
+      "name": "メンテナンス中",
+      "feature": "maintenance",
+      "screen": "maintenance",
+      "classes": [
+        "maintenance: MaintenancePage(Widget。packages/features/maintenance/lib/src/page/maintenance_page.dart)"
+      ]
+    },
+    {
+      "id": "backstage",
+      "path": "/backstage",
+      "name": "裏設定",
+      "feature": "backstage",
+      "screen": "backstage",
+      "classes": [
+        "backstage: BackstagePage(Widget。packages/features/backstage/lib/src/pages/backstage_page.dart)"
+      ]
+    },
+    {
+      "id": "auth_login",
+      "path": "/auth/login",
+      "name": "ログイン",
+      "feature": "auth_files",
+      "screen": "login",
+      "classes": [
+        "auth_files: LoginPage(Widget。packages/features/auth_files/lib/src/pages/login_page.dart)"
+      ]
+    },
+    {
+      "id": "auth_logout",
+      "path": "/auth/logout",
+      "name": "ログアウト",
+      "feature": "auth_files",
+      "screen": "logout",
+      "classes": [
+        "auth_files: LogoutPage(Widget。packages/features/auth_files/lib/src/pages/logout_page.dart)"
+      ]
+    },
+    {
+      "id": "auth_register",
+      "path": "/auth/register",
+      "name": "登録申請",
+      "feature": "auth_files",
+      "screen": "register",
+      "classes": [
+        "auth_files: RegisterPage(Widget。packages/features/auth_files/lib/src/pages/register_page.dart)"
+      ]
+    },
+    {
+      "id": "auth_forgot",
+      "path": "/auth/forgot",
+      "name": "パスワードを忘れた",
+      "feature": "auth_files",
+      "screen": "forgot",
+      "classes": [
+        "auth_files: ForgotPage(Widget。packages/features/auth_files/lib/src/pages/forgot_page.dart)"
+      ]
+    },
+    {
+      "id": "auth_forgot_code",
+      "path": "/auth/forgot/code",
+      "name": "コードを入力",
+      "feature": "auth_files",
+      "screen": "code",
+      "classes": [
+        "auth_files: CodePage(Widget。packages/features/auth_files/lib/src/pages/code_page.dart)"
+      ]
+    },
+    {
+      "id": "auth_forgot_reset",
+      "path": "/auth/forgot/reset",
+      "name": "新しいパスワード",
+      "feature": "auth_files",
+      "screen": "newpassword",
+      "classes": [
+        "auth_files: NewPasswordPage(Widget。packages/features/auth_files/lib/src/pages/new_password_page.dart)"
+      ]
     }
   ]
 }

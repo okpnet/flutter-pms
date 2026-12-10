@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "work_register",
+  "path": "/wr",
+  "name": "実績登録",
+  "feature": "work_record",
+  "screenCode": "",
+  "model": null,
+  "classes": [
+    "work_record: WorkRegisterPage(Widget。packages/features/work_record/lib/src/register/register_page.dart)"
+  ],
+  "screenFields": {
+    "displayed": [],
+    "unbound": [],
+    "boundTwice": []
+  },
+  "tests": [
+    {
+      "name": "モデル/対応するクラス",
+      "history": []
+    },
+    {
+      "name": "機能/テーブル・行・セル",
+      "history": []
+    },
+    {
+      "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",
+      "history": []
+    },
+    {
+      "name": "機能/ダイアログ",
+      "history": []
+    },
+    {
+      "name": "機能/ローディング",
+      "history": []
+    },
+    {
+      "name": "動作/クリック・タップ",
+      "history": []
+    },
+    {
+      "name": "動作/スクロール・スライド",
+      "history": []
+    },
+    {
+      "name": "動作/フォーカス",
+      "history": []
+    },
+    {
+      "name": "その他",
+      "history": []
+    }
+  ]
+}

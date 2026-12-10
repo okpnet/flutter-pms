@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "id": "report",
+  "path": "/report",
+  "name": "帳票",
+  "feature": "report",
+  "screenCode": "GR",
+  "model": null,
+  "classes": [
+    "report: ReportPrintView(Widget。packages/features/report/lib/src/report_print_view.dart)",
+    "report: ReportPrintViewModel(ViewModel。packages/features/report/lib/src/report_print_view_model.dart)"
+  ],
+  "screenFields": {
+    "displayed": [],
+    "unbound": [],
+    "boundTwice": []
+  },
+  "tests": [
+    {
+      "name": "モデル/対応するクラス",
+      "history": []
+    },
+    {
+      "name": "機能/テーブル・行・セル",
+      "history": []
+    },
+    {
+      "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",
+      "history": []
+    },
+    {
+      "name": "機能/ダイアログ",
+      "history": []
+    },
+    {
+      "name": "機能/ローディング",
+      "history": []
+    },
+    {
+      "name": "動作/クリック・タップ",
+      "history": []
+    },
+    {
+      "name": "動作/スクロール・スライド",
+      "history": []
+    },
+    {
+      "name": "動作/フォーカス",
+      "history": []
+    },
+    {
+      "name": "その他",
+      "history": []
+    }
+  ]
+}

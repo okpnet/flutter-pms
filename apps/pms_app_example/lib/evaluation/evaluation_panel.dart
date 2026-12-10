@@ -233,6 +233,7 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
                 softWrap: true,
               ),
             ),
+            _CopyButton(text: path, tooltip: 'プロパティ名をコピー($path)'),
           ],
         ),
       ),
@@ -306,9 +307,16 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
           for (final q in model['queries'] as List) ...[
             Padding(
               padding: const EdgeInsets.only(top: 4),
-              child: SelectableText(
-                'モデルクラス: ${model['rowType']}(${((q as Map)['file'] as String).split('/').last})',
-                style: theme.textTheme.labelMedium,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: SelectableText(
+                      'モデルクラス: ${model['rowType']}(${((q as Map)['file'] as String).split('/').last})',
+                      style: theme.textTheme.labelMedium,
+                    ),
+                  ),
+                  _CopyButton(text: '${model['rowType']}', tooltip: 'モデルクラス名をコピー(${model['rowType']})'),
+                ],
               ),
             ),
             for (final n in (q['tree'] as List).cast<Map<String, dynamic>>()) _treeNode(n, '', 0),
@@ -490,6 +498,52 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// クリップボードへコピーする小さなボタン(NC のコメントに、モデルクラス名・プロパティ名を貼るため)。
+/// 押すと 1.5 秒だけ印が変わる。
+class _CopyButton extends StatefulWidget {
+  const _CopyButton({required this.text, required this.tooltip});
+
+  final String text;
+  final String tooltip;
+
+  @override
+  State<_CopyButton> createState() => _CopyButtonState();
+}
+
+class _CopyButtonState extends State<_CopyButton> {
+  bool _done = false;
+  Timer? _timer;
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _copy() async {
+    await Clipboard.setData(ClipboardData(text: widget.text));
+    if (!mounted) return;
+    setState(() => _done = true);
+    _timer?.cancel();
+    _timer = Timer(const Duration(milliseconds: 1500), () {
+      if (mounted) setState(() => _done = false);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      tooltip: widget.tooltip,
+      visualDensity: VisualDensity.compact,
+      padding: EdgeInsets.zero,
+      constraints: const BoxConstraints.tightFor(width: 24, height: 24),
+      iconSize: 14,
+      icon: Icon(_done ? Icons.check : Icons.copy),
+      onPressed: _copy,
     );
   }
 }

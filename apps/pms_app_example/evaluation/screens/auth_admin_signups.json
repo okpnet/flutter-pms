@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "auth_admin_signups",
+  "path": "/auth/admin/signups",
+  "name": "アカウント管理(新規申請)",
+  "feature": "auth_files",
+  "screenCode": "UA",
+  "model": null,
+  "classes": [
+    "auth_files: AdminSignupsPage(Widget。packages/features/auth_files/lib/src/pages/admin_pages.dart)"
+  ],
+  "screenFields": {
+    "displayed": [],
+    "unbound": [],
+    "boundTwice": []
+  },
+  "tests": [
+    {
+      "name": "モデル/対応するクラス",
+      "history": []
+    },
+    {
+      "name": "機能/テーブル・行・セル",
+      "history": []
+    },
+    {
+      "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",
+      "history": []
+    },
+    {
+      "name": "機能/ダイアログ",
+      "history": []
+    },
+    {
+      "name": "機能/ローディング",
+      "history": []
+    },
+    {
+      "name": "動作/クリック・タップ",
+      "history": []
+    },
+    {
+      "name": "動作/スクロール・スライド",
+      "history": []
+    },
+    {
+      "name": "動作/フォーカス",
+      "history": []
+    },
+    {
+      "name": "その他",
+      "history": []
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "auth_forgot",
+  "path": "/auth/forgot",
+  "name": "パスワードを忘れた",
+  "feature": "auth_files",
+  "screenCode": "UR",
+  "model": null,
+  "classes": [
+    "auth_files: ForgotPage(Widget。packages/features/auth_files/lib/src/pages/forgot_page.dart)"
+  ],
+  "screenFields": {
+    "displayed": [],
+    "unbound": [],
+    "boundTwice": []
+  },
+  "tests": [
+    {
+      "name": "モデル/対応するクラス",
+      "history": []
+    },
+    {
+      "name": "機能/テーブル・行・セル",
+      "history": []
+    },
+    {
+      "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",
+      "history": []
+    },
+    {
+      "name": "機能/ダイアログ",
+      "history": []
+    },
+    {
+      "name": "機能/ローディング",
+      "history": []
+    },
+    {
+      "name": "動作/クリック・タップ",
+      "history": []
+    },
+    {
+      "name": "動作/スクロール・スライド",
+      "history": []
+    },
+    {
+      "name": "動作/フォーカス",
+      "history": []
+    },
+    {
+      "name": "その他",
+      "history": []
+    }
+  ]
+}

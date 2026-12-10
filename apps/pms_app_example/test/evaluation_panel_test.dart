@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pms_app/services/services.dart' show rootRouterProvider;
@@ -202,5 +203,23 @@ void main() {
     expect(find.text('評価'), findsOneWidget);
     expect(container.exists(rootRouterProvider), isFalse);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('パネル: モデルクラス名・プロパティ名をクリップボードへコピーできる', (tester) async {
+    final h = await pump(tester);
+    String? copied;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'Clipboard.setData') copied = (call.arguments as Map)['text'] as String?;
+      return null;
+    });
+    addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
+
+    await tester.tap(find.byTooltip('モデルクラス名をコピー(Thing)'));
+    await h.settle(1);
+    expect(copied, 'Thing');
+    await tester.tap(find.byTooltip('プロパティ名をコピー(title)'));
+    await h.settle(1);
+    expect(copied, 'title');
+    await h.settle(3);
   });
 }
