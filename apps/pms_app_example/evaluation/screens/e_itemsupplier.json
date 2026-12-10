@@ -1,0 +1,353 @@
+{
+  "version": 1,
+  "id": "e_itemsupplier",
+  "path": "/e/itemsupplier",
+  "name": "品目仕入先(台帳・編集)",
+  "feature": "item",
+  "screenCode": "IS",
+  "model": {
+    "rowType": "MstrItemSupplier",
+    "queries": [
+      {
+        "file": "packages/model_providers/purchasing_model/lib/src/graphql/item_supplier_page/item_supplier_page_read.graphql",
+        "tree": [
+          {
+            "property": "mstrItemSupplierId",
+            "field": "mstrItemSupplierId",
+            "type": "UUID",
+            "logical": "品目仕入先ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "mstrItemId",
+            "field": "mstrItemId",
+            "type": "UUID",
+            "logical": "品目",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "mstrStakeholderId",
+            "field": "mstrStakeholderId",
+            "type": "UUID",
+            "logical": "仕入先",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "priority",
+            "field": "priority",
+            "type": "Int",
+            "logical": "優先順位",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "supplierItemCode",
+            "field": "supplierItemCode",
+            "type": "String",
+            "logical": "仕入先品番",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "qualityInspectionTime",
+            "field": "qualityInspectionTime",
+            "type": "Interval",
+            "logical": "標準検品時間",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "seconds",
+                "field": "seconds",
+                "type": "Float",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "minutes",
+                "field": "minutes",
+                "type": "Int",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "hours",
+                "field": "hours",
+                "type": "Int",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "days",
+                "field": "days",
+                "type": "Int",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "months",
+                "field": "months",
+                "type": "Int",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "years",
+                "field": "years",
+                "type": "Int",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              }
+            ]
+          },
+          {
+            "property": "deliveryTime",
+            "field": "deliveryTime",
+            "type": "Interval",
+            "logical": "デリバリータイム",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "seconds",
+                "field": "seconds",
+                "type": "Float",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "minutes",
+                "field": "minutes",
+                "type": "Int",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "hours",
+                "field": "hours",
+                "type": "Int",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "days",
+                "field": "days",
+                "type": "Int",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "months",
+                "field": "months",
+                "type": "Int",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "years",
+                "field": "years",
+                "type": "Int",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              }
+            ]
+          },
+          {
+            "property": "minimumLotSize",
+            "field": "minimumLotSize",
+            "type": "BigFloat",
+            "logical": "最小発注ロット",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "cost",
+            "field": "cost",
+            "type": "BigFloat",
+            "logical": "単価",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "askingPrice",
+            "field": "askingPrice",
+            "type": "Boolean",
+            "logical": "言い値区分",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "revision",
+            "field": "revision",
+            "type": "Int",
+            "logical": "レビジョン",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "symbol",
+            "field": "symbol",
+            "type": "String",
+            "logical": "リニアシンボル",
+            "common": true,
+            "onScreen": false,
+            "needed": true
+          },
+          {
+            "property": "remarks",
+            "field": "remarks",
+            "type": "String",
+            "logical": "備考",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "updateAt",
+            "field": "updateAt",
+            "type": "Datetime",
+            "logical": "更新日時",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "remove",
+            "field": "remove",
+            "type": "Boolean",
+            "logical": "削除",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          }
+        ]
+      }
+    ],
+    "common": {
+      "required": [
+        "historyInfoStaffByUpdateUser",
+        "remarks",
+        "remove",
+        "revision",
+        "symbol",
+        "updateAt"
+      ],
+      "present": [
+        "remarks",
+        "remove",
+        "revision",
+        "symbol",
+        "updateAt"
+      ],
+      "missing": [
+        "historyInfoStaffByUpdateUser"
+      ],
+      "duplicated": []
+    }
+  },
+  "classes": [],
+  "screenFields": {
+    "displayed": [
+      "asking",
+      "cost",
+      "days",
+      "lot",
+      "supplier"
+    ],
+    "unbound": [
+      "asking",
+      "days",
+      "lot",
+      "supplier"
+    ],
+    "boundTwice": []
+  },
+  "tests": [
+    {
+      "name": "プロパティ/cost",
+      "history": []
+    },
+    {
+      "name": "プロパティ/symbol",
+      "history": []
+    },
+    {
+      "name": "モデル/共通列(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "モデル/画面の項目との一致(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "機能/テーブル・行・セル",
+      "history": []
+    },
+    {
+      "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",
+      "history": []
+    },
+    {
+      "name": "機能/ダイアログ",
+      "history": []
+    },
+    {
+      "name": "機能/ローディング",
+      "history": []
+    },
+    {
+      "name": "動作/クリック・タップ",
+      "history": []
+    },
+    {
+      "name": "動作/スクロール・スライド",
+      "history": []
+    },
+    {
+      "name": "動作/フォーカス",
+      "history": []
+    },
+    {
+      "name": "その他",
+      "history": []
+    }
+  ]
+}

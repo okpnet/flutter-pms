@@ -1,0 +1,136 @@
+# planchange(台帳・編集)(/e/planchange)
+
+- 機能: plan_change
+- 画面のコード: 
+
+## モデルのプロパティ(物理名 / 論理名 / 画面に定義 / 画面に必要)
+- packages/model_providers/plan_change_model/lib/src/graphql/plan_change_page/plan_change_page_read.graphql
+	- transPlanChangeId [定義:無 必要:無]
+	- symbol [定義:無 必要:有] (共通列)
+	- parentTransPlanChangeId [定義:無 必要:無]
+	- changeAt [定義:有 必要:有]
+	- transOrderDetailId [定義:無 必要:無]
+	- transPurchaseDetailId [定義:無 必要:無]
+	- transOperationsPlanId [定義:無 必要:無]
+	- transInventoryRequestId [定義:無 必要:無]
+	- transVisiterId [定義:無 必要:無]
+	- transShippingOrderDetailId [定義:無 必要:無]
+	- isOrderDetail / 対象: 受注明細 [定義:有 必要:有]
+	- isPurchaseDetail / 対象: 発注明細 [定義:有 必要:有]
+	- isOperationsPlan / 対象: 生産計画 [定義:有 必要:有]
+	- isInventoryRequest / 対象: 引当予約 [定義:有 必要:有]
+	- isVisiter / 対象: 棚ビジター(ロット) [定義:有 必要:有]
+	- isShippingOrderDetail / 対象: 出荷オーダー明細 [定義:有 必要:有]
+	- itemId [定義:無 必要:無]
+	- item [定義:無 必要:無]
+		- mstrItemId / 品目ID [定義:無 必要:無]
+		- code / 品目コード [定義:無 必要:無]
+		- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+		- labels [定義:無 必要:無]
+			- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+			- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+				- value [定義:無 必要:無]
+					- nodes [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:無 必要:無]
+	- rootTransOrderDetailId [定義:無 必要:無]
+	- root_order_detail [定義:無 必要:無]
+		- transOrderDetailId / 受注明細ID [定義:無 必要:無]
+		- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+	- isCancel / キャンセル(キャンセル数量が 0 より大きい) [定義:有 必要:有]
+	- isQuantityChange / 数量の変更 [定義:有 必要:有]
+	- isDateChange / 納期の変更 [定義:有 必要:有]
+	- isPostpone / 延期(納期を後ろへ) [定義:有 必要:有]
+	- isAdvance / 前倒し(納期を前へ) [定義:有 必要:有]
+	- isStop / 停止 [定義:有 必要:有]
+	- isResume / 再開 [定義:有 必要:有]
+	- isDiscontinue / 打ち切り [定義:有 必要:有]
+	- isRelease / 在庫にする(解除) [定義:有 必要:有]
+	- isHold / 押さえる(保管) [定義:有 必要:有]
+	- isScrap / 廃棄 [定義:有 必要:有]
+	- isDeliver / 顧客へ引き渡し [定義:有 必要:有]
+	- hasSettlement / 精算あり [定義:有 必要:有]
+	- isRoot / 起点の変更(親の変更が無い) [定義:有 必要:有]
+	- hasChildren / 下に処置がある [定義:無 必要:無]
+	- customerCause / 顧客の都合 [定義:有 必要:有]
+	- supplierCause / 仕入先・外注先の都合 [定義:有 必要:有]
+	- qualityCause / 品質の原因(異常の登録を促す) [定義:有 必要:有]
+	- fromMrp / MRP の提案から作られた [定義:有 必要:有]
+	- isReflected / MRP に反映済み [定義:有 必要:有]
+	- isUnreflected / MRP に未反映(再 MRP の対象) [定義:有 必要:有]
+	- oldQuantity [定義:有 必要:有]
+	- newQuantity [定義:有 必要:有]
+	- cancelQuantity [定義:有 必要:有]
+	- oldDate [定義:有 必要:有]
+	- newDate [定義:有 必要:有]
+	- oldStop [定義:無 必要:無]
+	- newStop [定義:無 必要:無]
+	- transContainerId [定義:無 必要:無]
+	- transOrderDetailSettlementId [定義:無 必要:無]
+	- changeReasonId [定義:無 必要:無]
+	- reason [定義:有 必要:有]
+	- stakeholderId [定義:無 必要:無]
+	- staffId [定義:無 必要:無]
+	- transMrpSuggestionId [定義:無 必要:無]
+	- reflectedTransMrpRunId [定義:無 必要:無]
+	- remarks [定義:無 必要:無] (共通列)
+	- updateAt [定義:無 必要:無] (共通列)
+
+## 共通列
+- 必要: remarks, symbol, updateAt
+- 含む: remarks, symbol, updateAt
+- モレ: 
+- ダブリ: 
+
+## 画面の項目
+- 表示: cancel_quantity, change_at, customer_cause, from_mrp, has_settlement, is_advance, is_cancel, is_date_change, is_deliver, is_discontinue, is_hold, is_inventory_request, is_operations_plan, is_order_detail, is_postpone, is_purchase_detail, is_quantity_change, is_reflected, is_release, is_resume, is_root, is_scrap, is_shipping_order_detail, is_stop, is_unreflected, is_visiter, item, new_date, new_quantity, old_date, old_quantity, quality_cause, reason, supplier_cause, symbol
+- モデルに無い(モレ): item, symbol
+- 重複して結び付く(ダブリ): 
+
+## テストの実行(履歴)
+- プロパティ/symbol: 未実施
+- プロパティ/changeAt: 未実施
+- プロパティ/isOrderDetail: 未実施
+- プロパティ/isPurchaseDetail: 未実施
+- プロパティ/isOperationsPlan: 未実施
+- プロパティ/isInventoryRequest: 未実施
+- プロパティ/isVisiter: 未実施
+- プロパティ/isShippingOrderDetail: 未実施
+- プロパティ/item.symbol: 未実施
+- プロパティ/root_order_detail.symbol: 未実施
+- プロパティ/isCancel: 未実施
+- プロパティ/isQuantityChange: 未実施
+- プロパティ/isDateChange: 未実施
+- プロパティ/isPostpone: 未実施
+- プロパティ/isAdvance: 未実施
+- プロパティ/isStop: 未実施
+- プロパティ/isResume: 未実施
+- プロパティ/isDiscontinue: 未実施
+- プロパティ/isRelease: 未実施
+- プロパティ/isHold: 未実施
+- プロパティ/isScrap: 未実施
+- プロパティ/isDeliver: 未実施
+- プロパティ/hasSettlement: 未実施
+- プロパティ/isRoot: 未実施
+- プロパティ/customerCause: 未実施
+- プロパティ/supplierCause: 未実施
+- プロパティ/qualityCause: 未実施
+- プロパティ/fromMrp: 未実施
+- プロパティ/isReflected: 未実施
+- プロパティ/isUnreflected: 未実施
+- プロパティ/oldQuantity: 未実施
+- プロパティ/newQuantity: 未実施
+- プロパティ/cancelQuantity: 未実施
+- プロパティ/oldDate: 未実施
+- プロパティ/newDate: 未実施
+- プロパティ/reason: 未実施
+- モデル/共通列(モレ・ダブリ): 未実施
+- モデル/画面の項目との一致(モレ・ダブリ): 未実施
+- 機能/テーブル・行・セル: 未実施
+- 機能/インプット(テキスト・チェックボックス・セレクトなど): 未実施
+- 機能/ダイアログ: 未実施
+- 機能/ローディング: 未実施
+- 動作/クリック・タップ: 未実施
+- 動作/スクロール・スライド: 未実施
+- 動作/フォーカス: 未実施
+- その他: 未実施

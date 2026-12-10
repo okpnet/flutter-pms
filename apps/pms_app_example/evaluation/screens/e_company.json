@@ -1,0 +1,3261 @@
+{
+  "version": 1,
+  "id": "e_company",
+  "path": "/e/company",
+  "name": "会社情報(台帳・編集)",
+  "feature": "organization",
+  "screenCode": "OC",
+  "model": {
+    "rowType": "InfoCompany",
+    "queries": [
+      {
+        "file": "packages/model_providers/organization_model/lib/src/graphql/company_page/company_page_read.graphql",
+        "tree": [
+          {
+            "property": "infoCompanyId",
+            "field": "infoCompanyId",
+            "type": "UUID",
+            "logical": "会社ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "labels",
+            "field": "sharedAppellationByNames",
+            "type": "SharedAppellation",
+            "logical": "",
+            "common": false,
+            "onScreen": true,
+            "needed": false,
+            "children": [
+              {
+                "property": "sharedAppellationsId",
+                "field": "sharedAppellationsId",
+                "type": "UUID",
+                "logical": "呼称セットID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "sharedDictionaryBySharedDictionaryNameId",
+                "field": "sharedDictionaryBySharedDictionaryNameId",
+                "type": "SharedDictionary",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "sharedDictionaryId",
+                    "field": "sharedDictionaryId",
+                    "type": "UUID",
+                    "logical": "共有辞書ID",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "value",
+                    "field": "sharedDictionaryValuesBySharedDictionaryId",
+                    "type": "SharedDictionaryValuesConnection",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "nodes",
+                        "field": "nodes",
+                        "type": "SharedDictionaryValue",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "dictionaryValue",
+                            "field": "dictionaryValue",
+                            "type": "String",
+                            "logical": "値",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "sharedDictionaryBySharedDictionaryPronunciationId",
+                "field": "sharedDictionaryBySharedDictionaryPronunciationId",
+                "type": "SharedDictionary",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "sharedDictionaryId",
+                    "field": "sharedDictionaryId",
+                    "type": "UUID",
+                    "logical": "共有辞書ID",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "value",
+                    "field": "sharedDictionaryValuesBySharedDictionaryId",
+                    "type": "SharedDictionaryValuesConnection",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "nodes",
+                        "field": "nodes",
+                        "type": "SharedDictionaryValue",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "dictionaryValue",
+                            "field": "dictionaryValue",
+                            "type": "String",
+                            "logical": "値",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "sharedDictionaryBySharedDictionaryNicknameId",
+                "field": "sharedDictionaryBySharedDictionaryNicknameId",
+                "type": "SharedDictionary",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "sharedDictionaryId",
+                    "field": "sharedDictionaryId",
+                    "type": "UUID",
+                    "logical": "共有辞書ID",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "value",
+                    "field": "sharedDictionaryValuesBySharedDictionaryId",
+                    "type": "SharedDictionaryValuesConnection",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "nodes",
+                        "field": "nodes",
+                        "type": "SharedDictionaryValue",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "dictionaryValue",
+                            "field": "dictionaryValue",
+                            "type": "String",
+                            "logical": "値",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "property": "webPage",
+            "field": "webPage",
+            "type": "String",
+            "logical": "ホームページ",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "ceo_labels",
+            "field": "sharedAppellationByCeoNames",
+            "type": "SharedAppellation",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "sharedAppellationsId",
+                "field": "sharedAppellationsId",
+                "type": "UUID",
+                "logical": "呼称セットID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "sharedDictionaryBySharedDictionaryNameId",
+                "field": "sharedDictionaryBySharedDictionaryNameId",
+                "type": "SharedDictionary",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "sharedDictionaryId",
+                    "field": "sharedDictionaryId",
+                    "type": "UUID",
+                    "logical": "共有辞書ID",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "value",
+                    "field": "sharedDictionaryValuesBySharedDictionaryId",
+                    "type": "SharedDictionaryValuesConnection",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "nodes",
+                        "field": "nodes",
+                        "type": "SharedDictionaryValue",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "dictionaryValue",
+                            "field": "dictionaryValue",
+                            "type": "String",
+                            "logical": "値",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "sharedDictionaryBySharedDictionaryPronunciationId",
+                "field": "sharedDictionaryBySharedDictionaryPronunciationId",
+                "type": "SharedDictionary",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "sharedDictionaryId",
+                    "field": "sharedDictionaryId",
+                    "type": "UUID",
+                    "logical": "共有辞書ID",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "value",
+                    "field": "sharedDictionaryValuesBySharedDictionaryId",
+                    "type": "SharedDictionaryValuesConnection",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "nodes",
+                        "field": "nodes",
+                        "type": "SharedDictionaryValue",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "dictionaryValue",
+                            "field": "dictionaryValue",
+                            "type": "String",
+                            "logical": "値",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "sharedDictionaryBySharedDictionaryNicknameId",
+                "field": "sharedDictionaryBySharedDictionaryNicknameId",
+                "type": "SharedDictionary",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "sharedDictionaryId",
+                    "field": "sharedDictionaryId",
+                    "type": "UUID",
+                    "logical": "共有辞書ID",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "value",
+                    "field": "sharedDictionaryValuesBySharedDictionaryId",
+                    "type": "SharedDictionaryValuesConnection",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "nodes",
+                        "field": "nodes",
+                        "type": "SharedDictionaryValue",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "dictionaryValue",
+                            "field": "dictionaryValue",
+                            "type": "String",
+                            "logical": "値",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "property": "provisions",
+            "field": "infoProvisionsByInfoCompanyId",
+            "type": "InfoProvisionsConnection",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "totalCount",
+                "field": "totalCount",
+                "type": "Int",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "pageInfo",
+                "field": "pageInfo",
+                "type": "PageInfo",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "hasNextPage",
+                    "field": "hasNextPage",
+                    "type": "Boolean",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "endCursor",
+                    "field": "endCursor",
+                    "type": "Cursor",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  }
+                ]
+              },
+              {
+                "property": "nodes",
+                "field": "nodes",
+                "type": "InfoProvision",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "infoProvisionId",
+                    "field": "infoProvisionId",
+                    "type": "UUID",
+                    "logical": "提供ID",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "infoCompanyId",
+                    "field": "infoCompanyId",
+                    "type": "UUID",
+                    "logical": "会社ID",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "code",
+                    "field": "code",
+                    "type": "String",
+                    "logical": "提供コード",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "labels",
+                    "field": "sharedAppellationByNames",
+                    "type": "SharedAppellation",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "sharedAppellationsId",
+                        "field": "sharedAppellationsId",
+                        "type": "UUID",
+                        "logical": "呼称セットID",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "sharedDictionaryBySharedDictionaryNameId",
+                        "field": "sharedDictionaryBySharedDictionaryNameId",
+                        "type": "SharedDictionary",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "sharedDictionaryId",
+                            "field": "sharedDictionaryId",
+                            "type": "UUID",
+                            "logical": "共有辞書ID",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false
+                          },
+                          {
+                            "property": "value",
+                            "field": "sharedDictionaryValuesBySharedDictionaryId",
+                            "type": "SharedDictionaryValuesConnection",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "nodes",
+                                "field": "nodes",
+                                "type": "SharedDictionaryValue",
+                                "logical": "",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false,
+                                "children": [
+                                  {
+                                    "property": "dictionaryValue",
+                                    "field": "dictionaryValue",
+                                    "type": "String",
+                                    "logical": "値",
+                                    "common": false,
+                                    "onScreen": false,
+                                    "needed": false
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "property": "sharedDictionaryBySharedDictionaryPronunciationId",
+                        "field": "sharedDictionaryBySharedDictionaryPronunciationId",
+                        "type": "SharedDictionary",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "sharedDictionaryId",
+                            "field": "sharedDictionaryId",
+                            "type": "UUID",
+                            "logical": "共有辞書ID",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false
+                          },
+                          {
+                            "property": "value",
+                            "field": "sharedDictionaryValuesBySharedDictionaryId",
+                            "type": "SharedDictionaryValuesConnection",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "nodes",
+                                "field": "nodes",
+                                "type": "SharedDictionaryValue",
+                                "logical": "",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false,
+                                "children": [
+                                  {
+                                    "property": "dictionaryValue",
+                                    "field": "dictionaryValue",
+                                    "type": "String",
+                                    "logical": "値",
+                                    "common": false,
+                                    "onScreen": false,
+                                    "needed": false
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "property": "sharedDictionaryBySharedDictionaryNicknameId",
+                        "field": "sharedDictionaryBySharedDictionaryNicknameId",
+                        "type": "SharedDictionary",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "sharedDictionaryId",
+                            "field": "sharedDictionaryId",
+                            "type": "UUID",
+                            "logical": "共有辞書ID",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false
+                          },
+                          {
+                            "property": "value",
+                            "field": "sharedDictionaryValuesBySharedDictionaryId",
+                            "type": "SharedDictionaryValuesConnection",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "nodes",
+                                "field": "nodes",
+                                "type": "SharedDictionaryValue",
+                                "logical": "",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false,
+                                "children": [
+                                  {
+                                    "property": "dictionaryValue",
+                                    "field": "dictionaryValue",
+                                    "type": "String",
+                                    "logical": "値",
+                                    "common": false,
+                                    "onScreen": false,
+                                    "needed": false
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "property": "detailTexts",
+                    "field": "sharedTextByDetails",
+                    "type": "SharedText",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "sharedTextId",
+                        "field": "sharedTextId",
+                        "type": "UUID",
+                        "logical": "共有テキストID",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "value",
+                        "field": "sharedTextValuesBySharedTextId",
+                        "type": "SharedTextValuesConnection",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "nodes",
+                            "field": "nodes",
+                            "type": "SharedTextValue",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "charCount",
+                                "field": "charCount",
+                                "type": "Int",
+                                "logical": "文字数",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              },
+                              {
+                                "property": "leadText",
+                                "field": "leadText",
+                                "type": "String",
+                                "logical": "導入文",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "property": "symbol",
+                    "field": "symbol",
+                    "type": "String",
+                    "logical": "リニアシンボル",
+                    "common": true,
+                    "onScreen": false,
+                    "needed": true
+                  },
+                  {
+                    "property": "remarks",
+                    "field": "remarks",
+                    "type": "String",
+                    "logical": "備考",
+                    "common": true,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "stakeholder_provision_count",
+                    "field": "vProvisionStakeholderProvisionCountByInfoProvisionId",
+                    "type": "VProvisionStakeholderProvisionCount",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "infoProvisionId",
+                        "field": "infoProvisionId",
+                        "type": "UUID",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      }
+                    ]
+                  },
+                  {
+                    "property": "item_provision_count",
+                    "field": "vProvisionItemProvisionCountByInfoProvisionId",
+                    "type": "VProvisionItemProvisionCount",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "infoProvisionId",
+                        "field": "infoProvisionId",
+                        "type": "UUID",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      }
+                    ]
+                  },
+                  {
+                    "property": "equipment_provision_count",
+                    "field": "vProvisionEquipmentProvisionCountByInfoProvisionId",
+                    "type": "VProvisionEquipmentProvisionCount",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "infoProvisionId",
+                        "field": "infoProvisionId",
+                        "type": "UUID",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      }
+                    ]
+                  },
+                  {
+                    "property": "updateAt",
+                    "field": "updateAt",
+                    "type": "Datetime",
+                    "logical": "更新日時",
+                    "common": true,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "remove",
+                    "field": "remove",
+                    "type": "Boolean",
+                    "logical": "削除",
+                    "common": true,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "update_user",
+                    "field": "historyInfoStaffByUpdateUserHistoryIdAndUpdateUserId",
+                    "type": "HistoryInfoStaff",
+                    "logical": "",
+                    "common": true,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "historyId",
+                        "field": "historyId",
+                        "type": "UUID",
+                        "logical": "履歴ID",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "infoStaffId",
+                        "field": "infoStaffId",
+                        "type": "UUID",
+                        "logical": "担当者ID",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "infoCompanyId",
+                        "field": "infoCompanyId",
+                        "type": "UUID",
+                        "logical": "会社ID",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "code",
+                        "field": "code",
+                        "type": "String",
+                        "logical": "担当者コード",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "name",
+                        "field": "sharedAppellationByNames",
+                        "type": "SharedAppellation",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "sharedAppellationsId",
+                            "field": "sharedAppellationsId",
+                            "type": "UUID",
+                            "logical": "呼称セットID",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false
+                          },
+                          {
+                            "property": "sharedDictionaryBySharedDictionaryNameId",
+                            "field": "sharedDictionaryBySharedDictionaryNameId",
+                            "type": "SharedDictionary",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "sharedDictionaryId",
+                                "field": "sharedDictionaryId",
+                                "type": "UUID",
+                                "logical": "共有辞書ID",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              },
+                              {
+                                "property": "value",
+                                "field": "sharedDictionaryValuesBySharedDictionaryId",
+                                "type": "SharedDictionaryValuesConnection",
+                                "logical": "",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false,
+                                "children": [
+                                  {
+                                    "property": "nodes",
+                                    "field": "nodes",
+                                    "type": "SharedDictionaryValue",
+                                    "logical": "",
+                                    "common": false,
+                                    "onScreen": false,
+                                    "needed": false,
+                                    "children": [
+                                      {
+                                        "property": "dictionaryValue",
+                                        "field": "dictionaryValue",
+                                        "type": "String",
+                                        "logical": "値",
+                                        "common": false,
+                                        "onScreen": false,
+                                        "needed": false
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "property": "sharedDictionaryBySharedDictionaryPronunciationId",
+                            "field": "sharedDictionaryBySharedDictionaryPronunciationId",
+                            "type": "SharedDictionary",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "sharedDictionaryId",
+                                "field": "sharedDictionaryId",
+                                "type": "UUID",
+                                "logical": "共有辞書ID",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              },
+                              {
+                                "property": "value",
+                                "field": "sharedDictionaryValuesBySharedDictionaryId",
+                                "type": "SharedDictionaryValuesConnection",
+                                "logical": "",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false,
+                                "children": [
+                                  {
+                                    "property": "nodes",
+                                    "field": "nodes",
+                                    "type": "SharedDictionaryValue",
+                                    "logical": "",
+                                    "common": false,
+                                    "onScreen": false,
+                                    "needed": false,
+                                    "children": [
+                                      {
+                                        "property": "dictionaryValue",
+                                        "field": "dictionaryValue",
+                                        "type": "String",
+                                        "logical": "値",
+                                        "common": false,
+                                        "onScreen": false,
+                                        "needed": false
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "property": "sharedDictionaryBySharedDictionaryNicknameId",
+                            "field": "sharedDictionaryBySharedDictionaryNicknameId",
+                            "type": "SharedDictionary",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "sharedDictionaryId",
+                                "field": "sharedDictionaryId",
+                                "type": "UUID",
+                                "logical": "共有辞書ID",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              },
+                              {
+                                "property": "value",
+                                "field": "sharedDictionaryValuesBySharedDictionaryId",
+                                "type": "SharedDictionaryValuesConnection",
+                                "logical": "",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false,
+                                "children": [
+                                  {
+                                    "property": "nodes",
+                                    "field": "nodes",
+                                    "type": "SharedDictionaryValue",
+                                    "logical": "",
+                                    "common": false,
+                                    "onScreen": false,
+                                    "needed": false,
+                                    "children": [
+                                      {
+                                        "property": "dictionaryValue",
+                                        "field": "dictionaryValue",
+                                        "type": "String",
+                                        "logical": "値",
+                                        "common": false,
+                                        "onScreen": false,
+                                        "needed": false
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "property": "sex",
+                        "field": "sex",
+                        "type": "String",
+                        "logical": "性別",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "phone",
+                        "field": "phone",
+                        "type": "String",
+                        "logical": "電話",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "symbol",
+                        "field": "symbol",
+                        "type": "String",
+                        "logical": "リニアシンボル",
+                        "common": true,
+                        "onScreen": false,
+                        "needed": true
+                      },
+                      {
+                        "property": "privatePhone",
+                        "field": "privatePhone",
+                        "type": "String",
+                        "logical": "緊急電話",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "property": "symbol",
+            "field": "symbol",
+            "type": "String",
+            "logical": "リニアシンボル",
+            "common": true,
+            "onScreen": false,
+            "needed": true
+          },
+          {
+            "property": "remarks",
+            "field": "remarks",
+            "type": "String",
+            "logical": "備考",
+            "common": true,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "address",
+            "field": "infoAddressByInfoAddressId",
+            "type": "InfoAddress",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "infoAddressId",
+                "field": "infoAddressId",
+                "type": "UUID",
+                "logical": "住所ID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "countryCode2",
+                "field": "countryCode2",
+                "type": "String",
+                "logical": "国",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "zipCode",
+                "field": "zipCode",
+                "type": "String",
+                "logical": "郵便番号",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "address1",
+                "field": "sharedAppellationByAddress1",
+                "type": "SharedAppellation",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "sharedAppellationsId",
+                    "field": "sharedAppellationsId",
+                    "type": "UUID",
+                    "logical": "呼称セットID",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "sharedDictionaryBySharedDictionaryNameId",
+                    "field": "sharedDictionaryBySharedDictionaryNameId",
+                    "type": "SharedDictionary",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "sharedDictionaryId",
+                        "field": "sharedDictionaryId",
+                        "type": "UUID",
+                        "logical": "共有辞書ID",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "value",
+                        "field": "sharedDictionaryValuesBySharedDictionaryId",
+                        "type": "SharedDictionaryValuesConnection",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "nodes",
+                            "field": "nodes",
+                            "type": "SharedDictionaryValue",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "dictionaryValue",
+                                "field": "dictionaryValue",
+                                "type": "String",
+                                "logical": "値",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "property": "sharedDictionaryBySharedDictionaryPronunciationId",
+                    "field": "sharedDictionaryBySharedDictionaryPronunciationId",
+                    "type": "SharedDictionary",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "sharedDictionaryId",
+                        "field": "sharedDictionaryId",
+                        "type": "UUID",
+                        "logical": "共有辞書ID",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "value",
+                        "field": "sharedDictionaryValuesBySharedDictionaryId",
+                        "type": "SharedDictionaryValuesConnection",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "nodes",
+                            "field": "nodes",
+                            "type": "SharedDictionaryValue",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "dictionaryValue",
+                                "field": "dictionaryValue",
+                                "type": "String",
+                                "logical": "値",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "property": "sharedDictionaryBySharedDictionaryNicknameId",
+                    "field": "sharedDictionaryBySharedDictionaryNicknameId",
+                    "type": "SharedDictionary",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "sharedDictionaryId",
+                        "field": "sharedDictionaryId",
+                        "type": "UUID",
+                        "logical": "共有辞書ID",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "value",
+                        "field": "sharedDictionaryValuesBySharedDictionaryId",
+                        "type": "SharedDictionaryValuesConnection",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "nodes",
+                            "field": "nodes",
+                            "type": "SharedDictionaryValue",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "dictionaryValue",
+                                "field": "dictionaryValue",
+                                "type": "String",
+                                "logical": "値",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "address2",
+                "field": "sharedAppellationByAddress2",
+                "type": "SharedAppellation",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "sharedAppellationsId",
+                    "field": "sharedAppellationsId",
+                    "type": "UUID",
+                    "logical": "呼称セットID",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "sharedDictionaryBySharedDictionaryNameId",
+                    "field": "sharedDictionaryBySharedDictionaryNameId",
+                    "type": "SharedDictionary",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "sharedDictionaryId",
+                        "field": "sharedDictionaryId",
+                        "type": "UUID",
+                        "logical": "共有辞書ID",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "value",
+                        "field": "sharedDictionaryValuesBySharedDictionaryId",
+                        "type": "SharedDictionaryValuesConnection",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "nodes",
+                            "field": "nodes",
+                            "type": "SharedDictionaryValue",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "dictionaryValue",
+                                "field": "dictionaryValue",
+                                "type": "String",
+                                "logical": "値",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "property": "sharedDictionaryBySharedDictionaryPronunciationId",
+                    "field": "sharedDictionaryBySharedDictionaryPronunciationId",
+                    "type": "SharedDictionary",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "sharedDictionaryId",
+                        "field": "sharedDictionaryId",
+                        "type": "UUID",
+                        "logical": "共有辞書ID",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "value",
+                        "field": "sharedDictionaryValuesBySharedDictionaryId",
+                        "type": "SharedDictionaryValuesConnection",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "nodes",
+                            "field": "nodes",
+                            "type": "SharedDictionaryValue",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "dictionaryValue",
+                                "field": "dictionaryValue",
+                                "type": "String",
+                                "logical": "値",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "property": "sharedDictionaryBySharedDictionaryNicknameId",
+                    "field": "sharedDictionaryBySharedDictionaryNicknameId",
+                    "type": "SharedDictionary",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "sharedDictionaryId",
+                        "field": "sharedDictionaryId",
+                        "type": "UUID",
+                        "logical": "共有辞書ID",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "value",
+                        "field": "sharedDictionaryValuesBySharedDictionaryId",
+                        "type": "SharedDictionaryValuesConnection",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "nodes",
+                            "field": "nodes",
+                            "type": "SharedDictionaryValue",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "dictionaryValue",
+                                "field": "dictionaryValue",
+                                "type": "String",
+                                "logical": "値",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "building",
+                "field": "sharedAppellationByBuilding",
+                "type": "SharedAppellation",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "sharedAppellationsId",
+                    "field": "sharedAppellationsId",
+                    "type": "UUID",
+                    "logical": "呼称セットID",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "sharedDictionaryBySharedDictionaryNameId",
+                    "field": "sharedDictionaryBySharedDictionaryNameId",
+                    "type": "SharedDictionary",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "sharedDictionaryId",
+                        "field": "sharedDictionaryId",
+                        "type": "UUID",
+                        "logical": "共有辞書ID",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "value",
+                        "field": "sharedDictionaryValuesBySharedDictionaryId",
+                        "type": "SharedDictionaryValuesConnection",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "nodes",
+                            "field": "nodes",
+                            "type": "SharedDictionaryValue",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "dictionaryValue",
+                                "field": "dictionaryValue",
+                                "type": "String",
+                                "logical": "値",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "property": "sharedDictionaryBySharedDictionaryPronunciationId",
+                    "field": "sharedDictionaryBySharedDictionaryPronunciationId",
+                    "type": "SharedDictionary",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "sharedDictionaryId",
+                        "field": "sharedDictionaryId",
+                        "type": "UUID",
+                        "logical": "共有辞書ID",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "value",
+                        "field": "sharedDictionaryValuesBySharedDictionaryId",
+                        "type": "SharedDictionaryValuesConnection",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "nodes",
+                            "field": "nodes",
+                            "type": "SharedDictionaryValue",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "dictionaryValue",
+                                "field": "dictionaryValue",
+                                "type": "String",
+                                "logical": "値",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "property": "sharedDictionaryBySharedDictionaryNicknameId",
+                    "field": "sharedDictionaryBySharedDictionaryNicknameId",
+                    "type": "SharedDictionary",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "sharedDictionaryId",
+                        "field": "sharedDictionaryId",
+                        "type": "UUID",
+                        "logical": "共有辞書ID",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "value",
+                        "field": "sharedDictionaryValuesBySharedDictionaryId",
+                        "type": "SharedDictionaryValuesConnection",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "nodes",
+                            "field": "nodes",
+                            "type": "SharedDictionaryValue",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "dictionaryValue",
+                                "field": "dictionaryValue",
+                                "type": "String",
+                                "logical": "値",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "phone",
+                "field": "phone",
+                "type": "String",
+                "logical": "電話番号",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "faxNumber",
+                "field": "faxNumber",
+                "type": "String",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              }
+            ]
+          },
+          {
+            "property": "offices",
+            "field": "infoOfficesByInfoCompanyId",
+            "type": "InfoOfficesConnection",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "totalCount",
+                "field": "totalCount",
+                "type": "Int",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "pageInfo",
+                "field": "pageInfo",
+                "type": "PageInfo",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "hasNextPage",
+                    "field": "hasNextPage",
+                    "type": "Boolean",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "endCursor",
+                    "field": "endCursor",
+                    "type": "Cursor",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  }
+                ]
+              },
+              {
+                "property": "nodes",
+                "field": "nodes",
+                "type": "InfoOffice",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "infoOfficeId",
+                    "field": "infoOfficeId",
+                    "type": "UUID",
+                    "logical": "事業所ID",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "infoCompanyId",
+                    "field": "infoCompanyId",
+                    "type": "UUID",
+                    "logical": "会社ID",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "infoAddressId",
+                    "field": "infoAddressId",
+                    "type": "UUID",
+                    "logical": "住所ID",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "code",
+                    "field": "code",
+                    "type": "String",
+                    "logical": "事業所コード",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "labels",
+                    "field": "sharedAppellationByNames",
+                    "type": "SharedAppellation",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "sharedAppellationsId",
+                        "field": "sharedAppellationsId",
+                        "type": "UUID",
+                        "logical": "呼称セットID",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "sharedDictionaryBySharedDictionaryNameId",
+                        "field": "sharedDictionaryBySharedDictionaryNameId",
+                        "type": "SharedDictionary",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "sharedDictionaryId",
+                            "field": "sharedDictionaryId",
+                            "type": "UUID",
+                            "logical": "共有辞書ID",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false
+                          },
+                          {
+                            "property": "value",
+                            "field": "sharedDictionaryValuesBySharedDictionaryId",
+                            "type": "SharedDictionaryValuesConnection",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "nodes",
+                                "field": "nodes",
+                                "type": "SharedDictionaryValue",
+                                "logical": "",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false,
+                                "children": [
+                                  {
+                                    "property": "dictionaryValue",
+                                    "field": "dictionaryValue",
+                                    "type": "String",
+                                    "logical": "値",
+                                    "common": false,
+                                    "onScreen": false,
+                                    "needed": false
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "property": "sharedDictionaryBySharedDictionaryPronunciationId",
+                        "field": "sharedDictionaryBySharedDictionaryPronunciationId",
+                        "type": "SharedDictionary",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "sharedDictionaryId",
+                            "field": "sharedDictionaryId",
+                            "type": "UUID",
+                            "logical": "共有辞書ID",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false
+                          },
+                          {
+                            "property": "value",
+                            "field": "sharedDictionaryValuesBySharedDictionaryId",
+                            "type": "SharedDictionaryValuesConnection",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "nodes",
+                                "field": "nodes",
+                                "type": "SharedDictionaryValue",
+                                "logical": "",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false,
+                                "children": [
+                                  {
+                                    "property": "dictionaryValue",
+                                    "field": "dictionaryValue",
+                                    "type": "String",
+                                    "logical": "値",
+                                    "common": false,
+                                    "onScreen": false,
+                                    "needed": false
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "property": "sharedDictionaryBySharedDictionaryNicknameId",
+                        "field": "sharedDictionaryBySharedDictionaryNicknameId",
+                        "type": "SharedDictionary",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "sharedDictionaryId",
+                            "field": "sharedDictionaryId",
+                            "type": "UUID",
+                            "logical": "共有辞書ID",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false
+                          },
+                          {
+                            "property": "value",
+                            "field": "sharedDictionaryValuesBySharedDictionaryId",
+                            "type": "SharedDictionaryValuesConnection",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "nodes",
+                                "field": "nodes",
+                                "type": "SharedDictionaryValue",
+                                "logical": "",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false,
+                                "children": [
+                                  {
+                                    "property": "dictionaryValue",
+                                    "field": "dictionaryValue",
+                                    "type": "String",
+                                    "logical": "値",
+                                    "common": false,
+                                    "onScreen": false,
+                                    "needed": false
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "property": "address",
+                    "field": "infoAddressByInfoAddressId",
+                    "type": "InfoAddress",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "infoAddressId",
+                        "field": "infoAddressId",
+                        "type": "UUID",
+                        "logical": "住所ID",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "countryCode2",
+                        "field": "countryCode2",
+                        "type": "String",
+                        "logical": "国",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "zipCode",
+                        "field": "zipCode",
+                        "type": "String",
+                        "logical": "郵便番号",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "address1",
+                        "field": "sharedAppellationByAddress1",
+                        "type": "SharedAppellation",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "sharedAppellationsId",
+                            "field": "sharedAppellationsId",
+                            "type": "UUID",
+                            "logical": "呼称セットID",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false
+                          },
+                          {
+                            "property": "sharedDictionaryBySharedDictionaryNameId",
+                            "field": "sharedDictionaryBySharedDictionaryNameId",
+                            "type": "SharedDictionary",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "sharedDictionaryId",
+                                "field": "sharedDictionaryId",
+                                "type": "UUID",
+                                "logical": "共有辞書ID",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              },
+                              {
+                                "property": "value",
+                                "field": "sharedDictionaryValuesBySharedDictionaryId",
+                                "type": "SharedDictionaryValuesConnection",
+                                "logical": "",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false,
+                                "children": [
+                                  {
+                                    "property": "nodes",
+                                    "field": "nodes",
+                                    "type": "SharedDictionaryValue",
+                                    "logical": "",
+                                    "common": false,
+                                    "onScreen": false,
+                                    "needed": false,
+                                    "children": [
+                                      {
+                                        "property": "dictionaryValue",
+                                        "field": "dictionaryValue",
+                                        "type": "String",
+                                        "logical": "値",
+                                        "common": false,
+                                        "onScreen": false,
+                                        "needed": false
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "property": "sharedDictionaryBySharedDictionaryPronunciationId",
+                            "field": "sharedDictionaryBySharedDictionaryPronunciationId",
+                            "type": "SharedDictionary",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "sharedDictionaryId",
+                                "field": "sharedDictionaryId",
+                                "type": "UUID",
+                                "logical": "共有辞書ID",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              },
+                              {
+                                "property": "value",
+                                "field": "sharedDictionaryValuesBySharedDictionaryId",
+                                "type": "SharedDictionaryValuesConnection",
+                                "logical": "",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false,
+                                "children": [
+                                  {
+                                    "property": "nodes",
+                                    "field": "nodes",
+                                    "type": "SharedDictionaryValue",
+                                    "logical": "",
+                                    "common": false,
+                                    "onScreen": false,
+                                    "needed": false,
+                                    "children": [
+                                      {
+                                        "property": "dictionaryValue",
+                                        "field": "dictionaryValue",
+                                        "type": "String",
+                                        "logical": "値",
+                                        "common": false,
+                                        "onScreen": false,
+                                        "needed": false
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "property": "sharedDictionaryBySharedDictionaryNicknameId",
+                            "field": "sharedDictionaryBySharedDictionaryNicknameId",
+                            "type": "SharedDictionary",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "sharedDictionaryId",
+                                "field": "sharedDictionaryId",
+                                "type": "UUID",
+                                "logical": "共有辞書ID",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              },
+                              {
+                                "property": "value",
+                                "field": "sharedDictionaryValuesBySharedDictionaryId",
+                                "type": "SharedDictionaryValuesConnection",
+                                "logical": "",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false,
+                                "children": [
+                                  {
+                                    "property": "nodes",
+                                    "field": "nodes",
+                                    "type": "SharedDictionaryValue",
+                                    "logical": "",
+                                    "common": false,
+                                    "onScreen": false,
+                                    "needed": false,
+                                    "children": [
+                                      {
+                                        "property": "dictionaryValue",
+                                        "field": "dictionaryValue",
+                                        "type": "String",
+                                        "logical": "値",
+                                        "common": false,
+                                        "onScreen": false,
+                                        "needed": false
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "property": "address2",
+                        "field": "sharedAppellationByAddress2",
+                        "type": "SharedAppellation",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "sharedAppellationsId",
+                            "field": "sharedAppellationsId",
+                            "type": "UUID",
+                            "logical": "呼称セットID",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false
+                          },
+                          {
+                            "property": "sharedDictionaryBySharedDictionaryNameId",
+                            "field": "sharedDictionaryBySharedDictionaryNameId",
+                            "type": "SharedDictionary",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "sharedDictionaryId",
+                                "field": "sharedDictionaryId",
+                                "type": "UUID",
+                                "logical": "共有辞書ID",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              },
+                              {
+                                "property": "value",
+                                "field": "sharedDictionaryValuesBySharedDictionaryId",
+                                "type": "SharedDictionaryValuesConnection",
+                                "logical": "",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false,
+                                "children": [
+                                  {
+                                    "property": "nodes",
+                                    "field": "nodes",
+                                    "type": "SharedDictionaryValue",
+                                    "logical": "",
+                                    "common": false,
+                                    "onScreen": false,
+                                    "needed": false,
+                                    "children": [
+                                      {
+                                        "property": "dictionaryValue",
+                                        "field": "dictionaryValue",
+                                        "type": "String",
+                                        "logical": "値",
+                                        "common": false,
+                                        "onScreen": false,
+                                        "needed": false
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "property": "sharedDictionaryBySharedDictionaryPronunciationId",
+                            "field": "sharedDictionaryBySharedDictionaryPronunciationId",
+                            "type": "SharedDictionary",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "sharedDictionaryId",
+                                "field": "sharedDictionaryId",
+                                "type": "UUID",
+                                "logical": "共有辞書ID",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              },
+                              {
+                                "property": "value",
+                                "field": "sharedDictionaryValuesBySharedDictionaryId",
+                                "type": "SharedDictionaryValuesConnection",
+                                "logical": "",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false,
+                                "children": [
+                                  {
+                                    "property": "nodes",
+                                    "field": "nodes",
+                                    "type": "SharedDictionaryValue",
+                                    "logical": "",
+                                    "common": false,
+                                    "onScreen": false,
+                                    "needed": false,
+                                    "children": [
+                                      {
+                                        "property": "dictionaryValue",
+                                        "field": "dictionaryValue",
+                                        "type": "String",
+                                        "logical": "値",
+                                        "common": false,
+                                        "onScreen": false,
+                                        "needed": false
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "property": "sharedDictionaryBySharedDictionaryNicknameId",
+                            "field": "sharedDictionaryBySharedDictionaryNicknameId",
+                            "type": "SharedDictionary",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "sharedDictionaryId",
+                                "field": "sharedDictionaryId",
+                                "type": "UUID",
+                                "logical": "共有辞書ID",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              },
+                              {
+                                "property": "value",
+                                "field": "sharedDictionaryValuesBySharedDictionaryId",
+                                "type": "SharedDictionaryValuesConnection",
+                                "logical": "",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false,
+                                "children": [
+                                  {
+                                    "property": "nodes",
+                                    "field": "nodes",
+                                    "type": "SharedDictionaryValue",
+                                    "logical": "",
+                                    "common": false,
+                                    "onScreen": false,
+                                    "needed": false,
+                                    "children": [
+                                      {
+                                        "property": "dictionaryValue",
+                                        "field": "dictionaryValue",
+                                        "type": "String",
+                                        "logical": "値",
+                                        "common": false,
+                                        "onScreen": false,
+                                        "needed": false
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "property": "building",
+                        "field": "sharedAppellationByBuilding",
+                        "type": "SharedAppellation",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "sharedAppellationsId",
+                            "field": "sharedAppellationsId",
+                            "type": "UUID",
+                            "logical": "呼称セットID",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false
+                          },
+                          {
+                            "property": "sharedDictionaryBySharedDictionaryNameId",
+                            "field": "sharedDictionaryBySharedDictionaryNameId",
+                            "type": "SharedDictionary",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "sharedDictionaryId",
+                                "field": "sharedDictionaryId",
+                                "type": "UUID",
+                                "logical": "共有辞書ID",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              },
+                              {
+                                "property": "value",
+                                "field": "sharedDictionaryValuesBySharedDictionaryId",
+                                "type": "SharedDictionaryValuesConnection",
+                                "logical": "",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false,
+                                "children": [
+                                  {
+                                    "property": "nodes",
+                                    "field": "nodes",
+                                    "type": "SharedDictionaryValue",
+                                    "logical": "",
+                                    "common": false,
+                                    "onScreen": false,
+                                    "needed": false,
+                                    "children": [
+                                      {
+                                        "property": "dictionaryValue",
+                                        "field": "dictionaryValue",
+                                        "type": "String",
+                                        "logical": "値",
+                                        "common": false,
+                                        "onScreen": false,
+                                        "needed": false
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "property": "sharedDictionaryBySharedDictionaryPronunciationId",
+                            "field": "sharedDictionaryBySharedDictionaryPronunciationId",
+                            "type": "SharedDictionary",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "sharedDictionaryId",
+                                "field": "sharedDictionaryId",
+                                "type": "UUID",
+                                "logical": "共有辞書ID",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              },
+                              {
+                                "property": "value",
+                                "field": "sharedDictionaryValuesBySharedDictionaryId",
+                                "type": "SharedDictionaryValuesConnection",
+                                "logical": "",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false,
+                                "children": [
+                                  {
+                                    "property": "nodes",
+                                    "field": "nodes",
+                                    "type": "SharedDictionaryValue",
+                                    "logical": "",
+                                    "common": false,
+                                    "onScreen": false,
+                                    "needed": false,
+                                    "children": [
+                                      {
+                                        "property": "dictionaryValue",
+                                        "field": "dictionaryValue",
+                                        "type": "String",
+                                        "logical": "値",
+                                        "common": false,
+                                        "onScreen": false,
+                                        "needed": false
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "property": "sharedDictionaryBySharedDictionaryNicknameId",
+                            "field": "sharedDictionaryBySharedDictionaryNicknameId",
+                            "type": "SharedDictionary",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "sharedDictionaryId",
+                                "field": "sharedDictionaryId",
+                                "type": "UUID",
+                                "logical": "共有辞書ID",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              },
+                              {
+                                "property": "value",
+                                "field": "sharedDictionaryValuesBySharedDictionaryId",
+                                "type": "SharedDictionaryValuesConnection",
+                                "logical": "",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false,
+                                "children": [
+                                  {
+                                    "property": "nodes",
+                                    "field": "nodes",
+                                    "type": "SharedDictionaryValue",
+                                    "logical": "",
+                                    "common": false,
+                                    "onScreen": false,
+                                    "needed": false,
+                                    "children": [
+                                      {
+                                        "property": "dictionaryValue",
+                                        "field": "dictionaryValue",
+                                        "type": "String",
+                                        "logical": "値",
+                                        "common": false,
+                                        "onScreen": false,
+                                        "needed": false
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "property": "phone",
+                        "field": "phone",
+                        "type": "String",
+                        "logical": "電話番号",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "faxNumber",
+                        "field": "faxNumber",
+                        "type": "String",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      }
+                    ]
+                  },
+                  {
+                    "property": "symbol",
+                    "field": "symbol",
+                    "type": "String",
+                    "logical": "リニアシンボル",
+                    "common": true,
+                    "onScreen": false,
+                    "needed": true
+                  },
+                  {
+                    "property": "remarks",
+                    "field": "remarks",
+                    "type": "String",
+                    "logical": "備考",
+                    "common": true,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "updateAt",
+                    "field": "updateAt",
+                    "type": "Datetime",
+                    "logical": "更新日時",
+                    "common": true,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "remove",
+                    "field": "remove",
+                    "type": "Boolean",
+                    "logical": "削除",
+                    "common": true,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "update_user",
+                    "field": "historyInfoStaffByUpdateUserHistoryIdAndUpdateUserId",
+                    "type": "HistoryInfoStaff",
+                    "logical": "",
+                    "common": true,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "historyId",
+                        "field": "historyId",
+                        "type": "UUID",
+                        "logical": "履歴ID",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "infoStaffId",
+                        "field": "infoStaffId",
+                        "type": "UUID",
+                        "logical": "担当者ID",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "infoCompanyId",
+                        "field": "infoCompanyId",
+                        "type": "UUID",
+                        "logical": "会社ID",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "code",
+                        "field": "code",
+                        "type": "String",
+                        "logical": "担当者コード",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "name",
+                        "field": "sharedAppellationByNames",
+                        "type": "SharedAppellation",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "sharedAppellationsId",
+                            "field": "sharedAppellationsId",
+                            "type": "UUID",
+                            "logical": "呼称セットID",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false
+                          },
+                          {
+                            "property": "sharedDictionaryBySharedDictionaryNameId",
+                            "field": "sharedDictionaryBySharedDictionaryNameId",
+                            "type": "SharedDictionary",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "sharedDictionaryId",
+                                "field": "sharedDictionaryId",
+                                "type": "UUID",
+                                "logical": "共有辞書ID",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              },
+                              {
+                                "property": "value",
+                                "field": "sharedDictionaryValuesBySharedDictionaryId",
+                                "type": "SharedDictionaryValuesConnection",
+                                "logical": "",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false,
+                                "children": [
+                                  {
+                                    "property": "nodes",
+                                    "field": "nodes",
+                                    "type": "SharedDictionaryValue",
+                                    "logical": "",
+                                    "common": false,
+                                    "onScreen": false,
+                                    "needed": false,
+                                    "children": [
+                                      {
+                                        "property": "dictionaryValue",
+                                        "field": "dictionaryValue",
+                                        "type": "String",
+                                        "logical": "値",
+                                        "common": false,
+                                        "onScreen": false,
+                                        "needed": false
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "property": "sharedDictionaryBySharedDictionaryPronunciationId",
+                            "field": "sharedDictionaryBySharedDictionaryPronunciationId",
+                            "type": "SharedDictionary",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "sharedDictionaryId",
+                                "field": "sharedDictionaryId",
+                                "type": "UUID",
+                                "logical": "共有辞書ID",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              },
+                              {
+                                "property": "value",
+                                "field": "sharedDictionaryValuesBySharedDictionaryId",
+                                "type": "SharedDictionaryValuesConnection",
+                                "logical": "",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false,
+                                "children": [
+                                  {
+                                    "property": "nodes",
+                                    "field": "nodes",
+                                    "type": "SharedDictionaryValue",
+                                    "logical": "",
+                                    "common": false,
+                                    "onScreen": false,
+                                    "needed": false,
+                                    "children": [
+                                      {
+                                        "property": "dictionaryValue",
+                                        "field": "dictionaryValue",
+                                        "type": "String",
+                                        "logical": "値",
+                                        "common": false,
+                                        "onScreen": false,
+                                        "needed": false
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "property": "sharedDictionaryBySharedDictionaryNicknameId",
+                            "field": "sharedDictionaryBySharedDictionaryNicknameId",
+                            "type": "SharedDictionary",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "sharedDictionaryId",
+                                "field": "sharedDictionaryId",
+                                "type": "UUID",
+                                "logical": "共有辞書ID",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              },
+                              {
+                                "property": "value",
+                                "field": "sharedDictionaryValuesBySharedDictionaryId",
+                                "type": "SharedDictionaryValuesConnection",
+                                "logical": "",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false,
+                                "children": [
+                                  {
+                                    "property": "nodes",
+                                    "field": "nodes",
+                                    "type": "SharedDictionaryValue",
+                                    "logical": "",
+                                    "common": false,
+                                    "onScreen": false,
+                                    "needed": false,
+                                    "children": [
+                                      {
+                                        "property": "dictionaryValue",
+                                        "field": "dictionaryValue",
+                                        "type": "String",
+                                        "logical": "値",
+                                        "common": false,
+                                        "onScreen": false,
+                                        "needed": false
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "property": "sex",
+                        "field": "sex",
+                        "type": "String",
+                        "logical": "性別",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "phone",
+                        "field": "phone",
+                        "type": "String",
+                        "logical": "電話",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "symbol",
+                        "field": "symbol",
+                        "type": "String",
+                        "logical": "リニアシンボル",
+                        "common": true,
+                        "onScreen": false,
+                        "needed": true
+                      },
+                      {
+                        "property": "privatePhone",
+                        "field": "privatePhone",
+                        "type": "String",
+                        "logical": "緊急電話",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "property": "staff_count",
+            "field": "vCompanyStaffCountByInfoCompanyId",
+            "type": "VCompanyStaffCount",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "infoCompanyId",
+                "field": "infoCompanyId",
+                "type": "UUID",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              }
+            ]
+          },
+          {
+            "property": "provision_count",
+            "field": "vCompanyProvisionCountByInfoCompanyId",
+            "type": "VCompanyProvisionCount",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "infoCompanyId",
+                "field": "infoCompanyId",
+                "type": "UUID",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              }
+            ]
+          },
+          {
+            "property": "office_count",
+            "field": "vCompanyOfficeCountByInfoCompanyId",
+            "type": "VCompanyOfficeCount",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "infoCompanyId",
+                "field": "infoCompanyId",
+                "type": "UUID",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              }
+            ]
+          },
+          {
+            "property": "department_count",
+            "field": "vCompanyDepartmentCountByInfoCompanyId",
+            "type": "VCompanyDepartmentCount",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "infoCompanyId",
+                "field": "infoCompanyId",
+                "type": "UUID",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              }
+            ]
+          },
+          {
+            "property": "updateAt",
+            "field": "updateAt",
+            "type": "Datetime",
+            "logical": "更新日時",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "remove",
+            "field": "remove",
+            "type": "Boolean",
+            "logical": "削除",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "update_user",
+            "field": "historyInfoStaffByUpdateUserHistoryIdAndUpdateUserId",
+            "type": "HistoryInfoStaff",
+            "logical": "",
+            "common": true,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "historyId",
+                "field": "historyId",
+                "type": "UUID",
+                "logical": "履歴ID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "infoStaffId",
+                "field": "infoStaffId",
+                "type": "UUID",
+                "logical": "担当者ID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "infoCompanyId",
+                "field": "infoCompanyId",
+                "type": "UUID",
+                "logical": "会社ID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "code",
+                "field": "code",
+                "type": "String",
+                "logical": "担当者コード",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "name",
+                "field": "sharedAppellationByNames",
+                "type": "SharedAppellation",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "sharedAppellationsId",
+                    "field": "sharedAppellationsId",
+                    "type": "UUID",
+                    "logical": "呼称セットID",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "sharedDictionaryBySharedDictionaryNameId",
+                    "field": "sharedDictionaryBySharedDictionaryNameId",
+                    "type": "SharedDictionary",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "sharedDictionaryId",
+                        "field": "sharedDictionaryId",
+                        "type": "UUID",
+                        "logical": "共有辞書ID",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "value",
+                        "field": "sharedDictionaryValuesBySharedDictionaryId",
+                        "type": "SharedDictionaryValuesConnection",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "nodes",
+                            "field": "nodes",
+                            "type": "SharedDictionaryValue",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "dictionaryValue",
+                                "field": "dictionaryValue",
+                                "type": "String",
+                                "logical": "値",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "property": "sharedDictionaryBySharedDictionaryPronunciationId",
+                    "field": "sharedDictionaryBySharedDictionaryPronunciationId",
+                    "type": "SharedDictionary",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "sharedDictionaryId",
+                        "field": "sharedDictionaryId",
+                        "type": "UUID",
+                        "logical": "共有辞書ID",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "value",
+                        "field": "sharedDictionaryValuesBySharedDictionaryId",
+                        "type": "SharedDictionaryValuesConnection",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "nodes",
+                            "field": "nodes",
+                            "type": "SharedDictionaryValue",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "dictionaryValue",
+                                "field": "dictionaryValue",
+                                "type": "String",
+                                "logical": "値",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "property": "sharedDictionaryBySharedDictionaryNicknameId",
+                    "field": "sharedDictionaryBySharedDictionaryNicknameId",
+                    "type": "SharedDictionary",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "sharedDictionaryId",
+                        "field": "sharedDictionaryId",
+                        "type": "UUID",
+                        "logical": "共有辞書ID",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "value",
+                        "field": "sharedDictionaryValuesBySharedDictionaryId",
+                        "type": "SharedDictionaryValuesConnection",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "nodes",
+                            "field": "nodes",
+                            "type": "SharedDictionaryValue",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "dictionaryValue",
+                                "field": "dictionaryValue",
+                                "type": "String",
+                                "logical": "値",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "sex",
+                "field": "sex",
+                "type": "String",
+                "logical": "性別",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "phone",
+                "field": "phone",
+                "type": "String",
+                "logical": "電話",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "symbol",
+                "field": "symbol",
+                "type": "String",
+                "logical": "リニアシンボル",
+                "common": true,
+                "onScreen": false,
+                "needed": true
+              },
+              {
+                "property": "privatePhone",
+                "field": "privatePhone",
+                "type": "String",
+                "logical": "緊急電話",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "common": {
+      "required": [
+        "historyInfoStaffByUpdateUser",
+        "remarks",
+        "remove",
+        "revision",
+        "symbol",
+        "updateAt"
+      ],
+      "present": [
+        "historyInfoStaffByUpdateUser",
+        "remarks",
+        "remove",
+        "symbol",
+        "updateAt"
+      ],
+      "missing": [
+        "revision"
+      ],
+      "duplicated": []
+    }
+  },
+  "classes": [],
+  "screenFields": {
+    "displayed": [
+      "address1",
+      "address2",
+      "building",
+      "ceo",
+      "country_code_2",
+      "fax_number",
+      "name",
+      "nickname",
+      "phone",
+      "pronunciation",
+      "remarks",
+      "web_page",
+      "zip_code"
+    ],
+    "unbound": [
+      "address1",
+      "address2",
+      "building",
+      "ceo",
+      "country_code_2",
+      "fax_number",
+      "phone",
+      "zip_code"
+    ],
+    "boundTwice": []
+  },
+  "tests": [
+    {
+      "name": "プロパティ/webPage",
+      "history": []
+    },
+    {
+      "name": "プロパティ/provisions.nodes.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/provisions.nodes.update_user.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/remarks",
+      "history": []
+    },
+    {
+      "name": "プロパティ/offices.nodes.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/offices.nodes.update_user.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/update_user.symbol",
+      "history": []
+    },
+    {
+      "name": "モデル/共通列(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "モデル/画面の項目との一致(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "機能/テーブル・行・セル",
+      "history": []
+    },
+    {
+      "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",
+      "history": []
+    },
+    {
+      "name": "機能/ダイアログ",
+      "history": []
+    },
+    {
+      "name": "機能/ローディング",
+      "history": []
+    },
+    {
+      "name": "動作/クリック・タップ",
+      "history": []
+    },
+    {
+      "name": "動作/スクロール・スライド",
+      "history": []
+    },
+    {
+      "name": "動作/フォーカス",
+      "history": []
+    },
+    {
+      "name": "その他",
+      "history": []
+    }
+  ]
+}

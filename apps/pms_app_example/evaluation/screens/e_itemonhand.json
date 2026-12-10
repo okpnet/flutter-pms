@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "id": "e_itemonhand",
+  "path": "/e/itemonhand",
+  "name": "品目の在庫(台帳・編集)",
+  "feature": "item",
+  "screenCode": "IN",
+  "model": {
+    "rowType": "VItemOnHand",
+    "queries": [
+      {
+        "file": "packages/model_providers/item_model/lib/src/graphql/item_on_hand_page/item_on_hand_page_read.graphql",
+        "tree": [
+          {
+            "property": "itemId",
+            "field": "itemId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "onHandQuantity",
+            "field": "onHandQuantity",
+            "type": "BigFloat",
+            "logical": "",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "heldQuantity",
+            "field": "heldQuantity",
+            "type": "BigFloat",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "availableQuantity",
+            "field": "availableQuantity",
+            "type": "BigFloat",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "visiterCount",
+            "field": "visiterCount",
+            "type": "Int",
+            "logical": "",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "heldVisiterCount",
+            "field": "heldVisiterCount",
+            "type": "Int",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "externalQuantity",
+            "field": "externalQuantity",
+            "type": "BigFloat",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "externalVisiterCount",
+            "field": "externalVisiterCount",
+            "type": "Int",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          }
+        ]
+      }
+    ],
+    "common": {
+      "required": [],
+      "present": [],
+      "missing": [],
+      "duplicated": []
+    }
+  },
+  "classes": [],
+  "screenFields": {
+    "displayed": [
+      "item",
+      "on_hand_quantity",
+      "visiter_count"
+    ],
+    "unbound": [
+      "item"
+    ],
+    "boundTwice": []
+  },
+  "tests": [
+    {
+      "name": "プロパティ/onHandQuantity",
+      "history": []
+    },
+    {
+      "name": "プロパティ/visiterCount",
+      "history": []
+    },
+    {
+      "name": "モデル/共通列(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "モデル/画面の項目との一致(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "機能/テーブル・行・セル",
+      "history": []
+    },
+    {
+      "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",
+      "history": []
+    },
+    {
+      "name": "機能/ダイアログ",
+      "history": []
+    },
+    {
+      "name": "機能/ローディング",
+      "history": []
+    },
+    {
+      "name": "動作/クリック・タップ",
+      "history": []
+    },
+    {
+      "name": "動作/スクロール・スライド",
+      "history": []
+    },
+    {
+      "name": "動作/フォーカス",
+      "history": []
+    },
+    {
+      "name": "その他",
+      "history": []
+    }
+  ]
+}

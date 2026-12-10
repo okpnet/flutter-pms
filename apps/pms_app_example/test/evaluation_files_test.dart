@@ -361,7 +361,16 @@ void main() {
         expect(validateScreenDoc(d), isEmpty);
         expect(d['id'], id);
         expect(d['path'], e['path']);
-        expect(d['screenCode'], matches(RegExp(r'^[A-Z0-9]{2}$')));
+        // 画面のコードの一覧(page_code_list.yml)に無い画面は、空(コード未定義の指摘として残す)
+        final code = d['screenCode'] as String;
+        if (code.isEmpty) {
+          expect(
+            File('${root.path}/packages/features/doc/page_code_list.yml').readAsStringSync(),
+            isNot(contains('- screen: ${e['screen']}\n')),
+          );
+        } else {
+          expect(code, matches(RegExp(r'^[A-Z0-9]{2}$')));
+        }
       });
 
       test('$id: モデルのツリー・共通列・画面の項目が、いまのモデルと実体の定義から作り直したものと一致する(論理名と評価は除く)', () {

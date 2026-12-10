@@ -1,0 +1,272 @@
+{
+  "version": 1,
+  "id": "e_workcalendar",
+  "path": "/e/workcalendar",
+  "name": "稼働カレンダー(台帳・編集)",
+  "feature": "resource",
+  "screenCode": "RW",
+  "model": {
+    "rowType": "MstrWorkCalendar",
+    "queries": [
+      {
+        "file": "packages/model_providers/resource_model/lib/src/graphql/work_calendar_page/work_calendar_page_read.graphql",
+        "tree": [
+          {
+            "property": "mstrWorkCalendarId",
+            "field": "mstrWorkCalendarId",
+            "type": "UUID",
+            "logical": "稼働カレンダーID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "workDate",
+            "field": "workDate",
+            "type": "Date",
+            "logical": "稼働日",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "mstrEquipmentId",
+            "field": "mstrEquipmentId",
+            "type": "UUID",
+            "logical": "設備ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "startTime",
+            "field": "startTime",
+            "type": "Time",
+            "logical": "始業時刻",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "workInterval",
+            "field": "workInterval",
+            "type": "Interval",
+            "logical": "稼働時間",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "seconds",
+                "field": "seconds",
+                "type": "Float",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "minutes",
+                "field": "minutes",
+                "type": "Int",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "hours",
+                "field": "hours",
+                "type": "Int",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "days",
+                "field": "days",
+                "type": "Int",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "months",
+                "field": "months",
+                "type": "Int",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "years",
+                "field": "years",
+                "type": "Int",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              }
+            ]
+          },
+          {
+            "property": "holiday",
+            "field": "holiday",
+            "type": "Boolean",
+            "logical": "休日",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "revision",
+            "field": "revision",
+            "type": "Int",
+            "logical": "レビジョン",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "symbol",
+            "field": "symbol",
+            "type": "String",
+            "logical": "リニアシンボル",
+            "common": true,
+            "onScreen": false,
+            "needed": true
+          },
+          {
+            "property": "remarks",
+            "field": "remarks",
+            "type": "String",
+            "logical": "備考",
+            "common": true,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "updateAt",
+            "field": "updateAt",
+            "type": "Datetime",
+            "logical": "更新日時",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "remove",
+            "field": "remove",
+            "type": "Boolean",
+            "logical": "削除",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          }
+        ]
+      }
+    ],
+    "common": {
+      "required": [
+        "historyInfoStaffByUpdateUser",
+        "remarks",
+        "remove",
+        "revision",
+        "symbol",
+        "updateAt"
+      ],
+      "present": [
+        "remarks",
+        "remove",
+        "revision",
+        "symbol",
+        "updateAt"
+      ],
+      "missing": [
+        "historyInfoStaffByUpdateUser"
+      ],
+      "duplicated": []
+    }
+  },
+  "classes": [],
+  "screenFields": {
+    "displayed": [
+      "equipment",
+      "holiday",
+      "remarks",
+      "start_time",
+      "work_date",
+      "work_interval"
+    ],
+    "unbound": [
+      "equipment",
+      "work_interval"
+    ],
+    "boundTwice": []
+  },
+  "tests": [
+    {
+      "name": "プロパティ/workDate",
+      "history": []
+    },
+    {
+      "name": "プロパティ/startTime",
+      "history": []
+    },
+    {
+      "name": "プロパティ/holiday",
+      "history": []
+    },
+    {
+      "name": "プロパティ/symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/remarks",
+      "history": []
+    },
+    {
+      "name": "モデル/共通列(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "モデル/画面の項目との一致(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "機能/テーブル・行・セル",
+      "history": []
+    },
+    {
+      "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",
+      "history": []
+    },
+    {
+      "name": "機能/ダイアログ",
+      "history": []
+    },
+    {
+      "name": "機能/ローディング",
+      "history": []
+    },
+    {
+      "name": "動作/クリック・タップ",
+      "history": []
+    },
+    {
+      "name": "動作/スクロール・スライド",
+      "history": []
+    },
+    {
+      "name": "動作/フォーカス",
+      "history": []
+    },
+    {
+      "name": "その他",
+      "history": []
+    }
+  ]
+}

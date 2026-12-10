@@ -1,0 +1,176 @@
+# 異常処置(台帳・編集)(/e/disposal)
+
+- 機能: quality_common
+- 画面のコード: CD
+
+## モデルのプロパティ(物理名 / 論理名 / 画面に定義 / 画面に必要)
+- packages/model_providers/quality_model/lib/src/graphql/disposal_page/disposal_page_read.graphql
+	- transDisposalId / 異常処置ID [定義:無 必要:無]
+	- transComplaintId / 異常ID [定義:有 必要:有]
+	- disposalAt / 処置年月日 [定義:有 必要:有]
+	- labels [定義:有 必要:無]
+		- transLabelId / ラベル辞書ID [定義:無 必要:無]
+		- value [定義:無 必要:無]
+			- nodes [定義:無 必要:無]
+				- labelValue / 値 [定義:無 必要:無]
+	- detailTexts [定義:有 必要:無]
+		- transTextId / テキストID [定義:無 必要:無]
+		- value [定義:無 必要:無]
+			- nodes [定義:無 必要:無]
+				- charCount / 文字数 [定義:無 必要:無]
+				- leadText / 導入文 [定義:無 必要:無]
+	- approvals [定義:無 必要:無]
+		- transApprovalPatternId / 承認実行パターンID [定義:無 必要:無]
+		- mstrApprovalPatternId / 承認パターンID [定義:無 必要:無]
+		- pattern [定義:無 必要:無]
+			- mstrApprovalPatternId / 承認パターンID [定義:無 必要:無]
+			- labels [定義:無 必要:無]
+				- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+				- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+					- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+					- value [定義:無 必要:無]
+						- nodes [定義:無 必要:無]
+							- dictionaryValue / 値 [定義:無 必要:無]
+				- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+					- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+					- value [定義:無 必要:無]
+						- nodes [定義:無 必要:無]
+							- dictionaryValue / 値 [定義:無 必要:無]
+				- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
+					- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+					- value [定義:無 必要:無]
+						- nodes [定義:無 必要:無]
+							- dictionaryValue / 値 [定義:無 必要:無]
+			- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+			- remarks / 備考 [定義:無 必要:無] (共通列)
+			- updateAt / 更新日時 [定義:無 必要:無] (共通列)
+			- remove / 削除 [定義:無 必要:無] (共通列)
+			- update_user [定義:無 必要:無] (共通列)
+				- historyId / 履歴ID [定義:無 必要:無]
+				- infoStaffId / 担当者ID [定義:無 必要:無]
+				- infoCompanyId / 会社ID [定義:無 必要:無]
+				- code / 担当者コード [定義:無 必要:無]
+				- name [定義:無 必要:無]
+					- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+					- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+						- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+						- value [定義:無 必要:無]
+							- nodes [定義:無 必要:無]
+								- dictionaryValue / 値 [定義:無 必要:無]
+					- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+						- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+						- value [定義:無 必要:無]
+							- nodes [定義:無 必要:無]
+								- dictionaryValue / 値 [定義:無 必要:無]
+					- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
+						- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+						- value [定義:無 必要:無]
+							- nodes [定義:無 必要:無]
+								- dictionaryValue / 値 [定義:無 必要:無]
+				- sex / 性別 [定義:無 必要:無]
+				- phone / 電話 [定義:無 必要:無]
+				- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+				- privatePhone / 緊急電話 [定義:無 必要:無]
+		- status / 状態 [定義:無 必要:無]
+		- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+		- remarks / 備考 [定義:無 必要:無] (共通列)
+		- updateAt / 更新日時 [定義:無 必要:無] (共通列)
+		- remove / 削除 [定義:無 必要:無] (共通列)
+		- update_user [定義:無 必要:無] (共通列)
+			- historyId / 履歴ID [定義:無 必要:無]
+			- infoStaffId / 担当者ID [定義:無 必要:無]
+			- infoCompanyId / 会社ID [定義:無 必要:無]
+			- code / 担当者コード [定義:無 必要:無]
+			- name [定義:無 必要:無]
+				- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+				- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+					- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+					- value [定義:無 必要:無]
+						- nodes [定義:無 必要:無]
+							- dictionaryValue / 値 [定義:無 必要:無]
+				- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+					- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+					- value [定義:無 必要:無]
+						- nodes [定義:無 必要:無]
+							- dictionaryValue / 値 [定義:無 必要:無]
+				- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
+					- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+					- value [定義:無 必要:無]
+						- nodes [定義:無 必要:無]
+							- dictionaryValue / 値 [定義:無 必要:無]
+			- sex / 性別 [定義:無 必要:無]
+			- phone / 電話 [定義:無 必要:無]
+			- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+			- privatePhone / 緊急電話 [定義:無 必要:無]
+	- approvalAt / 承認日 [定義:有 必要:有]
+	- departmentHistoryId / 処置組織履歴ID [定義:無 必要:無]
+	- departmentId / 処置組織ID [定義:有 必要:有]
+	- operationStaffHistoryId / 処置担当者履歴ID [定義:無 必要:無]
+	- operationStaffId / 処置担当者ID [定義:有 必要:有]
+	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+	- remarks / 備考 [定義:有 必要:有] (共通列)
+	- recurrence_prevention_count [定義:無 必要:無]
+		- transDisposalId [定義:無 必要:無]
+	- updateAt / 更新日時 [定義:無 必要:無] (共通列)
+	- remove / 削除 [定義:無 必要:無] (共通列)
+	- update_user [定義:無 必要:無] (共通列)
+		- historyId / 履歴ID [定義:無 必要:無]
+		- infoStaffId / 担当者ID [定義:無 必要:無]
+		- infoCompanyId / 会社ID [定義:無 必要:無]
+		- code / 担当者コード [定義:無 必要:無]
+		- name [定義:無 必要:無]
+			- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+			- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+				- value [定義:無 必要:無]
+					- nodes [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:無 必要:無]
+			- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+				- value [定義:無 必要:無]
+					- nodes [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:無 必要:無]
+			- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
+				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+				- value [定義:無 必要:無]
+					- nodes [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:無 必要:無]
+		- sex / 性別 [定義:無 必要:無]
+		- phone / 電話 [定義:無 必要:無]
+		- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+		- privatePhone / 緊急電話 [定義:無 必要:無]
+
+## 共通列
+- 必要: historyInfoStaffByUpdateUser, remarks, remove, symbol, updateAt
+- 含む: historyInfoStaffByUpdateUser, remarks, remove, symbol, updateAt
+- モレ: 
+- ダブリ: 
+
+## 画面の項目
+- 表示: approval_at, department_id, detail, disposal_at, operation_staff_id, remarks, title, trans_complaint_id
+- モデルに無い(モレ): 
+- 重複して結び付く(ダブリ): 
+
+## テストの実行(履歴)
+- プロパティ/transComplaintId: 未実施
+- プロパティ/disposalAt: 未実施
+- プロパティ/approvals.pattern.symbol: 未実施
+- プロパティ/approvals.pattern.update_user.symbol: 未実施
+- プロパティ/approvals.symbol: 未実施
+- プロパティ/approvals.update_user.symbol: 未実施
+- プロパティ/approvalAt: 未実施
+- プロパティ/departmentId: 未実施
+- プロパティ/operationStaffId: 未実施
+- プロパティ/symbol: 未実施
+- プロパティ/remarks: 未実施
+- プロパティ/update_user.symbol: 未実施
+- モデル/共通列(モレ・ダブリ): 未実施
+- モデル/画面の項目との一致(モレ・ダブリ): 未実施
+- 機能/テーブル・行・セル: 未実施
+- 機能/インプット(テキスト・チェックボックス・セレクトなど): 未実施
+- 機能/ダイアログ: 未実施
+- 機能/ローディング: 未実施
+- 動作/クリック・タップ: 未実施
+- 動作/スクロール・スライド: 未実施
+- 動作/フォーカス: 未実施
+- その他: 未実施
