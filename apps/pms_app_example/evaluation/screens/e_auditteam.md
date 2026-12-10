@@ -7,11 +7,11 @@
 - packages/model_providers/quality_model/lib/src/graphql/audit_team_page/audit_team_page_read.graphql
 	- transAuditTeamId / チームID [定義:無 必要:無]
 	- transAuditId / 監査ID [定義:有 必要:有]
-	- labels [定義:有 必要:無]
+	- labels [定義:有 必要:有]
 		- transLabelId / ラベル辞書ID [定義:無 必要:無]
 		- value [定義:無 必要:無]
 			- nodes [定義:無 必要:無]
-				- labelValue / 値 [定義:無 必要:無]
+				- labelValue / 値 [定義:有 必要:有]
 	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
 	- remarks / 備考 [定義:有 必要:有] (共通列)
 	- auditor_count [定義:無 必要:無]
@@ -58,6 +58,7 @@
 
 ## テストの実行(履歴)
 - プロパティ/transAuditId: 未実施
+- プロパティ/labels.value.nodes.labelValue: 未実施
 - プロパティ/symbol: 未実施
 - プロパティ/remarks: 未実施
 - プロパティ/update_user.symbol: 未実施

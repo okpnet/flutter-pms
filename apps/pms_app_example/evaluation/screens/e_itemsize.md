@@ -81,12 +81,12 @@
 			- phone / 電話 [定義:無 必要:無]
 			- symbol / リニアシンボル [定義:無 必要:有] (共通列)
 			- privatePhone / 緊急電話 [定義:無 必要:無]
-	- detailTexts [定義:有 必要:無]
+	- detailTexts [定義:有 必要:有]
 		- sharedTextId / 共有テキストID [定義:無 必要:無]
 		- value [定義:無 必要:無]
 			- nodes [定義:無 必要:無]
-				- charCount / 文字数 [定義:無 必要:無]
-				- leadText / 導入文 [定義:無 必要:無]
+				- charCount / 文字数 [定義:有 必要:有]
+				- leadText / 導入文 [定義:有 必要:有]
 	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
 	- remarks / 備考 [定義:有 必要:有] (共通列)
 	- updateAt / 更新日時 [定義:無 必要:無] (共通列)
@@ -133,6 +133,8 @@
 - プロパティ/mstrItemSizeKindId: 未実施
 - プロパティ/kinds.symbol: 未実施
 - プロパティ/kinds.update_user.symbol: 未実施
+- プロパティ/detailTexts.value.nodes.charCount: 未実施
+- プロパティ/detailTexts.value.nodes.leadText: 未実施
 - プロパティ/symbol: 未実施
 - プロパティ/remarks: 未実施
 - プロパティ/update_user.symbol: 未実施

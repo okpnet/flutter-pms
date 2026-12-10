@@ -220,6 +220,57 @@ void main() {
     });
   });
 
+  group('入れ子の結び付け(呼称の辞書)', () {
+    test('結び付いた節の下の値は「画面に定義」と「画面に必要」が有になり、ID の列と結び付かない辞書は無のまま', () {
+      const schema = '''
+type Query { allUnits(first: Int): UnitsConnection }
+type UnitsConnection { nodes: [Unit]! }
+type Unit { labels: Labels }
+type Labels { sharedAppellationsId: UUID, nameDict: Dict, nickDict: Dict }
+type Dict { sharedDictionaryId: UUID, value: Val }
+type Val { nodes: [Entry] }
+type Entry { dictionaryValue: String }
+scalar UUID
+''';
+      const query =
+          'query Q { allUnits(first: 1) { nodes { labels { sharedAppellationsId '
+          'nameDict { sharedDictionaryId value { nodes { dictionaryValue } } } '
+          'nickDict { sharedDictionaryId value { nodes { dictionaryValue } } } } } } }';
+      final d = buildScreenDoc(
+        entry: {
+          'id': 'x',
+          'path': '/x',
+          'name': 'x',
+          'feature': 'f',
+          'query': 'q',
+          'bind': {
+            'labels.nameDict': ['name'],
+            'labels.nickDict': ['nickname'],
+          },
+        },
+        queryText: query,
+        schema: SchemaIndex(schema),
+        displayed: {'name'},
+        screenCode: '',
+      );
+      Map<String, dynamic> find(List<dynamic> ns, String path) {
+        final head = path.split('.').first;
+        final n = ns.cast<Map<String, dynamic>>().firstWhere((n) => n['property'] == head);
+        final rest = path.split('.').skip(1).join('.');
+        return rest.isEmpty ? n : find(n['children'] as List, rest);
+      }
+
+      final tree = ((d['model'] as Map)['queries'] as List).first['tree'] as List;
+      final name = find(tree, 'labels.nameDict');
+      expect([name['onScreen'], name['needed']], [true, true]);
+      final leaf = find(tree, 'labels.nameDict.value.nodes.dictionaryValue');
+      expect([leaf['onScreen'], leaf['needed']], [true, true]);
+      expect(find(tree, 'labels.nameDict.sharedDictionaryId')['onScreen'], false, reason: 'ID の列は画面に出ない');
+      expect(find(tree, 'labels.nickDict.value.nodes.dictionaryValue')['onScreen'], false, reason: '画面に無い項目の辞書');
+      expect(find(tree, 'labels')['onScreen'], true, reason: '下に出ているものがあれば、親も有');
+    });
+  });
+
   group('評価の記録の規則', () {
     Map<String, dynamic> rec(String grade, {List<String> nc = const [], String comment = ''}) => {
       'at': '2026-12-10T10:00:00',

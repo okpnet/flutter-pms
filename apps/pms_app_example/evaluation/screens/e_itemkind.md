@@ -7,23 +7,23 @@
 - packages/model_providers/item_model/lib/src/graphql/item_kind_page/item_kind_page_read.graphql
 	- mstrItemKindId / 品目種類ID [定義:無 必要:無]
 	- code / 品目コード [定義:有 必要:有]
-	- labels [定義:有 必要:無]
+	- labels [定義:有 必要:有]
 		- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
-		- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+		- sharedDictionaryBySharedDictionaryNameId [定義:有 必要:有]
 			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 			- value [定義:無 必要:無]
 				- nodes [定義:無 必要:無]
-					- dictionaryValue / 値 [定義:無 必要:無]
-		- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:有 必要:有]
+		- sharedDictionaryBySharedDictionaryPronunciationId [定義:有 必要:有]
 			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 			- value [定義:無 必要:無]
 				- nodes [定義:無 必要:無]
-					- dictionaryValue / 値 [定義:無 必要:無]
-		- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:有 必要:有]
+		- sharedDictionaryBySharedDictionaryNicknameId [定義:有 必要:有]
 			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 			- value [定義:無 必要:無]
 				- nodes [定義:無 必要:無]
-					- dictionaryValue / 値 [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:有 必要:有]
 	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
 	- remarks / 備考 [定義:有 必要:有] (共通列)
 	- item_count [定義:無 必要:無]
@@ -70,6 +70,9 @@
 
 ## テストの実行(履歴)
 - プロパティ/code: 未実施
+- プロパティ/labels.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施
+- プロパティ/labels.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue: 未実施
+- プロパティ/labels.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue: 未実施
 - プロパティ/symbol: 未実施
 - プロパティ/remarks: 未実施
 - プロパティ/update_user.symbol: 未実施

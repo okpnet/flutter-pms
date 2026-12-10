@@ -7,13 +7,13 @@
 - packages/model_providers/resource_model/lib/src/graphql/equipment_tag_page/equipment_tag_page_read.graphql
 	- mstrEquipmentTagId / 設備識別タグID [定義:無 必要:無]
 	- names / 名前 [定義:無 必要:無]
-	- labels [定義:有 必要:無]
+	- labels [定義:有 必要:有]
 		- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
-		- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+		- sharedDictionaryBySharedDictionaryNameId [定義:有 必要:有]
 			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 			- value [定義:無 必要:無]
 				- nodes [定義:無 必要:無]
-					- dictionaryValue / 値 [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:有 必要:有]
 		- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
 			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 			- value [定義:無 必要:無]
@@ -46,6 +46,7 @@
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)
+- プロパティ/labels.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施
 - プロパティ/symbol: 未実施
 - プロパティ/remarks: 未実施
 - モデル/共通列(モレ・ダブリ): 未実施

@@ -7,18 +7,18 @@
 - packages/model_providers/quality_model/lib/src/graphql/prevention_page/prevention_page_read.graphql
 	- transPreventionId / 未然防止ID [定義:無 必要:無]
 	- transRiskId / リスクID [定義:無 必要:無]
-	- labels [定義:有 必要:無]
+	- labels [定義:有 必要:有]
 		- transLabelId / ラベル辞書ID [定義:無 必要:無]
 		- value [定義:無 必要:無]
 			- nodes [定義:無 必要:無]
-				- labelValue / 値 [定義:無 必要:無]
+				- labelValue / 値 [定義:有 必要:有]
 	- number / 番号 [定義:有 必要:有]
-	- detailTexts [定義:有 必要:無]
+	- detailTexts [定義:有 必要:有]
 		- transTextId / テキストID [定義:無 必要:無]
 		- value [定義:無 必要:無]
 			- nodes [定義:無 必要:無]
-				- charCount / 文字数 [定義:無 必要:無]
-				- leadText / 導入文 [定義:無 必要:無]
+				- charCount / 文字数 [定義:有 必要:有]
+				- leadText / 導入文 [定義:有 必要:有]
 	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
 	- remarks / 備考 [定義:有 必要:有] (共通列)
 	- prevention_detail_count [定義:無 必要:無]
@@ -64,7 +64,10 @@
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)
+- プロパティ/labels.value.nodes.labelValue: 未実施
 - プロパティ/number: 未実施
+- プロパティ/detailTexts.value.nodes.charCount: 未実施
+- プロパティ/detailTexts.value.nodes.leadText: 未実施
 - プロパティ/symbol: 未実施
 - プロパティ/remarks: 未実施
 - プロパティ/update_user.symbol: 未実施

@@ -36,7 +36,7 @@
             "logical": "",
             "common": false,
             "onScreen": true,
-            "needed": false,
+            "needed": true,
             "children": [
               {
                 "property": "transLabelId",
@@ -71,8 +71,8 @@
                         "type": "String",
                         "logical": "値",
                         "common": false,
-                        "onScreen": false,
-                        "needed": false
+                        "onScreen": true,
+                        "needed": true
                       }
                     ]
                   }
@@ -427,6 +427,10 @@
   "tests": [
     {
       "name": "プロパティ/transAuditId",
+      "history": []
+    },
+    {
+      "name": "プロパティ/labels.value.nodes.labelValue",
       "history": []
     },
     {

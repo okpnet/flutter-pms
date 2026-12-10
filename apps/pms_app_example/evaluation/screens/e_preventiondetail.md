@@ -120,17 +120,17 @@
 	- startAt / 開始日 [定義:有 必要:有]
 	- stopAt / 終了日 [定義:有 必要:有]
 	- number / 番号 [定義:有 必要:有]
-	- labels [定義:有 必要:無]
+	- labels [定義:有 必要:有]
 		- transLabelId / ラベル辞書ID [定義:無 必要:無]
 		- value [定義:無 必要:無]
 			- nodes [定義:無 必要:無]
-				- labelValue / 値 [定義:無 必要:無]
-	- detailTexts [定義:有 必要:無]
+				- labelValue / 値 [定義:有 必要:有]
+	- detailTexts [定義:有 必要:有]
 		- transTextId / テキストID [定義:無 必要:無]
 		- value [定義:無 必要:無]
 			- nodes [定義:無 必要:無]
-				- charCount / 文字数 [定義:無 必要:無]
-				- leadText / 導入文 [定義:無 必要:無]
+				- charCount / 文字数 [定義:有 必要:有]
+				- leadText / 導入文 [定義:有 必要:有]
 	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
 	- remarks / 備考 [定義:有 必要:有] (共通列)
 	- updateAt / 更新日時 [定義:無 必要:無] (共通列)
@@ -181,6 +181,9 @@
 - プロパティ/startAt: 未実施
 - プロパティ/stopAt: 未実施
 - プロパティ/number: 未実施
+- プロパティ/labels.value.nodes.labelValue: 未実施
+- プロパティ/detailTexts.value.nodes.charCount: 未実施
+- プロパティ/detailTexts.value.nodes.leadText: 未実施
 - プロパティ/symbol: 未実施
 - プロパティ/remarks: 未実施
 - プロパティ/update_user.symbol: 未実施

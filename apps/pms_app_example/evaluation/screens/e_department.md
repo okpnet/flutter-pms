@@ -124,23 +124,23 @@
 			- symbol / リニアシンボル [定義:無 必要:有] (共通列)
 			- privatePhone / 緊急電話 [定義:無 必要:無]
 	- code / 組織コード [定義:有 必要:有]
-	- labels [定義:有 必要:無]
+	- labels [定義:有 必要:有]
 		- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
-		- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+		- sharedDictionaryBySharedDictionaryNameId [定義:有 必要:有]
 			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 			- value [定義:無 必要:無]
 				- nodes [定義:無 必要:無]
-					- dictionaryValue / 値 [定義:無 必要:無]
-		- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:有 必要:有]
+		- sharedDictionaryBySharedDictionaryPronunciationId [定義:有 必要:有]
 			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 			- value [定義:無 必要:無]
 				- nodes [定義:無 必要:無]
-					- dictionaryValue / 値 [定義:無 必要:無]
-		- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:有 必要:有]
+		- sharedDictionaryBySharedDictionaryNicknameId [定義:有 必要:有]
 			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 			- value [定義:無 必要:無]
 				- nodes [定義:無 必要:無]
-					- dictionaryValue / 値 [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:有 必要:有]
 	- address [定義:無 必要:無]
 		- infoAddressId / 住所ID [定義:無 必要:無]
 		- countryCode2 / 国 [定義:無 必要:無]
@@ -342,6 +342,9 @@
 - プロパティ/office.symbol: 未実施
 - プロパティ/office.update_user.symbol: 未実施
 - プロパティ/code: 未実施
+- プロパティ/labels.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施
+- プロパティ/labels.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue: 未実施
+- プロパティ/labels.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue: 未実施
 - プロパティ/departmentKinds.nodes.kinds.symbol: 未実施
 - プロパティ/departmentKinds.nodes.kinds.update_user.symbol: 未実施
 - プロパティ/departmentKinds.nodes.symbol: 未実施

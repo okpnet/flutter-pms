@@ -6,13 +6,13 @@
 ## モデルのプロパティ(物理名 / 論理名 / 画面に定義 / 画面に必要)
 - packages/model_providers/resource_model/lib/src/graphql/inspection_operation_page/inspection_operation_page_read.graphql
 	- mstrInspectionOperationId / 点検整備運用ID [定義:無 必要:無]
-	- labels [定義:有 必要:無]
+	- labels [定義:有 必要:有]
 		- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
-		- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+		- sharedDictionaryBySharedDictionaryNameId [定義:有 必要:有]
 			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 			- value [定義:無 必要:無]
 				- nodes [定義:無 必要:無]
-					- dictionaryValue / 値 [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:有 必要:有]
 		- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
 			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 			- value [定義:無 必要:無]
@@ -534,6 +534,7 @@
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)
+- プロパティ/labels.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施
 - プロパティ/code: 未実施
 - プロパティ/equipments.item.manufacture.symbol: 未実施
 - プロパティ/equipments.item.manufacture.update_user.symbol: 未実施

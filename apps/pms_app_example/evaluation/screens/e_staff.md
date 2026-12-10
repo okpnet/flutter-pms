@@ -8,18 +8,18 @@
 	- infoStaffId / 担当者ID [定義:無 必要:無]
 	- infoCompanyId / 会社ID [定義:無 必要:無]
 	- code / 担当者コード [定義:無 必要:無]
-	- labels [定義:有 必要:無]
+	- labels [定義:有 必要:有]
 		- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
-		- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+		- sharedDictionaryBySharedDictionaryNameId [定義:有 必要:有]
 			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 			- value [定義:無 必要:無]
 				- nodes [定義:無 必要:無]
-					- dictionaryValue / 値 [定義:無 必要:無]
-		- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:有 必要:有]
+		- sharedDictionaryBySharedDictionaryPronunciationId [定義:有 必要:有]
 			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 			- value [定義:無 必要:無]
 				- nodes [定義:無 必要:無]
-					- dictionaryValue / 値 [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:有 必要:有]
 		- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
 			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 			- value [定義:無 必要:無]
@@ -81,6 +81,8 @@
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)
+- プロパティ/labels.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施
+- プロパティ/labels.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue: 未実施
 - プロパティ/sex: 未実施
 - プロパティ/phone: 未実施
 - プロパティ/privatePhone: 未実施

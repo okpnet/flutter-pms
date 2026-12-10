@@ -6,23 +6,23 @@
 ## モデルのプロパティ(物理名 / 論理名 / 画面に定義 / 画面に必要)
 - packages/model_providers/organization_model/lib/src/graphql/company_page/company_page_read.graphql
 	- infoCompanyId / 会社ID [定義:無 必要:無]
-	- labels [定義:有 必要:無]
+	- labels [定義:有 必要:有]
 		- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
-		- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+		- sharedDictionaryBySharedDictionaryNameId [定義:有 必要:有]
 			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 			- value [定義:無 必要:無]
 				- nodes [定義:無 必要:無]
-					- dictionaryValue / 値 [定義:無 必要:無]
-		- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:有 必要:有]
+		- sharedDictionaryBySharedDictionaryPronunciationId [定義:有 必要:有]
 			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 			- value [定義:無 必要:無]
 				- nodes [定義:無 必要:無]
-					- dictionaryValue / 値 [定義:無 必要:無]
-		- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:有 必要:有]
+		- sharedDictionaryBySharedDictionaryNicknameId [定義:有 必要:有]
 			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 			- value [定義:無 必要:無]
 				- nodes [定義:無 必要:無]
-					- dictionaryValue / 値 [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:有 必要:有]
 	- webPage / ホームページ [定義:有 必要:有]
 	- ceo_labels [定義:無 必要:無]
 		- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
@@ -331,6 +331,9 @@
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)
+- プロパティ/labels.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施
+- プロパティ/labels.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue: 未実施
+- プロパティ/labels.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue: 未実施
 - プロパティ/webPage: 未実施
 - プロパティ/provisions.nodes.symbol: 未実施
 - プロパティ/provisions.nodes.update_user.symbol: 未実施

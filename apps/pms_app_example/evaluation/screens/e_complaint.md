@@ -7,17 +7,17 @@
 - packages/model_providers/quality_model/lib/src/graphql/complaint_page/complaint_page_read.graphql
 	- transComplaintId / 異常ID [定義:無 必要:無]
 	- occurentAt / 発生年月日 [定義:有 必要:有]
-	- labels [定義:有 必要:無]
+	- labels [定義:有 必要:有]
 		- transLabelId / ラベル辞書ID [定義:無 必要:無]
 		- value [定義:無 必要:無]
 			- nodes [定義:無 必要:無]
-				- labelValue / 値 [定義:無 必要:無]
-	- detailTexts [定義:有 必要:無]
+				- labelValue / 値 [定義:有 必要:有]
+	- detailTexts [定義:有 必要:有]
 		- transTextId / テキストID [定義:無 必要:無]
 		- value [定義:無 必要:無]
 			- nodes [定義:無 必要:無]
-				- charCount / 文字数 [定義:無 必要:無]
-				- leadText / 導入文 [定義:無 必要:無]
+				- charCount / 文字数 [定義:有 必要:有]
+				- leadText / 導入文 [定義:有 必要:有]
 	- reporterStaffHistoryId / 報告者履歴ID [定義:無 必要:無]
 	- reporterStaffId / 報告者ID [定義:有 必要:有]
 	- approvals [定義:無 必要:無]
@@ -163,6 +163,9 @@
 
 ## テストの実行(履歴)
 - プロパティ/occurentAt: 未実施
+- プロパティ/labels.value.nodes.labelValue: 未実施
+- プロパティ/detailTexts.value.nodes.charCount: 未実施
+- プロパティ/detailTexts.value.nodes.leadText: 未実施
 - プロパティ/reporterStaffId: 未実施
 - プロパティ/approvals.pattern.symbol: 未実施
 - プロパティ/approvals.pattern.update_user.symbol: 未実施

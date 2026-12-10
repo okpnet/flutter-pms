@@ -12,11 +12,6 @@
       "query": "packages/model_providers/system_model/lib/src/graphql/currency_page/currency_page_read.graphql",
       "schema": "packages/model_providers/system_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
-          "name",
-          "pronunciation",
-          "nickname"
-        ],
         "latest.isBase": [
           "is_base"
         ],
@@ -25,6 +20,15 @@
         ],
         "latest.rateDate": [
           "latest_rate_date"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
+          "name"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
+          "pronunciation"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryNicknameId": [
+          "nickname"
         ]
       }
     },
@@ -79,9 +83,13 @@
       "query": "packages/model_providers/organization_model/lib/src/graphql/company_page/company_page_read.graphql",
       "schema": "packages/model_providers/organization_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
-          "name",
-          "pronunciation",
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
+          "name"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
+          "pronunciation"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryNicknameId": [
           "nickname"
         ]
       }
@@ -96,11 +104,11 @@
       "query": "packages/model_providers/organization_model/lib/src/graphql/provision_page/provision_page_read.graphql",
       "schema": "packages/model_providers/organization_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
-          "name"
-        ],
         "detailTexts": [
           "detail"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
+          "name"
         ]
       }
     },
@@ -114,8 +122,10 @@
       "query": "packages/model_providers/organization_model/lib/src/graphql/position_page/position_page_read.graphql",
       "schema": "packages/model_providers/organization_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
-          "name",
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
+          "name"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
           "pronunciation"
         ]
       }
@@ -130,9 +140,13 @@
       "query": "packages/model_providers/organization_model/lib/src/graphql/department_page/department_page_read.graphql",
       "schema": "packages/model_providers/organization_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
-          "name",
-          "pronunciation",
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
+          "name"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
+          "pronunciation"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryNicknameId": [
           "nickname"
         ]
       }
@@ -147,8 +161,10 @@
       "query": "packages/model_providers/organization_model/lib/src/graphql/staff_page/staff_page_read.graphql",
       "schema": "packages/model_providers/organization_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
-          "name",
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
+          "name"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
           "pronunciation"
         ]
       }
@@ -163,7 +179,7 @@
       "query": "packages/model_providers/organization_model/lib/src/graphql/staff_icon_page/staff_icon_page_read.graphql",
       "schema": "packages/model_providers/organization_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
           "name"
         ]
       }
@@ -198,9 +214,13 @@
       "query": "packages/model_providers/item_model/lib/src/graphql/item_kind_page/item_kind_page_read.graphql",
       "schema": "packages/model_providers/item_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
-          "name",
-          "pronunciation",
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
+          "name"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
+          "pronunciation"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryNicknameId": [
           "nickname"
         ]
       }
@@ -215,13 +235,17 @@
       "query": "packages/model_providers/item_model/lib/src/graphql/item_page/item_page_read.graphql",
       "schema": "packages/model_providers/item_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
-          "name",
-          "pronunciation",
-          "nickname"
-        ],
         "detailTexts": [
           "detail"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
+          "name"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
+          "pronunciation"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryNicknameId": [
+          "nickname"
         ]
       }
     },
@@ -235,8 +259,10 @@
       "query": "packages/model_providers/item_model/lib/src/graphql/item_size_kind_page/item_size_kind_page_read.graphql",
       "schema": "packages/model_providers/item_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
-          "pronunciation",
+        "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
+          "pronunciation"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryNicknameId": [
           "nickname"
         ]
       }
@@ -296,12 +322,14 @@
       "query": "packages/model_providers/resource_model/lib/src/graphql/capability_page/capability_page_read.graphql",
       "schema": "packages/model_providers/resource_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
-          "name",
-          "pronunciation"
-        ],
         "detailTexts": [
           "detail"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
+          "name"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
+          "pronunciation"
         ]
       }
     },
@@ -315,12 +343,14 @@
       "query": "packages/model_providers/resource_model/lib/src/graphql/license_page/license_page_read.graphql",
       "schema": "packages/model_providers/resource_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
-          "name",
-          "pronunciation"
-        ],
         "detailTexts": [
           "detail"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
+          "name"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
+          "pronunciation"
         ]
       }
     },
@@ -334,8 +364,10 @@
       "query": "packages/model_providers/resource_model/lib/src/graphql/location_page/location_page_read.graphql",
       "schema": "packages/model_providers/resource_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
-          "name",
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
+          "name"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
           "pronunciation"
         ]
       }
@@ -350,8 +382,10 @@
       "query": "packages/model_providers/resource_model/lib/src/graphql/equipment_category_page/equipment_category_page_read.graphql",
       "schema": "packages/model_providers/resource_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
-          "name",
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
+          "name"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
           "pronunciation"
         ]
       }
@@ -376,8 +410,10 @@
       "query": "packages/model_providers/resource_model/lib/src/graphql/inspection_kind_page/inspection_kind_page_read.graphql",
       "schema": "packages/model_providers/resource_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
-          "name",
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
+          "name"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
           "pronunciation"
         ]
       }
@@ -392,8 +428,10 @@
       "query": "packages/model_providers/resource_model/lib/src/graphql/inspection_item_page/inspection_item_page_read.graphql",
       "schema": "packages/model_providers/resource_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
-          "name",
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
+          "name"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
           "pronunciation"
         ]
       }
@@ -408,7 +446,7 @@
       "query": "packages/model_providers/resource_model/lib/src/graphql/inspection_operation_page/inspection_operation_page_read.graphql",
       "schema": "packages/model_providers/resource_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
           "name"
         ]
       }
@@ -473,7 +511,7 @@
       "query": "packages/model_providers/item_model/lib/src/graphql/task_group_page/task_group_page_read.graphql",
       "schema": "packages/model_providers/item_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
           "name"
         ]
       }
@@ -488,13 +526,17 @@
       "query": "packages/model_providers/item_model/lib/src/graphql/task_page/task_page_read.graphql",
       "schema": "packages/model_providers/item_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
-          "name",
-          "pronunciation",
-          "nickname"
-        ],
         "detailTexts": [
           "detail"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
+          "name"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
+          "pronunciation"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryNicknameId": [
+          "nickname"
         ]
       }
     },
@@ -508,13 +550,17 @@
       "query": "packages/model_providers/item_model/lib/src/graphql/operation_page/operation_page_read.graphql",
       "schema": "packages/model_providers/item_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
-          "name",
-          "pronunciation",
-          "nickname"
-        ],
         "detailTexts": [
           "detail"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
+          "name"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
+          "pronunciation"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryNicknameId": [
+          "nickname"
         ]
       }
     },
@@ -616,13 +662,17 @@
       "query": "packages/model_providers/quality_model/lib/src/graphql/audit_std_page/audit_std_page_read.graphql",
       "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
-          "name",
-          "pronunciation",
-          "nickname"
-        ],
         "detailTexts": [
           "detail"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
+          "name"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
+          "pronunciation"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryNicknameId": [
+          "nickname"
         ]
       }
     },
@@ -761,13 +811,17 @@
       "query": "packages/model_providers/system_model/lib/src/graphql/unit_page/unit_page_read.graphql",
       "schema": "packages/model_providers/system_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
-          "name",
-          "pronunciation",
-          "nickname"
-        ],
         "detailTexts": [
           "detail"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
+          "name"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
+          "pronunciation"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryNicknameId": [
+          "nickname"
         ]
       }
     },
@@ -811,9 +865,13 @@
       "query": "packages/model_providers/organization_model/lib/src/graphql/office_page/office_page_read.graphql",
       "schema": "packages/model_providers/organization_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
-          "name",
-          "pronunciation",
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
+          "name"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
+          "pronunciation"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryNicknameId": [
           "nickname"
         ]
       }
@@ -859,8 +917,10 @@
       "query": "packages/model_providers/organization_model/lib/src/graphql/approval_pattern_ledger_page/approval_pattern_ledger_page_read.graphql",
       "schema": "packages/model_providers/organization_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
-          "name",
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
+          "name"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
           "pronunciation"
         ]
       }
@@ -875,7 +935,7 @@
       "query": "packages/model_providers/organization_model/lib/src/graphql/access_path_approval_ledger_page/access_path_approval_ledger_page_read.graphql",
       "schema": "packages/model_providers/organization_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
           "name"
         ]
       }
@@ -923,13 +983,17 @@
       "query": "packages/model_providers/item_model/lib/src/graphql/item_operation_page/item_operation_page_read.graphql",
       "schema": "packages/model_providers/item_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
-          "name",
-          "pronunciation",
-          "nickname"
-        ],
         "detailTexts": [
           "detail"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
+          "name"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
+          "pronunciation"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryNicknameId": [
+          "nickname"
         ]
       }
     },
@@ -1031,7 +1095,7 @@
       "query": "packages/model_providers/resource_model/lib/src/graphql/equipment_tag_page/equipment_tag_page_read.graphql",
       "schema": "packages/model_providers/resource_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
           "name"
         ]
       }
@@ -1127,7 +1191,7 @@
       "query": "packages/model_providers/plan_change_model/lib/src/graphql/plan_change_settlement_kind_page/plan_change_settlement_kind_page_read.graphql",
       "schema": "packages/model_providers/plan_change_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
           "name"
         ]
       }
@@ -1542,13 +1606,17 @@
       "query": "packages/model_providers/quality_model/lib/src/graphql/audit_std_checkitem_page/audit_std_checkitem_page_read.graphql",
       "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
-          "name",
-          "pronunciation",
-          "nickname"
-        ],
         "detailTexts": [
           "detail"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
+          "name"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
+          "pronunciation"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryNicknameId": [
+          "nickname"
         ]
       }
     },
@@ -1562,9 +1630,13 @@
       "query": "packages/model_providers/quality_document_model/lib/src/graphql/document_tier_page/document_tier_page_read.graphql",
       "schema": "packages/model_providers/quality_document_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
-          "name",
-          "pronunciation",
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
+          "name"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
+          "pronunciation"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryNicknameId": [
           "nickname"
         ]
       }
@@ -1579,9 +1651,13 @@
       "query": "packages/model_providers/quality_document_model/lib/src/graphql/document_page/document_page_read.graphql",
       "schema": "packages/model_providers/quality_document_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
-          "name",
-          "pronunciation",
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
+          "name"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
+          "pronunciation"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryNicknameId": [
           "nickname"
         ]
       }
@@ -1596,9 +1672,13 @@
       "query": "packages/model_providers/quality_document_model/lib/src/graphql/document_content_page/document_content_page_read.graphql",
       "schema": "packages/model_providers/quality_document_model/lib/src/graphql/schema.graphql",
       "bind": {
-        "labels": [
-          "name",
-          "pronunciation",
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
+          "name"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
+          "pronunciation"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryNicknameId": [
           "nickname"
         ]
       }

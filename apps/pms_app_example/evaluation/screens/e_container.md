@@ -7,11 +7,11 @@
 - packages/model_providers/work_record_model/lib/src/graphql/container_page/container_page_read.graphql
 	- transContainerId / コンテナID [定義:無 必要:無]
 	- code / コード [定義:有 必要:有]
-	- labels [定義:有 必要:無]
+	- labels [定義:有 必要:有]
 		- transLabelId / ラベル辞書ID [定義:無 必要:無]
 		- value [定義:無 必要:無]
 			- nodes [定義:無 必要:無]
-				- labelValue / 値 [定義:無 必要:無]
+				- labelValue / 値 [定義:有 必要:有]
 	- mstrLocationId / 場所ID [定義:無 必要:無]
 	- location [定義:無 必要:無]
 		- mstrLocationId / 場所ID [定義:無 必要:無]
@@ -278,6 +278,7 @@
 
 ## テストの実行(履歴)
 - プロパティ/code: 未実施
+- プロパティ/labels.value.nodes.labelValue: 未実施
 - プロパティ/location.department.symbol: 未実施
 - プロパティ/location.department.update_user.symbol: 未実施
 - プロパティ/location.symbol: 未実施

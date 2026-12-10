@@ -9,29 +9,29 @@
 	- mstrAuditStdId / 監査標準ID [定義:有 必要:有]
 	- code / 監査標準項目コード [定義:有 必要:有]
 	- controlCode / 管理コード [定義:有 必要:有]
-	- labels [定義:有 必要:無]
+	- labels [定義:有 必要:有]
 		- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
-		- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+		- sharedDictionaryBySharedDictionaryNameId [定義:有 必要:有]
 			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 			- value [定義:無 必要:無]
 				- nodes [定義:無 必要:無]
-					- dictionaryValue / 値 [定義:無 必要:無]
-		- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:有 必要:有]
+		- sharedDictionaryBySharedDictionaryPronunciationId [定義:有 必要:有]
 			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 			- value [定義:無 必要:無]
 				- nodes [定義:無 必要:無]
-					- dictionaryValue / 値 [定義:無 必要:無]
-		- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:有 必要:有]
+		- sharedDictionaryBySharedDictionaryNicknameId [定義:有 必要:有]
 			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 			- value [定義:無 必要:無]
 				- nodes [定義:無 必要:無]
-					- dictionaryValue / 値 [定義:無 必要:無]
-	- detailTexts [定義:有 必要:無]
+					- dictionaryValue / 値 [定義:有 必要:有]
+	- detailTexts [定義:有 必要:有]
 		- sharedTextId / 共有テキストID [定義:無 必要:無]
 		- value [定義:無 必要:無]
 			- nodes [定義:無 必要:無]
-				- charCount / 文字数 [定義:無 必要:無]
-				- leadText / 導入文 [定義:無 必要:無]
+				- charCount / 文字数 [定義:有 必要:有]
+				- leadText / 導入文 [定義:有 必要:有]
 	- typeClass / 型 [定義:無 必要:無]
 	- formulaClass / 式 [定義:無 必要:無]
 	- argClass / 引数 [定義:無 必要:無]
@@ -81,6 +81,11 @@
 - プロパティ/mstrAuditStdId: 未実施
 - プロパティ/code: 未実施
 - プロパティ/controlCode: 未実施
+- プロパティ/labels.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施
+- プロパティ/labels.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue: 未実施
+- プロパティ/labels.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue: 未実施
+- プロパティ/detailTexts.value.nodes.charCount: 未実施
+- プロパティ/detailTexts.value.nodes.leadText: 未実施
 - プロパティ/symbol: 未実施
 - プロパティ/remarks: 未実施
 - プロパティ/update_user.symbol: 未実施

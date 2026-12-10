@@ -53,26 +53,36 @@ Map<String, Object?> _nodeJson(
   Map<String, List<String>> bind,
   Map<String, bool> neededBefore,
   Set<String> boundKeys,
-  List<String> boundTwice,
-) {
+  List<String> boundTwice, {
+  bool inherited = false,
+}) {
   final path = parentPath.isEmpty ? n.property : '$parentPath.${n.property}';
-  final children = [
-    for (final c in n.children) _nodeJson(c, path, displayed, bind, neededBefore, boundKeys, boundTwice),
-  ];
   final explicit = bind[path];
   // 既定の結び付けは、最上位のプロパティだけ(同じ名前が入れ子にもあるため)。入れ子は manifest の bind で指定する
   final keys = explicit ?? (n.isLeaf && parentPath.isEmpty ? [snakeOf(n.property)] : const <String>[]);
-  var on = false;
-  if (n.property == 'symbol') {
-    on = false; // symbol は画面のコードと組み合わせるデータ。表示はしない
-  } else if (keys.isNotEmpty) {
+  var bound = false; // この節が、画面の項目に結び付いて出ている
+  if (n.property != 'symbol') {
     for (final k in keys) {
       if (displayed.contains(k)) {
-        on = true;
+        bound = true;
         if (!boundKeys.add(k)) boundTwice.add(k);
       }
     }
-  } else {
+  }
+  // 結び付いた節の下(呼称の辞書の値・文章の値など)は、一緒に出ている。ID の列は出ていない
+  final below = inherited || (bound && explicit != null);
+  final children = [
+    for (final c in n.children)
+      _nodeJson(c, path, displayed, bind, neededBefore, boundKeys, boundTwice, inherited: below),
+  ];
+  var on = false;
+  if (n.property == 'symbol') {
+    on = false; // symbol は画面のコードと組み合わせるデータ。表示はしない
+  } else if (bound) {
+    on = true;
+  } else if (inherited) {
+    on = n.isLeaf && !n.property.endsWith('Id');
+  } else if (keys.isEmpty) {
     on = children.any((c) => c['onScreen'] == true);
   }
   return {
@@ -90,7 +100,7 @@ Map<String, Object?> _nodeJson(
 void _collectNeeded(List<dynamic> nodes, String parent, Map<String, bool> out) {
   for (final n in nodes.cast<Map<String, dynamic>>()) {
     final p = parent.isEmpty ? n['property'] as String : '$parent.${n['property']}';
-    out[p] = n['needed'] == true;
+    if (n['needed'] is bool) out[p] = n['needed'] as bool;
     _collectNeeded((n['children'] as List?) ?? const [], p, out);
   }
 }

@@ -54,7 +54,7 @@
             "logical": "",
             "common": false,
             "onScreen": true,
-            "needed": false,
+            "needed": true,
             "children": [
               {
                 "property": "sharedAppellationsId",
@@ -71,8 +71,8 @@
                 "type": "SharedDictionary",
                 "logical": "",
                 "common": false,
-                "onScreen": false,
-                "needed": false,
+                "onScreen": true,
+                "needed": true,
                 "children": [
                   {
                     "property": "sharedDictionaryId",
@@ -107,8 +107,8 @@
                             "type": "String",
                             "logical": "値",
                             "common": false,
-                            "onScreen": false,
-                            "needed": false
+                            "onScreen": true,
+                            "needed": true
                           }
                         ]
                       }
@@ -122,8 +122,8 @@
                 "type": "SharedDictionary",
                 "logical": "",
                 "common": false,
-                "onScreen": false,
-                "needed": false,
+                "onScreen": true,
+                "needed": true,
                 "children": [
                   {
                     "property": "sharedDictionaryId",
@@ -158,8 +158,8 @@
                             "type": "String",
                             "logical": "値",
                             "common": false,
-                            "onScreen": false,
-                            "needed": false
+                            "onScreen": true,
+                            "needed": true
                           }
                         ]
                       }
@@ -173,8 +173,8 @@
                 "type": "SharedDictionary",
                 "logical": "",
                 "common": false,
-                "onScreen": false,
-                "needed": false,
+                "onScreen": true,
+                "needed": true,
                 "children": [
                   {
                     "property": "sharedDictionaryId",
@@ -209,8 +209,8 @@
                             "type": "String",
                             "logical": "値",
                             "common": false,
-                            "onScreen": false,
-                            "needed": false
+                            "onScreen": true,
+                            "needed": true
                           }
                         ]
                       }
@@ -1141,6 +1141,18 @@
   "tests": [
     {
       "name": "プロパティ/code",
+      "history": []
+    },
+    {
+      "name": "プロパティ/labels.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/labels.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/labels.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue",
       "history": []
     },
     {

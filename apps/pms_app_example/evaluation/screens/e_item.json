@@ -819,7 +819,7 @@
             "logical": "",
             "common": false,
             "onScreen": true,
-            "needed": false,
+            "needed": true,
             "children": [
               {
                 "property": "sharedAppellationsId",
@@ -836,8 +836,8 @@
                 "type": "SharedDictionary",
                 "logical": "",
                 "common": false,
-                "onScreen": false,
-                "needed": false,
+                "onScreen": true,
+                "needed": true,
                 "children": [
                   {
                     "property": "sharedDictionaryId",
@@ -872,8 +872,8 @@
                             "type": "String",
                             "logical": "値",
                             "common": false,
-                            "onScreen": false,
-                            "needed": false
+                            "onScreen": true,
+                            "needed": true
                           }
                         ]
                       }
@@ -887,8 +887,8 @@
                 "type": "SharedDictionary",
                 "logical": "",
                 "common": false,
-                "onScreen": false,
-                "needed": false,
+                "onScreen": true,
+                "needed": true,
                 "children": [
                   {
                     "property": "sharedDictionaryId",
@@ -923,8 +923,8 @@
                             "type": "String",
                             "logical": "値",
                             "common": false,
-                            "onScreen": false,
-                            "needed": false
+                            "onScreen": true,
+                            "needed": true
                           }
                         ]
                       }
@@ -938,8 +938,8 @@
                 "type": "SharedDictionary",
                 "logical": "",
                 "common": false,
-                "onScreen": false,
-                "needed": false,
+                "onScreen": true,
+                "needed": true,
                 "children": [
                   {
                     "property": "sharedDictionaryId",
@@ -974,8 +974,8 @@
                             "type": "String",
                             "logical": "値",
                             "common": false,
-                            "onScreen": false,
-                            "needed": false
+                            "onScreen": true,
+                            "needed": true
                           }
                         ]
                       }
@@ -1010,7 +1010,7 @@
             "logical": "",
             "common": false,
             "onScreen": true,
-            "needed": false,
+            "needed": true,
             "children": [
               {
                 "property": "sharedTextId",
@@ -1045,8 +1045,8 @@
                         "type": "Int",
                         "logical": "文字数",
                         "common": false,
-                        "onScreen": false,
-                        "needed": false
+                        "onScreen": true,
+                        "needed": true
                       },
                       {
                         "property": "leadText",
@@ -1054,8 +1054,8 @@
                         "type": "String",
                         "logical": "導入文",
                         "common": false,
-                        "onScreen": false,
-                        "needed": false
+                        "onScreen": true,
+                        "needed": true
                       }
                     ]
                   }
@@ -1991,11 +1991,31 @@
       "history": []
     },
     {
+      "name": "プロパティ/labels.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/labels.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/labels.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
       "name": "プロパティ/labelCode",
       "history": []
     },
     {
       "name": "プロパティ/catalogItem",
+      "history": []
+    },
+    {
+      "name": "プロパティ/detailTexts.value.nodes.charCount",
+      "history": []
+    },
+    {
+      "name": "プロパティ/detailTexts.value.nodes.leadText",
       "history": []
     },
     {

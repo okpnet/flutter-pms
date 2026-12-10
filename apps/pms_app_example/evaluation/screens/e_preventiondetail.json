@@ -1159,7 +1159,7 @@
             "logical": "",
             "common": false,
             "onScreen": true,
-            "needed": false,
+            "needed": true,
             "children": [
               {
                 "property": "transLabelId",
@@ -1194,8 +1194,8 @@
                         "type": "String",
                         "logical": "値",
                         "common": false,
-                        "onScreen": false,
-                        "needed": false
+                        "onScreen": true,
+                        "needed": true
                       }
                     ]
                   }
@@ -1210,7 +1210,7 @@
             "logical": "",
             "common": false,
             "onScreen": true,
-            "needed": false,
+            "needed": true,
             "children": [
               {
                 "property": "transTextId",
@@ -1245,8 +1245,8 @@
                         "type": "Int",
                         "logical": "文字数",
                         "common": false,
-                        "onScreen": false,
-                        "needed": false
+                        "onScreen": true,
+                        "needed": true
                       },
                       {
                         "property": "leadText",
@@ -1254,8 +1254,8 @@
                         "type": "String",
                         "logical": "導入文",
                         "common": false,
-                        "onScreen": false,
-                        "needed": false
+                        "onScreen": true,
+                        "needed": true
                       }
                     ]
                   }
@@ -1619,6 +1619,18 @@
     },
     {
       "name": "プロパティ/number",
+      "history": []
+    },
+    {
+      "name": "プロパティ/labels.value.nodes.labelValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/detailTexts.value.nodes.charCount",
+      "history": []
+    },
+    {
+      "name": "プロパティ/detailTexts.value.nodes.leadText",
       "history": []
     },
     {

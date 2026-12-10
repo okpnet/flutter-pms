@@ -7,11 +7,11 @@
 - packages/model_providers/resource_model/lib/src/graphql/inspect_sch_page/inspect_sch_page_read.graphql
 	- transInspectSchId / 点検整備予定ID [定義:無 必要:無]
 	- code / 管理コード [定義:有 必要:有]
-	- labels [定義:有 必要:無]
+	- labels [定義:有 必要:有]
 		- transLabelId / ラベル辞書ID [定義:無 必要:無]
 		- value [定義:無 必要:無]
 			- nodes [定義:無 必要:無]
-				- labelValue / 値 [定義:無 必要:無]
+				- labelValue / 値 [定義:有 必要:有]
 	- equipmentHistoryId / 設備履歴ID [定義:無 必要:無]
 	- equipmentId / 設備ID [定義:無 必要:無]
 	- requirementTexts [定義:無 必要:無]
@@ -80,6 +80,7 @@
 
 ## テストの実行(履歴)
 - プロパティ/code: 未実施
+- プロパティ/labels.value.nodes.labelValue: 未実施
 - プロパティ/symbol: 未実施
 - プロパティ/update_user.symbol: 未実施
 - モデル/共通列(モレ・ダブリ): 未実施

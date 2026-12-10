@@ -7,11 +7,11 @@
 - packages/model_providers/work_record_model/lib/src/graphql/certificate_page/certificate_page_read.graphql
 	- transCertificateId / 成績書ID [定義:無 必要:無]
 	- serial / シリアル番号 [定義:有 必要:有]
-	- labels [定義:有 必要:無]
+	- labels [定義:有 必要:有]
 		- transLabelId / ラベル辞書ID [定義:無 必要:無]
 		- value [定義:無 必要:無]
 			- nodes [定義:無 必要:無]
-				- labelValue / 値 [定義:無 必要:無]
+				- labelValue / 値 [定義:有 必要:有]
 	- class / 区分 [定義:有 必要:有]
 	- transFileId / ファイルID [定義:無 必要:無]
 	- file [定義:無 必要:無]
@@ -66,6 +66,7 @@
 
 ## テストの実行(履歴)
 - プロパティ/serial: 未実施
+- プロパティ/labels.value.nodes.labelValue: 未実施
 - プロパティ/class: 未実施
 - プロパティ/symbol: 未実施
 - プロパティ/remarks: 未実施

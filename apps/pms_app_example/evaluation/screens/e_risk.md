@@ -6,17 +6,17 @@
 ## モデルのプロパティ(物理名 / 論理名 / 画面に定義 / 画面に必要)
 - packages/model_providers/quality_model/lib/src/graphql/risk_page/risk_page_read.graphql
 	- transRiskId / リスクID [定義:無 必要:無]
-	- labels [定義:有 必要:無]
+	- labels [定義:有 必要:有]
 		- transLabelId / ラベル辞書ID [定義:無 必要:無]
 		- value [定義:無 必要:無]
 			- nodes [定義:無 必要:無]
-				- labelValue / 値 [定義:無 必要:無]
-	- detailTexts [定義:有 必要:無]
+				- labelValue / 値 [定義:有 必要:有]
+	- detailTexts [定義:有 必要:有]
 		- transTextId / テキストID [定義:無 必要:無]
 		- value [定義:無 必要:無]
 			- nodes [定義:無 必要:無]
-				- charCount / 文字数 [定義:無 必要:無]
-				- leadText / 導入文 [定義:無 必要:無]
+				- charCount / 文字数 [定義:有 必要:有]
+				- leadText / 導入文 [定義:有 必要:有]
 	- frequency / 発生頻度 [定義:有 必要:有]
 	- momentous / 重大度 [定義:有 必要:有]
 	- action / 対応可否 [定義:有 必要:有]
@@ -72,6 +72,9 @@
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)
+- プロパティ/labels.value.nodes.labelValue: 未実施
+- プロパティ/detailTexts.value.nodes.charCount: 未実施
+- プロパティ/detailTexts.value.nodes.leadText: 未実施
 - プロパティ/frequency: 未実施
 - プロパティ/momentous: 未実施
 - プロパティ/action: 未実施
