@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "e_itemmaker",
+  "path": "/e/itemmaker",
+  "name": "製造元(台帳・編集)",
+  "feature": "item",
+  "screenCode": "IA",
+  "model": null,
+  "classes": [
+    "item: itemmaker(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/item/lib/src/entities/item_definitions.dart)"
+  ],
+  "screenFields": {
+    "displayed": [
+      "maker",
+      "partno"
+    ],
+    "unbound": [
+      "maker",
+      "partno"
+    ],
+    "boundTwice": []
+  },
+  "tests": [
+    {
+      "name": "モデル/対応するクラス",
+      "history": []
+    },
+    {
+      "name": "機能/テーブル・行・セル",
+      "history": []
+    },
+    {
+      "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",
+      "history": []
+    },
+    {
+      "name": "機能/ダイアログ",
+      "history": []
+    },
+    {
+      "name": "機能/ローディング",
+      "history": []
+    },
+    {
+      "name": "動作/クリック・タップ",
+      "history": []
+    },
+    {
+      "name": "動作/スクロール・スライド",
+      "history": []
+    },
+    {
+      "name": "動作/フォーカス",
+      "history": []
+    },
+    {
+      "name": "その他",
+      "history": []
+    }
+  ]
+}

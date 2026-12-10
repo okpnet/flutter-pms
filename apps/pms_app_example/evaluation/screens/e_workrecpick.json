@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "id": "e_workrecpick",
+  "path": "/e/workrecpick",
+  "name": "作業実績の選択(台帳・編集)",
+  "feature": "work_record",
+  "screenCode": "WP",
+  "model": {
+    "rowType": "TransWorkRecord",
+    "queries": [
+      {
+        "file": "packages/model_providers/work_record_model/lib/src/graphql/work_record_pick_page/work_record_pick_page_read.graphql",
+        "tree": [
+          {
+            "property": "transWorkRecordId",
+            "field": "transWorkRecordId",
+            "type": "UUID",
+            "logical": "作業実績ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "symbol",
+            "field": "symbol",
+            "type": "String",
+            "logical": "リニアシンボル",
+            "common": true,
+            "onScreen": false,
+            "needed": true
+          },
+          {
+            "property": "nthTime",
+            "field": "nthTime",
+            "type": "Int",
+            "logical": "回数",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "startAt",
+            "field": "startAt",
+            "type": "Datetime",
+            "logical": "開始",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "qty",
+            "field": "qty",
+            "type": "BigFloat",
+            "logical": "作業数量",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          }
+        ]
+      }
+    ],
+    "common": {
+      "required": [
+        "historyInfoStaffByUpdateUser",
+        "remarks",
+        "remove",
+        "symbol",
+        "updateAt"
+      ],
+      "present": [
+        "symbol"
+      ],
+      "missing": [
+        "historyInfoStaffByUpdateUser",
+        "remarks",
+        "remove",
+        "updateAt"
+      ],
+      "duplicated": []
+    }
+  },
+  "classes": [],
+  "screenFields": {
+    "displayed": [
+      "nth_time",
+      "qty",
+      "start_at",
+      "symbol"
+    ],
+    "unbound": [
+      "symbol"
+    ],
+    "boundTwice": []
+  },
+  "tests": [
+    {
+      "name": "プロパティ/symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/nthTime",
+      "history": []
+    },
+    {
+      "name": "プロパティ/startAt",
+      "history": []
+    },
+    {
+      "name": "プロパティ/qty",
+      "history": []
+    },
+    {
+      "name": "モデル/共通列(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "モデル/画面の項目との一致(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "機能/テーブル・行・セル",
+      "history": []
+    },
+    {
+      "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",
+      "history": []
+    },
+    {
+      "name": "機能/ダイアログ",
+      "history": []
+    },
+    {
+      "name": "機能/ローディング",
+      "history": []
+    },
+    {
+      "name": "動作/クリック・タップ",
+      "history": []
+    },
+    {
+      "name": "動作/スクロール・スライド",
+      "history": []
+    },
+    {
+      "name": "動作/フォーカス",
+      "history": []
+    },
+    {
+      "name": "その他",
+      "history": []
+    }
+  ]
+}

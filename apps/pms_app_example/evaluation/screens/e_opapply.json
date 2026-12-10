@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "id": "e_opapply",
+  "path": "/e/opapply",
+  "name": "適用する品目の工程計画(台帳・編集)",
+  "feature": "production_process",
+  "screenCode": "TL",
+  "model": null,
+  "classes": [
+    "production_process: opapply(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/production_process/lib/src/entities/production_process_definitions.dart)"
+  ],
+  "screenFields": {
+    "displayed": [
+      "item"
+    ],
+    "unbound": [
+      "item"
+    ],
+    "boundTwice": []
+  },
+  "tests": [
+    {
+      "name": "モデル/対応するクラス",
+      "history": []
+    },
+    {
+      "name": "機能/テーブル・行・セル",
+      "history": []
+    },
+    {
+      "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",
+      "history": []
+    },
+    {
+      "name": "機能/ダイアログ",
+      "history": []
+    },
+    {
+      "name": "機能/ローディング",
+      "history": []
+    },
+    {
+      "name": "動作/クリック・タップ",
+      "history": []
+    },
+    {
+      "name": "動作/スクロール・スライド",
+      "history": []
+    },
+    {
+      "name": "動作/フォーカス",
+      "history": []
+    },
+    {
+      "name": "その他",
+      "history": []
+    }
+  ]
+}

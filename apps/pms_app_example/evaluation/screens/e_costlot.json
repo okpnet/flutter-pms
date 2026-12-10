@@ -1,0 +1,234 @@
+{
+  "version": 1,
+  "id": "e_costlot",
+  "path": "/e/costlot",
+  "name": "ロットの評価額(台帳・編集)",
+  "feature": "cost",
+  "screenCode": "VL",
+  "model": {
+    "rowType": "VVisiterValuation",
+    "queries": [
+      {
+        "file": "packages/model_providers/cost_model/lib/src/graphql/cost_visiter_valuation_page/cost_visiter_valuation_page_read.graphql",
+        "tree": [
+          {
+            "property": "transVisiterId",
+            "field": "transVisiterId",
+            "type": "UUID",
+            "logical": "棚ビジターID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "symbol",
+            "field": "symbol",
+            "type": "String",
+            "logical": "リニアシンボル",
+            "common": true,
+            "onScreen": false,
+            "needed": true
+          },
+          {
+            "property": "itemId",
+            "field": "itemId",
+            "type": "UUID",
+            "logical": "品目ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "itemCode",
+            "field": "itemCode",
+            "type": "String",
+            "logical": "品目コード",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "quantity",
+            "field": "quantity",
+            "type": "BigFloat",
+            "logical": "数量",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "held",
+            "field": "held",
+            "type": "Boolean",
+            "logical": "仮止め中(出庫許可なし・未完了の異常あり)",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "externalOwned",
+            "field": "externalOwned",
+            "type": "Boolean",
+            "logical": "社外の所有物(顧客・発注先の物。評価しない)",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "transferred",
+            "field": "transferred",
+            "type": "Boolean",
+            "logical": "譲渡で自社の物になった(支給の company_owns。0 円)",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "evaluated",
+            "field": "evaluated",
+            "type": "Boolean",
+            "logical": "評価の対象(社外の所有物でない)",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "unitCost",
+            "field": "unitCost",
+            "type": "BigFloat",
+            "logical": "品目の標準原価",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "unitValue",
+            "field": "unitValue",
+            "type": "BigFloat",
+            "logical": "ロットの単価(評価しないときは NULL)",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "amount",
+            "field": "amount",
+            "type": "BigFloat",
+            "logical": "評価額(数量 × 単価。評価しないときは 0)",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          }
+        ]
+      }
+    ],
+    "common": {
+      "required": [
+        "symbol"
+      ],
+      "present": [
+        "symbol"
+      ],
+      "missing": [],
+      "duplicated": []
+    }
+  },
+  "classes": [],
+  "screenFields": {
+    "displayed": [
+      "amount",
+      "evaluated",
+      "external_owned",
+      "held",
+      "item",
+      "quantity",
+      "symbol",
+      "transferred",
+      "unit_cost",
+      "unit_value"
+    ],
+    "unbound": [
+      "item",
+      "symbol"
+    ],
+    "boundTwice": []
+  },
+  "tests": [
+    {
+      "name": "プロパティ/symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/quantity",
+      "history": []
+    },
+    {
+      "name": "プロパティ/held",
+      "history": []
+    },
+    {
+      "name": "プロパティ/externalOwned",
+      "history": []
+    },
+    {
+      "name": "プロパティ/transferred",
+      "history": []
+    },
+    {
+      "name": "プロパティ/evaluated",
+      "history": []
+    },
+    {
+      "name": "プロパティ/unitCost",
+      "history": []
+    },
+    {
+      "name": "プロパティ/unitValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/amount",
+      "history": []
+    },
+    {
+      "name": "モデル/共通列(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "モデル/画面の項目との一致(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "機能/テーブル・行・セル",
+      "history": []
+    },
+    {
+      "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",
+      "history": []
+    },
+    {
+      "name": "機能/ダイアログ",
+      "history": []
+    },
+    {
+      "name": "機能/ローディング",
+      "history": []
+    },
+    {
+      "name": "動作/クリック・タップ",
+      "history": []
+    },
+    {
+      "name": "動作/スクロール・スライド",
+      "history": []
+    },
+    {
+      "name": "動作/フォーカス",
+      "history": []
+    },
+    {
+      "name": "その他",
+      "history": []
+    }
+  ]
+}

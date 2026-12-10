@@ -1,0 +1,234 @@
+{
+  "version": 1,
+  "id": "e_costwork",
+  "path": "/e/costwork",
+  "name": "実績の原価(台帳・編集)",
+  "feature": "cost",
+  "screenCode": "VW",
+  "model": {
+    "rowType": "VWorkRecordCost",
+    "queries": [
+      {
+        "file": "packages/model_providers/cost_model/lib/src/graphql/cost_work_record_page/cost_work_record_page_read.graphql",
+        "tree": [
+          {
+            "property": "transWorkRecordId",
+            "field": "transWorkRecordId",
+            "type": "UUID",
+            "logical": "作業実績ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "symbol",
+            "field": "symbol",
+            "type": "String",
+            "logical": "リニアシンボル",
+            "common": true,
+            "onScreen": false,
+            "needed": true
+          },
+          {
+            "property": "transWorkPlanId",
+            "field": "transWorkPlanId",
+            "type": "UUID",
+            "logical": "作業指示ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "itemId",
+            "field": "itemId",
+            "type": "UUID",
+            "logical": "作った品目ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "quantity",
+            "field": "quantity",
+            "type": "BigFloat",
+            "logical": "作業実績の数量",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "producedQuantity",
+            "field": "producedQuantity",
+            "type": "BigFloat",
+            "logical": "作ったロット(+ の行)の数量の合計",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "materialAmount",
+            "field": "materialAmount",
+            "type": "BigFloat",
+            "logical": "投入した材料の評価額の合計(支給品は 0 円)",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "materialLineCount",
+            "field": "materialLineCount",
+            "type": "Int",
+            "logical": "投入した材料の払出の行の数",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "hasSuppliedMaterial",
+            "field": "hasSuppliedMaterial",
+            "type": "Boolean",
+            "logical": "支給品(社外の所有物・譲渡で自社の物になった材料)を投入した",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "processCost",
+            "field": "processCost",
+            "type": "BigFloat",
+            "logical": "工程の原価(数量 × 作業の標準の原価)",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "totalCost",
+            "field": "totalCost",
+            "type": "BigFloat",
+            "logical": "作業実績の原価(材料 + 工程)",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "unitCost",
+            "field": "unitCost",
+            "type": "BigFloat",
+            "logical": "作ったロットの単価(作業実績の原価 ÷ 作ったロットの数量。作ったロットが無いときは NULL)",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          }
+        ]
+      }
+    ],
+    "common": {
+      "required": [
+        "symbol"
+      ],
+      "present": [
+        "symbol"
+      ],
+      "missing": [],
+      "duplicated": []
+    }
+  },
+  "classes": [],
+  "screenFields": {
+    "displayed": [
+      "has_supplied_material",
+      "item",
+      "material_amount",
+      "material_line_count",
+      "process_cost",
+      "produced_quantity",
+      "quantity",
+      "symbol",
+      "total_cost",
+      "unit_cost"
+    ],
+    "unbound": [
+      "item",
+      "symbol"
+    ],
+    "boundTwice": []
+  },
+  "tests": [
+    {
+      "name": "プロパティ/symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/quantity",
+      "history": []
+    },
+    {
+      "name": "プロパティ/producedQuantity",
+      "history": []
+    },
+    {
+      "name": "プロパティ/materialAmount",
+      "history": []
+    },
+    {
+      "name": "プロパティ/materialLineCount",
+      "history": []
+    },
+    {
+      "name": "プロパティ/hasSuppliedMaterial",
+      "history": []
+    },
+    {
+      "name": "プロパティ/processCost",
+      "history": []
+    },
+    {
+      "name": "プロパティ/totalCost",
+      "history": []
+    },
+    {
+      "name": "プロパティ/unitCost",
+      "history": []
+    },
+    {
+      "name": "モデル/共通列(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "モデル/画面の項目との一致(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "機能/テーブル・行・セル",
+      "history": []
+    },
+    {
+      "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",
+      "history": []
+    },
+    {
+      "name": "機能/ダイアログ",
+      "history": []
+    },
+    {
+      "name": "機能/ローディング",
+      "history": []
+    },
+    {
+      "name": "動作/クリック・タップ",
+      "history": []
+    },
+    {
+      "name": "動作/スクロール・スライド",
+      "history": []
+    },
+    {
+      "name": "動作/フォーカス",
+      "history": []
+    },
+    {
+      "name": "その他",
+      "history": []
+    }
+  ]
+}

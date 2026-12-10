@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "e_actorderresume",
+  "path": "/e/actorderresume",
+  "name": "actorderresume(台帳・編集)",
+  "feature": "plan_change",
+  "screenCode": "",
+  "model": null,
+  "classes": [
+    "plan_change: actorderresume(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/plan_change/lib/src/entities/plan_change_definitions.dart)"
+  ],
+  "screenFields": {
+    "displayed": [
+      "item",
+      "reason"
+    ],
+    "unbound": [
+      "item",
+      "reason"
+    ],
+    "boundTwice": []
+  },
+  "tests": [
+    {
+      "name": "モデル/対応するクラス",
+      "history": []
+    },
+    {
+      "name": "機能/テーブル・行・セル",
+      "history": []
+    },
+    {
+      "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",
+      "history": []
+    },
+    {
+      "name": "機能/ダイアログ",
+      "history": []
+    },
+    {
+      "name": "機能/ローディング",
+      "history": []
+    },
+    {
+      "name": "動作/クリック・タップ",
+      "history": []
+    },
+    {
+      "name": "動作/スクロール・スライド",
+      "history": []
+    },
+    {
+      "name": "動作/フォーカス",
+      "history": []
+    },
+    {
+      "name": "その他",
+      "history": []
+    }
+  ]
+}

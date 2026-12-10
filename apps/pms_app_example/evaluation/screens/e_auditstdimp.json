@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "id": "e_auditstdimp",
+  "path": "/e/auditstdimp",
+  "name": "取込：監査標準項目(台帳・編集)",
+  "feature": "quality",
+  "screenCode": "QG",
+  "model": null,
+  "classes": [
+    "quality: auditstdimp(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/quality/lib/src/entities/quality_definitions.dart)"
+  ],
+  "screenFields": {
+    "displayed": [
+      "check"
+    ],
+    "unbound": [
+      "check"
+    ],
+    "boundTwice": []
+  },
+  "tests": [
+    {
+      "name": "モデル/対応するクラス",
+      "history": []
+    },
+    {
+      "name": "機能/テーブル・行・セル",
+      "history": []
+    },
+    {
+      "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",
+      "history": []
+    },
+    {
+      "name": "機能/ダイアログ",
+      "history": []
+    },
+    {
+      "name": "機能/ローディング",
+      "history": []
+    },
+    {
+      "name": "動作/クリック・タップ",
+      "history": []
+    },
+    {
+      "name": "動作/スクロール・スライド",
+      "history": []
+    },
+    {
+      "name": "動作/フォーカス",
+      "history": []
+    },
+    {
+      "name": "その他",
+      "history": []
+    }
+  ]
+}

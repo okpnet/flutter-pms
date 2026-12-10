@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "id": "e_effectiveaccesspath",
+  "path": "/e/effectiveaccesspath",
+  "name": "担当者の実効アクセスパス(台帳・編集)",
+  "feature": "access_control",
+  "screenCode": "XE",
+  "model": {
+    "rowType": "VStaffEffectiveAccessPath",
+    "queries": [
+      {
+        "file": "packages/model_providers/access_control_model/lib/src/graphql/staff_effective_access_path_page/staff_effective_access_path_page_read.graphql",
+        "tree": [
+          {
+            "property": "infoStaffId",
+            "field": "infoStaffId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "staffCode",
+            "field": "staffCode",
+            "type": "String",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "staffSymbol",
+            "field": "staffSymbol",
+            "type": "String",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "infoAccessPathId",
+            "field": "infoAccessPathId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "accessPathSymbol",
+            "field": "accessPathSymbol",
+            "type": "String",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "usecasePath",
+            "field": "usecasePath",
+            "type": "String",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "infoAppId",
+            "field": "infoAppId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "canWrite",
+            "field": "canWrite",
+            "type": "Boolean",
+            "logical": "",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "fromDepartment",
+            "field": "fromDepartment",
+            "type": "Boolean",
+            "logical": "",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "fromStaff",
+            "field": "fromStaff",
+            "type": "Boolean",
+            "logical": "",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          }
+        ]
+      }
+    ],
+    "common": {
+      "required": [],
+      "present": [],
+      "missing": [],
+      "duplicated": []
+    }
+  },
+  "classes": [],
+  "screenFields": {
+    "displayed": [
+      "access_path",
+      "can_write",
+      "from_department",
+      "from_staff",
+      "staff"
+    ],
+    "unbound": [
+      "access_path",
+      "staff"
+    ],
+    "boundTwice": []
+  },
+  "tests": [
+    {
+      "name": "プロパティ/canWrite",
+      "history": []
+    },
+    {
+      "name": "プロパティ/fromDepartment",
+      "history": []
+    },
+    {
+      "name": "プロパティ/fromStaff",
+      "history": []
+    },
+    {
+      "name": "モデル/共通列(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "モデル/画面の項目との一致(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "機能/テーブル・行・セル",
+      "history": []
+    },
+    {
+      "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",
+      "history": []
+    },
+    {
+      "name": "機能/ダイアログ",
+      "history": []
+    },
+    {
+      "name": "機能/ローディング",
+      "history": []
+    },
+    {
+      "name": "動作/クリック・タップ",
+      "history": []
+    },
+    {
+      "name": "動作/スクロール・スライド",
+      "history": []
+    },
+    {
+      "name": "動作/フォーカス",
+      "history": []
+    },
+    {
+      "name": "その他",
+      "history": []
+    }
+  ]
+}

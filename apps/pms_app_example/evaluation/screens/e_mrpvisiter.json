@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "id": "e_mrpvisiter",
+  "path": "/e/mrpvisiter",
+  "name": "ビジター品目(台帳・編集)",
+  "feature": "work_record",
+  "screenCode": "WM",
+  "model": {
+    "rowType": "VMrpVisiterItem",
+    "queries": [
+      {
+        "file": "packages/model_providers/work_record_model/lib/src/graphql/mrp_visiter_item_page/mrp_visiter_item_page_read.graphql",
+        "tree": [
+          {
+            "property": "transVisiterId",
+            "field": "transVisiterId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "itemId",
+            "field": "itemId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "itemCount",
+            "field": "itemCount",
+            "type": "Int",
+            "logical": "",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "finished",
+            "field": "finished",
+            "type": "Boolean",
+            "logical": "",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "quantity",
+            "field": "quantity",
+            "type": "BigFloat",
+            "logical": "",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "release",
+            "field": "release",
+            "type": "Boolean",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "openComplaintCount",
+            "field": "openComplaintCount",
+            "type": "Int",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "held",
+            "field": "held",
+            "type": "Boolean",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          }
+        ]
+      }
+    ],
+    "common": {
+      "required": [
+        "symbol"
+      ],
+      "present": [],
+      "missing": [
+        "symbol"
+      ],
+      "duplicated": []
+    }
+  },
+  "classes": [],
+  "screenFields": {
+    "displayed": [
+      "finished",
+      "item",
+      "item_count",
+      "quantity"
+    ],
+    "unbound": [
+      "item"
+    ],
+    "boundTwice": []
+  },
+  "tests": [
+    {
+      "name": "プロパティ/itemCount",
+      "history": []
+    },
+    {
+      "name": "プロパティ/finished",
+      "history": []
+    },
+    {
+      "name": "プロパティ/quantity",
+      "history": []
+    },
+    {
+      "name": "モデル/共通列(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "モデル/画面の項目との一致(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "機能/テーブル・行・セル",
+      "history": []
+    },
+    {
+      "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",
+      "history": []
+    },
+    {
+      "name": "機能/ダイアログ",
+      "history": []
+    },
+    {
+      "name": "機能/ローディング",
+      "history": []
+    },
+    {
+      "name": "動作/クリック・タップ",
+      "history": []
+    },
+    {
+      "name": "動作/スクロール・スライド",
+      "history": []
+    },
+    {
+      "name": "動作/フォーカス",
+      "history": []
+    },
+    {
+      "name": "その他",
+      "history": []
+    }
+  ]
+}

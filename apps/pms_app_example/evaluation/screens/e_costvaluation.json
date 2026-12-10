@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "id": "e_costvaluation",
+  "path": "/e/costvaluation",
+  "name": "在庫評価額の一覧(台帳・編集)",
+  "feature": "cost",
+  "screenCode": "VV",
+  "model": {
+    "rowType": "VItemValuation",
+    "queries": [
+      {
+        "file": "packages/model_providers/cost_model/lib/src/graphql/cost_item_valuation_page/cost_item_valuation_page_read.graphql",
+        "tree": [
+          {
+            "property": "itemId",
+            "field": "itemId",
+            "type": "UUID",
+            "logical": "品目ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "itemSymbol",
+            "field": "itemSymbol",
+            "type": "String",
+            "logical": "品目のシンボル",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "itemCode",
+            "field": "itemCode",
+            "type": "String",
+            "logical": "品目コード",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "quantity",
+            "field": "quantity",
+            "type": "BigFloat",
+            "logical": "現在庫の数量(社外の所有物を含む)",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "evaluatedQuantity",
+            "field": "evaluatedQuantity",
+            "type": "BigFloat",
+            "logical": "評価の対象の数量",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "externalQuantity",
+            "field": "externalQuantity",
+            "type": "BigFloat",
+            "logical": "社外の所有物の数量",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "amount",
+            "field": "amount",
+            "type": "BigFloat",
+            "logical": "在庫評価額",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          }
+        ]
+      }
+    ],
+    "common": {
+      "required": [],
+      "present": [],
+      "missing": [],
+      "duplicated": []
+    }
+  },
+  "classes": [],
+  "screenFields": {
+    "displayed": [
+      "amount",
+      "evaluated_quantity",
+      "external_quantity",
+      "item",
+      "quantity"
+    ],
+    "unbound": [
+      "item"
+    ],
+    "boundTwice": []
+  },
+  "tests": [
+    {
+      "name": "プロパティ/quantity",
+      "history": []
+    },
+    {
+      "name": "プロパティ/evaluatedQuantity",
+      "history": []
+    },
+    {
+      "name": "プロパティ/externalQuantity",
+      "history": []
+    },
+    {
+      "name": "プロパティ/amount",
+      "history": []
+    },
+    {
+      "name": "モデル/共通列(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "モデル/画面の項目との一致(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "機能/テーブル・行・セル",
+      "history": []
+    },
+    {
+      "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",
+      "history": []
+    },
+    {
+      "name": "機能/ダイアログ",
+      "history": []
+    },
+    {
+      "name": "機能/ローディング",
+      "history": []
+    },
+    {
+      "name": "動作/クリック・タップ",
+      "history": []
+    },
+    {
+      "name": "動作/スクロール・スライド",
+      "history": []
+    },
+    {
+      "name": "動作/フォーカス",
+      "history": []
+    },
+    {
+      "name": "その他",
+      "history": []
+    }
+  ]
+}

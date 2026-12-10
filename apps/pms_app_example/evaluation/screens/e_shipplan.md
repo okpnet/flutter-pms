@@ -1,0 +1,257 @@
+# 出荷予定(台帳・編集)(/e/shipplan)
+
+- 機能: sales
+- 画面のコード: SS
+
+## モデルのプロパティ(物理名 / 論理名 / 画面に定義 / 画面に必要)
+- packages/model_providers/sales_model/lib/src/graphql/shipping_order_page/shipping_order_page_read.graphql
+	- transShippingOrderId / 出荷ID [定義:無 必要:無]
+	- transOrderId / 受注ID [定義:無 必要:無]
+	- estimatedShippingDate / 出荷予定日 [定義:無 必要:無]
+	- code / 出荷オーダーコード [定義:有 必要:有]
+	- estimatedArrivalDate / 到着予定日 [定義:無 必要:無]
+	- stakeholderHistoryId / 履歴利害関係者ID [定義:無 必要:無]
+	- stakeholderId / 利害関係者ID [定義:無 必要:無]
+	- stakeholder [定義:無 必要:無]
+		- historyId / 履歴ID [定義:無 必要:無]
+		- mstrStakeholderId / 利害関係者ID [定義:無 必要:無]
+		- revision / レビジョン [定義:無 必要:無] (共通列)
+		- isCustomer / 顧客 [定義:無 必要:無]
+		- isSupplier / 外部供給者 [定義:無 必要:無]
+		- isLogistics / 物流 [定義:無 必要:無]
+		- master [定義:無 必要:無]
+			- mstrStakeholderId / 利害関係者ID [定義:無 必要:無]
+			- isCustomer / 顧客 [定義:無 必要:無]
+			- isSupplier / 外部供給者 [定義:無 必要:無]
+			- isLogistics / 配送サービサー [定義:無 必要:無]
+			- code / 利害関係者コード [定義:無 必要:無]
+			- controlCode / 管理コード [定義:無 必要:無]
+			- labels [定義:無 必要:無]
+				- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+				- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+					- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+					- value [定義:無 必要:無]
+						- nodes [定義:無 必要:無]
+							- dictionaryValue / 値 [定義:無 必要:無]
+				- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+					- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+					- value [定義:無 必要:無]
+						- nodes [定義:無 必要:無]
+							- dictionaryValue / 値 [定義:無 必要:無]
+				- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
+					- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+					- value [定義:無 必要:無]
+						- nodes [定義:無 必要:無]
+							- dictionaryValue / 値 [定義:無 必要:無]
+			- mail / メール [定義:無 必要:無]
+			- address [定義:無 必要:無]
+				- infoAddressId / 住所ID [定義:無 必要:無]
+				- countryCode2 / 国 [定義:無 必要:無]
+				- zipCode / 郵便番号 [定義:無 必要:無]
+				- address1 [定義:無 必要:無]
+					- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+					- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+						- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+						- value [定義:無 必要:無]
+							- nodes [定義:無 必要:無]
+								- dictionaryValue / 値 [定義:無 必要:無]
+					- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+						- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+						- value [定義:無 必要:無]
+							- nodes [定義:無 必要:無]
+								- dictionaryValue / 値 [定義:無 必要:無]
+					- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
+						- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+						- value [定義:無 必要:無]
+							- nodes [定義:無 必要:無]
+								- dictionaryValue / 値 [定義:無 必要:無]
+				- address2 [定義:無 必要:無]
+					- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+					- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+						- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+						- value [定義:無 必要:無]
+							- nodes [定義:無 必要:無]
+								- dictionaryValue / 値 [定義:無 必要:無]
+					- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+						- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+						- value [定義:無 必要:無]
+							- nodes [定義:無 必要:無]
+								- dictionaryValue / 値 [定義:無 必要:無]
+					- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
+						- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+						- value [定義:無 必要:無]
+							- nodes [定義:無 必要:無]
+								- dictionaryValue / 値 [定義:無 必要:無]
+				- building [定義:無 必要:無]
+					- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+					- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+						- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+						- value [定義:無 必要:無]
+							- nodes [定義:無 必要:無]
+								- dictionaryValue / 値 [定義:無 必要:無]
+					- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+						- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+						- value [定義:無 必要:無]
+							- nodes [定義:無 必要:無]
+								- dictionaryValue / 値 [定義:無 必要:無]
+					- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
+						- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+						- value [定義:無 必要:無]
+							- nodes [定義:無 必要:無]
+								- dictionaryValue / 値 [定義:無 必要:無]
+				- phone / 電話番号 [定義:無 必要:無]
+				- faxNumber [定義:無 必要:無]
+			- mstrShippingKindId / 配送区分ID [定義:無 必要:無]
+			- shippingKinds [定義:無 必要:無]
+				- mstrShippingKindId / 配送区分ID [定義:無 必要:無]
+				- code / 配送区分コード [定義:無 必要:無]
+				- labels [定義:無 必要:無]
+					- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+					- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+						- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+						- value [定義:無 必要:無]
+							- nodes [定義:無 必要:無]
+								- dictionaryValue / 値 [定義:無 必要:無]
+					- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+						- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+						- value [定義:無 必要:無]
+							- nodes [定義:無 必要:無]
+								- dictionaryValue / 値 [定義:無 必要:無]
+					- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
+						- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+						- value [定義:無 必要:無]
+							- nodes [定義:無 必要:無]
+								- dictionaryValue / 値 [定義:無 必要:無]
+				- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+				- remarks / 備考 [定義:無 必要:無] (共通列)
+				- updateAt / 更新日時 [定義:無 必要:無] (共通列)
+				- remove / 削除 [定義:無 必要:無] (共通列)
+				- update_user [定義:無 必要:無] (共通列)
+					- historyId / 履歴ID [定義:無 必要:無]
+					- infoStaffId / 担当者ID [定義:無 必要:無]
+					- infoCompanyId / 会社ID [定義:無 必要:無]
+					- code / 担当者コード [定義:無 必要:無]
+					- name [定義:無 必要:無]
+						- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+						- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+							- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+							- value [定義:無 必要:無]
+								- nodes [定義:無 必要:無]
+									- dictionaryValue / 値 [定義:無 必要:無]
+						- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+							- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+							- value [定義:無 必要:無]
+								- nodes [定義:無 必要:無]
+									- dictionaryValue / 値 [定義:無 必要:無]
+						- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
+							- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+							- value [定義:無 必要:無]
+								- nodes [定義:無 必要:無]
+									- dictionaryValue / 値 [定義:無 必要:無]
+					- sex / 性別 [定義:無 必要:無]
+					- phone / 電話 [定義:無 必要:無]
+					- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+					- privatePhone / 緊急電話 [定義:無 必要:無]
+			- mstrCurrencyId / 取引の通貨ID [定義:無 必要:無]
+			- currency [定義:無 必要:無]
+				- mstrCurrencyId / 通貨ID [定義:無 必要:無]
+			- acceptanceDay / 検収日(月の日。NULL は月末) [定義:無 必要:無]
+			- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+			- remarks / 備考 [定義:無 必要:無] (共通列)
+			- outsource_available_count [定義:無 必要:無]
+				- mstrStakeholderId [定義:無 必要:無]
+			- stakeholder_provision_count [定義:無 必要:無]
+				- mstrStakeholderId [定義:無 必要:無]
+			- stakeholder_contact_count [定義:無 必要:無]
+				- mstrStakeholderId [定義:無 必要:無]
+			- updateAt / 更新日時 [定義:無 必要:無] (共通列)
+			- remove / 削除 [定義:無 必要:無] (共通列)
+			- update_user [定義:無 必要:無] (共通列)
+				- historyId / 履歴ID [定義:無 必要:無]
+				- infoStaffId / 担当者ID [定義:無 必要:無]
+				- infoCompanyId / 会社ID [定義:無 必要:無]
+				- code / 担当者コード [定義:無 必要:無]
+				- name [定義:無 必要:無]
+					- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+					- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+						- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+						- value [定義:無 必要:無]
+							- nodes [定義:無 必要:無]
+								- dictionaryValue / 値 [定義:無 必要:無]
+					- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+						- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+						- value [定義:無 必要:無]
+							- nodes [定義:無 必要:無]
+								- dictionaryValue / 値 [定義:無 必要:無]
+					- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
+						- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+						- value [定義:無 必要:無]
+							- nodes [定義:無 必要:無]
+								- dictionaryValue / 値 [定義:無 必要:無]
+				- sex / 性別 [定義:無 必要:無]
+				- phone / 電話 [定義:無 必要:無]
+				- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+				- privatePhone / 緊急電話 [定義:無 必要:無]
+	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+	- remarks / 備考 [定義:有 必要:有] (共通列)
+	- shipping_order_detail_count [定義:無 必要:無]
+		- transShippingOrderId [定義:無 必要:無]
+	- updateAt / 更新日時 [定義:無 必要:無] (共通列)
+	- remove / 削除 [定義:無 必要:無] (共通列)
+	- update_user [定義:無 必要:無] (共通列)
+		- historyId / 履歴ID [定義:無 必要:無]
+		- infoStaffId / 担当者ID [定義:無 必要:無]
+		- infoCompanyId / 会社ID [定義:無 必要:無]
+		- code / 担当者コード [定義:無 必要:無]
+		- name [定義:無 必要:無]
+			- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+			- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+				- value [定義:無 必要:無]
+					- nodes [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:無 必要:無]
+			- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+				- value [定義:無 必要:無]
+					- nodes [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:無 必要:無]
+			- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
+				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+				- value [定義:無 必要:無]
+					- nodes [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:無 必要:無]
+		- sex / 性別 [定義:無 必要:無]
+		- phone / 電話 [定義:無 必要:無]
+		- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+		- privatePhone / 緊急電話 [定義:無 必要:無]
+
+## 共通列
+- 必要: historyInfoStaffByUpdateUser, remarks, remove, symbol, updateAt
+- 含む: historyInfoStaffByUpdateUser, remarks, remove, symbol, updateAt
+- モレ: 
+- ダブリ: 
+
+## 画面の項目
+- 表示: arrival, carrier, code, date, order, remarks
+- モデルに無い(モレ): arrival, carrier, date, order
+- 重複して結び付く(ダブリ): 
+
+## テストの実行(履歴)
+- プロパティ/code: 未実施
+- プロパティ/stakeholder.master.shippingKinds.symbol: 未実施
+- プロパティ/stakeholder.master.shippingKinds.update_user.symbol: 未実施
+- プロパティ/stakeholder.master.symbol: 未実施
+- プロパティ/stakeholder.master.update_user.symbol: 未実施
+- プロパティ/symbol: 未実施
+- プロパティ/remarks: 未実施
+- プロパティ/update_user.symbol: 未実施
+- モデル/共通列(モレ・ダブリ): 未実施
+- モデル/画面の項目との一致(モレ・ダブリ): 未実施
+- 機能/テーブル・行・セル: 未実施
+- 機能/インプット(テキスト・チェックボックス・セレクトなど): 未実施
+- 機能/ダイアログ: 未実施
+- 機能/ローディング: 未実施
+- 動作/クリック・タップ: 未実施
+- 動作/スクロール・スライド: 未実施
+- 動作/フォーカス: 未実施
+- その他: 未実施

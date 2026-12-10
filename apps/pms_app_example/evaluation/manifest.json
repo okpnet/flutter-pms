@@ -790,6 +790,859 @@
       "entity": "staffaccesspermission",
       "query": "packages/model_providers/access_control_model/lib/src/graphql/staff_access_permission_page/staff_access_permission_page_read.graphql",
       "schema": "packages/model_providers/access_control_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_assignment",
+      "path": "/e/assignment",
+      "name": "割当(台帳・編集)",
+      "feature": "organization",
+      "screen": "assignment",
+      "entity": "assignment",
+      "query": "packages/model_providers/organization_model/lib/src/graphql/assign_page/assign_page_read.graphql",
+      "schema": "packages/model_providers/organization_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_site",
+      "path": "/e/site",
+      "name": "事業所(台帳・編集)",
+      "feature": "organization",
+      "screen": "site",
+      "entity": "site",
+      "query": "packages/model_providers/organization_model/lib/src/graphql/office_page/office_page_read.graphql",
+      "schema": "packages/model_providers/organization_model/lib/src/graphql/schema.graphql",
+      "bind": {
+        "labels": [
+          "name",
+          "pronunciation",
+          "nickname"
+        ]
+      }
+    },
+    {
+      "id": "e_deptkind",
+      "path": "/e/deptkind",
+      "name": "部署区分(台帳・編集)",
+      "feature": "organization",
+      "screen": "deptkind",
+      "entity": "deptkind",
+      "classes": [
+        "organization: deptkind(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/organization/lib/src/entities/organization_definitions.dart)"
+      ]
+    },
+    {
+      "id": "e_departmentkind",
+      "path": "/e/departmentkind",
+      "name": "部署区分の割当(台帳・編集)",
+      "feature": "organization",
+      "screen": "departmentkind",
+      "entity": "departmentkind",
+      "query": "packages/model_providers/organization_model/lib/src/graphql/department_category_page/department_category_page_read.graphql",
+      "schema": "packages/model_providers/organization_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_stafflicense",
+      "path": "/e/stafflicense",
+      "name": "作業者の資格(台帳・編集)",
+      "feature": "organization",
+      "screen": "stafflicense",
+      "entity": "stafflicense",
+      "query": "packages/model_providers/organization_model/lib/src/graphql/staff_held_license_page/staff_held_license_page_read.graphql",
+      "schema": "packages/model_providers/organization_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_approvalpattern",
+      "path": "/e/approvalpattern",
+      "name": "承認パターン(台帳・編集)",
+      "feature": "organization",
+      "screen": "approvalpattern",
+      "entity": "approvalpattern",
+      "query": "packages/model_providers/organization_model/lib/src/graphql/approval_pattern_ledger_page/approval_pattern_ledger_page_read.graphql",
+      "schema": "packages/model_providers/organization_model/lib/src/graphql/schema.graphql",
+      "bind": {
+        "labels": [
+          "name",
+          "pronunciation"
+        ]
+      }
+    },
+    {
+      "id": "e_accesspathapproval",
+      "path": "/e/accesspathapproval",
+      "name": "アクセスパスの承認(台帳・編集)",
+      "feature": "organization",
+      "screen": "accesspathapproval",
+      "entity": "accesspathapproval",
+      "query": "packages/model_providers/organization_model/lib/src/graphql/access_path_approval_ledger_page/access_path_approval_ledger_page_read.graphql",
+      "schema": "packages/model_providers/organization_model/lib/src/graphql/schema.graphql",
+      "bind": {
+        "labels": [
+          "name"
+        ]
+      }
+    },
+    {
+      "id": "e_hscode",
+      "path": "/e/hscode",
+      "name": "HSコード(台帳・編集)",
+      "feature": "item",
+      "screen": "hscode",
+      "entity": "hscode",
+      "classes": [
+        "item: hscode(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/item/lib/src/entities/item_definitions.dart)"
+      ]
+    },
+    {
+      "id": "e_itemhs",
+      "path": "/e/itemhs",
+      "name": "HSコード(台帳・編集)",
+      "feature": "item",
+      "screen": "itemhs",
+      "entity": "itemhs",
+      "classes": [
+        "item: itemhs(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/item/lib/src/entities/item_definitions.dart)"
+      ]
+    },
+    {
+      "id": "e_itempack",
+      "path": "/e/itempack",
+      "name": "梱包サイズ(台帳・編集)",
+      "feature": "item",
+      "screen": "itempack",
+      "entity": "itempack",
+      "classes": [
+        "item: itempack(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/item/lib/src/entities/item_definitions.dart)"
+      ]
+    },
+    {
+      "id": "e_itemop",
+      "path": "/e/itemop",
+      "name": "品目工程運用(台帳・編集)",
+      "feature": "item",
+      "screen": "itemop",
+      "entity": "itemop",
+      "query": "packages/model_providers/item_model/lib/src/graphql/item_operation_page/item_operation_page_read.graphql",
+      "schema": "packages/model_providers/item_model/lib/src/graphql/schema.graphql",
+      "bind": {
+        "labels": [
+          "name",
+          "pronunciation",
+          "nickname"
+        ],
+        "detailTexts": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "id": "e_itemmaker",
+      "path": "/e/itemmaker",
+      "name": "製造元(台帳・編集)",
+      "feature": "item",
+      "screen": "itemmaker",
+      "entity": "itemmaker",
+      "classes": [
+        "item: itemmaker(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/item/lib/src/entities/item_definitions.dart)"
+      ]
+    },
+    {
+      "id": "e_itemoptask",
+      "path": "/e/itemoptask",
+      "name": "品目工程運用明細(台帳・編集)",
+      "feature": "item",
+      "screen": "itemoptask",
+      "entity": "itemoptask",
+      "query": "packages/model_providers/item_model/lib/src/graphql/item_operation_task_page/item_operation_task_page_read.graphql",
+      "schema": "packages/model_providers/item_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_inspectionformula",
+      "path": "/e/inspectionformula",
+      "name": "点検整備算式(台帳・編集)",
+      "feature": "resource",
+      "screen": "inspectionformula",
+      "entity": "inspectionformula",
+      "classes": [
+        "resource: inspectionformula(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/resource/lib/src/entities/resource_definitions.dart)"
+      ]
+    },
+    {
+      "id": "e_operationline",
+      "path": "/e/operationline",
+      "name": "運用明細(台帳・編集)",
+      "feature": "resource",
+      "screen": "operationline",
+      "entity": "operationline",
+      "classes": [
+        "resource: operationline(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/resource/lib/src/entities/resource_definitions.dart)"
+      ]
+    },
+    {
+      "id": "e_inspectionschedule",
+      "path": "/e/inspectionschedule",
+      "name": "点検予定(台帳・編集)",
+      "feature": "resource",
+      "screen": "inspectionschedule",
+      "entity": "inspectionschedule",
+      "query": "packages/model_providers/resource_model/lib/src/graphql/inspect_sch_page/inspect_sch_page_read.graphql",
+      "schema": "packages/model_providers/resource_model/lib/src/graphql/schema.graphql",
+      "bind": {
+        "labels": [
+          "name"
+        ]
+      }
+    },
+    {
+      "id": "e_scheduledetail",
+      "path": "/e/scheduledetail",
+      "name": "予定明細(台帳・編集)",
+      "feature": "resource",
+      "screen": "scheduledetail",
+      "entity": "scheduledetail",
+      "query": "packages/model_providers/resource_model/lib/src/graphql/inspect_sch_detail_page/inspect_sch_detail_page_read.graphql",
+      "schema": "packages/model_providers/resource_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_inspectionresult",
+      "path": "/e/inspectionresult",
+      "name": "点検実施(台帳・編集)",
+      "feature": "resource",
+      "screen": "inspectionresult",
+      "entity": "inspectionresult",
+      "query": "packages/model_providers/resource_model/lib/src/graphql/inspect_record_page/inspect_record_page_read.graphql",
+      "schema": "packages/model_providers/resource_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_inspectionfile",
+      "path": "/e/inspectionfile",
+      "name": "ファイル(台帳・編集)",
+      "feature": "resource",
+      "screen": "inspectionfile",
+      "entity": "inspectionfile",
+      "query": "packages/model_providers/resource_model/lib/src/graphql/inspect_imp_file_page/inspect_imp_file_page_read.graphql",
+      "schema": "packages/model_providers/resource_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_equiptag",
+      "path": "/e/equiptag",
+      "name": "設備タグ(台帳・編集)",
+      "feature": "resource",
+      "screen": "equiptag",
+      "entity": "equiptag",
+      "query": "packages/model_providers/resource_model/lib/src/graphql/equipment_tag_page/equipment_tag_page_read.graphql",
+      "schema": "packages/model_providers/resource_model/lib/src/graphql/schema.graphql",
+      "bind": {
+        "labels": [
+          "name"
+        ]
+      }
+    },
+    {
+      "id": "e_shipplan",
+      "path": "/e/shipplan",
+      "name": "出荷予定(台帳・編集)",
+      "feature": "sales",
+      "screen": "shipplan",
+      "entity": "shipplan",
+      "query": "packages/model_providers/sales_model/lib/src/graphql/shipping_order_page/shipping_order_page_read.graphql",
+      "schema": "packages/model_providers/sales_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_shipline",
+      "path": "/e/shipline",
+      "name": "出荷指示(台帳・編集)",
+      "feature": "sales",
+      "screen": "shipline",
+      "entity": "shipline",
+      "query": "packages/model_providers/sales_model/lib/src/graphql/shipping_order_detail_page/shipping_order_detail_page_read.graphql",
+      "schema": "packages/model_providers/sales_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_unrec",
+      "path": "/e/unrec",
+      "name": "非計上(台帳・編集)",
+      "feature": "purchasing",
+      "screen": "unrec",
+      "entity": "unrec",
+      "query": "packages/model_providers/purchasing_model/lib/src/graphql/unrecognized_page/unrecognized_page_read.graphql",
+      "schema": "packages/model_providers/purchasing_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_unrecdetail",
+      "path": "/e/unrecdetail",
+      "name": "非計上明細(台帳・編集)",
+      "feature": "purchasing",
+      "screen": "unrecdetail",
+      "entity": "unrecdetail",
+      "query": "packages/model_providers/purchasing_model/lib/src/graphql/unrecognized_detail_page/unrecognized_detail_page_read.graphql",
+      "schema": "packages/model_providers/purchasing_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_purdetail",
+      "path": "/e/purdetail",
+      "name": "発注明細(台帳・編集)",
+      "feature": "purchasing",
+      "screen": "purdetail",
+      "entity": "purdetail",
+      "query": "packages/model_providers/purchasing_model/lib/src/graphql/purchase_detail_page/purchase_detail_page_read.graphql",
+      "schema": "packages/model_providers/purchasing_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_purchaseline",
+      "path": "/e/purchaseline",
+      "name": "受入明細(台帳・編集)",
+      "feature": "purchasing",
+      "screen": "purchaseline",
+      "entity": "purchaseline",
+      "classes": [
+        "purchasing: purchaseline(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/purchasing/lib/src/entities/purchasing_definitions.dart)"
+      ]
+    },
+    {
+      "id": "e_purcert",
+      "path": "/e/purcert",
+      "name": "発注品目成績書(台帳・編集)",
+      "feature": "purchasing",
+      "screen": "purcert",
+      "entity": "purcert",
+      "query": "packages/model_providers/work_record_model/lib/src/graphql/purchase_certification_page/purchase_certification_page_read.graphql",
+      "schema": "packages/model_providers/work_record_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_cancelopen",
+      "path": "/e/cancelopen",
+      "name": "cancelopen(台帳・編集)",
+      "feature": "plan_change",
+      "screen": "cancelopen",
+      "entity": "cancelopen",
+      "query": "packages/model_providers/plan_change_model/lib/src/graphql/cancel_open_item_page/cancel_open_item_page_read.graphql",
+      "schema": "packages/model_providers/plan_change_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_settlementkind",
+      "path": "/e/settlementkind",
+      "name": "settlementkind(台帳・編集)",
+      "feature": "plan_change",
+      "screen": "settlementkind",
+      "entity": "settlementkind",
+      "query": "packages/model_providers/plan_change_model/lib/src/graphql/plan_change_settlement_kind_page/plan_change_settlement_kind_page_read.graphql",
+      "schema": "packages/model_providers/plan_change_model/lib/src/graphql/schema.graphql",
+      "bind": {
+        "labels": [
+          "name"
+        ]
+      }
+    },
+    {
+      "id": "e_actreqrelease",
+      "path": "/e/actreqrelease",
+      "name": "actreqrelease(台帳・編集)",
+      "feature": "plan_change",
+      "screen": "actreqrelease",
+      "entity": "actreqrelease",
+      "classes": [
+        "plan_change: actreqrelease(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/plan_change/lib/src/entities/plan_change_definitions.dart)"
+      ]
+    },
+    {
+      "id": "e_actreqhold",
+      "path": "/e/actreqhold",
+      "name": "actreqhold(台帳・編集)",
+      "feature": "plan_change",
+      "screen": "actreqhold",
+      "entity": "actreqhold",
+      "classes": [
+        "plan_change: actreqhold(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/plan_change/lib/src/entities/plan_change_definitions.dart)"
+      ]
+    },
+    {
+      "id": "e_actlotrelease",
+      "path": "/e/actlotrelease",
+      "name": "actlotrelease(台帳・編集)",
+      "feature": "plan_change",
+      "screen": "actlotrelease",
+      "entity": "actlotrelease",
+      "classes": [
+        "plan_change: actlotrelease(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/plan_change/lib/src/entities/plan_change_definitions.dart)"
+      ]
+    },
+    {
+      "id": "e_actlothold",
+      "path": "/e/actlothold",
+      "name": "actlothold(台帳・編集)",
+      "feature": "plan_change",
+      "screen": "actlothold",
+      "entity": "actlothold",
+      "classes": [
+        "plan_change: actlothold(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/plan_change/lib/src/entities/plan_change_definitions.dart)"
+      ]
+    },
+    {
+      "id": "e_actlotscrap",
+      "path": "/e/actlotscrap",
+      "name": "actlotscrap(台帳・編集)",
+      "feature": "plan_change",
+      "screen": "actlotscrap",
+      "entity": "actlotscrap",
+      "classes": [
+        "plan_change: actlotscrap(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/plan_change/lib/src/entities/plan_change_definitions.dart)"
+      ]
+    },
+    {
+      "id": "e_actlotdeliver",
+      "path": "/e/actlotdeliver",
+      "name": "actlotdeliver(台帳・編集)",
+      "feature": "plan_change",
+      "screen": "actlotdeliver",
+      "entity": "actlotdeliver",
+      "classes": [
+        "plan_change: actlotdeliver(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/plan_change/lib/src/entities/plan_change_definitions.dart)"
+      ]
+    },
+    {
+      "id": "e_actshipcancel",
+      "path": "/e/actshipcancel",
+      "name": "actshipcancel(台帳・編集)",
+      "feature": "plan_change",
+      "screen": "actshipcancel",
+      "entity": "actshipcancel",
+      "classes": [
+        "plan_change: actshipcancel(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/plan_change/lib/src/entities/plan_change_definitions.dart)"
+      ]
+    },
+    {
+      "id": "e_actpurcancel",
+      "path": "/e/actpurcancel",
+      "name": "actpurcancel(台帳・編集)",
+      "feature": "plan_change",
+      "screen": "actpurcancel",
+      "entity": "actpurcancel",
+      "classes": [
+        "plan_change: actpurcancel(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/plan_change/lib/src/entities/plan_change_definitions.dart)"
+      ]
+    },
+    {
+      "id": "e_actordercancel",
+      "path": "/e/actordercancel",
+      "name": "actordercancel(台帳・編集)",
+      "feature": "plan_change",
+      "screen": "actordercancel",
+      "entity": "actordercancel",
+      "classes": [
+        "plan_change: actordercancel(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/plan_change/lib/src/entities/plan_change_definitions.dart)"
+      ]
+    },
+    {
+      "id": "e_actorderstop",
+      "path": "/e/actorderstop",
+      "name": "actorderstop(台帳・編集)",
+      "feature": "plan_change",
+      "screen": "actorderstop",
+      "entity": "actorderstop",
+      "classes": [
+        "plan_change: actorderstop(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/plan_change/lib/src/entities/plan_change_definitions.dart)"
+      ]
+    },
+    {
+      "id": "e_actorderresume",
+      "path": "/e/actorderresume",
+      "name": "actorderresume(台帳・編集)",
+      "feature": "plan_change",
+      "screen": "actorderresume",
+      "entity": "actorderresume",
+      "classes": [
+        "plan_change: actorderresume(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/plan_change/lib/src/entities/plan_change_definitions.dart)"
+      ]
+    },
+    {
+      "id": "e_costunit",
+      "path": "/e/costunit",
+      "name": "標準原価の一覧(台帳・編集)",
+      "feature": "cost",
+      "screen": "costunit",
+      "entity": "costunit",
+      "query": "packages/model_providers/cost_model/lib/src/graphql/cost_item_unit_page/cost_item_unit_page_read.graphql",
+      "schema": "packages/model_providers/cost_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_costvaluation",
+      "path": "/e/costvaluation",
+      "name": "在庫評価額の一覧(台帳・編集)",
+      "feature": "cost",
+      "screen": "costvaluation",
+      "entity": "costvaluation",
+      "query": "packages/model_providers/cost_model/lib/src/graphql/cost_item_valuation_page/cost_item_valuation_page_read.graphql",
+      "schema": "packages/model_providers/cost_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_costlot",
+      "path": "/e/costlot",
+      "name": "ロットの評価額(台帳・編集)",
+      "feature": "cost",
+      "screen": "costlot",
+      "entity": "costlot",
+      "query": "packages/model_providers/cost_model/lib/src/graphql/cost_visiter_valuation_page/cost_visiter_valuation_page_read.graphql",
+      "schema": "packages/model_providers/cost_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_costwork",
+      "path": "/e/costwork",
+      "name": "実績の原価(台帳・編集)",
+      "feature": "cost",
+      "screen": "costwork",
+      "entity": "costwork",
+      "query": "packages/model_providers/cost_model/lib/src/graphql/cost_work_record_page/cost_work_record_page_read.graphql",
+      "schema": "packages/model_providers/cost_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_taskres",
+      "path": "/e/taskres",
+      "name": "工程場所(台帳・編集)",
+      "feature": "production_process",
+      "screen": "taskres",
+      "entity": "taskres",
+      "query": "packages/model_providers/item_model/lib/src/graphql/task_resource_page/task_resource_page_read.graphql",
+      "schema": "packages/model_providers/item_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_optask",
+      "path": "/e/optask",
+      "name": "工程の選択(台帳・編集)",
+      "feature": "production_process",
+      "screen": "optask",
+      "entity": "optask",
+      "classes": [
+        "production_process: optask(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/production_process/lib/src/entities/production_process_definitions.dart)"
+      ]
+    },
+    {
+      "id": "e_opapply",
+      "path": "/e/opapply",
+      "name": "適用する品目の工程計画(台帳・編集)",
+      "feature": "production_process",
+      "screen": "opapply",
+      "entity": "opapply",
+      "classes": [
+        "production_process: opapply(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/production_process/lib/src/entities/production_process_definitions.dart)"
+      ]
+    },
+    {
+      "id": "e_taskavailable",
+      "path": "/e/taskavailable",
+      "name": "使える設備(台帳・編集)",
+      "feature": "production_process",
+      "screen": "taskavailable",
+      "entity": "taskavailable",
+      "query": "packages/model_providers/item_model/lib/src/graphql/task_equipment_available_page/task_equipment_available_page_read.graphql",
+      "schema": "packages/model_providers/item_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_taskoutsource",
+      "path": "/e/taskoutsource",
+      "name": "使える外部委託(台帳・編集)",
+      "feature": "production_process",
+      "screen": "taskoutsource",
+      "entity": "taskoutsource",
+      "query": "packages/model_providers/item_model/lib/src/graphql/task_outsource_available_page/task_outsource_available_page_read.graphql",
+      "schema": "packages/model_providers/item_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_invapply",
+      "path": "/e/invapply",
+      "name": "引き当て(台帳・編集)",
+      "feature": "work_record",
+      "screen": "invapply",
+      "entity": "invapply",
+      "query": "packages/model_providers/work_record_model/lib/src/graphql/inventory_apply_page/inventory_apply_page_read.graphql",
+      "schema": "packages/model_providers/work_record_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_invreq",
+      "path": "/e/invreq",
+      "name": "引き当て予約(台帳・編集)",
+      "feature": "work_record",
+      "screen": "invreq",
+      "entity": "invreq",
+      "query": "packages/model_providers/work_record_model/lib/src/graphql/inventory_request_page/inventory_request_page_read.graphql",
+      "schema": "packages/model_providers/work_record_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_workrec",
+      "path": "/e/workrec",
+      "name": "作業実績(台帳・編集)",
+      "feature": "work_record",
+      "screen": "workrec",
+      "entity": "workrec",
+      "query": "packages/model_providers/work_record_model/lib/src/graphql/work_record_page/work_record_page_read.graphql",
+      "schema": "packages/model_providers/work_record_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_wrcert",
+      "path": "/e/wrcert",
+      "name": "作業成績書(台帳・編集)",
+      "feature": "work_record",
+      "screen": "wrcert",
+      "entity": "wrcert",
+      "query": "packages/model_providers/work_record_model/lib/src/graphql/work_record_certificate_page/work_record_certificate_page_read.graphql",
+      "schema": "packages/model_providers/work_record_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_mrpvisiter",
+      "path": "/e/mrpvisiter",
+      "name": "ビジター品目(台帳・編集)",
+      "feature": "work_record",
+      "screen": "mrpvisiter",
+      "entity": "mrpvisiter",
+      "query": "packages/model_providers/work_record_model/lib/src/graphql/mrp_visiter_item_page/mrp_visiter_item_page_read.graphql",
+      "schema": "packages/model_providers/work_record_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_stockstatus",
+      "path": "/e/stockstatus",
+      "name": "在庫状況(台帳・編集)",
+      "feature": "work_record",
+      "screen": "stockstatus",
+      "entity": "stockstatus",
+      "query": "packages/model_providers/work_record_model/lib/src/graphql/shelf_inventory_status_page/shelf_inventory_status_page_read.graphql",
+      "schema": "packages/model_providers/work_record_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_workrecpick",
+      "path": "/e/workrecpick",
+      "name": "作業実績の選択(台帳・編集)",
+      "feature": "work_record",
+      "screen": "workrecpick",
+      "entity": "workrecpick",
+      "query": "packages/model_providers/work_record_model/lib/src/graphql/work_record_pick_page/work_record_pick_page_read.graphql",
+      "schema": "packages/model_providers/work_record_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_compreceive",
+      "path": "/e/compreceive",
+      "name": "異常報告受領(台帳・編集)",
+      "feature": "quality",
+      "screen": "compreceive",
+      "entity": "compreceive",
+      "query": "packages/model_providers/quality_model/lib/src/graphql/complaint_receive_page/complaint_receive_page_read.graphql",
+      "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql",
+      "bind": {
+        "detailTexts": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "id": "e_compstake",
+      "path": "/e/compstake",
+      "name": "利害関係者苦情(台帳・編集)",
+      "feature": "quality",
+      "screen": "compstake",
+      "entity": "compstake",
+      "query": "packages/model_providers/quality_model/lib/src/graphql/complaint_stakeholder_page/complaint_stakeholder_page_read.graphql",
+      "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_compfile",
+      "path": "/e/compfile",
+      "name": "異常報告ファイル(台帳・編集)",
+      "feature": "quality",
+      "screen": "compfile",
+      "entity": "compfile",
+      "query": "packages/model_providers/quality_model/lib/src/graphql/complaint_file_page/complaint_file_page_read.graphql",
+      "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_odrimp",
+      "path": "/e/odrimp",
+      "name": "取込：リスク(台帳・編集)",
+      "feature": "quality",
+      "screen": "odrimp",
+      "entity": "odrimp",
+      "classes": [
+        "quality: odrimp(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/quality/lib/src/entities/quality_definitions.dart)"
+      ]
+    },
+    {
+      "id": "e_trimp",
+      "path": "/e/trimp",
+      "name": "取込：リスク(台帳・編集)",
+      "feature": "quality",
+      "screen": "trimp",
+      "entity": "trimp",
+      "classes": [
+        "quality: trimp(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/quality/lib/src/entities/quality_definitions.dart)"
+      ]
+    },
+    {
+      "id": "e_auditstdimp",
+      "path": "/e/auditstdimp",
+      "name": "取込：監査標準項目(台帳・編集)",
+      "feature": "quality",
+      "screen": "auditstdimp",
+      "entity": "auditstdimp",
+      "classes": [
+        "quality: auditstdimp(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/quality/lib/src/entities/quality_definitions.dart)"
+      ]
+    },
+    {
+      "id": "e_auditteamlink",
+      "path": "/e/auditteamlink",
+      "name": "監査チーム(台帳・編集)",
+      "feature": "quality",
+      "screen": "auditteamlink",
+      "entity": "auditteamlink",
+      "classes": [
+        "quality: auditteamlink(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/quality/lib/src/entities/quality_definitions.dart)"
+      ]
+    },
+    {
+      "id": "e_recur",
+      "path": "/e/recur",
+      "name": "再発防止処置(台帳・編集)",
+      "feature": "quality_common",
+      "screen": "recur",
+      "entity": "recur",
+      "query": "packages/model_providers/quality_model/lib/src/graphql/recurrence_prevention_page/recurrence_prevention_page_read.graphql",
+      "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql",
+      "bind": {
+        "labels": [
+          "title"
+        ],
+        "detailTexts": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "id": "e_obsdisp",
+      "path": "/e/obsdisp",
+      "name": "処置監視(台帳・編集)",
+      "feature": "quality_common",
+      "screen": "obsdisp",
+      "entity": "obsdisp",
+      "query": "packages/model_providers/quality_model/lib/src/graphql/observer_disposal_page/observer_disposal_page_read.graphql",
+      "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_obsprev",
+      "path": "/e/obsprev",
+      "name": "再発防止監視(台帳・編集)",
+      "feature": "quality_common",
+      "screen": "obsprev",
+      "entity": "obsprev",
+      "query": "packages/model_providers/quality_model/lib/src/graphql/observer_preventive_page/observer_preventive_page_read.graphql",
+      "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_auditstdcheck",
+      "path": "/e/auditstdcheck",
+      "name": "監査標準項目(台帳・編集)",
+      "feature": "quality_common",
+      "screen": "auditstdcheck",
+      "entity": "auditstdcheck",
+      "query": "packages/model_providers/quality_model/lib/src/graphql/audit_std_checkitem_page/audit_std_checkitem_page_read.graphql",
+      "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql",
+      "bind": {
+        "labels": [
+          "name",
+          "pronunciation",
+          "nickname"
+        ],
+        "detailTexts": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "id": "e_doctier",
+      "path": "/e/doctier",
+      "name": "文書階層(台帳・編集)",
+      "feature": "quality_document",
+      "screen": "doctier",
+      "entity": "doctier",
+      "query": "packages/model_providers/quality_document_model/lib/src/graphql/document_tier_page/document_tier_page_read.graphql",
+      "schema": "packages/model_providers/quality_document_model/lib/src/graphql/schema.graphql",
+      "bind": {
+        "labels": [
+          "name",
+          "pronunciation",
+          "nickname"
+        ]
+      }
+    },
+    {
+      "id": "e_doc",
+      "path": "/e/doc",
+      "name": "文書(台帳・編集)",
+      "feature": "quality_document",
+      "screen": "doc",
+      "entity": "doc",
+      "query": "packages/model_providers/quality_document_model/lib/src/graphql/document_page/document_page_read.graphql",
+      "schema": "packages/model_providers/quality_document_model/lib/src/graphql/schema.graphql",
+      "bind": {
+        "labels": [
+          "name",
+          "pronunciation",
+          "nickname"
+        ]
+      }
+    },
+    {
+      "id": "e_doccontent",
+      "path": "/e/doccontent",
+      "name": "文書コンテンツ(台帳・編集)",
+      "feature": "quality_document",
+      "screen": "doccontent",
+      "entity": "doccontent",
+      "query": "packages/model_providers/quality_document_model/lib/src/graphql/document_content_page/document_content_page_read.graphql",
+      "schema": "packages/model_providers/quality_document_model/lib/src/graphql/schema.graphql",
+      "bind": {
+        "labels": [
+          "name",
+          "pronunciation",
+          "nickname"
+        ]
+      }
+    },
+    {
+      "id": "e_report",
+      "path": "/e/report",
+      "name": "帳票の出力(台帳・編集)",
+      "feature": "quality_document",
+      "screen": "report",
+      "entity": "report",
+      "classes": [
+        "quality_document: report(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/quality_document/lib/src/entities/quality_document_definitions.dart)"
+      ]
+    },
+    {
+      "id": "e_exchangerate",
+      "path": "/e/exchangerate",
+      "name": "為替レート(台帳・編集)",
+      "feature": "system",
+      "screen": "exchangerate",
+      "entity": "exchangerate",
+      "query": "packages/model_providers/system_model/lib/src/graphql/currency_rate_page/currency_rate_page_read.graphql",
+      "schema": "packages/model_providers/system_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_deptaccesspath",
+      "path": "/e/deptaccesspath",
+      "name": "部署のアクセスパス(台帳・編集)",
+      "feature": "access_control",
+      "screen": "deptaccesspath",
+      "entity": "deptaccesspath",
+      "query": "packages/model_providers/access_control_model/lib/src/graphql/department_access_path_page/department_access_path_page_read.graphql",
+      "schema": "packages/model_providers/access_control_model/lib/src/graphql/schema.graphql"
+    },
+    {
+      "id": "e_effectiveaccesspath",
+      "path": "/e/effectiveaccesspath",
+      "name": "担当者の実効アクセスパス(台帳・編集)",
+      "feature": "access_control",
+      "screen": "effectiveaccesspath",
+      "entity": "effectiveaccesspath",
+      "query": "packages/model_providers/access_control_model/lib/src/graphql/staff_effective_access_path_page/staff_effective_access_path_page_read.graphql",
+      "schema": "packages/model_providers/access_control_model/lib/src/graphql/schema.graphql"
     }
   ]
 }

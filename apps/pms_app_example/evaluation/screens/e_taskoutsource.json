@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "id": "e_taskoutsource",
+  "path": "/e/taskoutsource",
+  "name": "使える外部委託(台帳・編集)",
+  "feature": "production_process",
+  "screenCode": "TU",
+  "model": {
+    "rowType": "MstrOutsourceAvailable",
+    "queries": [
+      {
+        "file": "packages/model_providers/item_model/lib/src/graphql/task_outsource_available_page/task_outsource_available_page_read.graphql",
+        "tree": [
+          {
+            "property": "mstrOutsourceAvailableId",
+            "field": "mstrOutsourceAvailableId",
+            "type": "UUID",
+            "logical": "利用可能外部ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "mstrTaskLocationId",
+            "field": "mstrTaskLocationId",
+            "type": "UUID",
+            "logical": "工程場所ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "mstrStakeholderId",
+            "field": "mstrStakeholderId",
+            "type": "UUID",
+            "logical": "利害関係者ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "deliveryInterval",
+            "field": "deliveryInterval",
+            "type": "Interval",
+            "logical": "デリバリー時間",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "seconds",
+                "field": "seconds",
+                "type": "Float",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "minutes",
+                "field": "minutes",
+                "type": "Int",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "hours",
+                "field": "hours",
+                "type": "Int",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "days",
+                "field": "days",
+                "type": "Int",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "months",
+                "field": "months",
+                "type": "Int",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "years",
+                "field": "years",
+                "type": "Int",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              }
+            ]
+          },
+          {
+            "property": "materialSupply",
+            "field": "materialSupply",
+            "type": "Boolean",
+            "logical": "資材支給区分",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "paidSupply",
+            "field": "paidSupply",
+            "type": "Boolean",
+            "logical": "有償支給区分",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "revision",
+            "field": "revision",
+            "type": "Int",
+            "logical": "レビジョン",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "symbol",
+            "field": "symbol",
+            "type": "String",
+            "logical": "リニアシンボル",
+            "common": true,
+            "onScreen": false,
+            "needed": true
+          },
+          {
+            "property": "remarks",
+            "field": "remarks",
+            "type": "String",
+            "logical": "備考",
+            "common": true,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "updateAt",
+            "field": "updateAt",
+            "type": "Datetime",
+            "logical": "更新日時",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "remove",
+            "field": "remove",
+            "type": "Boolean",
+            "logical": "削除",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          }
+        ]
+      }
+    ],
+    "common": {
+      "required": [
+        "historyInfoStaffByUpdateUser",
+        "remarks",
+        "remove",
+        "revision",
+        "symbol",
+        "updateAt"
+      ],
+      "present": [
+        "remarks",
+        "remove",
+        "revision",
+        "symbol",
+        "updateAt"
+      ],
+      "missing": [
+        "historyInfoStaffByUpdateUser"
+      ],
+      "duplicated": []
+    }
+  },
+  "classes": [],
+  "screenFields": {
+    "displayed": [
+      "delivery_interval",
+      "material_supply",
+      "paid_supply",
+      "remarks",
+      "supplier"
+    ],
+    "unbound": [
+      "delivery_interval",
+      "supplier"
+    ],
+    "boundTwice": []
+  },
+  "tests": [
+    {
+      "name": "プロパティ/materialSupply",
+      "history": []
+    },
+    {
+      "name": "プロパティ/paidSupply",
+      "history": []
+    },
+    {
+      "name": "プロパティ/symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/remarks",
+      "history": []
+    },
+    {
+      "name": "モデル/共通列(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "モデル/画面の項目との一致(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "機能/テーブル・行・セル",
+      "history": []
+    },
+    {
+      "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",
+      "history": []
+    },
+    {
+      "name": "機能/ダイアログ",
+      "history": []
+    },
+    {
+      "name": "機能/ローディング",
+      "history": []
+    },
+    {
+      "name": "動作/クリック・タップ",
+      "history": []
+    },
+    {
+      "name": "動作/スクロール・スライド",
+      "history": []
+    },
+    {
+      "name": "動作/フォーカス",
+      "history": []
+    },
+    {
+      "name": "その他",
+      "history": []
+    }
+  ]
+}

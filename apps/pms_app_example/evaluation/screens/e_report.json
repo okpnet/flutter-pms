@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "e_report",
+  "path": "/e/report",
+  "name": "帳票の出力(台帳・編集)",
+  "feature": "quality_document",
+  "screenCode": "GR",
+  "model": null,
+  "classes": [
+    "quality_document: report(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/quality_document/lib/src/entities/quality_document_definitions.dart)"
+  ],
+  "screenFields": {
+    "displayed": [
+      "accesspath",
+      "code",
+      "file",
+      "is_default",
+      "is_record",
+      "name",
+      "remarks",
+      "revision"
+    ],
+    "unbound": [
+      "accesspath",
+      "code",
+      "file",
+      "is_default",
+      "is_record",
+      "name",
+      "remarks",
+      "revision"
+    ],
+    "boundTwice": []
+  },
+  "tests": [
+    {
+      "name": "モデル/対応するクラス",
+      "history": []
+    },
+    {
+      "name": "機能/テーブル・行・セル",
+      "history": []
+    },
+    {
+      "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",
+      "history": []
+    },
+    {
+      "name": "機能/ダイアログ",
+      "history": []
+    },
+    {
+      "name": "機能/ローディング",
+      "history": []
+    },
+    {
+      "name": "動作/クリック・タップ",
+      "history": []
+    },
+    {
+      "name": "動作/スクロール・スライド",
+      "history": []
+    },
+    {
+      "name": "動作/フォーカス",
+      "history": []
+    },
+    {
+      "name": "その他",
+      "history": []
+    }
+  ]
+}

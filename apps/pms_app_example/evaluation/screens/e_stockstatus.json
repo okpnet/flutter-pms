@@ -1,0 +1,290 @@
+{
+  "version": 1,
+  "id": "e_stockstatus",
+  "path": "/e/stockstatus",
+  "name": "在庫状況(台帳・編集)",
+  "feature": "work_record",
+  "screenCode": "WS",
+  "model": {
+    "rowType": "VShelfInventoryStatus",
+    "queries": [
+      {
+        "file": "packages/model_providers/work_record_model/lib/src/graphql/shelf_inventory_status_page/shelf_inventory_status_page_read.graphql",
+        "tree": [
+          {
+            "property": "transVisiterId",
+            "field": "transVisiterId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "parentTransVisiterId",
+            "field": "parentTransVisiterId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "rootVisiterId",
+            "field": "rootVisiterId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "transContainerId",
+            "field": "transContainerId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "mstrLocationId",
+            "field": "mstrLocationId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "release",
+            "field": "release",
+            "type": "Boolean",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "quantity",
+            "field": "quantity",
+            "type": "BigFloat",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "receiptQuantity",
+            "field": "receiptQuantity",
+            "type": "BigFloat",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "issueQuantity",
+            "field": "issueQuantity",
+            "type": "BigFloat",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "adjustmentQuantity",
+            "field": "adjustmentQuantity",
+            "type": "BigFloat",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "lineCount",
+            "field": "lineCount",
+            "type": "Int",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "splitCount",
+            "field": "splitCount",
+            "type": "Int",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "openComplaintCount",
+            "field": "openComplaintCount",
+            "type": "Int",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "transPurchaseRecIds",
+            "field": "transPurchaseRecIds",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "purchaseRecCount",
+            "field": "purchaseRecCount",
+            "type": "Int",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "transWorkRecordIds",
+            "field": "transWorkRecordIds",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "workRecordCount",
+            "field": "workRecordCount",
+            "type": "Int",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "consumedWorkRecordIds",
+            "field": "consumedWorkRecordIds",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "consumedWorkRecordCount",
+            "field": "consumedWorkRecordCount",
+            "type": "Int",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "transConveyIds",
+            "field": "transConveyIds",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "conveyCount",
+            "field": "conveyCount",
+            "type": "Int",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "lastConveyAt",
+            "field": "lastConveyAt",
+            "type": "Datetime",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          }
+        ]
+      }
+    ],
+    "common": {
+      "required": [
+        "symbol"
+      ],
+      "present": [],
+      "missing": [
+        "symbol"
+      ],
+      "duplicated": []
+    }
+  },
+  "classes": [],
+  "screenFields": {
+    "displayed": [
+      "avail",
+      "container",
+      "item",
+      "location",
+      "qty",
+      "reserved",
+      "safety"
+    ],
+    "unbound": [
+      "avail",
+      "container",
+      "item",
+      "location",
+      "qty",
+      "reserved",
+      "safety"
+    ],
+    "boundTwice": []
+  },
+  "tests": [
+    {
+      "name": "モデル/共通列(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "モデル/画面の項目との一致(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "機能/テーブル・行・セル",
+      "history": []
+    },
+    {
+      "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",
+      "history": []
+    },
+    {
+      "name": "機能/ダイアログ",
+      "history": []
+    },
+    {
+      "name": "機能/ローディング",
+      "history": []
+    },
+    {
+      "name": "動作/クリック・タップ",
+      "history": []
+    },
+    {
+      "name": "動作/スクロール・スライド",
+      "history": []
+    },
+    {
+      "name": "動作/フォーカス",
+      "history": []
+    },
+    {
+      "name": "その他",
+      "history": []
+    }
+  ]
+}

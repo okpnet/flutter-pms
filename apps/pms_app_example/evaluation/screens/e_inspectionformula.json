@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "id": "e_inspectionformula",
+  "path": "/e/inspectionformula",
+  "name": "点検整備算式(台帳・編集)",
+  "feature": "resource",
+  "screenCode": "RS",
+  "model": null,
+  "classes": [
+    "resource: inspectionformula(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/resource/lib/src/entities/resource_definitions.dart)"
+  ],
+  "screenFields": {
+    "displayed": [
+      "expr"
+    ],
+    "unbound": [
+      "expr"
+    ],
+    "boundTwice": []
+  },
+  "tests": [
+    {
+      "name": "モデル/対応するクラス",
+      "history": []
+    },
+    {
+      "name": "機能/テーブル・行・セル",
+      "history": []
+    },
+    {
+      "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",
+      "history": []
+    },
+    {
+      "name": "機能/ダイアログ",
+      "history": []
+    },
+    {
+      "name": "機能/ローディング",
+      "history": []
+    },
+    {
+      "name": "動作/クリック・タップ",
+      "history": []
+    },
+    {
+      "name": "動作/スクロール・スライド",
+      "history": []
+    },
+    {
+      "name": "動作/フォーカス",
+      "history": []
+    },
+    {
+      "name": "その他",
+      "history": []
+    }
+  ]
+}

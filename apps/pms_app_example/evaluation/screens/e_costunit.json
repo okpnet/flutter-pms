@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "id": "e_costunit",
+  "path": "/e/costunit",
+  "name": "標準原価の一覧(台帳・編集)",
+  "feature": "cost",
+  "screenCode": "VU",
+  "model": {
+    "rowType": "VItemUnitCost",
+    "queries": [
+      {
+        "file": "packages/model_providers/cost_model/lib/src/graphql/cost_item_unit_page/cost_item_unit_page_read.graphql",
+        "tree": [
+          {
+            "property": "itemId",
+            "field": "itemId",
+            "type": "UUID",
+            "logical": "品目ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "itemSymbol",
+            "field": "itemSymbol",
+            "type": "String",
+            "logical": "品目のシンボル",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "itemCode",
+            "field": "itemCode",
+            "type": "String",
+            "logical": "品目コード",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "purchaseCost",
+            "field": "purchaseCost",
+            "type": "BigFloat",
+            "logical": "購入品の単価(優先順位が最も小さい仕入先。仕入先が無いときは 0)",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "productionCost",
+            "field": "productionCost",
+            "type": "BigFloat",
+            "logical": "生産コスト(品目の工程ごとの原価の合計)",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "componentCost",
+            "field": "componentCost",
+            "type": "BigFloat",
+            "logical": "下位の部品の原価(部品表を展開した 数量 × (購入品 + 生産コスト) の合計)",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "unitCost",
+            "field": "unitCost",
+            "type": "BigFloat",
+            "logical": "標準原価(購入品 + 生産コスト + 下位の部品)",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "hasSupplier",
+            "field": "hasSupplier",
+            "type": "Boolean",
+            "logical": "仕入先がある",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "hasComponents",
+            "field": "hasComponents",
+            "type": "Boolean",
+            "logical": "部品表に下位の部品がある",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          },
+          {
+            "property": "rateMissing",
+            "field": "rateMissing",
+            "type": "Boolean",
+            "logical": "仕入先の単価を換算するレートが無い(購入品の単価を 0 として計算している)",
+            "common": false,
+            "onScreen": true,
+            "needed": true
+          }
+        ]
+      }
+    ],
+    "common": {
+      "required": [],
+      "present": [],
+      "missing": [],
+      "duplicated": []
+    }
+  },
+  "classes": [],
+  "screenFields": {
+    "displayed": [
+      "component_cost",
+      "has_components",
+      "has_supplier",
+      "item",
+      "production_cost",
+      "purchase_cost",
+      "rate_missing",
+      "unit_cost"
+    ],
+    "unbound": [
+      "item"
+    ],
+    "boundTwice": []
+  },
+  "tests": [
+    {
+      "name": "プロパティ/purchaseCost",
+      "history": []
+    },
+    {
+      "name": "プロパティ/productionCost",
+      "history": []
+    },
+    {
+      "name": "プロパティ/componentCost",
+      "history": []
+    },
+    {
+      "name": "プロパティ/unitCost",
+      "history": []
+    },
+    {
+      "name": "プロパティ/hasSupplier",
+      "history": []
+    },
+    {
+      "name": "プロパティ/hasComponents",
+      "history": []
+    },
+    {
+      "name": "プロパティ/rateMissing",
+      "history": []
+    },
+    {
+      "name": "モデル/共通列(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "モデル/画面の項目との一致(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "機能/テーブル・行・セル",
+      "history": []
+    },
+    {
+      "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",
+      "history": []
+    },
+    {
+      "name": "機能/ダイアログ",
+      "history": []
+    },
+    {
+      "name": "機能/ローディング",
+      "history": []
+    },
+    {
+      "name": "動作/クリック・タップ",
+      "history": []
+    },
+    {
+      "name": "動作/スクロール・スライド",
+      "history": []
+    },
+    {
+      "name": "動作/フォーカス",
+      "history": []
+    },
+    {
+      "name": "その他",
+      "history": []
+    }
+  ]
+}
