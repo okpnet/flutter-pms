@@ -2,7 +2,156 @@
 
 - 機能: production_plan
 - 画面のコード: LM
-- 対応するクラス: production_plan: MrpPage(Widget。packages/features/production_plan/lib/src/mrp/mrp_page.dart)
+
+## モデルのプロパティ(物理名 / 論理名 / 画面に定義 / 画面に必要)
+- packages/model_providers/production_plan_model/lib/src/graphql/mrp_suggestion_page/mrp_suggestion_page_read.graphql
+	- transMrpSuggestionId [定義:無 必要:無]
+	- transMrpRunId [定義:無 必要:無]
+	- parentTransMrpSuggestionId [定義:無 必要:無]
+	- seq [定義:無 必要:無]
+	- isPurchase / 対象: 発注 [定義:無 必要:無]
+	- isProduction / 対象: 生産 [定義:無 必要:無]
+	- isOutsource / 対象: 外注 [定義:無 必要:無]
+	- isPlan / 対象: 資材計画 [定義:無 必要:無]
+	- isException / 対象: 例外 [定義:無 必要:無]
+	- isSupplyRequest / 対象: 顧客への支給依頼 [定義:無 必要:無]
+	- isNew / 動き: 新規 [定義:無 必要:無]
+	- isChange / 動き: 変更(日程・数量) [定義:無 必要:無]
+	- isCancel / 動き: 取消 [定義:無 必要:無]
+	- isKeep / 動き: 維持 [定義:無 必要:無]
+	- isOption / 動き: 切り替えの選択肢 [定義:無 必要:無]
+	- subjectEquipment / 例外の主題: 設備(過負荷) [定義:無 必要:無]
+	- subjectStock / 例外の主題: 在庫(過剰) [定義:無 必要:無]
+	- subjectMaster / 例外の主題: マスタ(不備) [定義:無 必要:無]
+	- needUser / ユーザー判断が必要 [定義:無 必要:無]
+	- late / 納期遅れ [定義:無 必要:無]
+	- undecided / 判断が要る(未判断) [定義:無 必要:無]
+	- adopted / 採用 [定義:無 必要:無]
+	- rejected / 却下 [定義:無 必要:無]
+	- isInfo / 情報(判断の対象でない) [定義:無 必要:無]
+	- runOpen / MRP 実行が計算済み(確定・破棄を待っている) [定義:無 必要:無]
+	- runCommitted / MRP 実行が確定済み [定義:無 必要:無]
+	- itemHistoryId [定義:無 必要:無]
+	- itemId [定義:無 必要:無]
+	- item [定義:無 必要:無]
+		- historyId / 履歴ID [定義:無 必要:無]
+		- mstrItemId / 品目ID [定義:無 必要:無]
+		- revision / レビジョン [定義:無 必要:無] (共通列)
+		- master [定義:無 必要:無]
+			- mstrItemId / 品目ID [定義:無 必要:無]
+			- code / 品目コード [定義:無 必要:無]
+			- controlCode / 管理コード [定義:無 必要:無]
+			- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+			- labels [定義:無 必要:無]
+				- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+				- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+					- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+					- value [定義:無 必要:無]
+						- nodes [定義:無 必要:無]
+							- dictionaryValue / 値 [定義:無 必要:無]
+	- bomLevel [定義:無 必要:無]
+	- isOrderDemand / 計画区分: 受注 [定義:無 必要:無]
+	- isNonBooked / 計画区分: 非計上 [定義:無 必要:無]
+	- isSafetyStock / 計画区分: 安全在庫 [定義:無 必要:無]
+	- isDependentDemand / 計画区分: 従属 [定義:無 必要:無]
+	- quantity [定義:無 必要:無]
+	- allocatedQuantity [定義:無 必要:無]
+	- oldQuantity [定義:無 必要:無]
+	- needAt [定義:無 必要:無]
+	- releaseAt [定義:無 必要:無]
+	- dueAt [定義:無 必要:無]
+	- oldDueAt [定義:無 必要:無]
+	- transOrderDetailId [定義:無 必要:無]
+	- order_detail [定義:無 必要:無]
+		- transOrderDetailId / 受注明細ID [定義:無 必要:無]
+		- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+	- transUnrecognizedDetailId [定義:無 必要:無]
+	- unrecognized_detail [定義:無 必要:無]
+		- transUnrecognizedDetailId / 非計上明細ID [定義:無 必要:無]
+		- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+	- transResourcePlanId [定義:無 必要:無]
+	- resource_plan [定義:無 必要:無]
+		- transResourcePlanId / 資材計画ID [定義:無 必要:無]
+		- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+	- parentTransOperationsPlanId [定義:無 必要:無]
+	- parent_operations_plan [定義:無 必要:無]
+		- transOperationsPlanId / 生産計画ID [定義:無 必要:無]
+		- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+		- stop / 停止 [定義:無 必要:無]
+		- discontinue / 打ち切り [定義:無 必要:無]
+	- transPurchaseDetailId [定義:無 必要:無]
+	- purchase_detail [定義:無 必要:無]
+		- transPurchaseDetailId / 発注明細ID [定義:無 必要:無]
+		- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+		- cancelQuantity / キャンセル数量 [定義:無 必要:無]
+		- stop / 停止 [定義:無 必要:無]
+	- transOperationsPlanId [定義:無 必要:無]
+	- operations_plan [定義:無 必要:無]
+		- transOperationsPlanId / 生産計画ID [定義:無 必要:無]
+		- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+		- stop / 停止 [定義:無 必要:無]
+		- discontinue / 打ち切り [定義:無 必要:無]
+	- stakeholderHistoryId [定義:無 必要:無]
+	- stakeholderId [定義:無 必要:無]
+	- stakeholder [定義:無 必要:無]
+		- historyId / 履歴ID [定義:無 必要:無]
+		- mstrStakeholderId / 利害関係者ID [定義:無 必要:無]
+		- revision / レビジョン [定義:無 必要:無] (共通列)
+		- master [定義:無 必要:無]
+			- mstrStakeholderId / 利害関係者ID [定義:無 必要:無]
+			- code / 利害関係者コード [定義:無 必要:無]
+			- controlCode / 管理コード [定義:無 必要:無]
+			- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+			- labels [定義:無 必要:無]
+				- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+				- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+					- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+					- value [定義:無 必要:無]
+						- nodes [定義:無 必要:無]
+							- dictionaryValue / 値 [定義:無 必要:無]
+	- cost [定義:無 必要:無]
+	- askingPrice [定義:無 必要:無]
+	- transMrpSuggestionTaskId [定義:無 必要:無]
+	- mstrOutsourceAvailableHistoryId [定義:無 必要:無]
+	- mstrOutsourceAvailableId [定義:無 必要:無]
+	- outsource_available [定義:無 必要:無]
+		- historyId / 履歴ID [定義:無 必要:無]
+		- mstrOutsourceAvailableId / 利用可能外部ID [定義:無 必要:無]
+		- revision / レビジョン [定義:無 必要:無] (共通列)
+		- master [定義:無 必要:無]
+			- mstrOutsourceAvailableId / 利用可能外部ID [定義:無 必要:無]
+			- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+	- mstrEquipmentId [定義:無 必要:無]
+	- equipment [定義:無 必要:無]
+		- mstrEquipmentId / 設備ID [定義:無 必要:無]
+		- code / 設備コード [定義:無 必要:無]
+		- controlCode / 管理コード [定義:無 必要:無]
+		- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+		- mstrItemId / 品目ID [定義:無 必要:無]
+		- item [定義:無 必要:無]
+			- mstrItemId / 品目ID [定義:無 必要:無]
+			- code / 品目コード [定義:無 必要:無]
+			- controlCode / 管理コード [定義:無 必要:無]
+			- symbol / リニアシンボル [定義:無 必要:有] (共通列)
+			- labels [定義:無 必要:無]
+				- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+				- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+					- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+					- value [定義:無 必要:無]
+						- nodes [定義:無 必要:無]
+							- dictionaryValue / 値 [定義:無 必要:無]
+	- loadDate [定義:無 必要:無]
+	- message [定義:無 必要:無]
+	- appliedAt [定義:無 必要:無]
+	- symbol [定義:無 必要:有] (共通列)
+	- remarks [定義:無 必要:無] (共通列)
+	- updateAt [定義:無 必要:無] (共通列)
+
+## 共通列
+- 必要: historyInfoStaffByUpdateUser, remarks, symbol, updateAt
+- 含む: remarks, symbol, updateAt
+- モレ: historyInfoStaffByUpdateUser
+- ダブリ: 
 
 ## 画面の項目
 - 表示: 
@@ -10,7 +159,20 @@
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)
-- モデル/対応するクラス: 未実施
+- プロパティ/item.master.symbol: 未実施
+- プロパティ/order_detail.symbol: 未実施
+- プロパティ/unrecognized_detail.symbol: 未実施
+- プロパティ/resource_plan.symbol: 未実施
+- プロパティ/parent_operations_plan.symbol: 未実施
+- プロパティ/purchase_detail.symbol: 未実施
+- プロパティ/operations_plan.symbol: 未実施
+- プロパティ/stakeholder.master.symbol: 未実施
+- プロパティ/outsource_available.master.symbol: 未実施
+- プロパティ/equipment.symbol: 未実施
+- プロパティ/equipment.item.symbol: 未実施
+- プロパティ/symbol: 未実施
+- モデル/共通列(モレ・ダブリ): 未実施
+- モデル/画面の項目との一致(モレ・ダブリ): 未実施
 - 機能/テーブル・行・セル: 未実施
 - 機能/インプット(テキスト・チェックボックス・セレクトなど): 未実施
 - 機能/ダイアログ: 未実施

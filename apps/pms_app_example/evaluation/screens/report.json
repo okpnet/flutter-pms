@@ -5,11 +5,230 @@
   "name": "帳票",
   "feature": "report",
   "screenCode": "GR",
-  "model": null,
-  "classes": [
-    "report: ReportPrintView(Widget。packages/features/report/lib/src/report_print_view.dart)",
-    "report: ReportPrintViewModel(ViewModel。packages/features/report/lib/src/report_print_view_model.dart)"
-  ],
+  "model": {
+    "rowType": "VReportForScreen",
+    "queries": [
+      {
+        "file": "packages/model_providers/report_model/lib/src/graphql/report_for_screen_page/report_for_screen_page_read.graphql",
+        "tree": [
+          {
+            "property": "mstrReportId",
+            "field": "mstrReportId",
+            "type": "UUID",
+            "logical": "レポートID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "symbol",
+            "field": "symbol",
+            "type": "String",
+            "logical": "リニアシンボル",
+            "common": true,
+            "onScreen": false,
+            "needed": true
+          },
+          {
+            "property": "code",
+            "field": "code",
+            "type": "String",
+            "logical": "コード",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "isDefault",
+            "field": "isDefault",
+            "type": "Boolean",
+            "logical": "標準(画面ごとに 1 件まで)",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "isRecord",
+            "field": "isRecord",
+            "type": "Boolean",
+            "logical": "レコードレポート(1 件を出す。false はリストレポート)",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "revision",
+            "field": "revision",
+            "type": "Int",
+            "logical": "レビジョン",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "infoAccessPathId",
+            "field": "infoAccessPathId",
+            "type": "UUID",
+            "logical": "アクセスパスID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "usecasePath",
+            "field": "usecasePath",
+            "type": "String",
+            "logical": "画面のパス(アクセスパス)",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "labels",
+            "field": "sharedAppellationByNames",
+            "type": "SharedAppellation",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "sharedAppellationsId",
+                "field": "sharedAppellationsId",
+                "type": "UUID",
+                "logical": "呼称セットID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "sharedDictionaryBySharedDictionaryNameId",
+                "field": "sharedDictionaryBySharedDictionaryNameId",
+                "type": "SharedDictionary",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "sharedDictionaryId",
+                    "field": "sharedDictionaryId",
+                    "type": "UUID",
+                    "logical": "共有辞書ID",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "value",
+                    "field": "sharedDictionaryValuesBySharedDictionaryId",
+                    "type": "SharedDictionaryValuesConnection",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "nodes",
+                        "field": "nodes",
+                        "type": "SharedDictionaryValue",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "dictionaryValue",
+                            "field": "dictionaryValue",
+                            "type": "String",
+                            "logical": "値",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "property": "transFileId",
+            "field": "transFileId",
+            "type": "UUID",
+            "logical": "ファイルID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "fileName",
+            "field": "fileName",
+            "type": "String",
+            "logical": "ファイル名",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "fileMediaType",
+            "field": "fileMediaType",
+            "type": "String",
+            "logical": "ファイルの種類",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "hasFile",
+            "field": "hasFile",
+            "type": "Boolean",
+            "logical": "ファイルがある",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "remarks",
+            "field": "remarks",
+            "type": "String",
+            "logical": "備考",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "updateAt",
+            "field": "updateAt",
+            "type": "Datetime",
+            "logical": "更新日時",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          }
+        ]
+      }
+    ],
+    "common": {
+      "required": [
+        "remarks",
+        "revision",
+        "symbol",
+        "updateAt"
+      ],
+      "present": [
+        "remarks",
+        "revision",
+        "symbol",
+        "updateAt"
+      ],
+      "missing": [],
+      "duplicated": []
+    }
+  },
+  "classes": [],
   "screenFields": {
     "displayed": [],
     "unbound": [],
@@ -17,7 +236,15 @@
   },
   "tests": [
     {
-      "name": "モデル/対応するクラス",
+      "name": "プロパティ/symbol",
+      "history": []
+    },
+    {
+      "name": "モデル/共通列(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "モデル/画面の項目との一致(モレ・ダブリ)",
       "history": []
     },
     {

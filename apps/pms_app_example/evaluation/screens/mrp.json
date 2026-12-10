@@ -5,10 +5,1355 @@
   "name": "MRP",
   "feature": "production_plan",
   "screenCode": "LM",
-  "model": null,
-  "classes": [
-    "production_plan: MrpPage(Widget。packages/features/production_plan/lib/src/mrp/mrp_page.dart)"
-  ],
+  "model": {
+    "rowType": "VMrpSuggestion",
+    "queries": [
+      {
+        "file": "packages/model_providers/production_plan_model/lib/src/graphql/mrp_suggestion_page/mrp_suggestion_page_read.graphql",
+        "tree": [
+          {
+            "property": "transMrpSuggestionId",
+            "field": "transMrpSuggestionId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "transMrpRunId",
+            "field": "transMrpRunId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "parentTransMrpSuggestionId",
+            "field": "parentTransMrpSuggestionId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "seq",
+            "field": "seq",
+            "type": "Int",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "isPurchase",
+            "field": "isPurchase",
+            "type": "Boolean",
+            "logical": "対象: 発注",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "isProduction",
+            "field": "isProduction",
+            "type": "Boolean",
+            "logical": "対象: 生産",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "isOutsource",
+            "field": "isOutsource",
+            "type": "Boolean",
+            "logical": "対象: 外注",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "isPlan",
+            "field": "isPlan",
+            "type": "Boolean",
+            "logical": "対象: 資材計画",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "isException",
+            "field": "isException",
+            "type": "Boolean",
+            "logical": "対象: 例外",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "isSupplyRequest",
+            "field": "isSupplyRequest",
+            "type": "Boolean",
+            "logical": "対象: 顧客への支給依頼",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "isNew",
+            "field": "isNew",
+            "type": "Boolean",
+            "logical": "動き: 新規",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "isChange",
+            "field": "isChange",
+            "type": "Boolean",
+            "logical": "動き: 変更(日程・数量)",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "isCancel",
+            "field": "isCancel",
+            "type": "Boolean",
+            "logical": "動き: 取消",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "isKeep",
+            "field": "isKeep",
+            "type": "Boolean",
+            "logical": "動き: 維持",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "isOption",
+            "field": "isOption",
+            "type": "Boolean",
+            "logical": "動き: 切り替えの選択肢",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "subjectEquipment",
+            "field": "subjectEquipment",
+            "type": "Boolean",
+            "logical": "例外の主題: 設備(過負荷)",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "subjectStock",
+            "field": "subjectStock",
+            "type": "Boolean",
+            "logical": "例外の主題: 在庫(過剰)",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "subjectMaster",
+            "field": "subjectMaster",
+            "type": "Boolean",
+            "logical": "例外の主題: マスタ(不備)",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "needUser",
+            "field": "needUser",
+            "type": "Boolean",
+            "logical": "ユーザー判断が必要",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "late",
+            "field": "late",
+            "type": "Boolean",
+            "logical": "納期遅れ",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "undecided",
+            "field": "undecided",
+            "type": "Boolean",
+            "logical": "判断が要る(未判断)",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "adopted",
+            "field": "adopted",
+            "type": "Boolean",
+            "logical": "採用",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "rejected",
+            "field": "rejected",
+            "type": "Boolean",
+            "logical": "却下",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "isInfo",
+            "field": "isInfo",
+            "type": "Boolean",
+            "logical": "情報(判断の対象でない)",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "runOpen",
+            "field": "runOpen",
+            "type": "Boolean",
+            "logical": "MRP 実行が計算済み(確定・破棄を待っている)",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "runCommitted",
+            "field": "runCommitted",
+            "type": "Boolean",
+            "logical": "MRP 実行が確定済み",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "itemHistoryId",
+            "field": "itemHistoryId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "itemId",
+            "field": "itemId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "item",
+            "field": "historyMstrItemByItemHistoryIdAndItemId",
+            "type": "HistoryMstrItem",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "historyId",
+                "field": "historyId",
+                "type": "UUID",
+                "logical": "履歴ID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "mstrItemId",
+                "field": "mstrItemId",
+                "type": "UUID",
+                "logical": "品目ID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "revision",
+                "field": "revision",
+                "type": "Int",
+                "logical": "レビジョン",
+                "common": true,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "master",
+                "field": "mstrItemByMstrItemId",
+                "type": "MstrItem",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "mstrItemId",
+                    "field": "mstrItemId",
+                    "type": "UUID",
+                    "logical": "品目ID",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "code",
+                    "field": "code",
+                    "type": "String",
+                    "logical": "品目コード",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "controlCode",
+                    "field": "controlCode",
+                    "type": "String",
+                    "logical": "管理コード",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "symbol",
+                    "field": "symbol",
+                    "type": "String",
+                    "logical": "リニアシンボル",
+                    "common": true,
+                    "onScreen": false,
+                    "needed": true
+                  },
+                  {
+                    "property": "labels",
+                    "field": "sharedAppellationByNames",
+                    "type": "SharedAppellation",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "sharedAppellationsId",
+                        "field": "sharedAppellationsId",
+                        "type": "UUID",
+                        "logical": "呼称セットID",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "sharedDictionaryBySharedDictionaryNameId",
+                        "field": "sharedDictionaryBySharedDictionaryNameId",
+                        "type": "SharedDictionary",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "sharedDictionaryId",
+                            "field": "sharedDictionaryId",
+                            "type": "UUID",
+                            "logical": "共有辞書ID",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false
+                          },
+                          {
+                            "property": "value",
+                            "field": "sharedDictionaryValuesBySharedDictionaryId",
+                            "type": "SharedDictionaryValuesConnection",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "nodes",
+                                "field": "nodes",
+                                "type": "SharedDictionaryValue",
+                                "logical": "",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false,
+                                "children": [
+                                  {
+                                    "property": "dictionaryValue",
+                                    "field": "dictionaryValue",
+                                    "type": "String",
+                                    "logical": "値",
+                                    "common": false,
+                                    "onScreen": false,
+                                    "needed": false
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "property": "bomLevel",
+            "field": "bomLevel",
+            "type": "Int",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "isOrderDemand",
+            "field": "isOrderDemand",
+            "type": "Boolean",
+            "logical": "計画区分: 受注",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "isNonBooked",
+            "field": "isNonBooked",
+            "type": "Boolean",
+            "logical": "計画区分: 非計上",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "isSafetyStock",
+            "field": "isSafetyStock",
+            "type": "Boolean",
+            "logical": "計画区分: 安全在庫",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "isDependentDemand",
+            "field": "isDependentDemand",
+            "type": "Boolean",
+            "logical": "計画区分: 従属",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "quantity",
+            "field": "quantity",
+            "type": "BigFloat",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "allocatedQuantity",
+            "field": "allocatedQuantity",
+            "type": "BigFloat",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "oldQuantity",
+            "field": "oldQuantity",
+            "type": "BigFloat",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "needAt",
+            "field": "needAt",
+            "type": "Datetime",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "releaseAt",
+            "field": "releaseAt",
+            "type": "Datetime",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "dueAt",
+            "field": "dueAt",
+            "type": "Datetime",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "oldDueAt",
+            "field": "oldDueAt",
+            "type": "Datetime",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "transOrderDetailId",
+            "field": "transOrderDetailId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "order_detail",
+            "field": "transOrderDetailByTransOrderDetailId",
+            "type": "TransOrderDetail",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "transOrderDetailId",
+                "field": "transOrderDetailId",
+                "type": "UUID",
+                "logical": "受注明細ID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "symbol",
+                "field": "symbol",
+                "type": "String",
+                "logical": "リニアシンボル",
+                "common": true,
+                "onScreen": false,
+                "needed": true
+              }
+            ]
+          },
+          {
+            "property": "transUnrecognizedDetailId",
+            "field": "transUnrecognizedDetailId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "unrecognized_detail",
+            "field": "transUnrecognizedDetailByTransUnrecognizedDetailId",
+            "type": "TransUnrecognizedDetail",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "transUnrecognizedDetailId",
+                "field": "transUnrecognizedDetailId",
+                "type": "UUID",
+                "logical": "非計上明細ID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "symbol",
+                "field": "symbol",
+                "type": "String",
+                "logical": "リニアシンボル",
+                "common": true,
+                "onScreen": false,
+                "needed": true
+              }
+            ]
+          },
+          {
+            "property": "transResourcePlanId",
+            "field": "transResourcePlanId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "resource_plan",
+            "field": "transResourcePlanByTransResourcePlanId",
+            "type": "TransResourcePlan",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "transResourcePlanId",
+                "field": "transResourcePlanId",
+                "type": "UUID",
+                "logical": "資材計画ID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "symbol",
+                "field": "symbol",
+                "type": "String",
+                "logical": "リニアシンボル",
+                "common": true,
+                "onScreen": false,
+                "needed": true
+              }
+            ]
+          },
+          {
+            "property": "parentTransOperationsPlanId",
+            "field": "parentTransOperationsPlanId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "parent_operations_plan",
+            "field": "transOperationsPlanByParentTransOperationsPlanId",
+            "type": "TransOperationsPlan",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "transOperationsPlanId",
+                "field": "transOperationsPlanId",
+                "type": "UUID",
+                "logical": "生産計画ID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "symbol",
+                "field": "symbol",
+                "type": "String",
+                "logical": "リニアシンボル",
+                "common": true,
+                "onScreen": false,
+                "needed": true
+              },
+              {
+                "property": "stop",
+                "field": "stop",
+                "type": "Boolean",
+                "logical": "停止",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "discontinue",
+                "field": "discontinue",
+                "type": "Boolean",
+                "logical": "打ち切り",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              }
+            ]
+          },
+          {
+            "property": "transPurchaseDetailId",
+            "field": "transPurchaseDetailId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "purchase_detail",
+            "field": "transPurchaseDetailByTransPurchaseDetailId",
+            "type": "TransPurchaseDetail",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "transPurchaseDetailId",
+                "field": "transPurchaseDetailId",
+                "type": "UUID",
+                "logical": "発注明細ID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "symbol",
+                "field": "symbol",
+                "type": "String",
+                "logical": "リニアシンボル",
+                "common": true,
+                "onScreen": false,
+                "needed": true
+              },
+              {
+                "property": "cancelQuantity",
+                "field": "cancelQuantity",
+                "type": "BigFloat",
+                "logical": "キャンセル数量",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "stop",
+                "field": "stop",
+                "type": "Boolean",
+                "logical": "停止",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              }
+            ]
+          },
+          {
+            "property": "transOperationsPlanId",
+            "field": "transOperationsPlanId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "operations_plan",
+            "field": "transOperationsPlanByTransOperationsPlanId",
+            "type": "TransOperationsPlan",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "transOperationsPlanId",
+                "field": "transOperationsPlanId",
+                "type": "UUID",
+                "logical": "生産計画ID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "symbol",
+                "field": "symbol",
+                "type": "String",
+                "logical": "リニアシンボル",
+                "common": true,
+                "onScreen": false,
+                "needed": true
+              },
+              {
+                "property": "stop",
+                "field": "stop",
+                "type": "Boolean",
+                "logical": "停止",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "discontinue",
+                "field": "discontinue",
+                "type": "Boolean",
+                "logical": "打ち切り",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              }
+            ]
+          },
+          {
+            "property": "stakeholderHistoryId",
+            "field": "stakeholderHistoryId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "stakeholderId",
+            "field": "stakeholderId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "stakeholder",
+            "field": "historyMstrStakeholderByStakeholderHistoryIdAndStakeholderId",
+            "type": "HistoryMstrStakeholder",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "historyId",
+                "field": "historyId",
+                "type": "UUID",
+                "logical": "履歴ID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "mstrStakeholderId",
+                "field": "mstrStakeholderId",
+                "type": "UUID",
+                "logical": "利害関係者ID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "revision",
+                "field": "revision",
+                "type": "Int",
+                "logical": "レビジョン",
+                "common": true,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "master",
+                "field": "mstrStakeholderByMstrStakeholderId",
+                "type": "MstrStakeholder",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "mstrStakeholderId",
+                    "field": "mstrStakeholderId",
+                    "type": "UUID",
+                    "logical": "利害関係者ID",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "code",
+                    "field": "code",
+                    "type": "String",
+                    "logical": "利害関係者コード",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "controlCode",
+                    "field": "controlCode",
+                    "type": "String",
+                    "logical": "管理コード",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "symbol",
+                    "field": "symbol",
+                    "type": "String",
+                    "logical": "リニアシンボル",
+                    "common": true,
+                    "onScreen": false,
+                    "needed": true
+                  },
+                  {
+                    "property": "labels",
+                    "field": "sharedAppellationByNames",
+                    "type": "SharedAppellation",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "sharedAppellationsId",
+                        "field": "sharedAppellationsId",
+                        "type": "UUID",
+                        "logical": "呼称セットID",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "sharedDictionaryBySharedDictionaryNameId",
+                        "field": "sharedDictionaryBySharedDictionaryNameId",
+                        "type": "SharedDictionary",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "sharedDictionaryId",
+                            "field": "sharedDictionaryId",
+                            "type": "UUID",
+                            "logical": "共有辞書ID",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false
+                          },
+                          {
+                            "property": "value",
+                            "field": "sharedDictionaryValuesBySharedDictionaryId",
+                            "type": "SharedDictionaryValuesConnection",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "nodes",
+                                "field": "nodes",
+                                "type": "SharedDictionaryValue",
+                                "logical": "",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false,
+                                "children": [
+                                  {
+                                    "property": "dictionaryValue",
+                                    "field": "dictionaryValue",
+                                    "type": "String",
+                                    "logical": "値",
+                                    "common": false,
+                                    "onScreen": false,
+                                    "needed": false
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "property": "cost",
+            "field": "cost",
+            "type": "BigFloat",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "askingPrice",
+            "field": "askingPrice",
+            "type": "Boolean",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "transMrpSuggestionTaskId",
+            "field": "transMrpSuggestionTaskId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "mstrOutsourceAvailableHistoryId",
+            "field": "mstrOutsourceAvailableHistoryId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "mstrOutsourceAvailableId",
+            "field": "mstrOutsourceAvailableId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "outsource_available",
+            "field": "historyMstrOutsourceAvailableByMstrOutsourceAvailableHistoryIdAndMstrOutsourceAvailableId",
+            "type": "HistoryMstrOutsourceAvailable",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "historyId",
+                "field": "historyId",
+                "type": "UUID",
+                "logical": "履歴ID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "mstrOutsourceAvailableId",
+                "field": "mstrOutsourceAvailableId",
+                "type": "UUID",
+                "logical": "利用可能外部ID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "revision",
+                "field": "revision",
+                "type": "Int",
+                "logical": "レビジョン",
+                "common": true,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "master",
+                "field": "mstrOutsourceAvailableByMstrOutsourceAvailableId",
+                "type": "MstrOutsourceAvailable",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "mstrOutsourceAvailableId",
+                    "field": "mstrOutsourceAvailableId",
+                    "type": "UUID",
+                    "logical": "利用可能外部ID",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "symbol",
+                    "field": "symbol",
+                    "type": "String",
+                    "logical": "リニアシンボル",
+                    "common": true,
+                    "onScreen": false,
+                    "needed": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "property": "mstrEquipmentId",
+            "field": "mstrEquipmentId",
+            "type": "UUID",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "equipment",
+            "field": "mstrEquipmentByMstrEquipmentId",
+            "type": "MstrEquipment",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "mstrEquipmentId",
+                "field": "mstrEquipmentId",
+                "type": "UUID",
+                "logical": "設備ID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "code",
+                "field": "code",
+                "type": "String",
+                "logical": "設備コード",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "controlCode",
+                "field": "controlCode",
+                "type": "String",
+                "logical": "管理コード",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "symbol",
+                "field": "symbol",
+                "type": "String",
+                "logical": "リニアシンボル",
+                "common": true,
+                "onScreen": false,
+                "needed": true
+              },
+              {
+                "property": "mstrItemId",
+                "field": "mstrItemId",
+                "type": "UUID",
+                "logical": "品目ID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "item",
+                "field": "mstrItemByMstrItemId",
+                "type": "MstrItem",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "mstrItemId",
+                    "field": "mstrItemId",
+                    "type": "UUID",
+                    "logical": "品目ID",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "code",
+                    "field": "code",
+                    "type": "String",
+                    "logical": "品目コード",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "controlCode",
+                    "field": "controlCode",
+                    "type": "String",
+                    "logical": "管理コード",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "symbol",
+                    "field": "symbol",
+                    "type": "String",
+                    "logical": "リニアシンボル",
+                    "common": true,
+                    "onScreen": false,
+                    "needed": true
+                  },
+                  {
+                    "property": "labels",
+                    "field": "sharedAppellationByNames",
+                    "type": "SharedAppellation",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "sharedAppellationsId",
+                        "field": "sharedAppellationsId",
+                        "type": "UUID",
+                        "logical": "呼称セットID",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      },
+                      {
+                        "property": "sharedDictionaryBySharedDictionaryNameId",
+                        "field": "sharedDictionaryBySharedDictionaryNameId",
+                        "type": "SharedDictionary",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "sharedDictionaryId",
+                            "field": "sharedDictionaryId",
+                            "type": "UUID",
+                            "logical": "共有辞書ID",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false
+                          },
+                          {
+                            "property": "value",
+                            "field": "sharedDictionaryValuesBySharedDictionaryId",
+                            "type": "SharedDictionaryValuesConnection",
+                            "logical": "",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false,
+                            "children": [
+                              {
+                                "property": "nodes",
+                                "field": "nodes",
+                                "type": "SharedDictionaryValue",
+                                "logical": "",
+                                "common": false,
+                                "onScreen": false,
+                                "needed": false,
+                                "children": [
+                                  {
+                                    "property": "dictionaryValue",
+                                    "field": "dictionaryValue",
+                                    "type": "String",
+                                    "logical": "値",
+                                    "common": false,
+                                    "onScreen": false,
+                                    "needed": false
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "property": "loadDate",
+            "field": "loadDate",
+            "type": "Date",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "message",
+            "field": "message",
+            "type": "String",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "appliedAt",
+            "field": "appliedAt",
+            "type": "Datetime",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "symbol",
+            "field": "symbol",
+            "type": "String",
+            "logical": "",
+            "common": true,
+            "onScreen": false,
+            "needed": true
+          },
+          {
+            "property": "remarks",
+            "field": "remarks",
+            "type": "String",
+            "logical": "",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "updateAt",
+            "field": "updateAt",
+            "type": "Datetime",
+            "logical": "",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          }
+        ]
+      }
+    ],
+    "common": {
+      "required": [
+        "historyInfoStaffByUpdateUser",
+        "remarks",
+        "symbol",
+        "updateAt"
+      ],
+      "present": [
+        "remarks",
+        "symbol",
+        "updateAt"
+      ],
+      "missing": [
+        "historyInfoStaffByUpdateUser"
+      ],
+      "duplicated": []
+    }
+  },
+  "classes": [],
   "screenFields": {
     "displayed": [],
     "unbound": [],
@@ -16,7 +1361,59 @@
   },
   "tests": [
     {
-      "name": "モデル/対応するクラス",
+      "name": "プロパティ/item.master.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/order_detail.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/unrecognized_detail.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/resource_plan.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/parent_operations_plan.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/purchase_detail.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/operations_plan.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/stakeholder.master.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/outsource_available.master.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipment.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipment.item.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/symbol",
+      "history": []
+    },
+    {
+      "name": "モデル/共通列(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "モデル/画面の項目との一致(モレ・ダブリ)",
       "history": []
     },
     {

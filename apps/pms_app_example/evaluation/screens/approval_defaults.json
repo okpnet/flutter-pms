@@ -5,10 +5,137 @@
   "name": "承認の標準",
   "feature": "organization",
   "screenCode": "OZ",
-  "model": null,
-  "classes": [
-    "organization: ApprovalDefaultsPage(Widget。packages/features/organization/lib/src/page/approval_defaults_page.dart)"
-  ],
+  "model": {
+    "rowType": "InfoApp",
+    "queries": [
+      {
+        "file": "packages/model_providers/organization_model/lib/src/graphql/approval_defaults_page/approval_defaults_page_read.graphql",
+        "tree": [
+          {
+            "property": "infoAppId",
+            "field": "infoAppId",
+            "type": "UUID",
+            "logical": "アプリケーションID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "documentApprovalPatternId",
+            "field": "documentApprovalPatternId",
+            "type": "UUID",
+            "logical": "文書の承認パターン",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "orderApprovalPatternId",
+            "field": "orderApprovalPatternId",
+            "type": "UUID",
+            "logical": "受注の承認パターン",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "purchaseApprovalPatternId",
+            "field": "purchaseApprovalPatternId",
+            "type": "UUID",
+            "logical": "発注の承認パターン",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "unrecognizedApprovalPatternId",
+            "field": "unrecognizedApprovalPatternId",
+            "type": "UUID",
+            "logical": "非計上発注の承認パターン",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "shippingOrderApprovalPatternId",
+            "field": "shippingOrderApprovalPatternId",
+            "type": "UUID",
+            "logical": "出荷オーダーの承認パターン",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "complaintApprovalPatternId",
+            "field": "complaintApprovalPatternId",
+            "type": "UUID",
+            "logical": "異常の承認パターン",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "disposalApprovalPatternId",
+            "field": "disposalApprovalPatternId",
+            "type": "UUID",
+            "logical": "処置の承認パターン",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "recurrencePreventionApprovalPatternId",
+            "field": "recurrencePreventionApprovalPatternId",
+            "type": "UUID",
+            "logical": "再発防止の承認パターン",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "updateAt",
+            "field": "updateAt",
+            "type": "Datetime",
+            "logical": "更新日時",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "remove",
+            "field": "remove",
+            "type": "Boolean",
+            "logical": "削除",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          }
+        ]
+      }
+    ],
+    "common": {
+      "required": [
+        "historyInfoStaffByUpdateUser",
+        "remarks",
+        "remove",
+        "revision",
+        "symbol",
+        "updateAt"
+      ],
+      "present": [
+        "remove",
+        "updateAt"
+      ],
+      "missing": [
+        "historyInfoStaffByUpdateUser",
+        "remarks",
+        "revision",
+        "symbol"
+      ],
+      "duplicated": []
+    }
+  },
+  "classes": [],
   "screenFields": {
     "displayed": [],
     "unbound": [],
@@ -16,7 +143,11 @@
   },
   "tests": [
     {
-      "name": "モデル/対応するクラス",
+      "name": "モデル/共通列(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "モデル/画面の項目との一致(モレ・ダブリ)",
       "history": []
     },
     {

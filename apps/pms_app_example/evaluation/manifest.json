@@ -1700,9 +1700,8 @@
       "name": "承認の標準",
       "feature": "organization",
       "screen": "approvaldefaults",
-      "classes": [
-        "organization: ApprovalDefaultsPage(Widget。packages/features/organization/lib/src/page/approval_defaults_page.dart)"
-      ]
+      "query": "packages/model_providers/organization_model/lib/src/graphql/approval_defaults_page/approval_defaults_page_read.graphql",
+      "schema": "packages/model_providers/organization_model/lib/src/graphql/schema.graphql"
     },
     {
       "id": "approval_steps",
@@ -1710,9 +1709,8 @@
       "name": "承認の段",
       "feature": "organization",
       "screen": "approvalsteps",
-      "classes": [
-        "organization: ApprovalStepsPage(Widget。packages/features/organization/lib/src/page/approval_steps_page.dart)"
-      ]
+      "query": "packages/model_providers/organization_model/lib/src/graphql/approval_step_page/approval_step_page_read.graphql",
+      "schema": "packages/model_providers/organization_model/lib/src/graphql/schema.graphql"
     },
     {
       "id": "mrp",
@@ -1720,9 +1718,8 @@
       "name": "MRP",
       "feature": "production_plan",
       "screen": "mrp",
-      "classes": [
-        "production_plan: MrpPage(Widget。packages/features/production_plan/lib/src/mrp/mrp_page.dart)"
-      ]
+      "query": "packages/model_providers/production_plan_model/lib/src/graphql/mrp_suggestion_page/mrp_suggestion_page_read.graphql",
+      "schema": "packages/model_providers/production_plan_model/lib/src/graphql/schema.graphql"
     },
     {
       "id": "work_register",
@@ -1730,9 +1727,8 @@
       "name": "実績登録",
       "feature": "work_record",
       "screen": "wr",
-      "classes": [
-        "work_record: WorkRegisterPage(Widget。packages/features/work_record/lib/src/register/register_page.dart)"
-      ]
+      "query": "packages/model_providers/work_record_model/lib/src/graphql/register_work_plan_page/register_work_plan_page_read.graphql",
+      "schema": "packages/model_providers/work_record_model/lib/src/graphql/schema.graphql"
     },
     {
       "id": "barcode",
@@ -1750,9 +1746,8 @@
       "name": "自分の監査",
       "feature": "quality",
       "screen": "myaudits",
-      "classes": [
-        "quality: MyAuditsPage(Widget。packages/features/quality/lib/src/page/my_audits_page.dart)"
-      ]
+      "query": "packages/model_providers/quality_model/lib/src/graphql/audit_assignment_page/audit_assignment_page_read.graphql",
+      "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql"
     },
     {
       "id": "audit_plan",
@@ -1760,9 +1755,8 @@
       "name": "監査計画",
       "feature": "quality",
       "screen": "auditplan",
-      "classes": [
-        "quality: AuditPlanPage(Widget。packages/features/quality/lib/src/page/audit_plan_page.dart)"
-      ]
+      "query": "packages/model_providers/quality_model/lib/src/graphql/audit_page/audit_page_read.graphql",
+      "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql"
     },
     {
       "id": "complaint_register",
@@ -1770,9 +1764,8 @@
       "name": "異常の登録",
       "feature": "quality",
       "screen": "complaintregister",
-      "classes": [
-        "quality: ComplaintRegisterPage(Widget。packages/features/quality/lib/src/page/complaint_register_page.dart)"
-      ]
+      "query": "packages/model_providers/quality_model/lib/src/graphql/complaint_list_page/complaint_list_page_read.graphql",
+      "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql"
     },
     {
       "id": "audit_run",
@@ -1780,9 +1773,8 @@
       "name": "監査の実施",
       "feature": "quality",
       "screen": "auditrun",
-      "classes": [
-        "quality: AuditRunPage(Widget。packages/features/quality/lib/src/page/audit_run_page.dart)"
-      ]
+      "query": "packages/model_providers/quality_model/lib/src/graphql/audit_detail_page/audit_detail_page_read.graphql",
+      "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql"
     },
     {
       "id": "manual",
@@ -1790,10 +1782,8 @@
       "name": "マニュアル",
       "feature": "manual",
       "screen": "manual",
-      "classes": [
-        "manual: ManualLedgerPage(Widget。packages/features/manual/lib/src/page/manual_ledger_page.dart)",
-        "manual: ManualViewPage(Widget。packages/features/manual/lib/src/page/manual_view_page.dart)"
-      ]
+      "query": "packages/model_providers/manual_model/lib/src/graphql/manual_document_page/manual_document_page_read.graphql",
+      "schema": "packages/model_providers/manual_model/lib/src/graphql/schema.graphql"
     },
     {
       "id": "quality_document_body",
@@ -1801,9 +1791,8 @@
       "name": "文書の本文",
       "feature": "quality_document",
       "screen": "body",
-      "classes": [
-        "quality_document: DocumentBodyPage(Widget。packages/features/quality_document/lib/src/page/document_body_page.dart)"
-      ]
+      "query": "packages/model_providers/quality_document_model/lib/src/graphql/document_content_body_page/document_content_body_page_read.graphql",
+      "schema": "packages/model_providers/quality_document_model/lib/src/graphql/schema.graphql"
     },
     {
       "id": "document_settings",
@@ -1811,9 +1800,8 @@
       "name": "文書の設定",
       "feature": "document_settings",
       "screen": "document_settings",
-      "classes": [
-        "document_settings: DocumentSettingsPage(Widget。packages/features/document_settings/lib/src/page/document_settings_page.dart)"
-      ]
+      "query": "packages/model_providers/document_approval_model/lib/src/graphql/app_settings_page/app_settings_page_read.graphql",
+      "schema": "packages/model_providers/document_approval_model/lib/src/graphql/schema.graphql"
     },
     {
       "id": "access_bulk",
@@ -1821,9 +1809,8 @@
       "name": "アクセス権の一括設定",
       "feature": "access_control",
       "screen": "accessbulk",
-      "classes": [
-        "access_control: AccessBulkPage(Widget。packages/features/access_control/lib/src/page/access_bulk_page.dart)"
-      ]
+      "query": "packages/model_providers/access_control_model/lib/src/graphql/access_path_page/access_path_page_read.graphql",
+      "schema": "packages/model_providers/access_control_model/lib/src/graphql/schema.graphql"
     },
     {
       "id": "auth_files",
@@ -1831,9 +1818,8 @@
       "name": "共有ファイル",
       "feature": "auth_files",
       "screen": "files",
-      "classes": [
-        "auth_files: SharedFilesPage(Widget。packages/features/auth_files/lib/src/pages/shared_files_page.dart)"
-      ]
+      "query": "packages/model_providers/resource_model/lib/src/graphql/file_page/file_page_read.graphql",
+      "schema": "packages/model_providers/resource_model/lib/src/graphql/schema.graphql"
     },
     {
       "id": "auth_admin_signups",
@@ -1871,9 +1857,8 @@
       "name": "自分のイメージ",
       "feature": "user_profile",
       "screen": "image",
-      "classes": [
-        "user_profile: MyImagePage(Widget。packages/features/user_profile/lib/src/pages/my_image_page.dart)"
-      ]
+      "query": "packages/model_providers/organization_model/lib/src/graphql/staff_icon_page/staff_icon_page_read.graphql",
+      "schema": "packages/model_providers/organization_model/lib/src/graphql/schema.graphql"
     },
     {
       "id": "profile_display",
@@ -1891,10 +1876,8 @@
       "name": "帳票",
       "feature": "report",
       "screen": "report",
-      "classes": [
-        "report: ReportPrintView(Widget。packages/features/report/lib/src/report_print_view.dart)",
-        "report: ReportPrintViewModel(ViewModel。packages/features/report/lib/src/report_print_view_model.dart)"
-      ]
+      "query": "packages/model_providers/report_model/lib/src/graphql/report_for_screen_page/report_for_screen_page_read.graphql",
+      "schema": "packages/model_providers/report_model/lib/src/graphql/schema.graphql"
     },
     {
       "id": "approval",
@@ -1902,9 +1885,8 @@
       "name": "承認一覧",
       "feature": "approval",
       "screen": "approval",
-      "classes": [
-        "approval: ApprovalListPage(Widget。packages/features/approval/lib/src/page/approval_list_page.dart)"
-      ]
+      "query": "packages/model_providers/document_approval_model/lib/src/graphql/approval_pending_page/approval_pending_page_read.graphql",
+      "schema": "packages/model_providers/document_approval_model/lib/src/graphql/schema.graphql"
     },
     {
       "id": "inquiry",
@@ -1995,6 +1977,15 @@
       "classes": [
         "auth_files: NewPasswordPage(Widget。packages/features/auth_files/lib/src/pages/new_password_page.dart)"
       ]
+    },
+    {
+      "id": "announcements",
+      "path": "/announcements",
+      "name": "通知",
+      "feature": "announcement",
+      "screen": "announcements",
+      "query": "packages/model_providers/announcement_model/lib/src/graphql/announcement_page/announcement_page_read.graphql",
+      "schema": "packages/model_providers/announcement_model/lib/src/graphql/schema.graphql"
     }
   ]
 }

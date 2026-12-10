@@ -5,10 +5,101 @@
   "name": "文書の設定",
   "feature": "document_settings",
   "screenCode": "DS",
-  "model": null,
-  "classes": [
-    "document_settings: DocumentSettingsPage(Widget。packages/features/document_settings/lib/src/page/document_settings_page.dart)"
-  ],
+  "model": {
+    "rowType": "InfoApp",
+    "queries": [
+      {
+        "file": "packages/model_providers/document_approval_model/lib/src/graphql/app_settings_page/app_settings_page_read.graphql",
+        "tree": [
+          {
+            "property": "infoAppId",
+            "field": "infoAppId",
+            "type": "UUID",
+            "logical": "アプリケーションID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "name",
+            "field": "name",
+            "type": "String",
+            "logical": "アプリケーション名",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "symbol",
+            "field": "symbol",
+            "type": "String",
+            "logical": "リニアシンボル",
+            "common": true,
+            "onScreen": false,
+            "needed": true
+          },
+          {
+            "property": "revision",
+            "field": "revision",
+            "type": "Int",
+            "logical": "レビジョン",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "settings",
+            "field": "settings",
+            "type": "JSON",
+            "logical": "アプリの設定(JSON。接続後に効く設定。version と機能ごとのキー。stamp は承認スタンプの標準の様式、pdf は PDF の出力のテーマ・ヘッダ・フッタの標準)",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "updateAt",
+            "field": "updateAt",
+            "type": "Datetime",
+            "logical": "更新日時",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "remove",
+            "field": "remove",
+            "type": "Boolean",
+            "logical": "削除",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          }
+        ]
+      }
+    ],
+    "common": {
+      "required": [
+        "historyInfoStaffByUpdateUser",
+        "remarks",
+        "remove",
+        "revision",
+        "symbol",
+        "updateAt"
+      ],
+      "present": [
+        "remove",
+        "revision",
+        "symbol",
+        "updateAt"
+      ],
+      "missing": [
+        "historyInfoStaffByUpdateUser",
+        "remarks"
+      ],
+      "duplicated": []
+    }
+  },
+  "classes": [],
   "screenFields": {
     "displayed": [],
     "unbound": [],
@@ -16,7 +107,15 @@
   },
   "tests": [
     {
-      "name": "モデル/対応するクラス",
+      "name": "プロパティ/symbol",
+      "history": []
+    },
+    {
+      "name": "モデル/共通列(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "モデル/画面の項目との一致(モレ・ダブリ)",
       "history": []
     },
     {

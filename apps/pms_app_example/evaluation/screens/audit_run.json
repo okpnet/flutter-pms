@@ -5,10 +5,397 @@
   "name": "監査の実施",
   "feature": "quality",
   "screenCode": "QX",
-  "model": null,
-  "classes": [
-    "quality: AuditRunPage(Widget。packages/features/quality/lib/src/page/audit_run_page.dart)"
-  ],
+  "model": {
+    "rowType": "TransAuditDetail",
+    "queries": [
+      {
+        "file": "packages/model_providers/quality_model/lib/src/graphql/audit_detail_page/audit_detail_page_read.graphql",
+        "tree": [
+          {
+            "property": "transAuditDetailsId",
+            "field": "transAuditDetailsId",
+            "type": "UUID",
+            "logical": "監査実施詳細ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "transAuditId",
+            "field": "transAuditId",
+            "type": "UUID",
+            "logical": "監査ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "auditStdHistoryId",
+            "field": "auditStdHistoryId",
+            "type": "UUID",
+            "logical": "監査標準履歴ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "auditStdId",
+            "field": "auditStdId",
+            "type": "UUID",
+            "logical": "監査標準ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "transAuditTeamId",
+            "field": "transAuditTeamId",
+            "type": "UUID",
+            "logical": "チームID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "labels",
+            "field": "transLabelByNames",
+            "type": "TransLabel",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "transLabelId",
+                "field": "transLabelId",
+                "type": "UUID",
+                "logical": "ラベル辞書ID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "value",
+                "field": "transLabelValuesByTransLabelId",
+                "type": "TransLabelValuesConnection",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "nodes",
+                    "field": "nodes",
+                    "type": "TransLabelValue",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "labelValue",
+                        "field": "labelValue",
+                        "type": "String",
+                        "logical": "値",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "property": "conclusionText",
+            "field": "transTextByConclusion",
+            "type": "TransText",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "transTextId",
+                "field": "transTextId",
+                "type": "UUID",
+                "logical": "テキストID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "value",
+                "field": "transTextValuesByTransTextId",
+                "type": "TransTextValuesConnection",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "nodes",
+                    "field": "nodes",
+                    "type": "TransTextValue",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "textValue",
+                        "field": "textValue",
+                        "type": "String",
+                        "logical": "テキスト",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "property": "audit",
+            "field": "transAuditByTransAuditId",
+            "type": "TransAudit",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "transAuditId",
+                "field": "transAuditId",
+                "type": "UUID",
+                "logical": "監査ID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "labels",
+                "field": "transLabelByTitles",
+                "type": "TransLabel",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "transLabelId",
+                    "field": "transLabelId",
+                    "type": "UUID",
+                    "logical": "ラベル辞書ID",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "value",
+                    "field": "transLabelValuesByTransLabelId",
+                    "type": "TransLabelValuesConnection",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "nodes",
+                        "field": "nodes",
+                        "type": "TransLabelValue",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "labelValue",
+                            "field": "labelValue",
+                            "type": "String",
+                            "logical": "値",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "property": "team",
+            "field": "transAuditTeamByTransAuditTeamIdAndTransAuditId",
+            "type": "TransAuditTeam",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "transAuditTeamId",
+                "field": "transAuditTeamId",
+                "type": "UUID",
+                "logical": "チームID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "labels",
+                "field": "transLabelByNames",
+                "type": "TransLabel",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "transLabelId",
+                    "field": "transLabelId",
+                    "type": "UUID",
+                    "logical": "ラベル辞書ID",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "value",
+                    "field": "transLabelValuesByTransLabelId",
+                    "type": "TransLabelValuesConnection",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "nodes",
+                        "field": "nodes",
+                        "type": "TransLabelValue",
+                        "logical": "",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false,
+                        "children": [
+                          {
+                            "property": "labelValue",
+                            "field": "labelValue",
+                            "type": "String",
+                            "logical": "値",
+                            "common": false,
+                            "onScreen": false,
+                            "needed": false
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "property": "scheduledAt",
+            "field": "scheduledAt",
+            "type": "Datetime",
+            "logical": "予定日時",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "expectedEndAt",
+            "field": "expectedEndAt",
+            "type": "Datetime",
+            "logical": "終了予定日時",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "performedDate",
+            "field": "performedDate",
+            "type": "Date",
+            "logical": "実施日",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "endedAt",
+            "field": "endedAt",
+            "type": "Datetime",
+            "logical": "終了日時",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "symbol",
+            "field": "symbol",
+            "type": "String",
+            "logical": "リニアシンボル",
+            "common": true,
+            "onScreen": false,
+            "needed": true
+          },
+          {
+            "property": "remarks",
+            "field": "remarks",
+            "type": "String",
+            "logical": "備考",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "updateAt",
+            "field": "updateAt",
+            "type": "Datetime",
+            "logical": "更新日時",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "remove",
+            "field": "remove",
+            "type": "Boolean",
+            "logical": "削除",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          }
+        ]
+      }
+    ],
+    "common": {
+      "required": [
+        "historyInfoStaffByUpdateUser",
+        "remarks",
+        "remove",
+        "symbol",
+        "updateAt"
+      ],
+      "present": [
+        "remarks",
+        "remove",
+        "symbol",
+        "updateAt"
+      ],
+      "missing": [
+        "historyInfoStaffByUpdateUser"
+      ],
+      "duplicated": []
+    }
+  },
+  "classes": [],
   "screenFields": {
     "displayed": [],
     "unbound": [],
@@ -16,7 +403,15 @@
   },
   "tests": [
     {
-      "name": "モデル/対応するクラス",
+      "name": "プロパティ/symbol",
+      "history": []
+    },
+    {
+      "name": "モデル/共通列(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "モデル/画面の項目との一致(モレ・ダブリ)",
       "history": []
     },
     {

@@ -5,10 +5,93 @@
   "name": "文書の本文",
   "feature": "quality_document",
   "screenCode": "GB",
-  "model": null,
-  "classes": [
-    "quality_document: DocumentBodyPage(Widget。packages/features/quality_document/lib/src/page/document_body_page.dart)"
-  ],
+  "model": {
+    "rowType": "SharedTextValue",
+    "queries": [
+      {
+        "file": "packages/model_providers/quality_document_model/lib/src/graphql/document_content_body_page/document_content_body_page_read.graphql",
+        "tree": [
+          {
+            "property": "sharedTextValueId",
+            "field": "sharedTextValueId",
+            "type": "UUID",
+            "logical": "テキストバリューID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "sharedTextId",
+            "field": "sharedTextId",
+            "type": "UUID",
+            "logical": "共有テキストID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "textValue",
+            "field": "textValue",
+            "type": "String",
+            "logical": "テキスト",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "language",
+            "field": "sharedLanguageCodeBySharedLanguageCodeId",
+            "type": "SharedLanguageCode",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "sharedLanguageCodeId",
+                "field": "sharedLanguageCodeId",
+                "type": "UUID",
+                "logical": "言語コードID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "code",
+                "field": "code",
+                "type": "String",
+                "logical": "言語コード",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "common": {
+      "required": [
+        "historyInfoStaffByUpdateUser",
+        "remarks",
+        "remove",
+        "revision",
+        "symbol",
+        "updateAt"
+      ],
+      "present": [],
+      "missing": [
+        "historyInfoStaffByUpdateUser",
+        "remarks",
+        "remove",
+        "revision",
+        "symbol",
+        "updateAt"
+      ],
+      "duplicated": []
+    }
+  },
+  "classes": [],
   "screenFields": {
     "displayed": [],
     "unbound": [],
@@ -16,7 +99,11 @@
   },
   "tests": [
     {
-      "name": "モデル/対応するクラス",
+      "name": "モデル/共通列(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "モデル/画面の項目との一致(モレ・ダブリ)",
       "history": []
     },
     {

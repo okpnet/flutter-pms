@@ -5,10 +5,207 @@
   "name": "自分の監査",
   "feature": "quality",
   "screenCode": "QY",
-  "model": null,
-  "classes": [
-    "quality: MyAuditsPage(Widget。packages/features/quality/lib/src/page/my_audits_page.dart)"
-  ],
+  "model": {
+    "rowType": "VAuditAssignment",
+    "queries": [
+      {
+        "file": "packages/model_providers/quality_model/lib/src/graphql/audit_assignment_page/audit_assignment_page_read.graphql",
+        "tree": [
+          {
+            "property": "transAuditorId",
+            "field": "transAuditorId",
+            "type": "UUID",
+            "logical": "監査員ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "staffId",
+            "field": "staffId",
+            "type": "UUID",
+            "logical": "監査員(担当者)ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "transAuditDetailsId",
+            "field": "transAuditDetailsId",
+            "type": "UUID",
+            "logical": "監査実施詳細ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "transAuditId",
+            "field": "transAuditId",
+            "type": "UUID",
+            "logical": "監査ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "transAuditTeamId",
+            "field": "transAuditTeamId",
+            "type": "UUID",
+            "logical": "チームID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "auditStdId",
+            "field": "auditStdId",
+            "type": "UUID",
+            "logical": "監査標準ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "scheduledAt",
+            "field": "scheduledAt",
+            "type": "Datetime",
+            "logical": "予定日時",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "expectedEndAt",
+            "field": "expectedEndAt",
+            "type": "Datetime",
+            "logical": "終了予定日時",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "performedDate",
+            "field": "performedDate",
+            "type": "Date",
+            "logical": "実施日",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "endedAt",
+            "field": "endedAt",
+            "type": "Datetime",
+            "logical": "終了日時",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "isPlanned",
+            "field": "isPlanned",
+            "type": "Boolean",
+            "logical": "未着手(実施日も終了日時も無い)",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "isInProgress",
+            "field": "isInProgress",
+            "type": "Boolean",
+            "logical": "実施中(実施日があり、終了日時が無い)",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "isDone",
+            "field": "isDone",
+            "type": "Boolean",
+            "logical": "完了(終了日時がある)",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "isOverdue",
+            "field": "isOverdue",
+            "type": "Boolean",
+            "logical": "予定超過(未着手で、予定日時を過ぎている)",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "itemCount",
+            "field": "itemCount",
+            "type": "Int",
+            "logical": "項目数",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "answeredCount",
+            "field": "answeredCount",
+            "type": "Int",
+            "logical": "入力済みの項目数(値または所見がある)",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "complaintCount",
+            "field": "complaintCount",
+            "type": "Int",
+            "logical": "異常の件数",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "statusLabelJa",
+            "field": "statusLabelJa",
+            "type": "String",
+            "logical": "状態の文字(日本語)",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "statusLabelEn",
+            "field": "statusLabelEn",
+            "type": "String",
+            "logical": "状態の文字(English)",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "symbol",
+            "field": "symbol",
+            "type": "String",
+            "logical": "リニアシンボル",
+            "common": true,
+            "onScreen": false,
+            "needed": true
+          }
+        ]
+      }
+    ],
+    "common": {
+      "required": [
+        "symbol"
+      ],
+      "present": [
+        "symbol"
+      ],
+      "missing": [],
+      "duplicated": []
+    }
+  },
+  "classes": [],
   "screenFields": {
     "displayed": [],
     "unbound": [],
@@ -16,7 +213,15 @@
   },
   "tests": [
     {
-      "name": "モデル/対応するクラス",
+      "name": "プロパティ/symbol",
+      "history": []
+    },
+    {
+      "name": "モデル/共通列(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "モデル/画面の項目との一致(モレ・ダブリ)",
       "history": []
     },
     {

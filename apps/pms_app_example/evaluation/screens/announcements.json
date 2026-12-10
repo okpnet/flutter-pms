@@ -1,0 +1,272 @@
+{
+  "version": 1,
+  "id": "announcements",
+  "path": "/announcements",
+  "name": "通知",
+  "feature": "announcement",
+  "screenCode": "JL",
+  "model": {
+    "rowType": "TransAnnouncement",
+    "queries": [
+      {
+        "file": "packages/model_providers/announcement_model/lib/src/graphql/announcement_page/announcement_page_read.graphql",
+        "tree": [
+          {
+            "property": "transAnnouncementId",
+            "field": "transAnnouncementId",
+            "type": "UUID",
+            "logical": "通知ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "toStaffId",
+            "field": "toStaffId",
+            "type": "UUID",
+            "logical": "担当者ID",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "category",
+            "field": "category",
+            "type": "String",
+            "logical": "通知区分",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "isRead",
+            "field": "isRead",
+            "type": "Boolean",
+            "logical": "既読",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "expirationDate",
+            "field": "expirationDate",
+            "type": "Datetime",
+            "logical": "削除予定",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "targetSymbol",
+            "field": "targetSymbol",
+            "type": "String",
+            "logical": "通知の対象(対象の表の symbol。外部キーではない。アプリは symbol のショートカットで画面へ進む)",
+            "common": false,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "symbol",
+            "field": "symbol",
+            "type": "String",
+            "logical": "リニアシンボル",
+            "common": true,
+            "onScreen": false,
+            "needed": true
+          },
+          {
+            "property": "updateAt",
+            "field": "updateAt",
+            "type": "Datetime",
+            "logical": "更新日時",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "remove",
+            "field": "remove",
+            "type": "Boolean",
+            "logical": "削除",
+            "common": true,
+            "onScreen": false,
+            "needed": false
+          },
+          {
+            "property": "titleLabel",
+            "field": "transLabelByTitles",
+            "type": "TransLabel",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "transLabelId",
+                "field": "transLabelId",
+                "type": "UUID",
+                "logical": "ラベル辞書ID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "value",
+                "field": "transLabelValuesByTransLabelId",
+                "type": "TransLabelValuesConnection",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "nodes",
+                    "field": "nodes",
+                    "type": "TransLabelValue",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "labelValue",
+                        "field": "labelValue",
+                        "type": "String",
+                        "logical": "値",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "property": "messageText",
+            "field": "transTextByMessages",
+            "type": "TransText",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "transTextId",
+                "field": "transTextId",
+                "type": "UUID",
+                "logical": "テキストID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "value",
+                "field": "transTextValuesByTransTextId",
+                "type": "TransTextValuesConnection",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "nodes",
+                    "field": "nodes",
+                    "type": "TransTextValue",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false,
+                    "children": [
+                      {
+                        "property": "textValue",
+                        "field": "textValue",
+                        "type": "String",
+                        "logical": "テキスト",
+                        "common": false,
+                        "onScreen": false,
+                        "needed": false
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "common": {
+      "required": [
+        "historyInfoStaffByUpdateUser",
+        "remarks",
+        "remove",
+        "symbol",
+        "updateAt"
+      ],
+      "present": [
+        "remove",
+        "symbol",
+        "updateAt"
+      ],
+      "missing": [
+        "historyInfoStaffByUpdateUser",
+        "remarks"
+      ],
+      "duplicated": []
+    }
+  },
+  "classes": [],
+  "screenFields": {
+    "displayed": [],
+    "unbound": [],
+    "boundTwice": []
+  },
+  "tests": [
+    {
+      "name": "プロパティ/symbol",
+      "history": []
+    },
+    {
+      "name": "モデル/共通列(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "モデル/画面の項目との一致(モレ・ダブリ)",
+      "history": []
+    },
+    {
+      "name": "機能/テーブル・行・セル",
+      "history": []
+    },
+    {
+      "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",
+      "history": []
+    },
+    {
+      "name": "機能/ダイアログ",
+      "history": []
+    },
+    {
+      "name": "機能/ローディング",
+      "history": []
+    },
+    {
+      "name": "動作/クリック・タップ",
+      "history": []
+    },
+    {
+      "name": "動作/スクロール・スライド",
+      "history": []
+    },
+    {
+      "name": "動作/フォーカス",
+      "history": []
+    },
+    {
+      "name": "その他",
+      "history": []
+    }
+  ]
+}
