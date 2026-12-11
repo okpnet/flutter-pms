@@ -70,8 +70,9 @@
   view("itemonhand", "品目の在庫照会", [
     ["item", "品目", "r", { ref: "item" }],
     ["on_hand_quantity", "現在庫", "n"],
-    ["visiter_count", "ビジター数", "n"],
-  ], [["item1", "120", "3"], ["item2", "40", "1"], ["item3", "0", "0"]]);
+    ["unit", "単位", "r", { ref: "unit" }],
+    ["visiter_count", "ロット数", "n"],
+  ], [["item1", "120", "unit1", "3"], ["item2", "40", "unit1", "1"], ["item3", "0", "unit1", "0"]]);
   screen("itemonhand", "品目の在庫照会", "box", "item");
 
   // 資材所要計算の結果(読み取り専用)

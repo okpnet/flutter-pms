@@ -105,6 +105,7 @@
     "displayed": [
       "item",
       "on_hand_quantity",
+      "unit",
       "update_at",
       "update_user_name",
       "update_user_pronunciation",
@@ -112,6 +113,7 @@
     ],
     "unbound": [
       "item",
+      "unit",
       "update_at",
       "update_user_name",
       "update_user_pronunciation"

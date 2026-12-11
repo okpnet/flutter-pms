@@ -589,8 +589,11 @@ class ItemStrings$entity$itemonhand$fields$ja {
 	/// ja: '現在庫'
 	String get f_on_hand_quantity => '現在庫';
 
-	/// ja: 'ビジター数'
-	String get f_visiter_count => 'ビジター数';
+	/// ja: '単位'
+	String get f_unit => '単位';
+
+	/// ja: 'ロット数'
+	String get f_visiter_count => 'ロット数';
 }
 
 /// The flat map containing all translations for locale <ja>.
@@ -681,7 +684,8 @@ extension on ItemStrings {
 			'entity.itemonhand.title' => '品目の在庫照会',
 			'entity.itemonhand.fields.f_item' => '品目',
 			'entity.itemonhand.fields.f_on_hand_quantity' => '現在庫',
-			'entity.itemonhand.fields.f_visiter_count' => 'ビジター数',
+			'entity.itemonhand.fields.f_unit' => '単位',
+			'entity.itemonhand.fields.f_visiter_count' => 'ロット数',
 			_ => null,
 		};
 	}

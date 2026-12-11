@@ -871,7 +871,15 @@
     },
     {
       "name": "その他",
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-11T20:06:43.630756",
+          "grade": "C",
+          "nc": [],
+          "comment": "",
+          "location": "/e/itemsizekind"
+        }
+      ]
     }
   ]
 }

@@ -15,6 +15,7 @@ import 'package:view_responsiveness/responsiveness.dart';
 import '../cell/cell_context.dart';
 import '../column/child_table_definition.dart';
 import '../column/column_definition.dart';
+import '../column/column_layout.dart';
 import '../data/condition_matcher.dart';
 import '../data/conditions.dart';
 import '../data/csv_exporter.dart';
@@ -57,7 +58,16 @@ abstract class TableWidgetBase<T> extends ConsumerStatefulWidget {
     this.loadingIndicator,
     this.mobileBuilder,
     this.undoStack,
+    this.columnLayout,
+    this.onColumnLayoutChanged,
   });
+
+  /// 利用者が変えた列の幅・非表示の初期値(保存してあったもの)。
+  final ColumnLayout? columnLayout;
+
+  /// 列の幅・非表示を利用者が変えたときに通知する。指定すると、ヘッダの境界のドラッグで列幅を変え、
+  /// 「表示する列」のボタンで列の表示・非表示を切り替えられる(保存はアプリ側)。
+  final ValueChanged<ColumnLayout>? onColumnLayoutChanged;
 
   /// 取り消し/やり直しの履歴。null のときはテーブルが内部に持つ
   /// (上限は[TableConfig.undoLimit])。複数のテーブルや画面で共有したいときに渡す。
@@ -234,6 +244,11 @@ abstract class _TableBaseState<T, W extends TableWidgetBase<T>>
 
   _View<T>? _cache;
 
+  // 利用者が変えた列の幅・非表示([TableWidgetBase.columnLayout])。
+  final Map<String, double> _userWidths = {};
+  final Set<String> _userHidden = {};
+  bool get _customizable => widget.onColumnLayoutChanged != null;
+
   // 破棄後(読み込み中に表が作り直されたとき)も使えるよう、initState で確保する。
   late final TableLog _log;
   TableConfig get _cfg => widget.config;
@@ -387,6 +402,7 @@ abstract class _TableBaseState<T, W extends TableWidgetBase<T>>
     _sort = _cfg.initialSort;
     _filters = List.of(_cfg.initialFilters);
     _visibleCount = _cfg.pageSize;
+    _applyColumnLayout(widget.columnLayout);
     _hScroll.addListener(() {
       if (_hScroll.hasClients) _hOffset.value = _hScroll.offset;
     });
@@ -401,6 +417,9 @@ abstract class _TableBaseState<T, W extends TableWidgetBase<T>>
   @override
   void didUpdateWidget(W old) {
     super.didUpdateWidget(old);
+    if (old.columnLayout != widget.columnLayout) {
+      _applyColumnLayout(widget.columnLayout);
+    }
     if (old.controller != widget.controller) {
       old.controller?.detach(this);
       widget.controller?.attach(this);
@@ -531,8 +550,25 @@ abstract class _TableBaseState<T, W extends TableWidgetBase<T>>
 
   // ---------------------------------------------------------------- 表示データ
 
-  List<ColumnDefinition<T>> get _visibleColumns =>
-      widget.columns.where((c) => c.visible).toList();
+  List<ColumnDefinition<T>> get _visibleColumns => widget.columns
+      .where((c) => c.visible && !_userHidden.contains(c.key))
+      .toList();
+
+  void _applyColumnLayout(ColumnLayout? layout) {
+    _userWidths
+      ..clear()
+      ..addAll(layout?.widths ?? const {});
+    _userHidden
+      ..clear()
+      ..addAll(layout?.hidden ?? const {});
+  }
+
+  void _notifyColumnLayout() => widget.onColumnLayoutChanged?.call(
+    ColumnLayout(widths: Map.of(_userWidths), hidden: Set.of(_userHidden)),
+  );
+
+  /// 列の幅の下限(利用者が縮めすぎて見えなくならないように)。
+  static const _minColumnWidth = 40.0;
 
   /// グループ化する列(選択順)。最大でも列数未満。
   List<ColumnDefinition<T>> get _groupColumns {
@@ -1160,6 +1196,8 @@ abstract class _TableBaseState<T, W extends TableWidgetBase<T>>
   }
 
   double _columnWidth(BuildContext context, ColumnDefinition<T> c) {
+    final user = _userWidths[c.key];
+    if (user != null) return user;
     if (c.width != null) return c.width!;
     final style = DefaultTextStyle.of(context).style;
     final painter = TextPainter(
@@ -1232,7 +1270,8 @@ abstract class _TableBaseState<T, W extends TableWidgetBase<T>>
     final overflow = leadingW + sum > available;
 
     var widths = base;
-    if (!overflow && sum > 0) {
+    // 利用者が幅を決めた列があるときは、幅いっぱいに引き伸ばさない(決めた幅を守る)
+    if (!overflow && sum > 0 && _userWidths.isEmpty) {
       final scale = (available - leadingW) / sum;
       widths = [for (final w in base) w * scale];
     }
@@ -1360,6 +1399,7 @@ abstract class _TableBaseState<T, W extends TableWidgetBase<T>>
               ?_countPanel(v, CountPosition.header),
               if (_loading && _cfg.loadingKind == LoadingKind.header)
                 _loadingBar(rowHeight),
+              if (_customizable) _buildColumnToolbar(context),
               _buildHeader(context, l, rowHeight),
               const Divider(height: 1),
               if (bounded) Expanded(child: body) else body,
@@ -1566,6 +1606,80 @@ abstract class _TableBaseState<T, W extends TableWidgetBase<T>>
     );
   }
 
+  /// 列の右の境界。ドラッグで列の幅を変える。
+  Widget _resizeHandle(_Layout<T> l, int i) {
+    final key = l.cols[i].key;
+    return MouseRegion(
+      cursor: SystemMouseCursors.resizeColumn,
+      child: GestureDetector(
+        key: Key('resize.$key'),
+        behavior: HitTestBehavior.opaque,
+        onHorizontalDragStart: (_) {
+          // 引き伸ばしで決まっていた幅を、そのまま利用者の幅として固定する(他の列が動かないように)
+          if (_userWidths.isEmpty) {
+            setState(() {
+              for (var j = 0; j < l.cols.length; j++) {
+                _userWidths[l.cols[j].key] = l.widths[j];
+              }
+            });
+          }
+        },
+        onHorizontalDragUpdate: (d) => setState(() {
+          final now = _userWidths[key] ?? l.widths[i];
+          _userWidths[key] = math.max(_minColumnWidth, now + d.delta.dx);
+        }),
+        onHorizontalDragEnd: (_) => _notifyColumnLayout(),
+        onHorizontalDragCancel: _notifyColumnLayout,
+        child: const Align(
+          alignment: Alignment.centerRight,
+          child: VerticalDivider(width: 1, thickness: 1),
+        ),
+      ),
+    );
+  }
+
+  /// 「表示する列」のボタン(列の表示・非表示、標準に戻す)。
+  Widget _buildColumnToolbar(BuildContext context) {
+    return Align(
+      alignment: Alignment.centerRight,
+      child: PopupMenuButton<String>(
+        key: const Key('columnChooser'),
+        tooltip: _labels.columns,
+        icon: const Icon(Icons.view_column_outlined, size: 20),
+        onSelected: (k) {
+          setState(() {
+            if (k == '\u0000reset') {
+              _userWidths.clear();
+              _userHidden.clear();
+            } else if (!_userHidden.remove(k)) {
+              _userHidden.add(k);
+            }
+          });
+          _notifyColumnLayout();
+        },
+        itemBuilder: (context) => [
+          for (final c in widget.columns)
+            if (c.visible)
+              CheckedPopupMenuItem<String>(
+                key: Key('columnToggle.${c.key}'),
+                value: c.key,
+                checked: !_userHidden.contains(c.key),
+                // 最後の 1 列は隠せない
+                enabled:
+                    _userHidden.contains(c.key) || _visibleColumns.length > 1,
+                child: Text(c.label),
+              ),
+          const PopupMenuDivider(),
+          PopupMenuItem<String>(
+            key: const Key('columnReset'),
+            value: '\u0000reset',
+            child: Text(_labels.resetColumns),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildHeader(BuildContext context, _Layout<T> l, double rowHeight) {
     Widget cell(int i) {
       final col = l.cols[i];
@@ -1573,48 +1687,57 @@ abstract class _TableBaseState<T, W extends TableWidgetBase<T>>
       final filterCount = _filters.where((f) => f.columnKey == col.key).length;
       final canSort = _cfg.sortEnabled && col.sortable;
       final canFilter = _cfg.filterEnabled && col.filterable;
-      return SizedBox(
-        width: l.widths[i],
-        height: rowHeight,
-        child: GestureDetector(
-          key: Key('header.${col.key}'),
-          behavior: HitTestBehavior.opaque,
-          onTap: canSort ? () => _onHeaderTap(col) : null,
-          onSecondaryTap: canFilter ? () => _openFilter(col) : null,
-          onLongPress: canFilter ? () => _openFilter(col) : null,
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: _spacing(context) * 2),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    col.label,
-                    textAlign: col.textAlign,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: context.textStyleMode(size: (t) => t.titleSmall),
-                  ),
+      Widget header = GestureDetector(
+        key: Key('header.${col.key}'),
+        behavior: HitTestBehavior.opaque,
+        onTap: canSort ? () => _onHeaderTap(col) : null,
+        onSecondaryTap: canFilter ? () => _openFilter(col) : null,
+        onLongPress: canFilter ? () => _openFilter(col) : null,
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: _spacing(context) * 2),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  col.label,
+                  textAlign: col.textAlign,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.textStyleMode(size: (t) => t.titleSmall),
                 ),
-                if (sorted)
-                  Icon(
-                    _sort!.ascending
-                        ? Icons.arrow_upward
-                        : Icons.arrow_downward,
-                    size: 14,
-                  ),
-                if (filterCount > 0) ...[
-                  const Icon(Icons.filter_alt, size: 14),
-                  Text(
-                    '$filterCount',
-                    key: Key('filterCount.${col.key}'),
-                    style: const TextStyle(fontSize: 14),
-                  ),
-                ],
+              ),
+              if (sorted)
+                Icon(
+                  _sort!.ascending ? Icons.arrow_upward : Icons.arrow_downward,
+                  size: 14,
+                ),
+              if (filterCount > 0) ...[
+                const Icon(Icons.filter_alt, size: 14),
+                Text(
+                  '$filterCount',
+                  key: Key('filterCount.${col.key}'),
+                  style: const TextStyle(fontSize: 14),
+                ),
               ],
-            ),
+            ],
           ),
         ),
       );
+      if (_customizable) {
+        header = Stack(
+          children: [
+            Positioned.fill(child: header),
+            Positioned(
+              right: 0,
+              top: 0,
+              bottom: 0,
+              width: 8,
+              child: _resizeHandle(l, i),
+            ),
+          ],
+        );
+      }
+      return SizedBox(width: l.widths[i], height: rowHeight, child: header);
     }
 
     return _line(

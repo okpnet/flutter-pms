@@ -3,6 +3,7 @@ import '../condition.dart';
 import 'package:flgtable_lib/flgtable_lib.dart';
 
 import '../catalog.dart';
+import '../column_layout_store.dart';
 import '../definition.dart';
 import '../file_transfer.dart';
 import '../i18n/strings.g.dart';
@@ -20,6 +21,7 @@ class EntityScope {
     this.groupLabel = '',
     this.money = MoneyFormat.standard,
     this.languageCode = 'ja',
+    this.columnLayouts,
   });
 
   final EntityCatalog catalog;
@@ -35,6 +37,9 @@ class EntityScope {
   /// 金額(`FieldDefinition.money`)の通貨の表示と、表示の言語。
   final MoneyFormat money;
   final String languageCode;
+
+  /// 台帳の列の幅・非表示の保存先。null のときは、利用者が列を変えられない。
+  final IColumnLayoutStore? columnLayouts;
 
   /// 見出しの右の「○ 時点」(今日の日付)。
   String get asOfText {

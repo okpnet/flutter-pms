@@ -21,8 +21,8 @@
 - ダブリ: 
 
 ## 画面の項目
-- 表示: item, on_hand_quantity, update_at, update_user_name, update_user_pronunciation, visiter_count
-- モデルに無い(モレ): item, update_at, update_user_name, update_user_pronunciation
+- 表示: item, on_hand_quantity, unit, update_at, update_user_name, update_user_pronunciation, visiter_count
+- モデルに無い(モレ): item, unit, update_at, update_user_name, update_user_pronunciation
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)

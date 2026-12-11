@@ -433,7 +433,7 @@ features:
       - screen: mrpvisiter
         code: M
         page: WM
-        label: ビジター品目
+        label: ロットの品目経路照会
       - screen: stockstatus
         code: S
         page: WS

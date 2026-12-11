@@ -367,6 +367,7 @@ const Map<String, List<EntityRecord>> itemSeeds = {
       values: {
         'item': '9f3833e6-0000-4000-8000-000000000001',
         'on_hand_quantity': '120',
+        'unit': 'e8b51a07-0000-4000-8000-000000000004',
         'visiter_count': '3',
       },
     ),
@@ -375,6 +376,7 @@ const Map<String, List<EntityRecord>> itemSeeds = {
       values: {
         'item': '9f3833e6-0000-4000-8000-000000000002',
         'on_hand_quantity': '40',
+        'unit': 'e8b51a07-0000-4000-8000-000000000004',
         'visiter_count': '1',
       },
     ),
@@ -383,6 +385,7 @@ const Map<String, List<EntityRecord>> itemSeeds = {
       values: {
         'item': '9f3833e6-0000-4000-8000-000000000003',
         'on_hand_quantity': '0',
+        'unit': 'e8b51a07-0000-4000-8000-000000000004',
         'visiter_count': '0',
       },
     ),

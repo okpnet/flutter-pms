@@ -633,7 +633,15 @@
     },
     {
       "name": "その他",
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-11T15:56:01.092843",
+          "grade": "C",
+          "nc": [],
+          "comment": "",
+          "location": "/e/inspectionkind"
+        }
+      ]
     }
   ]
 }

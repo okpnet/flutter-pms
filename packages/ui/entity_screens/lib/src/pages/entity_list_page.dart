@@ -89,11 +89,20 @@ class _EntityListPageState extends State<EntityListPage> {
   /// 選択中の行(行のボタン([RowAction])は、行ごとに置かず、選んだ行への操作として上部のメニューに出す)。
   EntityRecord? _selected;
 
+  /// 利用者が変えた列の幅・非表示(保存先から読み、変えるたびに保存する)。
+  ColumnLayout? _layout;
+
+  void _layoutChanged(ColumnLayout l) {
+    _layout = l;
+    widget.scope.columnLayouts?.save(widget.entityKey, l);
+  }
+
   Future<_Loaded> _load() async {
     final catalog = widget.scope.catalog;
     final repository = catalog.repository(widget.entityKey);
     if (repository == null) throw StateError('未登録の実体: ${widget.entityKey}');
     final options = await loadReferenceOptions(catalog, repository.definition);
+    _layout ??= await widget.scope.columnLayouts?.load(widget.entityKey);
     final records = [
       for (final r in await repository.find(take: 100000))
         if (widget.filter.entries.every((e) => r.valueOf(e.key) == e.value)) r,
@@ -502,6 +511,10 @@ class _EntityListPageState extends State<EntityListPage> {
           rowKey: (r) => r.id,
           config: config,
           events: events,
+          columnLayout: _layout,
+          onColumnLayoutChanged: widget.scope.columnLayouts == null
+              ? null
+              : _layoutChanged,
         ),
       );
     }
@@ -560,6 +573,10 @@ class _EntityListPageState extends State<EntityListPage> {
         rowKey: (r) => r.id,
         config: config,
         events: events,
+        columnLayout: _layout,
+        onColumnLayoutChanged: widget.scope.columnLayouts == null
+            ? null
+            : _layoutChanged,
         treeConfig: const TreeConfig(
           childCountColumnKey: _childCountKey,
           initiallyExpanded: true,

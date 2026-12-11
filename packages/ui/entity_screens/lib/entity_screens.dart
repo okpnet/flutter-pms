@@ -6,7 +6,9 @@
 /// - [EntityListPage] / [EntityEditPage]: 画面。遷移は呼び出し側のコールバックで行う
 library;
 
+export 'package:flgtable_lib/flgtable_lib.dart' show ColumnLayout;
 export 'src/catalog.dart';
+export 'src/column_layout_store.dart';
 export 'src/condition.dart';
 export 'src/definition.dart';
 export 'src/file_transfer.dart';

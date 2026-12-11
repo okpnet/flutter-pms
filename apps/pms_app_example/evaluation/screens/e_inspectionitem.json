@@ -3093,7 +3093,15 @@
     },
     {
       "name": "その他",
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-11T15:55:52.649306",
+          "grade": "C",
+          "nc": [],
+          "comment": "",
+          "location": "/e/inspectionitem"
+        }
+      ]
     }
   ]
 }

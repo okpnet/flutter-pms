@@ -287,3 +287,9 @@
 2.  指示を受けたプロジェクト
     1.  指示の内容と、指示をしたプロジェクトを`issue`に追加する。
     2.  実施した結果を`doc/log`に記録する。
+
+## 列の幅・表示の変更(利用者)
+1.  `columnLayout`(`ColumnLayout`。初期値)と `onColumnLayoutChanged` を渡すと、利用者が列を変えられる(`FlgTable`・`TreeTable`)。通知先が無いときは、これまでどおり。
+1.  幅: 列ヘッダの右の境界をドラッグする(下限 40)。変えた後は、幅いっぱいへの引き伸ばしをしない。
+1.  表示: ヘッダの上の「表示する列」のボタン(`TableLabels.columns`)で、列ごとに切り替える。最後の 1 列は隠せない。「標準に戻す」(`TableLabels.resetColumns`)で消す。
+1.  変えるたびに `ColumnLayout`(JSON にできる)を通知する。保存・復元はアプリ側(`entity_screens` の `IColumnLayoutStore`)。

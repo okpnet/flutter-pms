@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:selection_result/selection_result.dart';
 
+import 'column_layout_provider.dart';
 import 'command_bus_provider.dart';
 import 'feature_module.dart';
 import 'inquiry.dart';
@@ -693,6 +694,7 @@ abstract class EntityFeatureModule implements FeatureModule, MenuContributor {
     groupLabel: menuGroupLabel(ref),
     money: ref.watch(moneyFormatProvider),
     languageCode: ref.watch(localeProvider).languageCode,
+    columnLayouts: ref.watch(columnLayoutStoreProvider),
   );
 }
 

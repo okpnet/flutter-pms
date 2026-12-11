@@ -110,4 +110,5 @@ entity:
     fields:
       f_item: "Item"
       f_on_hand_quantity: "On hand"
-      f_visiter_count: "Visitor count"
+      f_unit: "Unit"
+      f_visiter_count: "Lot count"

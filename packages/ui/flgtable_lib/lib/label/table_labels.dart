@@ -35,6 +35,8 @@ class TableLabels {
     this.countLoaded = '読込{n}件',
     this.loadMore = 'もっと読み込む',
     this.cycleRejected = '子孫の下には移動できません',
+    this.columns = '表示する列',
+    this.resetColumns = '標準に戻す',
     this.operators = const {},
   });
 
@@ -69,6 +71,8 @@ class TableLabels {
     countLoaded: 'Loaded {n}',
     loadMore: 'Load more',
     cycleRejected: 'Cannot move under a descendant',
+    columns: 'Columns',
+    resetColumns: 'Reset',
     operators: {
       FilterOperator.eq: 'Equals',
       FilterOperator.neq: 'Not equals',
@@ -121,6 +125,10 @@ class TableLabels {
   /// ツリー: 「もっと読み込む」行と、子孫の下へ移動できないときの通知。
   final String loadMore;
   final String cycleRejected;
+
+  /// 列の表示・幅を利用者が変えるときの、列の選択の見出しと「標準に戻す」。
+  final String columns;
+  final String resetColumns;
 
   /// 演算子名の上書き。未指定は既定の名称。
   final Map<FilterOperator, String> operators;

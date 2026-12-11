@@ -34,6 +34,7 @@ export 'src/inquiry.dart';
 export 'src/locale_provider.dart';
 export 'src/menu.dart';
 export 'src/screen_feature_module.dart';
+export 'src/column_layout_provider.dart';
 export 'src/money_format_provider.dart';
 export 'src/ui_settings.dart';
 export 'src/extra_field_labels.dart';

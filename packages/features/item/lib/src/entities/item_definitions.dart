@@ -276,6 +276,13 @@ const List<EntityDefinition> itemDefinitions = [
         readOnly: true,
       ),
       FieldDefinition(
+        key: 'unit',
+        kind: FieldKind.reference,
+        required: false,
+        reference: 'unit',
+        readOnly: true,
+      ),
+      FieldDefinition(
         key: 'visiter_count',
         kind: FieldKind.number,
         required: false,

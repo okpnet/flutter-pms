@@ -418,7 +418,8 @@ class _ItemStrings$entity$itemonhand$fields$en extends ItemStrings$entity$itemon
 	// Translations
 	@override String get f_item => 'Item';
 	@override String get f_on_hand_quantity => 'On hand';
-	@override String get f_visiter_count => 'Visitor count';
+	@override String get f_unit => 'Unit';
+	@override String get f_visiter_count => 'Lot count';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -509,7 +510,8 @@ extension on ItemStringsEn {
 			'entity.itemonhand.title' => 'Item stock',
 			'entity.itemonhand.fields.f_item' => 'Item',
 			'entity.itemonhand.fields.f_on_hand_quantity' => 'On hand',
-			'entity.itemonhand.fields.f_visiter_count' => 'Visitor count',
+			'entity.itemonhand.fields.f_unit' => 'Unit',
+			'entity.itemonhand.fields.f_visiter_count' => 'Lot count',
 			_ => null,
 		};
 	}

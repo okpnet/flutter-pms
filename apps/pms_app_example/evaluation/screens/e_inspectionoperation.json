@@ -6874,7 +6874,15 @@
     },
     {
       "name": "その他",
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-11T15:55:24.926593",
+          "grade": "C",
+          "nc": [],
+          "comment": "",
+          "location": "/e/inspectionoperation"
+        }
+      ]
     }
   ]
 }

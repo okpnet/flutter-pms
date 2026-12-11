@@ -112,4 +112,5 @@ entity:
     fields:
       f_item: "品目"
       f_on_hand_quantity: "現在庫"
-      f_visiter_count: "ビジター数"
+      f_unit: "単位"
+      f_visiter_count: "ロット数"

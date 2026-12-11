@@ -655,7 +655,15 @@
     },
     {
       "name": "その他",
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-11T16:19:10.516476",
+          "grade": "C",
+          "nc": [],
+          "comment": "",
+          "location": "/e/itemkind"
+        }
+      ]
     }
   ]
 }
