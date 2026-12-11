@@ -84,6 +84,7 @@ entity:
       f_item: "品目(設備名)"
       f_item_name: "品目名"
       f_item_pronunciation: "品目名(読み)"
+      f_envelope: "占有範囲"
       f_category: "設備分類"
       f_location: "場所"
     reverse:
@@ -130,7 +131,7 @@ entity:
       f_code: "管理コード"
       f_name: "予定名称"
       f_operation: "点検整備運用"
-      f_equipment_model: "設備モデル"
+      f_equipment_code: "設備コード"
       f_equipment_name: "設備名"
       f_equipment_pronunciation: "設備名(読み)"
       f_equipment_department_name: "設備の部署名"

@@ -59,6 +59,55 @@ EquipmentCategoryPageEdit:
     - update_user_history_id
     - remove
 
+# 設備占有範囲の量(値と単位)
+EnvelopeMeasurementReadFields: &EnvelopeMeasurementReadFields
+  kind: read
+  from: mstr_envelope_measurement
+  columns:
+    - mstr_envelope_measurement_id
+    - measurement_value
+    - shared_unit_id
+    - name: unit
+      as: unit
+      arrayType: toFirstOne
+      using: shared_unit_id
+      <<: *UnitReadFields
+
+# 設備の占有範囲(奥行き・横・高さ・重さ。台帳には 1 列にまとめて出す。評価 e_equipment)
+EquipmentEnvelopeReadFields: &EquipmentEnvelopeReadFields
+  kind: read
+  from: mstr_equipment_envelope
+  defaultWhere:
+    - column: remove
+      operator: "="
+      value: false
+  columns:
+    - mstr_equipment_envelope_id
+    - length_id
+    - name: length
+      as: length
+      arrayType: toFirstOne
+      using: length_id
+      <<: *EnvelopeMeasurementReadFields
+    - wide_id
+    - name: wide
+      as: wide
+      arrayType: toFirstOne
+      using: wide_id
+      <<: *EnvelopeMeasurementReadFields
+    - height_id
+    - name: height
+      as: height
+      arrayType: toFirstOne
+      using: height_id
+      <<: *EnvelopeMeasurementReadFields
+    - weight_id
+    - name: weight
+      as: weight
+      arrayType: toFirstOne
+      using: weight_id
+      <<: *EnvelopeMeasurementReadFields
+
 # 設備の読み込み
 EquipmentPage:  &EquipmentPage
   kind: read
@@ -93,6 +142,11 @@ EquipmentPage:  &EquipmentPage
       arrayType: toFirstOne
       using:  mstr_location_id
       <<: *LocationReadFields
+    - name: envelope
+      as: envelope
+      arrayType: toFirstOne
+      using: mstr_equipment_id
+      <<: *EquipmentEnvelopeReadFields
     - symbol
     - remarks
     # 子のレコード数(要件0056。DBのビュー 3本)

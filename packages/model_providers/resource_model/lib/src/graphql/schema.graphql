@@ -869,6 +869,13 @@ type MstrCapability {
   vCapabilityStaffCapabilityCountByMstrCapabilityId: VCapabilityStaffCapabilityCount
 }
 
+type MstrEnvelopeMeasurement {
+  mstrEnvelopeMeasurementId: UUID!
+  measurementValue: BigFloat
+  sharedUnitId: UUID!
+  sharedUnitBySharedUnitId: SharedUnit
+}
+
 type MstrEquipment {
   mstrEquipmentId: UUID!
   mstrItemId: UUID!
@@ -887,9 +894,26 @@ type MstrEquipment {
   mstrEquipmentKindByMstrEquipmentCategoryId: MstrEquipmentKind
   mstrLocationByMstrLocationId: MstrLocation
   historyInfoStaffByUpdateUserHistoryIdAndUpdateUserId: HistoryInfoStaff
+  mstrEquipmentEnvelopesByMstrEquipmentId(first: Int): MstrEquipmentEnvelopesConnection!
   vEquipmentEquipmentAvailableCountByMstrEquipmentId: VEquipmentEquipmentAvailableCount
   vEquipmentEquipmentProvisionCountByMstrEquipmentId: VEquipmentEquipmentProvisionCount
   vEquipmentInspectionOperationCountByMstrEquipmentId: VEquipmentInspectionOperationCount
+}
+
+type MstrEquipmentEnvelope {
+  mstrEquipmentEnvelopeId: UUID!
+  lengthId: UUID!
+  wideId: UUID!
+  heightId: UUID!
+  weightId: UUID
+  mstrEnvelopeMeasurementByLengthId: MstrEnvelopeMeasurement
+  mstrEnvelopeMeasurementByWideId: MstrEnvelopeMeasurement
+  mstrEnvelopeMeasurementByHeightId: MstrEnvelopeMeasurement
+  mstrEnvelopeMeasurementByWeightId: MstrEnvelopeMeasurement
+}
+
+type MstrEquipmentEnvelopesConnection {
+  nodes: [MstrEquipmentEnvelope]!
 }
 
 type MstrEquipmentKind {
@@ -2518,6 +2542,56 @@ input MstrCapabilityToManyMstrStaffCapabilityFilter {
   none: MstrStaffCapabilityFilter
 }
 
+input MstrEnvelopeMeasurementFilter {
+  mstrEnvelopeMeasurementId: UUIDFilter
+  measurementValue: BigFloatFilter
+  sharedUnitId: UUIDFilter
+  revision: IntFilter
+  symbol: StringFilter
+  remarks: StringFilter
+  updateAt: DatetimeFilter
+  updateUserId: UUIDFilter
+  updateUserHistoryId: UUIDFilter
+  remove: BooleanFilter
+  historyMstrEnvelopeMeasurementsByMstrEnvelopeMeasurementIdExist: Boolean
+  mstrEquipmentEnvelopesByLengthIdExist: Boolean
+  mstrEquipmentEnvelopesByWideIdExist: Boolean
+  mstrEquipmentEnvelopesByHeightIdExist: Boolean
+  mstrEquipmentEnvelopesByWeightIdExist: Boolean
+  sharedUnitBySharedUnitId: SharedUnitFilter
+  historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
+  and: [MstrEnvelopeMeasurementFilter!]
+  or: [MstrEnvelopeMeasurementFilter!]
+  not: MstrEnvelopeMeasurementFilter
+}
+
+input MstrEquipmentEnvelopeFilter {
+  mstrEquipmentEnvelopeId: UUIDFilter
+  mstrEquipmentId: UUIDFilter
+  lengthId: UUIDFilter
+  wideId: UUIDFilter
+  heightId: UUIDFilter
+  weightId: UUIDFilter
+  revision: IntFilter
+  symbol: StringFilter
+  remarks: StringFilter
+  updateAt: DatetimeFilter
+  updateUserId: UUIDFilter
+  updateUserHistoryId: UUIDFilter
+  remove: BooleanFilter
+  historyMstrEquipmentEnvelopesByMstrEquipmentEnvelopeIdExist: Boolean
+  mstrEquipmentByMstrEquipmentIdExists: Boolean
+  mstrEnvelopeMeasurementByLengthId: MstrEnvelopeMeasurementFilter
+  mstrEnvelopeMeasurementByWideId: MstrEnvelopeMeasurementFilter
+  mstrEnvelopeMeasurementByHeightId: MstrEnvelopeMeasurementFilter
+  mstrEnvelopeMeasurementByWeightId: MstrEnvelopeMeasurementFilter
+  mstrEnvelopeMeasurementByWeightIdExists: Boolean
+  historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
+  and: [MstrEquipmentEnvelopeFilter!]
+  or: [MstrEquipmentEnvelopeFilter!]
+  not: MstrEquipmentEnvelopeFilter
+}
+
 input MstrEquipmentFilter {
   mstrEquipmentId: UUIDFilter
   mstrItemId: UUIDFilter
@@ -2537,6 +2611,7 @@ input MstrEquipmentFilter {
   transMrpSuggestionsByMstrEquipmentIdExist: Boolean
   historyMstrEquipmentsByMstrEquipmentIdExist: Boolean
   mstrWorkCalendarsByMstrEquipmentIdExist: Boolean
+  mstrEquipmentEnvelopesByMstrEquipmentId: MstrEquipmentToManyMstrEquipmentEnvelopeFilter
   mstrEquipmentEnvelopesByMstrEquipmentIdExist: Boolean
   mstrInspectionOperationsByMstrEquipmentIdExist: Boolean
   mstrEquipmentProvisionsByMstrEquipmentIdExist: Boolean
@@ -2643,6 +2718,12 @@ input MstrEquipmentTagPatch {
   updateUserId: UUID
   updateUserHistoryId: UUID
   remove: Boolean
+}
+
+input MstrEquipmentToManyMstrEquipmentEnvelopeFilter {
+  every: MstrEquipmentEnvelopeFilter
+  some: MstrEquipmentEnvelopeFilter
+  none: MstrEquipmentEnvelopeFilter
 }
 
 input MstrInspectionFilter {

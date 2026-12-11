@@ -433,6 +433,105 @@
 			- phone / 電話 [定義:無 必要:無]
 			- symbol / リニアシンボル [定義:無 必要:有] (共通列)
 			- privatePhone / 緊急電話 [定義:無 必要:無]
+	- envelope [定義:有 必要:有]
+		- nodes [定義:無 必要:無]
+			- mstrEquipmentEnvelopeId / 占有範囲ID [定義:無 必要:無]
+			- lengthId / 奥行き [定義:無 必要:無]
+			- length [定義:無 必要:無]
+				- mstrEnvelopeMeasurementId / 大きさID [定義:無 必要:無]
+				- measurementValue / 値 [定義:有 必要:有]
+				- sharedUnitId / 単位ID [定義:無 必要:無]
+				- unit [定義:無 必要:無]
+					- sharedUnitId / 単位ID [定義:無 必要:無]
+					- labels [定義:無 必要:無]
+						- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+						- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+							- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+							- value [定義:無 必要:無]
+								- nodes [定義:無 必要:無]
+									- dictionaryValue / 値 [定義:有 必要:有]
+						- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+							- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+							- value [定義:無 必要:無]
+								- nodes [定義:無 必要:無]
+									- dictionaryValue / 値 [定義:有 必要:有]
+						- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
+							- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+							- value [定義:無 必要:無]
+								- nodes [定義:無 必要:無]
+									- dictionaryValue / 値 [定義:有 必要:有]
+			- wideId / 横 [定義:無 必要:無]
+			- wide [定義:無 必要:無]
+				- mstrEnvelopeMeasurementId / 大きさID [定義:無 必要:無]
+				- measurementValue / 値 [定義:有 必要:有]
+				- sharedUnitId / 単位ID [定義:無 必要:無]
+				- unit [定義:無 必要:無]
+					- sharedUnitId / 単位ID [定義:無 必要:無]
+					- labels [定義:無 必要:無]
+						- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+						- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+							- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+							- value [定義:無 必要:無]
+								- nodes [定義:無 必要:無]
+									- dictionaryValue / 値 [定義:有 必要:有]
+						- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+							- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+							- value [定義:無 必要:無]
+								- nodes [定義:無 必要:無]
+									- dictionaryValue / 値 [定義:有 必要:有]
+						- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
+							- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+							- value [定義:無 必要:無]
+								- nodes [定義:無 必要:無]
+									- dictionaryValue / 値 [定義:有 必要:有]
+			- heightId / 高さ [定義:無 必要:無]
+			- height [定義:無 必要:無]
+				- mstrEnvelopeMeasurementId / 大きさID [定義:無 必要:無]
+				- measurementValue / 値 [定義:有 必要:有]
+				- sharedUnitId / 単位ID [定義:無 必要:無]
+				- unit [定義:無 必要:無]
+					- sharedUnitId / 単位ID [定義:無 必要:無]
+					- labels [定義:無 必要:無]
+						- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+						- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+							- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+							- value [定義:無 必要:無]
+								- nodes [定義:無 必要:無]
+									- dictionaryValue / 値 [定義:有 必要:有]
+						- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+							- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+							- value [定義:無 必要:無]
+								- nodes [定義:無 必要:無]
+									- dictionaryValue / 値 [定義:有 必要:有]
+						- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
+							- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+							- value [定義:無 必要:無]
+								- nodes [定義:無 必要:無]
+									- dictionaryValue / 値 [定義:有 必要:有]
+			- weightId / 重さ [定義:無 必要:無]
+			- weight [定義:無 必要:無]
+				- mstrEnvelopeMeasurementId / 大きさID [定義:無 必要:無]
+				- measurementValue / 値 [定義:有 必要:有]
+				- sharedUnitId / 単位ID [定義:無 必要:無]
+				- unit [定義:無 必要:無]
+					- sharedUnitId / 単位ID [定義:無 必要:無]
+					- labels [定義:無 必要:無]
+						- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+						- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+							- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+							- value [定義:無 必要:無]
+								- nodes [定義:無 必要:無]
+									- dictionaryValue / 値 [定義:有 必要:有]
+						- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+							- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+							- value [定義:無 必要:無]
+								- nodes [定義:無 必要:無]
+									- dictionaryValue / 値 [定義:有 必要:有]
+						- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
+							- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+							- value [定義:無 必要:無]
+								- nodes [定義:無 必要:無]
+									- dictionaryValue / 値 [定義:有 必要:有]
 	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
 	- remarks / 備考 [定義:無 必要:無] (共通列)
 	- equipment_available_count [定義:無 必要:無]
@@ -477,7 +576,7 @@
 - ダブリ: 
 
 ## 画面の項目
-- 表示: category, code, control_code, item, item_name, item_pronunciation, label_code, location, update_at, update_user_name, update_user_pronunciation
+- 表示: category, code, control_code, envelope, item, item_name, item_pronunciation, label_code, location, update_at, update_user_name, update_user_pronunciation
 - モデルに無い(モレ): 
 - 重複して結び付く(ダブリ): 
 
@@ -500,6 +599,22 @@
 - プロパティ/locations.department.update_user.symbol: 未実施
 - プロパティ/locations.symbol: 未実施
 - プロパティ/locations.update_user.symbol: 未実施
+- プロパティ/envelope.nodes.length.measurementValue: 未実施
+- プロパティ/envelope.nodes.length.unit.labels.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施
+- プロパティ/envelope.nodes.length.unit.labels.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue: 未実施
+- プロパティ/envelope.nodes.length.unit.labels.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue: 未実施
+- プロパティ/envelope.nodes.wide.measurementValue: 未実施
+- プロパティ/envelope.nodes.wide.unit.labels.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施
+- プロパティ/envelope.nodes.wide.unit.labels.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue: 未実施
+- プロパティ/envelope.nodes.wide.unit.labels.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue: 未実施
+- プロパティ/envelope.nodes.height.measurementValue: 未実施
+- プロパティ/envelope.nodes.height.unit.labels.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施
+- プロパティ/envelope.nodes.height.unit.labels.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue: 未実施
+- プロパティ/envelope.nodes.height.unit.labels.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue: 未実施
+- プロパティ/envelope.nodes.weight.measurementValue: 未実施
+- プロパティ/envelope.nodes.weight.unit.labels.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施
+- プロパティ/envelope.nodes.weight.unit.labels.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue: 未実施
+- プロパティ/envelope.nodes.weight.unit.labels.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue: 未実施
 - プロパティ/symbol: 未実施
 - プロパティ/updateAt: 未実施
 - プロパティ/update_user.name.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施

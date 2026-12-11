@@ -116,11 +116,11 @@ abstract class _ReadOnlyChildRepository implements IEntityRepository {
 }
 
 /// 点検予定(`inspectionschedule`)。
-/// 点検予定の対象設備(履歴 → 設備のマスタ)の、設備モデル(品目コード)・名称・部署・場所の表示値。
+/// 点検予定の対象設備(履歴 → 設備のマスタ)の、設備コード・名称・部署・場所の表示値。
 Map<String, String> _scheduleEquipment(Map<String, dynamic> json) {
   final master = at(json, ['equipment', 'master']);
   return {
-    'equipment_model': '${at(master, ['item', 'code']) ?? ''}',
+    'equipment_code': '${at(master, ['code']) ?? ''}',
     ...equipmentDisplayValues({
       'item': at(master, ['item']),
       'locations': at(master, ['locations']),

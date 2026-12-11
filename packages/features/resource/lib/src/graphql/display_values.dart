@@ -36,6 +36,27 @@ Object? at(Object? source, List<String> path) {
   return current;
 }
 
+/// 設備の占有範囲(奥行き × 横 × 高さ / 重さ。値の後ろに単位)を 1 つの文字列にする。量が無いものは飛ばす。
+String envelopeText(Object? envelope) {
+  final row = at(envelope, ['nodes']);
+  if (row is! List || row.isEmpty) return '';
+  String part(String key) {
+    final m = at(row.first, [key]);
+    final v = at(m, ['measurementValue']);
+    if (v == null || '$v'.isEmpty) return '';
+    final unit = appellationName(at(m, ['unit', 'labels']));
+    return unit.isEmpty ? '$v' : '$v $unit';
+  }
+
+  final size = [
+    part('length'),
+    part('wide'),
+    part('height'),
+  ].where((e) => e.isNotEmpty).join(' × ');
+  final weight = part('weight');
+  return [size, weight].where((e) => e.isNotEmpty).join(' / ');
+}
+
 /// 設備(マスタ。`item`・`locations` を持つ Map)の、品目名・部署・場所の表示値。
 Map<String, String> equipmentDisplayValues(Object? equipment, String prefix) {
   final itemLabels = at(equipment, ['item', 'labels']);

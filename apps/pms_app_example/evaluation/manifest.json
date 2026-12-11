@@ -436,6 +436,9 @@
         ],
         "mstrLocationId": [
           "location"
+        ],
+        "envelope": [
+          "envelope"
         ]
       }
     },
@@ -1125,9 +1128,6 @@
         "equipment.master.item.labels.sharedDictionaryBySharedDictionaryPronunciationId": [
           "equipment_pronunciation"
         ],
-        "equipment.master.item.code": [
-          "equipment_model"
-        ],
         "equipment.master.locations.department.labels.sharedDictionaryBySharedDictionaryNameId": [
           "equipment_department_name"
         ],
@@ -1142,6 +1142,9 @@
         ],
         "inspectionOperationId": [
           "operation"
+        ],
+        "equipment.master.code": [
+          "equipment_code"
         ]
       },
       "updater": true

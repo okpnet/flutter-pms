@@ -139,6 +139,7 @@ const List<EntityDefinition> resourceDefinitions = [
         required: false,
         readOnly: true,
       ),
+      FieldDefinition(key: 'envelope', required: false, readOnly: true),
       FieldDefinition(
         key: 'category',
         kind: FieldKind.reference,
@@ -258,7 +259,7 @@ const List<EntityDefinition> resourceDefinitions = [
         kind: FieldKind.reference,
         reference: 'inspectionoperation',
       ),
-      FieldDefinition(key: 'equipment_model', required: false, readOnly: true),
+      FieldDefinition(key: 'equipment_code', required: false, readOnly: true),
       FieldDefinition(key: 'equipment_name', required: false, readOnly: true),
       FieldDefinition(
         key: 'equipment_pronunciation',

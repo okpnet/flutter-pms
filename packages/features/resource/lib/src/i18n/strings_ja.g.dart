@@ -565,6 +565,9 @@ class ResourceStrings$entity$equipment$fields$ja {
 	/// ja: '品目名(読み)'
 	String get f_item_pronunciation => '品目名(読み)';
 
+	/// ja: '占有範囲'
+	String get f_envelope => '占有範囲';
+
 	/// ja: '設備分類'
 	String get f_category => '設備分類';
 
@@ -709,8 +712,8 @@ class ResourceStrings$entity$inspectionschedule$fields$ja {
 	/// ja: '点検整備運用'
 	String get f_operation => '点検整備運用';
 
-	/// ja: '設備モデル'
-	String get f_equipment_model => '設備モデル';
+	/// ja: '設備コード'
+	String get f_equipment_code => '設備コード';
 
 	/// ja: '設備名'
 	String get f_equipment_name => '設備名';
@@ -910,6 +913,7 @@ extension on ResourceStrings {
 			'entity.equipment.fields.f_item' => '品目(設備名)',
 			'entity.equipment.fields.f_item_name' => '品目名',
 			'entity.equipment.fields.f_item_pronunciation' => '品目名(読み)',
+			'entity.equipment.fields.f_envelope' => '占有範囲',
 			'entity.equipment.fields.f_category' => '設備分類',
 			'entity.equipment.fields.f_location' => '場所',
 			'entity.equipment.reverse.inspectionoperation' => '設備点検整備運用',
@@ -943,7 +947,7 @@ extension on ResourceStrings {
 			'entity.inspectionschedule.fields.f_code' => '管理コード',
 			'entity.inspectionschedule.fields.f_name' => '予定名称',
 			'entity.inspectionschedule.fields.f_operation' => '点検整備運用',
-			'entity.inspectionschedule.fields.f_equipment_model' => '設備モデル',
+			'entity.inspectionschedule.fields.f_equipment_code' => '設備コード',
 			'entity.inspectionschedule.fields.f_equipment_name' => '設備名',
 			'entity.inspectionschedule.fields.f_equipment_pronunciation' => '設備名(読み)',
 			'entity.inspectionschedule.fields.f_equipment_department_name' => '設備の部署名',

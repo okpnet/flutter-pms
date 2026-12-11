@@ -193,8 +193,8 @@ module.exports = function build(D, X) {
   });
   out.push({
     key: 'equipment', label: '設備', project: 'resource',
-    fields: [f('code', '設備コード'), f('control_code', '管理コード', 'text', { req: false }), f('label_code', '表示コード', 'text', { req: false }), f('item', '品目(設備名)', 'reference', { ref: 'item', picker: true }), ro('item_name', '品目名'), ro('item_pronunciation', '品目名(読み)'), f('category', '設備分類', 'reference', { ref: 'equipmentcategory' }), f('location', '場所', 'reference', { ref: 'location' })],
-    rows: D.equipments.map((e, i) => row(e.id, { code: e.code, control_code: '', label_code: '', item: `item${(i % 5) + 1}`, item_name: '', item_pronunciation: '', category: e.cat, location: e.loc })),
+    fields: [f('code', '設備コード'), f('control_code', '管理コード', 'text', { req: false }), f('label_code', '表示コード', 'text', { req: false }), f('item', '品目(設備名)', 'reference', { ref: 'item', picker: true }), ro('item_name', '品目名'), ro('item_pronunciation', '品目名(読み)'), ro('envelope', '占有範囲'), f('category', '設備分類', 'reference', { ref: 'equipmentcategory' }), f('location', '場所', 'reference', { ref: 'location' })],
+    rows: D.equipments.map((e, i) => row(e.id, { code: e.code, control_code: '', label_code: '', item: `item${(i % 5) + 1}`, item_name: '', item_pronunciation: '', envelope: '', category: e.cat, location: e.loc })),
   });
   out.push({
     key: 'inspectionkind', label: '点検整備区分', project: 'resource',
@@ -225,8 +225,8 @@ module.exports = function build(D, X) {
   });
   out.push({
     key: 'inspectionschedule', label: '点検予定', project: 'resource',
-    fields: [f('code', '管理コード'), f('name', '予定名称'), f('operation', '点検整備運用', 'reference', { ref: 'inspectionoperation' }), ro('equipment_model', '設備モデル'), ro('equipment_name', '設備名'), ro('equipment_pronunciation', '設備名(読み)'), ro('equipment_department_name', '設備の部署名'), ro('equipment_department_pronunciation', '設備の部署名(読み)'), ro('equipment_location_name', '設備の場所名'), ro('equipment_location_pronunciation', '設備の場所名(読み)')],
-    rows: D.inspSchs.map((s, i) => row(s.id, { code: seq('IS-', i), name: `${s.month} 点検`, operation: s.op, equipment_model: '', equipment_name: '', equipment_pronunciation: '', equipment_department_name: '', equipment_department_pronunciation: '', equipment_location_name: '', equipment_location_pronunciation: '' })),
+    fields: [f('code', '管理コード'), f('name', '予定名称'), f('operation', '点検整備運用', 'reference', { ref: 'inspectionoperation' }), ro('equipment_code', '設備コード'), ro('equipment_name', '設備名'), ro('equipment_pronunciation', '設備名(読み)'), ro('equipment_department_name', '設備の部署名'), ro('equipment_department_pronunciation', '設備の部署名(読み)'), ro('equipment_location_name', '設備の場所名'), ro('equipment_location_pronunciation', '設備の場所名(読み)')],
+    rows: D.inspSchs.map((s, i) => row(s.id, { code: seq('IS-', i), name: `${s.month} 点検`, operation: s.op, equipment_code: '', equipment_name: '', equipment_pronunciation: '', equipment_department_name: '', equipment_department_pronunciation: '', equipment_location_name: '', equipment_location_pronunciation: '' })),
   });
   out.push({
     key: 'scheduledetail', label: '予定明細', project: 'resource', owner: 'inspectionschedule',

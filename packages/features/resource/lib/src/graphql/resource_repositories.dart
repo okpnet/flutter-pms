@@ -251,6 +251,7 @@ class _EquipmentRepository extends _ReadOnlyRepository {
         'label_code': _ReadOnlyRepository.text(n.labelCode),
         'item': _ReadOnlyRepository.text(n.mstrItemId),
         'item_name': appellationName(n.toJson()['item']?['labels']),
+        'envelope': envelopeText(n.toJson()['envelope']),
         'item_pronunciation': appellationPronunciation(
           n.toJson()['item']?['labels'],
         ),
