@@ -636,7 +636,8 @@
         "detailTexts": [
           "detail"
         ]
-      }
+      },
+      "updater": true
     },
     {
       "id": "e_orderrisk",
@@ -2041,8 +2042,7 @@
           "query": "packages/model_providers/quality_model/lib/src/graphql/audit_plan_std_option_page/audit_plan_std_option_page_read.graphql",
           "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql"
         }
-      ],
-      "updater": true
+      ]
     },
     {
       "id": "complaint_register",
@@ -2093,8 +2093,7 @@
           "query": "packages/model_providers/quality_model/lib/src/graphql/complaint_file_page/complaint_file_page_read.graphql",
           "schema": "packages/model_providers/quality_model/lib/src/graphql/schema.graphql"
         }
-      ],
-      "updater": true
+      ]
     },
     {
       "id": "audit_run",

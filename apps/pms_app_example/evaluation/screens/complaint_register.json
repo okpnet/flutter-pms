@@ -3683,14 +3683,8 @@
   },
   "classes": [],
   "screenFields": {
-    "displayed": [
-      "update_user_name",
-      "update_user_pronunciation"
-    ],
-    "unbound": [
-      "update_user_name",
-      "update_user_pronunciation"
-    ],
+    "displayed": [],
+    "unbound": [],
     "boundTwice": []
   },
   "tests": [
