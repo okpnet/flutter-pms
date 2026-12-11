@@ -223,7 +223,7 @@
 					- phone / 電話 [定義:無 必要:無]
 					- symbol / リニアシンボル [定義:無 必要:有] (共通列)
 					- privatePhone / 緊急電話 [定義:無 必要:無]
-			- code / 設備コード [定義:有 必要:無]
+			- code / 設備コード [定義:有 必要:有]
 			- controlCode / 管理コード [定義:無 必要:無]
 			- labelCode / 表示コード [定義:無 必要:無]
 			- mstrLocationId / 場所ID [定義:無 必要:無]
