@@ -126,8 +126,8 @@
             "type": "InfoDepartment",
             "logical": "",
             "common": false,
-            "onScreen": false,
-            "needed": false,
+            "onScreen": true,
+            "needed": true,
             "children": [
               {
                 "property": "infoDepartmentId",
@@ -222,8 +222,8 @@
                 "type": "InfoOffice",
                 "logical": "",
                 "common": false,
-                "onScreen": false,
-                "needed": false,
+                "onScreen": true,
+                "needed": true,
                 "children": [
                   {
                     "property": "infoOfficeId",
@@ -267,8 +267,8 @@
                     "type": "SharedAppellation",
                     "logical": "",
                     "common": false,
-                    "onScreen": false,
-                    "needed": false,
+                    "onScreen": true,
+                    "needed": true,
                     "children": [
                       {
                         "property": "sharedAppellationsId",
@@ -285,8 +285,8 @@
                         "type": "SharedDictionary",
                         "logical": "",
                         "common": false,
-                        "onScreen": false,
-                        "needed": false,
+                        "onScreen": true,
+                        "needed": true,
                         "children": [
                           {
                             "property": "sharedDictionaryId",
@@ -304,7 +304,7 @@
                             "logical": "",
                             "common": false,
                             "onScreen": false,
-                            "needed": false,
+                            "needed": true,
                             "children": [
                               {
                                 "property": "nodes",
@@ -321,8 +321,8 @@
                                     "type": "String",
                                     "logical": "値",
                                     "common": false,
-                                    "onScreen": false,
-                                    "needed": false
+                                    "onScreen": true,
+                                    "needed": true
                                   }
                                 ]
                               }
@@ -1318,8 +1318,8 @@
                 "type": "SharedAppellation",
                 "logical": "",
                 "common": false,
-                "onScreen": false,
-                "needed": false,
+                "onScreen": true,
+                "needed": true,
                 "children": [
                   {
                     "property": "sharedAppellationsId",
@@ -1336,8 +1336,8 @@
                     "type": "SharedDictionary",
                     "logical": "",
                     "common": false,
-                    "onScreen": false,
-                    "needed": false,
+                    "onScreen": true,
+                    "needed": true,
                     "children": [
                       {
                         "property": "sharedDictionaryId",
@@ -1355,7 +1355,7 @@
                         "logical": "",
                         "common": false,
                         "onScreen": false,
-                        "needed": false,
+                        "needed": true,
                         "children": [
                           {
                             "property": "nodes",
@@ -1372,8 +1372,8 @@
                                 "type": "String",
                                 "logical": "値",
                                 "common": false,
-                                "onScreen": false,
-                                "needed": false
+                                "onScreen": true,
+                                "needed": true
                               }
                             ]
                           }
@@ -1387,8 +1387,8 @@
                     "type": "SharedDictionary",
                     "logical": "",
                     "common": false,
-                    "onScreen": false,
-                    "needed": false,
+                    "onScreen": true,
+                    "needed": true,
                     "children": [
                       {
                         "property": "sharedDictionaryId",
@@ -1423,8 +1423,8 @@
                                 "type": "String",
                                 "logical": "値",
                                 "common": false,
-                                "onScreen": false,
-                                "needed": false
+                                "onScreen": true,
+                                "needed": true
                               }
                             ]
                           }
@@ -4090,7 +4090,7 @@
             "type": "Boolean",
             "logical": "使用",
             "common": false,
-            "onScreen": false,
+            "onScreen": true,
             "needed": false
           },
           {
@@ -4415,7 +4415,10 @@
     "displayed": [
       "code",
       "control_code",
+      "department_name",
+      "department_pronunciation",
       "name",
+      "office_name",
       "pronunciation",
       "remarks",
       "update_at",
@@ -4423,9 +4426,7 @@
       "update_user_pronunciation",
       "use"
     ],
-    "unbound": [
-      "use"
-    ],
+    "unbound": [],
     "boundTwice": []
   },
   "tests": [
@@ -4434,11 +4435,23 @@
       "history": []
     },
     {
+      "name": "プロパティ/department.office.labels.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
       "name": "プロパティ/department.office.symbol",
       "history": []
     },
     {
       "name": "プロパティ/department.office.update_user.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/department.labels.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/department.labels.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue",
       "history": []
     },
     {
@@ -4478,6 +4491,10 @@
       "history": []
     },
     {
+      "name": "プロパティ/available",
+      "history": []
+    },
+    {
       "name": "プロパティ/symbol",
       "history": []
     },
@@ -4503,7 +4520,17 @@
     },
     {
       "name": "モデル/共通列(モレ・ダブリ)",
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-11T12:17:41.577413",
+          "grade": "NC",
+          "nc": [
+            "不足"
+          ],
+          "comment": "部署名、事業所名の列が不足",
+          "location": "/e/location"
+        }
+      ]
     },
     {
       "name": "モデル/画面の項目との一致(モレ・ダブリ)",

@@ -377,6 +377,18 @@
         ],
         "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
           "pronunciation"
+        ],
+        "department.labels.sharedDictionaryBySharedDictionaryNameId": [
+          "department_name"
+        ],
+        "department.labels.sharedDictionaryBySharedDictionaryPronunciationId": [
+          "department_pronunciation"
+        ],
+        "department.office.labels.sharedDictionaryBySharedDictionaryNameId": [
+          "office_name"
+        ],
+        "available": [
+          "use"
         ]
       },
       "updater": true
@@ -408,7 +420,24 @@
       "entity": "equipment",
       "query": "packages/model_providers/resource_model/lib/src/graphql/equipment_page/equipment_page_read.graphql",
       "schema": "packages/model_providers/resource_model/lib/src/graphql/schema.graphql",
-      "updater": true
+      "updater": true,
+      "bind": {
+        "item.labels.sharedDictionaryBySharedDictionaryNameId": [
+          "item_name"
+        ],
+        "item.labels.sharedDictionaryBySharedDictionaryPronunciationId": [
+          "item_pronunciation"
+        ],
+        "mstrItemId": [
+          "item"
+        ],
+        "mstrEquipmentCategoryId": [
+          "category"
+        ],
+        "mstrLocationId": [
+          "location"
+        ]
+      }
     },
     {
       "id": "e_inspectionkind",
@@ -458,6 +487,21 @@
       "bind": {
         "labels.sharedDictionaryBySharedDictionaryNameId": [
           "name"
+        ],
+        "equipments.item.labels.sharedDictionaryBySharedDictionaryNameId": [
+          "equipment_name"
+        ],
+        "equipments.item.labels.sharedDictionaryBySharedDictionaryPronunciationId": [
+          "equipment_pronunciation"
+        ],
+        "equipments.locations.department.labels.sharedDictionaryBySharedDictionaryNameId": [
+          "equipment_department_name"
+        ],
+        "equipments.locations.department.labels.sharedDictionaryBySharedDictionaryPronunciationId": [
+          "equipment_department_pronunciation"
+        ],
+        "equipments": [
+          "equipment"
         ]
       }
     },
@@ -1074,6 +1118,30 @@
       "bind": {
         "labels": [
           "name"
+        ],
+        "equipment.master.item.labels.sharedDictionaryBySharedDictionaryNameId": [
+          "equipment_name"
+        ],
+        "equipment.master.item.labels.sharedDictionaryBySharedDictionaryPronunciationId": [
+          "equipment_pronunciation"
+        ],
+        "equipment.master.item.code": [
+          "equipment_model"
+        ],
+        "equipment.master.locations.department.labels.sharedDictionaryBySharedDictionaryNameId": [
+          "equipment_department_name"
+        ],
+        "equipment.master.locations.department.labels.sharedDictionaryBySharedDictionaryPronunciationId": [
+          "equipment_department_pronunciation"
+        ],
+        "equipment.master.locations.labels.sharedDictionaryBySharedDictionaryNameId": [
+          "equipment_location_name"
+        ],
+        "equipment.master.locations.labels.sharedDictionaryBySharedDictionaryPronunciationId": [
+          "equipment_location_pronunciation"
+        ],
+        "inspectionOperationId": [
+          "operation"
         ]
       },
       "updater": true

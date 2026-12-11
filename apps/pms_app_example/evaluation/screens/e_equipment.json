@@ -48,7 +48,7 @@
             "type": "UUID",
             "logical": "品目ID",
             "common": false,
-            "onScreen": false,
+            "onScreen": true,
             "needed": false
           },
           {
@@ -57,8 +57,8 @@
             "type": "MstrItem",
             "logical": "",
             "common": false,
-            "onScreen": false,
-            "needed": false,
+            "onScreen": true,
+            "needed": true,
             "children": [
               {
                 "property": "mstrItemId",
@@ -807,8 +807,8 @@
                 "type": "SharedAppellation",
                 "logical": "",
                 "common": false,
-                "onScreen": false,
-                "needed": false,
+                "onScreen": true,
+                "needed": true,
                 "children": [
                   {
                     "property": "sharedAppellationsId",
@@ -825,8 +825,8 @@
                     "type": "SharedDictionary",
                     "logical": "",
                     "common": false,
-                    "onScreen": false,
-                    "needed": false,
+                    "onScreen": true,
+                    "needed": true,
                     "children": [
                       {
                         "property": "sharedDictionaryId",
@@ -844,7 +844,7 @@
                         "logical": "",
                         "common": false,
                         "onScreen": false,
-                        "needed": false,
+                        "needed": true,
                         "children": [
                           {
                             "property": "nodes",
@@ -861,8 +861,8 @@
                                 "type": "String",
                                 "logical": "値",
                                 "common": false,
-                                "onScreen": false,
-                                "needed": false
+                                "onScreen": true,
+                                "needed": true
                               }
                             ]
                           }
@@ -876,8 +876,8 @@
                     "type": "SharedDictionary",
                     "logical": "",
                     "common": false,
-                    "onScreen": false,
-                    "needed": false,
+                    "onScreen": true,
+                    "needed": true,
                     "children": [
                       {
                         "property": "sharedDictionaryId",
@@ -895,7 +895,7 @@
                         "logical": "",
                         "common": false,
                         "onScreen": false,
-                        "needed": false,
+                        "needed": true,
                         "children": [
                           {
                             "property": "nodes",
@@ -912,8 +912,8 @@
                                 "type": "String",
                                 "logical": "値",
                                 "common": false,
-                                "onScreen": false,
-                                "needed": false
+                                "onScreen": true,
+                                "needed": true
                               }
                             ]
                           }
@@ -1545,7 +1545,7 @@
             "type": "UUID",
             "logical": "設備分類ID",
             "common": false,
-            "onScreen": false,
+            "onScreen": true,
             "needed": false
           },
           {
@@ -2093,7 +2093,7 @@
             "type": "UUID",
             "logical": "場所ID",
             "common": false,
-            "onScreen": false,
+            "onScreen": true,
             "needed": false
           },
           {
@@ -4663,20 +4663,22 @@
       "code",
       "control_code",
       "item",
+      "item_name",
+      "item_pronunciation",
       "label_code",
       "location",
       "update_at",
       "update_user_name",
       "update_user_pronunciation"
     ],
-    "unbound": [
-      "category",
-      "item",
-      "location"
-    ],
+    "unbound": [],
     "boundTwice": []
   },
   "tests": [
+    {
+      "name": "プロパティ/mstrItemId",
+      "history": []
+    },
     {
       "name": "プロパティ/item.manufacture.symbol",
       "history": []
@@ -4686,11 +4688,23 @@
       "history": []
     },
     {
+      "name": "プロパティ/item.labels.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/item.labels.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
       "name": "プロパティ/item.symbol",
       "history": []
     },
     {
       "name": "プロパティ/item.update_user.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/mstrEquipmentCategoryId",
       "history": []
     },
     {
@@ -4711,6 +4725,10 @@
     },
     {
       "name": "プロパティ/labelCode",
+      "history": []
+    },
+    {
+      "name": "プロパティ/mstrLocationId",
       "history": []
     },
     {
@@ -4759,7 +4777,19 @@
     },
     {
       "name": "機能/テーブル・行・セル",
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-11T12:44:34.826545",
+          "grade": "NC",
+          "nc": [
+            "相違",
+            "不足",
+            "改善"
+          ],
+          "comment": "相違:品目名、品目読みにチェックなし\n不足:占有範囲なし",
+          "location": "/e/equipment"
+        }
+      ]
     },
     {
       "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",

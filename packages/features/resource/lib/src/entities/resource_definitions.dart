@@ -78,6 +78,13 @@ const List<EntityDefinition> resourceDefinitions = [
       FieldDefinition(key: 'control_code', required: false),
       FieldDefinition(key: 'name'),
       FieldDefinition(key: 'pronunciation', required: false),
+      FieldDefinition(key: 'department_name', required: false, readOnly: true),
+      FieldDefinition(
+        key: 'department_pronunciation',
+        required: false,
+        readOnly: true,
+      ),
+      FieldDefinition(key: 'office_name', required: false, readOnly: true),
       FieldDefinition(
         key: 'use',
         kind: FieldKind.choice,
@@ -125,6 +132,12 @@ const List<EntityDefinition> resourceDefinitions = [
         kind: FieldKind.reference,
         reference: 'item',
         picker: true,
+      ),
+      FieldDefinition(key: 'item_name', required: false, readOnly: true),
+      FieldDefinition(
+        key: 'item_pronunciation',
+        required: false,
+        readOnly: true,
       ),
       FieldDefinition(
         key: 'category',
@@ -193,6 +206,22 @@ const List<EntityDefinition> resourceDefinitions = [
         kind: FieldKind.reference,
         reference: 'equipment',
       ),
+      FieldDefinition(key: 'equipment_name', required: false, readOnly: true),
+      FieldDefinition(
+        key: 'equipment_pronunciation',
+        required: false,
+        readOnly: true,
+      ),
+      FieldDefinition(
+        key: 'equipment_department_name',
+        required: false,
+        readOnly: true,
+      ),
+      FieldDefinition(
+        key: 'equipment_department_pronunciation',
+        required: false,
+        readOnly: true,
+      ),
       FieldDefinition(
         key: 'kind',
         kind: FieldKind.reference,
@@ -228,6 +257,33 @@ const List<EntityDefinition> resourceDefinitions = [
         key: 'operation',
         kind: FieldKind.reference,
         reference: 'inspectionoperation',
+      ),
+      FieldDefinition(key: 'equipment_model', required: false, readOnly: true),
+      FieldDefinition(key: 'equipment_name', required: false, readOnly: true),
+      FieldDefinition(
+        key: 'equipment_pronunciation',
+        required: false,
+        readOnly: true,
+      ),
+      FieldDefinition(
+        key: 'equipment_department_name',
+        required: false,
+        readOnly: true,
+      ),
+      FieldDefinition(
+        key: 'equipment_department_pronunciation',
+        required: false,
+        readOnly: true,
+      ),
+      FieldDefinition(
+        key: 'equipment_location_name',
+        required: false,
+        readOnly: true,
+      ),
+      FieldDefinition(
+        key: 'equipment_location_pronunciation',
+        required: false,
+        readOnly: true,
       ),
     ],
   ),

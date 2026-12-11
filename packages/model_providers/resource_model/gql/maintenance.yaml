@@ -319,6 +319,19 @@ InspectionEquipentPageEdit:
     - update_user_history_id
     - remove
 
+# 点検予定の対象設備の履歴(履歴の ID + ID で引き、設備のマスタ(品目・場所・部署)を master に持つ)
+InspectSchEquipmentHistoryFields: &InspectSchEquipmentHistoryFields
+  kind: read
+  from: history_mstr_equipment
+  columns:
+    - history_id
+    - mstr_equipment_id
+    - name: master
+      as: master
+      arrayType: toFirstOne
+      using: mstr_equipment_id
+      <<: *EquipmentPage
+
 ######  0055: 雛形から追加
 # trans_inspect_schの読み込み(tool/scaffold_view.dartが出力した雛形、要件0055)
 InspectSchPage: &InspectSchPage
@@ -341,6 +354,12 @@ InspectSchPage: &InspectSchPage
       <<: *FlexibleLabelReadFields
     - equipment_history_id
     - equipment_id
+    # 点検予定の対象設備(設備の品目・部署・場所の名称を台帳に出す。評価 e_inspectionschedule)
+    - name: equipment
+      as: equipment
+      arrayType: toFirstOne
+      using: [equipment_history_id, equipment_id]
+      <<: *InspectSchEquipmentHistoryFields
     - name: requirementTexts
       as: requirementTexts
       arrayType: toFirstOne

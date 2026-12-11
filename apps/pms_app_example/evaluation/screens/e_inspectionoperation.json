@@ -230,8 +230,8 @@
             "type": "MstrEquipment",
             "logical": "",
             "common": false,
-            "onScreen": false,
-            "needed": false,
+            "onScreen": true,
+            "needed": true,
             "children": [
               {
                 "property": "mstrEquipmentId",
@@ -258,7 +258,7 @@
                 "logical": "",
                 "common": false,
                 "onScreen": false,
-                "needed": false,
+                "needed": true,
                 "children": [
                   {
                     "property": "mstrItemId",
@@ -302,7 +302,7 @@
                         "type": "String",
                         "logical": "品目コード",
                         "common": false,
-                        "onScreen": false,
+                        "onScreen": true,
                         "needed": false
                       },
                       {
@@ -365,7 +365,7 @@
                                         "type": "String",
                                         "logical": "値",
                                         "common": false,
-                                        "onScreen": false,
+                                        "onScreen": true,
                                         "needed": false
                                       }
                                     ]
@@ -416,7 +416,7 @@
                                         "type": "String",
                                         "logical": "値",
                                         "common": false,
-                                        "onScreen": false,
+                                        "onScreen": true,
                                         "needed": false
                                       }
                                     ]
@@ -467,7 +467,7 @@
                                         "type": "String",
                                         "logical": "値",
                                         "common": false,
-                                        "onScreen": false,
+                                        "onScreen": true,
                                         "needed": false
                                       }
                                     ]
@@ -486,7 +486,7 @@
                     "type": "String",
                     "logical": "品目コード",
                     "common": false,
-                    "onScreen": false,
+                    "onScreen": true,
                     "needed": false
                   },
                   {
@@ -495,7 +495,7 @@
                     "type": "String",
                     "logical": "識別コード",
                     "common": false,
-                    "onScreen": false,
+                    "onScreen": true,
                     "needed": false
                   },
                   {
@@ -504,7 +504,7 @@
                     "type": "String",
                     "logical": "管理コード",
                     "common": false,
-                    "onScreen": false,
+                    "onScreen": true,
                     "needed": false
                   },
                   {
@@ -531,7 +531,7 @@
                         "type": "String",
                         "logical": "管理コード",
                         "common": false,
-                        "onScreen": false,
+                        "onScreen": true,
                         "needed": false
                       },
                       {
@@ -594,7 +594,7 @@
                                         "type": "String",
                                         "logical": "値",
                                         "common": false,
-                                        "onScreen": false,
+                                        "onScreen": true,
                                         "needed": false
                                       }
                                     ]
@@ -645,7 +645,7 @@
                                         "type": "String",
                                         "logical": "値",
                                         "common": false,
-                                        "onScreen": false,
+                                        "onScreen": true,
                                         "needed": false
                                       }
                                     ]
@@ -696,7 +696,7 @@
                                         "type": "String",
                                         "logical": "値",
                                         "common": false,
-                                        "onScreen": false,
+                                        "onScreen": true,
                                         "needed": false
                                       }
                                     ]
@@ -722,7 +722,7 @@
                         "type": "String",
                         "logical": "備考",
                         "common": true,
-                        "onScreen": false,
+                        "onScreen": true,
                         "needed": false
                       },
                       {
@@ -731,7 +731,7 @@
                         "type": "Datetime",
                         "logical": "更新日時",
                         "common": true,
-                        "onScreen": false,
+                        "onScreen": true,
                         "needed": false
                       },
                       {
@@ -740,7 +740,7 @@
                         "type": "Boolean",
                         "logical": "削除",
                         "common": true,
-                        "onScreen": false,
+                        "onScreen": true,
                         "needed": false
                       },
                       {
@@ -785,7 +785,7 @@
                             "type": "String",
                             "logical": "担当者コード",
                             "common": false,
-                            "onScreen": false,
+                            "onScreen": true,
                             "needed": false
                           },
                           {
@@ -848,7 +848,7 @@
                                             "type": "String",
                                             "logical": "値",
                                             "common": false,
-                                            "onScreen": false,
+                                            "onScreen": true,
                                             "needed": false
                                           }
                                         ]
@@ -899,7 +899,7 @@
                                             "type": "String",
                                             "logical": "値",
                                             "common": false,
-                                            "onScreen": false,
+                                            "onScreen": true,
                                             "needed": false
                                           }
                                         ]
@@ -950,7 +950,7 @@
                                             "type": "String",
                                             "logical": "値",
                                             "common": false,
-                                            "onScreen": false,
+                                            "onScreen": true,
                                             "needed": false
                                           }
                                         ]
@@ -967,7 +967,7 @@
                             "type": "String",
                             "logical": "性別",
                             "common": false,
-                            "onScreen": false,
+                            "onScreen": true,
                             "needed": false
                           },
                           {
@@ -976,7 +976,7 @@
                             "type": "String",
                             "logical": "電話",
                             "common": false,
-                            "onScreen": false,
+                            "onScreen": true,
                             "needed": false
                           },
                           {
@@ -994,7 +994,7 @@
                             "type": "String",
                             "logical": "緊急電話",
                             "common": false,
-                            "onScreen": false,
+                            "onScreen": true,
                             "needed": false
                           }
                         ]
@@ -1008,7 +1008,7 @@
                     "logical": "",
                     "common": false,
                     "onScreen": false,
-                    "needed": false,
+                    "needed": true,
                     "children": [
                       {
                         "property": "sharedAppellationsId",
@@ -1025,8 +1025,8 @@
                         "type": "SharedDictionary",
                         "logical": "",
                         "common": false,
-                        "onScreen": false,
-                        "needed": false,
+                        "onScreen": true,
+                        "needed": true,
                         "children": [
                           {
                             "property": "sharedDictionaryId",
@@ -1061,8 +1061,8 @@
                                     "type": "String",
                                     "logical": "値",
                                     "common": false,
-                                    "onScreen": false,
-                                    "needed": false
+                                    "onScreen": true,
+                                    "needed": true
                                   }
                                 ]
                               }
@@ -1076,8 +1076,8 @@
                         "type": "SharedDictionary",
                         "logical": "",
                         "common": false,
-                        "onScreen": false,
-                        "needed": false,
+                        "onScreen": true,
+                        "needed": true,
                         "children": [
                           {
                             "property": "sharedDictionaryId",
@@ -1112,8 +1112,8 @@
                                     "type": "String",
                                     "logical": "値",
                                     "common": false,
-                                    "onScreen": false,
-                                    "needed": false
+                                    "onScreen": true,
+                                    "needed": true
                                   }
                                 ]
                               }
@@ -1163,7 +1163,7 @@
                                     "type": "String",
                                     "logical": "値",
                                     "common": false,
-                                    "onScreen": false,
+                                    "onScreen": true,
                                     "needed": false
                                   }
                                 ]
@@ -1180,7 +1180,7 @@
                     "type": "String",
                     "logical": "表示コード",
                     "common": false,
-                    "onScreen": false,
+                    "onScreen": true,
                     "needed": false
                   },
                   {
@@ -1189,7 +1189,7 @@
                     "type": "Boolean",
                     "logical": "購入品",
                     "common": false,
-                    "onScreen": false,
+                    "onScreen": true,
                     "needed": false
                   },
                   {
@@ -1234,7 +1234,7 @@
                                 "type": "Int",
                                 "logical": "文字数",
                                 "common": false,
-                                "onScreen": false,
+                                "onScreen": true,
                                 "needed": false
                               },
                               {
@@ -1243,7 +1243,7 @@
                                 "type": "String",
                                 "logical": "導入文",
                                 "common": false,
-                                "onScreen": false,
+                                "onScreen": true,
                                 "needed": false
                               }
                             ]
@@ -1330,7 +1330,7 @@
                                         "type": "String",
                                         "logical": "値",
                                         "common": false,
-                                        "onScreen": false,
+                                        "onScreen": true,
                                         "needed": false
                                       }
                                     ]
@@ -1381,7 +1381,7 @@
                                         "type": "String",
                                         "logical": "値",
                                         "common": false,
-                                        "onScreen": false,
+                                        "onScreen": true,
                                         "needed": false
                                       }
                                     ]
@@ -1432,7 +1432,7 @@
                                         "type": "String",
                                         "logical": "値",
                                         "common": false,
-                                        "onScreen": false,
+                                        "onScreen": true,
                                         "needed": false
                                       }
                                     ]
@@ -1460,7 +1460,7 @@
                     "type": "String",
                     "logical": "備考",
                     "common": true,
-                    "onScreen": false,
+                    "onScreen": true,
                     "needed": false
                   },
                   {
@@ -1469,7 +1469,7 @@
                     "type": "Datetime",
                     "logical": "更新日時",
                     "common": true,
-                    "onScreen": false,
+                    "onScreen": true,
                     "needed": false
                   },
                   {
@@ -1478,7 +1478,7 @@
                     "type": "Boolean",
                     "logical": "削除",
                     "common": true,
-                    "onScreen": false,
+                    "onScreen": true,
                     "needed": false
                   },
                   {
@@ -1523,7 +1523,7 @@
                         "type": "String",
                         "logical": "担当者コード",
                         "common": false,
-                        "onScreen": false,
+                        "onScreen": true,
                         "needed": false
                       },
                       {
@@ -1586,7 +1586,7 @@
                                         "type": "String",
                                         "logical": "値",
                                         "common": false,
-                                        "onScreen": false,
+                                        "onScreen": true,
                                         "needed": false
                                       }
                                     ]
@@ -1637,7 +1637,7 @@
                                         "type": "String",
                                         "logical": "値",
                                         "common": false,
-                                        "onScreen": false,
+                                        "onScreen": true,
                                         "needed": false
                                       }
                                     ]
@@ -1688,7 +1688,7 @@
                                         "type": "String",
                                         "logical": "値",
                                         "common": false,
-                                        "onScreen": false,
+                                        "onScreen": true,
                                         "needed": false
                                       }
                                     ]
@@ -1705,7 +1705,7 @@
                         "type": "String",
                         "logical": "性別",
                         "common": false,
-                        "onScreen": false,
+                        "onScreen": true,
                         "needed": false
                       },
                       {
@@ -1714,7 +1714,7 @@
                         "type": "String",
                         "logical": "電話",
                         "common": false,
-                        "onScreen": false,
+                        "onScreen": true,
                         "needed": false
                       },
                       {
@@ -1732,7 +1732,7 @@
                         "type": "String",
                         "logical": "緊急電話",
                         "common": false,
-                        "onScreen": false,
+                        "onScreen": true,
                         "needed": false
                       }
                     ]
@@ -1772,7 +1772,7 @@
                     "type": "String",
                     "logical": "分類コード",
                     "common": false,
-                    "onScreen": false,
+                    "onScreen": true,
                     "needed": false
                   },
                   {
@@ -1835,7 +1835,7 @@
                                     "type": "String",
                                     "logical": "値",
                                     "common": false,
-                                    "onScreen": false,
+                                    "onScreen": true,
                                     "needed": false
                                   }
                                 ]
@@ -1886,7 +1886,7 @@
                                     "type": "String",
                                     "logical": "値",
                                     "common": false,
-                                    "onScreen": false,
+                                    "onScreen": true,
                                     "needed": false
                                   }
                                 ]
@@ -1937,7 +1937,7 @@
                                     "type": "String",
                                     "logical": "値",
                                     "common": false,
-                                    "onScreen": false,
+                                    "onScreen": true,
                                     "needed": false
                                   }
                                 ]
@@ -1954,7 +1954,7 @@
                     "type": "Datetime",
                     "logical": "適用開始",
                     "common": false,
-                    "onScreen": false,
+                    "onScreen": true,
                     "needed": false
                   },
                   {
@@ -1963,7 +1963,7 @@
                     "type": "Datetime",
                     "logical": "適用終了",
                     "common": false,
-                    "onScreen": false,
+                    "onScreen": true,
                     "needed": false
                   },
                   {
@@ -1981,7 +1981,7 @@
                     "type": "String",
                     "logical": "備考",
                     "common": true,
-                    "onScreen": false,
+                    "onScreen": true,
                     "needed": false
                   },
                   {
@@ -1990,7 +1990,7 @@
                     "type": "Datetime",
                     "logical": "更新日時",
                     "common": true,
-                    "onScreen": false,
+                    "onScreen": true,
                     "needed": false
                   },
                   {
@@ -1999,7 +1999,7 @@
                     "type": "Boolean",
                     "logical": "削除",
                     "common": true,
-                    "onScreen": false,
+                    "onScreen": true,
                     "needed": false
                   },
                   {
@@ -2044,7 +2044,7 @@
                         "type": "String",
                         "logical": "担当者コード",
                         "common": false,
-                        "onScreen": false,
+                        "onScreen": true,
                         "needed": false
                       },
                       {
@@ -2107,7 +2107,7 @@
                                         "type": "String",
                                         "logical": "値",
                                         "common": false,
-                                        "onScreen": false,
+                                        "onScreen": true,
                                         "needed": false
                                       }
                                     ]
@@ -2158,7 +2158,7 @@
                                         "type": "String",
                                         "logical": "値",
                                         "common": false,
-                                        "onScreen": false,
+                                        "onScreen": true,
                                         "needed": false
                                       }
                                     ]
@@ -2209,7 +2209,7 @@
                                         "type": "String",
                                         "logical": "値",
                                         "common": false,
-                                        "onScreen": false,
+                                        "onScreen": true,
                                         "needed": false
                                       }
                                     ]
@@ -2226,7 +2226,7 @@
                         "type": "String",
                         "logical": "性別",
                         "common": false,
-                        "onScreen": false,
+                        "onScreen": true,
                         "needed": false
                       },
                       {
@@ -2235,7 +2235,7 @@
                         "type": "String",
                         "logical": "電話",
                         "common": false,
-                        "onScreen": false,
+                        "onScreen": true,
                         "needed": false
                       },
                       {
@@ -2253,7 +2253,7 @@
                         "type": "String",
                         "logical": "緊急電話",
                         "common": false,
-                        "onScreen": false,
+                        "onScreen": true,
                         "needed": false
                       }
                     ]
@@ -2266,8 +2266,8 @@
                 "type": "String",
                 "logical": "設備コード",
                 "common": false,
-                "onScreen": false,
-                "needed": false
+                "onScreen": true,
+                "needed": true
               },
               {
                 "property": "controlCode",
@@ -2275,7 +2275,7 @@
                 "type": "String",
                 "logical": "管理コード",
                 "common": false,
-                "onScreen": false,
+                "onScreen": true,
                 "needed": false
               },
               {
@@ -2284,7 +2284,7 @@
                 "type": "String",
                 "logical": "表示コード",
                 "common": false,
-                "onScreen": false,
+                "onScreen": true,
                 "needed": false
               },
               {
@@ -2303,7 +2303,7 @@
                 "logical": "",
                 "common": false,
                 "onScreen": false,
-                "needed": false,
+                "needed": true,
                 "children": [
                   {
                     "property": "mstrLocationId",
@@ -2320,8 +2320,8 @@
                     "type": "String",
                     "logical": "場所コード",
                     "common": false,
-                    "onScreen": false,
-                    "needed": false
+                    "onScreen": true,
+                    "needed": true
                   },
                   {
                     "property": "infoDepartmentId",
@@ -2339,7 +2339,7 @@
                     "logical": "",
                     "common": false,
                     "onScreen": false,
-                    "needed": false,
+                    "needed": true,
                     "children": [
                       {
                         "property": "infoDepartmentId",
@@ -2365,8 +2365,8 @@
                         "type": "String",
                         "logical": "組織コード",
                         "common": false,
-                        "onScreen": false,
-                        "needed": false
+                        "onScreen": true,
+                        "needed": true
                       },
                       {
                         "property": "labels",
@@ -2375,7 +2375,7 @@
                         "logical": "",
                         "common": false,
                         "onScreen": false,
-                        "needed": false,
+                        "needed": true,
                         "children": [
                           {
                             "property": "sharedAppellationsId",
@@ -2392,8 +2392,8 @@
                             "type": "SharedDictionary",
                             "logical": "",
                             "common": false,
-                            "onScreen": false,
-                            "needed": false,
+                            "onScreen": true,
+                            "needed": true,
                             "children": [
                               {
                                 "property": "sharedDictionaryId",
@@ -2411,7 +2411,7 @@
                                 "logical": "",
                                 "common": false,
                                 "onScreen": false,
-                                "needed": false,
+                                "needed": true,
                                 "children": [
                                   {
                                     "property": "nodes",
@@ -2428,8 +2428,8 @@
                                         "type": "String",
                                         "logical": "値",
                                         "common": false,
-                                        "onScreen": false,
-                                        "needed": false
+                                        "onScreen": true,
+                                        "needed": true
                                       }
                                     ]
                                   }
@@ -2443,8 +2443,8 @@
                             "type": "SharedDictionary",
                             "logical": "",
                             "common": false,
-                            "onScreen": false,
-                            "needed": false,
+                            "onScreen": true,
+                            "needed": true,
                             "children": [
                               {
                                 "property": "sharedDictionaryId",
@@ -2462,7 +2462,7 @@
                                 "logical": "",
                                 "common": false,
                                 "onScreen": false,
-                                "needed": false,
+                                "needed": true,
                                 "children": [
                                   {
                                     "property": "nodes",
@@ -2479,8 +2479,8 @@
                                         "type": "String",
                                         "logical": "値",
                                         "common": false,
-                                        "onScreen": false,
-                                        "needed": false
+                                        "onScreen": true,
+                                        "needed": true
                                       }
                                     ]
                                   }
@@ -2530,7 +2530,7 @@
                                         "type": "String",
                                         "logical": "値",
                                         "common": false,
-                                        "onScreen": false,
+                                        "onScreen": true,
                                         "needed": false
                                       }
                                     ]
@@ -2565,7 +2565,7 @@
                             "type": "String",
                             "logical": "国",
                             "common": false,
-                            "onScreen": false,
+                            "onScreen": true,
                             "needed": false
                           },
                           {
@@ -2574,7 +2574,7 @@
                             "type": "String",
                             "logical": "郵便番号",
                             "common": false,
-                            "onScreen": false,
+                            "onScreen": true,
                             "needed": false
                           },
                           {
@@ -2637,7 +2637,7 @@
                                             "type": "String",
                                             "logical": "値",
                                             "common": false,
-                                            "onScreen": false,
+                                            "onScreen": true,
                                             "needed": false
                                           }
                                         ]
@@ -2688,7 +2688,7 @@
                                             "type": "String",
                                             "logical": "値",
                                             "common": false,
-                                            "onScreen": false,
+                                            "onScreen": true,
                                             "needed": false
                                           }
                                         ]
@@ -2739,7 +2739,7 @@
                                             "type": "String",
                                             "logical": "値",
                                             "common": false,
-                                            "onScreen": false,
+                                            "onScreen": true,
                                             "needed": false
                                           }
                                         ]
@@ -2810,7 +2810,7 @@
                                             "type": "String",
                                             "logical": "値",
                                             "common": false,
-                                            "onScreen": false,
+                                            "onScreen": true,
                                             "needed": false
                                           }
                                         ]
@@ -2861,7 +2861,7 @@
                                             "type": "String",
                                             "logical": "値",
                                             "common": false,
-                                            "onScreen": false,
+                                            "onScreen": true,
                                             "needed": false
                                           }
                                         ]
@@ -2912,7 +2912,7 @@
                                             "type": "String",
                                             "logical": "値",
                                             "common": false,
-                                            "onScreen": false,
+                                            "onScreen": true,
                                             "needed": false
                                           }
                                         ]
@@ -2983,7 +2983,7 @@
                                             "type": "String",
                                             "logical": "値",
                                             "common": false,
-                                            "onScreen": false,
+                                            "onScreen": true,
                                             "needed": false
                                           }
                                         ]
@@ -3034,7 +3034,7 @@
                                             "type": "String",
                                             "logical": "値",
                                             "common": false,
-                                            "onScreen": false,
+                                            "onScreen": true,
                                             "needed": false
                                           }
                                         ]
@@ -3085,7 +3085,7 @@
                                             "type": "String",
                                             "logical": "値",
                                             "common": false,
-                                            "onScreen": false,
+                                            "onScreen": true,
                                             "needed": false
                                           }
                                         ]
@@ -3102,7 +3102,7 @@
                             "type": "String",
                             "logical": "電話番号",
                             "common": false,
-                            "onScreen": false,
+                            "onScreen": true,
                             "needed": false
                           },
                           {
@@ -3111,7 +3111,7 @@
                             "type": "String",
                             "logical": "",
                             "common": false,
-                            "onScreen": false,
+                            "onScreen": true,
                             "needed": false
                           }
                         ]
@@ -3131,7 +3131,7 @@
                         "type": "String",
                         "logical": "備考",
                         "common": true,
-                        "onScreen": false,
+                        "onScreen": true,
                         "needed": false
                       },
                       {
@@ -3140,7 +3140,7 @@
                         "type": "Datetime",
                         "logical": "更新日時",
                         "common": true,
-                        "onScreen": false,
+                        "onScreen": true,
                         "needed": false
                       },
                       {
@@ -3149,7 +3149,7 @@
                         "type": "Boolean",
                         "logical": "削除",
                         "common": true,
-                        "onScreen": false,
+                        "onScreen": true,
                         "needed": false
                       },
                       {
@@ -3194,7 +3194,7 @@
                             "type": "String",
                             "logical": "担当者コード",
                             "common": false,
-                            "onScreen": false,
+                            "onScreen": true,
                             "needed": false
                           },
                           {
@@ -3257,7 +3257,7 @@
                                             "type": "String",
                                             "logical": "値",
                                             "common": false,
-                                            "onScreen": false,
+                                            "onScreen": true,
                                             "needed": false
                                           }
                                         ]
@@ -3308,7 +3308,7 @@
                                             "type": "String",
                                             "logical": "値",
                                             "common": false,
-                                            "onScreen": false,
+                                            "onScreen": true,
                                             "needed": false
                                           }
                                         ]
@@ -3359,7 +3359,7 @@
                                             "type": "String",
                                             "logical": "値",
                                             "common": false,
-                                            "onScreen": false,
+                                            "onScreen": true,
                                             "needed": false
                                           }
                                         ]
@@ -3376,7 +3376,7 @@
                             "type": "String",
                             "logical": "性別",
                             "common": false,
-                            "onScreen": false,
+                            "onScreen": true,
                             "needed": false
                           },
                           {
@@ -3385,7 +3385,7 @@
                             "type": "String",
                             "logical": "電話",
                             "common": false,
-                            "onScreen": false,
+                            "onScreen": true,
                             "needed": false
                           },
                           {
@@ -3403,7 +3403,7 @@
                             "type": "String",
                             "logical": "緊急電話",
                             "common": false,
-                            "onScreen": false,
+                            "onScreen": true,
                             "needed": false
                           }
                         ]
@@ -3416,7 +3416,7 @@
                     "type": "String",
                     "logical": "管理コード",
                     "common": false,
-                    "onScreen": false,
+                    "onScreen": true,
                     "needed": false
                   },
                   {
@@ -3462,7 +3462,7 @@
                             "logical": "",
                             "common": false,
                             "onScreen": false,
-                            "needed": false,
+                            "needed": true,
                             "children": [
                               {
                                 "property": "nodes",
@@ -3479,7 +3479,7 @@
                                     "type": "String",
                                     "logical": "値",
                                     "common": false,
-                                    "onScreen": false,
+                                    "onScreen": true,
                                     "needed": false
                                   }
                                 ]
@@ -3513,7 +3513,7 @@
                             "logical": "",
                             "common": false,
                             "onScreen": false,
-                            "needed": false,
+                            "needed": true,
                             "children": [
                               {
                                 "property": "nodes",
@@ -3530,7 +3530,7 @@
                                     "type": "String",
                                     "logical": "値",
                                     "common": false,
-                                    "onScreen": false,
+                                    "onScreen": true,
                                     "needed": false
                                   }
                                 ]
@@ -3581,7 +3581,7 @@
                                     "type": "String",
                                     "logical": "値",
                                     "common": false,
-                                    "onScreen": false,
+                                    "onScreen": true,
                                     "needed": false
                                   }
                                 ]
@@ -3625,7 +3625,7 @@
                         "type": "String",
                         "logical": "国",
                         "common": false,
-                        "onScreen": false,
+                        "onScreen": true,
                         "needed": false
                       },
                       {
@@ -3634,7 +3634,7 @@
                         "type": "String",
                         "logical": "郵便番号",
                         "common": false,
-                        "onScreen": false,
+                        "onScreen": true,
                         "needed": false
                       },
                       {
@@ -3697,7 +3697,7 @@
                                         "type": "String",
                                         "logical": "値",
                                         "common": false,
-                                        "onScreen": false,
+                                        "onScreen": true,
                                         "needed": false
                                       }
                                     ]
@@ -3748,7 +3748,7 @@
                                         "type": "String",
                                         "logical": "値",
                                         "common": false,
-                                        "onScreen": false,
+                                        "onScreen": true,
                                         "needed": false
                                       }
                                     ]
@@ -3799,7 +3799,7 @@
                                         "type": "String",
                                         "logical": "値",
                                         "common": false,
-                                        "onScreen": false,
+                                        "onScreen": true,
                                         "needed": false
                                       }
                                     ]
@@ -3870,7 +3870,7 @@
                                         "type": "String",
                                         "logical": "値",
                                         "common": false,
-                                        "onScreen": false,
+                                        "onScreen": true,
                                         "needed": false
                                       }
                                     ]
@@ -3921,7 +3921,7 @@
                                         "type": "String",
                                         "logical": "値",
                                         "common": false,
-                                        "onScreen": false,
+                                        "onScreen": true,
                                         "needed": false
                                       }
                                     ]
@@ -3972,7 +3972,7 @@
                                         "type": "String",
                                         "logical": "値",
                                         "common": false,
-                                        "onScreen": false,
+                                        "onScreen": true,
                                         "needed": false
                                       }
                                     ]
@@ -4043,7 +4043,7 @@
                                         "type": "String",
                                         "logical": "値",
                                         "common": false,
-                                        "onScreen": false,
+                                        "onScreen": true,
                                         "needed": false
                                       }
                                     ]
@@ -4094,7 +4094,7 @@
                                         "type": "String",
                                         "logical": "値",
                                         "common": false,
-                                        "onScreen": false,
+                                        "onScreen": true,
                                         "needed": false
                                       }
                                     ]
@@ -4145,7 +4145,7 @@
                                         "type": "String",
                                         "logical": "値",
                                         "common": false,
-                                        "onScreen": false,
+                                        "onScreen": true,
                                         "needed": false
                                       }
                                     ]
@@ -4162,7 +4162,7 @@
                         "type": "String",
                         "logical": "電話番号",
                         "common": false,
-                        "onScreen": false,
+                        "onScreen": true,
                         "needed": false
                       },
                       {
@@ -4171,7 +4171,7 @@
                         "type": "String",
                         "logical": "",
                         "common": false,
-                        "onScreen": false,
+                        "onScreen": true,
                         "needed": false
                       }
                     ]
@@ -4182,7 +4182,7 @@
                     "type": "Boolean",
                     "logical": "使用",
                     "common": false,
-                    "onScreen": false,
+                    "onScreen": true,
                     "needed": false
                   },
                   {
@@ -4200,7 +4200,7 @@
                     "type": "String",
                     "logical": "備考",
                     "common": true,
-                    "onScreen": false,
+                    "onScreen": true,
                     "needed": false
                   },
                   {
@@ -4209,7 +4209,7 @@
                     "type": "Datetime",
                     "logical": "更新日時",
                     "common": true,
-                    "onScreen": false,
+                    "onScreen": true,
                     "needed": false
                   },
                   {
@@ -4218,7 +4218,7 @@
                     "type": "Boolean",
                     "logical": "削除",
                     "common": true,
-                    "onScreen": false,
+                    "onScreen": true,
                     "needed": false
                   },
                   {
@@ -4263,7 +4263,7 @@
                         "type": "String",
                         "logical": "担当者コード",
                         "common": false,
-                        "onScreen": false,
+                        "onScreen": true,
                         "needed": false
                       },
                       {
@@ -4326,7 +4326,7 @@
                                         "type": "String",
                                         "logical": "値",
                                         "common": false,
-                                        "onScreen": false,
+                                        "onScreen": true,
                                         "needed": false
                                       }
                                     ]
@@ -4377,7 +4377,7 @@
                                         "type": "String",
                                         "logical": "値",
                                         "common": false,
-                                        "onScreen": false,
+                                        "onScreen": true,
                                         "needed": false
                                       }
                                     ]
@@ -4428,7 +4428,7 @@
                                         "type": "String",
                                         "logical": "値",
                                         "common": false,
-                                        "onScreen": false,
+                                        "onScreen": true,
                                         "needed": false
                                       }
                                     ]
@@ -4445,7 +4445,7 @@
                         "type": "String",
                         "logical": "性別",
                         "common": false,
-                        "onScreen": false,
+                        "onScreen": true,
                         "needed": false
                       },
                       {
@@ -4454,7 +4454,7 @@
                         "type": "String",
                         "logical": "電話",
                         "common": false,
-                        "onScreen": false,
+                        "onScreen": true,
                         "needed": false
                       },
                       {
@@ -4472,7 +4472,7 @@
                         "type": "String",
                         "logical": "緊急電話",
                         "common": false,
-                        "onScreen": false,
+                        "onScreen": true,
                         "needed": false
                       }
                     ]
@@ -4494,7 +4494,7 @@
                 "type": "String",
                 "logical": "備考",
                 "common": true,
-                "onScreen": false,
+                "onScreen": true,
                 "needed": false
               },
               {
@@ -4563,7 +4563,7 @@
                 "type": "Datetime",
                 "logical": "更新日時",
                 "common": true,
-                "onScreen": false,
+                "onScreen": true,
                 "needed": false
               },
               {
@@ -4572,7 +4572,7 @@
                 "type": "Boolean",
                 "logical": "削除",
                 "common": true,
-                "onScreen": false,
+                "onScreen": true,
                 "needed": false
               },
               {
@@ -4617,7 +4617,7 @@
                     "type": "String",
                     "logical": "担当者コード",
                     "common": false,
-                    "onScreen": false,
+                    "onScreen": true,
                     "needed": false
                   },
                   {
@@ -4680,7 +4680,7 @@
                                     "type": "String",
                                     "logical": "値",
                                     "common": false,
-                                    "onScreen": false,
+                                    "onScreen": true,
                                     "needed": false
                                   }
                                 ]
@@ -4731,7 +4731,7 @@
                                     "type": "String",
                                     "logical": "値",
                                     "common": false,
-                                    "onScreen": false,
+                                    "onScreen": true,
                                     "needed": false
                                   }
                                 ]
@@ -4782,7 +4782,7 @@
                                     "type": "String",
                                     "logical": "値",
                                     "common": false,
-                                    "onScreen": false,
+                                    "onScreen": true,
                                     "needed": false
                                   }
                                 ]
@@ -4799,7 +4799,7 @@
                     "type": "String",
                     "logical": "性別",
                     "common": false,
-                    "onScreen": false,
+                    "onScreen": true,
                     "needed": false
                   },
                   {
@@ -4808,7 +4808,7 @@
                     "type": "String",
                     "logical": "電話",
                     "common": false,
-                    "onScreen": false,
+                    "onScreen": true,
                     "needed": false
                   },
                   {
@@ -4826,7 +4826,7 @@
                     "type": "String",
                     "logical": "緊急電話",
                     "common": false,
-                    "onScreen": false,
+                    "onScreen": true,
                     "needed": false
                   }
                 ]
@@ -5175,6 +5175,10 @@
     "displayed": [
       "code",
       "equipment",
+      "equipment_department_name",
+      "equipment_department_pronunciation",
+      "equipment_name",
+      "equipment_pronunciation",
       "kind",
       "name",
       "update_at",
@@ -5182,7 +5186,6 @@
       "update_user_pronunciation"
     ],
     "unbound": [
-      "equipment",
       "kind"
     ],
     "boundTwice": []
@@ -5197,7 +5200,87 @@
       "history": []
     },
     {
+      "name": "プロパティ/equipments.item.kinds.code",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.kinds.labels.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.kinds.labels.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.kinds.labels.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.code",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.identification",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.controlCode",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.manufacture.code",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.manufacture.labels.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.manufacture.labels.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.manufacture.labels.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
       "name": "プロパティ/equipments.item.manufacture.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.manufacture.remarks",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.manufacture.updateAt",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.manufacture.remove",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.manufacture.update_user.code",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.manufacture.update_user.name.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.manufacture.update_user.name.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.manufacture.update_user.name.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.manufacture.update_user.sex",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.manufacture.update_user.phone",
       "history": []
     },
     {
@@ -5205,7 +5288,87 @@
       "history": []
     },
     {
+      "name": "プロパティ/equipments.item.manufacture.update_user.privatePhone",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.labels.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.labels.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.labels.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.labelCode",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.catalogItem",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.detailTexts.value.nodes.charCount",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.detailTexts.value.nodes.leadText",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.unit.labels.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.unit.labels.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.unit.labels.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
       "name": "プロパティ/equipments.item.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.remarks",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.updateAt",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.remove",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.update_user.code",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.update_user.name.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.update_user.name.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.update_user.name.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.update_user.sex",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.item.update_user.phone",
       "history": []
     },
     {
@@ -5213,7 +5376,71 @@
       "history": []
     },
     {
+      "name": "プロパティ/equipments.item.update_user.privatePhone",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.kinds.kindCode",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.kinds.labels.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.kinds.labels.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.kinds.labels.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.kinds.startAt",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.kinds.stopAt",
+      "history": []
+    },
+    {
       "name": "プロパティ/equipments.kinds.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.kinds.remarks",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.kinds.updateAt",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.kinds.remove",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.kinds.update_user.code",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.kinds.update_user.name.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.kinds.update_user.name.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.kinds.update_user.name.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.kinds.update_user.sex",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.kinds.update_user.phone",
       "history": []
     },
     {
@@ -5221,7 +5448,131 @@
       "history": []
     },
     {
+      "name": "プロパティ/equipments.kinds.update_user.privatePhone",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.code",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.controlCode",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.labelCode",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.code",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.department.code",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.department.labels.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.department.labels.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.department.labels.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.department.address.countryCode2",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.department.address.zipCode",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.department.address.address1.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.department.address.address1.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.department.address.address1.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.department.address.address2.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.department.address.address2.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.department.address.address2.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.department.address.building.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.department.address.building.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.department.address.building.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.department.address.phone",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.department.address.faxNumber",
+      "history": []
+    },
+    {
       "name": "プロパティ/equipments.locations.department.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.department.remarks",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.department.updateAt",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.department.remove",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.department.update_user.code",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.department.update_user.name.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.department.update_user.name.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.department.update_user.name.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.department.update_user.sex",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.department.update_user.phone",
       "history": []
     },
     {
@@ -5229,7 +5580,119 @@
       "history": []
     },
     {
+      "name": "プロパティ/equipments.locations.department.update_user.privatePhone",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.controlCode",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.labels.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.labels.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.labels.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.address.countryCode2",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.address.zipCode",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.address.address1.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.address.address1.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.address.address1.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.address.address2.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.address.address2.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.address.address2.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.address.building.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.address.building.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.address.building.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.address.phone",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.address.faxNumber",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.available",
+      "history": []
+    },
+    {
       "name": "プロパティ/equipments.locations.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.remarks",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.updateAt",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.remove",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.update_user.code",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.update_user.name.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.update_user.name.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.update_user.name.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.update_user.sex",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.locations.update_user.phone",
       "history": []
     },
     {
@@ -5237,11 +5700,55 @@
       "history": []
     },
     {
+      "name": "プロパティ/equipments.locations.update_user.privatePhone",
+      "history": []
+    },
+    {
       "name": "プロパティ/equipments.symbol",
       "history": []
     },
     {
+      "name": "プロパティ/equipments.remarks",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.updateAt",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.remove",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.update_user.code",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.update_user.name.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.update_user.name.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.update_user.name.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.update_user.sex",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.update_user.phone",
+      "history": []
+    },
+    {
       "name": "プロパティ/equipments.update_user.symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/equipments.update_user.privatePhone",
       "history": []
     },
     {
@@ -5274,7 +5781,17 @@
     },
     {
       "name": "機能/テーブル・行・セル",
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-11T12:47:27.622117",
+          "grade": "NC",
+          "nc": [
+            "不足"
+          ],
+          "comment": "不足:対象設備の部署名よ読み、設備名と読み",
+          "location": "/e/inspectionoperation"
+        }
+      ]
     },
     {
       "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",

@@ -7,6 +7,7 @@ import 'package:resource_model/resource_model.dart';
 import 'package:pms_graphql/pms_graphql.dart' show AuditUserSource;
 
 import '../entities/resource_definitions.dart';
+import 'display_values.dart';
 import 'capability_repository.dart';
 import 'equipment_tag_repository.dart';
 import 'inspection_repositories.dart';
@@ -165,6 +166,7 @@ class _LocationRepository extends _ReadOnlyRepository {
         'pronunciation': _ReadOnlyRepository.dict(
           l?.sharedDictionaryBySharedDictionaryPronunciationId,
         ),
+        ..._locationDisplay(n.toJson()),
         'use': n.available == null ? '' : (n.available! ? '使用中' : '使用停止'),
         'remarks': _ReadOnlyRepository.text(n.remarks),
       },
@@ -224,6 +226,18 @@ class _LocationRepository extends _ReadOnlyRepository {
   }
 }
 
+/// 場所の表示値: 部署の名称・読みと事業所の名称(読み込みの入れ子から)。
+Map<String, String> _locationDisplay(Map<String, dynamic> json) {
+  final department = json['department'];
+  return {
+    'department_name': appellationName(at(department, ['labels'])),
+    'department_pronunciation': appellationPronunciation(
+      at(department, ['labels']),
+    ),
+    'office_name': appellationName(at(department, ['office', 'labels'])),
+  };
+}
+
 class _EquipmentRepository extends _ReadOnlyRepository {
   _EquipmentRepository(super.definition, super.client, super.language);
 
@@ -236,6 +250,10 @@ class _EquipmentRepository extends _ReadOnlyRepository {
         'control_code': _ReadOnlyRepository.text(n.controlCode),
         'label_code': _ReadOnlyRepository.text(n.labelCode),
         'item': _ReadOnlyRepository.text(n.mstrItemId),
+        'item_name': appellationName(n.toJson()['item']?['labels']),
+        'item_pronunciation': appellationPronunciation(
+          n.toJson()['item']?['labels'],
+        ),
         'category': _ReadOnlyRepository.text(n.mstrEquipmentCategoryId),
         'location': _ReadOnlyRepository.text(n.mstrLocationId),
       },

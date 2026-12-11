@@ -6,8 +6,8 @@
 ## モデルのプロパティ(物理名 / 論理名 / 画面に定義 / 画面に必要)
 - packages/model_providers/resource_model/lib/src/graphql/equipment_page/equipment_page_read.graphql
 	- mstrEquipmentId / 設備ID [定義:無 必要:無]
-	- mstrItemId / 品目ID [定義:無 必要:無]
-	- item [定義:無 必要:無]
+	- mstrItemId / 品目ID [定義:有 必要:無]
+	- item [定義:有 必要:有]
 		- mstrItemId / 品目ID [定義:無 必要:無]
 		- mstrItemKindId / 品目種類ID [定義:無 必要:無]
 		- kinds [定義:無 必要:無]
@@ -83,18 +83,18 @@
 				- phone / 電話 [定義:無 必要:無]
 				- symbol / リニアシンボル [定義:無 必要:有] (共通列)
 				- privatePhone / 緊急電話 [定義:無 必要:無]
-		- labels [定義:無 必要:無]
+		- labels [定義:有 必要:有]
 			- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
-			- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+			- sharedDictionaryBySharedDictionaryNameId [定義:有 必要:有]
 				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
-				- value [定義:無 必要:無]
+				- value [定義:無 必要:有]
 					- nodes [定義:無 必要:無]
-						- dictionaryValue / 値 [定義:無 必要:無]
-			- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:有 必要:有]
+			- sharedDictionaryBySharedDictionaryPronunciationId [定義:有 必要:有]
 				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
-				- value [定義:無 必要:無]
+				- value [定義:無 必要:有]
 					- nodes [定義:無 必要:無]
-						- dictionaryValue / 値 [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:有 必要:有]
 			- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
 				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 				- value [定義:無 必要:無]
@@ -157,7 +157,7 @@
 			- phone / 電話 [定義:無 必要:無]
 			- symbol / リニアシンボル [定義:無 必要:有] (共通列)
 			- privatePhone / 緊急電話 [定義:無 必要:無]
-	- mstrEquipmentCategoryId / 設備分類ID [定義:無 必要:無]
+	- mstrEquipmentCategoryId / 設備分類ID [定義:有 必要:無]
 	- kinds [定義:無 必要:無]
 		- mstrEquipmentKindId / 設備類分ID [定義:無 必要:無]
 		- kindCode / 分類コード [定義:無 必要:無]
@@ -213,7 +213,7 @@
 	- code / 設備コード [定義:有 必要:有]
 	- controlCode / 管理コード [定義:有 必要:有]
 	- labelCode / 表示コード [定義:有 必要:有]
-	- mstrLocationId / 場所ID [定義:無 必要:無]
+	- mstrLocationId / 場所ID [定義:有 必要:無]
 	- locations [定義:無 必要:無]
 		- mstrLocationId / 場所ID [定義:無 必要:無]
 		- code / 場所コード [定義:無 必要:無]
@@ -477,20 +477,25 @@
 - ダブリ: 
 
 ## 画面の項目
-- 表示: category, code, control_code, item, label_code, location, update_at, update_user_name, update_user_pronunciation
-- モデルに無い(モレ): category, item, location
+- 表示: category, code, control_code, item, item_name, item_pronunciation, label_code, location, update_at, update_user_name, update_user_pronunciation
+- モデルに無い(モレ): 
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)
+- プロパティ/mstrItemId: 未実施
 - プロパティ/item.manufacture.symbol: 未実施
 - プロパティ/item.manufacture.update_user.symbol: 未実施
+- プロパティ/item.labels.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施
+- プロパティ/item.labels.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue: 未実施
 - プロパティ/item.symbol: 未実施
 - プロパティ/item.update_user.symbol: 未実施
+- プロパティ/mstrEquipmentCategoryId: 未実施
 - プロパティ/kinds.symbol: 未実施
 - プロパティ/kinds.update_user.symbol: 未実施
 - プロパティ/code: 未実施
 - プロパティ/controlCode: 未実施
 - プロパティ/labelCode: 未実施
+- プロパティ/mstrLocationId: 未実施
 - プロパティ/locations.department.symbol: 未実施
 - プロパティ/locations.department.update_user.symbol: 未実施
 - プロパティ/locations.symbol: 未実施
@@ -502,7 +507,8 @@
 - プロパティ/update_user.symbol: 未実施
 - モデル/共通列(モレ・ダブリ): 未実施
 - モデル/画面の項目との一致(モレ・ダブリ): 未実施
-- 機能/テーブル・行・セル: 未実施
+- 機能/テーブル・行・セル: NC
+	- 2026-12-11T12:44:34.826545 NC [相違・不足・改善] 相違:品目名、品目読みにチェックなし 不足:占有範囲なし
 - 機能/インプット(テキスト・チェックボックス・セレクトなど): 未実施
 - 機能/ダイアログ: 未実施
 - 機能/ローディング: 未実施

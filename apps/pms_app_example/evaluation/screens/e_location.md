@@ -14,7 +14,7 @@
 		- ancestorMstrLocationId [定義:無 必要:無]
 	- code / 場所コード [定義:有 必要:有]
 	- infoDepartmentId / 組織情報ID [定義:無 必要:無]
-	- department [定義:無 必要:無]
+	- department [定義:有 必要:有]
 		- infoDepartmentId / 組織情報ID [定義:無 必要:無]
 		- infoCompanyId / 会社ID [定義:無 必要:無]
 		- parent [定義:無 必要:無]
@@ -24,18 +24,18 @@
 		- descendants [定義:無 必要:無]
 			- ancestorInfoDepartmentId [定義:無 必要:無]
 		- infoOfficeId / 事業所ID [定義:無 必要:無]
-		- office [定義:無 必要:無]
+		- office [定義:有 必要:有]
 			- infoOfficeId / 事業所ID [定義:無 必要:無]
 			- infoCompanyId / 会社ID [定義:無 必要:無]
 			- infoAddressId / 住所ID [定義:無 必要:無]
 			- code / 事業所コード [定義:無 必要:無]
-			- labels [定義:無 必要:無]
+			- labels [定義:有 必要:有]
 				- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
-				- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+				- sharedDictionaryBySharedDictionaryNameId [定義:有 必要:有]
 					- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
-					- value [定義:無 必要:無]
+					- value [定義:無 必要:有]
 						- nodes [定義:無 必要:無]
-							- dictionaryValue / 値 [定義:無 必要:無]
+							- dictionaryValue / 値 [定義:有 必要:有]
 				- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
 					- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 					- value [定義:無 必要:無]
@@ -134,18 +134,18 @@
 				- symbol / リニアシンボル [定義:無 必要:有] (共通列)
 				- privatePhone / 緊急電話 [定義:無 必要:無]
 		- code / 組織コード [定義:無 必要:無]
-		- labels [定義:無 必要:無]
+		- labels [定義:有 必要:有]
 			- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
-			- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+			- sharedDictionaryBySharedDictionaryNameId [定義:有 必要:有]
+				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+				- value [定義:無 必要:有]
+					- nodes [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:有 必要:有]
+			- sharedDictionaryBySharedDictionaryPronunciationId [定義:有 必要:有]
 				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 				- value [定義:無 必要:無]
 					- nodes [定義:無 必要:無]
-						- dictionaryValue / 値 [定義:無 必要:無]
-			- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
-				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
-				- value [定義:無 必要:無]
-					- nodes [定義:無 必要:無]
-						- dictionaryValue / 値 [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:有 必要:有]
 			- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
 				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 				- value [定義:無 必要:無]
@@ -412,7 +412,7 @@
 						- dictionaryValue / 値 [定義:無 必要:無]
 		- phone / 電話番号 [定義:無 必要:無]
 		- faxNumber [定義:無 必要:無]
-	- available / 使用 [定義:無 必要:無]
+	- available / 使用 [定義:有 必要:無]
 	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
 	- remarks / 備考 [定義:有 必要:有] (共通列)
 	- updateAt / 更新日時 [定義:有 必要:有] (共通列)
@@ -451,14 +451,17 @@
 - ダブリ: 
 
 ## 画面の項目
-- 表示: code, control_code, name, pronunciation, remarks, update_at, update_user_name, update_user_pronunciation, use
-- モデルに無い(モレ): use
+- 表示: code, control_code, department_name, department_pronunciation, name, office_name, pronunciation, remarks, update_at, update_user_name, update_user_pronunciation, use
+- モデルに無い(モレ): 
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)
 - プロパティ/code: 未実施
+- プロパティ/department.office.labels.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施
 - プロパティ/department.office.symbol: 未実施
 - プロパティ/department.office.update_user.symbol: 未実施
+- プロパティ/department.labels.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施
+- プロパティ/department.labels.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue: 未実施
 - プロパティ/department.departmentKinds.nodes.kinds.symbol: 未実施
 - プロパティ/department.departmentKinds.nodes.kinds.update_user.symbol: 未実施
 - プロパティ/department.departmentKinds.nodes.symbol: 未実施
@@ -468,13 +471,15 @@
 - プロパティ/controlCode: 未実施
 - プロパティ/labels.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施
 - プロパティ/labels.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue: 未実施
+- プロパティ/available: 未実施
 - プロパティ/symbol: 未実施
 - プロパティ/remarks: 未実施
 - プロパティ/updateAt: 未実施
 - プロパティ/update_user.name.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施
 - プロパティ/update_user.name.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue: 未実施
 - プロパティ/update_user.symbol: 未実施
-- モデル/共通列(モレ・ダブリ): 未実施
+- モデル/共通列(モレ・ダブリ): NC
+	- 2026-12-11T12:17:41.577413 NC [不足] 部署名、事業所名の列が不足
 - モデル/画面の項目との一致(モレ・ダブリ): 未実施
 - 機能/テーブル・行・セル: 未実施
 - 機能/インプット(テキスト・チェックボックス・セレクトなど): 未実施

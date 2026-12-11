@@ -6,6 +6,7 @@ import 'package:pms_graphql/pms_graphql.dart'
 import 'package:resource_model/resource_model.dart';
 
 import '../entities/resource_definitions.dart';
+import 'display_values.dart';
 
 /// 設備点検の実績の連なり(点検予定 → 予定明細 → 点検実施 → ファイル)の取得元(GraphQL 版)。
 ///
@@ -115,6 +116,18 @@ abstract class _ReadOnlyChildRepository implements IEntityRepository {
 }
 
 /// 点検予定(`inspectionschedule`)。
+/// 点検予定の対象設備(履歴 → 設備のマスタ)の、設備モデル(品目コード)・名称・部署・場所の表示値。
+Map<String, String> _scheduleEquipment(Map<String, dynamic> json) {
+  final master = at(json, ['equipment', 'master']);
+  return {
+    'equipment_model': '${at(master, ['item', 'code']) ?? ''}',
+    ...equipmentDisplayValues({
+      'item': at(master, ['item']),
+      'locations': at(master, ['locations']),
+    }, 'equipment_'),
+  };
+}
+
 class _ScheduleRepository extends _ReadOnlyChildRepository {
   _ScheduleRepository(super.definition, super.client, super.languageId);
 
@@ -126,6 +139,7 @@ class _ScheduleRepository extends _ReadOnlyChildRepository {
           'code': _text(n.code),
           'name': _label(n.labels),
           'operation': _text(n.inspectionOperationId),
+          ..._scheduleEquipment(n.toJson()),
         },
       );
 

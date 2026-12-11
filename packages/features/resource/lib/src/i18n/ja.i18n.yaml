@@ -59,6 +59,9 @@ entity:
       f_control_code: "管理コード"
       f_name: "場所名称"
       f_pronunciation: "読み"
+      f_department_name: "部署名"
+      f_department_pronunciation: "部署名(読み)"
+      f_office_name: "事業所名"
       f_use: "使用"
       f_remarks: "備考"
     reverse:
@@ -79,6 +82,8 @@ entity:
       f_control_code: "管理コード"
       f_label_code: "表示コード"
       f_item: "品目(設備名)"
+      f_item_name: "品目名"
+      f_item_pronunciation: "品目名(読み)"
       f_category: "設備分類"
       f_location: "場所"
     reverse:
@@ -108,6 +113,10 @@ entity:
       f_code: "運用コード"
       f_name: "運用名称"
       f_equipment: "設備"
+      f_equipment_name: "設備名"
+      f_equipment_pronunciation: "設備名(読み)"
+      f_equipment_department_name: "設備の部署名"
+      f_equipment_department_pronunciation: "設備の部署名(読み)"
       f_kind: "点検整備区分"
   operationline:
     title: "運用明細"
@@ -121,6 +130,13 @@ entity:
       f_code: "管理コード"
       f_name: "予定名称"
       f_operation: "点検整備運用"
+      f_equipment_model: "設備モデル"
+      f_equipment_name: "設備名"
+      f_equipment_pronunciation: "設備名(読み)"
+      f_equipment_department_name: "設備の部署名"
+      f_equipment_department_pronunciation: "設備の部署名(読み)"
+      f_equipment_location_name: "設備の場所名"
+      f_equipment_location_pronunciation: "設備の場所名(読み)"
   scheduledetail:
     title: "予定明細"
     fields:

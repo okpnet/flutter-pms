@@ -720,6 +720,12 @@ type HistoryInfoStaff {
   sharedAppellationByNames: SharedAppellation
 }
 
+type HistoryMstrEquipment {
+  historyId: UUID!
+  mstrEquipmentId: UUID!
+  mstrEquipmentByMstrEquipmentId: MstrEquipment
+}
+
 type InfoAddress {
   infoAddressId: UUID!
   countryCode2: String
@@ -1443,6 +1449,7 @@ type TransInspectSch {
   updateUserHistoryId: UUID
   remove: Boolean
   transLabelByTitles: TransLabel
+  historyMstrEquipmentByEquipmentHistoryIdAndEquipmentId: HistoryMstrEquipment
   transTextByRequirements: TransText
   transTextByAttentions: TransText
   transTextByRecommendations: TransText
@@ -2116,6 +2123,33 @@ input HistoryInfoStaffFilter {
   and: [HistoryInfoStaffFilter!]
   or: [HistoryInfoStaffFilter!]
   not: HistoryInfoStaffFilter
+}
+
+input HistoryMstrEquipmentFilter {
+  historyId: UUIDFilter
+  mstrEquipmentId: UUIDFilter
+  mstrItemId: UUIDFilter
+  mstrEquipmentCategoryId: UUIDFilter
+  code: StringFilter
+  controlCode: StringFilter
+  labelCode: StringFilter
+  mstrLocationId: UUIDFilter
+  revision: IntFilter
+  symbol: StringFilter
+  remarks: StringFilter
+  updateAt: DatetimeFilter
+  updateUserId: UUIDFilter
+  updateUserHistoryId: UUIDFilter
+  remove: BooleanFilter
+  transWorkRecordsByEquipmentHistoryIdAndEquipmentIdExist: Boolean
+  transInspectSchesByEquipmentHistoryIdAndEquipmentIdExist: Boolean
+  transEquipmentLentsByEquipmentHistoryIdAndEquipmentIdExist: Boolean
+  transComplaintEquipmentsByEquipmentHistoryIdAndEquipmentIdExist: Boolean
+  mstrEquipmentByMstrEquipmentId: MstrEquipmentFilter
+  historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
+  and: [HistoryMstrEquipmentFilter!]
+  or: [HistoryMstrEquipmentFilter!]
+  not: HistoryMstrEquipmentFilter
 }
 
 input InfoAddressFilter {
@@ -3840,6 +3874,7 @@ input TransInspectSchFilter {
   vInspectSchInspectSchDetailCountByTransInspectSchId: VInspectSchInspectSchDetailCountFilter
   vInspectSchInspectSchDetailCountByTransInspectSchIdExists: Boolean
   transLabelByTitles: TransLabelFilter
+  historyMstrEquipmentByEquipmentHistoryIdAndEquipmentId: HistoryMstrEquipmentFilter
   transTextByRequirements: TransTextFilter
   transTextByRequirementsExists: Boolean
   transTextByAttentions: TransTextFilter

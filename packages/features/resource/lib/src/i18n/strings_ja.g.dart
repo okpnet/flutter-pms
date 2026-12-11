@@ -484,6 +484,15 @@ class ResourceStrings$entity$location$fields$ja {
 	/// ja: '読み'
 	String get f_pronunciation => '読み';
 
+	/// ja: '部署名'
+	String get f_department_name => '部署名';
+
+	/// ja: '部署名(読み)'
+	String get f_department_pronunciation => '部署名(読み)';
+
+	/// ja: '事業所名'
+	String get f_office_name => '事業所名';
+
 	/// ja: '使用'
 	String get f_use => '使用';
 
@@ -549,6 +558,12 @@ class ResourceStrings$entity$equipment$fields$ja {
 
 	/// ja: '品目(設備名)'
 	String get f_item => '品目(設備名)';
+
+	/// ja: '品目名'
+	String get f_item_name => '品目名';
+
+	/// ja: '品目名(読み)'
+	String get f_item_pronunciation => '品目名(読み)';
 
 	/// ja: '設備分類'
 	String get f_category => '設備分類';
@@ -643,6 +658,18 @@ class ResourceStrings$entity$inspectionoperation$fields$ja {
 	/// ja: '設備'
 	String get f_equipment => '設備';
 
+	/// ja: '設備名'
+	String get f_equipment_name => '設備名';
+
+	/// ja: '設備名(読み)'
+	String get f_equipment_pronunciation => '設備名(読み)';
+
+	/// ja: '設備の部署名'
+	String get f_equipment_department_name => '設備の部署名';
+
+	/// ja: '設備の部署名(読み)'
+	String get f_equipment_department_pronunciation => '設備の部署名(読み)';
+
 	/// ja: '点検整備区分'
 	String get f_kind => '点検整備区分';
 }
@@ -681,6 +708,27 @@ class ResourceStrings$entity$inspectionschedule$fields$ja {
 
 	/// ja: '点検整備運用'
 	String get f_operation => '点検整備運用';
+
+	/// ja: '設備モデル'
+	String get f_equipment_model => '設備モデル';
+
+	/// ja: '設備名'
+	String get f_equipment_name => '設備名';
+
+	/// ja: '設備名(読み)'
+	String get f_equipment_pronunciation => '設備名(読み)';
+
+	/// ja: '設備の部署名'
+	String get f_equipment_department_name => '設備の部署名';
+
+	/// ja: '設備の部署名(読み)'
+	String get f_equipment_department_pronunciation => '設備の部署名(読み)';
+
+	/// ja: '設備の場所名'
+	String get f_equipment_location_name => '設備の場所名';
+
+	/// ja: '設備の場所名(読み)'
+	String get f_equipment_location_pronunciation => '設備の場所名(読み)';
 }
 
 // Path: entity.scheduledetail.fields
@@ -842,6 +890,9 @@ extension on ResourceStrings {
 			'entity.location.fields.f_control_code' => '管理コード',
 			'entity.location.fields.f_name' => '場所名称',
 			'entity.location.fields.f_pronunciation' => '読み',
+			'entity.location.fields.f_department_name' => '部署名',
+			'entity.location.fields.f_department_pronunciation' => '部署名(読み)',
+			'entity.location.fields.f_office_name' => '事業所名',
 			'entity.location.fields.f_use' => '使用',
 			'entity.location.fields.f_remarks' => '備考',
 			'entity.location.reverse.equipment' => '設備',
@@ -857,6 +908,8 @@ extension on ResourceStrings {
 			'entity.equipment.fields.f_control_code' => '管理コード',
 			'entity.equipment.fields.f_label_code' => '表示コード',
 			'entity.equipment.fields.f_item' => '品目(設備名)',
+			'entity.equipment.fields.f_item_name' => '品目名',
+			'entity.equipment.fields.f_item_pronunciation' => '品目名(読み)',
 			'entity.equipment.fields.f_category' => '設備分類',
 			'entity.equipment.fields.f_location' => '場所',
 			'entity.equipment.reverse.inspectionoperation' => '設備点検整備運用',
@@ -877,6 +930,10 @@ extension on ResourceStrings {
 			'entity.inspectionoperation.fields.f_code' => '運用コード',
 			'entity.inspectionoperation.fields.f_name' => '運用名称',
 			'entity.inspectionoperation.fields.f_equipment' => '設備',
+			'entity.inspectionoperation.fields.f_equipment_name' => '設備名',
+			'entity.inspectionoperation.fields.f_equipment_pronunciation' => '設備名(読み)',
+			'entity.inspectionoperation.fields.f_equipment_department_name' => '設備の部署名',
+			'entity.inspectionoperation.fields.f_equipment_department_pronunciation' => '設備の部署名(読み)',
 			'entity.inspectionoperation.fields.f_kind' => '点検整備区分',
 			'entity.operationline.title' => '運用明細',
 			'entity.operationline.fields.f_item' => '点検整備',
@@ -886,6 +943,13 @@ extension on ResourceStrings {
 			'entity.inspectionschedule.fields.f_code' => '管理コード',
 			'entity.inspectionschedule.fields.f_name' => '予定名称',
 			'entity.inspectionschedule.fields.f_operation' => '点検整備運用',
+			'entity.inspectionschedule.fields.f_equipment_model' => '設備モデル',
+			'entity.inspectionschedule.fields.f_equipment_name' => '設備名',
+			'entity.inspectionschedule.fields.f_equipment_pronunciation' => '設備名(読み)',
+			'entity.inspectionschedule.fields.f_equipment_department_name' => '設備の部署名',
+			'entity.inspectionschedule.fields.f_equipment_department_pronunciation' => '設備の部署名(読み)',
+			'entity.inspectionschedule.fields.f_equipment_location_name' => '設備の場所名',
+			'entity.inspectionschedule.fields.f_equipment_location_pronunciation' => '設備の場所名(読み)',
 			'entity.scheduledetail.title' => '予定明細',
 			'entity.scheduledetail.fields.f_item' => '点検整備項目',
 			'entity.scheduledetail.fields.f_start' => '開始予定日',
