@@ -49,8 +49,8 @@
 - ダブリ: 
 
 ## 画面の項目
-- 表示: cause_cancel, cause_discontinue, cause_stop, is_customer_supply, is_hold, is_inventory_request, is_outsource_order, is_shipping_order, is_supply_at_supplier, is_work_in_process, item, quantity, since, symbol
-- モデルに無い(モレ): item, symbol
+- 表示: cause_cancel, cause_discontinue, cause_stop, is_customer_supply, is_hold, is_inventory_request, is_outsource_order, is_shipping_order, is_supply_at_supplier, is_work_in_process, item, quantity, since, symbol, update_at, update_user_name, update_user_pronunciation
+- モデルに無い(モレ): item, symbol, update_at, update_user_name, update_user_pronunciation
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)

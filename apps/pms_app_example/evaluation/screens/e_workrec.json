@@ -184,8 +184,8 @@
             "type": "Datetime",
             "logical": "更新日時",
             "common": true,
-            "onScreen": false,
-            "needed": false
+            "onScreen": true,
+            "needed": true
           },
           {
             "property": "remove",
@@ -202,7 +202,7 @@
             "type": "HistoryInfoStaff",
             "logical": "",
             "common": true,
-            "onScreen": false,
+            "onScreen": true,
             "needed": false,
             "children": [
               {
@@ -247,7 +247,7 @@
                 "type": "SharedAppellation",
                 "logical": "",
                 "common": false,
-                "onScreen": false,
+                "onScreen": true,
                 "needed": false,
                 "children": [
                   {
@@ -265,7 +265,7 @@
                     "type": "SharedDictionary",
                     "logical": "",
                     "common": false,
-                    "onScreen": false,
+                    "onScreen": true,
                     "needed": false,
                     "children": [
                       {
@@ -301,7 +301,7 @@
                                 "type": "String",
                                 "logical": "値",
                                 "common": false,
-                                "onScreen": false,
+                                "onScreen": true,
                                 "needed": false
                               }
                             ]
@@ -316,7 +316,7 @@
                     "type": "SharedDictionary",
                     "logical": "",
                     "common": false,
-                    "onScreen": false,
+                    "onScreen": true,
                     "needed": false,
                     "children": [
                       {
@@ -352,7 +352,7 @@
                                 "type": "String",
                                 "logical": "値",
                                 "common": false,
-                                "onScreen": false,
+                                "onScreen": true,
                                 "needed": false
                               }
                             ]
@@ -483,7 +483,10 @@
       "staff_id",
       "start_at",
       "stop_at",
-      "trans_work_plan_id"
+      "trans_work_plan_id",
+      "update_at",
+      "update_user_name",
+      "update_user_pronunciation"
     ],
     "unbound": [],
     "boundTwice": []
@@ -519,6 +522,18 @@
     },
     {
       "name": "プロパティ/remarks",
+      "history": []
+    },
+    {
+      "name": "プロパティ/updateAt",
+      "history": []
+    },
+    {
+      "name": "プロパティ/update_user.name.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue",
+      "history": []
+    },
+    {
+      "name": "プロパティ/update_user.name.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue",
       "history": []
     },
     {

@@ -197,6 +197,8 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
       money: scope.money,
       languageCode: scope.languageCode,
       provisionalMark: scope.strings.provisionalMark,
+      updateAtLabel: scope.strings.updateAtLabel,
+      updaterLabel: scope.strings.updaterLabel,
     );
 
     return ListView(

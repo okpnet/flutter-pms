@@ -114,10 +114,16 @@
       "finished",
       "item",
       "item_count",
-      "quantity"
+      "quantity",
+      "update_at",
+      "update_user_name",
+      "update_user_pronunciation"
     ],
     "unbound": [
-      "item"
+      "item",
+      "update_at",
+      "update_user_name",
+      "update_user_pronunciation"
     ],
     "boundTwice": []
   },

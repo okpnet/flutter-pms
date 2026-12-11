@@ -24,8 +24,8 @@
 - ダブリ: 
 
 ## 画面の項目
-- 表示: code, delivery, name
-- モデルに無い(モレ): 
+- 表示: code, delivery, name, update_at, update_user_name, update_user_pronunciation
+- モデルに無い(モレ): update_at, update_user_name, update_user_pronunciation
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)

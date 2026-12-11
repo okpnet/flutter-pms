@@ -23,8 +23,8 @@
 - ダブリ: 
 
 ## 画面の項目
-- 表示: component_cost, has_components, has_supplier, item, production_cost, purchase_cost, rate_missing, unit_cost
-- モデルに無い(モレ): item
+- 表示: component_cost, has_components, has_supplier, item, production_cost, purchase_cost, rate_missing, unit_cost, update_at, update_user_name, update_user_pronunciation
+- モデルに無い(モレ): item, update_at, update_user_name, update_user_pronunciation
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)

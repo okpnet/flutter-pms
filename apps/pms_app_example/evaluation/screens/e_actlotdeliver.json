@@ -16,7 +16,10 @@
       "quantity",
       "reason",
       "settlement_amount",
-      "settlement_kind"
+      "settlement_kind",
+      "update_at",
+      "update_user_name",
+      "update_user_pronunciation"
     ],
     "unbound": [
       "item",
@@ -24,7 +27,10 @@
       "quantity",
       "reason",
       "settlement_amount",
-      "settlement_kind"
+      "settlement_kind",
+      "update_at",
+      "update_user_name",
+      "update_user_pronunciation"
     ],
     "boundTwice": []
   },

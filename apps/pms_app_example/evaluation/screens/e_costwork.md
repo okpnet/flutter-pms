@@ -25,8 +25,8 @@
 - ダブリ: 
 
 ## 画面の項目
-- 表示: has_supplied_material, item, material_amount, material_line_count, process_cost, produced_quantity, quantity, symbol, total_cost, unit_cost
-- モデルに無い(モレ): item, symbol
+- 表示: has_supplied_material, item, material_amount, material_line_count, process_cost, produced_quantity, quantity, symbol, total_cost, unit_cost, update_at, update_user_name, update_user_pronunciation
+- モデルに無い(モレ): item, symbol, update_at, update_user_name, update_user_pronunciation
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)

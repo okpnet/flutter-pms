@@ -40,7 +40,7 @@
 	- endedAt / 終了日時 [定義:無 必要:無]
 	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
 	- remarks / 備考 [定義:無 必要:無] (共通列)
-	- updateAt / 更新日時 [定義:無 必要:無] (共通列)
+	- updateAt / 更新日時 [定義:無 必要:有] (共通列)
 	- remove / 削除 [定義:無 必要:無] (共通列)
 - packages/model_providers/quality_model/lib/src/graphql/audit_item_page/audit_item_page_read.graphql(パスの先頭: audit_item)
 	- transAuditDetailCheckItemsId / 監査実施詳細項目ID [定義:無 必要:無]
@@ -135,6 +135,7 @@
 
 ## テストの実行(履歴)
 - プロパティ/symbol: 未実施
+- プロパティ/updateAt: 未実施
 - プロパティ/audit_item.symbol: 未実施
 - プロパティ/audit_checkitem_ledger.symbol: 未実施
 - モデル/共通列(モレ・ダブリ): 未実施

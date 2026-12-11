@@ -5,6 +5,7 @@ import 'package:uuid/uuid.dart';
 import 'definition.dart';
 import 'file_transfer.dart';
 import 'record.dart';
+import 'updater.dart';
 
 /// 実体の取得元(Repository)。一覧は [IDataRepository] で取得し、1件の取得・保存・削除を足す。
 ///
@@ -30,8 +31,38 @@ abstract interface class IEntityRepository
 /// メモリ上の実装(サンプル・テスト用)。抽出条件・並び順は無視する
 /// (絞り込みと並べ替えはテーブル側)。
 class InMemoryEntityRepository implements IEntityRepository {
-  InMemoryEntityRepository(this.definition, [List<EntityRecord>? seed])
-    : _records = [...?seed];
+  InMemoryEntityRepository(
+    this.definition, [
+    List<EntityRecord>? seed,
+    this.sampleUpdater = '管理者(かんりしゃ)',
+  ]) : _records = [
+         for (final r in seed ?? const <EntityRecord>[])
+           _withAudit(r, sampleUpdater, _sampleSeedTime),
+       ];
+
+  /// サンプルの更新者(保存したときの更新者。台帳の「更新者」の列に出る)。
+  final String sampleUpdater;
+
+  /// 初期のサンプルの更新日時(固定)。
+  static const _sampleSeedTime = '2026-12-01 09:00';
+
+  /// 更新日時・更新者が無い行に、値を入れる(取得元がサンプルの画面でも、台帳の列に出す)。
+  static EntityRecord _withAudit(EntityRecord r, String updater, String at) =>
+      r.values.containsKey(entityUpdateAtKey)
+      ? r
+      : r.copyWith(
+          values: {
+            ...r.values,
+            entityUpdateAtKey: at,
+            entityUpdaterKey: updater,
+          },
+        );
+
+  static String _now() {
+    final n = DateTime.now();
+    String two(int v) => v.toString().padLeft(2, '0');
+    return '${n.year}-${two(n.month)}-${two(n.day)} ${two(n.hour)}:${two(n.minute)}';
+  }
 
   @override
   final EntityDefinition definition;
@@ -109,7 +140,11 @@ class InMemoryEntityRepository implements IEntityRepository {
 
     final saved = EntityRecord(
       id: record.id.isEmpty ? const Uuid().v4() : record.id,
-      values: values,
+      values: {
+        ...values,
+        entityUpdateAtKey: _now(),
+        entityUpdaterKey: sampleUpdater,
+      },
       parentId: record.parentId,
     );
     final i = _records.indexWhere((r) => r.id == saved.id);

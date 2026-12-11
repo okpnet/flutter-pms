@@ -841,8 +841,8 @@
             "type": "Datetime",
             "logical": "更新日時",
             "common": true,
-            "onScreen": false,
-            "needed": false
+            "onScreen": true,
+            "needed": true
           },
           {
             "property": "remove",
@@ -1147,6 +1147,7 @@
       "nickname",
       "phone",
       "pronunciation",
+      "update_at",
       "update_user_name",
       "update_user_pronunciation",
       "zip_code"
@@ -1181,6 +1182,10 @@
     },
     {
       "name": "プロパティ/symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/updateAt",
       "history": []
     },
     {

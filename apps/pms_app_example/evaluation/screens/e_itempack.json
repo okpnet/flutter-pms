@@ -15,6 +15,9 @@
       "h",
       "label",
       "unit",
+      "update_at",
+      "update_user_name",
+      "update_user_pronunciation",
       "w"
     ],
     "unbound": [
@@ -22,6 +25,9 @@
       "h",
       "label",
       "unit",
+      "update_at",
+      "update_user_name",
+      "update_user_pronunciation",
       "w"
     ],
     "boundTwice": []

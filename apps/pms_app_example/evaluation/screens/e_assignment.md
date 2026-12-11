@@ -77,25 +77,25 @@
 	- priority / 優先順位 [定義:有 必要:有]
 	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
 	- remarks / 備考 [定義:無 必要:無] (共通列)
-	- updateAt / 更新日時 [定義:無 必要:無] (共通列)
+	- updateAt / 更新日時 [定義:有 必要:有] (共通列)
 	- remove / 削除 [定義:無 必要:無] (共通列)
-	- update_user [定義:無 必要:無] (共通列)
+	- update_user [定義:有 必要:無] (共通列)
 		- historyId / 履歴ID [定義:無 必要:無]
 		- infoStaffId / 担当者ID [定義:無 必要:無]
 		- infoCompanyId / 会社ID [定義:無 必要:無]
 		- code / 担当者コード [定義:無 必要:無]
-		- name [定義:無 必要:無]
+		- name [定義:有 必要:無]
 			- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
-			- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
+			- sharedDictionaryBySharedDictionaryNameId [定義:有 必要:無]
 				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 				- value [定義:無 必要:有]
 					- nodes [定義:無 必要:無]
-						- dictionaryValue / 値 [定義:無 必要:無]
-			- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:有 必要:無]
+			- sharedDictionaryBySharedDictionaryPronunciationId [定義:有 必要:無]
 				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 				- value [定義:無 必要:有]
 					- nodes [定義:無 必要:無]
-						- dictionaryValue / 値 [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:有 必要:無]
 			- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
 				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 				- value [定義:無 必要:無]
@@ -113,7 +113,7 @@
 - ダブリ: 
 
 ## 画面の項目
-- 表示: department, enable, office, priority, staff
+- 表示: department, enable, office, priority, staff, update_at, update_user_name, update_user_pronunciation
 - モデルに無い(モレ): department, office, staff
 - 重複して結び付く(ダブリ): 
 
@@ -123,6 +123,9 @@
 - プロパティ/enable: 未実施
 - プロパティ/priority: 未実施
 - プロパティ/symbol: 未実施
+- プロパティ/updateAt: 未実施
+- プロパティ/update_user.name.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施
+- プロパティ/update_user.name.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue: 未実施
 - プロパティ/update_user.symbol: 未実施
 - モデル/共通列(モレ・ダブリ): 未実施
 - モデル/画面の項目との一致(モレ・ダブリ): 未実施

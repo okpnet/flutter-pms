@@ -312,7 +312,7 @@
 		- transAuditId [定義:無 必要:無]
 	- audit_member_count [定義:無 必要:無]
 		- transAuditId [定義:無 必要:無]
-	- updateAt / 更新日時 [定義:無 必要:無] (共通列)
+	- updateAt / 更新日時 [定義:無 必要:有] (共通列)
 	- remove / 削除 [定義:無 必要:無] (共通列)
 	- update_user [定義:無 必要:無] (共通列)
 		- historyId / 履歴ID [定義:無 必要:無]
@@ -380,6 +380,7 @@
 - プロパティ/stakeholder.symbol: 未実施
 - プロパティ/stakeholder.update_user.symbol: 未実施
 - プロパティ/symbol: 未実施
+- プロパティ/updateAt: 未実施
 - プロパティ/update_user.symbol: 未実施
 - モデル/共通列(モレ・ダブリ): 未実施
 - モデル/画面の項目との一致(モレ・ダブリ): 未実施

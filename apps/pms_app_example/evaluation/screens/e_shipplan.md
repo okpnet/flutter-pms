@@ -196,7 +196,7 @@
 	- remarks / 備考 [定義:有 必要:有] (共通列)
 	- shipping_order_detail_count [定義:無 必要:無]
 		- transShippingOrderId [定義:無 必要:無]
-	- updateAt / 更新日時 [定義:無 必要:無] (共通列)
+	- updateAt / 更新日時 [定義:有 必要:有] (共通列)
 	- remove / 削除 [定義:無 必要:無] (共通列)
 	- update_user [定義:有 必要:無] (共通列)
 		- historyId / 履歴ID [定義:無 必要:無]
@@ -232,7 +232,7 @@
 - ダブリ: 
 
 ## 画面の項目
-- 表示: arrival, carrier, code, date, order, remarks, update_user_name, update_user_pronunciation
+- 表示: arrival, carrier, code, date, order, remarks, update_at, update_user_name, update_user_pronunciation
 - モデルに無い(モレ): arrival, carrier, date, order
 - 重複して結び付く(ダブリ): 
 
@@ -244,6 +244,7 @@
 - プロパティ/stakeholder.master.update_user.symbol: 未実施
 - プロパティ/symbol: 未実施
 - プロパティ/remarks: 未実施
+- プロパティ/updateAt: 未実施
 - プロパティ/update_user.name.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施
 - プロパティ/update_user.name.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue: 未実施
 - プロパティ/update_user.symbol: 未実施

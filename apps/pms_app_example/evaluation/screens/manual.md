@@ -24,7 +24,7 @@
 	- mstrDocumentTierId / 文書階層ID [定義:無 必要:無]
 	- revision / レビジョン [定義:無 必要:無] (共通列)
 	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
-	- updateAt / 更新日時 [定義:無 必要:無] (共通列)
+	- updateAt / 更新日時 [定義:無 必要:有] (共通列)
 	- remove / 削除 [定義:無 必要:無] (共通列)
 	- update_user [定義:無 必要:無] (共通列)
 		- historyId / 履歴ID [定義:無 必要:無]
@@ -249,6 +249,7 @@
 
 ## テストの実行(履歴)
 - プロパティ/symbol: 未実施
+- プロパティ/updateAt: 未実施
 - プロパティ/update_user.symbol: 未実施
 - プロパティ/manual_content.symbol: 未実施
 - プロパティ/manual_content.update_user.symbol: 未実施

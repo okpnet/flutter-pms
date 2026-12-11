@@ -13,12 +13,18 @@
     "displayed": [
       "item",
       "role",
-      "seq"
+      "seq",
+      "update_at",
+      "update_user_name",
+      "update_user_pronunciation"
     ],
     "unbound": [
       "item",
       "role",
-      "seq"
+      "seq",
+      "update_at",
+      "update_user_name",
+      "update_user_pronunciation"
     ],
     "boundTwice": []
   },

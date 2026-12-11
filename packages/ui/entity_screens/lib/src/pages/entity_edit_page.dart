@@ -1072,6 +1072,8 @@ class _ChildSectionState extends State<_ChildSection> {
                       money: scope.money,
                       languageCode: scope.languageCode,
                       provisionalMark: scope.strings.provisionalMark,
+                      updateAtLabel: scope.strings.updateAtLabel,
+                      updaterLabel: scope.strings.updaterLabel,
                     ),
                     items: data.records,
                     rowKey: (r) => r.id,
@@ -1264,6 +1266,8 @@ class _ReverseSectionState extends State<_ReverseSection> {
                     money: scope.money,
                     languageCode: scope.languageCode,
                     provisionalMark: scope.strings.provisionalMark,
+                    updateAtLabel: scope.strings.updateAtLabel,
+                    updaterLabel: scope.strings.updaterLabel,
                   ),
                 ];
                 return SizedBox(

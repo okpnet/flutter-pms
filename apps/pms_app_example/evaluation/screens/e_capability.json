@@ -364,7 +364,7 @@
             "type": "Datetime",
             "logical": "更新日時",
             "common": true,
-            "onScreen": false,
+            "onScreen": true,
             "needed": true
           },
           {
@@ -669,6 +669,7 @@
       "reference_value",
       "remarks",
       "step",
+      "update_at",
       "update_user_name",
       "update_user_pronunciation"
     ],

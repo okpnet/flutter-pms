@@ -74,7 +74,7 @@
 	- transMrpSuggestionId [定義:無 必要:無]
 	- reflectedTransMrpRunId [定義:無 必要:無]
 	- remarks [定義:無 必要:無] (共通列)
-	- updateAt [定義:無 必要:無] (共通列)
+	- updateAt [定義:有 必要:有] (共通列)
 
 ## 共通列
 - 必要: remarks, symbol, updateAt
@@ -83,8 +83,8 @@
 - ダブリ: 
 
 ## 画面の項目
-- 表示: cancel_quantity, change_at, customer_cause, from_mrp, has_settlement, is_advance, is_cancel, is_date_change, is_deliver, is_discontinue, is_hold, is_inventory_request, is_operations_plan, is_order_detail, is_postpone, is_purchase_detail, is_quantity_change, is_reflected, is_release, is_resume, is_root, is_scrap, is_shipping_order_detail, is_stop, is_unreflected, is_visiter, item, new_date, new_quantity, old_date, old_quantity, quality_cause, reason, supplier_cause, symbol
-- モデルに無い(モレ): item, symbol
+- 表示: cancel_quantity, change_at, customer_cause, from_mrp, has_settlement, is_advance, is_cancel, is_date_change, is_deliver, is_discontinue, is_hold, is_inventory_request, is_operations_plan, is_order_detail, is_postpone, is_purchase_detail, is_quantity_change, is_reflected, is_release, is_resume, is_root, is_scrap, is_shipping_order_detail, is_stop, is_unreflected, is_visiter, item, new_date, new_quantity, old_date, old_quantity, quality_cause, reason, supplier_cause, symbol, update_at, update_user_name, update_user_pronunciation
+- モデルに無い(モレ): item, symbol, update_user_name, update_user_pronunciation
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)
@@ -124,6 +124,7 @@
 - プロパティ/oldDate: 未実施
 - プロパティ/newDate: 未実施
 - プロパティ/reason: 未実施
+- プロパティ/updateAt: 未実施
 - モデル/共通列(モレ・ダブリ): 未実施
 - モデル/画面の項目との一致(モレ・ダブリ): 未実施
 - 機能/テーブル・行・セル: 未実施

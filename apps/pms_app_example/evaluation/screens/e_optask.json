@@ -12,11 +12,17 @@
   "screenFields": {
     "displayed": [
       "seq",
-      "task"
+      "task",
+      "update_at",
+      "update_user_name",
+      "update_user_pronunciation"
     ],
     "unbound": [
       "seq",
-      "task"
+      "task",
+      "update_at",
+      "update_user_name",
+      "update_user_pronunciation"
     ],
     "boundTwice": []
   },

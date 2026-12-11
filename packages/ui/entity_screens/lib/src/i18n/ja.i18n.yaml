@@ -8,6 +8,7 @@ newTitle: ${name}情報の登録
 backToList: 一覧に戻る
 belowLabel: 配下
 updaterLabel: 更新者
+updateAtLabel: 更新日時
 belowCount: 配下 ${count}
 requiredMark: 必須
 back: 戻る

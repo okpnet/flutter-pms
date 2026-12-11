@@ -105,10 +105,16 @@
     "displayed": [
       "item",
       "on_hand_quantity",
+      "update_at",
+      "update_user_name",
+      "update_user_pronunciation",
       "visiter_count"
     ],
     "unbound": [
-      "item"
+      "item",
+      "update_at",
+      "update_user_name",
+      "update_user_pronunciation"
     ],
     "boundTwice": []
   },

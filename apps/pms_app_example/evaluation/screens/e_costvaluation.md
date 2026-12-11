@@ -20,8 +20,8 @@
 - ダブリ: 
 
 ## 画面の項目
-- 表示: amount, evaluated_quantity, external_quantity, item, quantity
-- モデルに無い(モレ): item
+- 表示: amount, evaluated_quantity, external_quantity, item, quantity, update_at, update_user_name, update_user_pronunciation
+- モデルに無い(モレ): item, update_at, update_user_name, update_user_pronunciation
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)

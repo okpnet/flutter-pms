@@ -243,7 +243,10 @@
       "location",
       "qty",
       "reserved",
-      "safety"
+      "safety",
+      "update_at",
+      "update_user_name",
+      "update_user_pronunciation"
     ],
     "unbound": [
       "avail",
@@ -252,7 +255,10 @@
       "location",
       "qty",
       "reserved",
-      "safety"
+      "safety",
+      "update_at",
+      "update_user_name",
+      "update_user_pronunciation"
     ],
     "boundTwice": []
   },

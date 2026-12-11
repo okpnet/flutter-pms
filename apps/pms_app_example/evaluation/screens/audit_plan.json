@@ -3080,7 +3080,7 @@
             "logical": "更新日時",
             "common": true,
             "onScreen": false,
-            "needed": false
+            "needed": true
           },
           {
             "property": "remove",
@@ -3634,6 +3634,10 @@
     },
     {
       "name": "プロパティ/symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/updateAt",
       "history": []
     },
     {

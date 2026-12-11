@@ -8,13 +8,34 @@ library;
 /// 更新者の表示を入れる値のキー(実体の定義の項目ではない)。
 const String entityUpdaterKey = 'update_user_name';
 
+/// 更新日時の表示(`yyyy-MM-dd HH:mm`)を入れる値のキー。
+const String entityUpdateAtKey = 'update_at';
+
 /// 読み込んだ行 [node](生成されたモデルの行、または JSON の Map)から、更新者の表示
 /// (`名前`、読みがあれば `名前(読み)`)を作る。更新者を読み込んでいない行は空の Map。
 ///
 /// 生成された型は画面ごとに別のため、プロパティ名(`update_user`・`name`・`value.nodes`)で読む。
 Map<String, String> entityUpdaterValue(dynamic node) {
   final label = _updaterLabel(node);
-  return label.isEmpty ? const {} : {entityUpdaterKey: label};
+  final at = _updateAtText(node);
+  return {
+    if (at.isNotEmpty) entityUpdateAtKey: at,
+    if (label.isNotEmpty) entityUpdaterKey: label,
+  };
+}
+
+/// 更新日時(生成された型は `updateAt`(DateTime)、JSON の Map は `updateAt`(日時の文字列))。
+String _updateAtText(dynamic node) {
+  try {
+    final raw = node is Map ? node['updateAt'] : node.updateAt;
+    final at = raw is DateTime ? raw : DateTime.tryParse('$raw');
+    if (at == null) return '';
+    final l = at.toLocal();
+    String two(int n) => n.toString().padLeft(2, '0');
+    return '${l.year}-${two(l.month)}-${two(l.day)} ${two(l.hour)}:${two(l.minute)}';
+  } catch (_) {
+    return '';
+  }
 }
 
 // ignore_for_file: avoid_dynamic_calls

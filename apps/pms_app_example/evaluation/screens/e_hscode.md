@@ -5,8 +5,8 @@
 - 対応するクラス: item: hscode(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/item/lib/src/entities/item_definitions.dart)
 
 ## 画面の項目
-- 表示: code, iso3166_3, mstr_item_id, remarks
-- モデルに無い(モレ): code, iso3166_3, mstr_item_id, remarks
+- 表示: code, iso3166_3, mstr_item_id, remarks, update_at, update_user_name, update_user_pronunciation
+- モデルに無い(モレ): code, iso3166_3, mstr_item_id, remarks, update_at, update_user_name, update_user_pronunciation
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)

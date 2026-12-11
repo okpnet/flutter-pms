@@ -5,8 +5,8 @@
 - 対応するクラス: resource: inspectionformula(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/resource/lib/src/entities/resource_definitions.dart)
 
 ## 画面の項目
-- 表示: expr
-- モデルに無い(モレ): expr
+- 表示: expr, update_at, update_user_name, update_user_pronunciation
+- モデルに無い(モレ): expr, update_at, update_user_name, update_user_pronunciation
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)

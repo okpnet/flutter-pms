@@ -121,7 +121,7 @@
             "logical": "更新日時",
             "common": true,
             "onScreen": false,
-            "needed": false
+            "needed": true
           },
           {
             "property": "remove",
@@ -164,6 +164,10 @@
     "boundTwice": []
   },
   "tests": [
+    {
+      "name": "プロパティ/updateAt",
+      "history": []
+    },
     {
       "name": "モデル/共通列(モレ・ダブリ)",
       "history": []

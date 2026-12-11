@@ -14,7 +14,7 @@
 	- complaintApprovalPatternId / 異常の承認パターン [定義:無 必要:無]
 	- disposalApprovalPatternId / 処置の承認パターン [定義:無 必要:無]
 	- recurrencePreventionApprovalPatternId / 再発防止の承認パターン [定義:無 必要:無]
-	- updateAt / 更新日時 [定義:無 必要:無] (共通列)
+	- updateAt / 更新日時 [定義:無 必要:有] (共通列)
 	- remove / 削除 [定義:無 必要:無] (共通列)
 
 ## 共通列
@@ -29,6 +29,7 @@
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)
+- プロパティ/updateAt: 未実施
 - モデル/共通列(モレ・ダブリ): 未実施
 - モデル/画面の項目との一致(モレ・ダブリ): 未実施
 - 機能/テーブル・行・セル: 未実施

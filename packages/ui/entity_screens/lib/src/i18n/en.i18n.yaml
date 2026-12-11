@@ -6,6 +6,7 @@ editTitle: Edit ${name}
 newTitle: New ${name}
 belowLabel: Below
 updaterLabel: Updated by
+updateAtLabel: Updated at
 belowCount: ${count} below
 requiredMark: Required
 back: Back

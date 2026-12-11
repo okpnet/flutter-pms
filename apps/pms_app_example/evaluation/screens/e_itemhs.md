@@ -5,8 +5,8 @@
 - 対応するクラス: item: itemhs(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/item/lib/src/entities/item_definitions.dart)
 
 ## 画面の項目
-- 表示: hs
-- モデルに無い(モレ): hs
+- 表示: hs, update_at, update_user_name, update_user_pronunciation
+- モデルに無い(モレ): hs, update_at, update_user_name, update_user_pronunciation
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)

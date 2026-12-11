@@ -119,8 +119,8 @@
             "type": "Datetime",
             "logical": "更新日時",
             "common": true,
-            "onScreen": false,
-            "needed": false
+            "onScreen": true,
+            "needed": true
           },
           {
             "property": "remove",
@@ -414,6 +414,7 @@
     "displayed": [
       "date",
       "file",
+      "update_at",
       "update_user_name",
       "update_user_pronunciation"
     ],
@@ -426,6 +427,10 @@
   "tests": [
     {
       "name": "プロパティ/symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/updateAt",
       "history": []
     },
     {

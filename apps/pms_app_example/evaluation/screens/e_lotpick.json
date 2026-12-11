@@ -104,10 +104,16 @@
     "displayed": [
       "quantity",
       "release",
-      "symbol"
+      "symbol",
+      "update_at",
+      "update_user_name",
+      "update_user_pronunciation"
     ],
     "unbound": [
-      "symbol"
+      "symbol",
+      "update_at",
+      "update_user_name",
+      "update_user_pronunciation"
     ],
     "boundTwice": []
   },

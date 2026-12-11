@@ -145,7 +145,7 @@
 	- appliedAt [定義:無 必要:無]
 	- symbol [定義:無 必要:有] (共通列)
 	- remarks [定義:無 必要:無] (共通列)
-	- updateAt [定義:無 必要:無] (共通列)
+	- updateAt [定義:無 必要:有] (共通列)
 - packages/model_providers/production_plan_model/lib/src/graphql/mrp_run_page/mrp_run_page_read.graphql(パスの先頭: mrp_run)
 	- transMrpRunId [定義:無 必要:無]
 	- isCalculated / 計算済み(確定・破棄を待っている) [定義:無 必要:無]
@@ -207,6 +207,7 @@
 - プロパティ/equipment.symbol: 未実施
 - プロパティ/equipment.item.symbol: 未実施
 - プロパティ/symbol: 未実施
+- プロパティ/updateAt: 未実施
 - プロパティ/mrp_run.symbol: 未実施
 - プロパティ/mrp_pegging.symbol: 未実施
 - モデル/共通列(モレ・ダブリ): 未実施

@@ -8,6 +8,7 @@ import '../file_transfer.dart';
 import '../i18n/strings.g.dart';
 import '../money_format.dart';
 import '../record.dart';
+import '../updater.dart';
 
 /// 実体の画面が共通で使うもの(登録簿・表示名・共通の文字列)。
 class EntityScope {
@@ -89,6 +90,8 @@ List<ColumnDefinition<EntityRecord>> columnsOf(
   MoneyFormat money = MoneyFormat.standard,
   String languageCode = 'ja',
   String provisionalMark = '(仮)',
+  String? updateAtLabel,
+  String? updaterLabel,
 }) => [
   for (final f in definition.fields)
     if (f.inList)
@@ -151,4 +154,20 @@ List<ColumnDefinition<EntityRecord>> columnsOf(
           return value;
         },
       ),
+  // 更新日時・更新者(取得元が値を入れた行に出る。編集・保存の対象ではない)
+  if (updateAtLabel != null)
+    ColumnDefinition<EntityRecord>(
+      key: entityUpdateAtKey,
+      label: updateAtLabel,
+      readOnly: true,
+      type: ColumnType.time,
+      getter: (r) => r.valueOf(entityUpdateAtKey),
+    ),
+  if (updaterLabel != null)
+    ColumnDefinition<EntityRecord>(
+      key: entityUpdaterKey,
+      label: updaterLabel,
+      readOnly: true,
+      getter: (r) => r.valueOf(entityUpdaterKey),
+    ),
 ];

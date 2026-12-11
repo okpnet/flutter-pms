@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import '../catalog.dart';
 import '../definition.dart';
 import '../record.dart';
-import '../updater.dart';
 import 'entity_scope.dart';
 
 /// 実体の台帳(テーブル構造。ツリーの実体はツリー構造)。
@@ -456,15 +455,9 @@ class _EntityListPageState extends State<EntityListPage> {
         money: scope.money,
         languageCode: scope.languageCode,
         provisionalMark: scope.strings.provisionalMark,
+        updateAtLabel: scope.strings.updateAtLabel,
+        updaterLabel: scope.strings.updaterLabel,
       ),
-      // 更新者(取得元が値を入れた行があるときだけ。編集・保存の対象ではない)
-      if (records.any((r) => r.values.containsKey(entityUpdaterKey)))
-        ColumnDefinition<EntityRecord>(
-          key: entityUpdaterKey,
-          label: scope.strings.updaterLabel,
-          readOnly: true,
-          getter: (r) => r.valueOf(entityUpdaterKey),
-        ),
     ];
     final hasActions =
         widget.onAction != null && loaded.definition.rowActions.isNotEmpty;
@@ -731,7 +724,10 @@ class _Loaded {
 /// 台帳で左に固定する列のキー(名称・読みの右まで。名称の列が無い実体は固定しない)。
 /// 画面が狭いときは、表が自動で固定を外す。
 String? _frozenKey(EntityDefinition definition) {
-  final keys = [for (final f in definition.fields) if (f.inList) f.key];
+  final keys = [
+    for (final f in definition.fields)
+      if (f.inList) f.key,
+  ];
   for (final k in const ['pronunciation', 'name']) {
     if (keys.contains(k)) return k;
   }

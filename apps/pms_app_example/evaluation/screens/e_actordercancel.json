@@ -13,12 +13,18 @@
     "displayed": [
       "item",
       "quantity",
-      "reason"
+      "reason",
+      "update_at",
+      "update_user_name",
+      "update_user_pronunciation"
     ],
     "unbound": [
       "item",
       "quantity",
-      "reason"
+      "reason",
+      "update_at",
+      "update_user_name",
+      "update_user_pronunciation"
     ],
     "boundTwice": []
   },

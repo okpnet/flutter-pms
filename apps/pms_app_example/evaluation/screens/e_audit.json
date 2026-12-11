@@ -3079,8 +3079,8 @@
             "type": "Datetime",
             "logical": "更新日時",
             "common": true,
-            "onScreen": false,
-            "needed": false
+            "onScreen": true,
+            "needed": true
           },
           {
             "property": "remove",
@@ -3381,6 +3381,7 @@
       "scheduled_start_date",
       "staff_id",
       "title",
+      "update_at",
       "update_user_name",
       "update_user_pronunciation"
     ],
@@ -3454,6 +3455,10 @@
     },
     {
       "name": "プロパティ/remarks",
+      "history": []
+    },
+    {
+      "name": "プロパティ/updateAt",
       "history": []
     },
     {

@@ -156,11 +156,17 @@
       "symbol",
       "transferred",
       "unit_cost",
-      "unit_value"
+      "unit_value",
+      "update_at",
+      "update_user_name",
+      "update_user_pronunciation"
     ],
     "unbound": [
       "item",
-      "symbol"
+      "symbol",
+      "update_at",
+      "update_user_name",
+      "update_user_pronunciation"
     ],
     "boundTwice": []
   },

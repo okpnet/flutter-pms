@@ -85,7 +85,7 @@
 		- faxNumber [定義:無 必要:無]
 	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
 	- remarks / 備考 [定義:無 必要:無] (共通列)
-	- updateAt / 更新日時 [定義:無 必要:無] (共通列)
+	- updateAt / 更新日時 [定義:有 必要:有] (共通列)
 	- remove / 削除 [定義:無 必要:無] (共通列)
 	- update_user [定義:有 必要:無] (共通列)
 		- historyId / 履歴ID [定義:無 必要:無]
@@ -121,7 +121,7 @@
 - ダブリ: 
 
 ## 画面の項目
-- 表示: address1, address2, building, code, country_code_2, fax_number, name, nickname, phone, pronunciation, update_user_name, update_user_pronunciation, zip_code
+- 表示: address1, address2, building, code, country_code_2, fax_number, name, nickname, phone, pronunciation, update_at, update_user_name, update_user_pronunciation, zip_code
 - モデルに無い(モレ): address1, address2, building, country_code_2, fax_number, phone, zip_code
 - 重複して結び付く(ダブリ): 
 
@@ -131,6 +131,7 @@
 - プロパティ/labels.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue: 未実施
 - プロパティ/labels.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue: 未実施
 - プロパティ/symbol: 未実施
+- プロパティ/updateAt: 未実施
 - プロパティ/update_user.name.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施
 - プロパティ/update_user.name.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue: 未実施
 - プロパティ/update_user.symbol: 未実施

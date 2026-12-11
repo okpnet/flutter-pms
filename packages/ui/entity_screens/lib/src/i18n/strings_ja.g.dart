@@ -63,6 +63,9 @@ class EntityScreenStrings with BaseTranslations<EntityScreenLocale, EntityScreen
 	/// ja: '更新者'
 	String get updaterLabel => '更新者';
 
+	/// ja: '更新日時'
+	String get updateAtLabel => '更新日時';
+
 	/// ja: '配下 ${count}'
 	String belowCount({required Object count}) => '配下 ${count}';
 
@@ -394,6 +397,7 @@ extension on EntityScreenStrings {
 			'backToList' => '一覧に戻る',
 			'belowLabel' => '配下',
 			'updaterLabel' => '更新者',
+			'updateAtLabel' => '更新日時',
 			'belowCount' => ({required Object count}) => '配下 ${count}',
 			'requiredMark' => '必須',
 			'back' => '戻る',

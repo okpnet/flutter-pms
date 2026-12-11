@@ -5,8 +5,8 @@
 - 対応するクラス: organization: deptkind(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/organization/lib/src/entities/organization_definitions.dart)
 
 ## 画面の項目
-- 表示: detail, name
-- モデルに無い(モレ): detail, name
+- 表示: detail, name, update_at, update_user_name, update_user_pronunciation
+- モデルに無い(モレ): detail, name, update_at, update_user_name, update_user_pronunciation
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)

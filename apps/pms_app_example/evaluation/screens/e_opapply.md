@@ -5,8 +5,8 @@
 - 対応するクラス: production_process: opapply(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/production_process/lib/src/entities/production_process_definitions.dart)
 
 ## 画面の項目
-- 表示: item
-- モデルに無い(モレ): item
+- 表示: item, update_at, update_user_name, update_user_pronunciation
+- モデルに無い(モレ): item, update_at, update_user_name, update_user_pronunciation
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)

@@ -12,11 +12,17 @@
   "screenFields": {
     "displayed": [
       "maker",
-      "partno"
+      "partno",
+      "update_at",
+      "update_user_name",
+      "update_user_pronunciation"
     ],
     "unbound": [
       "maker",
-      "partno"
+      "partno",
+      "update_at",
+      "update_user_name",
+      "update_user_pronunciation"
     ],
     "boundTwice": []
   },

@@ -39,7 +39,7 @@
 		- transPurchaseDetailId [定義:無 必要:無]
 	- purchase_rec_count [定義:無 必要:無]
 		- transPurchaseDetailId [定義:無 必要:無]
-	- updateAt / 更新日時 [定義:無 必要:無] (共通列)
+	- updateAt / 更新日時 [定義:有 必要:有] (共通列)
 	- remove / 削除 [定義:無 必要:無] (共通列)
 	- update_user [定義:有 必要:無] (共通列)
 		- historyId / 履歴ID [定義:無 必要:無]
@@ -75,7 +75,7 @@
 - ダブリ: 
 
 ## 画面の項目
-- 表示: amount_base, cancel_closed, cancel_quantity, fixed_price, item_id, material_supply, open_quantity, paid_supply, period, price_adjustment, quantity, rate_provisional, received_quantity, remaining_quantity, remarks, restocking_purchase, stop, trans_resource_plan_id, unit_price, update_user_name, update_user_pronunciation
+- 表示: amount_base, cancel_closed, cancel_quantity, fixed_price, item_id, material_supply, open_quantity, paid_supply, period, price_adjustment, quantity, rate_provisional, received_quantity, remaining_quantity, remarks, restocking_purchase, stop, trans_resource_plan_id, unit_price, update_at, update_user_name, update_user_pronunciation
 - モデルに無い(モレ): amount_base, cancel_closed, open_quantity, rate_provisional, received_quantity, remaining_quantity
 - 重複して結び付く(ダブリ): 
 
@@ -94,6 +94,7 @@
 - プロパティ/remarks: 未実施
 - プロパティ/cancelQuantity: 未実施
 - プロパティ/stop: 未実施
+- プロパティ/updateAt: 未実施
 - プロパティ/update_user.name.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施
 - プロパティ/update_user.name.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue: 未実施
 - プロパティ/update_user.symbol: 未実施

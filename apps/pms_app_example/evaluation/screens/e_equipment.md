@@ -441,7 +441,7 @@
 		- mstrEquipmentId [定義:無 必要:無]
 	- equipment_provision_count [定義:無 必要:無]
 		- mstrEquipmentId [定義:無 必要:無]
-	- updateAt / 更新日時 [定義:無 必要:無] (共通列)
+	- updateAt / 更新日時 [定義:有 必要:有] (共通列)
 	- remove / 削除 [定義:無 必要:無] (共通列)
 	- update_user [定義:有 必要:無] (共通列)
 		- historyId / 履歴ID [定義:無 必要:無]
@@ -477,7 +477,7 @@
 - ダブリ: 
 
 ## 画面の項目
-- 表示: category, code, control_code, item, label_code, location, update_user_name, update_user_pronunciation
+- 表示: category, code, control_code, item, label_code, location, update_at, update_user_name, update_user_pronunciation
 - モデルに無い(モレ): category, item, location
 - 重複して結び付く(ダブリ): 
 
@@ -496,6 +496,7 @@
 - プロパティ/locations.symbol: 未実施
 - プロパティ/locations.update_user.symbol: 未実施
 - プロパティ/symbol: 未実施
+- プロパティ/updateAt: 未実施
 - プロパティ/update_user.name.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施
 - プロパティ/update_user.name.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue: 未実施
 - プロパティ/update_user.symbol: 未実施

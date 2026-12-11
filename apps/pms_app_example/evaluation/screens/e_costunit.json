@@ -128,10 +128,16 @@
       "production_cost",
       "purchase_cost",
       "rate_missing",
-      "unit_cost"
+      "unit_cost",
+      "update_at",
+      "update_user_name",
+      "update_user_pronunciation"
     ],
     "unbound": [
-      "item"
+      "item",
+      "update_at",
+      "update_user_name",
+      "update_user_pronunciation"
     ],
     "boundTwice": []
   },

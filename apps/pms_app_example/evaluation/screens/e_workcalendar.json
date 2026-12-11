@@ -176,8 +176,8 @@
             "type": "Datetime",
             "logical": "更新日時",
             "common": true,
-            "onScreen": false,
-            "needed": false
+            "onScreen": true,
+            "needed": true
           },
           {
             "property": "remove",
@@ -220,11 +220,16 @@
       "holiday",
       "remarks",
       "start_time",
+      "update_at",
+      "update_user_name",
+      "update_user_pronunciation",
       "work_date",
       "work_interval"
     ],
     "unbound": [
       "equipment",
+      "update_user_name",
+      "update_user_pronunciation",
       "work_interval"
     ],
     "boundTwice": []
@@ -248,6 +253,10 @@
     },
     {
       "name": "プロパティ/remarks",
+      "history": []
+    },
+    {
+      "name": "プロパティ/updateAt",
       "history": []
     },
     {

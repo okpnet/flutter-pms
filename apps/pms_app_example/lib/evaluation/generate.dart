@@ -31,7 +31,7 @@ Map<String, Map<String, Object?>> generateScreenDocs({
     final q = e['query'] as String?;
     final s = e['schema'] as String?;
     out[id] = buildScreenDoc(
-      entry: e['updater'] == true
+      entry: _hasAuditColumns(e)
           ? {
               ...e,
               // 台帳の「更新者」の列(名前・読み)。取得元が更新者の名前と読みを渡している画面
@@ -64,7 +64,7 @@ Map<String, Map<String, Object?>> generateScreenDocs({
       ],
       displayed: {
         if (e['entity'] != null) ...displayedOf(e['entity'] as String),
-        if (e['updater'] == true) ...['update_user_name', 'update_user_pronunciation'],
+        if (_hasAuditColumns(e)) ...['update_at', 'update_user_name', 'update_user_pronunciation'],
       },
       screenCode: screenCodeOf(codes, e['screen'] as String? ?? ''),
       existing: existing,
@@ -72,3 +72,6 @@ Map<String, Map<String, Object?>> generateScreenDocs({
   }
   return out;
 }
+
+/// 台帳の表に、更新日時・更新者(名前・読み)の列がある画面(実体の台帳。`entity_screens` の `columnsOf`)。
+bool _hasAuditColumns(Map<String, dynamic> e) => e['entity'] != null || e['updater'] == true;

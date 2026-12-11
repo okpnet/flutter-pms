@@ -31,7 +31,7 @@
 		- mediaType / メディアタイプ [定義:無 必要:無]
 	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
 	- remarks / 備考 [定義:有 必要:有] (共通列)
-	- updateAt / 更新日時 [定義:無 必要:無] (共通列)
+	- updateAt / 更新日時 [定義:有 必要:有] (共通列)
 	- remove / 削除 [定義:無 必要:無] (共通列)
 
 ## 共通列
@@ -41,14 +41,15 @@
 - ダブリ: 
 
 ## 画面の項目
-- 表示: file, name, remarks
-- モデルに無い(モレ): file
+- 表示: file, name, remarks, update_at, update_user_name, update_user_pronunciation
+- モデルに無い(モレ): file, update_user_name, update_user_pronunciation
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)
 - プロパティ/labels.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施
 - プロパティ/symbol: 未実施
 - プロパティ/remarks: 未実施
+- プロパティ/updateAt: 未実施
 - モデル/共通列(モレ・ダブリ): 未実施
 - モデル/画面の項目との一致(モレ・ダブリ): 未実施
 - 機能/テーブル・行・セル: 未実施

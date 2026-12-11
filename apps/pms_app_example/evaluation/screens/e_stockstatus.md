@@ -35,8 +35,8 @@
 - ダブリ: 
 
 ## 画面の項目
-- 表示: avail, container, item, location, qty, reserved, safety
-- モデルに無い(モレ): avail, container, item, location, qty, reserved, safety
+- 表示: avail, container, item, location, qty, reserved, safety, update_at, update_user_name, update_user_pronunciation
+- モデルに無い(モレ): avail, container, item, location, qty, reserved, safety, update_at, update_user_name, update_user_pronunciation
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)

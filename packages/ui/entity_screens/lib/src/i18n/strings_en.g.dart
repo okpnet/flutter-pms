@@ -46,6 +46,7 @@ class EntityScreenStringsEn extends EntityScreenStrings with BaseTranslations<En
 	@override String newTitle({required Object name}) => 'New ${name}';
 	@override String get belowLabel => 'Below';
 	@override String get updaterLabel => 'Updated by';
+	@override String get updateAtLabel => 'Updated at';
 	@override String belowCount({required Object count}) => '${count} below';
 	@override String get requiredMark => 'Required';
 	@override String get back => 'Back';
@@ -215,6 +216,7 @@ extension on EntityScreenStringsEn {
 			'newTitle' => ({required Object name}) => 'New ${name}',
 			'belowLabel' => 'Below',
 			'updaterLabel' => 'Updated by',
+			'updateAtLabel' => 'Updated at',
 			'belowCount' => ({required Object count}) => '${count} below',
 			'requiredMark' => 'Required',
 			'back' => 'Back',

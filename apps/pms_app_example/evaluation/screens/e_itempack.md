@@ -5,8 +5,8 @@
 - 対応するクラス: item: itempack(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/item/lib/src/entities/item_definitions.dart)
 
 ## 画面の項目
-- 表示: d, h, label, unit, w
-- モデルに無い(モレ): d, h, label, unit, w
+- 表示: d, h, label, unit, update_at, update_user_name, update_user_pronunciation, w
+- モデルに無い(モレ): d, h, label, unit, update_at, update_user_name, update_user_pronunciation, w
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)

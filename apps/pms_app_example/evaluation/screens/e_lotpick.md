@@ -18,8 +18,8 @@
 - ダブリ: 
 
 ## 画面の項目
-- 表示: quantity, release, symbol
-- モデルに無い(モレ): symbol
+- 表示: quantity, release, symbol, update_at, update_user_name, update_user_pronunciation
+- モデルに無い(モレ): symbol, update_at, update_user_name, update_user_pronunciation
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)

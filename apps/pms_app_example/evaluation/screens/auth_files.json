@@ -122,7 +122,7 @@
             "logical": "更新日時",
             "common": true,
             "onScreen": false,
-            "needed": false
+            "needed": true
           },
           {
             "property": "remove",
@@ -420,6 +420,10 @@
   "tests": [
     {
       "name": "プロパティ/symbol",
+      "history": []
+    },
+    {
+      "name": "プロパティ/updateAt",
       "history": []
     },
     {

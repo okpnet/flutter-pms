@@ -5,8 +5,8 @@
 - 対応するクラス: quality: odrimp(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/quality/lib/src/entities/quality_definitions.dart)
 
 ## 画面の項目
-- 表示: risk
-- モデルに無い(モレ): risk
+- 表示: risk, update_at, update_user_name, update_user_pronunciation
+- モデルに無い(モレ): risk, update_at, update_user_name, update_user_pronunciation
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)

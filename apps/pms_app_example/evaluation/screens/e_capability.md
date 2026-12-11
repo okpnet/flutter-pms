@@ -38,7 +38,7 @@
 	- remarks / 備考 [定義:有 必要:有] (共通列)
 	- staff_capability_count [定義:無 必要:無]
 		- mstrCapabilityId [定義:無 必要:無]
-	- updateAt / 更新日時 [定義:無 必要:有] (共通列)
+	- updateAt / 更新日時 [定義:有 必要:有] (共通列)
 	- remove / 削除 [定義:無 必要:無] (共通列)
 	- update_user [定義:有 必要:無] (共通列)
 		- historyId / 履歴ID [定義:無 必要:無]
@@ -74,7 +74,7 @@
 - ダブリ: 
 
 ## 画面の項目
-- 表示: code, detail, max, min, name, pronunciation, reference_value, remarks, step, update_user_name, update_user_pronunciation
+- 表示: code, detail, max, min, name, pronunciation, reference_value, remarks, step, update_at, update_user_name, update_user_pronunciation
 - モデルに無い(モレ): 
 - 重複して結び付く(ダブリ): 
 

@@ -23,8 +23,8 @@
 - ダブリ: 
 
 ## 画面の項目
-- 表示: access_path, can_write, from_department, from_staff, staff
-- モデルに無い(モレ): access_path, staff
+- 表示: access_path, can_write, from_department, from_staff, staff, update_at, update_user_name, update_user_pronunciation
+- モデルに無い(モレ): access_path, staff, update_at, update_user_name, update_user_pronunciation
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)

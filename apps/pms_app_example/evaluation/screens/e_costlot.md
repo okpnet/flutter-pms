@@ -25,8 +25,8 @@
 - ダブリ: 
 
 ## 画面の項目
-- 表示: amount, evaluated, external_owned, held, item, quantity, symbol, transferred, unit_cost, unit_value
-- モデルに無い(モレ): item, symbol
+- 表示: amount, evaluated, external_owned, held, item, quantity, symbol, transferred, unit_cost, unit_value, update_at, update_user_name, update_user_pronunciation
+- モデルに無い(モレ): item, symbol, update_at, update_user_name, update_user_pronunciation
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)

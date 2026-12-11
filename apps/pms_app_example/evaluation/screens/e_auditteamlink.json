@@ -11,10 +11,16 @@
   ],
   "screenFields": {
     "displayed": [
-      "team"
+      "team",
+      "update_at",
+      "update_user_name",
+      "update_user_pronunciation"
     ],
     "unbound": [
-      "team"
+      "team",
+      "update_at",
+      "update_user_name",
+      "update_user_pronunciation"
     ],
     "boundTwice": []
   },
