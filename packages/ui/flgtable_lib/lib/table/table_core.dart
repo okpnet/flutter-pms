@@ -1700,7 +1700,7 @@ abstract class _TableBaseState<T, W extends TableWidgetBase<T>>
               Expanded(
                 child: Text(
                   col.label,
-                  textAlign: col.textAlign,
+                  textAlign: TextAlign.center, // 列名は、型によらず中央寄せ
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: context.textStyleMode(size: (t) => t.titleSmall),

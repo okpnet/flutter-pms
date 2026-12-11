@@ -105,7 +105,7 @@ usecase_path,name_ja,name_en,feature,public
 /e/invreq,引き当て予約,Inventory allocation request,work_record,false
 /e/certificate,成績書,Certificate,work_record,false
 /e/workrec,作業実績,Work record,work_record,false
-/e/mrpvisiter,ビジター品目,Visiter item,work_record,false
+/e/mrpvisiter,ロットの品目経路照会,Visiter item,work_record,false
 /e/stockstatus,在庫状況,Stock status,work_record,false
 /organization/approval-defaults,標準の承認パターン,Standard approval patterns,organization,false
 /organization/approval-steps,承認の段,Approval steps,organization,false

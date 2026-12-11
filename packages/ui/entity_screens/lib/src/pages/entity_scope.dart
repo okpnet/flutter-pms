@@ -104,6 +104,7 @@ List<ColumnDefinition<EntityRecord>> columnsOf(
         key: f.key,
         label: labels.field(definition.key, f.key),
         readOnly: f.readOnly,
+        textAlign: f.kind == FieldKind.flag ? TextAlign.center : null,
         type: switch (f.kind) {
           FieldKind.number => ColumnType.number,
           FieldKind.date => ColumnType.time,
@@ -152,7 +153,8 @@ List<ColumnDefinition<EntityRecord>> columnsOf(
           if (f.kind == FieldKind.reference) {
             return names[f.key]?[value] ?? value;
           }
-          if (f.kind == FieldKind.flag) return value == flagOn ? yes : no;
+          // 真偽は、言語に依らない印(オン = ✓、オフ = 空)を中央に出す
+          if (f.kind == FieldKind.flag) return value == flagOn ? '✓' : '';
           if (f.kind == FieldKind.condition && value.isNotEmpty) {
             return ConditionValue.displayOf(value);
           }

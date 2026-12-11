@@ -290,11 +290,11 @@ void main() {
   });
 
   group('台帳', () {
-    testWidgets('真偽の列は はい/いいえ、無効になった単価は文言を出す', (tester) async {
+    testWidgets('真偽の列は ✓(オン)と空(オフ)で中央、無効になった単価は文言を出す', (tester) async {
       final item = columnsOf(_item, _Labels(), const {});
       final purchase = item.firstWhere((c) => c.key == 'purchase');
-      expect(purchase.getter(_r('x', {'purchase': '1'})), 'はい');
-      expect(purchase.getter(_r('x', {'purchase': ''})), 'いいえ');
+      expect(purchase.getter(_r('x', {'purchase': '1'})), '✓');
+      expect(purchase.getter(_r('x', {'purchase': ''})), '');
       final sup = columnsOf(_sup, _Labels(), const {});
       final cost = sup.firstWhere((c) => c.key == 'cost');
       expect(cost.getter(_r('x', {'cost': '', 'asking': '1'})), '言い値（都度確認）');
