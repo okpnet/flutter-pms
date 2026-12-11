@@ -409,7 +409,7 @@ scalar UUID
     final entries = (manifest['screens'] as List).cast<Map<String, dynamic>>();
 
     Set<String> displayedOf(String key) {
-      for (final m in featureModules.whereType<EntityFeatureModule>()) {
+      for (final m in featureModules.whereType<EntityDefinitionSource>()) {
         for (final d in m.definitions) {
           if (d.key == key) return {for (final f in d.fields) if (!f.hidden) f.key};
         }

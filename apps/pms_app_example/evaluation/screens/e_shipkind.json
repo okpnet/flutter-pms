@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "id": "e_shipkind",
+  "path": "/e/shipkind",
+  "name": "配送区分(台帳・編集)",
+  "feature": "shared_master",
+  "screenCode": "HK",
+  "model": null,
+  "classes": [
+    "shared_master: shipkind(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/shared_master/lib/src/entities/shared_master_definitions.dart)"
+  ],
+  "screenFields": {
+    "displayed": [
+      "code",
+      "name",
+      "nickname",
+      "pronunciation",
+      "remarks",
+      "update_at",
+      "update_user_name",
+      "update_user_pronunciation"
+    ],
+    "unbound": [
+      "code",
+      "name",
+      "nickname",
+      "pronunciation",
+      "remarks",
+      "update_at",
+      "update_user_name",
+      "update_user_pronunciation"
+    ],
+    "boundTwice": []
+  },
+  "tests": [
+    {
+      "name": "モデル/対応するクラス",
+      "history": []
+    },
+    {
+      "name": "機能/テーブル・行・セル",
+      "history": []
+    },
+    {
+      "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",
+      "history": []
+    },
+    {
+      "name": "機能/ダイアログ",
+      "history": []
+    },
+    {
+      "name": "機能/ローディング",
+      "history": []
+    },
+    {
+      "name": "動作/クリック・タップ",
+      "history": []
+    },
+    {
+      "name": "動作/スクロール・スライド",
+      "history": []
+    },
+    {
+      "name": "動作/フォーカス",
+      "history": []
+    },
+    {
+      "name": "その他",
+      "history": []
+    }
+  ]
+}

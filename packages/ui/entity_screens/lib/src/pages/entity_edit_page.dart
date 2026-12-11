@@ -278,7 +278,11 @@ class _EntityEditPageState extends State<EntityEditPage> {
               f.kind == FieldKind.reference ||
               f.kind == FieldKind.flag ||
               f.kind == FieldKind.file)
-          ? (_chosen[f.key] ?? '')
+          ? (f.isYesNoChoice
+                ? (_chosen[f.key] ?? '').isEmpty
+                      ? yesNoOff // チェックなし = いいえ
+                      : _chosen[f.key]!
+                : (_chosen[f.key] ?? ''))
           : (_text[f.key]?.text ?? ''),
   };
 
@@ -593,7 +597,7 @@ class _EntityEditPageState extends State<EntityEditPage> {
 
   /// 項目名を枠の上に出し、必須は「必須」のチップを添える(真偽の項目は、チェックの横に名前があるため、そのまま)。
   Widget _labeled(FieldDefinition f, Widget field) =>
-      f.kind == FieldKind.flag && !f.readOnly
+      (f.kind == FieldKind.flag || f.isYesNoChoice) && !f.readOnly
       ? field
       : _labeledText(_label(f), f.required && !f.readOnly, field);
 
@@ -705,6 +709,7 @@ class _EntityEditPageState extends State<EntityEditPage> {
           errorText: _error(f.key),
         );
       case FieldKind.choice:
+        if (f.isYesNoChoice) return _yesNoField(f);
         return _dropdown(f, [
           for (final o in f.options) EntityOption(o, o),
         ], strings);
@@ -767,6 +772,33 @@ class _EntityEditPageState extends State<EntityEditPage> {
             value: on,
             onChanged: change,
           ),
+        if (error != null)
+          Text(
+            error,
+            key: ValueKey('flagError:${f.key}'),
+            style: TextStyle(color: Theme.of(context).colorScheme.error),
+          ),
+      ],
+    );
+  }
+
+  /// 「はい」「いいえ」の選択([FieldDefinition.isYesNoChoice])を、チェックボックスで入力する(値は「はい」「いいえ」のまま)。
+  Widget _yesNoField(FieldDefinition f) {
+    final error = _error(f.key);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        CheckboxListTile(
+          key: ValueKey('flag:${f.key}'),
+          contentPadding: EdgeInsets.zero,
+          controlAffinity: ListTileControlAffinity.leading,
+          title: Text(_label(f)),
+          value: _chosen[f.key] == yesNoOn,
+          onChanged: (v) => setState(() {
+            _chosen[f.key] = (v ?? false) ? yesNoOn : yesNoOff;
+            _errors = {..._errors}..remove(f.key);
+          }),
+        ),
         if (error != null)
           Text(
             error,

@@ -125,10 +125,17 @@ class EntityScreenStringsNotifier extends Notifier<EntityScreenStrings> {
 /// (子の台帳の新規は `?parent=<親のid>`。子の台帳に一覧のパスは無い)。
 ///
 /// パターン: Template Method(画面の流れは土台、実体の中身は継承側が差し込む)
-abstract class EntityFeatureModule implements FeatureModule, MenuContributor {
+/// 実体の定義を持つモジュール。束ねるモジュール(例: 共有マスタ)も、中の定義を返せる(評価・検査が読む)。
+abstract interface class EntityDefinitionSource {
+  List<EntityDefinition> get definitions;
+}
+
+abstract class EntityFeatureModule
+    implements FeatureModule, MenuContributor, EntityDefinitionSource {
   const EntityFeatureModule();
 
   /// この機能の全実体の定義(子の台帳を含む)。
+  @override
   List<EntityDefinition> get definitions;
 
   /// 実体キー → サンプルの行。

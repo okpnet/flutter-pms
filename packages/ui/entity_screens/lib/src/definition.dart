@@ -31,6 +31,10 @@ enum FieldKind {
   file,
 }
 
+/// [FieldDefinition.isYesNoChoice] の、オン・オフの値。
+const String yesNoOn = 'はい';
+const String yesNoOff = 'いいえ';
+
 /// [FieldKind.flag] がオンのときの値。
 const String flagOn = '1';
 
@@ -120,6 +124,13 @@ class FieldDefinition {
 
   /// [FieldKind.choice] の選択肢。
   final List<String> options;
+
+  /// 選択肢が「はい」「いいえ」の 2 つだけの選択(真偽を文字で持つ取得元)。台帳は中央の印(✓)、編集はチェックボックスで出す。値は取得元との約束のまま「はい」「いいえ」。
+  bool get isYesNoChoice =>
+      kind == FieldKind.choice &&
+      options.length == 2 &&
+      options[0] == yesNoOn &&
+      options[1] == yesNoOff;
 
   /// [FieldKind.reference] の参照先の実体キー。
   final String? reference;

@@ -645,7 +645,15 @@
     },
     {
       "name": "その他",
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-11T21:55:57.639902",
+          "grade": "C",
+          "nc": [],
+          "comment": "",
+          "location": "/e/order"
+        }
+      ]
     }
   ]
 }

@@ -8,7 +8,7 @@ import 'package:pms_app_example/evaluation/screen_eval.dart';
 
 /// 実体の定義から、画面に定義されている項目のキー(隠していないもの)を引く。
 Set<String> displayedKeysOf(String entityKey) {
-  for (final m in featureModules.whereType<EntityFeatureModule>()) {
+  for (final m in featureModules.whereType<EntityDefinitionSource>()) {
     for (final d in m.definitions) {
       if (d.key == entityKey) {
         return {for (final f in d.fields) if (!f.hidden) f.key};

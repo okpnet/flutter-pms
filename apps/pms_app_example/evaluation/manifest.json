@@ -519,6 +519,39 @@
       "schema": "packages/model_providers/resource_model/lib/src/graphql/schema.graphql"
     },
     {
+      "id": "e_stakeholder",
+      "path": "/e/stakeholder",
+      "name": "利害関係者(顧客台帳・外部供給者台帳・編集)",
+      "feature": "shared_master",
+      "screen": "stakeholder",
+      "entity": "stakeholder",
+      "query": "packages/model_providers/shared_master_model/lib/src/graphql/stakeholder_page/stakeholder_page_read.graphql",
+      "schema": "packages/model_providers/shared_master_model/lib/src/graphql/schema.graphql",
+      "bind": {
+        "labels.sharedDictionaryBySharedDictionaryNameId": [
+          "name"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryPronunciationId": [
+          "pronunciation"
+        ],
+        "labels.sharedDictionaryBySharedDictionaryNicknameId": [
+          "nickname"
+        ]
+      },
+      "updater": true
+    },
+    {
+      "id": "e_shipkind",
+      "path": "/e/shipkind",
+      "name": "配送区分(台帳・編集)",
+      "feature": "shared_master",
+      "screen": "shipkind",
+      "entity": "shipkind",
+      "classes": [
+        "shared_master: shipkind(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/shared_master/lib/src/entities/shared_master_definitions.dart)"
+      ]
+    },
+    {
       "id": "e_order",
       "path": "/e/order",
       "name": "受注(台帳・編集)",
