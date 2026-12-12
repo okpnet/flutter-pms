@@ -299,10 +299,17 @@ abstract class EntityFeatureModule
         GoRoute(
           path: listPath(d.key),
           builder: (context, state) {
-            final nested = _nestedReplacing(d.key);
+            final filter = _withPrefix(state.uri, _filterPrefix);
+            final nested = _nestedReplacing(d.key, filter);
             return nested != null
-                ? _nested(nested, parentKey: d.key)
-                : _list(d.key, _withPrefix(state.uri, _filterPrefix));
+                ? Consumer(
+                    builder: (context, ref, _) => _nested(
+                      nested,
+                      parentKey: d.key,
+                      parentHidden: listHiddenFields(ref, d.key, filter),
+                    ),
+                  )
+                : _list(d.key, filter);
           },
           routes: [
             // ':id' より先に置く('new'・'pick' が id として解釈されないように)
@@ -490,24 +497,28 @@ abstract class EntityFeatureModule
   ) async => false;
 
   /// 親 [parentKey] の台帳を「表の中の表」にする子の実体のキー(無ければ null)。
-  String? _nestedReplacing(String parentKey) => definitions
+  /// 親の台帳の絞り込み [filter] が、子の親の絞り込み([NestedList.where])を満たすものだけ。
+  /// 絞り込みを持つ子(顧客台帳・外部供給者台帳の担当者など)は、その絞り込みで開いたときだけ選ばれる。
+  String? _nestedReplacing(String parentKey, [Map<String, String> filter = const {}]) => definitions
       .where(
         (d) =>
             d.nest != null &&
             d.nest!.replacesParent &&
-            d.nest!.parent == parentKey,
+            d.nest!.parent == parentKey &&
+            d.nest!.where.entries.every((e) => filter[e.key] == e.value),
       )
       .firstOrNull
       ?.key;
 
   /// 表の中の表の画面(親の表の各行に、子の表を入れる)。[parentKey] を渡すと、親の台帳として開く。
-  Widget _nested(String key, {String? parentKey}) => Consumer(
+  Widget _nested(String key, {String? parentKey, Set<String> parentHidden = const {}}) => Consumer(
     builder: (context, ref, _) {
       final bus = ref.read(commandBusProvider);
       final scope = _scope(ref);
       return EntityNestedPage(
         entityKey: key,
         scope: scope,
+        parentHiddenFields: parentHidden,
         title: parentKey == null ? null : scope.labels.entity(parentKey),
         onNewParent: parentKey == null
             ? null

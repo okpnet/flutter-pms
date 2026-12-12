@@ -23,7 +23,11 @@ class EntityNestedPage extends StatefulWidget {
     this.title,
     this.onNewParent,
     this.onEditParent,
+    this.parentHiddenFields = const {},
   });
+
+  /// 親の表に出さない項目(台帳の絞り込みで意味が一定の項目など)。
+  final Set<String> parentHiddenFields;
 
   /// 子の実体のキー。
   final String entityKey;
@@ -132,10 +136,11 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
   /// 親の表に出す項目(文字・数値・参照・真偽の先頭から 5つまで)。
   List<FieldDefinition> _parentFields(EntityDefinition d) => [
     for (final f in d.fields)
-      if (f.kind == FieldKind.text ||
+      if (!widget.parentHiddenFields.contains(f.key) &&
+          (f.kind == FieldKind.text ||
           f.kind == FieldKind.number ||
           f.kind == FieldKind.reference ||
-          f.kind == FieldKind.flag)
+          f.kind == FieldKind.flag))
         f,
   ].take(5).toList();
 

@@ -9,7 +9,7 @@ import 'package:shared_master/shared_master.dart';
 void main() {
   group('検証用サーバー: 共有マスタの取得元', () {
     serverTest('利害関係者の一覧を、画面の値(名称は言語コード ja、役割は はい/いいえ)で取得できる', (server) async {
-      final stakeholder = sharedMasterRepositories(server.provider.client).single;
+      final stakeholder = sharedMasterRepositories(server.provider.client).firstWhere((r) => r.definition.key == 'stakeholder');
       final rows = await stakeholder.find(take: 20);
       expect(rows, isNotEmpty);
       expect(rows.first.valueOf('code'), isNotEmpty);
@@ -23,16 +23,26 @@ void main() {
 
     test('定義: 利害関係者は書き込める。配送区分は読み取り専用。必須の検証は通信しない', () async {
       final repos = sharedMasterRepositories(GraphQLClient(link: HttpLink('http://localhost:1'), cache: GraphQLCache()));
-      final def = repos.single.definition;
+      final stakeholder = repos.firstWhere((r) => r.definition.key == 'stakeholder');
+      final def = stakeholder.definition;
+      // 顧客台帳・外部供給者台帳の担当者は、読み取り専用の子の台帳
+      expect(
+        repos.map((r) => r.definition.key),
+        containsAll(['customercontact', 'suppliercontact']),
+      );
+      for (final r in repos.where((r) => r.definition.key.endsWith('contact'))) {
+        expect(r.definition.viewOnly, isTrue);
+        expect(r.definition.nest?.replacesParent, isTrue);
+      }
       expect(def.key, 'stakeholder');
       expect(def.viewOnly, isFalse);
       expect(def.fields.firstWhere((f) => f.key == 'mstr_shipping_kind_id').readOnly, isTrue);
       expect(def.fields.firstWhere((f) => f.key == 'name').readOnly, isFalse);
-      await expectLater(repos.single.save(const EntityRecord(id: '', values: {})), throwsA(isA<EntityValidationException>()));
+      await expectLater(stakeholder.save(const EntityRecord(id: '', values: {})), throwsA(isA<EntityValidationException>()));
     });
 
     serverTest('利害関係者を登録・更新・削除(論理削除)できる。更新は渡した項目だけ変わる。コード重複は検証エラー', (server) async {
-      final repo = sharedMasterRepositories(server.provider.client).single;
+      final repo = sharedMasterRepositories(server.provider.client).firstWhere((r) => r.definition.key == 'stakeholder');
       final code = 'TST-${DateTime.now().millisecondsSinceEpoch}';
       String? id;
       // 通貨は必須(DB の既定値は無い)。登録済みの利害関係者の通貨を借りる

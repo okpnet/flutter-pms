@@ -34,12 +34,9 @@ StakeholderContactSummaryFields: &StakeholderContactSummaryFields
       <<: *AppellationLabelsReadFields
     - mail
     - name: address
-      as: address
       arrayType: toFirstOne
       using: info_address_id
-      from: info_address
-      pick:
-        - phone
+      <<: *AddressReadFields
 
 # ステークホルダー読み込み
 StakeholderReadFields: &StakeholderReadFields

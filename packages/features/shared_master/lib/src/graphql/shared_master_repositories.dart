@@ -5,6 +5,7 @@ import 'package:graphql/client.dart';
 import 'package:pms_graphql/pms_graphql.dart' show AuditUser, AuditUserSource;
 import 'package:shared_master_model/shared_master_model.dart';
 
+import '../entities/contact_ledger_definitions.dart';
 import '../entities/shared_master_definitions.dart';
 
 /// 共有マスタの実体の取得元(GraphQL 版)。アプリが [GraphQLClient] を渡して組み立て、
@@ -36,8 +37,17 @@ List<IEntityRepository> sharedMasterRepositories(
   final language = _LanguageCode(client);
   return [
     _StakeholderRepository(_stakeholderDefinition, client, language, auditUser),
+    // 顧客台帳・外部供給者台帳の「表の中の表」の担当者(読み取り専用。同じ担当者を、役割ごとの実体として出す)
+    for (final key in contactLedgerEntityKeys)
+      _ContactRepository(
+        sharedMasterContactLedgerDefinitions.firstWhere((d) => d.key == key),
+        client,
+        language,
+      ),
   ];
 }
+
+
 
 /// 生成された定義(DB に合わせた項目)を使う。配送区分は、読み取り専用にする(上の説明)。
 final EntityDefinition _stakeholderDefinition = () {
@@ -107,6 +117,79 @@ class _LanguageCode {
     }
     throw StateError('言語コード ja が見つかりません');
   }
+}
+
+/// 担当者(読み取り専用)。利害関係者の ID を親にして、氏名・部署・電話・メールを出す。
+class _ContactRepository implements IEntityRepository {
+  _ContactRepository(this.definition, this.client, this.language);
+
+  @override
+  final EntityDefinition definition;
+  final GraphQLClient client;
+  final _LanguageCode language;
+
+  static String _dict(dynamic d) =>
+      LocalizedValues.fromDictionary(d).resolve('ja');
+
+  Future<List<EntityRecord>> _all() async {
+    final result = await client.query$StakeholderContactSummaryPageRead(
+      Options$Query$StakeholderContactSummaryPageRead(
+        variables: Variables$Query$StakeholderContactSummaryPageRead.fromJson({
+          'first': 100000,
+          'languageCodeId': await language.id,
+        }),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    return [
+      for (final c
+          in result.parsedData?.allMstrStakeholderContacts?.nodes ??
+              const <
+                Query$StakeholderContactSummaryPageRead$allMstrStakeholderContacts$nodes?
+              >[])
+        if (c != null)
+          EntityRecord(
+            id: c.mstrStakeholderContactId,
+            parentId: c.mstrStakeholderId,
+            values: {
+              'name': _dict(
+                c.contactPersonLabels?.sharedDictionaryBySharedDictionaryNameId,
+              ),
+              'dept': _dict(
+                c.departmentLabels?.sharedDictionaryBySharedDictionaryNameId,
+              ),
+              'tel': c.address?.phone ?? '',
+              'mail': c.mail ?? '',
+            },
+          ),
+    ];
+  }
+
+  @override
+  Future<List<EntityRecord>> find({
+    required int take,
+    int skip = 0,
+    Expression? predicate,
+    SortExpression? orders,
+  }) async => (await _all()).skip(skip).take(take).toList();
+
+  @override
+  Future<EntityRecord?> findById(String id) async =>
+      (await _all()).where((r) => r.id == id).firstOrNull;
+
+  @override
+  Future<List<EntityRecord>> findByParent(String? parentId) async =>
+      (await _all()).where((r) => r.parentId == parentId).toList();
+
+  @override
+  Future<EntityRecord> save(EntityRecord record) =>
+      throw UnsupportedError('担当者は読み取り専用です');
+
+  @override
+  Future<void> remove(String id) =>
+      throw UnsupportedError('担当者は読み取り専用です');
 }
 
 class _StakeholderRepository implements IEntityRepository {

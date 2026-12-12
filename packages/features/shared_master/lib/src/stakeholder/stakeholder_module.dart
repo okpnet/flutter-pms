@@ -3,6 +3,7 @@ import 'package:feature_shared/feature_shared.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quality/quality_api.dart' show ComplaintRegisterDestination;
 
+import '../entities/contact_ledger_definitions.dart';
 import '../i18n/strings_provider.dart';
 import '../shared_master_entity_module.dart';
 import 'stakeholder_destinations.dart';
@@ -22,14 +23,17 @@ class StakeholderModule extends SharedMasterEntityModule {
   List<EntityDefinition> get definitions => [
     for (final d in super.definitions)
       d.key == stakeholderEntityKey ? withRowAction(d, _complaintAction) : d,
+    // 顧客台帳・外部供給者台帳の「表の中の表」の担当者(読み取り専用)
+    ...sharedMasterContactLedgerDefinitions,
   ];
 
   @override
   EntityLabels labelsOf(WidgetRef ref) {
     final t = ref.watch(sharedMasterStringsProvider);
-    return ExtraFieldLabels(super.labelsOf(ref), {
-      '$stakeholderEntityKey.complaint': t.complaintAction.stakeholder,
-    });
+    return ExtraFieldLabels(
+      _ContactAliasLabels(super.labelsOf(ref)),
+      {'$stakeholderEntityKey.complaint': t.complaintAction.stakeholder},
+    );
   }
 
   @override
@@ -141,4 +145,23 @@ class StakeholderModule extends SharedMasterEntityModule {
       }, backing: stakeholderEntityKey);
     }
   }
+}
+
+/// 顧客台帳・外部供給者台帳の担当者(`customercontact`・`suppliercontact`)の表示名は、担当者(`contact`)と同じ。
+class _ContactAliasLabels implements EntityLabels {
+  const _ContactAliasLabels(this.base);
+
+  final EntityLabels base;
+
+  static String _key(String k) => contactLedgerEntityKeys.contains(k) ? 'contact' : k;
+
+  @override
+  String entity(String entityKey) => base.entity(_key(entityKey));
+
+  @override
+  String field(String entityKey, String fieldKey) => base.field(_key(entityKey), fieldKey);
+
+  @override
+  String reverse(String entityKey, String reverseEntityKey) =>
+      base.reverse(entityKey, _key(reverseEntityKey));
 }
