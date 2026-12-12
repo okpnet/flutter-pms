@@ -466,6 +466,24 @@ enum VPurchaseDetailBalancesOrderBy {
   PRIMARY_KEY_DESC
 }
 
+enum VPurchaseDetailUnreservedsOrderBy {
+  NATURAL
+  TRANS_PURCHASE_DETAIL_ID_ASC
+  TRANS_PURCHASE_DETAIL_ID_DESC
+  SYMBOL_ASC
+  SYMBOL_DESC
+  MSTR_ITEM_ID_ASC
+  MSTR_ITEM_ID_DESC
+  QUANTITY_ASC
+  QUANTITY_DESC
+  RESERVED_ASC
+  RESERVED_DESC
+  UNRESERVED_ASC
+  UNRESERVED_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
 enum VPurchaseRecAmountsOrderBy {
   NATURAL
   TRANS_PURCHASE_REC_ID_ASC
@@ -695,6 +713,7 @@ type Query {
   allVPurchaseDeliveryCompliances(first: Int, offset: Int, orderBy: [VPurchaseDeliveryCompliancesOrderBy!] = [NATURAL], filter: VPurchaseDeliveryComplianceFilter): VPurchaseDeliveryCompliancesConnection
   allVPurchaseDetailAmounts(first: Int, offset: Int, orderBy: [VPurchaseDetailAmountsOrderBy!] = [PRIMARY_KEY_ASC], filter: VPurchaseDetailAmountFilter): VPurchaseDetailAmountsConnection
   allVPurchaseDetailBalances(first: Int, offset: Int, orderBy: [VPurchaseDetailBalancesOrderBy!] = [PRIMARY_KEY_ASC], filter: VPurchaseDetailBalanceFilter): VPurchaseDetailBalancesConnection
+  allVPurchaseDetailUnreserveds(first: Int, offset: Int, orderBy: [VPurchaseDetailUnreservedsOrderBy!] = [PRIMARY_KEY_ASC], filter: VPurchaseDetailUnreservedFilter): VPurchaseDetailUnreservedsConnection
   allVPurchaseRecAmounts(first: Int, offset: Int, orderBy: [VPurchaseRecAmountsOrderBy!] = [PRIMARY_KEY_ASC], filter: VPurchaseRecAmountFilter): VPurchaseRecAmountsConnection
   mstrItemSupplierByMstrItemSupplierId(mstrItemSupplierId: UUID!): MstrItemSupplier
   mstrStakeholderByMstrStakeholderId(mstrStakeholderId: UUID!): MstrStakeholder
@@ -1050,6 +1069,21 @@ type VPurchaseDetailPurchaseRecCount {
 
 type VPurchaseDetailPurchaseRezCount {
   transPurchaseDetailId: UUID
+}
+
+type VPurchaseDetailUnreserved {
+  transPurchaseDetailId: UUID!
+  symbol: String
+  mstrItemId: UUID
+  quantity: BigFloat
+  reserved: BigFloat
+  unreserved: BigFloat
+}
+
+type VPurchaseDetailUnreservedsConnection {
+  nodes: [VPurchaseDetailUnreserved]!
+  pageInfo: PageInfo!
+  totalCount: Int!
 }
 
 type VPurchasePurchaseDetailCount {
@@ -2673,6 +2707,20 @@ input VPurchaseDetailPurchaseRezCountFilter {
   and: [VPurchaseDetailPurchaseRezCountFilter!]
   or: [VPurchaseDetailPurchaseRezCountFilter!]
   not: VPurchaseDetailPurchaseRezCountFilter
+}
+
+input VPurchaseDetailUnreservedFilter {
+  transPurchaseDetailId: UUIDFilter
+  symbol: StringFilter
+  mstrItemId: UUIDFilter
+  quantity: BigFloatFilter
+  reserved: BigFloatFilter
+  unreserved: BigFloatFilter
+  transPurchaseDetailByTransPurchaseDetailIdExists: Boolean
+  mstrItemByMstrItemIdExists: Boolean
+  and: [VPurchaseDetailUnreservedFilter!]
+  or: [VPurchaseDetailUnreservedFilter!]
+  not: VPurchaseDetailUnreservedFilter
 }
 
 input VPurchasePurchaseDetailCountFilter {

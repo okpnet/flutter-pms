@@ -110,6 +110,18 @@ void main() {
         Map<String, dynamic>.from((result as Ok<Map<dynamic, dynamic>>).value),
       );
     });
+    serverTest('OperationsPlanUnreservedPageRead', (server) async {
+      final result = await server.provider.query(
+        QueryOptions(
+          document: documentNodeQueryOperationsPlanUnreservedPageRead,
+          variables: Variables$Query$OperationsPlanUnreservedPageRead(first: 1).toJson(),
+        ),
+      );
+      expect(result, isA<Ok<Map<dynamic, dynamic>>>(), reason: '$result');
+      Query$OperationsPlanUnreservedPageRead.fromJson(
+        Map<String, dynamic>.from((result as Ok<Map<dynamic, dynamic>>).value),
+      );
+    });
     serverTest('OrderDetailPlanningPageRead', (server) async {
       final result = await server.provider.query(
         QueryOptions(

@@ -1,0 +1,32 @@
+# purchase_detail_unreserved_page画面 - Read(一覧取得クエリ)
+#
+# 画面仕様: gql/*.yaml #PurchaseDetailUnreservedPage
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+query PurchaseDetailUnreservedPageRead(
+  $first: Int!
+  $offset: Int
+  $filter: VPurchaseDetailUnreservedFilter = {and: []}
+  $orderBy: [VPurchaseDetailUnreservedsOrderBy!]
+) {
+  allVPurchaseDetailUnreserveds(
+    first: $first
+    offset: $offset
+    orderBy: $orderBy
+    filter: { and: [$filter] }
+  ) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      transPurchaseDetailId
+      symbol
+      mstrItemId
+      quantity
+      reserved
+      unreserved
+    }
+  }
+}

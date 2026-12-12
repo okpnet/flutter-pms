@@ -530,6 +530,36 @@ enum VItemOnHandsOrderBy {
   PRIMARY_KEY_DESC
 }
 
+enum VItemSupplierCostsOrderBy {
+  NATURAL
+  MSTR_ITEM_SUPPLIER_ID_ASC
+  MSTR_ITEM_SUPPLIER_ID_DESC
+  ITEM_ID_ASC
+  ITEM_ID_DESC
+  SUPPLIER_ID_ASC
+  SUPPLIER_ID_DESC
+  PRIORITY_ASC
+  PRIORITY_DESC
+  MSTR_CURRENCY_ID_ASC
+  MSTR_CURRENCY_ID_DESC
+  CURRENCY_CODE_ASC
+  CURRENCY_CODE_DESC
+  CURRENCY_SYMBOL_ASC
+  CURRENCY_SYMBOL_DESC
+  COST_ASC
+  COST_DESC
+  RATE_ASC
+  RATE_DESC
+  PROVISIONAL_ASC
+  PROVISIONAL_DESC
+  COST_BASE_ASC
+  COST_BASE_DESC
+  SYMBOL_ASC
+  SYMBOL_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
 type CreateMstrItemKindPayload {
   mstrItemKind: MstrItemKind
 }
@@ -1031,6 +1061,7 @@ type Query {
   allMstrTaskGroups(first: Int, offset: Int, orderBy: [MstrTaskGroupsOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrTaskGroupFilter): MstrTaskGroupsConnection
   allMstrTaskLocations(first: Int, offset: Int, orderBy: [MstrTaskLocationsOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrTaskLocationFilter): MstrTaskLocationsConnection
   allVItemOnHands(first: Int, offset: Int, orderBy: [VItemOnHandsOrderBy!] = [PRIMARY_KEY_ASC], filter: VItemOnHandFilter): VItemOnHandsConnection
+  allVItemSupplierCosts(first: Int, offset: Int, orderBy: [VItemSupplierCostsOrderBy!] = [PRIMARY_KEY_ASC], filter: VItemSupplierCostFilter): VItemSupplierCostsConnection
   mstrEquipmentAvailableByMstrEquipmentAvailableId(mstrEquipmentAvailableId: UUID!): MstrEquipmentAvailable
   mstrItemByMstrItemId(mstrItemId: UUID!): MstrItem
   mstrItemActualSizeByMstrItemActualSizeId(mstrItemActualSizeId: UUID!): MstrItemActualSize
@@ -1216,6 +1247,27 @@ type VItemOnHandsConnection {
 
 type VItemSizeKindItemActualSizeCount {
   mstrItemSizeKindId: UUID
+}
+
+type VItemSupplierCost {
+  mstrItemSupplierId: UUID!
+  itemId: UUID
+  supplierId: UUID
+  priority: Int
+  mstrCurrencyId: UUID
+  currencyCode: String
+  currencySymbol: String
+  cost: BigFloat
+  rate: BigFloat
+  provisional: Boolean
+  costBase: BigFloat
+  symbol: String
+}
+
+type VItemSupplierCostsConnection {
+  nodes: [VItemSupplierCost]!
+  pageInfo: PageInfo!
+  totalCount: Int!
 }
 
 type VOperationItemOperationCount {
@@ -3529,6 +3581,28 @@ input VItemSizeKindItemActualSizeCountFilter {
   and: [VItemSizeKindItemActualSizeCountFilter!]
   or: [VItemSizeKindItemActualSizeCountFilter!]
   not: VItemSizeKindItemActualSizeCountFilter
+}
+
+input VItemSupplierCostFilter {
+  mstrItemSupplierId: UUIDFilter
+  itemId: UUIDFilter
+  supplierId: UUIDFilter
+  priority: IntFilter
+  mstrCurrencyId: UUIDFilter
+  currencyCode: StringFilter
+  currencySymbol: StringFilter
+  cost: BigFloatFilter
+  rate: BigFloatFilter
+  provisional: BooleanFilter
+  costBase: BigFloatFilter
+  symbol: StringFilter
+  mstrItemSupplierByMstrItemSupplierIdExists: Boolean
+  mstrItemByItemIdExists: Boolean
+  mstrStakeholderBySupplierIdExists: Boolean
+  mstrCurrencyByMstrCurrencyIdExists: Boolean
+  and: [VItemSupplierCostFilter!]
+  or: [VItemSupplierCostFilter!]
+  not: VItemSupplierCostFilter
 }
 
 input VOperationItemOperationCountFilter {

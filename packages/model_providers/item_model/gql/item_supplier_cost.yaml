@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../schema.json
+
+# 品目仕入先の単価(相手先の通貨のまま + 最新のレートで基準通貨へ換算した値。provisional は仮のレート)
+ItemSupplierCostPage:
+  kind: read
+  from: v_item_supplier_cost
+  filter: true
+  columns:
+    - mstr_item_supplier_id
+    - item_id
+    - supplier_id
+    - priority
+    - mstr_currency_id
+    - currency_code
+    - currency_symbol
+    - cost
+    - rate
+    - provisional
+    - cost_base
+    - symbol

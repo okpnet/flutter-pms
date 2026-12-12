@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../schema.json
+
+# 在庫状況(1行 = 在庫(ロット)1件。quantity は今の数量、available は出庫可能数、reserved は引当済み。数量はビューの列で、画面で計算しない)
+StockStatusPage:
+  kind: read
+  from: v_stock_status
+  filter: true
+  columns:
+    - trans_visiter_id
+    - symbol
+    - mstr_location_id
+    - trans_container_id
+    - mstr_item_id
+    - quantity
+    - safety
+    - reserved
+    - available

@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../schema.json
+
+# 生産計画の未引当数量(quantity 生産計画の数量・reserved 生産引当済み・unreserved 未引当)
+OperationsPlanUnreservedPage:
+  kind: read
+  from: v_operations_plan_unreserved
+  filter: true
+  columns:
+    - trans_operations_plan_id
+    - symbol
+    - mstr_item_id
+    - quantity
+    - reserved
+    - unreserved

@@ -1,0 +1,38 @@
+# item_supplier_cost_page画面 - Read(一覧取得クエリ)
+#
+# 画面仕様: gql/*.yaml #ItemSupplierCostPage
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+query ItemSupplierCostPageRead(
+  $first: Int!
+  $offset: Int
+  $filter: VItemSupplierCostFilter = {and: []}
+  $orderBy: [VItemSupplierCostsOrderBy!]
+) {
+  allVItemSupplierCosts(
+    first: $first
+    offset: $offset
+    orderBy: $orderBy
+    filter: { and: [$filter] }
+  ) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      mstrItemSupplierId
+      itemId
+      supplierId
+      priority
+      mstrCurrencyId
+      currencyCode
+      currencySymbol
+      cost
+      rate
+      provisional
+      costBase
+      symbol
+    }
+  }
+}

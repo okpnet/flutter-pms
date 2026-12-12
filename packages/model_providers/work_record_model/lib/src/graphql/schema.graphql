@@ -674,6 +674,30 @@ enum VShelfInventoryStatusesOrderBy {
   PRIMARY_KEY_DESC
 }
 
+enum VStockStatusesOrderBy {
+  NATURAL
+  TRANS_VISITER_ID_ASC
+  TRANS_VISITER_ID_DESC
+  SYMBOL_ASC
+  SYMBOL_DESC
+  MSTR_LOCATION_ID_ASC
+  MSTR_LOCATION_ID_DESC
+  TRANS_CONTAINER_ID_ASC
+  TRANS_CONTAINER_ID_DESC
+  MSTR_ITEM_ID_ASC
+  MSTR_ITEM_ID_DESC
+  QUANTITY_ASC
+  QUANTITY_DESC
+  SAFETY_ASC
+  SAFETY_DESC
+  RESERVED_ASC
+  RESERVED_DESC
+  AVAILABLE_ASC
+  AVAILABLE_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
 enum VVisiterHoldWithoutComplaintsOrderBy {
   NATURAL
   TRANS_VISITER_ID_ASC
@@ -953,6 +977,7 @@ type Query {
   allVExternalProperties(first: Int, offset: Int, orderBy: [VExternalPropertiesOrderBy!] = [PRIMARY_KEY_ASC], filter: VExternalPropertyFilter): VExternalPropertiesConnection
   allVMrpVisiterItems(first: Int, offset: Int, orderBy: [VMrpVisiterItemsOrderBy!] = [PRIMARY_KEY_ASC], filter: VMrpVisiterItemFilter): VMrpVisiterItemsConnection
   allVShelfInventoryStatuses(first: Int, offset: Int, orderBy: [VShelfInventoryStatusesOrderBy!] = [PRIMARY_KEY_ASC], filter: VShelfInventoryStatusFilter): VShelfInventoryStatusesConnection
+  allVStockStatuses(first: Int, offset: Int, orderBy: [VStockStatusesOrderBy!] = [PRIMARY_KEY_ASC], filter: VStockStatusFilter): VStockStatusesConnection
   allVVisiterHoldWithoutComplaints(first: Int, offset: Int, orderBy: [VVisiterHoldWithoutComplaintsOrderBy!] = [PRIMARY_KEY_ASC], filter: VVisiterHoldWithoutComplaintFilter): VVisiterHoldWithoutComplaintsConnection
   allVVisiterIssuables(first: Int, offset: Int, orderBy: [VVisiterIssuablesOrderBy!] = [PRIMARY_KEY_ASC], filter: VVisiterIssuableFilter): VVisiterIssuablesConnection
   allVVisiterItems(first: Int, offset: Int, orderBy: [VVisiterItemsOrderBy!] = [PRIMARY_KEY_ASC], filter: VVisiterItemFilter): VVisiterItemsConnection
@@ -1459,6 +1484,24 @@ type VShelfInventoryStatus {
 
 type VShelfInventoryStatusesConnection {
   nodes: [VShelfInventoryStatus]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type VStockStatus {
+  transVisiterId: UUID!
+  symbol: String
+  mstrLocationId: UUID
+  transContainerId: UUID
+  mstrItemId: UUID
+  quantity: BigFloat
+  safety: BigFloat
+  reserved: BigFloat
+  available: BigFloat
+}
+
+type VStockStatusesConnection {
+  nodes: [VStockStatus]!
   pageInfo: PageInfo!
   totalCount: Int!
 }
@@ -3532,6 +3575,25 @@ input VShelfInventoryStatusFilter {
   and: [VShelfInventoryStatusFilter!]
   or: [VShelfInventoryStatusFilter!]
   not: VShelfInventoryStatusFilter
+}
+
+input VStockStatusFilter {
+  transVisiterId: UUIDFilter
+  symbol: StringFilter
+  mstrLocationId: UUIDFilter
+  transContainerId: UUIDFilter
+  mstrItemId: UUIDFilter
+  quantity: BigFloatFilter
+  safety: BigFloatFilter
+  reserved: BigFloatFilter
+  available: BigFloatFilter
+  transVisiterByTransVisiterIdExists: Boolean
+  mstrLocationByMstrLocationIdExists: Boolean
+  transContainerByTransContainerIdExists: Boolean
+  mstrItemByMstrItemIdExists: Boolean
+  and: [VStockStatusFilter!]
+  or: [VStockStatusFilter!]
+  not: VStockStatusFilter
 }
 
 input VVisiterComplaintVisiterCountFilter {

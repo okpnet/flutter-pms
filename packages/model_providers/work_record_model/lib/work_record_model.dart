@@ -22,6 +22,7 @@ export 'src/contents/register_stakeholder_page_filter_spec.dart';
 export 'src/contents/register_work_plan_page_filter_spec.dart';
 export 'src/contents/register_work_record_page_filter_spec.dart';
 export 'src/contents/shelf_inventory_status_page_filter_spec.dart';
+export 'src/contents/stock_status_page_filter_spec.dart';
 export 'src/contents/visiter_hold_without_complaint_page_filter_spec.dart';
 export 'src/contents/visiter_issuable_page_filter_spec.dart';
 export 'src/contents/visiter_ledger_issue_page_filter_spec.dart';
@@ -78,6 +79,7 @@ export 'src/graphql/register_work_record_page/register_work_record_page_read.gra
 export 'src/graphql/register_work_record_start_page/register_work_record_start_page_call.graphql.dart';
 export 'src/graphql/schema.graphql.dart';
 export 'src/graphql/shelf_inventory_status_page/shelf_inventory_status_page_read.graphql.dart';
+export 'src/graphql/stock_status_page/stock_status_page_read.graphql.dart';
 export 'src/graphql/visiter_adjust_page/visiter_adjust_page_call.graphql.dart';
 export 'src/graphql/visiter_hold_without_complaint_page/visiter_hold_without_complaint_page_read.graphql.dart';
 export 'src/graphql/visiter_issuable_page/visiter_issuable_page_read.graphql.dart';

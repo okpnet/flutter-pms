@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../schema.json
+
+# 発注明細の未引当数量(quantity 発注数量・reserved 購買引当済み・unreserved 未引当)
+PurchaseDetailUnreservedPage:
+  kind: read
+  from: v_purchase_detail_unreserved
+  filter: true
+  columns:
+    - trans_purchase_detail_id
+    - symbol
+    - mstr_item_id
+    - quantity
+    - reserved
+    - unreserved
