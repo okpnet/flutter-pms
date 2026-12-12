@@ -18,7 +18,11 @@ class ChildTableDefinition<T, C> {
     this.rowKey,
     this.events,
     this.config = const TableConfig(),
+    this.initiallyExpanded = false,
   });
+
+  /// 真のとき、初めて表示した行は展開した状態にする(利用者が閉じた行は閉じたまま)。
+  final bool initiallyExpanded;
 
   final List<C> Function(T parent) arrayGetter;
   final List<ColumnDefinition<C>> columns;

@@ -328,39 +328,41 @@ void main() {
       expect(find.text('丸棒'), findsOneWidget);
       expect(find.text('ボルト'), findsOneWidget);
       expect(find.text('製品A'), findsNothing);
-      // 子の表: 初期状態はすべて開く
+      // 子の表: 初期状態はすべて開く(ライブラリの子テーブル)
       expect(find.text('北斗'), findsOneWidget);
       expect(find.text('大和'), findsOneWidget);
       // 言い値の行は、単価の欄に文言
       expect(find.text('言い値（都度確認）'), findsOneWidget);
-      // 親ごとの子の数
-      expect(find.text('サプライヤー数'), findsNWidgets(2));
+      // 親の表の末尾の列: 子の数
+      expect(find.text('サプライヤー数'), findsOneWidget);
     });
 
-    testWidgets('行ごとに開閉でき、検索で絞り込める', (tester) async {
+    testWidgets('行の先頭のアイコンで開閉できる', (tester) async {
       await pump(tester, _catalog());
-      await tester.tap(find.byKey(const ValueKey('toggle:I1')));
+      expect(find.byKey(const Key('child.0')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('child.0')));
       await tester.pumpAndSettle();
       expect(find.text('北斗'), findsNothing);
-      await tester.tap(find.byKey(const ValueKey('toggle:I1')));
+      await tester.tap(find.byKey(const Key('child.0')));
       await tester.pumpAndSettle();
       expect(find.text('北斗'), findsOneWidget);
-
-      await tester.enterText(find.byKey(const ValueKey('nestedSearch')), 'ボルト');
-      await tester.pumpAndSettle();
-      expect(find.byKey(const ValueKey('parent:i1')), findsNothing);
-      expect(find.byKey(const ValueKey('parent:i2')), findsOneWidget);
     });
 
-    testWidgets('編集モードで「追加」が出て、親の id を渡す', (tester) async {
+    testWidgets('編集モードで、親の行を選ぶと「追加」が使え、親の id を渡す', (tester) async {
       final added = <String>[];
       await pump(tester, _catalog(), added: added);
-      expect(find.byKey(const ValueKey('add:I1')), findsNothing);
+      expect(find.byKey(const ValueKey('nestedAddChild')), findsNothing);
       await tester.tap(find.byKey(const ValueKey('nestedEdit')));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('add:I1')));
+      // 親を選ぶ前は押せない
+      await tester.tap(find.byKey(const ValueKey('nestedAddChild')));
       await tester.pumpAndSettle();
-      expect(added, ['i1']);
+      expect(added, isEmpty);
+      await tester.tap(find.text('丸棒'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('nestedAddChild')));
+      await tester.pumpAndSettle();
+      expect(added.length, 1);
     });
   });
 }

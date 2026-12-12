@@ -10,8 +10,9 @@ import 'entity_scope.dart';
 
 /// 子の台帳を、親の表の各行に子の表を入れた「表の中の表」で出す画面([EntityDefinition.nest])。
 ///
-/// 親は絞り込み([NestedList.where])した行だけ。行ごとに開閉でき、初期状態はすべて開く。
-/// 子の表は `flgtable_lib` を使う。編集モードでは、親ごとの「追加」と、子の行から編集への遷移ができる。
+/// 親は絞り込み([NestedList.where])した行だけ。親も子も `flgtable_lib` の表で、親の行が持つ子を
+/// 子テーブル(`ChildTableDefinition`)として展開する(行ごとに開閉でき、初期状態はすべて開く)。
+/// 編集モードでは、親の行を選んで「追加」(その親の子を登録)と、子の行から編集への遷移ができる。
 /// 画面遷移は呼び出し側([onAdd]・[onEdit])が行い、戻ってきたら再読み込みする。
 class EntityNestedPage extends StatefulWidget {
   const EntityNestedPage({
@@ -71,9 +72,7 @@ class _Loaded {
 class _EntityNestedPageState extends State<EntityNestedPage> {
   late Future<_Loaded> _future = _load();
   bool _editing = false;
-  final Set<String> _closed = {};
-  String _search = '';
-  String? _sortKey;
+  EntityRecord? _selected;
   int _generation = 0;
 
   Future<_Loaded> _load() async {
@@ -142,29 +141,39 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
     if (mounted) _reload();
   }
 
-  /// 親の表に出す項目(文字・数値・参照・真偽の先頭から 5つまで)。
-  List<FieldDefinition> _parentFields(EntityDefinition d) => [
-    for (final f in d.fields)
-      if (!widget.parentHiddenFields.contains(f.key) &&
-          (f.kind == FieldKind.text ||
-          f.kind == FieldKind.number ||
-          f.kind == FieldKind.reference ||
-          f.kind == FieldKind.flag))
-        f,
-  ].take(5).toList();
-
-  String _valueOf(
-    FieldDefinition f,
-    EntityRecord r,
-    ReferenceNames names,
+  /// 親の表の列。台帳の列から、出さない項目を除き、子の数の列を末尾に足す。
+  List<ColumnDefinition<EntityRecord>> _parentColumns(
+    _Loaded loaded,
     EntityScreenStrings s,
   ) {
-    final v = r.valueOf(f.key);
-    return switch (f.kind) {
-      FieldKind.reference => names[f.key]?[v] ?? v,
-      FieldKind.flag => v == flagOn ? s.yes : s.no,
-      _ => v,
-    };
+    final scope = widget.scope;
+    final parentKey = loaded.parentDefinition.key;
+    final columns = columnsOf(
+      loaded.parentDefinition,
+      scope.labels,
+      loaded.parentNames,
+      yes: s.yes,
+      no: s.no,
+      onDownload: (file) => scope.downloadFile(context, file),
+      money: scope.money,
+      languageCode: scope.languageCode,
+      provisionalMark: s.provisionalMark,
+      updateAtLabel: s.updateAtLabel,
+      updaterLabel: s.updaterLabel,
+    ).where((c) => !widget.parentHiddenFields.contains(c.key)).toList();
+    return [
+      ...columns,
+      ColumnDefinition<EntityRecord>(
+        key: '_childCount',
+        label:
+            '${scope.labels.reverse(parentKey, widget.entityKey)}'
+            '${s.nested.countSuffix}',
+        type: ColumnType.number,
+        sortable: false,
+        filterable: false,
+        getter: (r) => '${loaded.children[r.id]?.length ?? 0}',
+      ),
+    ];
   }
 
   @override
@@ -182,11 +191,23 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
             label: Text(s.nested.add),
             onPressed: _newParent,
           ),
+        // 選んだ親(行を選ぶ)に、子を追加する
+        if (_editing)
+          TextButton.icon(
+            key: const ValueKey('nestedAddChild'),
+            icon: const Icon(Icons.playlist_add),
+            label: Text(s.nested.add),
+            onPressed: _selected == null ? null : () => _add(_selected!.id),
+          ),
         TextButton.icon(
           key: const ValueKey('nestedEdit'),
           icon: Icon(_editing ? Icons.check : Icons.edit_outlined),
           label: Text(_editing ? s.nested.done : s.nested.edit),
-          onPressed: () => setState(() => _editing = !_editing),
+          onPressed: () => setState(() {
+            _editing = !_editing;
+            _selected = null;
+            _generation++;
+          }),
         ),
       ],
       body: FutureBuilder<_Loaded>(
@@ -206,27 +227,7 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
   Widget _body(_Loaded loaded) {
     final scope = widget.scope;
     final s = scope.strings;
-    final fields = _parentFields(loaded.parentDefinition);
-    final parentKey = loaded.parentDefinition.key;
-    final countLabel =
-        '${scope.labels.reverse(parentKey, widget.entityKey)}'
-        '${s.nested.countSuffix}';
-
-    String text(EntityRecord r, FieldDefinition f) =>
-        _valueOf(f, r, loaded.parentNames, s);
-
-    // 検索(表示している文字のどれかに含む)と、並べ替え
-    final keyword = _search.trim().toLowerCase();
-    var parents = [
-      for (final p in loaded.parents)
-        if (keyword.isEmpty ||
-            fields.any((f) => text(p, f).toLowerCase().contains(keyword)))
-          p,
-    ];
-    final sortField = fields.where((f) => f.key == _sortKey).firstOrNull;
-    if (sortField != null) {
-      parents.sort((a, b) => text(a, sortField).compareTo(text(b, sortField)));
-    }
+    if (loaded.parents.isEmpty) return Center(child: Text(s.noData));
 
     final childColumns = columnsOf(
       loaded.childDefinition,
@@ -237,180 +238,40 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
       onDownload: (file) => scope.downloadFile(context, file),
       money: scope.money,
       languageCode: scope.languageCode,
-      provisionalMark: scope.strings.provisionalMark,
-      updateAtLabel: scope.strings.updateAtLabel,
-      updaterLabel: scope.strings.updaterLabel,
+      provisionalMark: s.provisionalMark,
+      updateAtLabel: s.updateAtLabel,
+      updaterLabel: s.updaterLabel,
     );
 
-    return ListView(
+    // 親の表(flgtable_lib)の各行を、子の表として展開する(初期はすべて開く)
+    return Padding(
       padding: const EdgeInsets.all(12),
-      children: [
-        Row(
-          spacing: 12,
-          children: [
-            Expanded(
-              child: TextField(
-                key: const ValueKey('nestedSearch'),
-                decoration: InputDecoration(
-                  prefixIcon: const Icon(Icons.search),
-                  hintText: s.nested.search,
-                  isDense: true,
-                ),
-                onChanged: (v) => setState(() => _search = v),
-              ),
-            ),
-            DropdownButton<String?>(
-              key: const ValueKey('nestedSort'),
-              value: _sortKey,
-              hint: Text(s.nested.sort),
-              items: [
-                DropdownMenuItem<String?>(
-                  value: null,
-                  child: Text(s.nested.noSort),
-                ),
-                for (final f in fields)
-                  DropdownMenuItem<String?>(
-                    value: f.key,
-                    child: Text(scope.labels.field(parentKey, f.key)),
-                  ),
-              ],
-              onChanged: (v) => setState(() => _sortKey = v),
-            ),
-          ],
+      child: FlgTable<EntityRecord>(
+        key: ValueKey('nested:$_generation'),
+        columns: _parentColumns(loaded, s),
+        items: loaded.parents,
+        rowKey: (r) => r.id,
+        config: const TableConfig(
+          sortEnabled: true,
+          filterEnabled: true,
+          rowSelection: RowSelectionMode.single,
         ),
-        const SizedBox(height: 12),
-        if (parents.isEmpty) Center(child: Text(s.noData)),
-        for (final p in parents)
-          _ParentCard(
-            key: ValueKey('parent:${p.id}'),
-            open: !_closed.contains(p.id),
-            onToggle: () => setState(() {
-              if (!_closed.remove(p.id)) _closed.add(p.id);
-            }),
-            title: [for (final f in fields) text(p, f)],
-            headers: [
-              for (final f in fields) scope.labels.field(parentKey, f.key),
-            ],
-            countLabel: countLabel,
-            count: loaded.children[p.id]?.length ?? 0,
-            editing: _editing,
-            addLabel: s.nested.add,
-            onAdd: () => _add(p.id),
-            onEditParent: widget.onEditParent == null
-                ? null
-                : () => _editParent(p),
-            table: FlgTable<EntityRecord>(
-              key: ValueKey('table:${p.id}:$_generation'),
-              columns: childColumns,
-              items: loaded.children[p.id] ?? const [],
-              rowKey: (r) => r.id,
-              config: const TableConfig(sortEnabled: true),
-              rowStyles: loaded.childDefinition.rowStyles,
-              events: TableEvents<EntityRecord>(
-                onRowActivated: _editing ? _edit : null,
-              ),
-            ),
-            rows: loaded.children[p.id]?.length ?? 0,
+        events: TableEvents<EntityRecord>(
+          onRowActivated: _editing && widget.onEditParent != null
+              ? _editParent
+              : null,
+          onSelectionChanged: (rows) =>
+              setState(() => _selected = rows.firstOrNull),
+        ),
+        childTable: ChildTableDefinition<EntityRecord, EntityRecord>(
+          initiallyExpanded: true,
+          arrayGetter: (p) => loaded.children[p.id] ?? const [],
+          rowKey: (r) => r.id,
+          columns: childColumns,
+          config: const TableConfig(sortEnabled: true),
+          events: TableEvents<EntityRecord>(
+            onRowActivated: _editing ? _edit : null,
           ),
-      ],
-    );
-  }
-}
-
-class _ParentCard extends StatelessWidget {
-  const _ParentCard({
-    super.key,
-    required this.open,
-    required this.onToggle,
-    required this.title,
-    required this.headers,
-    required this.countLabel,
-    required this.count,
-    required this.editing,
-    required this.addLabel,
-    required this.onAdd,
-    this.onEditParent,
-    required this.table,
-    required this.rows,
-  });
-
-  final bool open;
-  final VoidCallback onToggle;
-  final List<String> title;
-  final List<String> headers;
-  final String countLabel;
-  final int count;
-  final bool editing;
-  final String addLabel;
-  final VoidCallback onAdd;
-  final VoidCallback? onEditParent;
-  final Widget table;
-  final int rows;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      child: Padding(
-        padding: const EdgeInsets.all(8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            InkWell(
-              key: ValueKey('toggle:${title.first}'),
-              onTap: onToggle,
-              child: Row(
-                children: [
-                  Icon(open ? Icons.expand_more : Icons.chevron_right),
-                  for (var i = 0; i < title.length; i++)
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 4),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(headers[i], style: theme.textTheme.labelSmall),
-                            Text(title[i], overflow: TextOverflow.ellipsis),
-                          ],
-                        ),
-                      ),
-                    ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text(countLabel, style: theme.textTheme.labelSmall),
-                      Text('$count'),
-                    ],
-                  ),
-                  if (editing && onEditParent != null)
-                    IconButton(
-                      key: ValueKey('editParent:${title.first}'),
-                      icon: const Icon(Icons.edit_outlined),
-                      onPressed: onEditParent,
-                    ),
-                ],
-              ),
-            ),
-            if (open) ...[
-              const SizedBox(height: 8),
-              // 子の表の高さは、行の数に合わせる(見出し + 行)
-              SizedBox(
-                height: ((rows < 1 ? 1 : rows) + 1) * 44 + 16,
-                child: table,
-              ),
-              if (editing)
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: TextButton.icon(
-                    key: ValueKey('add:${title.first}'),
-                    icon: const Icon(Icons.add),
-                    label: Text(addLabel),
-                    onPressed: onAdd,
-                  ),
-                ),
-            ],
-          ],
         ),
       ),
     );

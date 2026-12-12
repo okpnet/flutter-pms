@@ -232,6 +232,9 @@ abstract class _TableBaseState<T, W extends TableWidgetBase<T>>
   (Object, String)? _editing;
   final Set<String> _collapsed = {};
   final Set<Object> _expanded = {};
+
+  /// 初期展開([ChildTableDefinition.initiallyExpanded])を適用済みの行のキー。
+  final Set<Object> _expandSeeded = {};
   Object? _actionKey;
 
   ({int index, bool lower, bool canDrop})? _dropOver;
@@ -1762,6 +1765,10 @@ abstract class _TableBaseState<T, W extends TableWidgetBase<T>>
     double rowHeight,
   ) {
     final key = _key(e.item);
+    // 初期展開: 初めて表示した行だけ開く(利用者が閉じた行は閉じたまま)
+    if (_childTable?.initiallyExpanded == true && _expandSeeded.add(key)) {
+      _expanded.add(key);
+    }
     final row = _buildRow(context, l, e, v, rowHeight);
     final expanded = _childTable != null && _expanded.contains(key);
     if (!expanded) return row;
