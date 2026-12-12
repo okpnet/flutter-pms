@@ -6,9 +6,9 @@
 ## モデルのプロパティ(物理名 / 論理名 / 画面に定義 / 画面に必要)
 - packages/model_providers/purchasing_model/lib/src/graphql/unrecognized_page/unrecognized_page_read.graphql
 	- transUnrecognizedId / 非計上ID [定義:無 必要:無]
-	- controlCode1 / 管理コード1 [定義:無 必要:無]
-	- controlCode2 / 管理コード2 [定義:無 必要:無]
-	- controlCode3 / 管理コード3 [定義:無 必要:無]
+	- controlCode1 / 管理コード1 [定義:無 必要:有]
+	- controlCode2 / 管理コード2 [定義:無 必要:有]
+	- controlCode3 / 管理コード3 [定義:無 必要:有]
 	- decisionDate / 決定日 [定義:有 必要:有]
 	- deadline / 納期 [定義:有 必要:有]
 	- expectedCompletionDate / 完了予定日 [定義:有 必要:有]
@@ -58,6 +58,9 @@
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)
+- プロパティ/controlCode1: 未実施
+- プロパティ/controlCode2: 未実施
+- プロパティ/controlCode3: 未実施
 - プロパティ/decisionDate: 未実施
 - プロパティ/deadline: 未実施
 - プロパティ/expectedCompletionDate: 未実施
@@ -70,7 +73,8 @@
 - プロパティ/update_user.symbol: 未実施
 - モデル/共通列(モレ・ダブリ): 未実施
 - モデル/画面の項目との一致(モレ・ダブリ): 未実施
-- 機能/テーブル・行・セル: 未実施
+- 機能/テーブル・行・セル: NC
+	- 2026-12-11T22:35:53.813226 NC [不足] 品目がない
 - 機能/インプット(テキスト・チェックボックス・セレクトなど): 未実施
 - 機能/ダイアログ: 未実施
 - 機能/ローディング: 未実施

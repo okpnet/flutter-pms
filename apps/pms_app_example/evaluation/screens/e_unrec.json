@@ -46,7 +46,7 @@
             "logical": "管理コード1",
             "common": false,
             "onScreen": false,
-            "needed": false
+            "needed": true
           },
           {
             "property": "controlCode2",
@@ -55,7 +55,7 @@
             "logical": "管理コード2",
             "common": false,
             "onScreen": false,
-            "needed": false
+            "needed": true
           },
           {
             "property": "controlCode3",
@@ -64,7 +64,7 @@
             "logical": "管理コード3",
             "common": false,
             "onScreen": false,
-            "needed": false
+            "needed": true
           },
           {
             "property": "decisionDate",
@@ -453,6 +453,18 @@
   },
   "tests": [
     {
+      "name": "プロパティ/controlCode1",
+      "history": []
+    },
+    {
+      "name": "プロパティ/controlCode2",
+      "history": []
+    },
+    {
+      "name": "プロパティ/controlCode3",
+      "history": []
+    },
+    {
       "name": "プロパティ/decisionDate",
       "history": []
     },
@@ -502,7 +514,17 @@
     },
     {
       "name": "機能/テーブル・行・セル",
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-11T22:35:53.813226",
+          "grade": "NC",
+          "nc": [
+            "不足"
+          ],
+          "comment": "品目がない",
+          "location": "/e/unrec"
+        }
+      ]
     },
     {
       "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",

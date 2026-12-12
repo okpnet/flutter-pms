@@ -1,5 +1,46 @@
 # yaml-language-server: $schema=../../schema.json
 
+# 利害関係者の台帳に出す窓口(担当者)の要約(氏名・部署・電話・メール)。台帳は、これを別の問い合わせ(StakeholderContactSummaryPage)で読み、利害関係者の ID で結び付ける
+StakeholderContactSummaryFields: &StakeholderContactSummaryFields
+  kind: read
+  from: mstr_stakeholder_contact
+  requiredWhere:
+    - languageCode
+  defaultWhere:
+    - column: remove
+      operator: =
+      value: false
+  columns:
+    - mstr_stakeholder_contact_id
+    - mstr_stakeholder_id
+    - code
+    - name: contactPersonLabels
+      as: contactPersonLabels
+      arrayType: toFirstOne
+      using: contact_person_names
+      pick:
+        - name
+        - pronunciation
+        - nickname
+      <<: *AppellationLabelsReadFields
+    - name: departmentLabels
+      as: departmentLabels
+      arrayType: toFirstOne
+      using: department_names
+      pick:
+        - name
+        - pronunciation
+        - nickname
+      <<: *AppellationLabelsReadFields
+    - mail
+    - name: address
+      as: address
+      arrayType: toFirstOne
+      using: info_address_id
+      from: info_address
+      pick:
+        - phone
+
 # ステークホルダー読み込み
 StakeholderReadFields: &StakeholderReadFields
   kind: read

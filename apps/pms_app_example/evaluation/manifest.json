@@ -536,8 +536,24 @@
         ],
         "labels.sharedDictionaryBySharedDictionaryNicknameId": [
           "nickname"
+        ],
+        "address": [
+          "address"
+        ],
+        "address.phone": [
+          "phone"
+        ],
+        "contacts.contactPersonLabels.sharedDictionaryBySharedDictionaryNameId": [
+          "contact_names"
         ]
       },
+      "extra": [
+        {
+          "prefix": "contacts",
+          "query": "packages/model_providers/shared_master_model/lib/src/graphql/stakeholder_contact_summary_page/stakeholder_contact_summary_page_read.graphql",
+          "schema": "packages/model_providers/shared_master_model/lib/src/graphql/schema.graphql"
+        }
+      ],
       "updater": true
     },
     {

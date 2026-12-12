@@ -225,6 +225,15 @@ class SharedMasterStrings$entity$stakeholder$fields$ja {
 	/// ja: 'メール'
 	String get f_mail => 'メール';
 
+	/// ja: '住所'
+	String get f_address => '住所';
+
+	/// ja: '電話番号'
+	String get f_phone => '電話番号';
+
+	/// ja: '担当者'
+	String get f_contact_names => '担当者';
+
 	/// ja: '配送区分'
 	String get f_mstr_shipping_kind_id => '配送区分';
 
@@ -309,6 +318,9 @@ extension on SharedMasterStrings {
 			'entity.stakeholder.fields.f_is_supplier' => '外部供給者',
 			'entity.stakeholder.fields.f_is_logistics' => '配送サービサー',
 			'entity.stakeholder.fields.f_mail' => 'メール',
+			'entity.stakeholder.fields.f_address' => '住所',
+			'entity.stakeholder.fields.f_phone' => '電話番号',
+			'entity.stakeholder.fields.f_contact_names' => '担当者',
 			'entity.stakeholder.fields.f_mstr_shipping_kind_id' => '配送区分',
 			'entity.stakeholder.fields.f_mstr_currency_id' => '取引の通貨',
 			'entity.stakeholder.fields.f_acceptance_day' => '検収日',

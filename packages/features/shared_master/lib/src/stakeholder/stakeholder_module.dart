@@ -20,22 +20,35 @@ class StakeholderModule extends SharedMasterEntityModule {
   /// 利害関係者の台帳に、行の操作「苦情を登録」(品質管理の異常の登録の画面へ。利害関係者を対象にして開く)を足す。
   @override
   List<EntityDefinition> get definitions => [
-    for (final d in super.definitions) d.key == stakeholderEntityKey ? withRowAction(d, _complaintAction) : d,
+    for (final d in super.definitions)
+      d.key == stakeholderEntityKey ? withRowAction(d, _complaintAction) : d,
   ];
 
   @override
   EntityLabels labelsOf(WidgetRef ref) {
     final t = ref.watch(sharedMasterStringsProvider);
-    return ExtraFieldLabels(super.labelsOf(ref), {'$stakeholderEntityKey.complaint': t.complaintAction.stakeholder});
+    return ExtraFieldLabels(super.labelsOf(ref), {
+      '$stakeholderEntityKey.complaint': t.complaintAction.stakeholder,
+    });
   }
 
   @override
-  Future<bool> handleRowAction(WidgetRef ref, RowAction action, EntityRecord record) async {
+  Future<bool> handleRowAction(
+    WidgetRef ref,
+    RowAction action,
+    EntityRecord record,
+  ) async {
     if (action.key != 'complaint') return false;
     final name = record.valueOf('name');
-    await ref.read(commandBusProvider).execute(
-      ComplaintRegisterDestination(target: 'stakeholder', targetId: record.id, targetLabel: name.isEmpty ? null : name),
-    );
+    await ref
+        .read(commandBusProvider)
+        .execute(
+          ComplaintRegisterDestination(
+            target: 'stakeholder',
+            targetId: record.id,
+            targetLabel: name.isEmpty ? null : name,
+          ),
+        );
     return true;
   }
 
@@ -74,6 +87,17 @@ class StakeholderModule extends SharedMasterEntityModule {
     if (filter.containsKey('is_supplier')) return t.supplierLedger;
     return null;
   }
+
+  /// 顧客台帳・外部供給者台帳は、役割(顧客・外部供給者・配送サービサー)の列を出さない
+  /// (台帳の名前で役割が決まっていて、はい/いいえの表示に意味が無い。住所・担当者を優先する)。
+  @override
+  Set<String> listHiddenFields(
+    WidgetRef ref,
+    String entityKey,
+    Map<String, String> filter,
+  ) => _aliases.values.any(filter.containsKey)
+      ? _aliases.values.toSet()
+      : const {};
 
   @override
   List<MenuEntry> menuEntries(WidgetRef ref) {

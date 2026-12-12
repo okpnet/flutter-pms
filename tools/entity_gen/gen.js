@@ -230,6 +230,12 @@ for (const e of htmlEntities) {
 }
 const empty = () => '';
 const FIELD_ADDITIONS = {
+  /* 利害関係者の台帳に出す住所・電話・担当者(読み取り専用。住所は info_address、担当者は mstr_stakeholder_contact から取得元が組み立てる) */
+  stakeholder: [
+    { after: 'mail', field: { key: 'address', label: '住所', kind: 'text', required: false, readOnly: true }, sample: empty },
+    { after: 'address', field: { key: 'phone', label: '電話番号', kind: 'text', required: false, readOnly: true }, sample: empty },
+    { after: 'phone', field: { key: 'contact_names', label: '担当者', kind: 'text', required: false, readOnly: true }, sample: empty },
+  ],
   /* 通貨の最新のレート(v_currency_rate_latest。基準通貨は 1・適用開始日なし)。読み取り専用。レートの登録は為替レートの画面 */
   currency: [
     { after: 'rate_auto', field: { key: 'is_base', label: '基準通貨', kind: 'flag', required: false, readOnly: true }, sample: empty },

@@ -29,63 +29,63 @@
 				- nodes [定義:無 必要:無]
 					- dictionaryValue / 値 [定義:有 必要:無]
 	- mail / メール [定義:有 必要:有]
-	- address [定義:無 必要:無]
+	- address [定義:有 必要:無]
 		- infoAddressId / 住所ID [定義:無 必要:無]
-		- countryCode2 / 国 [定義:無 必要:無]
-		- zipCode / 郵便番号 [定義:無 必要:無]
+		- countryCode2 / 国 [定義:有 必要:無]
+		- zipCode / 郵便番号 [定義:有 必要:無]
 		- address1 [定義:無 必要:無]
 			- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
 			- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
 				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 				- value [定義:無 必要:無]
 					- nodes [定義:無 必要:無]
-						- dictionaryValue / 値 [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:有 必要:無]
 			- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
 				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 				- value [定義:無 必要:無]
 					- nodes [定義:無 必要:無]
-						- dictionaryValue / 値 [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:有 必要:無]
 			- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
 				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 				- value [定義:無 必要:無]
 					- nodes [定義:無 必要:無]
-						- dictionaryValue / 値 [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:有 必要:無]
 		- address2 [定義:無 必要:無]
 			- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
 			- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
 				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 				- value [定義:無 必要:無]
 					- nodes [定義:無 必要:無]
-						- dictionaryValue / 値 [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:有 必要:無]
 			- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
 				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 				- value [定義:無 必要:無]
 					- nodes [定義:無 必要:無]
-						- dictionaryValue / 値 [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:有 必要:無]
 			- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
 				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 				- value [定義:無 必要:無]
 					- nodes [定義:無 必要:無]
-						- dictionaryValue / 値 [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:有 必要:無]
 		- building [定義:無 必要:無]
 			- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
 			- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:無]
 				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 				- value [定義:無 必要:無]
 					- nodes [定義:無 必要:無]
-						- dictionaryValue / 値 [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:有 必要:無]
 			- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
 				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 				- value [定義:無 必要:無]
 					- nodes [定義:無 必要:無]
-						- dictionaryValue / 値 [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:有 必要:無]
 			- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
 				- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
 				- value [定義:無 必要:無]
 					- nodes [定義:無 必要:無]
-						- dictionaryValue / 値 [定義:無 必要:無]
-		- phone / 電話番号 [定義:無 必要:無]
-		- faxNumber [定義:無 必要:無]
+						- dictionaryValue / 値 [定義:有 必要:無]
+		- phone / 電話番号 [定義:有 必要:無]
+		- faxNumber [定義:有 必要:無]
 	- mstrShippingKindId / 配送区分ID [定義:有 必要:有]
 	- shippingKinds [定義:無 必要:無]
 		- mstrShippingKindId / 配送区分ID [定義:無 必要:無]
@@ -177,6 +177,47 @@
 		- phone / 電話 [定義:無 必要:無]
 		- symbol / リニアシンボル [定義:無 必要:有] (共通列)
 		- privatePhone / 緊急電話 [定義:無 必要:無]
+- packages/model_providers/shared_master_model/lib/src/graphql/stakeholder_contact_summary_page/stakeholder_contact_summary_page_read.graphql(パスの先頭: contacts)
+	- mstrStakeholderContactId / 窓口ID [定義:無 必要:無]
+	- mstrStakeholderId / 利害関係者ID [定義:無 必要:無]
+	- code / 利害関係者コード [定義:無 必要:無]
+	- contactPersonLabels [定義:有 必要:有]
+		- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+		- sharedDictionaryBySharedDictionaryNameId [定義:有 必要:有]
+			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+			- value [定義:無 必要:無]
+				- nodes [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:有 必要:有]
+		- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+			- value [定義:無 必要:無]
+				- nodes [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:無 必要:無]
+		- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
+			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+			- value [定義:無 必要:無]
+				- nodes [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:無 必要:無]
+	- departmentLabels [定義:無 必要:有]
+		- sharedAppellationsId / 呼称セットID [定義:無 必要:無]
+		- sharedDictionaryBySharedDictionaryNameId [定義:無 必要:有]
+			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+			- value [定義:無 必要:無]
+				- nodes [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:無 必要:有]
+		- sharedDictionaryBySharedDictionaryPronunciationId [定義:無 必要:無]
+			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+			- value [定義:無 必要:無]
+				- nodes [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:無 必要:無]
+		- sharedDictionaryBySharedDictionaryNicknameId [定義:無 必要:無]
+			- sharedDictionaryId / 共有辞書ID [定義:無 必要:無]
+			- value [定義:無 必要:無]
+				- nodes [定義:無 必要:無]
+					- dictionaryValue / 値 [定義:無 必要:無]
+	- mail / メール [定義:無 必要:無]
+	- address [定義:無 必要:無]
+		- infoAddressId / 住所ID [定義:無 必要:無]
 
 ## 共通列
 - 必要: historyInfoStaffByUpdateUser, remarks, remove, revision, symbol, updateAt
@@ -185,7 +226,7 @@
 - ダブリ: 
 
 ## 画面の項目
-- 表示: acceptance_day, code, control_code, is_customer, is_logistics, is_supplier, mail, mstr_currency_id, mstr_shipping_kind_id, name, nickname, pronunciation, remarks, update_at, update_user_name, update_user_pronunciation
+- 表示: acceptance_day, address, code, contact_names, control_code, is_customer, is_logistics, is_supplier, mail, mstr_currency_id, mstr_shipping_kind_id, name, nickname, phone, pronunciation, remarks, update_at, update_user_name, update_user_pronunciation
 - モデルに無い(モレ): 
 - 重複して結び付く(ダブリ): 
 
@@ -199,6 +240,19 @@
 - プロパティ/labels.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue: 未実施
 - プロパティ/labels.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue: 未実施
 - プロパティ/mail: 未実施
+- プロパティ/address.countryCode2: 未実施
+- プロパティ/address.zipCode: 未実施
+- プロパティ/address.address1.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施
+- プロパティ/address.address1.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue: 未実施
+- プロパティ/address.address1.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue: 未実施
+- プロパティ/address.address2.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施
+- プロパティ/address.address2.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue: 未実施
+- プロパティ/address.address2.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue: 未実施
+- プロパティ/address.building.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施
+- プロパティ/address.building.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue: 未実施
+- プロパティ/address.building.sharedDictionaryBySharedDictionaryNicknameId.value.nodes.dictionaryValue: 未実施
+- プロパティ/address.phone: 未実施
+- プロパティ/address.faxNumber: 未実施
 - プロパティ/mstrShippingKindId: 未実施
 - プロパティ/shippingKinds.symbol: 未実施
 - プロパティ/shippingKinds.update_user.symbol: 未実施
@@ -210,9 +264,12 @@
 - プロパティ/update_user.name.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施
 - プロパティ/update_user.name.sharedDictionaryBySharedDictionaryPronunciationId.value.nodes.dictionaryValue: 未実施
 - プロパティ/update_user.symbol: 未実施
+- プロパティ/contacts.contactPersonLabels.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施
+- プロパティ/contacts.departmentLabels.sharedDictionaryBySharedDictionaryNameId.value.nodes.dictionaryValue: 未実施
 - モデル/共通列(モレ・ダブリ): 未実施
 - モデル/画面の項目との一致(モレ・ダブリ): 未実施
-- 機能/テーブル・行・セル: 未実施
+- 機能/テーブル・行・セル: NC
+	- 2026-12-11T22:33:54.595422 NC [不要] 顧客台帳なので、顧客のTrue/Flase表示は不要
 - 機能/インプット(テキスト・チェックボックス・セレクトなど): 未実施
 - 機能/ダイアログ: 未実施
 - 機能/ローディング: 未実施

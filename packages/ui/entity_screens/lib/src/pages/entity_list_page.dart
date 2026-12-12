@@ -18,6 +18,7 @@ class EntityListPage extends StatefulWidget {
     required this.scope,
     required this.onOpen,
     required this.onCreate,
+    this.hiddenFields = const {},
     this.filter = const {},
     this.title,
     this.onReparent,
@@ -36,6 +37,9 @@ class EntityListPage extends StatefulWidget {
 
   /// 新規登録へ。
   final Future<void> Function() onCreate;
+
+  /// 台帳の列に出さない項目のキー(絞り込みで一定になる項目など。編集画面には出る)。
+  final Set<String> hiddenFields;
 
   /// 絞り込み(項目のキー → 値)。すべてに一致する行だけを表示する(例: 顧客=`is_customer: はい`)。
   final Map<String, String> filter;
@@ -466,7 +470,7 @@ class _EntityListPageState extends State<EntityListPage> {
         provisionalMark: scope.strings.provisionalMark,
         updateAtLabel: scope.strings.updateAtLabel,
         updaterLabel: scope.strings.updaterLabel,
-      ),
+      ).where((c) => !widget.hiddenFields.contains(c.key)),
     ];
     final hasActions =
         widget.onAction != null && loaded.definition.rowActions.isNotEmpty;

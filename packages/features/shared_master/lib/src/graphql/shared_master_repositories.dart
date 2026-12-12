@@ -289,7 +289,46 @@ class _StakeholderRepository implements IEntityRepository {
 
   static String _yesNo(bool? v) => v == null ? '' : (v ? 'はい' : 'いいえ');
 
-  EntityRecord _record(Query$StakeholderPageRead$allMstrStakeholders$nodes n) {
+  /// 住所の表示(〒郵便番号 住所1 住所2 建物)。
+  static String _addressText(dynamic address) {
+    if (address == null) return '';
+    final zip = _text(address.zipCode);
+    final parts = [
+      _dict(address.address1?.sharedDictionaryBySharedDictionaryNameId),
+      _dict(address.address2?.sharedDictionaryBySharedDictionaryNameId),
+      _dict(address.building?.sharedDictionaryBySharedDictionaryNameId),
+    ].where((p) => p.isNotEmpty);
+    return [if (zip.isNotEmpty) '〒$zip', ...parts].join(' ');
+  }
+
+  /// 窓口(担当者)の表示。氏名(部署)を「、」でつなぐ。
+  static String _contactNames(
+    List<
+      Query$StakeholderContactSummaryPageRead$allMstrStakeholderContacts$nodes
+    >
+    contacts,
+  ) => [
+    for (final c in contacts)
+      if (_dict(
+        c.contactPersonLabels?.sharedDictionaryBySharedDictionaryNameId,
+      ).isNotEmpty)
+        () {
+          final name = _dict(
+            c.contactPersonLabels?.sharedDictionaryBySharedDictionaryNameId,
+          );
+          final dept = _dict(
+            c.departmentLabels?.sharedDictionaryBySharedDictionaryNameId,
+          );
+          return dept.isEmpty ? name : '$name($dept)';
+        }(),
+  ].join('、');
+
+  EntityRecord _record(
+    Query$StakeholderPageRead$allMstrStakeholders$nodes n, [
+    List<Query$StakeholderContactSummaryPageRead$allMstrStakeholderContacts$nodes>
+        contacts =
+        const [],
+  ]) {
     final labels = n.labels;
     return EntityRecord(
       id: n.mstrStakeholderId,
@@ -306,6 +345,9 @@ class _StakeholderRepository implements IEntityRepository {
         'is_supplier': _yesNo(n.isSupplier),
         'is_logistics': _yesNo(n.isLogistics),
         'mail': _text(n.mail),
+        'address': _addressText(n.address),
+        'phone': _text(n.address?.phone),
+        'contact_names': _contactNames(contacts),
         'mstr_shipping_kind_id': _text(n.mstrShippingKindId),
         'mstr_currency_id': _text(n.mstrCurrencyId),
         'acceptance_day': _text(n.acceptanceDay),
@@ -350,20 +392,66 @@ class _StakeholderRepository implements IEntityRepository {
     return rows.isEmpty ? null : rows.first;
   }
 
+  /// 窓口(担当者)の要約を、利害関係者の ID ごとにまとめて読む(1 回の問い合わせ)。
+  Future<
+    Map<
+      String,
+      List<
+        Query$StakeholderContactSummaryPageRead$allMstrStakeholderContacts$nodes
+      >
+    >
+  >
+  _readContacts() async {
+    final result = await client.query$StakeholderContactSummaryPageRead(
+      Options$Query$StakeholderContactSummaryPageRead(
+        variables: Variables$Query$StakeholderContactSummaryPageRead.fromJson({
+          'first': 100000,
+          'languageCodeId': await language.id,
+        }),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    final byStakeholder =
+        <
+          String,
+          List<
+            Query$StakeholderContactSummaryPageRead$allMstrStakeholderContacts$nodes
+          >
+        >{};
+    for (final c
+        in result.parsedData?.allMstrStakeholderContacts?.nodes ??
+            const <
+              Query$StakeholderContactSummaryPageRead$allMstrStakeholderContacts$nodes?
+            >[]) {
+      if (c == null) continue;
+      (byStakeholder[c.mstrStakeholderId] ??= []).add(c);
+    }
+    return byStakeholder;
+  }
+
   @override
   Future<List<EntityRecord>> find({
     required int take,
     int skip = 0,
     Expression? predicate,
     SortExpression? orders,
-  }) async => [
-    for (final n in await _readNodes(take, skip, const {})) _record(n),
-  ];
+  }) async {
+    final nodes = await _readNodes(take, skip, const {});
+    final contacts = await _readContacts();
+    return [
+      for (final n in nodes)
+        _record(n, contacts[n.mstrStakeholderId] ?? const []),
+    ];
+  }
 
   @override
   Future<EntityRecord?> findById(String id) async {
     final n = await _readNode(id);
-    return n == null ? null : _record(n);
+    if (n == null) return null;
+    final contacts = await _readContacts();
+    return _record(n, contacts[id] ?? const []);
   }
 
   @override

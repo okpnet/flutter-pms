@@ -151,6 +151,13 @@ abstract class EntityFeatureModule
     Map<String, String> filter,
   ) => null;
 
+  /// 台帳の列に出さない項目(絞り込み([filter])で意味が一定になる項目など)。編集画面には出る。
+  Set<String> listHiddenFields(
+    WidgetRef ref,
+    String entityKey,
+    Map<String, String> filter,
+  ) => const {};
+
   /// 選択の別名(別名のキー → 台帳と絞り込み)。同じ実体を役割ごとの選択画面として開くときに使う
   /// (例: 利害関係者のうち `is_supplier: はい` を `supplier` の選択とする)。
   Map<String, PickAlias> get pickAliases => const {};
@@ -404,6 +411,7 @@ abstract class EntityFeatureModule
         scope: _scope(ref),
         filter: filter,
         title: listTitle(ref, key, filter),
+        hiddenFields: listHiddenFields(ref, key, filter),
         showCreate: !definitions.any((d) => d.key == key && d.viewOnly),
         twoModes: true,
         onReparent: reparentHandler(ref, key),

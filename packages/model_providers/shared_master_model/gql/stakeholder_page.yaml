@@ -12,6 +12,12 @@ StakeholderPage:
       operator: =
       value: false
 
+# 利害関係者の窓口(担当者)の要約(台帳の「担当者」の列。利害関係者の ID で結び付ける)
+StakeholderContactSummaryPage:
+  kind: read
+  <<: *StakeholderContactSummaryFields
+  filter: true
+
 # 利害関係者の更新(平らな列だけ。渡した列だけが変わる。名称(names)の ID は、共通関数で作る・変える)。論理削除は StakeholderPageRemove(remove = true)
 # 配送区分(mstr_shipping_kind_id)は、配送区分の取得元が GraphQL 版になるまで書かない。住所は扱わない。
 StakeholderPageEdit:

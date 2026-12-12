@@ -16,6 +16,44 @@ scalar JSON
 
 scalar UUID
 
+enum MstrStakeholderContactsOrderBy {
+  NATURAL
+  MSTR_STAKEHOLDER_CONTACT_ID_ASC
+  MSTR_STAKEHOLDER_CONTACT_ID_DESC
+  MSTR_STAKEHOLDER_ID_ASC
+  MSTR_STAKEHOLDER_ID_DESC
+  CODE_ASC
+  CODE_DESC
+  OFFICE_NAMES_ASC
+  OFFICE_NAMES_DESC
+  DEPARTMENT_NAMES_ASC
+  DEPARTMENT_NAMES_DESC
+  CONTACT_PERSON_NAMES_ASC
+  CONTACT_PERSON_NAMES_DESC
+  MAIL_ASC
+  MAIL_DESC
+  INFO_ADDRESS_ID_ASC
+  INFO_ADDRESS_ID_DESC
+  MSTR_SHIPPING_KIND_ID_ASC
+  MSTR_SHIPPING_KIND_ID_DESC
+  REVISION_ASC
+  REVISION_DESC
+  SYMBOL_ASC
+  SYMBOL_DESC
+  REMARKS_ASC
+  REMARKS_DESC
+  UPDATE_AT_ASC
+  UPDATE_AT_DESC
+  UPDATE_USER_ID_ASC
+  UPDATE_USER_ID_DESC
+  UPDATE_USER_HISTORY_ID_ASC
+  UPDATE_USER_HISTORY_ID_DESC
+  REMOVE_ASC
+  REMOVE_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
 enum MstrStakeholdersOrderBy {
   NATURAL
   MSTR_STAKEHOLDER_ID_ASC
@@ -130,6 +168,22 @@ type MstrStakeholder {
   vStakeholderStakeholderProvisionCountByMstrStakeholderId: VStakeholderStakeholderProvisionCount
 }
 
+type MstrStakeholderContact {
+  mstrStakeholderContactId: UUID!
+  mstrStakeholderId: UUID!
+  code: String!
+  mail: String
+  sharedAppellationByDepartmentNames: SharedAppellation
+  sharedAppellationByContactPersonNames: SharedAppellation
+  infoAddressByInfoAddressId: InfoAddress
+}
+
+type MstrStakeholderContactsConnection {
+  nodes: [MstrStakeholderContact]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
 type MstrStakeholdersConnection {
   nodes: [MstrStakeholder]!
   pageInfo: PageInfo!
@@ -149,6 +203,7 @@ type PageInfo {
 
 type Query {
   allMstrStakeholders(first: Int, offset: Int, orderBy: [MstrStakeholdersOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrStakeholderFilter): MstrStakeholdersConnection
+  allMstrStakeholderContacts(first: Int, offset: Int, orderBy: [MstrStakeholderContactsOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrStakeholderContactFilter): MstrStakeholderContactsConnection
 }
 
 type SharedAppellation {
@@ -648,6 +703,37 @@ input MstrShippingKindFilter {
   and: [MstrShippingKindFilter!]
   or: [MstrShippingKindFilter!]
   not: MstrShippingKindFilter
+}
+
+input MstrStakeholderContactFilter {
+  mstrStakeholderContactId: UUIDFilter
+  mstrStakeholderId: UUIDFilter
+  code: StringFilter
+  officeNames: UUIDFilter
+  departmentNames: UUIDFilter
+  contactPersonNames: UUIDFilter
+  mail: StringFilter
+  infoAddressId: UUIDFilter
+  mstrShippingKindId: UUIDFilter
+  revision: IntFilter
+  symbol: StringFilter
+  remarks: StringFilter
+  updateAt: DatetimeFilter
+  updateUserId: UUIDFilter
+  updateUserHistoryId: UUIDFilter
+  remove: BooleanFilter
+  historyMstrStakeholderContactsByMstrStakeholderContactIdExist: Boolean
+  sharedAppellationByOfficeNamesExists: Boolean
+  sharedAppellationByDepartmentNames: SharedAppellationFilter
+  sharedAppellationByDepartmentNamesExists: Boolean
+  sharedAppellationByContactPersonNames: SharedAppellationFilter
+  infoAddressByInfoAddressId: InfoAddressFilter
+  infoAddressByInfoAddressIdExists: Boolean
+  mstrShippingKindByMstrShippingKindIdExists: Boolean
+  historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
+  and: [MstrStakeholderContactFilter!]
+  or: [MstrStakeholderContactFilter!]
+  not: MstrStakeholderContactFilter
 }
 
 input MstrStakeholderFilter {

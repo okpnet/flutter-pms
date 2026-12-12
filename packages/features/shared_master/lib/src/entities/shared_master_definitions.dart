@@ -54,6 +54,9 @@ const List<EntityDefinition> sharedMasterDefinitions = [
         options: ['はい', 'いいえ'],
       ),
       FieldDefinition(key: 'mail', required: false),
+      FieldDefinition(key: 'address', required: false, readOnly: true),
+      FieldDefinition(key: 'phone', required: false, readOnly: true),
+      FieldDefinition(key: 'contact_names', required: false, readOnly: true),
       FieldDefinition(
         key: 'mstr_shipping_kind_id',
         kind: FieldKind.reference,
