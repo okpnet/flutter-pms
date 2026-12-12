@@ -72,6 +72,14 @@ entity:
       f_visiter_symbol: "Lot"
       f_quantity: "Received quantity"
       f_remarks: "Remarks"
+  purchaseunreserved:
+    title: "Unreserved purchase lines"
+    fields:
+      f_symbol: "Purchase line no."
+      f_mstr_item_id: "Item"
+      f_quantity: "Ordered quantity"
+      f_reserved: "Reserved"
+      f_unreserved: "Unreserved"
   purcert:
     title: "Purchased item certificates"
     fields:

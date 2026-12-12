@@ -64,9 +64,9 @@ void main() {
 
     test('定義: 発注・発注明細は書き込める。残・キャンセル・停止などは読み取り専用', () async {
       final repos = purchasingRepositories(GraphQLClient(link: HttpLink('http://localhost:1'), cache: GraphQLCache()));
-      expect(repos.map((r) => r.definition.key), ['purchase', 'purdetail', 'unrec', 'unrecdetail', 'purchaserec', 'purchaseline', 'purcert']);
+      expect(repos.map((r) => r.definition.key), ['purchase', 'purdetail', 'unrec', 'unrecdetail', 'purchaseunreserved', 'purchaserec', 'purchaseline', 'purcert']);
       for (final r in repos) {
-        expect(r.definition.viewOnly, r.definition.key == 'purchaseline');
+        expect(r.definition.viewOnly, {'purchaseline', 'purchaseunreserved'}.contains(r.definition.key));
       }
       final detail = repos.firstWhere((r) => r.definition.key == 'purdetail').definition;
       for (final key in ['cancel_quantity', 'stop', 'received_quantity', 'remaining_quantity', 'open_quantity', 'cancel_closed']) {

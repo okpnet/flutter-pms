@@ -77,6 +77,7 @@ class PurchasingStrings$entity$ja {
 	late final PurchasingStrings$entity$purdetail$ja purdetail = PurchasingStrings$entity$purdetail$ja.internal(_root);
 	late final PurchasingStrings$entity$purchaserec$ja purchaserec = PurchasingStrings$entity$purchaserec$ja.internal(_root);
 	late final PurchasingStrings$entity$purchaseline$ja purchaseline = PurchasingStrings$entity$purchaseline$ja.internal(_root);
+	late final PurchasingStrings$entity$purchaseunreserved$ja purchaseunreserved = PurchasingStrings$entity$purchaseunreserved$ja.internal(_root);
 	late final PurchasingStrings$entity$purcert$ja purcert = PurchasingStrings$entity$purcert$ja.internal(_root);
 }
 
@@ -162,6 +163,20 @@ class PurchasingStrings$entity$purchaseline$ja {
 	String get title => '受入明細';
 
 	late final PurchasingStrings$entity$purchaseline$fields$ja fields = PurchasingStrings$entity$purchaseline$fields$ja.internal(_root);
+}
+
+// Path: entity.purchaseunreserved
+class PurchasingStrings$entity$purchaseunreserved$ja {
+	PurchasingStrings$entity$purchaseunreserved$ja.internal(this._root);
+
+	final PurchasingStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '未引当の発注明細'
+	String get title => '未引当の発注明細';
+
+	late final PurchasingStrings$entity$purchaseunreserved$fields$ja fields = PurchasingStrings$entity$purchaseunreserved$fields$ja.internal(_root);
 }
 
 // Path: entity.purcert
@@ -391,6 +406,30 @@ class PurchasingStrings$entity$purchaseline$fields$ja {
 	String get f_remarks => '備考';
 }
 
+// Path: entity.purchaseunreserved.fields
+class PurchasingStrings$entity$purchaseunreserved$fields$ja {
+	PurchasingStrings$entity$purchaseunreserved$fields$ja.internal(this._root);
+
+	final PurchasingStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '発注明細番号'
+	String get f_symbol => '発注明細番号';
+
+	/// ja: '品目'
+	String get f_mstr_item_id => '品目';
+
+	/// ja: '発注数量'
+	String get f_quantity => '発注数量';
+
+	/// ja: '引当済み'
+	String get f_reserved => '引当済み';
+
+	/// ja: '未引当'
+	String get f_unreserved => '未引当';
+}
+
 // Path: entity.purcert.fields
 class PurchasingStrings$entity$purcert$fields$ja {
 	PurchasingStrings$entity$purcert$fields$ja.internal(this._root);
@@ -475,6 +514,12 @@ extension on PurchasingStrings {
 			'entity.purchaseline.fields.f_visiter_symbol' => '棚ビジター',
 			'entity.purchaseline.fields.f_quantity' => '受入数量',
 			'entity.purchaseline.fields.f_remarks' => '備考',
+			'entity.purchaseunreserved.title' => '未引当の発注明細',
+			'entity.purchaseunreserved.fields.f_symbol' => '発注明細番号',
+			'entity.purchaseunreserved.fields.f_mstr_item_id' => '品目',
+			'entity.purchaseunreserved.fields.f_quantity' => '発注数量',
+			'entity.purchaseunreserved.fields.f_reserved' => '引当済み',
+			'entity.purchaseunreserved.fields.f_unreserved' => '未引当',
 			'entity.purcert.title' => '発注品目成績書',
 			'entity.purcert.fields.f_trans_certificate_id' => '成績書',
 			'entity.purcert.fields.f_remarks' => '備考',

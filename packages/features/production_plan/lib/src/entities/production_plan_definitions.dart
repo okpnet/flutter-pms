@@ -427,4 +427,36 @@ const List<EntityDefinition> productionPlanDefinitions = [
       ),
     ],
   ),
+  EntityDefinition(
+    key: 'planunreserved',
+    viewOnly: true,
+    fields: [
+      FieldDefinition(key: 'symbol', required: false, readOnly: true),
+      FieldDefinition(
+        key: 'mstr_item_id',
+        kind: FieldKind.reference,
+        required: false,
+        reference: 'item',
+        readOnly: true,
+      ),
+      FieldDefinition(
+        key: 'quantity',
+        kind: FieldKind.number,
+        required: false,
+        readOnly: true,
+      ),
+      FieldDefinition(
+        key: 'reserved',
+        kind: FieldKind.number,
+        required: false,
+        readOnly: true,
+      ),
+      FieldDefinition(
+        key: 'unreserved',
+        kind: FieldKind.number,
+        required: false,
+        readOnly: true,
+      ),
+    ],
+  ),
 ];

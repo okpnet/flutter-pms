@@ -78,6 +78,14 @@ entity:
       f_visiter_symbol: "棚ビジター"
       f_quantity: "受入数量"
       f_remarks: "備考"
+  purchaseunreserved:
+    title: "未引当の発注明細"
+    fields:
+      f_symbol: "発注明細番号"
+      f_mstr_item_id: "品目"
+      f_quantity: "発注数量"
+      f_reserved: "引当済み"
+      f_unreserved: "未引当"
   purcert:
     title: "発注品目成績書"
     fields:

@@ -43,6 +43,12 @@ List<IEntityRepository> productionPlanRepositories(
       language,
       auditUser: auditUser,
     ),
+    _PlanUnreservedRepository(
+      productionPlanDefinitions.firstWhere((d) => d.key == 'planunreserved'),
+      client,
+      language,
+      auditUser: auditUser,
+    ),
   ];
 }
 
@@ -817,4 +823,70 @@ class _WorkPlanRepository extends _ReadOnlyRepository
       throw const WorkPlanOrderException(WorkPlanOrderError.failed);
     return (await findById(id)) ?? EntityRecord(id: id, values: const {});
   }
+}
+
+/// 未引当の生産計画(DB のビュー `v_operations_plan_unreserved`)。引当済み・未引当はビューの列で、画面で計算しない。読み取り専用。
+class _PlanUnreservedRepository extends _ReadOnlyRepository {
+  _PlanUnreservedRepository(
+    super.definition,
+    super.client,
+    super.language, {
+    super.auditUser,
+  });
+
+  Future<List<EntityRecord>> _read(
+    int first,
+    int offset,
+    Map<String, dynamic> filter,
+  ) async {
+    final result = await client.query$OperationsPlanUnreservedPageRead(
+      Options$Query$OperationsPlanUnreservedPageRead(
+        variables: Variables$Query$OperationsPlanUnreservedPageRead.fromJson({
+          'first': first,
+          'offset': offset,
+          if (filter.isNotEmpty) 'filter': filter,
+        }),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    return [
+      for (final n
+          in result.parsedData?.allVOperationsPlanUnreserveds?.nodes ??
+              const <
+                Query$OperationsPlanUnreservedPageRead$allVOperationsPlanUnreserveds$nodes?
+              >[])
+        if (n != null)
+          EntityRecord(
+            id: n.transOperationsPlanId,
+            values: {
+              'symbol': _ReadOnlyRepository.text(n.symbol),
+              'mstr_item_id': _ReadOnlyRepository.text(n.mstrItemId),
+              'quantity': _ReadOnlyRepository.number(n.quantity),
+              'reserved': _ReadOnlyRepository.number(n.reserved),
+              'unreserved': _ReadOnlyRepository.number(n.unreserved),
+            },
+          ),
+    ];
+  }
+
+  @override
+  Future<List<EntityRecord>> find({
+    required int take,
+    int skip = 0,
+    Expression? predicate,
+    SortExpression? orders,
+  }) => _read(take, skip, const {});
+
+  @override
+  Future<EntityRecord?> findById(String id) async {
+    final rows = await _read(1, 0, {
+      'transOperationsPlanId': {'equalTo': id},
+    });
+    return rows.isEmpty ? null : rows.first;
+  }
+
+  @override
+  Future<List<EntityRecord>> findByParent(String? parentId) async => const [];
 }

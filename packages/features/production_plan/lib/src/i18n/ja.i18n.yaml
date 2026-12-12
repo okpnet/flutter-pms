@@ -188,6 +188,14 @@ entity:
     fields:
       f_trans_purchase_detail_id: "発注明細"
       f_remarks: "備考"
+  planunreserved:
+    title: "未引当の生産計画"
+    fields:
+      f_symbol: "生産計画番号"
+      f_mstr_item_id: "品目"
+      f_quantity: "計画数量"
+      f_reserved: "引当済み"
+      f_unreserved: "未引当"
   mrppending:
     title: "要判断の提案照会"
     fields:

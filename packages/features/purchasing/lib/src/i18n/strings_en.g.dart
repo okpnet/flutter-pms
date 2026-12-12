@@ -76,6 +76,7 @@ class _PurchasingStrings$entity$en extends PurchasingStrings$entity$ja {
 	@override late final _PurchasingStrings$entity$purdetail$en purdetail = _PurchasingStrings$entity$purdetail$en._(_root);
 	@override late final _PurchasingStrings$entity$purchaserec$en purchaserec = _PurchasingStrings$entity$purchaserec$en._(_root);
 	@override late final _PurchasingStrings$entity$purchaseline$en purchaseline = _PurchasingStrings$entity$purchaseline$en._(_root);
+	@override late final _PurchasingStrings$entity$purchaseunreserved$en purchaseunreserved = _PurchasingStrings$entity$purchaseunreserved$en._(_root);
 	@override late final _PurchasingStrings$entity$purcert$en purcert = _PurchasingStrings$entity$purcert$en._(_root);
 }
 
@@ -143,6 +144,17 @@ class _PurchasingStrings$entity$purchaseline$en extends PurchasingStrings$entity
 	// Translations
 	@override String get title => 'Receipt lines';
 	@override late final _PurchasingStrings$entity$purchaseline$fields$en fields = _PurchasingStrings$entity$purchaseline$fields$en._(_root);
+}
+
+// Path: entity.purchaseunreserved
+class _PurchasingStrings$entity$purchaseunreserved$en extends PurchasingStrings$entity$purchaseunreserved$ja {
+	_PurchasingStrings$entity$purchaseunreserved$en._(PurchasingStringsEn root) : this._root = root, super.internal(root);
+
+	final PurchasingStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Unreserved purchase lines';
+	@override late final _PurchasingStrings$entity$purchaseunreserved$fields$en fields = _PurchasingStrings$entity$purchaseunreserved$fields$en._(_root);
 }
 
 // Path: entity.purcert
@@ -259,6 +271,20 @@ class _PurchasingStrings$entity$purchaseline$fields$en extends PurchasingStrings
 	@override String get f_remarks => 'Remarks';
 }
 
+// Path: entity.purchaseunreserved.fields
+class _PurchasingStrings$entity$purchaseunreserved$fields$en extends PurchasingStrings$entity$purchaseunreserved$fields$ja {
+	_PurchasingStrings$entity$purchaseunreserved$fields$en._(PurchasingStringsEn root) : this._root = root, super.internal(root);
+
+	final PurchasingStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get f_symbol => 'Purchase line no.';
+	@override String get f_mstr_item_id => 'Item';
+	@override String get f_quantity => 'Ordered quantity';
+	@override String get f_reserved => 'Reserved';
+	@override String get f_unreserved => 'Unreserved';
+}
+
 // Path: entity.purcert.fields
 class _PurchasingStrings$entity$purcert$fields$en extends PurchasingStrings$entity$purcert$fields$ja {
 	_PurchasingStrings$entity$purcert$fields$en._(PurchasingStringsEn root) : this._root = root, super.internal(root);
@@ -335,6 +361,12 @@ extension on PurchasingStringsEn {
 			'entity.purchaseline.fields.f_visiter_symbol' => 'Lot',
 			'entity.purchaseline.fields.f_quantity' => 'Received quantity',
 			'entity.purchaseline.fields.f_remarks' => 'Remarks',
+			'entity.purchaseunreserved.title' => 'Unreserved purchase lines',
+			'entity.purchaseunreserved.fields.f_symbol' => 'Purchase line no.',
+			'entity.purchaseunreserved.fields.f_mstr_item_id' => 'Item',
+			'entity.purchaseunreserved.fields.f_quantity' => 'Ordered quantity',
+			'entity.purchaseunreserved.fields.f_reserved' => 'Reserved',
+			'entity.purchaseunreserved.fields.f_unreserved' => 'Unreserved',
 			'entity.purcert.title' => 'Purchased item certificates',
 			'entity.purcert.fields.f_trans_certificate_id' => 'Certificate',
 			'entity.purcert.fields.f_remarks' => 'Remarks',

@@ -193,6 +193,7 @@ class ProductionPlanStrings$entity$ja {
 	late final ProductionPlanStrings$entity$workplan$ja workplan = ProductionPlanStrings$entity$workplan$ja.internal(_root);
 	late final ProductionPlanStrings$entity$prodrez$ja prodrez = ProductionPlanStrings$entity$prodrez$ja.internal(_root);
 	late final ProductionPlanStrings$entity$purrez$ja purrez = ProductionPlanStrings$entity$purrez$ja.internal(_root);
+	late final ProductionPlanStrings$entity$planunreserved$ja planunreserved = ProductionPlanStrings$entity$planunreserved$ja.internal(_root);
 	late final ProductionPlanStrings$entity$mrppending$ja mrppending = ProductionPlanStrings$entity$mrppending$ja.internal(_root);
 	late final ProductionPlanStrings$entity$mrppurchase$ja mrppurchase = ProductionPlanStrings$entity$mrppurchase$ja.internal(_root);
 	late final ProductionPlanStrings$entity$mrpissue$ja mrpissue = ProductionPlanStrings$entity$mrpissue$ja.internal(_root);
@@ -657,6 +658,20 @@ class ProductionPlanStrings$entity$purrez$ja {
 	late final ProductionPlanStrings$entity$purrez$fields$ja fields = ProductionPlanStrings$entity$purrez$fields$ja.internal(_root);
 }
 
+// Path: entity.planunreserved
+class ProductionPlanStrings$entity$planunreserved$ja {
+	ProductionPlanStrings$entity$planunreserved$ja.internal(this._root);
+
+	final ProductionPlanStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '未引当の生産計画'
+	String get title => '未引当の生産計画';
+
+	late final ProductionPlanStrings$entity$planunreserved$fields$ja fields = ProductionPlanStrings$entity$planunreserved$fields$ja.internal(_root);
+}
+
 // Path: entity.mrppending
 class ProductionPlanStrings$entity$mrppending$ja {
 	ProductionPlanStrings$entity$mrppending$ja.internal(this._root);
@@ -854,6 +869,30 @@ class ProductionPlanStrings$entity$purrez$fields$ja {
 
 	/// ja: '備考'
 	String get f_remarks => '備考';
+}
+
+// Path: entity.planunreserved.fields
+class ProductionPlanStrings$entity$planunreserved$fields$ja {
+	ProductionPlanStrings$entity$planunreserved$fields$ja.internal(this._root);
+
+	final ProductionPlanStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '生産計画番号'
+	String get f_symbol => '生産計画番号';
+
+	/// ja: '品目'
+	String get f_mstr_item_id => '品目';
+
+	/// ja: '計画数量'
+	String get f_quantity => '計画数量';
+
+	/// ja: '引当済み'
+	String get f_reserved => '引当済み';
+
+	/// ja: '未引当'
+	String get f_unreserved => '未引当';
 }
 
 // Path: entity.mrppending.fields
@@ -1203,6 +1242,12 @@ extension on ProductionPlanStrings {
 			'entity.purrez.title' => '購買引き当て予約',
 			'entity.purrez.fields.f_trans_purchase_detail_id' => '発注明細',
 			'entity.purrez.fields.f_remarks' => '備考',
+			'entity.planunreserved.title' => '未引当の生産計画',
+			'entity.planunreserved.fields.f_symbol' => '生産計画番号',
+			'entity.planunreserved.fields.f_mstr_item_id' => '品目',
+			'entity.planunreserved.fields.f_quantity' => '計画数量',
+			'entity.planunreserved.fields.f_reserved' => '引当済み',
+			'entity.planunreserved.fields.f_unreserved' => '未引当',
 			'entity.mrppending.title' => '要判断の提案照会',
 			'entity.mrppending.fields.f_item' => '品目',
 			'entity.mrppending.fields.f_is_purchase' => '発注',
