@@ -129,6 +129,7 @@ const List<EntityDefinition> purchasingDefinitions = [
       menuGroup: "purchasing",
       replacesParent: true,
     ),
+    dimWhen: ["cancel_closed"],
     rowActions: [
       RowAction(
         key: 'reserve',
@@ -137,6 +138,7 @@ const List<EntityDefinition> purchasingDefinitions = [
       ),
     ],
     fields: [
+      FieldDefinition(key: 'symbol', required: false, readOnly: true),
       FieldDefinition(
         key: 'trans_resource_plan_id',
         kind: FieldKind.reference,

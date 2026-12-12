@@ -61,6 +61,7 @@ EntityDefinition _writableDefinition(
   return EntityDefinition(
     key: d.key,
     owner: d.owner,
+    dimWhen: d.dimWhen,
     fields: [
       for (final f in d.fields)
         if (supplied.contains(f.key))

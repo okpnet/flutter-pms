@@ -1,0 +1,57 @@
+# unrecognized_detail_page画面 - Create(登録のミューテーション)
+#
+# 画面仕様: gql/*.yaml #UnrecognizedDetailPageCreate
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+mutation UnrecognizedDetailPageCreate(
+  $transUnrecognizedId: UUID
+  $quantity: BigFloat
+  $unitPrice: BigFloat!
+  $priceAdjustment: BigFloat
+  $fixedPrice: BigFloat
+  $materialSupply: Boolean
+  $paidSupply: Boolean
+  $deadline: Datetime
+  $itemHistoryId: UUID
+  $itemId: UUID
+  $remarks: String
+  $updateUserId: UUID
+  $updateUserHistoryId: UUID
+) {
+  createTransUnrecognizedDetail(
+    input: {
+      transUnrecognizedDetail: {
+        transUnrecognizedId: $transUnrecognizedId
+        quantity: $quantity
+        unitPrice: $unitPrice
+        priceAdjustment: $priceAdjustment
+        fixedPrice: $fixedPrice
+        materialSupply: $materialSupply
+        paidSupply: $paidSupply
+        deadline: $deadline
+        itemHistoryId: $itemHistoryId
+        itemId: $itemId
+        remarks: $remarks
+        updateUserId: $updateUserId
+        updateUserHistoryId: $updateUserHistoryId
+      }
+    }
+  ) {
+    transUnrecognizedDetail {
+      transUnrecognizedDetailId
+      transUnrecognizedId
+      quantity
+      unitPrice
+      priceAdjustment
+      fixedPrice
+      materialSupply
+      paidSupply
+      deadline
+      itemHistoryId
+      itemId
+      remarks
+      updateUserId
+      updateUserHistoryId
+    }
+  }
+}

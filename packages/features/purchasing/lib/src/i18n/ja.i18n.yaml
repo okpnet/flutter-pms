@@ -42,6 +42,7 @@ entity:
   purdetail:
     title: "発注明細"
     fields:
+      f_symbol: "発注明細番号"
       f_trans_resource_plan_id: "資材計画"
       f_restocking_purchase: "在庫発注"
       f_quantity: "数量"

@@ -291,6 +291,7 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
               items: loaded.children[p.id] ?? const [],
               rowKey: (r) => r.id,
               config: const TableConfig(sortEnabled: true),
+              rowStyles: loaded.childDefinition.rowStyles,
               events: TableEvents<EntityRecord>(
                 onRowActivated: _editing ? _edit : null,
               ),

@@ -1,3 +1,5 @@
+import 'package:flgtable_lib/flgtable_lib.dart' show RowStyleRule;
+
 import 'record.dart';
 
 /// 項目の種類。入力の部品と検証が決まる。
@@ -355,6 +357,7 @@ class EntityDefinition {
     this.inMenu = true,
     this.compactFlags = false,
     this.confirmSave = false,
+    this.dimWhen = const [],
   }) : assert(!(isTree && owner != null), 'ツリーと所有は同時に持てない');
 
   /// 実体のキー(全体で一意。画面のパスにも使う)。
@@ -401,11 +404,27 @@ class EntityDefinition {
   /// 保存の前に、実行の確認(取り消せない旨)を出し、成功したら完了を通知するか。追記だけの操作の実体用。
   final bool confirmSave;
 
+  /// 台帳の行をグレーアウトする条件(この実体の真偽の項目のキー)。どれかがオン(`flagOn` または はい)の行を薄く出す(例: キャンセル済み・停止中)。
+  /// 台帳・表の中の表の両方に使い、行の書式の規則(`flgtable_lib` の `RowStyleRule`)で当てる。
+  final List<String> dimWhen;
+
   /// 台帳の各行に出すボタン(別の実体の新規登録を開く)。
   final List<RowAction> rowActions;
 
   /// 親の編集画面の下に表示する子の台帳か。
   bool get isChild => owner != null;
+
+  /// [dimWhen] に基づく行の書式の規則(無ければ空)。
+  List<RowStyleRule<EntityRecord>> get rowStyles => dimWhen.isEmpty
+      ? const []
+      : [
+          RowStyleRule<EntityRecord>(
+            when: (r) => dimWhen.any((k) {
+              final v = r.valueOf(k);
+              return v == flagOn || v == 'はい';
+            }),
+          ),
+        ];
 
   FieldDefinition? field(String key) {
     for (final f in fields) {
@@ -449,6 +468,7 @@ class EntityDefinition {
     'reverseLists': [for (final r in reverseLists) r.toJson()],
     'nest': nest?.toJson(),
     'viewOnly': viewOnly,
+    if (dimWhen.isNotEmpty) 'dimWhen': dimWhen,
     'rowActions': [for (final a in rowActions) a.toJson()],
     'fields': [for (final f in fields) f.toJson()],
   };

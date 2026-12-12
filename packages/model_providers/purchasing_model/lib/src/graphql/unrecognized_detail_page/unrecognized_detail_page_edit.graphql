@@ -16,6 +16,8 @@ mutation UnrecognizedDetailPageEdit(
   $itemHistoryId: UUID
   $itemId: UUID
   $remarks: String
+  $updateUserId: UUID
+  $updateUserHistoryId: UUID
 ) {
   updateTransUnrecognizedDetailByTransUnrecognizedDetailId(
     input: {
@@ -32,6 +34,8 @@ mutation UnrecognizedDetailPageEdit(
         itemHistoryId: $itemHistoryId
         itemId: $itemId
         remarks: $remarks
+        updateUserId: $updateUserId
+        updateUserHistoryId: $updateUserHistoryId
       }
     }
   ) {

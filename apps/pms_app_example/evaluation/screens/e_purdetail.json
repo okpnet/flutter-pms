@@ -660,6 +660,7 @@
       "remarks",
       "restocking_purchase",
       "stop",
+      "symbol",
       "trans_resource_plan_id",
       "unit_price",
       "update_at",
@@ -672,7 +673,8 @@
       "open_quantity",
       "rate_provisional",
       "received_quantity",
-      "remaining_quantity"
+      "remaining_quantity",
+      "symbol"
     ],
     "boundTwice": []
   },

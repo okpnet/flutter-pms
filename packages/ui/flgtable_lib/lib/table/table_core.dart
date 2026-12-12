@@ -24,6 +24,7 @@ import '../event/table_events.dart';
 import '../label/table_labels.dart';
 import '../logging/table_log.dart';
 import '../row/row_model.dart';
+import '../row/row_style.dart';
 import '../tree/tree_config.dart';
 import '../tree/tree_line_painter.dart';
 import '../tree/tree_loading.dart';
@@ -60,7 +61,11 @@ abstract class TableWidgetBase<T> extends ConsumerStatefulWidget {
     this.undoStack,
     this.columnLayout,
     this.onColumnLayoutChanged,
+    this.rowStyles = const [],
   });
+
+  /// 行の書式の規則(先に合ったものを使う)。例: キャンセル済みの行をグレーアウトする。
+  final List<RowStyleRule<T>> rowStyles;
 
   /// 利用者が変えた列の幅・非表示の初期値(保存してあったもの)。
   final ColumnLayout? columnLayout;
@@ -1908,8 +1913,16 @@ abstract class _TableBaseState<T, W extends TableWidgetBase<T>>
     final selected = _selected.contains(key);
     final flagged = _flagged.containsKey(key);
 
+    RowStyleRule<T>? style;
+    for (final r in widget.rowStyles) {
+      if (r.when(e.item)) {
+        style = r;
+        break;
+      }
+    }
+
     final open = _actionKey == key && _cfg.rowActionsEnabled;
-    final line = SlideActionRow(
+    Widget line = SlideActionRow(
       open: open,
       size: _tileSize(rowHeight),
       flagged: flagged,
@@ -1929,13 +1942,21 @@ abstract class _TableBaseState<T, W extends TableWidgetBase<T>>
       ),
     );
 
+    if (style != null && style.opacity < 1) {
+      line = Opacity(
+        key: Key('row.styled.${e.index}'),
+        opacity: style.opacity,
+        child: line,
+      );
+    }
+
     Widget row = DecoratedBox(
       decoration: BoxDecoration(
         color: selected
             ? theme.colorScheme.primaryContainer.withValues(alpha: 0.6)
             : flagged
             ? theme.colorScheme.tertiaryContainer.withValues(alpha: 0.4)
-            : null,
+            : style?.background,
         border: Border(bottom: BorderSide(color: theme.dividerColor)),
       ),
       child: Stack(

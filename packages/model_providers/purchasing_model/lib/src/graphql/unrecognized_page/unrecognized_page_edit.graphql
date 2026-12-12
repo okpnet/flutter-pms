@@ -13,6 +13,8 @@ mutation UnrecognizedPageEdit(
   $expectedCompletionDate: Datetime
   $plannedShippingDate: Datetime
   $remarks: String
+  $updateUserId: UUID
+  $updateUserHistoryId: UUID
 ) {
   updateTransUnrecognizedByTransUnrecognizedId(
     input: {
@@ -26,6 +28,8 @@ mutation UnrecognizedPageEdit(
         expectedCompletionDate: $expectedCompletionDate
         plannedShippingDate: $plannedShippingDate
         remarks: $remarks
+        updateUserId: $updateUserId
+        updateUserHistoryId: $updateUserHistoryId
       }
     }
   ) {

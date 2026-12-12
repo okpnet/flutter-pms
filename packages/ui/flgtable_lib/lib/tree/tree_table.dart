@@ -62,6 +62,7 @@ class TreeTable<T> extends TableWidgetBase<T> {
     super.undoStack,
     super.columnLayout,
     super.onColumnLayoutChanged,
+    super.rowStyles,
     this.treeConfig = const TreeConfig(),
     this.cycleChecker,
   }) : super(rowKey: rowKey);

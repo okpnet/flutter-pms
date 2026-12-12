@@ -52,13 +52,23 @@ void main() {
       expect(one?.valueOf('remaining_quantity'), d.valueOf('remaining_quantity'));
     });
 
+    serverTest('受入実績の一覧を、どの発注の受入か(発注番号)つきで取得できる', (server) async {
+      final repos = purchasingRepositories(server.provider.client);
+      final rec = repos.firstWhere((r) => r.definition.key == 'purchaserec');
+      final rows = await rec.find(take: 5);
+      for (final r in rows) {
+        expect(r.values.containsKey('purchase_symbol'), isTrue);
+        expect(r.valueOf('trans_purchase_detail_id'), isNotEmpty);
+      }
+    });
+
     test('定義: 発注・発注明細は書き込める。残・キャンセル・停止などは読み取り専用', () async {
       final repos = purchasingRepositories(GraphQLClient(link: HttpLink('http://localhost:1'), cache: GraphQLCache()));
-      expect(repos.map((r) => r.definition.key), ['purchase', 'purdetail']);
+      expect(repos.map((r) => r.definition.key), ['purchase', 'purdetail', 'unrec', 'unrecdetail', 'purchaserec']);
       for (final r in repos) {
         expect(r.definition.viewOnly, isFalse);
       }
-      final detail = repos.last.definition;
+      final detail = repos.firstWhere((r) => r.definition.key == 'purdetail').definition;
       for (final key in ['cancel_quantity', 'stop', 'received_quantity', 'remaining_quantity', 'open_quantity', 'cancel_closed']) {
         expect(detail.fields.firstWhere((f) => f.key == key).readOnly, isTrue, reason: key);
       }

@@ -45,6 +45,7 @@ UnrecognizedPageEdit:
   requiredWhere:
     - trans_unrecognized_id
   generateRfe: true
+  withUpdater: true
   columns:
     - trans_unrecognized_id
     - control_code1
@@ -99,6 +100,7 @@ UnrecognizedDetailPageEdit:
   requiredWhere:
     - trans_unrecognized_detail_id
   generateRfe: true
+  withUpdater: true
   columns:
     - trans_unrecognized_detail_id
     - trans_unrecognized_id
@@ -116,3 +118,34 @@ UnrecognizedDetailPageEdit:
     - update_user_history_id
     - remove
 
+# trans_unrecognizedの登録
+UnrecognizedPageCreate:
+  kind: create
+  from: trans_unrecognized
+  columns:
+    - decision_date
+    - deadline
+    - expected_completion_date
+    - planned_shipping_date
+    - remarks
+    - update_user_id
+    - update_user_history_id
+
+# trans_unrecognized_detailの登録
+UnrecognizedDetailPageCreate:
+  kind: create
+  from: trans_unrecognized_detail
+  columns:
+    - trans_unrecognized_id
+    - quantity
+    - unit_price
+    - price_adjustment
+    - fixed_price
+    - material_supply
+    - paid_supply
+    - deadline
+    - item_history_id
+    - item_id
+    - remarks
+    - update_user_id
+    - update_user_history_id

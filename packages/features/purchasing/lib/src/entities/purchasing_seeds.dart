@@ -65,6 +65,7 @@ const Map<String, List<EntityRecord>> purchasingSeeds = {
     EntityRecord(
       id: 'e66a7505-0000-4000-8000-000000000001',
       values: {
+        'symbol': 'PD000001',
         'trans_resource_plan_id': '5518c986-0000-4000-8000-000000000001',
         'restocking_purchase': 'はい',
         'quantity': '2000',

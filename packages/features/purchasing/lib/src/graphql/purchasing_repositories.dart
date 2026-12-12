@@ -37,6 +37,19 @@ List<IEntityRepository> purchasingRepositories(
       language,
       auditUser: auditUser,
     ),
+    _UnrecRepository(_unrecDefinition, client, language, auditUser: auditUser),
+    _UnrecDetailRepository(
+      _unrecDetailDefinition,
+      client,
+      language,
+      auditUser: auditUser,
+    ),
+    _PurchaseRecRepository(
+      _purchaseRecDefinition,
+      client,
+      language,
+      auditUser: auditUser,
+    ),
   ];
 }
 
@@ -53,6 +66,7 @@ EntityDefinition _writableDefinition(
   return EntityDefinition(
     key: d.key,
     owner: d.owner,
+    dimWhen: d.dimWhen,
     fields: [
       for (final f in d.fields)
         if (supplied.contains(f.key))
@@ -62,19 +76,24 @@ EntityDefinition _writableDefinition(
 }
 
 /// 発注: 取得元が値を返す項目。発注先は `stakeholder_id`(利害関係者の ID)。発注の金額は別のビュー(v_purchase_amount)の集計で、この読み込みには無い。
-final EntityDefinition _purchaseDefinition = _writableDefinition('purchase', {
-  'symbol',
-  'stakeholder_id',
-  'register_at',
-  'purchase_order_date',
-  'deadline',
-  'remarks',
-}, const {'symbol'});
+final EntityDefinition _purchaseDefinition = _writableDefinition(
+  'purchase',
+  {
+    'symbol',
+    'stakeholder_id',
+    'register_at',
+    'purchase_order_date',
+    'deadline',
+    'remarks',
+  },
+  const {'symbol'},
+);
 
 /// 発注明細: キャンセル数量・停止・受入済み・残は、DB のビューの列・操作の DB 関数で決まる(読み取り専用)。
 final EntityDefinition _purchaseDetailDefinition = _writableDefinition(
   'purdetail',
   {
+    'symbol',
     'trans_resource_plan_id',
     'item_id',
     'restocking_purchase',
@@ -94,6 +113,7 @@ final EntityDefinition _purchaseDetailDefinition = _writableDefinition(
     'cancel_closed',
   },
   const {
+    'symbol',
     'cancel_quantity',
     'stop',
     'received_quantity',
@@ -101,6 +121,47 @@ final EntityDefinition _purchaseDetailDefinition = _writableDefinition(
     'open_quantity',
     'cancel_closed',
   },
+);
+
+/// 非計上: 非計上番号は DB の symbol(読み取り専用)。
+final EntityDefinition _unrecDefinition = _writableDefinition(
+  'unrec',
+  {
+    'symbol',
+    'decision_date',
+    'deadline',
+    'expected_completion_date',
+    'planned_shipping_date',
+    'remarks',
+  },
+  const {'symbol'},
+);
+
+/// 非計上明細。
+final EntityDefinition _unrecDetailDefinition =
+    _writableDefinition('unrecdetail', {
+      'item_id',
+      'quantity',
+      'unit_price',
+      'price_adjustment',
+      'fixed_price',
+      'material_supply',
+      'paid_supply',
+      'deadline',
+      'remarks',
+    }, const {});
+
+/// 受入実績: どの発注の受入かは、発注番号(発注明細の親の発注の symbol。読み取り専用)で示す。
+final EntityDefinition _purchaseRecDefinition = _writableDefinition(
+  'purchaserec',
+  {
+    'purchase_symbol',
+    'trans_purchase_detail_id',
+    'receive_at',
+    'quantity',
+    'remarks',
+  },
+  const {'purchase_symbol'},
 );
 
 FieldDefinition _readOnly(FieldDefinition f) => FieldDefinition(
@@ -420,6 +481,7 @@ class _PurchaseDetailRepository extends _ReadOnlyRepository {
       parentId: n.transPurchaseId,
       values: {
         ...entityUpdaterValue(n),
+        'symbol': _ReadOnlyRepository.text(n.symbol),
         'trans_resource_plan_id': _ReadOnlyRepository.text(
           n.transResourcePlanId,
         ),
@@ -480,14 +542,40 @@ class _PurchaseDetailRepository extends _ReadOnlyRepository {
     ];
   }
 
-  /// 親(発注)が決まらない一覧は、発注ごとに引く(台帳の「表の中の表」は、親ごとに [findByParent] を使う)。
+  /// 親(発注)が決まらない一覧(参照の選択肢)は、発注番号・数量だけを引く。台帳の「表の中の表」は、親ごとに [findByParent] を使う。
   @override
   Future<List<EntityRecord>> find({
     required int take,
     int skip = 0,
     Expression? predicate,
     SortExpression? orders,
-  }) async => const [];
+  }) async {
+    final result = await client.query(
+      QueryOptions(
+        document: gql(
+          'query(\$first: Int!, \$offset: Int) { allTransPurchaseDetails(first: \$first, offset: \$offset, filter: {remove: {equalTo: false}}) { nodes { transPurchaseDetailId transPurchaseId symbol quantity } } }',
+        ),
+        variables: {'first': take, 'offset': skip},
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    final nodes =
+        (result.data?['allTransPurchaseDetails'] as Map?)?['nodes'] as List? ??
+        const [];
+    return [
+      for (final n in nodes.cast<Map>())
+        EntityRecord(
+          id: n['transPurchaseDetailId'] as String,
+          parentId: n['transPurchaseId'] as String?,
+          values: {
+            'symbol': _ReadOnlyRepository.text(n['symbol']),
+            'quantity': _ReadOnlyRepository.number(n['quantity']),
+          },
+        ),
+    ];
+  }
 
   @override
   Future<EntityRecord?> findById(String id) async {
@@ -594,6 +682,481 @@ class _PurchaseDetailRepository extends _ReadOnlyRepository {
       Options$Mutation$PurchaseDetailPageRemove(
         variables: Variables$Mutation$PurchaseDetailPageRemove(
           transPurchaseDetailId: id,
+          remove: true,
+          updateUserId: au?.staffId,
+          updateUserHistoryId: au?.staffHistoryId,
+        ),
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+  }
+}
+
+/// 受入実績。どの発注の受入かは、発注明細 → 発注の symbol(発注番号)を、読み込みのあとにまとめて引く。
+class _PurchaseRecRepository extends _ReadOnlyRepository {
+  _PurchaseRecRepository(
+    super.definition,
+    super.client,
+    super.language, {
+    super.auditUser,
+  });
+
+  /// 発注明細の ID → 発注番号(発注の symbol)。
+  Future<Map<String, String>> _purchaseSymbols(Set<String> detailIds) async {
+    if (detailIds.isEmpty) return const {};
+    final result = await client.query(
+      QueryOptions(
+        document: gql(
+          'query(\$ids: [UUID!]) { allTransPurchaseDetails(filter: {transPurchaseDetailId: {in: \$ids}}) { nodes { transPurchaseDetailId transPurchaseByTransPurchaseId { symbol } } } }',
+        ),
+        variables: {'ids': detailIds.toList()},
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    final nodes =
+        (result.data?['allTransPurchaseDetails'] as Map?)?['nodes'] as List? ??
+        const [];
+    return {
+      for (final n in nodes.cast<Map>())
+        n['transPurchaseDetailId'] as String: _ReadOnlyRepository.text(
+          (n['transPurchaseByTransPurchaseId'] as Map?)?['symbol'],
+        ),
+    };
+  }
+
+  Future<List<EntityRecord>> _read(
+    int first,
+    int offset,
+    Map<String, dynamic> filter,
+  ) async {
+    final result = await client.query$PurchaseRecLedgerPageRead(
+      Options$Query$PurchaseRecLedgerPageRead(
+        variables: Variables$Query$PurchaseRecLedgerPageRead.fromJson({
+          'first': first,
+          'offset': offset,
+          'languageCodeId': await language.id,
+          if (filter.isNotEmpty) 'filter': filter,
+        }),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    final nodes = [
+      for (final n
+          in result.parsedData?.allTransPurchaseRecs?.nodes ??
+              const <
+                Query$PurchaseRecLedgerPageRead$allTransPurchaseRecs$nodes?
+              >[])
+        if (n != null) n,
+    ];
+    final symbols = await _purchaseSymbols({
+      for (final n in nodes) n.transPurchaseDetailId,
+    });
+    return [
+      for (final n in nodes)
+        EntityRecord(
+          id: n.transPurchaseRecId,
+          parentId: n.transPurchaseDetailId,
+          values: {
+            ...entityUpdaterValue(n),
+            'purchase_symbol': symbols[n.transPurchaseDetailId] ?? '',
+            'trans_purchase_detail_id': _ReadOnlyRepository.text(
+              n.transPurchaseDetailId,
+            ),
+            'receive_at': _ReadOnlyRepository.date(n.receiveAt),
+            'quantity': _ReadOnlyRepository.number(n.quantity),
+            'remarks': _ReadOnlyRepository.text(n.remarks),
+          },
+        ),
+    ];
+  }
+
+  @override
+  Future<List<EntityRecord>> find({
+    required int take,
+    int skip = 0,
+    Expression? predicate,
+    SortExpression? orders,
+  }) => _read(take, skip, const {});
+
+  @override
+  Future<EntityRecord?> findById(String id) async {
+    final rows = await _read(1, 0, {
+      'transPurchaseRecId': {'equalTo': id},
+    });
+    return rows.isEmpty ? null : rows.first;
+  }
+
+  @override
+  Future<List<EntityRecord>> findByParent(String? parentId) async => const [];
+
+  @override
+  Future<EntityRecord> save(EntityRecord record) async {
+    validate(record);
+    final vars = <String, dynamic>{
+      'transPurchaseDetailId': _ReadOnlyRepository.str(
+        record,
+        'trans_purchase_detail_id',
+      ),
+      'receiveAt': _ReadOnlyRepository.isoDate(record, 'receive_at'),
+      'quantity': _ReadOnlyRepository.str(record, 'quantity'),
+      'remarks': _ReadOnlyRepository.str(record, 'remarks'),
+    };
+    String id;
+    if (record.id.isEmpty) {
+      final result = await client.mutate$PurchaseRecPageCreate(
+        Options$Mutation$PurchaseRecPageCreate(
+          variables: Variables$Mutation$PurchaseRecPageCreate.fromJson(vars),
+        ),
+      );
+      final e = result.exception;
+      if (e != null) throw e;
+      id = result
+          .parsedData!
+          .createTransPurchaseRec!
+          .transPurchaseRec!
+          .transPurchaseRecId;
+    } else {
+      final au = await updater();
+      final result = await client.mutate$PurchaseRecPageEdit(
+        Options$Mutation$PurchaseRecPageEdit(
+          variables: Variables$Mutation$PurchaseRecPageEdit.fromJson({
+            ...vars,
+            'transPurchaseRecId': record.id,
+            if (au != null) 'updateUserId': au.staffId,
+            if (au != null) 'updateUserHistoryId': au.staffHistoryId,
+          }),
+        ),
+      );
+      final e = result.exception;
+      if (e != null) throw e;
+      id = record.id;
+    }
+    return (await findById(id)) ?? record;
+  }
+
+  /// 論理削除(`remove = true`)。物理削除はしない。
+  @override
+  Future<void> remove(String id) async {
+    final au = await updater();
+    final result = await client.mutate$PurchaseRecPageRemove(
+      Options$Mutation$PurchaseRecPageRemove(
+        variables: Variables$Mutation$PurchaseRecPageRemove(
+          transPurchaseRecId: id,
+          remove: true,
+          updateUserId: au?.staffId,
+          updateUserHistoryId: au?.staffHistoryId,
+        ),
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+  }
+}
+
+/// 非計上。登録・更新・削除(論理削除)ができる。
+class _UnrecRepository extends _ReadOnlyRepository {
+  _UnrecRepository(
+    super.definition,
+    super.client,
+    super.language, {
+    super.auditUser,
+  });
+
+  Future<List<EntityRecord>> _read(
+    int first,
+    int offset,
+    Map<String, dynamic> filter,
+  ) async {
+    final result = await client.query$UnrecognizedPageRead(
+      Options$Query$UnrecognizedPageRead(
+        variables: Variables$Query$UnrecognizedPageRead.fromJson({
+          'first': first,
+          'offset': offset,
+          'languageCodeId': await language.id,
+          if (filter.isNotEmpty) 'filter': filter,
+        }),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    return [
+      for (final n
+          in result.parsedData?.allTransUnrecognizeds?.nodes ??
+              const <Query$UnrecognizedPageRead$allTransUnrecognizeds$nodes?>[])
+        if (n != null)
+          EntityRecord(
+            id: n.transUnrecognizedId,
+            values: {
+              ...entityUpdaterValue(n),
+              'symbol': _ReadOnlyRepository.text(n.symbol),
+              'decision_date': _ReadOnlyRepository.date(n.decisionDate),
+              'deadline': _ReadOnlyRepository.date(n.deadline),
+              'expected_completion_date': _ReadOnlyRepository.date(
+                n.expectedCompletionDate,
+              ),
+              'planned_shipping_date': _ReadOnlyRepository.date(
+                n.plannedShippingDate,
+              ),
+              'remarks': _ReadOnlyRepository.text(n.remarks),
+            },
+          ),
+    ];
+  }
+
+  @override
+  Future<List<EntityRecord>> find({
+    required int take,
+    int skip = 0,
+    Expression? predicate,
+    SortExpression? orders,
+  }) => _read(take, skip, const {});
+
+  @override
+  Future<EntityRecord?> findById(String id) async {
+    final rows = await _read(1, 0, {
+      'transUnrecognizedId': {'equalTo': id},
+    });
+    return rows.isEmpty ? null : rows.first;
+  }
+
+  @override
+  Future<List<EntityRecord>> findByParent(String? parentId) async => const [];
+
+  @override
+  Future<EntityRecord> save(EntityRecord record) async {
+    validate(record);
+    final vars = <String, dynamic>{
+      'decisionDate': _ReadOnlyRepository.isoDate(record, 'decision_date'),
+      'deadline': _ReadOnlyRepository.isoDate(record, 'deadline'),
+      'expectedCompletionDate': _ReadOnlyRepository.isoDate(
+        record,
+        'expected_completion_date',
+      ),
+      'plannedShippingDate': _ReadOnlyRepository.isoDate(
+        record,
+        'planned_shipping_date',
+      ),
+      'remarks': _ReadOnlyRepository.str(record, 'remarks'),
+    };
+    final au = await updater();
+    if (au != null) {
+      vars['updateUserId'] = au.staffId;
+      vars['updateUserHistoryId'] = au.staffHistoryId;
+    }
+    String id;
+    if (record.id.isEmpty) {
+      final result = await client.mutate$UnrecognizedPageCreate(
+        Options$Mutation$UnrecognizedPageCreate(
+          variables: Variables$Mutation$UnrecognizedPageCreate.fromJson(vars),
+        ),
+      );
+      final e = result.exception;
+      if (e != null) throw e;
+      id = result
+          .parsedData!
+          .createTransUnrecognized!
+          .transUnrecognized!
+          .transUnrecognizedId;
+    } else {
+      final result = await client.mutate$UnrecognizedPageEdit(
+        Options$Mutation$UnrecognizedPageEdit(
+          variables: Variables$Mutation$UnrecognizedPageEdit.fromJson({
+            ...vars,
+            'transUnrecognizedId': record.id,
+          }),
+        ),
+      );
+      final e = result.exception;
+      if (e != null) throw e;
+      id = record.id;
+    }
+    return (await findById(id)) ?? record;
+  }
+
+  /// 論理削除(remove = true)。物理削除はしない。
+  @override
+  Future<void> remove(String id) async {
+    final au = await updater();
+    final result = await client.mutate$UnrecognizedPageRemove(
+      Options$Mutation$UnrecognizedPageRemove(
+        variables: Variables$Mutation$UnrecognizedPageRemove(
+          transUnrecognizedId: id,
+          remove: true,
+          updateUserId: au?.staffId,
+          updateUserHistoryId: au?.staffHistoryId,
+        ),
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+  }
+}
+
+/// 非計上明細。非計上の下でしか引けない(読み込みが非計上を必須にしている)。
+class _UnrecDetailRepository extends _ReadOnlyRepository {
+  _UnrecDetailRepository(
+    super.definition,
+    super.client,
+    super.language, {
+    super.auditUser,
+  });
+
+  Future<List<EntityRecord>> _read(
+    String unrecId,
+    int first,
+    int offset,
+    Map<String, dynamic> filter,
+  ) async {
+    final result = await client.query$UnrecognizedDetailPageRead(
+      Options$Query$UnrecognizedDetailPageRead(
+        variables: Variables$Query$UnrecognizedDetailPageRead.fromJson({
+          'first': first,
+          'offset': offset,
+          'languageCodeId': await language.id,
+          'transUnrecognizedId': unrecId,
+          if (filter.isNotEmpty) 'filter': filter,
+        }),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    return [
+      for (final n
+          in result.parsedData?.allTransUnrecognizedDetails?.nodes ??
+              const <
+                Query$UnrecognizedDetailPageRead$allTransUnrecognizedDetails$nodes?
+              >[])
+        if (n != null)
+          EntityRecord(
+            id: n.transUnrecognizedDetailId,
+            parentId: n.transUnrecognizedId,
+            values: {
+              ...entityUpdaterValue(n),
+              'item_id': _ReadOnlyRepository.text(n.itemId),
+              'quantity': _ReadOnlyRepository.number(n.quantity),
+              'unit_price': _ReadOnlyRepository.number(n.unitPrice),
+              'price_adjustment': _ReadOnlyRepository.number(n.priceAdjustment),
+              'fixed_price': _ReadOnlyRepository.number(n.fixedPrice),
+              'material_supply': _ReadOnlyRepository.yesNo(n.materialSupply),
+              'paid_supply': _ReadOnlyRepository.yesNo(n.paidSupply),
+              'deadline': _ReadOnlyRepository.date(n.deadline),
+              'remarks': _ReadOnlyRepository.text(n.remarks),
+            },
+          ),
+    ];
+  }
+
+  @override
+  Future<List<EntityRecord>> find({
+    required int take,
+    int skip = 0,
+    Expression? predicate,
+    SortExpression? orders,
+  }) async => const [];
+
+  @override
+  Future<EntityRecord?> findById(String id) async {
+    final result = await client.query(
+      QueryOptions(
+        document: gql(
+          'query(\$id: UUID!) { transUnrecognizedDetailByTransUnrecognizedDetailId(transUnrecognizedDetailId: \$id) { transUnrecognizedId } }',
+        ),
+        variables: {'id': id},
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    final unrecId =
+        (result.data?['transUnrecognizedDetailByTransUnrecognizedDetailId']
+                as Map?)?['transUnrecognizedId']
+            as String?;
+    if (unrecId == null) return null;
+    final rows = await _read(unrecId, 1, 0, {
+      'transUnrecognizedDetailId': {'equalTo': id},
+    });
+    return rows.isEmpty ? null : rows.first;
+  }
+
+  @override
+  Future<List<EntityRecord>> findByParent(String? parentId) async =>
+      parentId == null ? const [] : _read(parentId, 200, 0, const {});
+
+  @override
+  Future<EntityRecord> save(EntityRecord record) async {
+    validate(record);
+    final itemId = _ReadOnlyRepository.str(record, 'item_id')!;
+    final vars = <String, dynamic>{
+      'quantity': _ReadOnlyRepository.str(record, 'quantity'),
+      'unitPrice': _ReadOnlyRepository.str(record, 'unit_price') ?? '0',
+      'priceAdjustment': _ReadOnlyRepository.str(record, 'price_adjustment'),
+      'fixedPrice': _ReadOnlyRepository.str(record, 'fixed_price'),
+      'materialSupply': _ReadOnlyRepository.yes(record, 'material_supply'),
+      'paidSupply': _ReadOnlyRepository.yes(record, 'paid_supply'),
+      'deadline': _ReadOnlyRepository.isoDate(record, 'deadline'),
+      'itemHistoryId': await itemHistoryId(itemId),
+      'itemId': itemId,
+      'remarks': _ReadOnlyRepository.str(record, 'remarks'),
+    };
+    final au = await updater();
+    if (au != null) {
+      vars['updateUserId'] = au.staffId;
+      vars['updateUserHistoryId'] = au.staffHistoryId;
+    }
+    String id;
+    if (record.id.isEmpty) {
+      final parentId = record.parentId;
+      if (parentId == null) {
+        throw const EntityValidationException({
+          EntityValidationException.parentKey: EntityFieldError.required,
+        });
+      }
+      final result = await client.mutate$UnrecognizedDetailPageCreate(
+        Options$Mutation$UnrecognizedDetailPageCreate(
+          variables: Variables$Mutation$UnrecognizedDetailPageCreate.fromJson({
+            ...vars,
+            'transUnrecognizedId': parentId,
+          }),
+        ),
+      );
+      final e = result.exception;
+      if (e != null) throw e;
+      id = result
+          .parsedData!
+          .createTransUnrecognizedDetail!
+          .transUnrecognizedDetail!
+          .transUnrecognizedDetailId;
+    } else {
+      final result = await client.mutate$UnrecognizedDetailPageEdit(
+        Options$Mutation$UnrecognizedDetailPageEdit(
+          variables: Variables$Mutation$UnrecognizedDetailPageEdit.fromJson({
+            ...vars,
+            'transUnrecognizedDetailId': record.id,
+          }),
+        ),
+      );
+      final e = result.exception;
+      if (e != null) throw e;
+      id = record.id;
+    }
+    return (await findById(id)) ?? record;
+  }
+
+  /// 論理削除(remove = true)。物理削除はしない。
+  @override
+  Future<void> remove(String id) async {
+    final au = await updater();
+    final result = await client.mutate$UnrecognizedDetailPageRemove(
+      Options$Mutation$UnrecognizedDetailPageRemove(
+        variables: Variables$Mutation$UnrecognizedDetailPageRemove(
+          transUnrecognizedDetailId: id,
           remove: true,
           updateUserId: au?.staffId,
           updateUserHistoryId: au?.staffHistoryId,

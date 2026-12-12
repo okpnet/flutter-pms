@@ -8,6 +8,8 @@ mutation PurchaseRecPageCreate(
   $receiveAt: Datetime
   $quantity: BigFloat
   $remarks: String
+  $updateUserId: UUID
+  $updateUserHistoryId: UUID
 ) {
   createTransPurchaseRec(
     input: {
@@ -16,6 +18,8 @@ mutation PurchaseRecPageCreate(
         receiveAt: $receiveAt
         quantity: $quantity
         remarks: $remarks
+        updateUserId: $updateUserId
+        updateUserHistoryId: $updateUserHistoryId
       }
     }
   ) {
@@ -25,6 +29,8 @@ mutation PurchaseRecPageCreate(
       receiveAt
       quantity
       remarks
+      updateUserId
+      updateUserHistoryId
     }
   }
 }

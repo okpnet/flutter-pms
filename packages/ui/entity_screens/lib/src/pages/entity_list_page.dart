@@ -519,6 +519,7 @@ class _EntityListPageState extends State<EntityListPage> {
           onColumnLayoutChanged: widget.scope.columnLayouts == null
               ? null
               : _layoutChanged,
+          rowStyles: loaded.definition.rowStyles,
         ),
       );
     }

@@ -596,8 +596,9 @@
       "feature": "purchasing",
       "screen": "purchaserec",
       "entity": "purchaserec",
-      "query": "packages/model_providers/purchasing_model/lib/src/graphql/purchase_rec_page/purchase_rec_page_read.graphql",
-      "schema": "packages/model_providers/purchasing_model/lib/src/graphql/schema.graphql"
+      "query": "packages/model_providers/purchasing_model/lib/src/graphql/purchase_rec_ledger_page/purchase_rec_ledger_page_read.graphql",
+      "schema": "packages/model_providers/purchasing_model/lib/src/graphql/schema.graphql",
+      "updater": true
     },
     {
       "id": "e_planchange",
@@ -1276,7 +1277,8 @@
       "screen": "unrec",
       "entity": "unrec",
       "query": "packages/model_providers/purchasing_model/lib/src/graphql/unrecognized_page/unrecognized_page_read.graphql",
-      "schema": "packages/model_providers/purchasing_model/lib/src/graphql/schema.graphql"
+      "schema": "packages/model_providers/purchasing_model/lib/src/graphql/schema.graphql",
+      "updater": true
     },
     {
       "id": "e_unrecdetail",

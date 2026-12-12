@@ -192,7 +192,7 @@ function fromHtml(e) {
   if (e.parent && e.tree) {
     return { key: e.key, label: e.label, isTree: true, hintParent: e.parent.ent, fields, rows };
   }
-  return { key: e.key, label: e.label, owner: e.parent?.ent, isTree: !!e.tree, viewOnly: !!e.viewOnly, noMenu: !!e.noMenu, compactFlags: !!e.compactFlags, confirmSave: !!e.confirmSave, group: e.group, fields, rows, rowActions };
+  return { key: e.key, label: e.label, owner: e.parent?.ent, isTree: !!e.tree, viewOnly: !!e.viewOnly, noMenu: !!e.noMenu, dimWhen: DIM_WHEN[e.key] ?? [], compactFlags: !!e.compactFlags, confirmSave: !!e.confirmSave, group: e.group, fields, rows, rowActions };
 }
 
 const htmlEntities = DOM.entities.filter((e) => !SKIP.has(e.key)).map(fromHtml);
@@ -521,6 +521,9 @@ const write = (file, text) => {
   if (file.endsWith('.dart')) written.push(file);
 };
 
+// 台帳の行をグレーアウトする条件(真偽の項目のキー。EntityDefinition.dimWhen)
+const DIM_WHEN = { orderdetail: ['cancel_closed'], purdetail: ['cancel_closed'] };
+
 function defsDart(pkg, list) {
   const body = list
     .map((e) => {
@@ -566,6 +569,7 @@ function defsDart(pkg, list) {
       }
       if (e.viewOnly) a.push('viewOnly: true');
       if (e.noMenu) a.push('inMenu: false');
+      if (e.dimWhen?.length) a.push(`dimWhen: [${e.dimWhen.map(dq).join(', ')}]`);
       if (e.compactFlags) a.push('compactFlags: true');
       if (e.confirmSave) a.push('confirmSave: true');
       if (e.rowActions) a.push(`rowActions: [${e.rowActions.map((r) => `RowAction(key: ${dq(r.key)}, target: ${dq(r.target)}, initialValues: {${Object.entries(r.params).map(([k, v]) => `${dq(k)}: ${v === 'id' ? 'RowAction.idSource' : dq(v)}`).join(', ')}}${r.whenAny ? `, whenAny: [${r.whenAny.map(dq).join(', ')}]` : ''})`).join(', ')}]`);

@@ -36,6 +36,7 @@
   });
   // 発注・非計上発注: 台帳を「表の中の表」にする(発注の各行に明細の表)
   D.screens.find((x) => x.id === "purchase").tabs.push(["lines", "発注明細", "purchase", { nest: "purdetail", replacesParent: true }]);
+  D.screens.find((x) => x.id === "order").tabs.push(["lines", "受注明細", "order", { nest: "orderdetail", replacesParent: true }]);
   D.screens.find((x) => x.id === "unrec").tabs.push(["lines", "非計上発注明細", "unrec", { nest: "unrecdetail", replacesParent: true }]);
   D.screens.push({ id: "itemsupplier", label: "品目仕入先", icon: "truck", tabs: [["main", "品目仕入先", "item", { nest: "itemsupplier", where: { purchase: "1" } }]] });
   const purchasing = D.groups.find((g) => g.id === "purchasing");

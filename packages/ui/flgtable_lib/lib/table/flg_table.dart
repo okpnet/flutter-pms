@@ -21,6 +21,7 @@ class FlgTable<T> extends TableWidgetBase<T> {
     super.undoStack,
     super.columnLayout,
     super.onColumnLayoutChanged,
+    super.rowStyles,
     this.childTable,
   }) : assert(items != null || loader != null, 'items か loader が必要');
 

@@ -4,17 +4,13 @@
 - 画面のコード: PC
 
 ## モデルのプロパティ(物理名 / 論理名 / 画面に定義 / 画面に必要)
-- packages/model_providers/purchasing_model/lib/src/graphql/purchase_rec_page/purchase_rec_page_read.graphql
+- packages/model_providers/purchasing_model/lib/src/graphql/purchase_rec_ledger_page/purchase_rec_ledger_page_read.graphql
 	- transPurchaseRecId / 受入実績ID [定義:無 必要:無]
 	- transPurchaseDetailId / 発注明細ID [定義:有 必要:有]
 	- receiveAt / 受入日時 [定義:有 必要:有]
 	- quantity / 数量 [定義:有 必要:有]
 	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
 	- remarks / 備考 [定義:有 必要:有] (共通列)
-	- purchase_rec_visiter_count [定義:無 必要:無]
-		- transPurchaseRecId [定義:無 必要:無]
-	- purchase_certification_count [定義:無 必要:無]
-		- transPurchaseRecId [定義:無 必要:無]
 	- updateAt / 更新日時 [定義:有 必要:有] (共通列)
 	- remove / 削除 [定義:無 必要:無] (共通列)
 	- update_user [定義:有 必要:無] (共通列)

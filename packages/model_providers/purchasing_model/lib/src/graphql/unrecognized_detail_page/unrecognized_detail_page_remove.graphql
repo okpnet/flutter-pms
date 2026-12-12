@@ -6,11 +6,13 @@
 mutation UnrecognizedDetailPageRemove(
   $transUnrecognizedDetailId: UUID!
   $remove: Boolean!
+  $updateUserId: UUID
+  $updateUserHistoryId: UUID
 ) {
   updateTransUnrecognizedDetailByTransUnrecognizedDetailId(
     input: {
       transUnrecognizedDetailId: $transUnrecognizedDetailId
-      transUnrecognizedDetailPatch: { remove: $remove }
+      transUnrecognizedDetailPatch: { remove: $remove, updateUserId: $updateUserId, updateUserHistoryId: $updateUserHistoryId }
     }
   ) {
     transUnrecognizedDetail {

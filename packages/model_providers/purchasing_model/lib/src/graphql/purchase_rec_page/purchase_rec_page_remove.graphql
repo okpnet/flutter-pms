@@ -6,11 +6,13 @@
 mutation PurchaseRecPageRemove(
   $transPurchaseRecId: UUID!
   $remove: Boolean!
+  $updateUserId: UUID
+  $updateUserHistoryId: UUID
 ) {
   updateTransPurchaseRecByTransPurchaseRecId(
     input: {
       transPurchaseRecId: $transPurchaseRecId
-      transPurchaseRecPatch: { remove: $remove }
+      transPurchaseRecPatch: { remove: $remove, updateUserId: $updateUserId, updateUserHistoryId: $updateUserHistoryId }
     }
   ) {
     transPurchaseRec {

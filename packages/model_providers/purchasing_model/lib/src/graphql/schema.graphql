@@ -474,6 +474,14 @@ type CreateTransPurchaseRecVisiterPayload {
   transPurchaseRecVisiter: TransPurchaseRecVisiter
 }
 
+type CreateTransUnrecognizedDetailPayload {
+  transUnrecognizedDetail: TransUnrecognizedDetail
+}
+
+type CreateTransUnrecognizedPayload {
+  transUnrecognized: TransUnrecognized
+}
+
 type HistoryInfoStaff {
   historyId: UUID!
   infoStaffId: UUID!
@@ -588,6 +596,8 @@ type Mutation {
   createTransPurchaseDetail(input: CreateTransPurchaseDetailInput!): CreateTransPurchaseDetailPayload
   createTransPurchaseRec(input: CreateTransPurchaseRecInput!): CreateTransPurchaseRecPayload
   createTransPurchaseRecVisiter(input: CreateTransPurchaseRecVisiterInput!): CreateTransPurchaseRecVisiterPayload
+  createTransUnrecognized(input: CreateTransUnrecognizedInput!): CreateTransUnrecognizedPayload
+  createTransUnrecognizedDetail(input: CreateTransUnrecognizedDetailInput!): CreateTransUnrecognizedDetailPayload
   updateMstrItemSupplierByMstrItemSupplierId(input: UpdateMstrItemSupplierByMstrItemSupplierIdInput!): UpdateMstrItemSupplierPayload
   updateMstrStakeholderByMstrStakeholderId(input: UpdateMstrStakeholderByMstrStakeholderIdInput!): UpdateMstrStakeholderPayload
   updateTransPurchaseByTransPurchaseId(input: UpdateTransPurchaseByTransPurchaseIdInput!): UpdateTransPurchasePayload
@@ -1046,6 +1056,14 @@ input CreateTransPurchaseRecInput {
 
 input CreateTransPurchaseRecVisiterInput {
   transPurchaseRecVisiter: TransPurchaseRecVisiterInput!
+}
+
+input CreateTransUnrecognizedDetailInput {
+  transUnrecognizedDetail: TransUnrecognizedDetailInput!
+}
+
+input CreateTransUnrecognizedInput {
+  transUnrecognized: TransUnrecognizedInput!
 }
 
 input DateFilter {
@@ -2129,6 +2147,8 @@ input TransPurchaseRecInput {
   receiveAt: Datetime
   quantity: BigFloat
   remarks: String
+  updateUserId: UUID
+  updateUserHistoryId: UUID
 }
 
 input TransPurchaseRecPatch {
@@ -2136,6 +2156,8 @@ input TransPurchaseRecPatch {
   receiveAt: Datetime
   quantity: BigFloat
   remarks: String
+  updateUserId: UUID
+  updateUserHistoryId: UUID
   remove: Boolean
 }
 
@@ -2174,6 +2196,22 @@ input TransUnrecognizedDetailFilter {
   not: TransUnrecognizedDetailFilter
 }
 
+input TransUnrecognizedDetailInput {
+  transUnrecognizedId: UUID
+  quantity: BigFloat
+  unitPrice: BigFloat!
+  priceAdjustment: BigFloat
+  fixedPrice: BigFloat
+  deadline: Datetime
+  itemHistoryId: UUID
+  itemId: UUID
+  materialSupply: Boolean
+  paidSupply: Boolean
+  remarks: String
+  updateUserId: UUID
+  updateUserHistoryId: UUID
+}
+
 input TransUnrecognizedDetailPatch {
   transUnrecognizedId: UUID
   quantity: BigFloat
@@ -2186,6 +2224,8 @@ input TransUnrecognizedDetailPatch {
   materialSupply: Boolean
   paidSupply: Boolean
   remarks: String
+  updateUserId: UUID
+  updateUserHistoryId: UUID
   remove: Boolean
 }
 
@@ -2217,6 +2257,16 @@ input TransUnrecognizedFilter {
   not: TransUnrecognizedFilter
 }
 
+input TransUnrecognizedInput {
+  decisionDate: Datetime
+  deadline: Datetime
+  expectedCompletionDate: Datetime
+  plannedShippingDate: Datetime
+  remarks: String
+  updateUserId: UUID
+  updateUserHistoryId: UUID
+}
+
 input TransUnrecognizedPatch {
   controlCode1: String
   controlCode2: String
@@ -2226,6 +2276,8 @@ input TransUnrecognizedPatch {
   expectedCompletionDate: Datetime
   plannedShippingDate: Datetime
   remarks: String
+  updateUserId: UUID
+  updateUserHistoryId: UUID
   remove: Boolean
 }
 

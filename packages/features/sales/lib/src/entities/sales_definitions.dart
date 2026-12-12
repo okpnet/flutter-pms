@@ -35,6 +35,13 @@ const List<EntityDefinition> salesDefinitions = [
   EntityDefinition(
     key: 'orderdetail',
     owner: 'order',
+    nest: NestedList(
+      parent: 'order',
+      where: {},
+      menuGroup: 'sales',
+      replacesParent: true,
+    ),
+    dimWhen: ['cancel_closed'],
     rowActions: [
       RowAction(
         key: 'do_order_cancel',

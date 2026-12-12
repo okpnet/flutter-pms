@@ -221,6 +221,31 @@ PurchaseRecPage: &PurchaseRecPage
       arrayType: toFirstOne
       <<: *UpdateStaffReadFields
 
+# trans_purchase_recの台帳の読み込み(発注明細を決めずに、受入実績の全体を引く。受入実績の台帳 e_purchaserec 用)
+PurchaseRecLedgerPage:
+  kind: read
+  from: trans_purchase_rec
+  filter: true
+  requiredWhere:
+    - languageCode
+  defaultWhere:
+    - column: remove
+      operator: =
+      value: false
+  columns:
+    - trans_purchase_rec_id
+    - trans_purchase_detail_id
+    - receive_at
+    - quantity
+    - symbol
+    - remarks
+    - update_at
+    - name: update_user
+      as: update_user
+      using: [update_user_history_id,update_user_id]
+      arrayType: toFirstOne
+      <<: *UpdateStaffReadFields
+
 # trans_purchase_recの書き込み
 PurchaseRecPageEdit:
   kind: edit
@@ -228,6 +253,7 @@ PurchaseRecPageEdit:
   requiredWhere:
     - trans_purchase_rec_id
   generateRfe: true
+  withUpdater: true
   columns:
     - trans_purchase_rec_id
     - trans_purchase_detail_id
@@ -250,6 +276,8 @@ PurchaseRecPageCreate:
     - receive_at
     - quantity
     - remarks
+    - update_user_id
+    - update_user_history_id
 
 # trans_purchase_rec_visiterの登録(受入と棚ビジターの結び付き)
 PurchaseRecVisiterPageCreate:

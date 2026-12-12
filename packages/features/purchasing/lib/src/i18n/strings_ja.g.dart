@@ -282,6 +282,9 @@ class PurchasingStrings$entity$purdetail$fields$ja {
 
 	// Translations
 
+	/// ja: '発注明細番号'
+	String get f_symbol => '発注明細番号';
+
 	/// ja: '資材計画'
 	String get f_trans_resource_plan_id => '資材計画';
 
@@ -440,6 +443,7 @@ extension on PurchasingStrings {
 			'entity.purchase.fields.f_received_amount' => '入荷金額',
 			'entity.purchase.fields.f_remarks' => '備考',
 			'entity.purdetail.title' => '発注明細',
+			'entity.purdetail.fields.f_symbol' => '発注明細番号',
 			'entity.purdetail.fields.f_trans_resource_plan_id' => '資材計画',
 			'entity.purdetail.fields.f_restocking_purchase' => '在庫発注',
 			'entity.purdetail.fields.f_quantity' => '数量',

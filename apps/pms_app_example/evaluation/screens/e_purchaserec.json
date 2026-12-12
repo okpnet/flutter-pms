@@ -9,7 +9,7 @@
     "rowType": "TransPurchaseRec",
     "queries": [
       {
-        "file": "packages/model_providers/purchasing_model/lib/src/graphql/purchase_rec_page/purchase_rec_page_read.graphql",
+        "file": "packages/model_providers/purchasing_model/lib/src/graphql/purchase_rec_ledger_page/purchase_rec_ledger_page_read.graphql",
         "rowType": "TransPurchaseRec",
         "common": {
           "required": [
@@ -83,46 +83,6 @@
             "common": true,
             "onScreen": true,
             "needed": true
-          },
-          {
-            "property": "purchase_rec_visiter_count",
-            "field": "vPurchaseRecPurchaseRecVisiterCountByTransPurchaseRecId",
-            "type": "VPurchaseRecPurchaseRecVisiterCount",
-            "logical": "",
-            "common": false,
-            "onScreen": false,
-            "needed": false,
-            "children": [
-              {
-                "property": "transPurchaseRecId",
-                "field": "transPurchaseRecId",
-                "type": "UUID",
-                "logical": "",
-                "common": false,
-                "onScreen": false,
-                "needed": false
-              }
-            ]
-          },
-          {
-            "property": "purchase_certification_count",
-            "field": "vPurchaseRecPurchaseCertificationCountByTransPurchaseRecId",
-            "type": "VPurchaseRecPurchaseCertificationCount",
-            "logical": "",
-            "common": false,
-            "onScreen": false,
-            "needed": false,
-            "children": [
-              {
-                "property": "transPurchaseRecId",
-                "field": "transPurchaseRecId",
-                "type": "UUID",
-                "logical": "",
-                "common": false,
-                "onScreen": false,
-                "needed": false
-              }
-            ]
           },
           {
             "property": "updateAt",

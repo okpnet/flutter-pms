@@ -75,8 +75,8 @@
 - ダブリ: 
 
 ## 画面の項目
-- 表示: amount_base, cancel_closed, cancel_quantity, fixed_price, item_id, material_supply, open_quantity, paid_supply, period, price_adjustment, quantity, rate_provisional, received_quantity, remaining_quantity, remarks, restocking_purchase, stop, trans_resource_plan_id, unit_price, update_at, update_user_name, update_user_pronunciation
-- モデルに無い(モレ): amount_base, cancel_closed, open_quantity, rate_provisional, received_quantity, remaining_quantity
+- 表示: amount_base, cancel_closed, cancel_quantity, fixed_price, item_id, material_supply, open_quantity, paid_supply, period, price_adjustment, quantity, rate_provisional, received_quantity, remaining_quantity, remarks, restocking_purchase, stop, symbol, trans_resource_plan_id, unit_price, update_at, update_user_name, update_user_pronunciation
+- モデルに無い(モレ): amount_base, cancel_closed, open_quantity, rate_provisional, received_quantity, remaining_quantity, symbol
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)
