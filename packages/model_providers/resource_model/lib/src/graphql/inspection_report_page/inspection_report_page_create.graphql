@@ -1,0 +1,36 @@
+# inspection_report_page画面 - Create(登録のミューテーション)
+#
+# 画面仕様: gql/*.yaml #InspectionReportPageCreate
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+mutation InspectionReportPageCreate(
+  $transInspectRecordId: UUID
+  $transInspectSchDetailId: UUID
+  $mstrReportId: UUID
+  $remarks: String
+  $updateUserId: UUID
+  $updateUserHistoryId: UUID
+) {
+  createTransInspectionReport(
+    input: {
+      transInspectionReport: {
+        transInspectRecordId: $transInspectRecordId
+        transInspectSchDetailId: $transInspectSchDetailId
+        mstrReportId: $mstrReportId
+        remarks: $remarks
+        updateUserId: $updateUserId
+        updateUserHistoryId: $updateUserHistoryId
+      }
+    }
+  ) {
+    transInspectionReport {
+      transInspectionReportId
+      transInspectRecordId
+      transInspectSchDetailId
+      mstrReportId
+      remarks
+      updateUserId
+      updateUserHistoryId
+    }
+  }
+}

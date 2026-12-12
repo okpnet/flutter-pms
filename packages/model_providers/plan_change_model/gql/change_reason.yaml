@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../schema.json
+
+# 変更理由(mstr_change_reason)。起因の boolean(顧客・仕入先・品質)で判定する。quality_cause が true なら異常の登録を促す
+ChangeReasonPage:
+  kind: read
+  from: mstr_change_reason
+  filter: true
+  requiredWhere:
+    - languageCode
+  defaultWhere:
+    - column: remove
+      operator: "="
+      value: false
+  columns:
+    - mstr_change_reason_id
+    - code
+    - name: labels
+      as: labels
+      arrayType: toFirstOne
+      using: names
+      pick:
+        - name
+        - pronunciation
+        - nickname
+      <<: *AppellationLabelsReadFields
+    - customer_cause
+    - supplier_cause
+    - quality_cause
+    - symbol
+    - remarks
+    - update_at

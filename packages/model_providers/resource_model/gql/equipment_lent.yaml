@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../../schema.json
+
+# 設備貸与(trans_equipment_lent)。貸出と返却の記録(返却が無いものは貸出中。判定は return_at の有無)
+EquipmentLentPage:
+  kind: read
+  from: trans_equipment_lent
+  filter: true
+  defaultWhere:
+    - column: remove
+      operator: "="
+      value: false
+  columns:
+    - trans_equipment_lent_id
+    - equipment_id
+    - staff_id
+    - lent_at
+    - return_staff_id
+    - return_at
+    - symbol
+    - remarks
+    - update_at
+
+# 設備貸与の更新(返却の記録・備考。渡した列だけが変わる)。論理削除は EquipmentLentPageRemove
+EquipmentLentPageEdit:
+  kind: edit
+  from: trans_equipment_lent
+  requiredWhere:
+    - trans_equipment_lent_id
+  withUpdater: true
+  columns:
+    - trans_equipment_lent_id
+    - return_staff_history_id
+    - return_staff_id
+    - return_at
+    - remarks
+    - update_user_id
+    - update_user_history_id
+    - remove
+
+# 設備貸与の登録(貸出)
+EquipmentLentPageCreate:
+  kind: create
+  from: trans_equipment_lent
+  columns:
+    - equipment_history_id
+    - equipment_id
+    - staff_history_id
+    - staff_id
+    - lent_at
+    - remarks
+    - update_user_id
+    - update_user_history_id

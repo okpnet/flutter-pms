@@ -16,6 +16,34 @@ scalar JSON
 
 scalar UUID
 
+enum MstrReturnKindsOrderBy {
+  NATURAL
+  MSTR_RETURN_KIND_ID_ASC
+  MSTR_RETURN_KIND_ID_DESC
+  CODE_ASC
+  CODE_DESC
+  NAMES_ASC
+  NAMES_DESC
+  RECEIVE_ASC
+  RECEIVE_DESC
+  REVISION_ASC
+  REVISION_DESC
+  SYMBOL_ASC
+  SYMBOL_DESC
+  REMARKS_ASC
+  REMARKS_DESC
+  UPDATE_AT_ASC
+  UPDATE_AT_DESC
+  UPDATE_USER_ID_ASC
+  UPDATE_USER_ID_DESC
+  UPDATE_USER_HISTORY_ID_ASC
+  UPDATE_USER_HISTORY_ID_DESC
+  REMOVE_ASC
+  REMOVE_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
 enum TransReturnDetailsOrderBy {
   NATURAL
   TRANS_RETURN_DETAIL_ID_ASC
@@ -138,6 +166,23 @@ type CreateTransReturnVisiterPayload {
   transReturnVisiter: TransReturnVisiter
 }
 
+type MstrReturnKind {
+  mstrReturnKindId: UUID!
+  code: String!
+  receive: Boolean
+  symbol: String
+  remarks: String
+  updateAt: Datetime
+  remove: Boolean
+  sharedAppellationByNames: SharedAppellation
+}
+
+type MstrReturnKindsConnection {
+  nodes: [MstrReturnKind]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
 type Mutation {
   createTransReturn(input: CreateTransReturnInput!): CreateTransReturnPayload
   createTransReturnDetail(input: CreateTransReturnDetailInput!): CreateTransReturnDetailPayload
@@ -154,6 +199,7 @@ type PageInfo {
 }
 
 type Query {
+  allMstrReturnKinds(first: Int, offset: Int, orderBy: [MstrReturnKindsOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrReturnKindFilter): MstrReturnKindsConnection
   allTransReturns(first: Int, offset: Int, orderBy: [TransReturnsOrderBy!] = [PRIMARY_KEY_ASC], filter: TransReturnFilter): TransReturnsConnection
   allTransReturnDetails(first: Int, offset: Int, orderBy: [TransReturnDetailsOrderBy!] = [PRIMARY_KEY_ASC], filter: TransReturnDetailFilter): TransReturnDetailsConnection
   allTransReturnVisiters(first: Int, offset: Int, orderBy: [TransReturnVisitersOrderBy!] = [PRIMARY_KEY_ASC], filter: TransReturnVisiterFilter): TransReturnVisitersConnection
@@ -161,6 +207,26 @@ type Query {
 
 type ReturnRegisterPayload {
   transReturn: TransReturn
+}
+
+type SharedAppellation {
+  sharedAppellationsId: UUID!
+  sharedDictionaryBySharedDictionaryNameId: SharedDictionary
+  sharedDictionaryBySharedDictionaryPronunciationId: SharedDictionary
+  sharedDictionaryBySharedDictionaryNicknameId: SharedDictionary
+}
+
+type SharedDictionary {
+  sharedDictionaryId: UUID!
+  sharedDictionaryValuesBySharedDictionaryId(condition: SharedDictionaryValueCondition): SharedDictionaryValuesConnection!
+}
+
+type SharedDictionaryValue {
+  dictionaryValue: String!
+}
+
+type SharedDictionaryValuesConnection {
+  nodes: [SharedDictionaryValue]!
 }
 
 type TransReturn {
@@ -296,6 +362,40 @@ input DatetimeFilter {
   greaterThanOrEqualTo: Datetime
 }
 
+input IntFilter {
+  isNull: Boolean
+  equalTo: Int
+  notEqualTo: Int
+  distinctFrom: Int
+  notDistinctFrom: Int
+  in: [Int!]
+  notIn: [Int!]
+  lessThan: Int
+  lessThanOrEqualTo: Int
+  greaterThan: Int
+  greaterThanOrEqualTo: Int
+}
+
+input MstrReturnKindFilter {
+  mstrReturnKindId: UUIDFilter
+  code: StringFilter
+  names: UUIDFilter
+  receive: BooleanFilter
+  revision: IntFilter
+  symbol: StringFilter
+  remarks: StringFilter
+  updateAt: DatetimeFilter
+  updateUserId: UUIDFilter
+  updateUserHistoryId: UUIDFilter
+  remove: BooleanFilter
+  historyMstrReturnKindsByMstrReturnKindIdExist: Boolean
+  sharedAppellationByNames: SharedAppellationFilter
+  historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
+  and: [MstrReturnKindFilter!]
+  or: [MstrReturnKindFilter!]
+  not: MstrReturnKindFilter
+}
+
 input ReturnRegisterInput {
   pReturnKindId: UUID
   pStakeholderId: UUID
@@ -310,6 +410,136 @@ input ReturnRegisterInput {
   pStaffId: UUID
   pRemarks: String
   pLocationId: UUID
+}
+
+input SharedAppellationFilter {
+  sharedAppellationsId: UUIDFilter
+  sharedDictionaryNameId: UUIDFilter
+  sharedDictionaryPronunciationId: UUIDFilter
+  sharedDictionaryNicknameId: UUIDFilter
+  revision: IntFilter
+  symbol: StringFilter
+  remarks: StringFilter
+  updateAt: DatetimeFilter
+  updateUserId: UUIDFilter
+  updateUserHistoryId: UUIDFilter
+  remove: BooleanFilter
+  infoAddressesByAddress1Exist: Boolean
+  infoAddressesByAddress2Exist: Boolean
+  infoAddressesByBuildingExist: Boolean
+  infoCompaniesByNamesExist: Boolean
+  infoCompaniesByCeoNamesExist: Boolean
+  infoStaffsByNamesExist: Boolean
+  historyInfoStaffsByNamesExist: Boolean
+  sharedUnitsByNamesExist: Boolean
+  mstrItemKindsByNamesExist: Boolean
+  mstrManufacturersByNamesExist: Boolean
+  mstrItemsByNamesExist: Boolean
+  mstrShippingKindsByNamesExist: Boolean
+  mstrCurrenciesByNamesExist: Boolean
+  mstrStakeholdersByNamesExist: Boolean
+  mstrStakeholderContactsByOfficeNamesExist: Boolean
+  mstrStakeholderContactsByDepartmentNamesExist: Boolean
+  mstrStakeholderContactsByContactPersonNamesExist: Boolean
+  mstrApprovalPatternsByNamesExist: Boolean
+  mstrChangeReasonsByNamesExist: Boolean
+  mstrSettlementKindsByNamesExist: Boolean
+  infoOfficesByNamesExist: Boolean
+  infoDepartmentsByNamesExist: Boolean
+  mstrLocationsByNamesExist: Boolean
+  mstrTaskGroupsByNamesExist: Boolean
+  mstrTasksByNamesExist: Boolean
+  mstrEquipmentKindsByNamesExist: Boolean
+  mstrReturnKindsByNamesExist: Boolean
+  infoAccessPathsByNamesExist: Boolean
+  mstrOperationsByNamesExist: Boolean
+  mstrItemOperationsByNamesExist: Boolean
+  infoDepartmentKindValuesByNamesExist: Boolean
+  mstrInspectionKindsByNamesExist: Boolean
+  mstrItemSizeKindsByNamesExist: Boolean
+  historyMstrItemKindsByNamesExist: Boolean
+  historySharedAppellationsBySharedAppellationsIdExist: Boolean
+  infoStaffIconsByNamesExist: Boolean
+  mstrDocumentTiersByNamesExist: Boolean
+  mstrDocumentsByTitlesExist: Boolean
+  mstrDocumentContentsByTitlesExist: Boolean
+  mstrInspectionOperationsByNamesExist: Boolean
+  mstrInspectionsByNamesExist: Boolean
+  infoPositionsByNamesExist: Boolean
+  infoProvisionsByNamesExist: Boolean
+  mstrApprovalsByNamesExist: Boolean
+  mstrOperationTasksByNamesExist: Boolean
+  mstrReportsByNamesExist: Boolean
+  mstrTaskTreesByNamesExist: Boolean
+  mstrItemTreesByNamesExist: Boolean
+  mstrAuditStdsByNamesExist: Boolean
+  mstrAuditStdCheckitemsByNamesExist: Boolean
+  historyMstrAuditStdCheckitemsByNamesExist: Boolean
+  mstrEquipmentTagsByNamesExist: Boolean
+  mstrLicensesByNamesExist: Boolean
+  infoAccessPathApprovalsByNamesExist: Boolean
+  mstrCapabilitiesByNamesExist: Boolean
+  vReportForScreensByNamesExist: Boolean
+  sharedDictionaryBySharedDictionaryNameId: SharedDictionaryFilter
+  sharedDictionaryBySharedDictionaryPronunciationId: SharedDictionaryFilter
+  sharedDictionaryBySharedDictionaryPronunciationIdExists: Boolean
+  sharedDictionaryBySharedDictionaryNicknameId: SharedDictionaryFilter
+  sharedDictionaryBySharedDictionaryNicknameIdExists: Boolean
+  historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
+  and: [SharedAppellationFilter!]
+  or: [SharedAppellationFilter!]
+  not: SharedAppellationFilter
+}
+
+input SharedDictionaryFilter {
+  sharedDictionaryId: UUIDFilter
+  revision: IntFilter
+  symbol: StringFilter
+  remarks: StringFilter
+  updateAt: DatetimeFilter
+  updateUserId: UUIDFilter
+  updateUserHistoryId: UUIDFilter
+  remove: BooleanFilter
+  sharedAppellationsBySharedDictionaryNameIdExist: Boolean
+  sharedAppellationsBySharedDictionaryPronunciationIdExist: Boolean
+  sharedAppellationsBySharedDictionaryNicknameIdExist: Boolean
+  sharedDictionaryValuesBySharedDictionaryId: SharedDictionaryToManySharedDictionaryValueFilter
+  sharedDictionaryValuesBySharedDictionaryIdExist: Boolean
+  historySharedDictionariesBySharedDictionaryIdExist: Boolean
+  vDictionaryDictionaryValueCountBySharedDictionaryIdExists: Boolean
+  historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
+  and: [SharedDictionaryFilter!]
+  or: [SharedDictionaryFilter!]
+  not: SharedDictionaryFilter
+}
+
+input SharedDictionaryToManySharedDictionaryValueFilter {
+  every: SharedDictionaryValueFilter
+  some: SharedDictionaryValueFilter
+  none: SharedDictionaryValueFilter
+}
+
+input SharedDictionaryValueCondition {
+  sharedLanguageCodeId: UUID
+}
+
+input SharedDictionaryValueFilter {
+  sharedDictionaryValueId: UUIDFilter
+  sharedLanguageCodeId: UUIDFilter
+  sharedDictionaryId: UUIDFilter
+  dictionaryValue: StringFilter
+  revision: IntFilter
+  symbol: StringFilter
+  remarks: StringFilter
+  updateAt: DatetimeFilter
+  updateUserId: UUIDFilter
+  updateUserHistoryId: UUIDFilter
+  remove: BooleanFilter
+  historySharedDictionaryValuesBySharedDictionaryValueIdExist: Boolean
+  historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
+  and: [SharedDictionaryValueFilter!]
+  or: [SharedDictionaryValueFilter!]
+  not: SharedDictionaryValueFilter
 }
 
 input StringFilter {

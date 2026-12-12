@@ -1,0 +1,36 @@
+# equipment_provision_page画面 - Read(一覧取得クエリ)
+#
+# 画面仕様: gql/*.yaml #EquipmentProvisionPage
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+query EquipmentProvisionPageRead(
+  $first: Int!
+  $offset: Int
+  $filter: MstrEquipmentProvisionFilter = {and: []}
+  $orderBy: [MstrEquipmentProvisionsOrderBy!]
+  $removed: Boolean = false
+) {
+  allMstrEquipmentProvisions(
+    first: $first
+    offset: $offset
+    orderBy: $orderBy
+    filter: { and: [{ remove: { equalTo: $removed } }, $filter] }
+  ) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      mstrEquipmentProvisionId
+      infoProvisionId
+      mstrEquipmentId
+      startAt
+      stopAt
+      symbol
+      remarks
+      updateAt
+      remove
+    }
+  }
+}

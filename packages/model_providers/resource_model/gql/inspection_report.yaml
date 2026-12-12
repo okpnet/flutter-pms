@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../../schema.json
+
+# 点検レポート実績(trans_inspection_report)。点検実績・点検予定の明細ごとに、帳票のレポート(mstr_report)をつなぐ。選べるレポートは点検の画面のものだけ
+InspectionReportPage:
+  kind: read
+  from: trans_inspection_report
+  filter: true
+  defaultWhere:
+    - column: remove
+      operator: "="
+      value: false
+  columns:
+    - trans_inspection_report_id
+    - trans_inspect_record_id
+    - trans_inspect_sch_detail_id
+    - mstr_report_id
+    - symbol
+    - remarks
+    - update_at
+
+InspectionReportPageEdit:
+  kind: edit
+  from: trans_inspection_report
+  requiredWhere:
+    - trans_inspection_report_id
+  withUpdater: true
+  columns:
+    - trans_inspection_report_id
+    - mstr_report_id
+    - remarks
+    - update_user_id
+    - update_user_history_id
+    - remove
+
+InspectionReportPageCreate:
+  kind: create
+  from: trans_inspection_report
+  columns:
+    - trans_inspect_record_id
+    - trans_inspect_sch_detail_id
+    - mstr_report_id
+    - remarks
+    - update_user_id
+    - update_user_history_id

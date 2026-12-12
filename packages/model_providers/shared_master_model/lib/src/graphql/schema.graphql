@@ -54,6 +54,32 @@ enum MstrStakeholderContactsOrderBy {
   PRIMARY_KEY_DESC
 }
 
+enum MstrStakeholderProvisionsOrderBy {
+  NATURAL
+  MSTR_STAKEHOLDER_PROVISION_ID_ASC
+  MSTR_STAKEHOLDER_PROVISION_ID_DESC
+  MSTR_STAKEHOLDER_ID_ASC
+  MSTR_STAKEHOLDER_ID_DESC
+  INFO_PROVISION_ID_ASC
+  INFO_PROVISION_ID_DESC
+  REVISION_ASC
+  REVISION_DESC
+  SYMBOL_ASC
+  SYMBOL_DESC
+  REMARKS_ASC
+  REMARKS_DESC
+  UPDATE_AT_ASC
+  UPDATE_AT_DESC
+  UPDATE_USER_ID_ASC
+  UPDATE_USER_ID_DESC
+  UPDATE_USER_HISTORY_ID_ASC
+  UPDATE_USER_HISTORY_ID_DESC
+  REMOVE_ASC
+  REMOVE_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
 enum MstrStakeholdersOrderBy {
   NATURAL
   MSTR_STAKEHOLDER_ID_ASC
@@ -100,6 +126,10 @@ enum MstrStakeholdersOrderBy {
 
 type CreateMstrStakeholderPayload {
   mstrStakeholder: MstrStakeholder
+}
+
+type CreateMstrStakeholderProvisionPayload {
+  mstrStakeholderProvision: MstrStakeholderProvision
 }
 
 type HistoryInfoStaff {
@@ -184,6 +214,24 @@ type MstrStakeholderContactsConnection {
   totalCount: Int!
 }
 
+type MstrStakeholderProvision {
+  mstrStakeholderProvisionId: UUID!
+  mstrStakeholderId: UUID!
+  infoProvisionId: UUID!
+  symbol: String
+  remarks: String
+  updateAt: Datetime
+  updateUserId: UUID
+  updateUserHistoryId: UUID
+  remove: Boolean
+}
+
+type MstrStakeholderProvisionsConnection {
+  nodes: [MstrStakeholderProvision]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
 type MstrStakeholdersConnection {
   nodes: [MstrStakeholder]!
   pageInfo: PageInfo!
@@ -192,7 +240,9 @@ type MstrStakeholdersConnection {
 
 type Mutation {
   createMstrStakeholder(input: CreateMstrStakeholderInput!): CreateMstrStakeholderPayload
+  createMstrStakeholderProvision(input: CreateMstrStakeholderProvisionInput!): CreateMstrStakeholderProvisionPayload
   updateMstrStakeholderByMstrStakeholderId(input: UpdateMstrStakeholderByMstrStakeholderIdInput!): UpdateMstrStakeholderPayload
+  updateMstrStakeholderProvisionByMstrStakeholderProvisionId(input: UpdateMstrStakeholderProvisionByMstrStakeholderProvisionIdInput!): UpdateMstrStakeholderProvisionPayload
   sharedAppellationSave(input: SharedAppellationSaveInput!): SharedAppellationSavePayload
 }
 
@@ -204,6 +254,7 @@ type PageInfo {
 type Query {
   allMstrStakeholders(first: Int, offset: Int, orderBy: [MstrStakeholdersOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrStakeholderFilter): MstrStakeholdersConnection
   allMstrStakeholderContacts(first: Int, offset: Int, orderBy: [MstrStakeholderContactsOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrStakeholderContactFilter): MstrStakeholderContactsConnection
+  allMstrStakeholderProvisions(first: Int, offset: Int, orderBy: [MstrStakeholderProvisionsOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrStakeholderProvisionFilter): MstrStakeholderProvisionsConnection
 }
 
 type SharedAppellation {
@@ -232,6 +283,10 @@ type SharedDictionaryValuesConnection {
 
 type UpdateMstrStakeholderPayload {
   mstrStakeholder: MstrStakeholder
+}
+
+type UpdateMstrStakeholderProvisionPayload {
+  mstrStakeholderProvision: MstrStakeholderProvision
 }
 
 type VStakeholderOutsourceAvailableCount {
@@ -276,6 +331,10 @@ input BooleanFilter {
 
 input CreateMstrStakeholderInput {
   mstrStakeholder: MstrStakeholderInput!
+}
+
+input CreateMstrStakeholderProvisionInput {
+  mstrStakeholderProvision: MstrStakeholderProvisionInput!
 }
 
 input DatetimeFilter {
@@ -832,6 +891,40 @@ input MstrStakeholderPatch {
   remove: Boolean
 }
 
+input MstrStakeholderProvisionFilter {
+  mstrStakeholderProvisionId: UUIDFilter
+  mstrStakeholderId: UUIDFilter
+  infoProvisionId: UUIDFilter
+  revision: IntFilter
+  symbol: StringFilter
+  remarks: StringFilter
+  updateAt: DatetimeFilter
+  updateUserId: UUIDFilter
+  updateUserHistoryId: UUIDFilter
+  remove: BooleanFilter
+  historyMstrStakeholderProvisionsByMstrStakeholderProvisionIdExist: Boolean
+  historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
+  and: [MstrStakeholderProvisionFilter!]
+  or: [MstrStakeholderProvisionFilter!]
+  not: MstrStakeholderProvisionFilter
+}
+
+input MstrStakeholderProvisionInput {
+  mstrStakeholderId: UUID
+  infoProvisionId: UUID
+  remarks: String
+  updateUserId: UUID
+  updateUserHistoryId: UUID
+}
+
+input MstrStakeholderProvisionPatch {
+  infoProvisionId: UUID
+  remarks: String
+  updateUserId: UUID
+  updateUserHistoryId: UUID
+  remove: Boolean
+}
+
 input SharedAppellationFilter {
   sharedAppellationsId: UUIDFilter
   sharedDictionaryNameId: UUIDFilter
@@ -1028,6 +1121,11 @@ input UUIDFilter {
 input UpdateMstrStakeholderByMstrStakeholderIdInput {
   mstrStakeholderPatch: MstrStakeholderPatch!
   mstrStakeholderId: UUID!
+}
+
+input UpdateMstrStakeholderProvisionByMstrStakeholderProvisionIdInput {
+  mstrStakeholderProvisionPatch: MstrStakeholderProvisionPatch!
+  mstrStakeholderProvisionId: UUID!
 }
 
 input VStakeholderOutsourceAvailableCountFilter {

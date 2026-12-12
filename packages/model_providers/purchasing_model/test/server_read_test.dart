@@ -110,6 +110,30 @@ void main() {
         Map<String, dynamic>.from((result as Ok<Map<dynamic, dynamic>>).value),
       );
     });
+    serverTest('PurchaseRecCertificationPageRead', (server) async {
+      final result = await server.provider.query(
+        QueryOptions(
+          document: documentNodeQueryPurchaseRecCertificationPageRead,
+          variables: Variables$Query$PurchaseRecCertificationPageRead(first: 1, languageCodeId: _zeroId, transPurchaseRecId: _zeroId).toJson(),
+        ),
+      );
+      expect(result, isA<Ok<Map<dynamic, dynamic>>>(), reason: '$result');
+      Query$PurchaseRecCertificationPageRead.fromJson(
+        Map<String, dynamic>.from((result as Ok<Map<dynamic, dynamic>>).value),
+      );
+    });
+    serverTest('PurchaseRecLedgerPageRead', (server) async {
+      final result = await server.provider.query(
+        QueryOptions(
+          document: documentNodeQueryPurchaseRecLedgerPageRead,
+          variables: Variables$Query$PurchaseRecLedgerPageRead(first: 1, languageCodeId: _zeroId).toJson(),
+        ),
+      );
+      expect(result, isA<Ok<Map<dynamic, dynamic>>>(), reason: '$result');
+      Query$PurchaseRecLedgerPageRead.fromJson(
+        Map<String, dynamic>.from((result as Ok<Map<dynamic, dynamic>>).value),
+      );
+    });
     serverTest('PurchaseRecPageRead', (server) async {
       final result = await server.provider.query(
         QueryOptions(
@@ -119,6 +143,18 @@ void main() {
       );
       expect(result, isA<Ok<Map<dynamic, dynamic>>>(), reason: '$result');
       Query$PurchaseRecPageRead.fromJson(
+        Map<String, dynamic>.from((result as Ok<Map<dynamic, dynamic>>).value),
+      );
+    });
+    serverTest('PurchaseRecVisiterLedgerPageRead', (server) async {
+      final result = await server.provider.query(
+        QueryOptions(
+          document: documentNodeQueryPurchaseRecVisiterLedgerPageRead,
+          variables: Variables$Query$PurchaseRecVisiterLedgerPageRead(first: 1, languageCodeId: _zeroId, transPurchaseRecId: _zeroId).toJson(),
+        ),
+      );
+      expect(result, isA<Ok<Map<dynamic, dynamic>>>(), reason: '$result');
+      Query$PurchaseRecVisiterLedgerPageRead.fromJson(
         Map<String, dynamic>.from((result as Ok<Map<dynamic, dynamic>>).value),
       );
     });

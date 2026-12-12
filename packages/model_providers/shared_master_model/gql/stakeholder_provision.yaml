@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../../schema.json
+
+# 利害関係者の提供項目(ISO 9001 4項。会社が何を提供するか)。提供(info_provision)を、利害関係者に結び付ける
+StakeholderProvisionPage:
+  kind: read
+  from: mstr_stakeholder_provision
+  filter: true
+  defaultWhere:
+    - column: remove
+      operator: "="
+      value: false
+  columns:
+    - mstr_stakeholder_provision_id
+    - info_provision_id
+    - mstr_stakeholder_id
+    - symbol
+    - remarks
+    - update_at
+
+StakeholderProvisionPageEdit:
+  kind: edit
+  from: mstr_stakeholder_provision
+  requiredWhere:
+    - mstr_stakeholder_provision_id
+  withUpdater: true
+  columns:
+    - mstr_stakeholder_provision_id
+    - info_provision_id
+    - remarks
+    - update_user_id
+    - update_user_history_id
+    - remove
+
+StakeholderProvisionPageCreate:
+  kind: create
+  from: mstr_stakeholder_provision
+  columns:
+    - info_provision_id
+    - mstr_stakeholder_id
+    - remarks
+    - update_user_id
+    - update_user_history_id

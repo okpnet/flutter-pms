@@ -1,0 +1,36 @@
+# equipment_lent_page画面 - Edit(ミューテーション)
+#
+# 画面仕様: gql/*.yaml #EquipmentLentPageEdit
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+mutation EquipmentLentPageEdit(
+  $transEquipmentLentId: UUID!
+  $returnStaffHistoryId: UUID
+  $returnStaffId: UUID
+  $returnAt: Datetime
+  $remarks: String
+  $updateUserId: UUID
+  $updateUserHistoryId: UUID
+) {
+  updateTransEquipmentLentByTransEquipmentLentId(
+    input: {
+      transEquipmentLentId: $transEquipmentLentId
+      transEquipmentLentPatch: {
+        returnStaffHistoryId: $returnStaffHistoryId
+        returnStaffId: $returnStaffId
+        returnAt: $returnAt
+        remarks: $remarks
+        updateUserId: $updateUserId
+        updateUserHistoryId: $updateUserHistoryId
+      }
+    }
+  ) {
+    transEquipmentLent {
+      transEquipmentLentId
+      returnStaffHistoryId
+      returnStaffId
+      returnAt
+      remarks
+    }
+  }
+}

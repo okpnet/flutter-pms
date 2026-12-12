@@ -114,6 +114,36 @@ enum MstrEquipmentKindsOrderBy {
   PRIMARY_KEY_DESC
 }
 
+enum MstrEquipmentProvisionsOrderBy {
+  NATURAL
+  MSTR_EQUIPMENT_PROVISION_ID_ASC
+  MSTR_EQUIPMENT_PROVISION_ID_DESC
+  INFO_PROVISION_ID_ASC
+  INFO_PROVISION_ID_DESC
+  MSTR_EQUIPMENT_ID_ASC
+  MSTR_EQUIPMENT_ID_DESC
+  START_AT_ASC
+  START_AT_DESC
+  STOP_AT_ASC
+  STOP_AT_DESC
+  REVISION_ASC
+  REVISION_DESC
+  SYMBOL_ASC
+  SYMBOL_DESC
+  REMARKS_ASC
+  REMARKS_DESC
+  UPDATE_AT_ASC
+  UPDATE_AT_DESC
+  UPDATE_USER_ID_ASC
+  UPDATE_USER_ID_DESC
+  UPDATE_USER_HISTORY_ID_ASC
+  UPDATE_USER_HISTORY_ID_DESC
+  REMOVE_ASC
+  REMOVE_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
 enum MstrEquipmentTagsOrderBy {
   NATURAL
   MSTR_EQUIPMENT_TAG_ID_ASC
@@ -496,6 +526,42 @@ enum MstrWorkCalendarsOrderBy {
   PRIMARY_KEY_DESC
 }
 
+enum TransEquipmentLentsOrderBy {
+  NATURAL
+  TRANS_EQUIPMENT_LENT_ID_ASC
+  TRANS_EQUIPMENT_LENT_ID_DESC
+  EQUIPMENT_HISTORY_ID_ASC
+  EQUIPMENT_HISTORY_ID_DESC
+  EQUIPMENT_ID_ASC
+  EQUIPMENT_ID_DESC
+  STAFF_HISTORY_ID_ASC
+  STAFF_HISTORY_ID_DESC
+  STAFF_ID_ASC
+  STAFF_ID_DESC
+  LENT_AT_ASC
+  LENT_AT_DESC
+  RETURN_STAFF_HISTORY_ID_ASC
+  RETURN_STAFF_HISTORY_ID_DESC
+  RETURN_STAFF_ID_ASC
+  RETURN_STAFF_ID_DESC
+  RETURN_AT_ASC
+  RETURN_AT_DESC
+  SYMBOL_ASC
+  SYMBOL_DESC
+  REMARKS_ASC
+  REMARKS_DESC
+  UPDATE_AT_ASC
+  UPDATE_AT_DESC
+  UPDATE_USER_ID_ASC
+  UPDATE_USER_ID_DESC
+  UPDATE_USER_HISTORY_ID_ASC
+  UPDATE_USER_HISTORY_ID_DESC
+  REMOVE_ASC
+  REMOVE_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
 enum TransFilesOrderBy {
   NATURAL
   TRANS_FILE_ID_ASC
@@ -676,6 +742,32 @@ enum TransInspectSchesOrderBy {
   PRIMARY_KEY_DESC
 }
 
+enum TransInspectionReportsOrderBy {
+  NATURAL
+  TRANS_INSPECTION_REPORT_ID_ASC
+  TRANS_INSPECTION_REPORT_ID_DESC
+  TRANS_INSPECT_RECORD_ID_ASC
+  TRANS_INSPECT_RECORD_ID_DESC
+  TRANS_INSPECT_SCH_DETAIL_ID_ASC
+  TRANS_INSPECT_SCH_DETAIL_ID_DESC
+  MSTR_REPORT_ID_ASC
+  MSTR_REPORT_ID_DESC
+  SYMBOL_ASC
+  SYMBOL_DESC
+  REMARKS_ASC
+  REMARKS_DESC
+  UPDATE_AT_ASC
+  UPDATE_AT_DESC
+  UPDATE_USER_ID_ASC
+  UPDATE_USER_ID_DESC
+  UPDATE_USER_HISTORY_ID_ASC
+  UPDATE_USER_HISTORY_ID_DESC
+  REMOVE_ASC
+  REMOVE_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
 enum VInspectionStatusesOrderBy {
   NATURAL
   MSTR_EQUIPMENT_ID_ASC
@@ -700,12 +792,24 @@ type CreateMstrCapabilityPayload {
   mstrCapability: MstrCapability
 }
 
+type CreateMstrEquipmentProvisionPayload {
+  mstrEquipmentProvision: MstrEquipmentProvision
+}
+
 type CreateMstrLicensePayload {
   mstrLicense: MstrLicense
 }
 
+type CreateTransEquipmentLentPayload {
+  transEquipmentLent: TransEquipmentLent
+}
+
 type CreateTransInspectRecordPayload {
   transInspectRecord: TransInspectRecord
+}
+
+type CreateTransInspectionReportPayload {
+  transInspectionReport: TransInspectionReport
 }
 
 type HistoryInfoStaff {
@@ -933,6 +1037,26 @@ type MstrEquipmentKind {
 
 type MstrEquipmentKindsConnection {
   nodes: [MstrEquipmentKind]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type MstrEquipmentProvision {
+  mstrEquipmentProvisionId: UUID!
+  infoProvisionId: UUID!
+  mstrEquipmentId: UUID!
+  startAt: Datetime
+  stopAt: Datetime
+  symbol: String
+  remarks: String
+  updateAt: Datetime
+  updateUserId: UUID
+  updateUserHistoryId: UUID
+  remove: Boolean
+}
+
+type MstrEquipmentProvisionsConnection {
+  nodes: [MstrEquipmentProvision]!
   pageInfo: PageInfo!
   totalCount: Int!
 }
@@ -1264,11 +1388,15 @@ type MstrWorkCalendarsConnection {
 
 type Mutation {
   createMstrCapability(input: CreateMstrCapabilityInput!): CreateMstrCapabilityPayload
+  createMstrEquipmentProvision(input: CreateMstrEquipmentProvisionInput!): CreateMstrEquipmentProvisionPayload
   createMstrLicense(input: CreateMstrLicenseInput!): CreateMstrLicensePayload
+  createTransEquipmentLent(input: CreateTransEquipmentLentInput!): CreateTransEquipmentLentPayload
   createTransInspectRecord(input: CreateTransInspectRecordInput!): CreateTransInspectRecordPayload
+  createTransInspectionReport(input: CreateTransInspectionReportInput!): CreateTransInspectionReportPayload
   updateMstrCapabilityByMstrCapabilityId(input: UpdateMstrCapabilityByMstrCapabilityIdInput!): UpdateMstrCapabilityPayload
   updateMstrEquipmentByMstrEquipmentId(input: UpdateMstrEquipmentByMstrEquipmentIdInput!): UpdateMstrEquipmentPayload
   updateMstrEquipmentKindByMstrEquipmentKindId(input: UpdateMstrEquipmentKindByMstrEquipmentKindIdInput!): UpdateMstrEquipmentKindPayload
+  updateMstrEquipmentProvisionByMstrEquipmentProvisionId(input: UpdateMstrEquipmentProvisionByMstrEquipmentProvisionIdInput!): UpdateMstrEquipmentProvisionPayload
   updateMstrEquipmentTagByMstrEquipmentTagId(input: UpdateMstrEquipmentTagByMstrEquipmentTagIdInput!): UpdateMstrEquipmentTagPayload
   updateMstrInspectionByMstrInspectionId(input: UpdateMstrInspectionByMstrInspectionIdInput!): UpdateMstrInspectionPayload
   updateMstrInspectionKindByMstrInspectionKindId(input: UpdateMstrInspectionKindByMstrInspectionKindIdInput!): UpdateMstrInspectionKindPayload
@@ -1281,11 +1409,13 @@ type Mutation {
   updateMstrStaffCapabilityByMstrStaffCapabilityIdAndInfoStaffId(input: UpdateMstrStaffCapabilityByMstrStaffCapabilityIdAndInfoStaffIdInput!): UpdateMstrStaffCapabilityPayload
   updateMstrStaffLicenseByMstrStaffLicenseId(input: UpdateMstrStaffLicenseByMstrStaffLicenseIdInput!): UpdateMstrStaffLicensePayload
   updateMstrWorkCalendarByMstrWorkCalendarId(input: UpdateMstrWorkCalendarByMstrWorkCalendarIdInput!): UpdateMstrWorkCalendarPayload
+  updateTransEquipmentLentByTransEquipmentLentId(input: UpdateTransEquipmentLentByTransEquipmentLentIdInput!): UpdateTransEquipmentLentPayload
   updateTransFileByTransFileId(input: UpdateTransFileByTransFileIdInput!): UpdateTransFilePayload
   updateTransInspectImpFileByTransInspectImpFileId(input: UpdateTransInspectImpFileByTransInspectImpFileIdInput!): UpdateTransInspectImpFilePayload
   updateTransInspectRecordByTransInspectRecordId(input: UpdateTransInspectRecordByTransInspectRecordIdInput!): UpdateTransInspectRecordPayload
   updateTransInspectSchByTransInspectSchId(input: UpdateTransInspectSchByTransInspectSchIdInput!): UpdateTransInspectSchPayload
   updateTransInspectSchDetailByTransInspectSchDetailId(input: UpdateTransInspectSchDetailByTransInspectSchDetailIdInput!): UpdateTransInspectSchDetailPayload
+  updateTransInspectionReportByTransInspectionReportId(input: UpdateTransInspectionReportByTransInspectionReportIdInput!): UpdateTransInspectionReportPayload
   sharedAppellationSave(input: SharedAppellationSaveInput!): SharedAppellationSavePayload
   sharedTextSave(input: SharedTextSaveInput!): SharedTextSavePayload
   transLabelSave(input: TransLabelSaveInput!): TransLabelSavePayload
@@ -1300,6 +1430,7 @@ type Query {
   allMstrCapabilities(first: Int, offset: Int, orderBy: [MstrCapabilitiesOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrCapabilityFilter): MstrCapabilitiesConnection
   allMstrEquipments(first: Int, offset: Int, orderBy: [MstrEquipmentsOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrEquipmentFilter): MstrEquipmentsConnection
   allMstrEquipmentKinds(first: Int, offset: Int, orderBy: [MstrEquipmentKindsOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrEquipmentKindFilter): MstrEquipmentKindsConnection
+  allMstrEquipmentProvisions(first: Int, offset: Int, orderBy: [MstrEquipmentProvisionsOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrEquipmentProvisionFilter): MstrEquipmentProvisionsConnection
   allMstrEquipmentTags(first: Int, offset: Int, orderBy: [MstrEquipmentTagsOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrEquipmentTagFilter): MstrEquipmentTagsConnection
   allMstrInspections(first: Int, offset: Int, orderBy: [MstrInspectionsOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrInspectionFilter): MstrInspectionsConnection
   allMstrInspectionKinds(first: Int, offset: Int, orderBy: [MstrInspectionKindsOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrInspectionKindFilter): MstrInspectionKindsConnection
@@ -1309,11 +1440,13 @@ type Query {
   allMstrLicenses(first: Int, offset: Int, orderBy: [MstrLicensesOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrLicenseFilter): MstrLicensesConnection
   allMstrLocations(first: Int, offset: Int, orderBy: [MstrLocationsOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrLocationFilter): MstrLocationsConnection
   allMstrWorkCalendars(first: Int, offset: Int, orderBy: [MstrWorkCalendarsOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrWorkCalendarFilter): MstrWorkCalendarsConnection
+  allTransEquipmentLents(first: Int, offset: Int, orderBy: [TransEquipmentLentsOrderBy!] = [PRIMARY_KEY_ASC], filter: TransEquipmentLentFilter): TransEquipmentLentsConnection
   allTransFiles(first: Int, offset: Int, orderBy: [TransFilesOrderBy!] = [PRIMARY_KEY_ASC], filter: TransFileFilter): TransFilesConnection
   allTransInspectImpFiles(first: Int, offset: Int, orderBy: [TransInspectImpFilesOrderBy!] = [PRIMARY_KEY_ASC], filter: TransInspectImpFileFilter): TransInspectImpFilesConnection
   allTransInspectRecords(first: Int, offset: Int, orderBy: [TransInspectRecordsOrderBy!] = [PRIMARY_KEY_ASC], filter: TransInspectRecordFilter): TransInspectRecordsConnection
   allTransInspectSches(first: Int, offset: Int, orderBy: [TransInspectSchesOrderBy!] = [PRIMARY_KEY_ASC], filter: TransInspectSchFilter): TransInspectSchesConnection
   allTransInspectSchDetails(first: Int, offset: Int, orderBy: [TransInspectSchDetailsOrderBy!] = [PRIMARY_KEY_ASC], filter: TransInspectSchDetailFilter): TransInspectSchDetailsConnection
+  allTransInspectionReports(first: Int, offset: Int, orderBy: [TransInspectionReportsOrderBy!] = [PRIMARY_KEY_ASC], filter: TransInspectionReportFilter): TransInspectionReportsConnection
   allVInspectionStatuses(first: Int, offset: Int, orderBy: [VInspectionStatusesOrderBy!] = [NATURAL], filter: VInspectionStatusFilter): VInspectionStatusesConnection
   mstrCapabilityByMstrCapabilityId(mstrCapabilityId: UUID!): MstrCapability
   mstrEquipmentByMstrEquipmentId(mstrEquipmentId: UUID!): MstrEquipment
@@ -1383,6 +1516,30 @@ type SharedTextValuesConnection {
 type SharedUnit {
   sharedUnitId: UUID!
   sharedAppellationByNames: SharedAppellation
+}
+
+type TransEquipmentLent {
+  transEquipmentLentId: UUID!
+  equipmentHistoryId: UUID!
+  equipmentId: UUID!
+  staffHistoryId: UUID!
+  staffId: UUID!
+  lentAt: Datetime
+  returnStaffHistoryId: UUID
+  returnStaffId: UUID
+  returnAt: Datetime
+  symbol: String
+  remarks: String
+  updateAt: Datetime
+  updateUserId: UUID
+  updateUserHistoryId: UUID
+  remove: Boolean
+}
+
+type TransEquipmentLentsConnection {
+  nodes: [TransEquipmentLent]!
+  pageInfo: PageInfo!
+  totalCount: Int!
 }
 
 type TransFile {
@@ -1520,6 +1677,25 @@ type TransInspectSchesConnection {
   totalCount: Int!
 }
 
+type TransInspectionReport {
+  transInspectionReportId: UUID!
+  transInspectRecordId: UUID!
+  transInspectSchDetailId: UUID!
+  mstrReportId: UUID
+  symbol: String
+  remarks: String
+  updateAt: Datetime
+  updateUserId: UUID
+  updateUserHistoryId: UUID
+  remove: Boolean
+}
+
+type TransInspectionReportsConnection {
+  nodes: [TransInspectionReport]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
 type TransLabel {
   transLabelId: UUID!
   remarks: String
@@ -1564,6 +1740,10 @@ type UpdateMstrEquipmentKindPayload {
 
 type UpdateMstrEquipmentPayload {
   mstrEquipment: MstrEquipment
+}
+
+type UpdateMstrEquipmentProvisionPayload {
+  mstrEquipmentProvision: MstrEquipmentProvision
 }
 
 type UpdateMstrEquipmentTagPayload {
@@ -1614,6 +1794,10 @@ type UpdateMstrWorkCalendarPayload {
   mstrWorkCalendar: MstrWorkCalendar
 }
 
+type UpdateTransEquipmentLentPayload {
+  transEquipmentLent: TransEquipmentLent
+}
+
 type UpdateTransFilePayload {
   transFile: TransFile
 }
@@ -1632,6 +1816,10 @@ type UpdateTransInspectSchDetailPayload {
 
 type UpdateTransInspectSchPayload {
   transInspectSch: TransInspectSch
+}
+
+type UpdateTransInspectionReportPayload {
+  transInspectionReport: TransInspectionReport
 }
 
 type VCapabilityStaffCapabilityCount {
@@ -1801,12 +1989,24 @@ input CreateMstrCapabilityInput {
   mstrCapability: MstrCapabilityInput!
 }
 
+input CreateMstrEquipmentProvisionInput {
+  mstrEquipmentProvision: MstrEquipmentProvisionInput!
+}
+
 input CreateMstrLicenseInput {
   mstrLicense: MstrLicenseInput!
 }
 
+input CreateTransEquipmentLentInput {
+  transEquipmentLent: TransEquipmentLentInput!
+}
+
 input CreateTransInspectRecordInput {
   transInspectRecord: TransInspectRecordInput!
+}
+
+input CreateTransInspectionReportInput {
+  transInspectionReport: TransInspectionReportInput!
 }
 
 input DateFilter {
@@ -2688,6 +2888,46 @@ input MstrEquipmentPatch {
   remarks: String
   remove: Boolean
   mstrItemToMstrItemId: MstrEquipmentFk2Input
+}
+
+input MstrEquipmentProvisionFilter {
+  mstrEquipmentProvisionId: UUIDFilter
+  infoProvisionId: UUIDFilter
+  mstrEquipmentId: UUIDFilter
+  startAt: DatetimeFilter
+  stopAt: DatetimeFilter
+  revision: IntFilter
+  symbol: StringFilter
+  remarks: StringFilter
+  updateAt: DatetimeFilter
+  updateUserId: UUIDFilter
+  updateUserHistoryId: UUIDFilter
+  remove: BooleanFilter
+  historyMstrEquipmentProvisionsByMstrEquipmentProvisionIdExist: Boolean
+  historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
+  and: [MstrEquipmentProvisionFilter!]
+  or: [MstrEquipmentProvisionFilter!]
+  not: MstrEquipmentProvisionFilter
+}
+
+input MstrEquipmentProvisionInput {
+  infoProvisionId: UUID
+  mstrEquipmentId: UUID
+  startAt: Datetime
+  stopAt: Datetime
+  remarks: String
+  updateUserId: UUID
+  updateUserHistoryId: UUID
+}
+
+input MstrEquipmentProvisionPatch {
+  infoProvisionId: UUID
+  startAt: Datetime
+  stopAt: Datetime
+  remarks: String
+  updateUserId: UUID
+  updateUserHistoryId: UUID
+  remove: Boolean
 }
 
 input MstrEquipmentTagFilter {
@@ -3734,6 +3974,50 @@ input TimeFilter {
   greaterThanOrEqualTo: Time
 }
 
+input TransEquipmentLentFilter {
+  transEquipmentLentId: UUIDFilter
+  equipmentHistoryId: UUIDFilter
+  equipmentId: UUIDFilter
+  staffHistoryId: UUIDFilter
+  staffId: UUIDFilter
+  lentAt: DatetimeFilter
+  returnStaffHistoryId: UUIDFilter
+  returnStaffId: UUIDFilter
+  returnAt: DatetimeFilter
+  symbol: StringFilter
+  remarks: StringFilter
+  updateAt: DatetimeFilter
+  updateUserId: UUIDFilter
+  updateUserHistoryId: UUIDFilter
+  remove: BooleanFilter
+  historyInfoStaffByReturnStaffHistoryIdAndReturnStaffIdExists: Boolean
+  historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
+  and: [TransEquipmentLentFilter!]
+  or: [TransEquipmentLentFilter!]
+  not: TransEquipmentLentFilter
+}
+
+input TransEquipmentLentInput {
+  equipmentHistoryId: UUID
+  equipmentId: UUID
+  staffHistoryId: UUID
+  staffId: UUID
+  lentAt: Datetime
+  remarks: String
+  updateUserId: UUID
+  updateUserHistoryId: UUID
+}
+
+input TransEquipmentLentPatch {
+  returnStaffHistoryId: UUID
+  returnStaffId: UUID
+  returnAt: Datetime
+  remarks: String
+  updateUserId: UUID
+  updateUserHistoryId: UUID
+  remove: Boolean
+}
+
 input TransFileFilter {
   transFileId: UUIDFilter
   binaryData: StringFilter
@@ -3999,6 +4283,41 @@ input TransInspectSchPatch {
   transTextToRecommendations: TransInspectSchFk1Input
 }
 
+input TransInspectionReportFilter {
+  transInspectionReportId: UUIDFilter
+  transInspectRecordId: UUIDFilter
+  transInspectSchDetailId: UUIDFilter
+  mstrReportId: UUIDFilter
+  symbol: StringFilter
+  remarks: StringFilter
+  updateAt: DatetimeFilter
+  updateUserId: UUIDFilter
+  updateUserHistoryId: UUIDFilter
+  remove: BooleanFilter
+  mstrReportByMstrReportIdExists: Boolean
+  historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
+  and: [TransInspectionReportFilter!]
+  or: [TransInspectionReportFilter!]
+  not: TransInspectionReportFilter
+}
+
+input TransInspectionReportInput {
+  transInspectRecordId: UUID
+  transInspectSchDetailId: UUID
+  mstrReportId: UUID
+  remarks: String
+  updateUserId: UUID
+  updateUserHistoryId: UUID
+}
+
+input TransInspectionReportPatch {
+  mstrReportId: UUID
+  remarks: String
+  updateUserId: UUID
+  updateUserHistoryId: UUID
+  remove: Boolean
+}
+
 input TransLabelFilter {
   transLabelId: UUIDFilter
   symbol: StringFilter
@@ -4211,6 +4530,11 @@ input UpdateMstrEquipmentKindByMstrEquipmentKindIdInput {
   mstrEquipmentKindId: UUID!
 }
 
+input UpdateMstrEquipmentProvisionByMstrEquipmentProvisionIdInput {
+  mstrEquipmentProvisionPatch: MstrEquipmentProvisionPatch!
+  mstrEquipmentProvisionId: UUID!
+}
+
 input UpdateMstrEquipmentTagByMstrEquipmentTagIdInput {
   mstrEquipmentTagPatch: MstrEquipmentTagPatch!
   mstrEquipmentTagId: UUID!
@@ -4272,6 +4596,11 @@ input UpdateMstrWorkCalendarByMstrWorkCalendarIdInput {
   mstrWorkCalendarId: UUID!
 }
 
+input UpdateTransEquipmentLentByTransEquipmentLentIdInput {
+  transEquipmentLentPatch: TransEquipmentLentPatch!
+  transEquipmentLentId: UUID!
+}
+
 input UpdateTransFileByTransFileIdInput {
   transFilePatch: TransFilePatch!
   transFileId: UUID!
@@ -4295,6 +4624,11 @@ input UpdateTransInspectSchByTransInspectSchIdInput {
 input UpdateTransInspectSchDetailByTransInspectSchDetailIdInput {
   transInspectSchDetailPatch: TransInspectSchDetailPatch!
   transInspectSchDetailId: UUID!
+}
+
+input UpdateTransInspectionReportByTransInspectionReportIdInput {
+  transInspectionReportPatch: TransInspectionReportPatch!
+  transInspectionReportId: UUID!
 }
 
 input VCapabilityStaffCapabilityCountFilter {

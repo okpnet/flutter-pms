@@ -1,0 +1,33 @@
+# stakeholder_provision_page画面 - Create(登録のミューテーション)
+#
+# 画面仕様: gql/*.yaml #StakeholderProvisionPageCreate
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+mutation StakeholderProvisionPageCreate(
+  $infoProvisionId: UUID
+  $mstrStakeholderId: UUID
+  $remarks: String
+  $updateUserId: UUID
+  $updateUserHistoryId: UUID
+) {
+  createMstrStakeholderProvision(
+    input: {
+      mstrStakeholderProvision: {
+        infoProvisionId: $infoProvisionId
+        mstrStakeholderId: $mstrStakeholderId
+        remarks: $remarks
+        updateUserId: $updateUserId
+        updateUserHistoryId: $updateUserHistoryId
+      }
+    }
+  ) {
+    mstrStakeholderProvision {
+      mstrStakeholderProvisionId
+      infoProvisionId
+      mstrStakeholderId
+      remarks
+      updateUserId
+      updateUserHistoryId
+    }
+  }
+}

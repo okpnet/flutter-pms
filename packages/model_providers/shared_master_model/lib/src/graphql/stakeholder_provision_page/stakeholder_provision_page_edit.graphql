@@ -1,0 +1,30 @@
+# stakeholder_provision_page画面 - Edit(ミューテーション)
+#
+# 画面仕様: gql/*.yaml #StakeholderProvisionPageEdit
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+mutation StakeholderProvisionPageEdit(
+  $mstrStakeholderProvisionId: UUID!
+  $infoProvisionId: UUID
+  $remarks: String
+  $updateUserId: UUID
+  $updateUserHistoryId: UUID
+) {
+  updateMstrStakeholderProvisionByMstrStakeholderProvisionId(
+    input: {
+      mstrStakeholderProvisionId: $mstrStakeholderProvisionId
+      mstrStakeholderProvisionPatch: {
+        infoProvisionId: $infoProvisionId
+        remarks: $remarks
+        updateUserId: $updateUserId
+        updateUserHistoryId: $updateUserHistoryId
+      }
+    }
+  ) {
+    mstrStakeholderProvision {
+      mstrStakeholderProvisionId
+      infoProvisionId
+      remarks
+    }
+  }
+}

@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../../schema.json
+
+# 品目の提供項目(ISO 9001 4項。会社が何を提供するか)。提供(info_provision)を、品目に結び付ける
+ItemProvisionPage:
+  kind: read
+  from: mstr_item_provision
+  filter: true
+  defaultWhere:
+    - column: remove
+      operator: "="
+      value: false
+  columns:
+    - mstr_item_provision_id
+    - info_provision_id
+    - mstr_item_id
+    - start_at
+    - stop_at
+    - symbol
+    - remarks
+    - update_at
+
+ItemProvisionPageEdit:
+  kind: edit
+  from: mstr_item_provision
+  requiredWhere:
+    - mstr_item_provision_id
+  withUpdater: true
+  columns:
+    - mstr_item_provision_id
+    - info_provision_id
+    - start_at
+    - stop_at
+    - remarks
+    - update_user_id
+    - update_user_history_id
+    - remove
+
+ItemProvisionPageCreate:
+  kind: create
+  from: mstr_item_provision
+  columns:
+    - info_provision_id
+    - mstr_item_id
+    - start_at
+    - stop_at
+    - remarks
+    - update_user_id
+    - update_user_history_id

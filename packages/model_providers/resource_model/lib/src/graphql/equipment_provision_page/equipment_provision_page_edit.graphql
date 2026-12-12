@@ -1,0 +1,36 @@
+# equipment_provision_page画面 - Edit(ミューテーション)
+#
+# 画面仕様: gql/*.yaml #EquipmentProvisionPageEdit
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+mutation EquipmentProvisionPageEdit(
+  $mstrEquipmentProvisionId: UUID!
+  $infoProvisionId: UUID
+  $startAt: Datetime
+  $stopAt: Datetime
+  $remarks: String
+  $updateUserId: UUID
+  $updateUserHistoryId: UUID
+) {
+  updateMstrEquipmentProvisionByMstrEquipmentProvisionId(
+    input: {
+      mstrEquipmentProvisionId: $mstrEquipmentProvisionId
+      mstrEquipmentProvisionPatch: {
+        infoProvisionId: $infoProvisionId
+        startAt: $startAt
+        stopAt: $stopAt
+        remarks: $remarks
+        updateUserId: $updateUserId
+        updateUserHistoryId: $updateUserHistoryId
+      }
+    }
+  ) {
+    mstrEquipmentProvision {
+      mstrEquipmentProvisionId
+      infoProvisionId
+      startAt
+      stopAt
+      remarks
+    }
+  }
+}

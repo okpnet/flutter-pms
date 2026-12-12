@@ -1,0 +1,36 @@
+# item_provision_page画面 - Edit(ミューテーション)
+#
+# 画面仕様: gql/*.yaml #ItemProvisionPageEdit
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+mutation ItemProvisionPageEdit(
+  $mstrItemProvisionId: UUID!
+  $infoProvisionId: UUID
+  $startAt: Datetime
+  $stopAt: Datetime
+  $remarks: String
+  $updateUserId: UUID
+  $updateUserHistoryId: UUID
+) {
+  updateMstrItemProvisionByMstrItemProvisionId(
+    input: {
+      mstrItemProvisionId: $mstrItemProvisionId
+      mstrItemProvisionPatch: {
+        infoProvisionId: $infoProvisionId
+        startAt: $startAt
+        stopAt: $stopAt
+        remarks: $remarks
+        updateUserId: $updateUserId
+        updateUserHistoryId: $updateUserHistoryId
+      }
+    }
+  ) {
+    mstrItemProvision {
+      mstrItemProvisionId
+      infoProvisionId
+      startAt
+      stopAt
+      remarks
+    }
+  }
+}

@@ -1,0 +1,42 @@
+# equipment_lent_page画面 - Create(登録のミューテーション)
+#
+# 画面仕様: gql/*.yaml #EquipmentLentPageCreate
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+mutation EquipmentLentPageCreate(
+  $equipmentHistoryId: UUID
+  $equipmentId: UUID
+  $staffHistoryId: UUID
+  $staffId: UUID
+  $lentAt: Datetime
+  $remarks: String
+  $updateUserId: UUID
+  $updateUserHistoryId: UUID
+) {
+  createTransEquipmentLent(
+    input: {
+      transEquipmentLent: {
+        equipmentHistoryId: $equipmentHistoryId
+        equipmentId: $equipmentId
+        staffHistoryId: $staffHistoryId
+        staffId: $staffId
+        lentAt: $lentAt
+        remarks: $remarks
+        updateUserId: $updateUserId
+        updateUserHistoryId: $updateUserHistoryId
+      }
+    }
+  ) {
+    transEquipmentLent {
+      transEquipmentLentId
+      equipmentHistoryId
+      equipmentId
+      staffHistoryId
+      staffId
+      lentAt
+      remarks
+      updateUserId
+      updateUserHistoryId
+    }
+  }
+}

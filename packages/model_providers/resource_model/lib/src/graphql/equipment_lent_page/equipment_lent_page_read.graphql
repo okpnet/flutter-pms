@@ -1,0 +1,37 @@
+# equipment_lent_page画面 - Read(一覧取得クエリ)
+#
+# 画面仕様: gql/*.yaml #EquipmentLentPage
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+query EquipmentLentPageRead(
+  $first: Int!
+  $offset: Int
+  $filter: TransEquipmentLentFilter = {and: []}
+  $orderBy: [TransEquipmentLentsOrderBy!]
+  $removed: Boolean = false
+) {
+  allTransEquipmentLents(
+    first: $first
+    offset: $offset
+    orderBy: $orderBy
+    filter: { and: [{ remove: { equalTo: $removed } }, $filter] }
+  ) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      transEquipmentLentId
+      equipmentId
+      staffId
+      lentAt
+      returnStaffId
+      returnAt
+      symbol
+      remarks
+      updateAt
+      remove
+    }
+  }
+}

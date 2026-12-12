@@ -1,0 +1,23 @@
+# equipment_lent_page画面 - Remove(論理削除のミューテーション)
+#
+# 画面仕様: gql/*.yaml #EquipmentLentPageEdit
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+mutation EquipmentLentPageRemove(
+  $transEquipmentLentId: UUID!
+  $remove: Boolean!
+  $updateUserId: UUID
+  $updateUserHistoryId: UUID
+) {
+  updateTransEquipmentLentByTransEquipmentLentId(
+    input: {
+      transEquipmentLentId: $transEquipmentLentId
+      transEquipmentLentPatch: { remove: $remove, updateUserId: $updateUserId, updateUserHistoryId: $updateUserHistoryId }
+    }
+  ) {
+    transEquipmentLent {
+      transEquipmentLentId
+      remove
+    }
+  }
+}

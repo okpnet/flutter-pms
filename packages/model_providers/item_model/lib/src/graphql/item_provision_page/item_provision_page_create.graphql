@@ -1,0 +1,39 @@
+# item_provision_page画面 - Create(登録のミューテーション)
+#
+# 画面仕様: gql/*.yaml #ItemProvisionPageCreate
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+mutation ItemProvisionPageCreate(
+  $infoProvisionId: UUID
+  $mstrItemId: UUID
+  $startAt: Datetime
+  $stopAt: Datetime
+  $remarks: String
+  $updateUserId: UUID
+  $updateUserHistoryId: UUID
+) {
+  createMstrItemProvision(
+    input: {
+      mstrItemProvision: {
+        infoProvisionId: $infoProvisionId
+        mstrItemId: $mstrItemId
+        startAt: $startAt
+        stopAt: $stopAt
+        remarks: $remarks
+        updateUserId: $updateUserId
+        updateUserHistoryId: $updateUserHistoryId
+      }
+    }
+  ) {
+    mstrItemProvision {
+      mstrItemProvisionId
+      infoProvisionId
+      mstrItemId
+      startAt
+      stopAt
+      remarks
+      updateUserId
+      updateUserHistoryId
+    }
+  }
+}

@@ -1,0 +1,23 @@
+# inspection_report_page画面 - Remove(論理削除のミューテーション)
+#
+# 画面仕様: gql/*.yaml #InspectionReportPageEdit
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+mutation InspectionReportPageRemove(
+  $transInspectionReportId: UUID!
+  $remove: Boolean!
+  $updateUserId: UUID
+  $updateUserHistoryId: UUID
+) {
+  updateTransInspectionReportByTransInspectionReportId(
+    input: {
+      transInspectionReportId: $transInspectionReportId
+      transInspectionReportPatch: { remove: $remove, updateUserId: $updateUserId, updateUserHistoryId: $updateUserHistoryId }
+    }
+  ) {
+    transInspectionReport {
+      transInspectionReportId
+      remove
+    }
+  }
+}

@@ -14,6 +14,18 @@ const _zeroId = '00000000-0000-0000-0000-000000000000';
 
 void main() {
   group('検証用サーバー: 全readクエリ', () {
+    serverTest('StakeholderContactSummaryPageRead', (server) async {
+      final result = await server.provider.query(
+        QueryOptions(
+          document: documentNodeQueryStakeholderContactSummaryPageRead,
+          variables: Variables$Query$StakeholderContactSummaryPageRead(first: 1, languageCodeId: _zeroId).toJson(),
+        ),
+      );
+      expect(result, isA<Ok<Map<dynamic, dynamic>>>(), reason: '$result');
+      Query$StakeholderContactSummaryPageRead.fromJson(
+        Map<String, dynamic>.from((result as Ok<Map<dynamic, dynamic>>).value),
+      );
+    });
     serverTest('StakeholderPageRead', (server) async {
       final result = await server.provider.query(
         QueryOptions(
@@ -26,6 +38,18 @@ void main() {
         Map<String, dynamic>.from((result as Ok<Map<dynamic, dynamic>>).value),
       );
     });
+    serverTest('StakeholderProvisionPageRead', (server) async {
+      final result = await server.provider.query(
+        QueryOptions(
+          document: documentNodeQueryStakeholderProvisionPageRead,
+          variables: Variables$Query$StakeholderProvisionPageRead(first: 1).toJson(),
+        ),
+      );
+      expect(result, isA<Ok<Map<dynamic, dynamic>>>(), reason: '$result');
+      Query$StakeholderProvisionPageRead.fromJson(
+        Map<String, dynamic>.from((result as Ok<Map<dynamic, dynamic>>).value),
+      );
+    });
   });
 
   group('通信の異常(代役サーバー)', () {
@@ -34,8 +58,8 @@ void main() {
     tearDown(() => server.close());
 
     QueryOptions options() => QueryOptions(
-      document: documentNodeQueryStakeholderPageRead,
-      variables: Variables$Query$StakeholderPageRead(first: 1, languageCodeId: _zeroId).toJson(),
+      document: documentNodeQueryStakeholderContactSummaryPageRead,
+      variables: Variables$Query$StakeholderContactSummaryPageRead(first: 1, languageCodeId: _zeroId).toJson(),
     );
 
     // 代役サーバーの既定の応答に合う、中身の無い問い合わせ(応答の読み取りを確認しないテスト用)。

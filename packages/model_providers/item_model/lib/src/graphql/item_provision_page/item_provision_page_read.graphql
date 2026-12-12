@@ -1,0 +1,36 @@
+# item_provision_page画面 - Read(一覧取得クエリ)
+#
+# 画面仕様: gql/*.yaml #ItemProvisionPage
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+query ItemProvisionPageRead(
+  $first: Int!
+  $offset: Int
+  $filter: MstrItemProvisionFilter = {and: []}
+  $orderBy: [MstrItemProvisionsOrderBy!]
+  $removed: Boolean = false
+) {
+  allMstrItemProvisions(
+    first: $first
+    offset: $offset
+    orderBy: $orderBy
+    filter: { and: [{ remove: { equalTo: $removed } }, $filter] }
+  ) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      mstrItemProvisionId
+      infoProvisionId
+      mstrItemId
+      startAt
+      stopAt
+      symbol
+      remarks
+      updateAt
+      remove
+    }
+  }
+}

@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=../../schema.json
+
+# 設備の提供項目(ISO 9001 4項。会社が何を提供するか)。提供(info_provision)を、設備に結び付ける
+EquipmentProvisionPage:
+  kind: read
+  from: mstr_equipment_provision
+  filter: true
+  defaultWhere:
+    - column: remove
+      operator: "="
+      value: false
+  columns:
+    - mstr_equipment_provision_id
+    - info_provision_id
+    - mstr_equipment_id
+    - start_at
+    - stop_at
+    - symbol
+    - remarks
+    - update_at
+
+EquipmentProvisionPageEdit:
+  kind: edit
+  from: mstr_equipment_provision
+  requiredWhere:
+    - mstr_equipment_provision_id
+  withUpdater: true
+  columns:
+    - mstr_equipment_provision_id
+    - info_provision_id
+    - start_at
+    - stop_at
+    - remarks
+    - update_user_id
+    - update_user_history_id
+    - remove
+
+EquipmentProvisionPageCreate:
+  kind: create
+  from: mstr_equipment_provision
+  columns:
+    - info_provision_id
+    - mstr_equipment_id
+    - start_at
+    - stop_at
+    - remarks
+    - update_user_id
+    - update_user_history_id
