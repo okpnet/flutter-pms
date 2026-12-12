@@ -521,7 +521,7 @@ const write = (file, text) => {
 };
 
 // 台帳の行をグレーアウトする条件(真偽の項目のキー。EntityDefinition.dimWhen)
-const DIM_WHEN = { orderdetail: ['cancel_closed'], purdetail: ['cancel_closed'] };
+const DIM_WHEN = { orderdetail: ['cancel_closed', 'stop'], purdetail: ['cancel_closed', 'stop'] };
 
 function defsDart(pkg, list) {
   const body = list

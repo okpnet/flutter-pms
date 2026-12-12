@@ -41,7 +41,7 @@ const List<EntityDefinition> salesDefinitions = [
       menuGroup: 'sales',
       replacesParent: true,
     ),
-    dimWhen: ['cancel_closed'],
+    dimWhen: ['cancel_closed', 'stop'],
     rowActions: [
       RowAction(
         key: 'do_order_cancel',

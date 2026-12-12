@@ -129,7 +129,7 @@ const List<EntityDefinition> purchasingDefinitions = [
       menuGroup: "purchasing",
       replacesParent: true,
     ),
-    dimWhen: ["cancel_closed"],
+    dimWhen: ["cancel_closed", "stop"],
     rowActions: [
       RowAction(
         key: 'reserve',
