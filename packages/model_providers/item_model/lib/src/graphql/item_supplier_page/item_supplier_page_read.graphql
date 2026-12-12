@@ -8,14 +8,13 @@ query ItemSupplierPageRead(
   $offset: Int
   $filter: MstrItemSupplierFilter = {and: []}
   $orderBy: [MstrItemSuppliersOrderBy!]
-  $mstrItemId: UUID!
   $removed: Boolean = false
 ) {
   allMstrItemSuppliers(
     first: $first
     offset: $offset
     orderBy: $orderBy
-    filter: { and: [{ remove: { equalTo: $removed } }, { mstrItemId: { equalTo: $mstrItemId } }, $filter] }
+    filter: { and: [{ remove: { equalTo: $removed } }, $filter] }
   ) {
     totalCount
     pageInfo {

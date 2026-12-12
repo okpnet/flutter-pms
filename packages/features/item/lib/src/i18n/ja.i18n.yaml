@@ -98,9 +98,12 @@ entity:
       f_supplier: "サプライヤー"
       f_days: "デリバリータイム（日）"
       f_lot: "最小発注ロット"
-      f_cost: "単価（円）"
+      f_cost: "単価"
       f_cost__off: "言い値（都度確認）"
       f_asking: "言い値区分"
+      f_currency_symbol: "通貨記号"
+      f_cost_base: "基準通貨の単価(目安)"
+      f_rate_provisional: "レートが仮"
   itemtaskcost:
     title: "品目の作業単価"
     fields:

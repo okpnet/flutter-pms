@@ -105,13 +105,11 @@ features:
       - screen: approvaldefaults
         code: Z
         page: OZ
-        label: (削除済み。再利用の前にレビューする)
-        removed: true
+        label: 標準の承認パターン
       - screen: approvalsteps
         code: Y
         page: OY
-        label: (削除済み。再利用の前にレビューする)
-        removed: true
+        label: 承認の段
   - feature: resource
     code: R
     label: 資源
@@ -211,7 +209,7 @@ features:
       - screen: item
         code: I
         page: II
-        label: 取扱品目
+        label: 品目
       - screen: itemhs
         code: T
         page: IT
@@ -251,7 +249,7 @@ features:
       - screen: itemonhand
         code: N
         page: IN
-        label: 品目の在庫照会
+        label: 品目の在庫
   - feature: production_process
     code: T
     label: 工程
@@ -263,7 +261,7 @@ features:
       - screen: task
         code: A
         page: TA
-        label: 作業工程
+        label: 工程
       - screen: taskres
         code: S
         page: TS
@@ -319,13 +317,19 @@ features:
       - screen: stakeholder
         code: S
         page: HS
-        label: (削除済み。再利用の前にレビューする)
-        removed: true
+        label: 利害関係者
       - screen: contact
         code: C
         page: HC
-        label: (削除済み。再利用の前にレビューする)
-        removed: true
+        label: 担当者
+      - screen: customercontact
+        code: T
+        page: HT
+        label: 顧客台帳の担当者
+      - screen: suppliercontact
+        code: U
+        page: HU
+        label: 外部供給者台帳の担当者
   - feature: purchasing
     code: P
     label: 購買
@@ -359,8 +363,8 @@ features:
         page: PE
         label: 発注品目成績書
       - screen: purchaseunreserved
-        code: A
-        page: PA
+        code: V
+        page: PV
         label: 未引当の発注明細
   - feature: production_plan
     code: L
@@ -373,7 +377,7 @@ features:
       - screen: resplan
         code: R
         page: LR
-        label: 生産指示
+        label: 資材計画
       - screen: opsplan
         code: O
         page: LO
@@ -381,7 +385,7 @@ features:
       - screen: workplan
         code: W
         page: LW
-        label: 作業指示
+        label: 生産計画明細
       - screen: prodrez
         code: P
         page: LP
@@ -393,26 +397,26 @@ features:
       - screen: mrppending
         code: E
         page: LE
-        label: 要判断の提案照会
+        label: 要判断の提案
       - screen: mrppurchase
         code: C
         page: LC
-        label: 発注予定照会
+        label: 発注予定
       - screen: mrpissue
         code: I
         page: LI
-        label: 計画準備の不備照会
+        label: マスタ不備
       - screen: mrpcoverage
         code: V
         page: LV
-        label: 資材計画の充足照会
+        label: 資材計画の充足状況
       - screen: stockrez
         code: S
         page: LS
         label: 引当予約
       - screen: planunreserved
-        code: L
-        page: LL
+        code: N
+        page: LN
         label: 未引当の生産計画
   - feature: work_record
     code: W
@@ -449,17 +453,15 @@ features:
       - screen: stockstatus
         code: S
         page: WS
-        label: 在庫状況照会
+        label: 在庫状況
       - screen: workrecpick
         code: P
         page: WP
-        label: (削除済み。再利用の前にレビューする)
-        removed: true
+        label: 作業実績の選択
       - screen: lotpick
         code: L
         page: WL
-        label: (削除済み。再利用の前にレビューする)
-        removed: true
+        label: ロットの選択
   - feature: quality_common
     code: C
     label: 品質共通
@@ -507,7 +509,7 @@ features:
       - screen: doctier
         code: D
         page: GD
-        label: 文書レベル
+        label: 文書階層
       - screen: doc
         code: O
         page: GO
@@ -621,23 +623,19 @@ features:
       - screen: myaudits
         code: Y
         page: QY
-        label: (削除済み。再利用の前にレビューする)
-        removed: true
+        label: 自分の監査
       - screen: auditrun
         code: X
         page: QX
-        label: (削除済み。再利用の前にレビューする)
-        removed: true
+        label: 監査の実施
       - screen: auditplan
         code: W
         page: QW
-        label: (削除済み。再利用の前にレビューする)
-        removed: true
+        label: 監査計画の登録
       - screen: complaintregister
         code: Z
         page: QZ
-        label: (削除済み。再利用の前にレビューする)
-        removed: true
+        label: 異常の登録
   - feature: maintenance
     code: M
     label: メンテナンス
@@ -701,8 +699,7 @@ features:
       - screen: admincreateuser
         code: U
         page: UU
-        label: (削除済み。再利用の前にレビューする)
-        removed: true
+        label: ユーザーの作成
   - feature: access_control
     code: X
     label: アクセス管理
@@ -722,7 +719,7 @@ features:
       - screen: effectiveaccesspath
         code: E
         page: XE
-        label: 担当者の実効アクセスパス照会
+        label: 担当者の実効アクセスパス
   - feature: user_profile
     code: F
     label: ユーザー情報(顔写真)
@@ -775,3 +772,39 @@ features:
         code: S
         page: DS
         label: 承認スタンプ・PDF の設定
+  - feature: announcement
+    code: J
+    label: 通知
+    screens:
+      - screen: announcements
+        code: L
+        page: JL
+        label: 通知の一覧
+  - feature: cost
+    code: V
+    label: 原価
+    screens:
+      - screen: costunit
+        code: U
+        page: VU
+        label: 標準原価の一覧
+      - screen: costvaluation
+        code: V
+        page: VV
+        label: 在庫評価額の一覧
+      - screen: costlot
+        code: L
+        page: VL
+        label: ロットの評価額
+      - screen: costwork
+        code: W
+        page: VW
+        label: 実績の原価
+  - feature: report
+    code: "1"
+    label: 帳票(帳票の出力。他の画面と違い、連想できる文字が残っていないため数字)
+    screens:
+      - screen: report
+        code: P
+        page: 1P
+        label: 帳票の出力

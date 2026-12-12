@@ -8,6 +8,7 @@ import 'package:pms_graphql/pms_graphql.dart' show AuditUserSource;
 
 import '../entities/item_definitions.dart';
 import 'item_kind_repository.dart';
+import 'item_supplier_repository.dart';
 
 /// 品目の実体の取得元(GraphQL 版。読み取り専用)。アプリが [GraphQLClient] を渡して組み立て、
 /// `entityRepositoryOverridesProvider` に渡すと、サンプル(メモリ上)の代わりに使われる。
@@ -34,6 +35,12 @@ List<IEntityRepository> itemRepositories(
       auditUser,
     ),
     _ItemRepository(_readOnly('item'), client, language),
+    // 品目仕入先(書き込める。単価の換算額は DB のビューの列)
+    ItemSupplierRepository(
+      itemDefinitions.firstWhere((d) => d.key == 'itemsupplier'),
+      client,
+      auditUser,
+    ),
   ];
 }
 

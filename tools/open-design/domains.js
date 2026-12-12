@@ -29,7 +29,7 @@
       ["supplier", "サプライヤー", "r", { ref: "supplier", uniq: true, picker: true }],
       ["days", "デリバリータイム（日）", "n", { ge: 0 }],
       ["lot", "最小発注ロット", "n", { gt: 0 }],
-      ["cost", "単価（円）", "n", { req: false, ge: 0, needUnless: "asking" }],
+      ["cost", "単価", "n", { req: false, ge: 0, needUnless: "asking" }],
       ["asking", "言い値区分", "b", { req: false, toggle: true, disables: "cost" }],
     ],
     rows: [["item4", "supplier1", "5", "100", "180", ""], ["item4", "supplier2", "7", "200", "", "1"], ["item5", "supplier1", "3", "1000", "12", ""]],

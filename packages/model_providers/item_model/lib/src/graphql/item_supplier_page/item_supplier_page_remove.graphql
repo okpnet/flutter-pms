@@ -6,11 +6,13 @@
 mutation ItemSupplierPageRemove(
   $mstrItemSupplierId: UUID!
   $remove: Boolean!
+  $updateUserId: UUID
+  $updateUserHistoryId: UUID
 ) {
   updateMstrItemSupplierByMstrItemSupplierId(
     input: {
       mstrItemSupplierId: $mstrItemSupplierId
-      mstrItemSupplierPatch: { remove: $remove }
+      mstrItemSupplierPatch: { remove: $remove, updateUserId: $updateUserId, updateUserHistoryId: $updateUserHistoryId }
     }
   ) {
     mstrItemSupplier {

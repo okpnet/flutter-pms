@@ -547,14 +547,23 @@ class ItemStrings$entity$itemsupplier$fields$ja {
 	/// ja: '最小発注ロット'
 	String get f_lot => '最小発注ロット';
 
-	/// ja: '単価（円）'
-	String get f_cost => '単価（円）';
+	/// ja: '単価'
+	String get f_cost => '単価';
 
 	/// ja: '言い値（都度確認）'
 	String get f_cost__off => '言い値（都度確認）';
 
 	/// ja: '言い値区分'
 	String get f_asking => '言い値区分';
+
+	/// ja: '通貨記号'
+	String get f_currency_symbol => '通貨記号';
+
+	/// ja: '基準通貨の単価(目安)'
+	String get f_cost_base => '基準通貨の単価(目安)';
+
+	/// ja: 'レートが仮'
+	String get f_rate_provisional => 'レートが仮';
 }
 
 // Path: entity.itemtaskcost.fields
@@ -674,9 +683,12 @@ extension on ItemStrings {
 			'entity.itemsupplier.fields.f_supplier' => 'サプライヤー',
 			'entity.itemsupplier.fields.f_days' => 'デリバリータイム（日）',
 			'entity.itemsupplier.fields.f_lot' => '最小発注ロット',
-			'entity.itemsupplier.fields.f_cost' => '単価（円）',
+			'entity.itemsupplier.fields.f_cost' => '単価',
 			'entity.itemsupplier.fields.f_cost__off' => '言い値（都度確認）',
 			'entity.itemsupplier.fields.f_asking' => '言い値区分',
+			'entity.itemsupplier.fields.f_currency_symbol' => '通貨記号',
+			'entity.itemsupplier.fields.f_cost_base' => '基準通貨の単価(目安)',
+			'entity.itemsupplier.fields.f_rate_provisional' => 'レートが仮',
 			'entity.itemtaskcost.title' => '品目の作業単価',
 			'entity.itemtaskcost.fields.f_taskres' => '工程場所',
 			'entity.itemtaskcost.fields.f_cost' => '作業単価（円）',

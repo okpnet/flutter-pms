@@ -14,18 +14,6 @@ const _zeroId = '00000000-0000-0000-0000-000000000000';
 
 void main() {
   group('検証用サーバー: 全readクエリ', () {
-    serverTest('ItemSupplierPageRead', (server) async {
-      final result = await server.provider.query(
-        QueryOptions(
-          document: documentNodeQueryItemSupplierPageRead,
-          variables: Variables$Query$ItemSupplierPageRead(first: 1, mstrItemId: _zeroId).toJson(),
-        ),
-      );
-      expect(result, isA<Ok<Map<dynamic, dynamic>>>(), reason: '$result');
-      Query$ItemSupplierPageRead.fromJson(
-        Map<String, dynamic>.from((result as Ok<Map<dynamic, dynamic>>).value),
-      );
-    });
     serverTest('PurchaseAmountPageRead', (server) async {
       final result = await server.provider.query(
         QueryOptions(
@@ -214,8 +202,8 @@ void main() {
     tearDown(() => server.close());
 
     QueryOptions options() => QueryOptions(
-      document: documentNodeQueryItemSupplierPageRead,
-      variables: Variables$Query$ItemSupplierPageRead(first: 1, mstrItemId: _zeroId).toJson(),
+      document: documentNodeQueryPurchaseAmountPageRead,
+      variables: Variables$Query$PurchaseAmountPageRead(first: 1).toJson(),
     );
 
     // 代役サーバーの既定の応答に合う、中身の無い問い合わせ(応答の読み取りを確認しないテスト用)。

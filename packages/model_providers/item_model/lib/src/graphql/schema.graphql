@@ -222,6 +222,46 @@ enum MstrItemSizeKindsOrderBy {
   PRIMARY_KEY_DESC
 }
 
+enum MstrItemSuppliersOrderBy {
+  NATURAL
+  MSTR_ITEM_SUPPLIER_ID_ASC
+  MSTR_ITEM_SUPPLIER_ID_DESC
+  PRIORITY_ASC
+  PRIORITY_DESC
+  QUALITY_INSPECTION_TIME_ASC
+  QUALITY_INSPECTION_TIME_DESC
+  MSTR_STAKEHOLDER_ID_ASC
+  MSTR_STAKEHOLDER_ID_DESC
+  MSTR_ITEM_ID_ASC
+  MSTR_ITEM_ID_DESC
+  SUPPLIER_ITEM_CODE_ASC
+  SUPPLIER_ITEM_CODE_DESC
+  DELIVERY_TIME_ASC
+  DELIVERY_TIME_DESC
+  MINIMUM_LOT_SIZE_ASC
+  MINIMUM_LOT_SIZE_DESC
+  COST_ASC
+  COST_DESC
+  ASKING_PRICE_ASC
+  ASKING_PRICE_DESC
+  REVISION_ASC
+  REVISION_DESC
+  SYMBOL_ASC
+  SYMBOL_DESC
+  REMARKS_ASC
+  REMARKS_DESC
+  UPDATE_AT_ASC
+  UPDATE_AT_DESC
+  UPDATE_USER_ID_ASC
+  UPDATE_USER_ID_DESC
+  UPDATE_USER_HISTORY_ID_ASC
+  UPDATE_USER_HISTORY_ID_DESC
+  REMOVE_ASC
+  REMOVE_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
 enum MstrItemsOrderBy {
   NATURAL
   MSTR_ITEM_ID_ASC
@@ -568,6 +608,10 @@ type CreateMstrItemProvisionPayload {
   mstrItemProvision: MstrItemProvision
 }
 
+type CreateMstrItemSupplierPayload {
+  mstrItemSupplier: MstrItemSupplier
+}
+
 type HistoryInfoStaff {
   historyId: UUID!
   infoStaffId: UUID!
@@ -800,6 +844,32 @@ type MstrItemSizeKindsConnection {
   totalCount: Int!
 }
 
+type MstrItemSupplier {
+  mstrItemSupplierId: UUID!
+  priority: Int
+  qualityInspectionTime: Interval
+  mstrStakeholderId: UUID!
+  mstrItemId: UUID!
+  supplierItemCode: String
+  deliveryTime: Interval
+  minimumLotSize: BigFloat!
+  cost: BigFloat!
+  askingPrice: Boolean
+  revision: Int
+  symbol: String
+  remarks: String
+  updateAt: Datetime
+  updateUserId: UUID
+  updateUserHistoryId: UUID
+  remove: Boolean
+}
+
+type MstrItemSuppliersConnection {
+  nodes: [MstrItemSupplier]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
 type MstrItemTree {
   mstrItemTreeId: UUID!
   mstrItemId: UUID!
@@ -1019,6 +1089,7 @@ type MstrTasksConnection {
 type Mutation {
   createMstrItemKind(input: CreateMstrItemKindInput!): CreateMstrItemKindPayload
   createMstrItemProvision(input: CreateMstrItemProvisionInput!): CreateMstrItemProvisionPayload
+  createMstrItemSupplier(input: CreateMstrItemSupplierInput!): CreateMstrItemSupplierPayload
   updateMstrEquipmentAvailableByMstrEquipmentAvailableId(input: UpdateMstrEquipmentAvailableByMstrEquipmentAvailableIdInput!): UpdateMstrEquipmentAvailablePayload
   updateMstrItemByMstrItemId(input: UpdateMstrItemByMstrItemIdInput!): UpdateMstrItemPayload
   updateMstrItemActualSizeByMstrItemActualSizeId(input: UpdateMstrItemActualSizeByMstrItemActualSizeIdInput!): UpdateMstrItemActualSizePayload
@@ -1027,6 +1098,7 @@ type Mutation {
   updateMstrItemOperationTaskByMstrItemOperationTaskId(input: UpdateMstrItemOperationTaskByMstrItemOperationTaskIdInput!): UpdateMstrItemOperationTaskPayload
   updateMstrItemProvisionByMstrItemProvisionId(input: UpdateMstrItemProvisionByMstrItemProvisionIdInput!): UpdateMstrItemProvisionPayload
   updateMstrItemSizeKindByMstrItemSizeKindId(input: UpdateMstrItemSizeKindByMstrItemSizeKindIdInput!): UpdateMstrItemSizeKindPayload
+  updateMstrItemSupplierByMstrItemSupplierId(input: UpdateMstrItemSupplierByMstrItemSupplierIdInput!): UpdateMstrItemSupplierPayload
   updateMstrItemTreeByMstrItemTreeId(input: UpdateMstrItemTreeByMstrItemTreeIdInput!): UpdateMstrItemTreePayload
   updateMstrManufacturerByMstrManufacturerId(input: UpdateMstrManufacturerByMstrManufacturerIdInput!): UpdateMstrManufacturerPayload
   updateMstrOperationByMstrOperationId(input: UpdateMstrOperationByMstrOperationIdInput!): UpdateMstrOperationPayload
@@ -1053,6 +1125,7 @@ type Query {
   allMstrItemOperationTasks(first: Int, offset: Int, orderBy: [MstrItemOperationTasksOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrItemOperationTaskFilter): MstrItemOperationTasksConnection
   allMstrItemProvisions(first: Int, offset: Int, orderBy: [MstrItemProvisionsOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrItemProvisionFilter): MstrItemProvisionsConnection
   allMstrItemSizeKinds(first: Int, offset: Int, orderBy: [MstrItemSizeKindsOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrItemSizeKindFilter): MstrItemSizeKindsConnection
+  allMstrItemSuppliers(first: Int, offset: Int, orderBy: [MstrItemSuppliersOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrItemSupplierFilter): MstrItemSuppliersConnection
   allMstrManufacturers(first: Int, offset: Int, orderBy: [MstrManufacturersOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrManufacturerFilter): MstrManufacturersConnection
   allMstrOperations(first: Int, offset: Int, orderBy: [MstrOperationsOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrOperationFilter): MstrOperationsConnection
   allMstrOutsourceAvailables(first: Int, offset: Int, orderBy: [MstrOutsourceAvailablesOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrOutsourceAvailableFilter): MstrOutsourceAvailablesConnection
@@ -1069,6 +1142,7 @@ type Query {
   mstrItemOperationByMstrItemOperationId(mstrItemOperationId: UUID!): MstrItemOperation
   mstrItemOperationTaskByMstrItemOperationTaskId(mstrItemOperationTaskId: UUID!): MstrItemOperationTask
   mstrItemSizeKindByMstrItemSizeKindId(mstrItemSizeKindId: UUID!): MstrItemSizeKind
+  mstrItemSupplierByMstrItemSupplierId(mstrItemSupplierId: UUID!): MstrItemSupplier
   mstrItemTreeByMstrItemTreeId(mstrItemTreeId: UUID!): MstrItemTree
   mstrManufacturerByMstrManufacturerId(mstrManufacturerId: UUID!): MstrManufacturer
   mstrOperationByMstrOperationId(mstrOperationId: UUID!): MstrOperation
@@ -1154,6 +1228,10 @@ type UpdateMstrItemProvisionPayload {
 
 type UpdateMstrItemSizeKindPayload {
   mstrItemSizeKind: MstrItemSizeKind
+}
+
+type UpdateMstrItemSupplierPayload {
+  mstrItemSupplier: MstrItemSupplier
 }
 
 type UpdateMstrItemTreePayload {
@@ -1358,6 +1436,10 @@ input CreateMstrItemKindInput {
 
 input CreateMstrItemProvisionInput {
   mstrItemProvision: MstrItemProvisionInput!
+}
+
+input CreateMstrItemSupplierInput {
+  mstrItemSupplier: MstrItemSupplierInput!
 }
 
 input DatetimeFilter {
@@ -2210,6 +2292,63 @@ input MstrItemSizeKindPatch {
   remarks: String
   remove: Boolean
   sharedAppellationToNames: MstrItemSizeKindFk2Input
+}
+
+input MstrItemSupplierFilter {
+  mstrItemSupplierId: UUIDFilter
+  priority: IntFilter
+  qualityInspectionTime: IntervalFilter
+  mstrStakeholderId: UUIDFilter
+  mstrItemId: UUIDFilter
+  supplierItemCode: StringFilter
+  deliveryTime: IntervalFilter
+  minimumLotSize: BigFloatFilter
+  cost: BigFloatFilter
+  askingPrice: BooleanFilter
+  revision: IntFilter
+  symbol: StringFilter
+  remarks: StringFilter
+  updateAt: DatetimeFilter
+  updateUserId: UUIDFilter
+  updateUserHistoryId: UUIDFilter
+  remove: BooleanFilter
+  historyMstrItemSuppliersByMstrItemSupplierIdExist: Boolean
+  vItemSupplierCostByMstrItemSupplierIdExists: Boolean
+  historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
+  and: [MstrItemSupplierFilter!]
+  or: [MstrItemSupplierFilter!]
+  not: MstrItemSupplierFilter
+}
+
+input MstrItemSupplierInput {
+  priority: Int
+  qualityInspectionTime: IntervalInput
+  mstrStakeholderId: UUID
+  mstrItemId: UUID
+  supplierItemCode: String
+  deliveryTime: IntervalInput
+  minimumLotSize: BigFloat!
+  cost: BigFloat!
+  askingPrice: Boolean
+  remarks: String
+  updateUserId: UUID
+  updateUserHistoryId: UUID
+}
+
+input MstrItemSupplierPatch {
+  priority: Int
+  qualityInspectionTime: IntervalInput
+  mstrStakeholderId: UUID
+  mstrItemId: UUID
+  supplierItemCode: String
+  deliveryTime: IntervalInput
+  minimumLotSize: BigFloat
+  cost: BigFloat
+  askingPrice: Boolean
+  remarks: String
+  updateUserId: UUID
+  updateUserHistoryId: UUID
+  remove: Boolean
 }
 
 input MstrItemToManyMstrItemTreeFilter {
@@ -3411,6 +3550,11 @@ input UpdateMstrItemProvisionByMstrItemProvisionIdInput {
 input UpdateMstrItemSizeKindByMstrItemSizeKindIdInput {
   mstrItemSizeKindPatch: MstrItemSizeKindPatch!
   mstrItemSizeKindId: UUID!
+}
+
+input UpdateMstrItemSupplierByMstrItemSupplierIdInput {
+  mstrItemSupplierPatch: MstrItemSupplierPatch!
+  mstrItemSupplierId: UUID!
 }
 
 input UpdateMstrItemTreeByMstrItemTreeIdInput {

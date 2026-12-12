@@ -9,7 +9,7 @@
     "rowType": "MstrItemSupplier",
     "queries": [
       {
-        "file": "packages/model_providers/purchasing_model/lib/src/graphql/item_supplier_page/item_supplier_page_read.graphql",
+        "file": "packages/model_providers/item_model/lib/src/graphql/item_supplier_page/item_supplier_page_read.graphql",
         "rowType": "MstrItemSupplier",
         "common": {
           "required": [
@@ -310,8 +310,10 @@
     "displayed": [
       "asking",
       "cost",
+      "cost_base",
       "days",
       "lot",
+      "rate_provisional",
       "supplier",
       "update_at",
       "update_user_name",
@@ -319,8 +321,10 @@
     ],
     "unbound": [
       "asking",
+      "cost_base",
       "days",
       "lot",
+      "rate_provisional",
       "supplier",
       "update_user_name",
       "update_user_pronunciation"

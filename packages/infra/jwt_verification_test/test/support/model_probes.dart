@@ -72,9 +72,9 @@ final modelProbes = <ModelProbe>[
     production_plan.documentNodeQueryMrpLoadPageRead,
   ),
   ModelProbe(
-    'purchasing_model',
+    'item_model',
     'ItemSupplierPageRead',
-    purchasing.documentNodeQueryItemSupplierPageRead,
+    item.documentNodeQueryItemSupplierPageRead,
   ),
   ModelProbe(
     'quality_document_model',

@@ -4,7 +4,7 @@
 - 画面のコード: IS
 
 ## モデルのプロパティ(物理名 / 論理名 / 画面に定義 / 画面に必要)
-- packages/model_providers/purchasing_model/lib/src/graphql/item_supplier_page/item_supplier_page_read.graphql
+- packages/model_providers/item_model/lib/src/graphql/item_supplier_page/item_supplier_page_read.graphql
 	- mstrItemSupplierId / 品目仕入先ID [定義:無 必要:無]
 	- mstrItemId / 品目 [定義:無 必要:無]
 	- mstrStakeholderId / 仕入先 [定義:無 必要:無]
@@ -40,8 +40,8 @@
 - ダブリ: 
 
 ## 画面の項目
-- 表示: asking, cost, days, lot, supplier, update_at, update_user_name, update_user_pronunciation
-- モデルに無い(モレ): asking, days, lot, supplier, update_user_name, update_user_pronunciation
+- 表示: asking, cost, cost_base, days, lot, rate_provisional, supplier, update_at, update_user_name, update_user_pronunciation
+- モデルに無い(モレ): asking, cost_base, days, lot, rate_provisional, supplier, update_user_name, update_user_pronunciation
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)

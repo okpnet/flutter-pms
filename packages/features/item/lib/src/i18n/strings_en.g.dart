@@ -392,9 +392,12 @@ class _ItemStrings$entity$itemsupplier$fields$en extends ItemStrings$entity$item
 	@override String get f_supplier => 'Supplier';
 	@override String get f_days => 'Delivery time (days)';
 	@override String get f_lot => 'Minimum order lot';
-	@override String get f_cost => 'Unit price (JPY)';
+	@override String get f_cost => 'Unit price';
 	@override String get f_cost__off => 'Quoted price (confirm each time)';
 	@override String get f_asking => 'Quoted price kind';
+	@override String get f_currency_symbol => 'Currency symbol';
+	@override String get f_cost_base => 'Unit price in base currency (estimate)';
+	@override String get f_rate_provisional => 'Provisional rate';
 }
 
 // Path: entity.itemtaskcost.fields
@@ -500,9 +503,12 @@ extension on ItemStringsEn {
 			'entity.itemsupplier.fields.f_supplier' => 'Supplier',
 			'entity.itemsupplier.fields.f_days' => 'Delivery time (days)',
 			'entity.itemsupplier.fields.f_lot' => 'Minimum order lot',
-			'entity.itemsupplier.fields.f_cost' => 'Unit price (JPY)',
+			'entity.itemsupplier.fields.f_cost' => 'Unit price',
 			'entity.itemsupplier.fields.f_cost__off' => 'Quoted price (confirm each time)',
 			'entity.itemsupplier.fields.f_asking' => 'Quoted price kind',
+			'entity.itemsupplier.fields.f_currency_symbol' => 'Currency symbol',
+			'entity.itemsupplier.fields.f_cost_base' => 'Unit price in base currency (estimate)',
+			'entity.itemsupplier.fields.f_rate_provisional' => 'Provisional rate',
 			'entity.itemtaskcost.title' => 'Item task costs',
 			'entity.itemtaskcost.fields.f_taskres' => 'Task location',
 			'entity.itemtaskcost.fields.f_cost' => 'Task unit cost (JPY)',

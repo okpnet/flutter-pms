@@ -35,9 +35,9 @@ void main() {
           cache: GraphQLCache(),
         ),
       );
-      expect(repos.map((r) => r.definition.key), ['itemkind', 'item']);
+      expect(repos.map((r) => r.definition.key), ['itemkind', 'item', 'itemsupplier']);
       // 書き込めるのは品目区分だけ(item_kind_test.dart)。品目は読み取り専用
-      for (final r in repos.where((r) => r.definition.key != 'itemkind')) {
+      for (final r in repos.where((r) => r.definition.key == 'item')) {
         expect(r.definition.viewOnly, isTrue);
         expect(r.definition.fields.every((f) => f.readOnly), isTrue);
         expect(
@@ -46,7 +46,30 @@ void main() {
         );
         expect(() => r.remove('x'), throwsUnsupportedError);
       }
-      expect(repos.last.definition.isTree, isTrue);
+      expect(repos.firstWhere((r) => r.definition.key == 'item').definition.isTree, isTrue);
+      // 品目仕入先は書き込める。換算額・通貨・レートが仮かは、ビューの列で読み取り専用
+      final supplier = repos.firstWhere((r) => r.definition.key == 'itemsupplier').definition;
+      expect(supplier.viewOnly, isFalse);
+      for (final k in ['cost_base', 'rate_provisional', 'currency_symbol']) {
+        expect(supplier.fields.firstWhere((f) => f.key == k).readOnly, isTrue, reason: k);
+      }
+    });
+
+    test('品目仕入先の検証: 必須・下限・言い値と単価は通信しない', () async {
+      final repo = itemRepositories(
+        GraphQLClient(link: HttpLink('http://localhost:1'), cache: GraphQLCache()),
+      ).firstWhere((r) => r.definition.key == 'itemsupplier');
+      await expectLater(
+        repo.save(const EntityRecord(id: '', parentId: 'i1', values: {'days': '-1', 'lot': '0', 'cost': ''})),
+        throwsA(
+          isA<EntityValidationException>().having((e) => e.errors, 'errors', {
+            'supplier': EntityFieldError.required,
+            'days': EntityFieldError.belowMinimum,
+            'lot': EntityFieldError.notAboveMinimum,
+            'cost': EntityFieldError.required,
+          }),
+        ),
+      );
     });
   });
 }

@@ -1,0 +1,54 @@
+# item_supplier_page画面 - Create(登録のミューテーション)
+#
+# 画面仕様: gql/*.yaml #ItemSupplierPageCreate
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+mutation ItemSupplierPageCreate(
+  $mstrItemId: UUID
+  $mstrStakeholderId: UUID
+  $priority: Int
+  $supplierItemCode: String
+  $qualityInspectionTime: IntervalInput
+  $deliveryTime: IntervalInput
+  $minimumLotSize: BigFloat!
+  $cost: BigFloat!
+  $askingPrice: Boolean
+  $remarks: String
+  $updateUserId: UUID
+  $updateUserHistoryId: UUID
+) {
+  createMstrItemSupplier(
+    input: {
+      mstrItemSupplier: {
+        mstrItemId: $mstrItemId
+        mstrStakeholderId: $mstrStakeholderId
+        priority: $priority
+        supplierItemCode: $supplierItemCode
+        qualityInspectionTime: $qualityInspectionTime
+        deliveryTime: $deliveryTime
+        minimumLotSize: $minimumLotSize
+        cost: $cost
+        askingPrice: $askingPrice
+        remarks: $remarks
+        updateUserId: $updateUserId
+        updateUserHistoryId: $updateUserHistoryId
+      }
+    }
+  ) {
+    mstrItemSupplier {
+      mstrItemSupplierId
+      mstrItemId
+      mstrStakeholderId
+      priority
+      supplierItemCode
+      qualityInspectionTime
+      deliveryTime
+      minimumLotSize
+      cost
+      askingPrice
+      remarks
+      updateUserId
+      updateUserHistoryId
+    }
+  }
+}

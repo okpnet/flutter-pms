@@ -125,14 +125,14 @@ const MONEY = {
   purchase: ['purchase_amount', 'received_amount'],
   actlotdeliver: ['settlement_amount'],
   itemtaskcost: ['cost'],
-  itemsupplier: ['cost'],
+  itemsupplier: ['cost', 'cost_base'],
   mrppurchase: ['amount'],
 };
 
 // 金額の項目の通貨を、行ごとに持つ(FieldDefinition.currencyKey)。実体のキー → 通貨の記号を持つ項目(読み取り専用・非表示)。対象の項目は MONEY のうち、この実体のもの
-const CURRENCY_KEY = { orderdetail: 'currency_symbol', purdetail: 'currency_symbol' };
+const CURRENCY_KEY = { orderdetail: 'currency_symbol', purdetail: 'currency_symbol', itemsupplier: 'currency_symbol' };
 // 基準通貨の金額(目安)が、仮のレートで換算した値かを示す真偽の項目(FieldDefinition.provisionalKey)。実体のキー → 金額の項目のキー
-const PROVISIONAL_KEY = { orderdetail: ['amount_base'], purdetail: ['amount_base'] };
+const PROVISIONAL_KEY = { orderdetail: ['amount_base'], purdetail: ['amount_base'], itemsupplier: ['cost_base'] };
 
 const KIND = { t: 'text', x: 'multiline', n: 'number', d: 'date', s: 'choice', r: 'reference', b: 'flag', c: 'number', f: 'file' };
 
@@ -287,6 +287,12 @@ const FIELD_ADDITIONS = {
     { after: 'settlement_amount', field: { key: 'currency_symbol', label: '通貨記号', kind: 'text', required: false, readOnly: true, hidden: true, inList: false }, sample: empty },
     { after: 'currency_symbol', field: { key: 'amount_base', label: '基準通貨の金額(目安)', kind: 'number', required: false, readOnly: true }, sample: empty },
     { after: 'amount_base', field: { key: 'rate_provisional', label: 'レートが仮', kind: 'flag', required: false, readOnly: true }, sample: empty },
+  ],
+  /* 品目仕入先: 単価は相手先の通貨のまま。基準通貨への換算は DB のビュー v_item_supplier_cost(最新のレート。仮のレートは rate_provisional) */
+  itemsupplier: [
+    { after: 'asking', field: { key: 'currency_symbol', label: '通貨記号', kind: 'text', required: false, readOnly: true, hidden: true, inList: false }, sample: empty },
+    { after: 'currency_symbol', field: { key: 'cost_base', label: '基準通貨の単価(目安)', kind: 'number', required: false, readOnly: true }, sample: empty },
+    { after: 'cost_base', field: { key: 'rate_provisional', label: 'レートが仮', kind: 'flag', required: false, readOnly: true }, sample: empty },
   ],
   /* 発注明細: キャンセル・停止は操作の DB 関数(purchase_detail_cancel・purchase_detail_set_stop)。残は v_purchase_detail_balance の列 */
   purdetail: [
@@ -550,7 +556,7 @@ function defsDart(pkg, list) {
           if (fl.needUnless) a.push(`needUnless: ${dq(fl.needUnless)}`);
           if (fl.lockedBy) a.push(`lockedBy: ${dq(fl.lockedBy)}`);
           if (MONEY[e.key]?.includes(fl.key)) a.push('money: true');
-          if (MONEY[e.key]?.includes(fl.key) && CURRENCY_KEY[e.key] && fl.key !== 'amount_base') a.push(`currencyKey: ${dq(CURRENCY_KEY[e.key])}`);
+          if (MONEY[e.key]?.includes(fl.key) && CURRENCY_KEY[e.key] && fl.key !== 'amount_base' && fl.key !== 'cost_base') a.push(`currencyKey: ${dq(CURRENCY_KEY[e.key])}`);
           if (PROVISIONAL_KEY[e.key]?.includes(fl.key)) a.push(`provisionalKey: ${dq('rate_provisional')}`);
           return `        FieldDefinition(${a.join(', ')}),`;
         })

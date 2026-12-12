@@ -96,9 +96,12 @@ entity:
       f_supplier: "Supplier"
       f_days: "Delivery time (days)"
       f_lot: "Minimum order lot"
-      f_cost: "Unit price (JPY)"
+      f_cost: "Unit price"
       f_cost__off: "Quoted price (confirm each time)"
       f_asking: "Quoted price kind"
+      f_currency_symbol: "Currency symbol"
+      f_cost_base: "Unit price in base currency (estimate)"
+      f_rate_provisional: "Provisional rate"
   itemtaskcost:
     title: "Item task costs"
     fields:
