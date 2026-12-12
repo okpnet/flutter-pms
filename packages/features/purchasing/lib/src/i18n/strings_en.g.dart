@@ -254,9 +254,9 @@ class _PurchasingStrings$entity$purchaseline$fields$en extends PurchasingStrings
 	final PurchasingStringsEn _root; // ignore: unused_field
 
 	// Translations
-	@override String get f_item => 'Item';
-	@override String get f_qty => 'Received quantity';
-	@override String get f_unit => 'Unit';
+	@override String get f_visiter_symbol => 'Lot';
+	@override String get f_quantity => 'Received quantity';
+	@override String get f_remarks => 'Remarks';
 }
 
 // Path: entity.purcert.fields
@@ -332,9 +332,9 @@ extension on PurchasingStringsEn {
 			'entity.purchaserec.fields.f_quantity' => 'Quantity',
 			'entity.purchaserec.fields.f_remarks' => 'Remarks',
 			'entity.purchaseline.title' => 'Receipt lines',
-			'entity.purchaseline.fields.f_item' => 'Item',
-			'entity.purchaseline.fields.f_qty' => 'Received quantity',
-			'entity.purchaseline.fields.f_unit' => 'Unit',
+			'entity.purchaseline.fields.f_visiter_symbol' => 'Lot',
+			'entity.purchaseline.fields.f_quantity' => 'Received quantity',
+			'entity.purchaseline.fields.f_remarks' => 'Remarks',
 			'entity.purcert.title' => 'Purchased item certificates',
 			'entity.purcert.fields.f_trans_certificate_id' => 'Certificate',
 			'entity.purcert.fields.f_remarks' => 'Remarks',

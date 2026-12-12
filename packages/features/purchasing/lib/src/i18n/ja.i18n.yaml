@@ -75,9 +75,9 @@ entity:
   purchaseline:
     title: "受入明細"
     fields:
-      f_item: "品目"
-      f_qty: "受入数量"
-      f_unit: "単位"
+      f_visiter_symbol: "棚ビジター"
+      f_quantity: "受入数量"
+      f_remarks: "備考"
   purcert:
     title: "発注品目成績書"
     fields:

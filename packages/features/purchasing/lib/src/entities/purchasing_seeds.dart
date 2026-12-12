@@ -132,9 +132,9 @@ const Map<String, List<EntityRecord>> purchasingSeeds = {
     EntityRecord(
       id: 'a4ab9450-0000-4000-8000-000000000001',
       values: {
-        'item': '9f3833e6-0000-4000-8000-000000000005',
-        'qty': '2000',
-        'unit': 'e8b51a07-0000-4000-8000-000000000004',
+        'visiter_symbol': 'V000001',
+        'quantity': '2000',
+        'remarks': '',
       },
       parentId: 'fc5493c4-0000-4000-8000-000000000001',
     ),

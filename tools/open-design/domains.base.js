@@ -98,8 +98,8 @@
       rows: [["purchase1", "item5", "2000", "unit4", "12"], ["purchase2", "item4", "800", "unit1", "180"]] },
     { key: "purchaserec", label: "受入", fields: [["no", "受入番号"], ["purchase", "発注", "r", { ref: "purchase" }], ["date", "受入日", "d"], ["staff", "受入担当", "r", { ref: EMP }]],
       rows: [["RC-2610-001", "purchase1", "2026-10-19", "E-0101"]] },
-    { key: "purchaseline", label: "受入明細", parent: { ent: "purchaserec", key: "rec" }, fields: [["item", "品目", "r", { ref: "item" }], ["qty", "受入数量", "n"], ["unit", "単位", "r", { ref: "unit" }]],
-      rows: [["purchaserec1", "item5", "2000", "unit4"]] },
+    { key: "purchaseline", label: "受入明細", parent: { ent: "purchaserec", key: "rec" }, viewOnly: true, fields: [["visiter_symbol", "棚ビジター"], ["quantity", "受入数量", "n"], ["remarks", "備考"]],
+      rows: [["purchaserec1", "V000001", "2000", ""]] },
     { key: "purcert", label: "成績書（PDF）", parent: { ent: "purchaserec", key: "rec" }, fields: [["fname", "ファイル名"], ["date", "登録日", "d"]],
       rows: [["purchaserec1", "RC-2610-001_成績書.pdf", "2026-10-19"]] },
 

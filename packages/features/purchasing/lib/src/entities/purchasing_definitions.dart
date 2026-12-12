@@ -275,17 +275,20 @@ const List<EntityDefinition> purchasingDefinitions = [
   EntityDefinition(
     key: 'purchaseline',
     owner: 'purchaserec',
+    viewOnly: true,
     fields: [
+      FieldDefinition(key: 'visiter_symbol', required: false, readOnly: true),
       FieldDefinition(
-        key: 'item',
-        kind: FieldKind.reference,
-        reference: 'item',
+        key: 'quantity',
+        kind: FieldKind.number,
+        required: false,
+        readOnly: true,
       ),
-      FieldDefinition(key: 'qty', kind: FieldKind.number),
       FieldDefinition(
-        key: 'unit',
-        kind: FieldKind.reference,
-        reference: 'unit',
+        key: 'remarks',
+        kind: FieldKind.multiline,
+        required: false,
+        readOnly: true,
       ),
     ],
   ),

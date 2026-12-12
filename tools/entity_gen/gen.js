@@ -93,7 +93,6 @@ const REVERSE = {
   item: [
     { entity: 'itemoptask', field: 'mstr_item_id', label: '品目工程運用明細' },
     { entity: 'opapply', field: 'item', label: '適用する品目の工程計画' },
-    { entity: 'purchaseline', field: 'item', label: '受入明細' },
     { entity: 'equipment', field: 'item', label: '設備' },
   ],
   stakeholder: [

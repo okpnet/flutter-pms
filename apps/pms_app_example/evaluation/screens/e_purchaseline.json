@@ -11,20 +11,20 @@
   ],
   "screenFields": {
     "displayed": [
-      "item",
-      "qty",
-      "unit",
+      "quantity",
+      "remarks",
       "update_at",
       "update_user_name",
-      "update_user_pronunciation"
+      "update_user_pronunciation",
+      "visiter_symbol"
     ],
     "unbound": [
-      "item",
-      "qty",
-      "unit",
+      "quantity",
+      "remarks",
       "update_at",
       "update_user_name",
-      "update_user_pronunciation"
+      "update_user_pronunciation",
+      "visiter_symbol"
     ],
     "boundTwice": []
   },

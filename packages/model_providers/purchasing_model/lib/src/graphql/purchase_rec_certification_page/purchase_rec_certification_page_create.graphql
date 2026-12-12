@@ -1,0 +1,33 @@
+# purchase_rec_certification_page画面 - Create(登録のミューテーション)
+#
+# 画面仕様: gql/*.yaml #PurchaseRecCertificationPageCreate
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+mutation PurchaseRecCertificationPageCreate(
+  $transPurchaseRecId: UUID
+  $transCertificateId: UUID
+  $remarks: String
+  $updateUserId: UUID
+  $updateUserHistoryId: UUID
+) {
+  createTransPurchaseCertification(
+    input: {
+      transPurchaseCertification: {
+        transPurchaseRecId: $transPurchaseRecId
+        transCertificateId: $transCertificateId
+        remarks: $remarks
+        updateUserId: $updateUserId
+        updateUserHistoryId: $updateUserHistoryId
+      }
+    }
+  ) {
+    transPurchaseCertification {
+      transPurchaseCertificationId
+      transPurchaseRecId
+      transCertificateId
+      remarks
+      updateUserId
+      updateUserHistoryId
+    }
+  }
+}

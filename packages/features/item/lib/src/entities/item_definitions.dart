@@ -40,7 +40,6 @@ const List<EntityDefinition> itemDefinitions = [
     reverseLists: [
       ReverseList(entity: 'itemoptask', field: 'mstr_item_id'),
       ReverseList(entity: 'opapply', field: 'item'),
-      ReverseList(entity: 'purchaseline', field: 'item'),
       ReverseList(entity: 'equipment', field: 'item'),
     ],
     fields: [

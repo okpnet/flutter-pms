@@ -381,14 +381,14 @@ class PurchasingStrings$entity$purchaseline$fields$ja {
 
 	// Translations
 
-	/// ja: '品目'
-	String get f_item => '品目';
+	/// ja: '棚ビジター'
+	String get f_visiter_symbol => '棚ビジター';
 
 	/// ja: '受入数量'
-	String get f_qty => '受入数量';
+	String get f_quantity => '受入数量';
 
-	/// ja: '単位'
-	String get f_unit => '単位';
+	/// ja: '備考'
+	String get f_remarks => '備考';
 }
 
 // Path: entity.purcert.fields
@@ -472,9 +472,9 @@ extension on PurchasingStrings {
 			'entity.purchaserec.fields.f_quantity' => '数量',
 			'entity.purchaserec.fields.f_remarks' => '備考',
 			'entity.purchaseline.title' => '受入明細',
-			'entity.purchaseline.fields.f_item' => '品目',
-			'entity.purchaseline.fields.f_qty' => '受入数量',
-			'entity.purchaseline.fields.f_unit' => '単位',
+			'entity.purchaseline.fields.f_visiter_symbol' => '棚ビジター',
+			'entity.purchaseline.fields.f_quantity' => '受入数量',
+			'entity.purchaseline.fields.f_remarks' => '備考',
 			'entity.purcert.title' => '発注品目成績書',
 			'entity.purcert.fields.f_trans_certificate_id' => '成績書',
 			'entity.purcert.fields.f_remarks' => '備考',

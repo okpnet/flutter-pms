@@ -335,3 +335,91 @@ PurchaseDetailPageCreate:
     - remarks
     - update_user_id
     - update_user_history_id
+
+# 受入実績ビジター(受入実績に結び付いた棚ビジター = 受入明細)の読み込み。数量は棚ビジターの値(受入実績ビジターは数量を持たない)
+PurchaseRecVisiterLedgerPage:
+  kind: read
+  from: trans_purchase_rec_visiter
+  filter: true
+  requiredWhere:
+    - languageCode
+    - trans_purchase_rec_id
+  defaultWhere:
+    - column: remove
+      operator: =
+      value: false
+  columns:
+    - trans_purchase_rec_visiter_id
+    - trans_purchase_rec_id
+    - trans_visiter_id
+    - symbol
+    - remarks
+    - name: visiter
+      as: visiter
+      arrayType: toFirstOne
+      using: trans_visiter_id
+      kind: read
+      from: trans_visiter
+      columns:
+        - trans_visiter_id
+        - symbol
+        - quantity
+    - update_at
+    - name: update_user
+      as: update_user
+      using: [update_user_history_id,update_user_id]
+      arrayType: toFirstOne
+      <<: *UpdateStaffReadFields
+
+# 発注品目成績書(受入実績に結び付いた成績書)の読み込み
+PurchaseRecCertificationPage:
+  kind: read
+  from: trans_purchase_certification
+  filter: true
+  requiredWhere:
+    - languageCode
+    - trans_purchase_rec_id
+  defaultWhere:
+    - column: remove
+      operator: =
+      value: false
+  columns:
+    - trans_purchase_certification_id
+    - trans_purchase_rec_id
+    - trans_certificate_id
+    - symbol
+    - remarks
+    - update_at
+    - name: update_user
+      as: update_user
+      using: [update_user_history_id,update_user_id]
+      arrayType: toFirstOne
+      <<: *UpdateStaffReadFields
+
+# 発注品目成績書の書き込み
+PurchaseRecCertificationPageEdit:
+  kind: edit
+  from: trans_purchase_certification
+  requiredWhere:
+    - trans_purchase_certification_id
+  generateRfe: true
+  withUpdater: true
+  columns:
+    - trans_purchase_certification_id
+    - trans_purchase_rec_id
+    - trans_certificate_id
+    - remarks
+    - update_user_id
+    - update_user_history_id
+    - remove
+
+# 発注品目成績書の登録
+PurchaseRecCertificationPageCreate:
+  kind: create
+  from: trans_purchase_certification
+  columns:
+    - trans_purchase_rec_id
+    - trans_certificate_id
+    - remarks
+    - update_user_id
+    - update_user_history_id

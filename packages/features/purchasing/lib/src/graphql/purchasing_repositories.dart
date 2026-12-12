@@ -50,6 +50,18 @@ List<IEntityRepository> purchasingRepositories(
       language,
       auditUser: auditUser,
     ),
+    _PurchaseLineRepository(
+      _definition('purchaseline'),
+      client,
+      language,
+      auditUser: auditUser,
+    ),
+    _PurchaseCertRepository(
+      _purchaseCertDefinition,
+      client,
+      language,
+      auditUser: auditUser,
+    ),
   ];
 }
 
@@ -150,6 +162,13 @@ final EntityDefinition _unrecDetailDefinition =
       'deadline',
       'remarks',
     }, const {});
+
+/// 発注品目成績書(受入実績に結び付いた成績書)。
+final EntityDefinition _purchaseCertDefinition = _writableDefinition(
+  'purcert',
+  {'trans_certificate_id', 'remarks'},
+  const {},
+);
 
 /// 受入実績: どの発注の受入かは、発注番号(発注明細の親の発注の symbol。読み取り専用)で示す。
 final EntityDefinition _purchaseRecDefinition = _writableDefinition(
@@ -1157,6 +1176,254 @@ class _UnrecDetailRepository extends _ReadOnlyRepository {
       Options$Mutation$UnrecognizedDetailPageRemove(
         variables: Variables$Mutation$UnrecognizedDetailPageRemove(
           transUnrecognizedDetailId: id,
+          remove: true,
+          updateUserId: au?.staffId,
+          updateUserHistoryId: au?.staffHistoryId,
+        ),
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+  }
+}
+
+/// 受入明細 = 受入実績ビジター(受入実績に結び付いた棚ビジター)。読み取り専用。
+/// 数量は棚ビジターの値(受入実績ビジターは数量を持たない)。登録は受入の流れ(バーコードの受入検品)が行う。
+class _PurchaseLineRepository extends _ReadOnlyRepository {
+  _PurchaseLineRepository(
+    super.definition,
+    super.client,
+    super.language, {
+    super.auditUser,
+  });
+
+  Future<List<EntityRecord>> _read(
+    String recId,
+    int first,
+    int offset,
+    Map<String, dynamic> filter,
+  ) async {
+    final result = await client.query$PurchaseRecVisiterLedgerPageRead(
+      Options$Query$PurchaseRecVisiterLedgerPageRead(
+        variables: Variables$Query$PurchaseRecVisiterLedgerPageRead.fromJson({
+          'first': first,
+          'offset': offset,
+          'languageCodeId': await language.id,
+          'transPurchaseRecId': recId,
+          if (filter.isNotEmpty) 'filter': filter,
+        }),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    return [
+      for (final n
+          in result.parsedData?.allTransPurchaseRecVisiters?.nodes ??
+              const <
+                Query$PurchaseRecVisiterLedgerPageRead$allTransPurchaseRecVisiters$nodes?
+              >[])
+        if (n != null)
+          EntityRecord(
+            id: n.transPurchaseRecVisiterId,
+            parentId: n.transPurchaseRecId,
+            values: {
+              ...entityUpdaterValue(n),
+              'visiter_symbol': _ReadOnlyRepository.text(n.visiter?.symbol),
+              'quantity': _ReadOnlyRepository.number(n.visiter?.quantity),
+              'remarks': _ReadOnlyRepository.text(n.remarks),
+            },
+          ),
+    ];
+  }
+
+  @override
+  Future<List<EntityRecord>> find({
+    required int take,
+    int skip = 0,
+    Expression? predicate,
+    SortExpression? orders,
+  }) async => const [];
+
+  @override
+  Future<EntityRecord?> findById(String id) async {
+    final result = await client.query(
+      QueryOptions(
+        document: gql(
+          'query(\$id: UUID!) { transPurchaseRecVisiterByTransPurchaseRecVisiterId(transPurchaseRecVisiterId: \$id) { transPurchaseRecId } }',
+        ),
+        variables: {'id': id},
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    final recId =
+        (result.data?['transPurchaseRecVisiterByTransPurchaseRecVisiterId']
+                as Map?)?['transPurchaseRecId']
+            as String?;
+    if (recId == null) return null;
+    final rows = await _read(recId, 1, 0, {
+      'transPurchaseRecVisiterId': {'equalTo': id},
+    });
+    return rows.isEmpty ? null : rows.first;
+  }
+
+  @override
+  Future<List<EntityRecord>> findByParent(String? parentId) async =>
+      parentId == null ? const [] : _read(parentId, 200, 0, const {});
+}
+
+/// 発注品目成績書。受入実績の下で、登録・更新・削除(論理削除)ができる。
+class _PurchaseCertRepository extends _ReadOnlyRepository {
+  _PurchaseCertRepository(
+    super.definition,
+    super.client,
+    super.language, {
+    super.auditUser,
+  });
+
+  Future<List<EntityRecord>> _read(
+    String recId,
+    int first,
+    int offset,
+    Map<String, dynamic> filter,
+  ) async {
+    final result = await client.query$PurchaseRecCertificationPageRead(
+      Options$Query$PurchaseRecCertificationPageRead(
+        variables: Variables$Query$PurchaseRecCertificationPageRead.fromJson({
+          'first': first,
+          'offset': offset,
+          'languageCodeId': await language.id,
+          'transPurchaseRecId': recId,
+          if (filter.isNotEmpty) 'filter': filter,
+        }),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    return [
+      for (final n
+          in result.parsedData?.allTransPurchaseCertifications?.nodes ??
+              const <
+                Query$PurchaseRecCertificationPageRead$allTransPurchaseCertifications$nodes?
+              >[])
+        if (n != null)
+          EntityRecord(
+            id: n.transPurchaseCertificationId,
+            parentId: n.transPurchaseRecId,
+            values: {
+              ...entityUpdaterValue(n),
+              'trans_certificate_id': _ReadOnlyRepository.text(
+                n.transCertificateId,
+              ),
+              'remarks': _ReadOnlyRepository.text(n.remarks),
+            },
+          ),
+    ];
+  }
+
+  @override
+  Future<List<EntityRecord>> find({
+    required int take,
+    int skip = 0,
+    Expression? predicate,
+    SortExpression? orders,
+  }) async => const [];
+
+  @override
+  Future<EntityRecord?> findById(String id) async {
+    final result = await client.query(
+      QueryOptions(
+        document: gql(
+          'query(\$id: UUID!) { transPurchaseCertificationByTransPurchaseCertificationId(transPurchaseCertificationId: \$id) { transPurchaseRecId } }',
+        ),
+        variables: {'id': id},
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    final recId =
+        (result.data?['transPurchaseCertificationByTransPurchaseCertificationId']
+                as Map?)?['transPurchaseRecId']
+            as String?;
+    if (recId == null) return null;
+    final rows = await _read(recId, 1, 0, {
+      'transPurchaseCertificationId': {'equalTo': id},
+    });
+    return rows.isEmpty ? null : rows.first;
+  }
+
+  @override
+  Future<List<EntityRecord>> findByParent(String? parentId) async =>
+      parentId == null ? const [] : _read(parentId, 200, 0, const {});
+
+  @override
+  Future<EntityRecord> save(EntityRecord record) async {
+    validate(record);
+    final vars = <String, dynamic>{
+      'transCertificateId': _ReadOnlyRepository.str(
+        record,
+        'trans_certificate_id',
+      ),
+      'remarks': _ReadOnlyRepository.str(record, 'remarks'),
+    };
+    final au = await updater();
+    if (au != null) {
+      vars['updateUserId'] = au.staffId;
+      vars['updateUserHistoryId'] = au.staffHistoryId;
+    }
+    String id;
+    if (record.id.isEmpty) {
+      final parentId = record.parentId;
+      if (parentId == null) {
+        throw const EntityValidationException({
+          EntityValidationException.parentKey: EntityFieldError.required,
+        });
+      }
+      final result = await client.mutate$PurchaseRecCertificationPageCreate(
+        Options$Mutation$PurchaseRecCertificationPageCreate(
+          variables:
+              Variables$Mutation$PurchaseRecCertificationPageCreate.fromJson({
+                ...vars,
+                'transPurchaseRecId': parentId,
+              }),
+        ),
+      );
+      final e = result.exception;
+      if (e != null) throw e;
+      id = result
+          .parsedData!
+          .createTransPurchaseCertification!
+          .transPurchaseCertification!
+          .transPurchaseCertificationId;
+    } else {
+      final result = await client.mutate$PurchaseRecCertificationPageEdit(
+        Options$Mutation$PurchaseRecCertificationPageEdit(
+          variables:
+              Variables$Mutation$PurchaseRecCertificationPageEdit.fromJson({
+                ...vars,
+                'transPurchaseCertificationId': record.id,
+              }),
+        ),
+      );
+      final e = result.exception;
+      if (e != null) throw e;
+      id = record.id;
+    }
+    return (await findById(id)) ?? record;
+  }
+
+  /// 論理削除(remove = true)。物理削除はしない。
+  @override
+  Future<void> remove(String id) async {
+    final au = await updater();
+    final result = await client.mutate$PurchaseRecCertificationPageRemove(
+      Options$Mutation$PurchaseRecCertificationPageRemove(
+        variables: Variables$Mutation$PurchaseRecCertificationPageRemove(
+          transPurchaseCertificationId: id,
           remove: true,
           updateUserId: au?.staffId,
           updateUserHistoryId: au?.staffHistoryId,
