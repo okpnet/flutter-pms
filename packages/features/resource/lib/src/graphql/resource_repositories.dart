@@ -61,6 +61,17 @@ List<IEntityRepository> resourceRepositories(
       () => language.id,
       auditUser,
     ),
+    _EquipmentLentRepository(_readOnly('equipmentlent'), client, language),
+    _InspectionReportRepository(
+      _readOnly('inspectionreport'),
+      client,
+      language,
+    ),
+    _EquipmentProvisionRepository(
+      _readOnly('equipmentprovision'),
+      client,
+      language,
+    ),
     _LocationRepository(_readOnly('location'), client, language),
     _EquipmentRepository(_readOnly('equipment'), client, language),
   ];
@@ -299,6 +310,196 @@ class _EquipmentRepository extends _ReadOnlyRepository {
   Future<EntityRecord?> findById(String id) async {
     final rows = await _read(1, 0, {
       'mstrEquipmentId': {'equalTo': id},
+    });
+    return rows.isEmpty ? null : rows.first;
+  }
+
+  @override
+  Future<List<EntityRecord>> findByParent(String? parentId) async => const [];
+}
+
+/// 設備の貸出(`trans_equipment_lent`)。返却が無いものは貸出中(返却日時の有無)。読み取り専用。
+class _EquipmentLentRepository extends _ReadOnlyRepository {
+  _EquipmentLentRepository(super.definition, super.client, super.language);
+
+  Future<List<EntityRecord>> _read(
+    int first,
+    int offset,
+    Map<String, dynamic> filter,
+  ) async {
+    final result = await client.query$EquipmentLentPageRead(
+      Options$Query$EquipmentLentPageRead(
+        variables: Variables$Query$EquipmentLentPageRead.fromJson({
+          'first': first,
+          'offset': offset,
+          if (filter.isNotEmpty) 'filter': filter,
+        }),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    return [
+      for (final n
+          in result.parsedData?.allTransEquipmentLents?.nodes ??
+              const <
+                Query$EquipmentLentPageRead$allTransEquipmentLents$nodes?
+              >[])
+        if (n != null)
+          EntityRecord(
+            id: n.transEquipmentLentId,
+            values: {
+              'symbol': _ReadOnlyRepository.text(n.symbol),
+              'equipment': _ReadOnlyRepository.text(n.equipmentId),
+              'staff': _ReadOnlyRepository.text(n.staffId),
+              'lent_at': _ReadOnlyRepository.text(n.lentAt),
+              'return_staff': _ReadOnlyRepository.text(n.returnStaffId),
+              'return_at': _ReadOnlyRepository.text(n.returnAt),
+              'remarks': _ReadOnlyRepository.text(n.remarks),
+            },
+          ),
+    ];
+  }
+
+  @override
+  Future<List<EntityRecord>> find({
+    required int take,
+    int skip = 0,
+    Expression? predicate,
+    SortExpression? orders,
+  }) => _read(take, skip, const {});
+
+  @override
+  Future<EntityRecord?> findById(String id) async {
+    final rows = await _read(1, 0, {
+      'transEquipmentLentId': {'equalTo': id},
+    });
+    return rows.isEmpty ? null : rows.first;
+  }
+
+  @override
+  Future<List<EntityRecord>> findByParent(String? parentId) async => const [];
+}
+
+/// 点検レポート(`trans_inspection_report`。点検実施・予定明細・レポートの定義の組)。読み取り専用。
+class _InspectionReportRepository extends _ReadOnlyRepository {
+  _InspectionReportRepository(super.definition, super.client, super.language);
+
+  Future<List<EntityRecord>> _read(
+    int first,
+    int offset,
+    Map<String, dynamic> filter,
+  ) async {
+    final result = await client.query$InspectionReportPageRead(
+      Options$Query$InspectionReportPageRead(
+        variables: Variables$Query$InspectionReportPageRead.fromJson({
+          'first': first,
+          'offset': offset,
+          if (filter.isNotEmpty) 'filter': filter,
+        }),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    return [
+      for (final n
+          in result.parsedData?.allTransInspectionReports?.nodes ??
+              const <
+                Query$InspectionReportPageRead$allTransInspectionReports$nodes?
+              >[])
+        if (n != null)
+          EntityRecord(
+            id: n.transInspectionReportId,
+            values: {
+              'symbol': _ReadOnlyRepository.text(n.symbol),
+              'inspect_record': _ReadOnlyRepository.text(
+                n.transInspectRecordId,
+              ),
+              'schedule_detail': _ReadOnlyRepository.text(
+                n.transInspectSchDetailId,
+              ),
+              'report_id': _ReadOnlyRepository.text(n.mstrReportId),
+              'remarks': _ReadOnlyRepository.text(n.remarks),
+            },
+          ),
+    ];
+  }
+
+  @override
+  Future<List<EntityRecord>> find({
+    required int take,
+    int skip = 0,
+    Expression? predicate,
+    SortExpression? orders,
+  }) => _read(take, skip, const {});
+
+  @override
+  Future<EntityRecord?> findById(String id) async {
+    final rows = await _read(1, 0, {
+      'transInspectionReportId': {'equalTo': id},
+    });
+    return rows.isEmpty ? null : rows.first;
+  }
+
+  @override
+  Future<List<EntityRecord>> findByParent(String? parentId) async => const [];
+}
+
+/// 設備の提供項目(何を提供するか。`info_provision` の ID)。読み取り専用。
+class _EquipmentProvisionRepository extends _ReadOnlyRepository {
+  _EquipmentProvisionRepository(super.definition, super.client, super.language);
+
+  Future<List<EntityRecord>> _read(
+    int first,
+    int offset,
+    Map<String, dynamic> filter,
+  ) async {
+    final result = await client.query$EquipmentProvisionPageRead(
+      Options$Query$EquipmentProvisionPageRead(
+        variables: Variables$Query$EquipmentProvisionPageRead.fromJson({
+          'first': first,
+          'offset': offset,
+          if (filter.isNotEmpty) 'filter': filter,
+        }),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    return [
+      for (final n
+          in result.parsedData?.allMstrEquipmentProvisions?.nodes ??
+              const <
+                Query$EquipmentProvisionPageRead$allMstrEquipmentProvisions$nodes?
+              >[])
+        if (n != null)
+          EntityRecord(
+            id: n.mstrEquipmentProvisionId,
+            values: {
+              'symbol': _ReadOnlyRepository.text(n.symbol),
+              'provision': _ReadOnlyRepository.text(n.infoProvisionId),
+              'equipment': _ReadOnlyRepository.text(n.mstrEquipmentId),
+              'start_at': _ReadOnlyRepository.text(n.startAt).split('T').first,
+              'stop_at': _ReadOnlyRepository.text(n.stopAt).split('T').first,
+              'remarks': _ReadOnlyRepository.text(n.remarks),
+            },
+          ),
+    ];
+  }
+
+  @override
+  Future<List<EntityRecord>> find({
+    required int take,
+    int skip = 0,
+    Expression? predicate,
+    SortExpression? orders,
+  }) => _read(take, skip, const {});
+
+  @override
+  Future<EntityRecord?> findById(String id) async {
+    final rows = await _read(1, 0, {
+      'mstrEquipmentProvisionId': {'equalTo': id},
     });
     return rows.isEmpty ? null : rows.first;
   }

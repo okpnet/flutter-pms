@@ -173,3 +173,30 @@ entity:
       f_work_interval: "稼働時間（HH:MM）"
       f_holiday: "休業日"
       f_remarks: "備考"
+  equipmentlent:
+    title: "設備の貸出"
+    fields:
+      f_symbol: "貸出番号"
+      f_equipment: "設備"
+      f_staff: "貸出者"
+      f_lent_at: "貸出日時"
+      f_return_staff: "返却者"
+      f_return_at: "返却日時"
+      f_remarks: "備考"
+  inspectionreport:
+    title: "点検レポート"
+    fields:
+      f_symbol: "レポート番号"
+      f_inspect_record: "点検実施"
+      f_schedule_detail: "予定明細"
+      f_report_id: "レポート(ID)"
+      f_remarks: "備考"
+  equipmentprovision:
+    title: "設備の提供項目"
+    fields:
+      f_symbol: "提供番号"
+      f_provision: "提供項目"
+      f_equipment: "設備"
+      f_start_at: "開始日"
+      f_stop_at: "終了日"
+      f_remarks: "備考"

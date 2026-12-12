@@ -311,4 +311,16 @@ const List<EntityDefinition> itemDefinitions = [
       ),
     ],
   ),
+  EntityDefinition(
+    key: 'itemprovision',
+    viewOnly: true,
+    fields: [
+      FieldDefinition(key: 'symbol', required: false, readOnly: true),
+      FieldDefinition(key: 'provision', required: false, readOnly: true, kind: FieldKind.reference, reference: 'provision'),
+      FieldDefinition(key: 'item', required: false, readOnly: true, kind: FieldKind.reference, reference: 'item'),
+      FieldDefinition(key: 'start_at', required: false, readOnly: true, kind: FieldKind.date),
+      FieldDefinition(key: 'stop_at', required: false, readOnly: true, kind: FieldKind.date),
+      FieldDefinition(key: 'remarks', required: false, readOnly: true, kind: FieldKind.multiline),
+    ],
+  ),
 ];

@@ -69,6 +69,7 @@ class _PlanChangeStrings$entity$en extends PlanChangeStrings$entity$ja {
 	@override late final _PlanChangeStrings$entity$actlotdeliver$en actlotdeliver = _PlanChangeStrings$entity$actlotdeliver$en._(_root);
 	@override late final _PlanChangeStrings$entity$actshipcancel$en actshipcancel = _PlanChangeStrings$entity$actshipcancel$en._(_root);
 	@override late final _PlanChangeStrings$entity$actpurcancel$en actpurcancel = _PlanChangeStrings$entity$actpurcancel$en._(_root);
+	@override late final _PlanChangeStrings$entity$changereason$en changereason = _PlanChangeStrings$entity$changereason$en._(_root);
 }
 
 // Path: entity.planchange
@@ -181,6 +182,17 @@ class _PlanChangeStrings$entity$actpurcancel$en extends PlanChangeStrings$entity
 	@override late final _PlanChangeStrings$entity$actpurcancel$fields$en fields = _PlanChangeStrings$entity$actpurcancel$fields$en._(_root);
 }
 
+// Path: entity.changereason
+class _PlanChangeStrings$entity$changereason$en extends PlanChangeStrings$entity$changereason$ja {
+	_PlanChangeStrings$entity$changereason$en._(PlanChangeStringsEn root) : this._root = root, super.internal(root);
+
+	final PlanChangeStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Reason for change';
+	@override late final _PlanChangeStrings$entity$changereason$fields$en fields = _PlanChangeStrings$entity$changereason$fields$en._(_root);
+}
+
 // Path: entity.planchange.fields
 class _PlanChangeStrings$entity$planchange$fields$en extends PlanChangeStrings$entity$planchange$fields$ja {
 	_PlanChangeStrings$entity$planchange$fields$en._(PlanChangeStringsEn root) : this._root = root, super.internal(root);
@@ -266,6 +278,7 @@ class _PlanChangeStrings$entity$actreqrelease$fields$en extends PlanChangeString
 
 	// Translations
 	@override String get f_target => 'Target';
+	@override String get f_change_reason => 'Reason for change';
 	@override String get f_reason => 'Reason';
 }
 
@@ -278,6 +291,7 @@ class _PlanChangeStrings$entity$actreqhold$fields$en extends PlanChangeStrings$e
 	// Translations
 	@override String get f_target => 'Target';
 	@override String get f_container => 'Container to hold in';
+	@override String get f_change_reason => 'Reason for change';
 	@override String get f_reason => 'Reason';
 }
 
@@ -289,6 +303,7 @@ class _PlanChangeStrings$entity$actlotrelease$fields$en extends PlanChangeString
 
 	// Translations
 	@override String get f_target => 'Target';
+	@override String get f_change_reason => 'Reason for change';
 	@override String get f_reason => 'Reason';
 }
 
@@ -302,6 +317,7 @@ class _PlanChangeStrings$entity$actlothold$fields$en extends PlanChangeStrings$e
 	@override String get f_target => 'Target';
 	@override String get f_container => 'Container to hold in';
 	@override String get f_quantity => 'Quantity';
+	@override String get f_change_reason => 'Reason for change';
 	@override String get f_reason => 'Reason';
 }
 
@@ -314,6 +330,7 @@ class _PlanChangeStrings$entity$actlotscrap$fields$en extends PlanChangeStrings$
 	// Translations
 	@override String get f_target => 'Target';
 	@override String get f_quantity => 'Quantity';
+	@override String get f_change_reason => 'Reason for change';
 	@override String get f_reason => 'Reason';
 }
 
@@ -326,6 +343,7 @@ class _PlanChangeStrings$entity$actlotdeliver$fields$en extends PlanChangeString
 	// Translations
 	@override String get f_target => 'Target';
 	@override String get f_quantity => 'Quantity';
+	@override String get f_change_reason => 'Reason for change';
 	@override String get f_reason => 'Reason';
 }
 
@@ -337,6 +355,7 @@ class _PlanChangeStrings$entity$actshipcancel$fields$en extends PlanChangeString
 
 	// Translations
 	@override String get f_target => 'Target';
+	@override String get f_change_reason => 'Reason for change';
 	@override String get f_reason => 'Reason';
 }
 
@@ -349,7 +368,22 @@ class _PlanChangeStrings$entity$actpurcancel$fields$en extends PlanChangeStrings
 	// Translations
 	@override String get f_target => 'Target';
 	@override String get f_quantity => 'Quantity';
+	@override String get f_change_reason => 'Reason for change';
 	@override String get f_reason => 'Reason';
+}
+
+// Path: entity.changereason.fields
+class _PlanChangeStrings$entity$changereason$fields$en extends PlanChangeStrings$entity$changereason$fields$ja {
+	_PlanChangeStrings$entity$changereason$fields$en._(PlanChangeStringsEn root) : this._root = root, super.internal(root);
+
+	final PlanChangeStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get f_code => 'Code';
+	@override String get f_name => 'Name';
+	@override String get f_customer_cause => 'Customer cause';
+	@override String get f_supplier_cause => 'Supplier cause';
+	@override String get f_quality_cause => 'Quality cause';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -424,34 +458,48 @@ extension on PlanChangeStringsEn {
 			'entity.cancelopen.fields.f_do_pur_cancel' => 'Cancel order',
 			'entity.actreqrelease.title' => 'Release allocation reservation',
 			'entity.actreqrelease.fields.f_target' => 'Target',
+			'entity.actreqrelease.fields.f_change_reason' => 'Reason for change',
 			'entity.actreqrelease.fields.f_reason' => 'Reason',
 			'entity.actreqhold.title' => 'Store allocation reservation',
 			'entity.actreqhold.fields.f_target' => 'Target',
 			'entity.actreqhold.fields.f_container' => 'Container to hold in',
+			'entity.actreqhold.fields.f_change_reason' => 'Reason for change',
 			'entity.actreqhold.fields.f_reason' => 'Reason',
 			'entity.actlotrelease.title' => 'Return to stock',
 			'entity.actlotrelease.fields.f_target' => 'Target',
+			'entity.actlotrelease.fields.f_change_reason' => 'Reason for change',
 			'entity.actlotrelease.fields.f_reason' => 'Reason',
 			'entity.actlothold.title' => 'Hold goods',
 			'entity.actlothold.fields.f_target' => 'Target',
 			'entity.actlothold.fields.f_container' => 'Container to hold in',
 			'entity.actlothold.fields.f_quantity' => 'Quantity',
+			'entity.actlothold.fields.f_change_reason' => 'Reason for change',
 			'entity.actlothold.fields.f_reason' => 'Reason',
 			'entity.actlotscrap.title' => 'Scrap goods',
 			'entity.actlotscrap.fields.f_target' => 'Target',
 			'entity.actlotscrap.fields.f_quantity' => 'Quantity',
+			'entity.actlotscrap.fields.f_change_reason' => 'Reason for change',
 			'entity.actlotscrap.fields.f_reason' => 'Reason',
 			'entity.actlotdeliver.title' => 'Hand over to customer',
 			'entity.actlotdeliver.fields.f_target' => 'Target',
 			'entity.actlotdeliver.fields.f_quantity' => 'Quantity',
+			'entity.actlotdeliver.fields.f_change_reason' => 'Reason for change',
 			'entity.actlotdeliver.fields.f_reason' => 'Reason',
 			'entity.actshipcancel.title' => 'Cancel shipping order',
 			'entity.actshipcancel.fields.f_target' => 'Target',
+			'entity.actshipcancel.fields.f_change_reason' => 'Reason for change',
 			'entity.actshipcancel.fields.f_reason' => 'Reason',
 			'entity.actpurcancel.title' => 'Cancel outsourcing order',
 			'entity.actpurcancel.fields.f_target' => 'Target',
 			'entity.actpurcancel.fields.f_quantity' => 'Quantity',
+			'entity.actpurcancel.fields.f_change_reason' => 'Reason for change',
 			'entity.actpurcancel.fields.f_reason' => 'Reason',
+			'entity.changereason.title' => 'Reason for change',
+			'entity.changereason.fields.f_code' => 'Code',
+			'entity.changereason.fields.f_name' => 'Name',
+			'entity.changereason.fields.f_customer_cause' => 'Customer cause',
+			'entity.changereason.fields.f_supplier_cause' => 'Supplier cause',
+			'entity.changereason.fields.f_quality_cause' => 'Quality cause',
 			_ => null,
 		};
 	}

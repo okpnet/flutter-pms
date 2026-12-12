@@ -35,6 +35,7 @@ usecase_path,name_ja,name_en,feature,public
 /e/item,品目,Item,item,false
 /e/itemsizekind,品目大きさ区分,Item size kind,item,false
 /e/itemonhand,品目の在庫,Item on hand,item,false
+/e/itemprovision,品目の提供項目,Item provisions,item,false
 /e/company,会社情報,Company,organization,false
 /e/site,事業所,Site,organization,false
 /e/deptkind,部署区分,Department kind,organization,false
@@ -94,11 +95,15 @@ usecase_path,name_ja,name_en,feature,public
 /e/inspectionitem,点検整備項目,Inspection item,resource,false
 /e/inspectionoperation,設備点検整備運用,Equipment inspection operation,resource,false
 /e/inspectionschedule,点検予定,Inspection schedule,resource,false
+/e/equipmentlent,設備の貸出,Equipment lending,resource,false
+/e/inspectionreport,点検レポート,Inspection reports,resource,false
+/e/equipmentprovision,設備の提供項目,Equipment provisions,resource,false
 /e/equiptag,設備タグ,Equipment tags,resource,false
 /e/workcalendar,稼働カレンダー,Work calendar,resource,false
 /e/order,受注,Sales order,sales,false
 /e/shipplan,出荷予定,Shipping plan,sales,false
 /e/stakeholder,利害関係者,Stakeholder,shared_master,false
+/e/stakeholderprovision,利害関係者の提供項目,Stakeholder provisions,shared_master,false
 /e/customercontact,顧客台帳の担当者,Customer contacts,shared_master,false
 /e/suppliercontact,外部供給者台帳の担当者,Supplier contacts,shared_master,false
 /e/unit,単位,Unit,system,false

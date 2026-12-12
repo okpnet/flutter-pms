@@ -117,3 +117,12 @@ entity:
       f_on_hand_quantity: "現在庫"
       f_unit: "単位"
       f_visiter_count: "ロット数"
+  itemprovision:
+    title: "品目の提供項目"
+    fields:
+      f_symbol: "提供番号"
+      f_provision: "提供項目"
+      f_item: "品目"
+      f_start_at: "開始日"
+      f_stop_at: "終了日"
+      f_remarks: "備考"

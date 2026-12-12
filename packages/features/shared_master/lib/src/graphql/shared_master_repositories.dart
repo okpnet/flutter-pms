@@ -36,6 +36,13 @@ List<IEntityRepository> sharedMasterRepositories(
 }) {
   final language = _LanguageCode(client);
   return [
+    _StakeholderProvisionRepository(
+      sharedMasterDefinitions.firstWhere(
+        (d) => d.key == 'stakeholderprovision',
+      ),
+      client,
+      language,
+    ),
     _StakeholderRepository(_stakeholderDefinition, client, language, auditUser),
     // 顧客台帳・外部供給者台帳の「表の中の表」の担当者(読み取り専用。同じ担当者を、役割ごとの実体として出す)
     for (final key in contactLedgerEntityKeys)
@@ -46,8 +53,6 @@ List<IEntityRepository> sharedMasterRepositories(
       ),
   ];
 }
-
-
 
 /// 生成された定義(DB に合わせた項目)を使う。配送区分は、読み取り専用にする(上の説明)。
 final EntityDefinition _stakeholderDefinition = () {
@@ -188,8 +193,7 @@ class _ContactRepository implements IEntityRepository {
       throw UnsupportedError('担当者は読み取り専用です');
 
   @override
-  Future<void> remove(String id) =>
-      throw UnsupportedError('担当者は読み取り専用です');
+  Future<void> remove(String id) => throw UnsupportedError('担当者は読み取り専用です');
 }
 
 class _StakeholderRepository implements IEntityRepository {
@@ -540,3 +544,79 @@ class _StakeholderRepository implements IEntityRepository {
   @override
   Future<List<EntityRecord>> findByParent(String? parentId) async => const [];
 }
+
+/// 利害関係者の提供項目(何を提供するか。`info_provision` の ID)。読み取り専用。
+class _StakeholderProvisionRepository implements IEntityRepository {
+  _StakeholderProvisionRepository(this.definition, this.client, this.language);
+
+  @override
+  final EntityDefinition definition;
+  final GraphQLClient client;
+  // ignore: unused_field
+  final _LanguageCode language;
+
+  @override
+  Future<EntityRecord> save(EntityRecord record) =>
+      throw UnsupportedError('${definition.key}: 読み取り専用です');
+
+  @override
+  Future<void> remove(String id) =>
+      throw UnsupportedError('${definition.key}: 読み取り専用です');
+
+  Future<List<EntityRecord>> _read(
+    int first,
+    int offset,
+    Map<String, dynamic> filter,
+  ) async {
+    final result = await client.query$StakeholderProvisionPageRead(
+      Options$Query$StakeholderProvisionPageRead(
+        variables: Variables$Query$StakeholderProvisionPageRead.fromJson({
+          'first': first,
+          'offset': offset,
+          if (filter.isNotEmpty) 'filter': filter,
+        }),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    return [
+      for (final n
+          in result.parsedData?.allMstrStakeholderProvisions?.nodes ??
+              const <
+                Query$StakeholderProvisionPageRead$allMstrStakeholderProvisions$nodes?
+              >[])
+        if (n != null)
+          EntityRecord(
+            id: n.mstrStakeholderProvisionId,
+            values: {
+              'symbol': _provText(n.symbol),
+              'provision': _provText(n.infoProvisionId),
+              'stakeholder': _provText(n.mstrStakeholderId),
+              'remarks': _provText(n.remarks),
+            },
+          ),
+    ];
+  }
+
+  @override
+  Future<List<EntityRecord>> find({
+    required int take,
+    int skip = 0,
+    Expression? predicate,
+    SortExpression? orders,
+  }) => _read(take, skip, const {});
+
+  @override
+  Future<EntityRecord?> findById(String id) async {
+    final rows = await _read(1, 0, {
+      'mstrStakeholderProvisionId': {'equalTo': id},
+    });
+    return rows.isEmpty ? null : rows.first;
+  }
+
+  @override
+  Future<List<EntityRecord>> findByParent(String? parentId) async => const [];
+}
+
+String _provText(Object? v) => v == null ? '' : '$v';

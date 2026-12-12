@@ -178,6 +178,18 @@ features:
         code: W
         page: RW
         label: 稼働カレンダー
+      - screen: equipmentlent
+        code: M
+        page: RM
+        label: 設備の貸出
+      - screen: inspectionreport
+        code: D
+        page: RD
+        label: 点検レポート
+      - screen: equipmentprovision
+        code: V
+        page: RV
+        label: 設備の提供項目
   - feature: system
     code: Y
     label: システム
@@ -250,6 +262,10 @@ features:
         code: N
         page: IN
         label: 品目の在庫
+      - screen: itemprovision
+        code: V
+        page: IV
+        label: 品目の提供項目
   - feature: production_process
     code: T
     label: 工程
@@ -330,6 +346,10 @@ features:
         code: U
         page: HU
         label: 外部供給者台帳の担当者
+      - screen: stakeholderprovision
+        code: V
+        page: HV
+        label: 利害関係者の提供項目
   - feature: purchasing
     code: P
     label: 購買

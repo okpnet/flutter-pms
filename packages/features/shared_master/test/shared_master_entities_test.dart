@@ -9,7 +9,7 @@ void main() {
   const module = SharedMasterEntityModule();
 
   test('台帳を持つ実体のルートがある(子の台帳は編集だけ)', () {
-    expect(module.entityKeys, ['shipkind', 'stakeholder']);
+    expect(module.entityKeys, ['shipkind', 'stakeholder', 'stakeholderprovision']);
     expect(module.routes, isNotEmpty);
   });
 

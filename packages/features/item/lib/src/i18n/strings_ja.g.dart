@@ -87,6 +87,7 @@ class ItemStrings$entity$ja {
 	late final ItemStrings$entity$itemsupplier$ja itemsupplier = ItemStrings$entity$itemsupplier$ja.internal(_root);
 	late final ItemStrings$entity$itemtaskcost$ja itemtaskcost = ItemStrings$entity$itemtaskcost$ja.internal(_root);
 	late final ItemStrings$entity$itemonhand$ja itemonhand = ItemStrings$entity$itemonhand$ja.internal(_root);
+	late final ItemStrings$entity$itemprovision$ja itemprovision = ItemStrings$entity$itemprovision$ja.internal(_root);
 }
 
 // Path: entity.itemkind
@@ -270,6 +271,20 @@ class ItemStrings$entity$itemonhand$ja {
 	String get title => '品目の在庫照会';
 
 	late final ItemStrings$entity$itemonhand$fields$ja fields = ItemStrings$entity$itemonhand$fields$ja.internal(_root);
+}
+
+// Path: entity.itemprovision
+class ItemStrings$entity$itemprovision$ja {
+	ItemStrings$entity$itemprovision$ja.internal(this._root);
+
+	final ItemStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '品目の提供項目'
+	String get title => '品目の提供項目';
+
+	late final ItemStrings$entity$itemprovision$fields$ja fields = ItemStrings$entity$itemprovision$fields$ja.internal(_root);
 }
 
 // Path: entity.itemkind.fields
@@ -605,6 +620,33 @@ class ItemStrings$entity$itemonhand$fields$ja {
 	String get f_visiter_count => 'ロット数';
 }
 
+// Path: entity.itemprovision.fields
+class ItemStrings$entity$itemprovision$fields$ja {
+	ItemStrings$entity$itemprovision$fields$ja.internal(this._root);
+
+	final ItemStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '提供番号'
+	String get f_symbol => '提供番号';
+
+	/// ja: '提供項目'
+	String get f_provision => '提供項目';
+
+	/// ja: '品目'
+	String get f_item => '品目';
+
+	/// ja: '開始日'
+	String get f_start_at => '開始日';
+
+	/// ja: '終了日'
+	String get f_stop_at => '終了日';
+
+	/// ja: '備考'
+	String get f_remarks => '備考';
+}
+
 /// The flat map containing all translations for locale <ja>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -698,6 +740,13 @@ extension on ItemStrings {
 			'entity.itemonhand.fields.f_on_hand_quantity' => '現在庫',
 			'entity.itemonhand.fields.f_unit' => '単位',
 			'entity.itemonhand.fields.f_visiter_count' => 'ロット数',
+			'entity.itemprovision.title' => '品目の提供項目',
+			'entity.itemprovision.fields.f_symbol' => '提供番号',
+			'entity.itemprovision.fields.f_provision' => '提供項目',
+			'entity.itemprovision.fields.f_item' => '品目',
+			'entity.itemprovision.fields.f_start_at' => '開始日',
+			'entity.itemprovision.fields.f_stop_at' => '終了日',
+			'entity.itemprovision.fields.f_remarks' => '備考',
 			_ => null,
 		};
 	}

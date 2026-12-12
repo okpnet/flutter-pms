@@ -71,17 +71,20 @@ entity:
     title: "Release allocation reservation"
     fields:
       f_target: "Target"
+      f_change_reason: "Reason for change"
       f_reason: "Reason"
   actreqhold:
     title: "Store allocation reservation"
     fields:
       f_target: "Target"
       f_container: "Container to hold in"
+      f_change_reason: "Reason for change"
       f_reason: "Reason"
   actlotrelease:
     title: "Return to stock"
     fields:
       f_target: "Target"
+      f_change_reason: "Reason for change"
       f_reason: "Reason"
   actlothold:
     title: "Hold goods"
@@ -89,27 +92,40 @@ entity:
       f_target: "Target"
       f_container: "Container to hold in"
       f_quantity: "Quantity"
+      f_change_reason: "Reason for change"
       f_reason: "Reason"
   actlotscrap:
     title: "Scrap goods"
     fields:
       f_target: "Target"
       f_quantity: "Quantity"
+      f_change_reason: "Reason for change"
       f_reason: "Reason"
   actlotdeliver:
     title: "Hand over to customer"
     fields:
       f_target: "Target"
       f_quantity: "Quantity"
+      f_change_reason: "Reason for change"
       f_reason: "Reason"
   actshipcancel:
     title: "Cancel shipping order"
     fields:
       f_target: "Target"
+      f_change_reason: "Reason for change"
       f_reason: "Reason"
   actpurcancel:
     title: "Cancel outsourcing order"
     fields:
       f_target: "Target"
       f_quantity: "Quantity"
+      f_change_reason: "Reason for change"
       f_reason: "Reason"
+  changereason:
+    title: "Reason for change"
+    fields:
+      f_code: "Code"
+      f_name: "Name"
+      f_customer_cause: "Customer cause"
+      f_supplier_cause: "Supplier cause"
+      f_quality_cause: "Quality cause"

@@ -90,4 +90,14 @@ const List<EntityDefinition> sharedMasterDefinitions = [
       FieldDefinition(key: 'mail', required: false),
     ],
   ),
+  EntityDefinition(
+    key: 'stakeholderprovision',
+    viewOnly: true,
+    fields: [
+      FieldDefinition(key: 'symbol', required: false, readOnly: true),
+      FieldDefinition(key: 'provision', required: false, readOnly: true, kind: FieldKind.reference, reference: 'provision'),
+      FieldDefinition(key: 'stakeholder', required: false, readOnly: true, kind: FieldKind.reference, reference: 'stakeholder'),
+      FieldDefinition(key: 'remarks', required: false, readOnly: true, kind: FieldKind.multiline),
+    ],
+  ),
 ];

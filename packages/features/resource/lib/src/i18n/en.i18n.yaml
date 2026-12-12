@@ -147,3 +147,30 @@ entity:
       f_work_interval: "Working time (HH:MM)"
       f_holiday: "Holiday"
       f_remarks: "Remarks"
+  equipmentlent:
+    title: "Equipment lending"
+    fields:
+      f_symbol: "Lending no."
+      f_equipment: "Equipment"
+      f_staff: "Lent by"
+      f_lent_at: "Lent at"
+      f_return_staff: "Returned by"
+      f_return_at: "Returned at"
+      f_remarks: "Remarks"
+  inspectionreport:
+    title: "Inspection reports"
+    fields:
+      f_symbol: "Report no."
+      f_inspect_record: "Inspection result"
+      f_schedule_detail: "Schedule line"
+      f_report_id: "Report (ID)"
+      f_remarks: "Remarks"
+  equipmentprovision:
+    title: "Equipment provisions"
+    fields:
+      f_symbol: "No."
+      f_provision: "Provision"
+      f_equipment: "Equipment"
+      f_start_at: "Start"
+      f_stop_at: "End"
+      f_remarks: "Remarks"

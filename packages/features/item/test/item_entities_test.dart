@@ -16,6 +16,7 @@ void main() {
       'itemsizekind',
       'itemsupplier',
       'itemonhand',
+      'itemprovision',
     ]);
     expect(module.routes, isNotEmpty);
   });

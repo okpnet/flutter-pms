@@ -141,6 +141,9 @@ class ResourceStrings$entity$ja {
 	late final ResourceStrings$entity$inspectionfile$ja inspectionfile = ResourceStrings$entity$inspectionfile$ja.internal(_root);
 	late final ResourceStrings$entity$equiptag$ja equiptag = ResourceStrings$entity$equiptag$ja.internal(_root);
 	late final ResourceStrings$entity$workcalendar$ja workcalendar = ResourceStrings$entity$workcalendar$ja.internal(_root);
+	late final ResourceStrings$entity$equipmentlent$ja equipmentlent = ResourceStrings$entity$equipmentlent$ja.internal(_root);
+	late final ResourceStrings$entity$inspectionreport$ja inspectionreport = ResourceStrings$entity$inspectionreport$ja.internal(_root);
+	late final ResourceStrings$entity$equipmentprovision$ja equipmentprovision = ResourceStrings$entity$equipmentprovision$ja.internal(_root);
 }
 
 // Path: entity.capability
@@ -369,6 +372,48 @@ class ResourceStrings$entity$workcalendar$ja {
 	String get title => '稼働カレンダー';
 
 	late final ResourceStrings$entity$workcalendar$fields$ja fields = ResourceStrings$entity$workcalendar$fields$ja.internal(_root);
+}
+
+// Path: entity.equipmentlent
+class ResourceStrings$entity$equipmentlent$ja {
+	ResourceStrings$entity$equipmentlent$ja.internal(this._root);
+
+	final ResourceStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '設備の貸出'
+	String get title => '設備の貸出';
+
+	late final ResourceStrings$entity$equipmentlent$fields$ja fields = ResourceStrings$entity$equipmentlent$fields$ja.internal(_root);
+}
+
+// Path: entity.inspectionreport
+class ResourceStrings$entity$inspectionreport$ja {
+	ResourceStrings$entity$inspectionreport$ja.internal(this._root);
+
+	final ResourceStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '点検レポート'
+	String get title => '点検レポート';
+
+	late final ResourceStrings$entity$inspectionreport$fields$ja fields = ResourceStrings$entity$inspectionreport$fields$ja.internal(_root);
+}
+
+// Path: entity.equipmentprovision
+class ResourceStrings$entity$equipmentprovision$ja {
+	ResourceStrings$entity$equipmentprovision$ja.internal(this._root);
+
+	final ResourceStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '設備の提供項目'
+	String get title => '設備の提供項目';
+
+	late final ResourceStrings$entity$equipmentprovision$fields$ja fields = ResourceStrings$entity$equipmentprovision$fields$ja.internal(_root);
 }
 
 // Path: entity.capability.fields
@@ -839,6 +884,87 @@ class ResourceStrings$entity$workcalendar$fields$ja {
 	String get f_remarks => '備考';
 }
 
+// Path: entity.equipmentlent.fields
+class ResourceStrings$entity$equipmentlent$fields$ja {
+	ResourceStrings$entity$equipmentlent$fields$ja.internal(this._root);
+
+	final ResourceStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '貸出番号'
+	String get f_symbol => '貸出番号';
+
+	/// ja: '設備'
+	String get f_equipment => '設備';
+
+	/// ja: '貸出者'
+	String get f_staff => '貸出者';
+
+	/// ja: '貸出日時'
+	String get f_lent_at => '貸出日時';
+
+	/// ja: '返却者'
+	String get f_return_staff => '返却者';
+
+	/// ja: '返却日時'
+	String get f_return_at => '返却日時';
+
+	/// ja: '備考'
+	String get f_remarks => '備考';
+}
+
+// Path: entity.inspectionreport.fields
+class ResourceStrings$entity$inspectionreport$fields$ja {
+	ResourceStrings$entity$inspectionreport$fields$ja.internal(this._root);
+
+	final ResourceStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: 'レポート番号'
+	String get f_symbol => 'レポート番号';
+
+	/// ja: '点検実施'
+	String get f_inspect_record => '点検実施';
+
+	/// ja: '予定明細'
+	String get f_schedule_detail => '予定明細';
+
+	/// ja: 'レポート(ID)'
+	String get f_report_id => 'レポート(ID)';
+
+	/// ja: '備考'
+	String get f_remarks => '備考';
+}
+
+// Path: entity.equipmentprovision.fields
+class ResourceStrings$entity$equipmentprovision$fields$ja {
+	ResourceStrings$entity$equipmentprovision$fields$ja.internal(this._root);
+
+	final ResourceStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '提供番号'
+	String get f_symbol => '提供番号';
+
+	/// ja: '提供項目'
+	String get f_provision => '提供項目';
+
+	/// ja: '設備'
+	String get f_equipment => '設備';
+
+	/// ja: '開始日'
+	String get f_start_at => '開始日';
+
+	/// ja: '終了日'
+	String get f_stop_at => '終了日';
+
+	/// ja: '備考'
+	String get f_remarks => '備考';
+}
+
 /// The flat map containing all translations for locale <ja>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -979,6 +1105,27 @@ extension on ResourceStrings {
 			'entity.workcalendar.fields.f_work_interval' => '稼働時間（HH:MM）',
 			'entity.workcalendar.fields.f_holiday' => '休業日',
 			'entity.workcalendar.fields.f_remarks' => '備考',
+			'entity.equipmentlent.title' => '設備の貸出',
+			'entity.equipmentlent.fields.f_symbol' => '貸出番号',
+			'entity.equipmentlent.fields.f_equipment' => '設備',
+			'entity.equipmentlent.fields.f_staff' => '貸出者',
+			'entity.equipmentlent.fields.f_lent_at' => '貸出日時',
+			'entity.equipmentlent.fields.f_return_staff' => '返却者',
+			'entity.equipmentlent.fields.f_return_at' => '返却日時',
+			'entity.equipmentlent.fields.f_remarks' => '備考',
+			'entity.inspectionreport.title' => '点検レポート',
+			'entity.inspectionreport.fields.f_symbol' => 'レポート番号',
+			'entity.inspectionreport.fields.f_inspect_record' => '点検実施',
+			'entity.inspectionreport.fields.f_schedule_detail' => '予定明細',
+			'entity.inspectionreport.fields.f_report_id' => 'レポート(ID)',
+			'entity.inspectionreport.fields.f_remarks' => '備考',
+			'entity.equipmentprovision.title' => '設備の提供項目',
+			'entity.equipmentprovision.fields.f_symbol' => '提供番号',
+			'entity.equipmentprovision.fields.f_provision' => '提供項目',
+			'entity.equipmentprovision.fields.f_equipment' => '設備',
+			'entity.equipmentprovision.fields.f_start_at' => '開始日',
+			'entity.equipmentprovision.fields.f_stop_at' => '終了日',
+			'entity.equipmentprovision.fields.f_remarks' => '備考',
 			_ => null,
 		};
 	}

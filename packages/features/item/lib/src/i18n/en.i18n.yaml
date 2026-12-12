@@ -115,3 +115,12 @@ entity:
       f_on_hand_quantity: "On hand"
       f_unit: "Unit"
       f_visiter_count: "Lot count"
+  itemprovision:
+    title: "Item provisions"
+    fields:
+      f_symbol: "No."
+      f_provision: "Provision"
+      f_item: "Item"
+      f_start_at: "Start"
+      f_stop_at: "End"
+      f_remarks: "Remarks"

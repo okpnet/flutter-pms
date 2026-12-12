@@ -21,6 +21,9 @@ void main() {
       'inspectionschedule',
       'equiptag',
       'workcalendar',
+      'equipmentlent',
+      'inspectionreport',
+      'equipmentprovision',
     ]);
     expect(module.routes, isNotEmpty);
   });

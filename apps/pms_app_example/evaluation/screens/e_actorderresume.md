@@ -5,8 +5,8 @@
 - 対応するクラス: plan_change: actorderresume(実体の定義。モデル(GraphQL の読み込み)は無い。packages/features/plan_change/lib/src/entities/plan_change_definitions.dart)
 
 ## 画面の項目
-- 表示: item, reason, update_at, update_user_name, update_user_pronunciation
-- モデルに無い(モレ): item, reason, update_at, update_user_name, update_user_pronunciation
+- 表示: change_reason, item, reason, update_at, update_user_name, update_user_pronunciation
+- モデルに無い(モレ): change_reason, item, reason, update_at, update_user_name, update_user_pronunciation
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)

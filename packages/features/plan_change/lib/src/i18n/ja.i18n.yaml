@@ -81,6 +81,7 @@ entity:
     fields:
       f_target: "対象"
       f_item: "品目"
+      f_change_reason: "変更理由"
       f_reason: "理由"
   actreqhold:
     title: "引当予約の保管"
@@ -89,12 +90,14 @@ entity:
       f_item: "品目"
       f_container: "押さえる先のコンテナ"
       f_location: "場所(棚に場所が無いとき)"
+      f_change_reason: "変更理由"
       f_reason: "理由"
   actlotrelease:
     title: "在庫にする"
     fields:
       f_target: "対象"
       f_item: "品目"
+      f_change_reason: "変更理由"
       f_reason: "理由"
   actlothold:
     title: "品物を押さえる"
@@ -104,6 +107,7 @@ entity:
       f_container: "押さえる先のコンテナ"
       f_quantity: "数量"
       f_location: "場所(棚に場所が無いとき)"
+      f_change_reason: "変更理由"
       f_reason: "理由"
   actlotscrap:
     title: "品物の廃棄"
@@ -112,6 +116,7 @@ entity:
       f_item: "品目"
       f_quantity: "数量"
       f_location: "場所(棚に場所が無いとき)"
+      f_change_reason: "変更理由"
       f_reason: "理由"
   actlotdeliver:
     title: "顧客への引き渡し"
@@ -123,12 +128,14 @@ entity:
       f_settlement_kind: "精算区分"
       f_settlement_amount: "精算の金額"
       f_order_detail: "受注明細"
+      f_change_reason: "変更理由"
       f_reason: "理由"
   actshipcancel:
     title: "出荷オーダーの取り消し"
     fields:
       f_target: "対象"
       f_item: "品目"
+      f_change_reason: "変更理由"
       f_reason: "理由"
   actpurcancel:
     title: "外注発注のキャンセル"
@@ -136,6 +143,7 @@ entity:
       f_target: "対象"
       f_item: "品目"
       f_quantity: "数量"
+      f_change_reason: "変更理由"
       f_reason: "理由"
   actordercancel:
     title: "受注明細のキャンセル"
@@ -143,16 +151,27 @@ entity:
       f_target: "対象"
       f_item: "品目"
       f_quantity: "数量"
+      f_change_reason: "変更理由"
       f_reason: "理由"
   actorderstop:
     title: "受注明細の停止"
     fields:
       f_target: "対象"
       f_item: "品目"
+      f_change_reason: "変更理由"
       f_reason: "理由"
   actorderresume:
     title: "受注明細の再開"
     fields:
       f_target: "対象"
       f_item: "品目"
+      f_change_reason: "変更理由"
       f_reason: "理由"
+  changereason:
+    title: "変更理由"
+    fields:
+      f_code: "コード"
+      f_name: "名称"
+      f_customer_cause: "顧客の起因"
+      f_supplier_cause: "仕入先の起因"
+      f_quality_cause: "品質の起因"

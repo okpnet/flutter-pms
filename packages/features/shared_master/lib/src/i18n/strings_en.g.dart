@@ -86,6 +86,7 @@ class _SharedMasterStrings$stakeholder$en extends SharedMasterStrings$stakeholde
 	// Translations
 	@override String get customerLedger => 'Customers';
 	@override String get supplierLedger => 'Suppliers';
+	@override String get provisionLedger => 'Provisions';
 	@override String get customerPick => 'Select a customer';
 	@override String get supplierPick => 'Select a supplier';
 	@override String get carrierPick => 'Select a carrier';
@@ -107,6 +108,7 @@ extension on SharedMasterStringsEn {
 			'menu.purchasing' => 'Purchasing',
 			'stakeholder.customerLedger' => 'Customers',
 			'stakeholder.supplierLedger' => 'Suppliers',
+			'stakeholder.provisionLedger' => 'Provisions',
 			'stakeholder.customerPick' => 'Select a customer',
 			'stakeholder.supplierPick' => 'Select a supplier',
 			'stakeholder.carrierPick' => 'Select a carrier',

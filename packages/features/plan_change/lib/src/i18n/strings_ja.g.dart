@@ -72,6 +72,7 @@ class PlanChangeStrings$entity$ja {
 	late final PlanChangeStrings$entity$actordercancel$ja actordercancel = PlanChangeStrings$entity$actordercancel$ja.internal(_root);
 	late final PlanChangeStrings$entity$actorderstop$ja actorderstop = PlanChangeStrings$entity$actorderstop$ja.internal(_root);
 	late final PlanChangeStrings$entity$actorderresume$ja actorderresume = PlanChangeStrings$entity$actorderresume$ja.internal(_root);
+	late final PlanChangeStrings$entity$changereason$ja changereason = PlanChangeStrings$entity$changereason$ja.internal(_root);
 }
 
 // Path: entity.planchange
@@ -268,6 +269,20 @@ class PlanChangeStrings$entity$actorderresume$ja {
 	String get title => '受注明細の再開';
 
 	late final PlanChangeStrings$entity$actorderresume$fields$ja fields = PlanChangeStrings$entity$actorderresume$fields$ja.internal(_root);
+}
+
+// Path: entity.changereason
+class PlanChangeStrings$entity$changereason$ja {
+	PlanChangeStrings$entity$changereason$ja.internal(this._root);
+
+	final PlanChangeStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '変更理由'
+	String get title => '変更理由';
+
+	late final PlanChangeStrings$entity$changereason$fields$ja fields = PlanChangeStrings$entity$changereason$fields$ja.internal(_root);
 }
 
 // Path: entity.planchange.fields
@@ -500,6 +515,9 @@ class PlanChangeStrings$entity$actreqrelease$fields$ja {
 	/// ja: '品目'
 	String get f_item => '品目';
 
+	/// ja: '変更理由'
+	String get f_change_reason => '変更理由';
+
 	/// ja: '理由'
 	String get f_reason => '理由';
 }
@@ -524,6 +542,9 @@ class PlanChangeStrings$entity$actreqhold$fields$ja {
 	/// ja: '場所(棚に場所が無いとき)'
 	String get f_location => '場所(棚に場所が無いとき)';
 
+	/// ja: '変更理由'
+	String get f_change_reason => '変更理由';
+
 	/// ja: '理由'
 	String get f_reason => '理由';
 }
@@ -541,6 +562,9 @@ class PlanChangeStrings$entity$actlotrelease$fields$ja {
 
 	/// ja: '品目'
 	String get f_item => '品目';
+
+	/// ja: '変更理由'
+	String get f_change_reason => '変更理由';
 
 	/// ja: '理由'
 	String get f_reason => '理由';
@@ -569,6 +593,9 @@ class PlanChangeStrings$entity$actlothold$fields$ja {
 	/// ja: '場所(棚に場所が無いとき)'
 	String get f_location => '場所(棚に場所が無いとき)';
 
+	/// ja: '変更理由'
+	String get f_change_reason => '変更理由';
+
 	/// ja: '理由'
 	String get f_reason => '理由';
 }
@@ -592,6 +619,9 @@ class PlanChangeStrings$entity$actlotscrap$fields$ja {
 
 	/// ja: '場所(棚に場所が無いとき)'
 	String get f_location => '場所(棚に場所が無いとき)';
+
+	/// ja: '変更理由'
+	String get f_change_reason => '変更理由';
 
 	/// ja: '理由'
 	String get f_reason => '理由';
@@ -626,6 +656,9 @@ class PlanChangeStrings$entity$actlotdeliver$fields$ja {
 	/// ja: '受注明細'
 	String get f_order_detail => '受注明細';
 
+	/// ja: '変更理由'
+	String get f_change_reason => '変更理由';
+
 	/// ja: '理由'
 	String get f_reason => '理由';
 }
@@ -643,6 +676,9 @@ class PlanChangeStrings$entity$actshipcancel$fields$ja {
 
 	/// ja: '品目'
 	String get f_item => '品目';
+
+	/// ja: '変更理由'
+	String get f_change_reason => '変更理由';
 
 	/// ja: '理由'
 	String get f_reason => '理由';
@@ -665,6 +701,9 @@ class PlanChangeStrings$entity$actpurcancel$fields$ja {
 	/// ja: '数量'
 	String get f_quantity => '数量';
 
+	/// ja: '変更理由'
+	String get f_change_reason => '変更理由';
+
 	/// ja: '理由'
 	String get f_reason => '理由';
 }
@@ -686,6 +725,9 @@ class PlanChangeStrings$entity$actordercancel$fields$ja {
 	/// ja: '数量'
 	String get f_quantity => '数量';
 
+	/// ja: '変更理由'
+	String get f_change_reason => '変更理由';
+
 	/// ja: '理由'
 	String get f_reason => '理由';
 }
@@ -703,6 +745,9 @@ class PlanChangeStrings$entity$actorderstop$fields$ja {
 
 	/// ja: '品目'
 	String get f_item => '品目';
+
+	/// ja: '変更理由'
+	String get f_change_reason => '変更理由';
 
 	/// ja: '理由'
 	String get f_reason => '理由';
@@ -722,8 +767,35 @@ class PlanChangeStrings$entity$actorderresume$fields$ja {
 	/// ja: '品目'
 	String get f_item => '品目';
 
+	/// ja: '変更理由'
+	String get f_change_reason => '変更理由';
+
 	/// ja: '理由'
 	String get f_reason => '理由';
+}
+
+// Path: entity.changereason.fields
+class PlanChangeStrings$entity$changereason$fields$ja {
+	PlanChangeStrings$entity$changereason$fields$ja.internal(this._root);
+
+	final PlanChangeStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: 'コード'
+	String get f_code => 'コード';
+
+	/// ja: '名称'
+	String get f_name => '名称';
+
+	/// ja: '顧客の起因'
+	String get f_customer_cause => '顧客の起因';
+
+	/// ja: '仕入先の起因'
+	String get f_supplier_cause => '仕入先の起因';
+
+	/// ja: '品質の起因'
+	String get f_quality_cause => '品質の起因';
 }
 
 /// The flat map containing all translations for locale <ja>.
@@ -804,16 +876,19 @@ extension on PlanChangeStrings {
 			'entity.actreqrelease.title' => '引当予約の解除',
 			'entity.actreqrelease.fields.f_target' => '対象',
 			'entity.actreqrelease.fields.f_item' => '品目',
+			'entity.actreqrelease.fields.f_change_reason' => '変更理由',
 			'entity.actreqrelease.fields.f_reason' => '理由',
 			'entity.actreqhold.title' => '引当予約の保管',
 			'entity.actreqhold.fields.f_target' => '対象',
 			'entity.actreqhold.fields.f_item' => '品目',
 			'entity.actreqhold.fields.f_container' => '押さえる先のコンテナ',
 			'entity.actreqhold.fields.f_location' => '場所(棚に場所が無いとき)',
+			'entity.actreqhold.fields.f_change_reason' => '変更理由',
 			'entity.actreqhold.fields.f_reason' => '理由',
 			'entity.actlotrelease.title' => '在庫にする',
 			'entity.actlotrelease.fields.f_target' => '対象',
 			'entity.actlotrelease.fields.f_item' => '品目',
+			'entity.actlotrelease.fields.f_change_reason' => '変更理由',
 			'entity.actlotrelease.fields.f_reason' => '理由',
 			'entity.actlothold.title' => '品物を押さえる',
 			'entity.actlothold.fields.f_target' => '対象',
@@ -821,12 +896,14 @@ extension on PlanChangeStrings {
 			'entity.actlothold.fields.f_container' => '押さえる先のコンテナ',
 			'entity.actlothold.fields.f_quantity' => '数量',
 			'entity.actlothold.fields.f_location' => '場所(棚に場所が無いとき)',
+			'entity.actlothold.fields.f_change_reason' => '変更理由',
 			'entity.actlothold.fields.f_reason' => '理由',
 			'entity.actlotscrap.title' => '品物の廃棄',
 			'entity.actlotscrap.fields.f_target' => '対象',
 			'entity.actlotscrap.fields.f_item' => '品目',
 			'entity.actlotscrap.fields.f_quantity' => '数量',
 			'entity.actlotscrap.fields.f_location' => '場所(棚に場所が無いとき)',
+			'entity.actlotscrap.fields.f_change_reason' => '変更理由',
 			'entity.actlotscrap.fields.f_reason' => '理由',
 			'entity.actlotdeliver.title' => '顧客への引き渡し',
 			'entity.actlotdeliver.fields.f_target' => '対象',
@@ -836,29 +913,41 @@ extension on PlanChangeStrings {
 			'entity.actlotdeliver.fields.f_settlement_kind' => '精算区分',
 			'entity.actlotdeliver.fields.f_settlement_amount' => '精算の金額',
 			'entity.actlotdeliver.fields.f_order_detail' => '受注明細',
+			'entity.actlotdeliver.fields.f_change_reason' => '変更理由',
 			'entity.actlotdeliver.fields.f_reason' => '理由',
 			'entity.actshipcancel.title' => '出荷オーダーの取り消し',
 			'entity.actshipcancel.fields.f_target' => '対象',
 			'entity.actshipcancel.fields.f_item' => '品目',
+			'entity.actshipcancel.fields.f_change_reason' => '変更理由',
 			'entity.actshipcancel.fields.f_reason' => '理由',
 			'entity.actpurcancel.title' => '外注発注のキャンセル',
 			'entity.actpurcancel.fields.f_target' => '対象',
 			'entity.actpurcancel.fields.f_item' => '品目',
 			'entity.actpurcancel.fields.f_quantity' => '数量',
+			'entity.actpurcancel.fields.f_change_reason' => '変更理由',
 			'entity.actpurcancel.fields.f_reason' => '理由',
 			'entity.actordercancel.title' => '受注明細のキャンセル',
 			'entity.actordercancel.fields.f_target' => '対象',
 			'entity.actordercancel.fields.f_item' => '品目',
 			'entity.actordercancel.fields.f_quantity' => '数量',
+			'entity.actordercancel.fields.f_change_reason' => '変更理由',
 			'entity.actordercancel.fields.f_reason' => '理由',
 			'entity.actorderstop.title' => '受注明細の停止',
 			'entity.actorderstop.fields.f_target' => '対象',
 			'entity.actorderstop.fields.f_item' => '品目',
+			'entity.actorderstop.fields.f_change_reason' => '変更理由',
 			'entity.actorderstop.fields.f_reason' => '理由',
 			'entity.actorderresume.title' => '受注明細の再開',
 			'entity.actorderresume.fields.f_target' => '対象',
 			'entity.actorderresume.fields.f_item' => '品目',
+			'entity.actorderresume.fields.f_change_reason' => '変更理由',
 			'entity.actorderresume.fields.f_reason' => '理由',
+			'entity.changereason.title' => '変更理由',
+			'entity.changereason.fields.f_code' => 'コード',
+			'entity.changereason.fields.f_name' => '名称',
+			'entity.changereason.fields.f_customer_cause' => '顧客の起因',
+			'entity.changereason.fields.f_supplier_cause' => '仕入先の起因',
+			'entity.changereason.fields.f_quality_cause' => '品質の起因',
 			_ => null,
 		};
 	}

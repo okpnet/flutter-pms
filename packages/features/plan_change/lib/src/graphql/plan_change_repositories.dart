@@ -22,6 +22,8 @@ List<IEntityRepository> planChangeRepositories(GraphQLClient client) {
     _CancelOpenRepository(_definition('cancelopen'), client, language),
     // 引き渡しの精算の選択肢(精算区分。読み取りのみ)
     _SettlementKindRepository(_definition('settlementkind'), client, language),
+    // 変更理由(キャンセル・停止などの理由の選択肢。起因は boolean の列)
+    _ChangeReasonRepository(_definition('changereason'), client, language),
     // 未処置一覧の行の操作(保存すると DB の関数を呼ぶ。追記のみ)
     ...operationRepositories(client),
   ];
@@ -315,6 +317,74 @@ class _SettlementKindRepository extends _ReadOnlyRepository {
                 Query$PlanChangeSettlementKindPageRead$allMstrSettlementKinds$nodes?
               >[])
         ?n == null ? null : _record(n),
+    ];
+  }
+
+  @override
+  Future<List<EntityRecord>> find({
+    required int take,
+    int skip = 0,
+    Expression? predicate,
+    SortExpression? orders,
+  }) => _read(take, skip);
+
+  @override
+  Future<EntityRecord?> findById(String id) async {
+    final rows = await _read(200, 0);
+    for (final r in rows) {
+      if (r.id == id) return r;
+    }
+    return null;
+  }
+}
+
+/// 変更理由(`mstr_change_reason`)。操作の入力の選択肢。名称は呼称(辞書)の言語コード `ja` の値。起因は boolean の列。
+class _ChangeReasonRepository extends _ReadOnlyRepository {
+  _ChangeReasonRepository(super.definition, super.client, super.language);
+
+  EntityRecord _record(
+    Query$ChangeReasonPageRead$allMstrChangeReasons$nodes n,
+  ) {
+    final labels = n.toJson()['labels'];
+    final nodes =
+        (((labels as Map?)?['sharedDictionaryBySharedDictionaryNameId']
+                    as Map?)?['value']
+                as Map?)?['nodes']
+            as List?;
+    final name = nodes != null && nodes.isNotEmpty
+        ? _ReadOnlyRepository.text((nodes.first as Map)['dictionaryValue'])
+        : '';
+    return EntityRecord(
+      id: n.mstrChangeReasonId,
+      values: {
+        ...entityUpdaterValue(n),
+        'code': _ReadOnlyRepository.text(n.code),
+        'name': name,
+        'customer_cause': _ReadOnlyRepository.flag(n.customerCause),
+        'supplier_cause': _ReadOnlyRepository.flag(n.supplierCause),
+        'quality_cause': _ReadOnlyRepository.flag(n.qualityCause),
+      },
+    );
+  }
+
+  Future<List<EntityRecord>> _read(int first, int offset) async {
+    final result = await client.query$ChangeReasonPageRead(
+      Options$Query$ChangeReasonPageRead(
+        variables: Variables$Query$ChangeReasonPageRead.fromJson({
+          'first': first,
+          'offset': offset,
+          'languageCodeId': await language.id,
+        }),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    return [
+      for (final n
+          in result.parsedData?.allMstrChangeReasons?.nodes ??
+              const <Query$ChangeReasonPageRead$allMstrChangeReasons$nodes?>[])
+        if (n != null) _record(n),
     ];
   }
 

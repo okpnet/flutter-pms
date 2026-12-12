@@ -11,6 +11,7 @@
   ],
   "screenFields": {
     "displayed": [
+      "change_reason",
       "item",
       "reason",
       "update_at",
@@ -18,6 +19,7 @@
       "update_user_pronunciation"
     ],
     "unbound": [
+      "change_reason",
       "item",
       "reason",
       "update_at",

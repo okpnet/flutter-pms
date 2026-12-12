@@ -103,6 +103,9 @@ class _ResourceStrings$entity$en extends ResourceStrings$entity$ja {
 	@override late final _ResourceStrings$entity$inspectionresult$en inspectionresult = _ResourceStrings$entity$inspectionresult$en._(_root);
 	@override late final _ResourceStrings$entity$inspectionfile$en inspectionfile = _ResourceStrings$entity$inspectionfile$en._(_root);
 	@override late final _ResourceStrings$entity$workcalendar$en workcalendar = _ResourceStrings$entity$workcalendar$en._(_root);
+	@override late final _ResourceStrings$entity$equipmentlent$en equipmentlent = _ResourceStrings$entity$equipmentlent$en._(_root);
+	@override late final _ResourceStrings$entity$inspectionreport$en inspectionreport = _ResourceStrings$entity$inspectionreport$en._(_root);
+	@override late final _ResourceStrings$entity$equipmentprovision$en equipmentprovision = _ResourceStrings$entity$equipmentprovision$en._(_root);
 }
 
 // Path: entity.capability
@@ -272,6 +275,39 @@ class _ResourceStrings$entity$workcalendar$en extends ResourceStrings$entity$wor
 	// Translations
 	@override String get title => 'Work calendar';
 	@override late final _ResourceStrings$entity$workcalendar$fields$en fields = _ResourceStrings$entity$workcalendar$fields$en._(_root);
+}
+
+// Path: entity.equipmentlent
+class _ResourceStrings$entity$equipmentlent$en extends ResourceStrings$entity$equipmentlent$ja {
+	_ResourceStrings$entity$equipmentlent$en._(ResourceStringsEn root) : this._root = root, super.internal(root);
+
+	final ResourceStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Equipment lending';
+	@override late final _ResourceStrings$entity$equipmentlent$fields$en fields = _ResourceStrings$entity$equipmentlent$fields$en._(_root);
+}
+
+// Path: entity.inspectionreport
+class _ResourceStrings$entity$inspectionreport$en extends ResourceStrings$entity$inspectionreport$ja {
+	_ResourceStrings$entity$inspectionreport$en._(ResourceStringsEn root) : this._root = root, super.internal(root);
+
+	final ResourceStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Inspection reports';
+	@override late final _ResourceStrings$entity$inspectionreport$fields$en fields = _ResourceStrings$entity$inspectionreport$fields$en._(_root);
+}
+
+// Path: entity.equipmentprovision
+class _ResourceStrings$entity$equipmentprovision$en extends ResourceStrings$entity$equipmentprovision$ja {
+	_ResourceStrings$entity$equipmentprovision$en._(ResourceStringsEn root) : this._root = root, super.internal(root);
+
+	final ResourceStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Equipment provisions';
+	@override late final _ResourceStrings$entity$equipmentprovision$fields$en fields = _ResourceStrings$entity$equipmentprovision$fields$en._(_root);
 }
 
 // Path: entity.capability.fields
@@ -521,6 +557,51 @@ class _ResourceStrings$entity$workcalendar$fields$en extends ResourceStrings$ent
 	@override String get f_remarks => 'Remarks';
 }
 
+// Path: entity.equipmentlent.fields
+class _ResourceStrings$entity$equipmentlent$fields$en extends ResourceStrings$entity$equipmentlent$fields$ja {
+	_ResourceStrings$entity$equipmentlent$fields$en._(ResourceStringsEn root) : this._root = root, super.internal(root);
+
+	final ResourceStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get f_symbol => 'Lending no.';
+	@override String get f_equipment => 'Equipment';
+	@override String get f_staff => 'Lent by';
+	@override String get f_lent_at => 'Lent at';
+	@override String get f_return_staff => 'Returned by';
+	@override String get f_return_at => 'Returned at';
+	@override String get f_remarks => 'Remarks';
+}
+
+// Path: entity.inspectionreport.fields
+class _ResourceStrings$entity$inspectionreport$fields$en extends ResourceStrings$entity$inspectionreport$fields$ja {
+	_ResourceStrings$entity$inspectionreport$fields$en._(ResourceStringsEn root) : this._root = root, super.internal(root);
+
+	final ResourceStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get f_symbol => 'Report no.';
+	@override String get f_inspect_record => 'Inspection result';
+	@override String get f_schedule_detail => 'Schedule line';
+	@override String get f_report_id => 'Report (ID)';
+	@override String get f_remarks => 'Remarks';
+}
+
+// Path: entity.equipmentprovision.fields
+class _ResourceStrings$entity$equipmentprovision$fields$en extends ResourceStrings$entity$equipmentprovision$fields$ja {
+	_ResourceStrings$entity$equipmentprovision$fields$en._(ResourceStringsEn root) : this._root = root, super.internal(root);
+
+	final ResourceStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get f_symbol => 'No.';
+	@override String get f_provision => 'Provision';
+	@override String get f_equipment => 'Equipment';
+	@override String get f_start_at => 'Start';
+	@override String get f_stop_at => 'End';
+	@override String get f_remarks => 'Remarks';
+}
+
 /// The flat map containing all translations for locale <en>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -640,6 +721,27 @@ extension on ResourceStringsEn {
 			'entity.workcalendar.fields.f_work_interval' => 'Working time (HH:MM)',
 			'entity.workcalendar.fields.f_holiday' => 'Holiday',
 			'entity.workcalendar.fields.f_remarks' => 'Remarks',
+			'entity.equipmentlent.title' => 'Equipment lending',
+			'entity.equipmentlent.fields.f_symbol' => 'Lending no.',
+			'entity.equipmentlent.fields.f_equipment' => 'Equipment',
+			'entity.equipmentlent.fields.f_staff' => 'Lent by',
+			'entity.equipmentlent.fields.f_lent_at' => 'Lent at',
+			'entity.equipmentlent.fields.f_return_staff' => 'Returned by',
+			'entity.equipmentlent.fields.f_return_at' => 'Returned at',
+			'entity.equipmentlent.fields.f_remarks' => 'Remarks',
+			'entity.inspectionreport.title' => 'Inspection reports',
+			'entity.inspectionreport.fields.f_symbol' => 'Report no.',
+			'entity.inspectionreport.fields.f_inspect_record' => 'Inspection result',
+			'entity.inspectionreport.fields.f_schedule_detail' => 'Schedule line',
+			'entity.inspectionreport.fields.f_report_id' => 'Report (ID)',
+			'entity.inspectionreport.fields.f_remarks' => 'Remarks',
+			'entity.equipmentprovision.title' => 'Equipment provisions',
+			'entity.equipmentprovision.fields.f_symbol' => 'No.',
+			'entity.equipmentprovision.fields.f_provision' => 'Provision',
+			'entity.equipmentprovision.fields.f_equipment' => 'Equipment',
+			'entity.equipmentprovision.fields.f_start_at' => 'Start',
+			'entity.equipmentprovision.fields.f_stop_at' => 'End',
+			'entity.equipmentprovision.fields.f_remarks' => 'Remarks',
 			_ => null,
 		};
 	}

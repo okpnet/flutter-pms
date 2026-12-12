@@ -36,6 +36,7 @@ class _Input {
     this.container,
     this.location,
     this.reason, {
+    this.changeReason,
     this.settlementKind,
     this.settlementAmount,
     this.orderDetail,
@@ -49,30 +50,38 @@ class _Input {
   final String? settlementAmount;
   final String? orderDetail;
   final String? reason;
+  final String? changeReason;
 }
 
 /// 実体のキー → 呼び出し。
 final Map<String, _Operation> _operations = {
-  'actreqrelease': (a, i) =>
-      a.releaseInventoryRequest(i.target, reason: i.reason),
+  'actreqrelease': (a, i) => a.releaseInventoryRequest(
+    i.target,
+    changeReasonId: i.changeReason,
+    reason: i.reason,
+  ),
   'actreqhold': (a, i) => a.holdInventoryRequest(
     i.target,
     containerId: i.container!,
     locationId: i.location,
+    changeReasonId: i.changeReason,
     reason: i.reason,
   ),
-  'actlotrelease': (a, i) => a.releaseLot(i.target, reason: i.reason),
+  'actlotrelease': (a, i) =>
+      a.releaseLot(i.target, changeReasonId: i.changeReason, reason: i.reason),
   'actlothold': (a, i) => a.holdLot(
     i.target,
     containerId: i.container!,
     locationId: i.location,
     quantity: i.quantity.isEmpty ? null : i.quantity,
+    changeReasonId: i.changeReason,
     reason: i.reason,
   ),
   'actlotscrap': (a, i) => a.scrapLot(
     i.target,
     quantity: i.quantity,
     locationId: i.location,
+    changeReasonId: i.changeReason,
     reason: i.reason,
   ),
   'actlotdeliver': (a, i) => a.deliverLot(
@@ -82,18 +91,38 @@ final Map<String, _Operation> _operations = {
     settlementKindId: i.settlementKind,
     settlementAmount: i.settlementAmount,
     orderDetailId: i.orderDetail,
+    changeReasonId: i.changeReason,
     reason: i.reason,
   ),
-  'actshipcancel': (a, i) =>
-      a.cancelShippingOrderDetail(i.target, reason: i.reason),
-  'actpurcancel': (a, i) =>
-      a.cancelPurchaseDetail(i.target, quantity: i.quantity, reason: i.reason),
-  'actordercancel': (a, i) =>
-      a.cancelOrderDetail(i.target, quantity: i.quantity, reason: i.reason),
-  'actorderstop': (a, i) =>
-      a.setOrderDetailStop(i.target, stop: true, reason: i.reason),
-  'actorderresume': (a, i) =>
-      a.setOrderDetailStop(i.target, stop: false, reason: i.reason),
+  'actshipcancel': (a, i) => a.cancelShippingOrderDetail(
+    i.target,
+    changeReasonId: i.changeReason,
+    reason: i.reason,
+  ),
+  'actpurcancel': (a, i) => a.cancelPurchaseDetail(
+    i.target,
+    quantity: i.quantity,
+    changeReasonId: i.changeReason,
+    reason: i.reason,
+  ),
+  'actordercancel': (a, i) => a.cancelOrderDetail(
+    i.target,
+    quantity: i.quantity,
+    changeReasonId: i.changeReason,
+    reason: i.reason,
+  ),
+  'actorderstop': (a, i) => a.setOrderDetailStop(
+    i.target,
+    stop: true,
+    changeReasonId: i.changeReason,
+    reason: i.reason,
+  ),
+  'actorderresume': (a, i) => a.setOrderDetailStop(
+    i.target,
+    stop: false,
+    changeReasonId: i.changeReason,
+    reason: i.reason,
+  ),
 };
 
 class _OperationRepository implements IEntityRepository {
@@ -153,6 +182,9 @@ class _OperationRepository implements IEntityRepository {
           container.isEmpty ? null : container,
           location.isEmpty ? null : location,
           reason.isEmpty ? null : reason,
+          changeReason: record.valueOf('change_reason').isEmpty
+              ? null
+              : record.valueOf('change_reason'),
           settlementKind: kind.isEmpty ? null : kind,
           settlementAmount: amount.isEmpty ? null : amount,
           orderDetail: record.valueOf('order_detail').isEmpty

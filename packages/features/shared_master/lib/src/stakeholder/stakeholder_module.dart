@@ -124,6 +124,13 @@ class StakeholderModule extends SharedMasterEntityModule {
         label: t.stakeholder.supplierLedger,
         destination: supplierLedgerDestination,
       ),
+      // 顧客へ何を提供するか(ISO 9001 の提供項目)。営業のメニューから開く
+      MenuEntry(
+        groupId: 'sales',
+        groupLabel: t.menu.sales,
+        label: t.stakeholder.provisionLedger,
+        destination: const EntityListDestination('stakeholderprovision'),
+      ),
     ];
   }
 

@@ -34,6 +34,7 @@ List<IEntityRepository> itemRepositories(
       () => language.id,
       auditUser,
     ),
+    _ItemProvisionRepository(_readOnly('itemprovision'), client, language),
     _ItemRepository(_readOnly('item'), client, language),
     // 品目仕入先(書き込める。単価の換算額は DB のビューの列)
     ItemSupplierRepository(
@@ -215,4 +216,66 @@ class _ItemRepository extends _ReadOnlyRepository {
         if (r.parentId == parentId) r,
     ];
   }
+}
+
+/// 品目の提供項目(何を提供するか。`info_provision` の ID)。読み取り専用。
+class _ItemProvisionRepository extends _ReadOnlyRepository {
+  _ItemProvisionRepository(super.definition, super.client, super.language);
+
+  Future<List<EntityRecord>> _read(
+    int first,
+    int offset,
+    Map<String, dynamic> filter,
+  ) async {
+    final result = await client.query$ItemProvisionPageRead(
+      Options$Query$ItemProvisionPageRead(
+        variables: Variables$Query$ItemProvisionPageRead.fromJson({
+          'first': first,
+          'offset': offset,
+          if (filter.isNotEmpty) 'filter': filter,
+        }),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    return [
+      for (final n
+          in result.parsedData?.allMstrItemProvisions?.nodes ??
+              const <
+                Query$ItemProvisionPageRead$allMstrItemProvisions$nodes?
+              >[])
+        if (n != null)
+          EntityRecord(
+            id: n.mstrItemProvisionId,
+            values: {
+              'symbol': _ReadOnlyRepository.text(n.symbol),
+              'provision': _ReadOnlyRepository.text(n.infoProvisionId),
+              'item': _ReadOnlyRepository.text(n.mstrItemId),
+              'start_at': _ReadOnlyRepository.text(n.startAt).split('T').first,
+              'stop_at': _ReadOnlyRepository.text(n.stopAt).split('T').first,
+              'remarks': _ReadOnlyRepository.text(n.remarks),
+            },
+          ),
+    ];
+  }
+
+  @override
+  Future<List<EntityRecord>> find({
+    required int take,
+    int skip = 0,
+    Expression? predicate,
+    SortExpression? orders,
+  }) => _read(take, skip, const {});
+
+  @override
+  Future<EntityRecord?> findById(String id) async {
+    final rows = await _read(1, 0, {
+      'mstrItemProvisionId': {'equalTo': id},
+    });
+    return rows.isEmpty ? null : rows.first;
+  }
+
+  @override
+  Future<List<EntityRecord>> findByParent(String? parentId) async => const [];
 }

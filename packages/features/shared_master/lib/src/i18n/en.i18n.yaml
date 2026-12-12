@@ -11,6 +11,7 @@ menu:
 stakeholder:
   customerLedger: Customers
   supplierLedger: Suppliers
+  provisionLedger: Provisions
   customerPick: Select a customer
   supplierPick: Select a supplier
   carrierPick: Select a carrier

@@ -84,6 +84,7 @@ class _ItemStrings$entity$en extends ItemStrings$entity$ja {
 	@override late final _ItemStrings$entity$itemsupplier$en itemsupplier = _ItemStrings$entity$itemsupplier$en._(_root);
 	@override late final _ItemStrings$entity$itemtaskcost$en itemtaskcost = _ItemStrings$entity$itemtaskcost$en._(_root);
 	@override late final _ItemStrings$entity$itemonhand$en itemonhand = _ItemStrings$entity$itemonhand$en._(_root);
+	@override late final _ItemStrings$entity$itemprovision$en itemprovision = _ItemStrings$entity$itemprovision$en._(_root);
 }
 
 // Path: entity.itemkind
@@ -228,6 +229,17 @@ class _ItemStrings$entity$itemonhand$en extends ItemStrings$entity$itemonhand$ja
 	// Translations
 	@override String get title => 'Item stock';
 	@override late final _ItemStrings$entity$itemonhand$fields$en fields = _ItemStrings$entity$itemonhand$fields$en._(_root);
+}
+
+// Path: entity.itemprovision
+class _ItemStrings$entity$itemprovision$en extends ItemStrings$entity$itemprovision$ja {
+	_ItemStrings$entity$itemprovision$en._(ItemStringsEn root) : this._root = root, super.internal(root);
+
+	final ItemStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Item provisions';
+	@override late final _ItemStrings$entity$itemprovision$fields$en fields = _ItemStrings$entity$itemprovision$fields$en._(_root);
 }
 
 // Path: entity.itemkind.fields
@@ -425,6 +437,21 @@ class _ItemStrings$entity$itemonhand$fields$en extends ItemStrings$entity$itemon
 	@override String get f_visiter_count => 'Lot count';
 }
 
+// Path: entity.itemprovision.fields
+class _ItemStrings$entity$itemprovision$fields$en extends ItemStrings$entity$itemprovision$fields$ja {
+	_ItemStrings$entity$itemprovision$fields$en._(ItemStringsEn root) : this._root = root, super.internal(root);
+
+	final ItemStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get f_symbol => 'No.';
+	@override String get f_provision => 'Provision';
+	@override String get f_item => 'Item';
+	@override String get f_start_at => 'Start';
+	@override String get f_stop_at => 'End';
+	@override String get f_remarks => 'Remarks';
+}
+
 /// The flat map containing all translations for locale <en>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -518,6 +545,13 @@ extension on ItemStringsEn {
 			'entity.itemonhand.fields.f_on_hand_quantity' => 'On hand',
 			'entity.itemonhand.fields.f_unit' => 'Unit',
 			'entity.itemonhand.fields.f_visiter_count' => 'Lot count',
+			'entity.itemprovision.title' => 'Item provisions',
+			'entity.itemprovision.fields.f_symbol' => 'No.',
+			'entity.itemprovision.fields.f_provision' => 'Provision',
+			'entity.itemprovision.fields.f_item' => 'Item',
+			'entity.itemprovision.fields.f_start_at' => 'Start',
+			'entity.itemprovision.fields.f_stop_at' => 'End',
+			'entity.itemprovision.fields.f_remarks' => 'Remarks',
 			_ => null,
 		};
 	}

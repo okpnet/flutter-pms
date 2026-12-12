@@ -11,6 +11,7 @@
   ],
   "screenFields": {
     "displayed": [
+      "change_reason",
       "container",
       "item",
       "location",
@@ -20,6 +21,7 @@
       "update_user_pronunciation"
     ],
     "unbound": [
+      "change_reason",
       "container",
       "item",
       "location",

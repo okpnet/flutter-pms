@@ -101,6 +101,9 @@ class SharedMasterStrings$stakeholder$ja {
 	/// ja: '外部供給者台帳'
 	String get supplierLedger => '外部供給者台帳';
 
+	/// ja: '提供項目'
+	String get provisionLedger => '提供項目';
+
 	/// ja: '顧客の選択'
 	String get customerPick => '顧客の選択';
 
@@ -121,6 +124,7 @@ class SharedMasterStrings$entity$ja {
 	late final SharedMasterStrings$entity$shipkind$ja shipkind = SharedMasterStrings$entity$shipkind$ja.internal(_root);
 	late final SharedMasterStrings$entity$stakeholder$ja stakeholder = SharedMasterStrings$entity$stakeholder$ja.internal(_root);
 	late final SharedMasterStrings$entity$contact$ja contact = SharedMasterStrings$entity$contact$ja.internal(_root);
+	late final SharedMasterStrings$entity$stakeholderprovision$ja stakeholderprovision = SharedMasterStrings$entity$stakeholderprovision$ja.internal(_root);
 }
 
 // Path: entity.shipkind
@@ -164,6 +168,20 @@ class SharedMasterStrings$entity$contact$ja {
 	String get title => '担当者';
 
 	late final SharedMasterStrings$entity$contact$fields$ja fields = SharedMasterStrings$entity$contact$fields$ja.internal(_root);
+}
+
+// Path: entity.stakeholderprovision
+class SharedMasterStrings$entity$stakeholderprovision$ja {
+	SharedMasterStrings$entity$stakeholderprovision$ja.internal(this._root);
+
+	final SharedMasterStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '利害関係者の提供項目'
+	String get title => '利害関係者の提供項目';
+
+	late final SharedMasterStrings$entity$stakeholderprovision$fields$ja fields = SharedMasterStrings$entity$stakeholderprovision$fields$ja.internal(_root);
 }
 
 // Path: entity.shipkind.fields
@@ -283,6 +301,27 @@ class SharedMasterStrings$entity$contact$fields$ja {
 	String get f_mail => 'メール';
 }
 
+// Path: entity.stakeholderprovision.fields
+class SharedMasterStrings$entity$stakeholderprovision$fields$ja {
+	SharedMasterStrings$entity$stakeholderprovision$fields$ja.internal(this._root);
+
+	final SharedMasterStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '提供番号'
+	String get f_symbol => '提供番号';
+
+	/// ja: '提供項目'
+	String get f_provision => '提供項目';
+
+	/// ja: '利害関係者'
+	String get f_stakeholder => '利害関係者';
+
+	/// ja: '備考'
+	String get f_remarks => '備考';
+}
+
 /// The flat map containing all translations for locale <ja>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -299,6 +338,7 @@ extension on SharedMasterStrings {
 			'menu.purchasing' => '購買',
 			'stakeholder.customerLedger' => '顧客台帳',
 			'stakeholder.supplierLedger' => '外部供給者台帳',
+			'stakeholder.provisionLedger' => '提供項目',
 			'stakeholder.customerPick' => '顧客の選択',
 			'stakeholder.supplierPick' => 'サプライヤーの選択',
 			'stakeholder.carrierPick' => '運送業者の選択',
@@ -332,6 +372,11 @@ extension on SharedMasterStrings {
 			'entity.contact.fields.f_dept' => '部署',
 			'entity.contact.fields.f_tel' => '電話番号',
 			'entity.contact.fields.f_mail' => 'メール',
+			'entity.stakeholderprovision.title' => '利害関係者の提供項目',
+			'entity.stakeholderprovision.fields.f_symbol' => '提供番号',
+			'entity.stakeholderprovision.fields.f_provision' => '提供項目',
+			'entity.stakeholderprovision.fields.f_stakeholder' => '利害関係者',
+			'entity.stakeholderprovision.fields.f_remarks' => '備考',
 			_ => null,
 		};
 	}

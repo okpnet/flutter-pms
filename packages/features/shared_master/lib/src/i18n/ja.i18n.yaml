@@ -13,6 +13,7 @@ menu:
 stakeholder:
   customerLedger: 顧客台帳
   supplierLedger: 外部供給者台帳
+  provisionLedger: 提供項目
   customerPick: 顧客の選択
   supplierPick: サプライヤーの選択
   carrierPick: 運送業者の選択
@@ -57,3 +58,10 @@ entity:
       f_dept: "部署"
       f_tel: "電話番号"
       f_mail: "メール"
+  stakeholderprovision:
+    title: "利害関係者の提供項目"
+    fields:
+      f_symbol: "提供番号"
+      f_provision: "提供項目"
+      f_stakeholder: "利害関係者"
+      f_remarks: "備考"
