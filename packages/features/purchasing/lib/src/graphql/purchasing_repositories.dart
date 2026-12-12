@@ -63,12 +63,13 @@ EntityDefinition _writableDefinition(
 
 /// 発注: 取得元が値を返す項目。発注先は `stakeholder_id`(利害関係者の ID)。発注の金額は別のビュー(v_purchase_amount)の集計で、この読み込みには無い。
 final EntityDefinition _purchaseDefinition = _writableDefinition('purchase', {
+  'symbol',
   'stakeholder_id',
   'register_at',
   'purchase_order_date',
   'deadline',
   'remarks',
-}, const {});
+}, const {'symbol'});
 
 /// 発注明細: キャンセル数量・停止・受入済み・残は、DB のビューの列・操作の DB 関数で決まる(読み取り専用)。
 final EntityDefinition _purchaseDetailDefinition = _writableDefinition(
@@ -277,6 +278,7 @@ class _PurchaseRepository extends _ReadOnlyRepository {
         id: n.transPurchaseId,
         values: {
           ...entityUpdaterValue(n),
+          'symbol': _ReadOnlyRepository.text(n.symbol),
           'stakeholder_id': _ReadOnlyRepository.text(n.stakeholderId),
           'register_at': _ReadOnlyRepository.date(n.registerAt),
           'purchase_order_date': _ReadOnlyRepository.date(n.purchaseOrderDate),

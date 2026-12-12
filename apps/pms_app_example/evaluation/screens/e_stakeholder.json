@@ -2377,6 +2377,16 @@
           ],
           "comment": "顧客台帳なので、顧客のTrue/Flase表示は不要",
           "location": "/e/stakeholder?f.is_customer=%E3%81%AF%E3%81%84"
+        },
+        {
+          "at": "2026-12-12T11:28:56.922081",
+          "grade": "NC",
+          "nc": [
+            "相違",
+            "不足"
+          ],
+          "comment": "外部供給者が運送なのかわからないので、運送かどうかのTrue/Falseは追加する",
+          "location": "/e/stakeholder?f.is_supplier=%E3%81%AF%E3%81%84"
         }
       ]
     },

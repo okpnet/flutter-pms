@@ -265,6 +265,7 @@ class NestedList {
     required this.parent,
     this.where = const {},
     this.menuGroup,
+    this.replacesParent = false,
   });
 
   /// トップメニューのグループの識別子(例: 購買)。省略すると、機能のグループ。
@@ -276,10 +277,15 @@ class NestedList {
   /// 親の行の絞り込み(項目のキー → 値)。
   final Map<String, String> where;
 
+  /// 親の台帳(`/e/<親>`)を、この「表の中の表」にする(親の表の各行に子の表を入れる)。子の台帳はメニューに出さない。
+  /// 親の新規登録・編集は、この画面から親の編集画面へ進む。
+  final bool replacesParent;
+
   Map<String, Object?> toJson() => {
     'parent': parent,
     'where': where,
     'menuGroup': menuGroup,
+    if (replacesParent) 'replacesParent': true,
   };
 }
 

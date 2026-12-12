@@ -95,9 +95,14 @@ class StakeholderModule extends SharedMasterEntityModule {
     WidgetRef ref,
     String entityKey,
     Map<String, String> filter,
-  ) => _aliases.values.any(filter.containsKey)
-      ? _aliases.values.toSet()
-      : const {};
+  ) {
+    if (!_aliases.values.any(filter.containsKey)) return const {};
+    // 外部供給者の台帳は、運送かどうか(is_logistics)を出す。顧客・運送の台帳は役割の列を出さない。
+    if (filter.containsKey('is_supplier')) {
+      return {'is_customer', 'is_supplier'};
+    }
+    return _aliases.values.toSet();
+  }
 
   @override
   List<MenuEntry> menuEntries(WidgetRef ref) {

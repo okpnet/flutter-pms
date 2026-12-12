@@ -423,6 +423,7 @@
   "classes": [],
   "screenFields": {
     "displayed": [
+      "purchase_symbol",
       "quantity",
       "receive_at",
       "remarks",
@@ -431,7 +432,9 @@
       "update_user_name",
       "update_user_pronunciation"
     ],
-    "unbound": [],
+    "unbound": [
+      "purchase_symbol"
+    ],
     "boundTwice": []
   },
   "tests": [
@@ -481,7 +484,18 @@
     },
     {
       "name": "機能/テーブル・行・セル",
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-12T11:27:24.534014",
+          "grade": "NC",
+          "nc": [
+            "不足",
+            "改善"
+          ],
+          "comment": "不足:どの注文を受入したかわからない\n改善:発注とおなじ構造にする",
+          "location": "/e/purchaserec"
+        }
+      ]
     },
     {
       "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",

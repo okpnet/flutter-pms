@@ -444,11 +444,14 @@
       "expected_completion_date",
       "planned_shipping_date",
       "remarks",
+      "symbol",
       "update_at",
       "update_user_name",
       "update_user_pronunciation"
     ],
-    "unbound": [],
+    "unbound": [
+      "symbol"
+    ],
     "boundTwice": []
   },
   "tests": [
@@ -522,6 +525,16 @@
             "不足"
           ],
           "comment": "品目がない",
+          "location": "/e/unrec"
+        },
+        {
+          "at": "2026-12-12T11:25:22.372595",
+          "grade": "NC",
+          "nc": [
+            "不足",
+            "改善"
+          ],
+          "comment": "不足:注文、注文番号など基本情報がない。明細もわからない。\n改善:テーブルで発注をテーブルinテーブルで明細を表示。これは営業の注文も同じく展開する。",
           "location": "/e/unrec"
         }
       ]

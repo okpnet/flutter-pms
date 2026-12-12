@@ -67,7 +67,15 @@
     },
     {
       "name": "その他",
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-12T11:27:43.104040",
+          "grade": "C",
+          "nc": [],
+          "comment": "",
+          "location": "/e/shipkind"
+        }
+      ]
     }
   ]
 }

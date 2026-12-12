@@ -473,13 +473,15 @@
       "register_at",
       "remarks",
       "stakeholder_id",
+      "symbol",
       "update_at",
       "update_user_name",
       "update_user_pronunciation"
     ],
     "unbound": [
       "purchase_amount",
-      "received_amount"
+      "received_amount",
+      "symbol"
     ],
     "boundTwice": []
   },
@@ -534,7 +536,18 @@
     },
     {
       "name": "機能/テーブル・行・セル",
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-12T11:26:33.676659",
+          "grade": "NC",
+          "nc": [
+            "不足",
+            "改善"
+          ],
+          "comment": "不足:発注番号、発注明細がわからない\n改善:発注をテーブル、明細をテーブルinテーブルで表示",
+          "location": "/e/purchase"
+        }
+      ]
     },
     {
       "name": "機能/インプット(テキスト・チェックボックス・セレクトなど)",

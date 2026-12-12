@@ -6,6 +6,7 @@ const List<EntityDefinition> purchasingDefinitions = [
   EntityDefinition(
     key: 'unrec',
     fields: [
+      FieldDefinition(key: 'symbol', required: false, readOnly: true),
       FieldDefinition(
         key: 'decision_date',
         kind: FieldKind.date,
@@ -32,6 +33,12 @@ const List<EntityDefinition> purchasingDefinitions = [
   EntityDefinition(
     key: 'unrecdetail',
     owner: 'unrec',
+    nest: NestedList(
+      parent: "unrec",
+      where: {},
+      menuGroup: "purchasing",
+      replacesParent: true,
+    ),
     fields: [
       FieldDefinition(key: 'quantity', kind: FieldKind.number, required: false),
       FieldDefinition(key: 'unit_price', kind: FieldKind.number, money: true),
@@ -75,6 +82,7 @@ const List<EntityDefinition> purchasingDefinitions = [
   EntityDefinition(
     key: 'purchase',
     fields: [
+      FieldDefinition(key: 'symbol', required: false, readOnly: true),
       FieldDefinition(
         key: 'stakeholder_id',
         kind: FieldKind.reference,
@@ -115,6 +123,12 @@ const List<EntityDefinition> purchasingDefinitions = [
   EntityDefinition(
     key: 'purdetail',
     owner: 'purchase',
+    nest: NestedList(
+      parent: "purchase",
+      where: {},
+      menuGroup: "purchasing",
+      replacesParent: true,
+    ),
     rowActions: [
       RowAction(
         key: 'reserve',
@@ -136,7 +150,12 @@ const List<EntityDefinition> purchasingDefinitions = [
         options: ['はい', 'いいえ'],
       ),
       FieldDefinition(key: 'quantity', kind: FieldKind.number, required: false),
-      FieldDefinition(key: 'unit_price', kind: FieldKind.number, money: true, currencyKey: 'currency_symbol'),
+      FieldDefinition(
+        key: 'unit_price',
+        kind: FieldKind.number,
+        money: true,
+        currencyKey: 'currency_symbol',
+      ),
       FieldDefinition(
         key: 'price_adjustment',
         kind: FieldKind.number,
@@ -236,6 +255,7 @@ const List<EntityDefinition> purchasingDefinitions = [
   EntityDefinition(
     key: 'purchaserec',
     fields: [
+      FieldDefinition(key: 'purchase_symbol', required: false, readOnly: true),
       FieldDefinition(
         key: 'trans_purchase_detail_id',
         kind: FieldKind.reference,

@@ -51,8 +51,8 @@
 - ダブリ: 
 
 ## 画面の項目
-- 表示: quantity, receive_at, remarks, trans_purchase_detail_id, update_at, update_user_name, update_user_pronunciation
-- モデルに無い(モレ): 
+- 表示: purchase_symbol, quantity, receive_at, remarks, trans_purchase_detail_id, update_at, update_user_name, update_user_pronunciation
+- モデルに無い(モレ): purchase_symbol
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)
@@ -67,7 +67,8 @@
 - プロパティ/update_user.symbol: 未実施
 - モデル/共通列(モレ・ダブリ): 未実施
 - モデル/画面の項目との一致(モレ・ダブリ): 未実施
-- 機能/テーブル・行・セル: 未実施
+- 機能/テーブル・行・セル: NC
+	- 2026-12-12T11:27:24.534014 NC [不足・改善] 不足:どの注文を受入したかわからない 改善:発注とおなじ構造にする
 - 機能/インプット(テキスト・チェックボックス・セレクトなど): 未実施
 - 機能/ダイアログ: 未実施
 - 機能/ローディング: 未実施

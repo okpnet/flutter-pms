@@ -186,6 +186,9 @@ class PurchasingStrings$entity$unrec$fields$ja {
 
 	// Translations
 
+	/// ja: '非計上番号'
+	String get f_symbol => '非計上番号';
+
 	/// ja: '決定日'
 	String get f_decision_date => '決定日';
 
@@ -245,6 +248,9 @@ class PurchasingStrings$entity$purchase$fields$ja {
 	final PurchasingStrings _root; // ignore: unused_field
 
 	// Translations
+
+	/// ja: '発注番号'
+	String get f_symbol => '発注番号';
 
 	/// ja: '発注先'
 	String get f_stakeholder_id => '発注先';
@@ -348,6 +354,9 @@ class PurchasingStrings$entity$purchaserec$fields$ja {
 
 	// Translations
 
+	/// ja: '発注番号'
+	String get f_purchase_symbol => '発注番号';
+
 	/// ja: '発注明細'
 	String get f_trans_purchase_detail_id => '発注明細';
 
@@ -405,6 +414,7 @@ extension on PurchasingStrings {
 			'complaintAction.purchaseRec' => '異常を登録',
 			'menu.group' => '購買',
 			'entity.unrec.title' => '非計上',
+			'entity.unrec.fields.f_symbol' => '非計上番号',
 			'entity.unrec.fields.f_decision_date' => '決定日',
 			'entity.unrec.fields.f_deadline' => '納期',
 			'entity.unrec.fields.f_expected_completion_date' => '完了予定日',
@@ -421,6 +431,7 @@ extension on PurchasingStrings {
 			'entity.unrecdetail.fields.f_item_id' => '品目',
 			'entity.unrecdetail.fields.f_remarks' => '備考',
 			'entity.purchase.title' => '発注',
+			'entity.purchase.fields.f_symbol' => '発注番号',
 			'entity.purchase.fields.f_stakeholder_id' => '発注先',
 			'entity.purchase.fields.f_register_at' => '登録日',
 			'entity.purchase.fields.f_purchase_order_date' => '発注日',
@@ -451,6 +462,7 @@ extension on PurchasingStrings {
 			'entity.purdetail.fields.f_rate_provisional' => 'レートが仮',
 			'entity.purdetail.fields.f_reserve' => '引当予約',
 			'entity.purchaserec.title' => '受入実績',
+			'entity.purchaserec.fields.f_purchase_symbol' => '発注番号',
 			'entity.purchaserec.fields.f_trans_purchase_detail_id' => '発注明細',
 			'entity.purchaserec.fields.f_receive_at' => '受入日時',
 			'entity.purchaserec.fields.f_quantity' => '数量',

@@ -56,8 +56,8 @@
 - ダブリ: 
 
 ## 画面の項目
-- 表示: deadline, purchase_amount, purchase_order_date, received_amount, register_at, remarks, stakeholder_id, update_at, update_user_name, update_user_pronunciation
-- モデルに無い(モレ): purchase_amount, received_amount
+- 表示: deadline, purchase_amount, purchase_order_date, received_amount, register_at, remarks, stakeholder_id, symbol, update_at, update_user_name, update_user_pronunciation
+- モデルに無い(モレ): purchase_amount, received_amount, symbol
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)
@@ -73,7 +73,8 @@
 - プロパティ/update_user.symbol: 未実施
 - モデル/共通列(モレ・ダブリ): 未実施
 - モデル/画面の項目との一致(モレ・ダブリ): 未実施
-- 機能/テーブル・行・セル: 未実施
+- 機能/テーブル・行・セル: NC
+	- 2026-12-12T11:26:33.676659 NC [不足・改善] 不足:発注番号、発注明細がわからない 改善:発注をテーブル、明細をテーブルinテーブルで表示
 - 機能/インプット(テキスト・チェックボックス・セレクトなど): 未実施
 - 機能/ダイアログ: 未実施
 - 機能/ローディング: 未実施

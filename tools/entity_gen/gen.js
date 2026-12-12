@@ -335,8 +335,8 @@ for (const g of DOM.groups) {
       const child = htmlEntities.find((x) => x.key === opts.nest);
       if (!child) continue;
       const renames = FIELD_RENAMES[rootKey] ?? {};
-      const where = Object.fromEntries(Object.entries(opts.where ?? {}).map(([k, v]) => [renames[k] ?? k, v]));
-      child.nest = { parent: rootKey, where, menuGroup: GROUP_PROJECT[g.id] };
+      const where = Object.fromEntries(Object.entries(opts.where ?? {}).map(([k, v]) => [renames[k] ?? k, v === '1' ? 'はい' : v])); // 真偽の項目は「はい」「いいえ」の選択(isYesNoChoice)
+      child.nest = { parent: rootKey, where, menuGroup: GROUP_PROJECT[g.id], replacesParent: !!opts.replacesParent };
     }
   }
 }
@@ -562,7 +562,7 @@ function defsDart(pkg, list) {
       const uniq = UNIQUE[e.key] ?? (e.fields.some((x) => x.uniq) ? e.fields.filter((x) => x.uniq).map((x) => [x.key]) : null);
       if (e.nest) {
         const where = Object.entries(e.nest.where).map(([k, v]) => `${dq(k)}: ${dq(v)}`).join(', ');
-        a.push(`nest: NestedList(parent: ${dq(e.nest.parent)}, where: {${where}}${e.nest.menuGroup ? `, menuGroup: ${dq(e.nest.menuGroup)}` : ''})`);
+        a.push(`nest: NestedList(parent: ${dq(e.nest.parent)}, where: {${where}}${e.nest.menuGroup ? `, menuGroup: ${dq(e.nest.menuGroup)}` : ''}${e.nest.replacesParent ? ', replacesParent: true' : ''})`);
       }
       if (e.viewOnly) a.push('viewOnly: true');
       if (e.noMenu) a.push('inMenu: false');

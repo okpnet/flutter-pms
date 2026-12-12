@@ -230,7 +230,10 @@ abstract class EntityFeatureModule
   /// 台帳から開ける実体のキー(子の台帳を除く。表の中の表で出す子の台帳は含む)。
   List<String> get entityKeys => [
     for (final d in definitions)
-      if (d.inMenu && (!d.isChild || d.nest != null)) d.key,
+      if (d.inMenu &&
+          (!d.isChild || d.nest != null) &&
+          !(d.nest?.replacesParent ?? false))
+        d.key,
   ];
 
   /// 取得元。既定はサンプルのメモリ実装。
@@ -295,8 +298,12 @@ abstract class EntityFeatureModule
       if (!d.isChild || !d.inlineInOwner)
         GoRoute(
           path: listPath(d.key),
-          builder: (context, state) =>
-              _list(d.key, _withPrefix(state.uri, _filterPrefix)),
+          builder: (context, state) {
+            final nested = _nestedReplacing(d.key);
+            return nested != null
+                ? _nested(nested, parentKey: d.key)
+                : _list(d.key, _withPrefix(state.uri, _filterPrefix));
+          },
           routes: [
             // ':id' より先に置く('new'・'pick' が id として解釈されないように)
             GoRoute(
@@ -482,13 +489,32 @@ abstract class EntityFeatureModule
     EntityRecord record,
   ) async => false;
 
-  /// 表の中の表の画面(親の表の各行に、子の表を入れる)。
-  Widget _nested(String key) => Consumer(
+  /// 親 [parentKey] の台帳を「表の中の表」にする子の実体のキー(無ければ null)。
+  String? _nestedReplacing(String parentKey) => definitions
+      .where(
+        (d) =>
+            d.nest != null &&
+            d.nest!.replacesParent &&
+            d.nest!.parent == parentKey,
+      )
+      .firstOrNull
+      ?.key;
+
+  /// 表の中の表の画面(親の表の各行に、子の表を入れる)。[parentKey] を渡すと、親の台帳として開く。
+  Widget _nested(String key, {String? parentKey}) => Consumer(
     builder: (context, ref, _) {
       final bus = ref.read(commandBusProvider);
+      final scope = _scope(ref);
       return EntityNestedPage(
         entityKey: key,
-        scope: _scope(ref),
+        scope: scope,
+        title: parentKey == null ? null : scope.labels.entity(parentKey),
+        onNewParent: parentKey == null
+            ? null
+            : () => bus.execute(EntityEditDestination(parentKey)),
+        onEditParent: parentKey == null
+            ? null
+            : (p) => bus.execute(EntityEditDestination(parentKey, id: p.id)),
         onAdd: (parentId) =>
             bus.execute(EntityEditDestination(key, parentId: parentId)),
         onEdit: (child) => bus.execute(

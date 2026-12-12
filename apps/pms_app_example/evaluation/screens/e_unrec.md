@@ -53,8 +53,8 @@
 - ダブリ: 
 
 ## 画面の項目
-- 表示: deadline, decision_date, expected_completion_date, planned_shipping_date, remarks, update_at, update_user_name, update_user_pronunciation
-- モデルに無い(モレ): 
+- 表示: deadline, decision_date, expected_completion_date, planned_shipping_date, remarks, symbol, update_at, update_user_name, update_user_pronunciation
+- モデルに無い(モレ): symbol
 - 重複して結び付く(ダブリ): 
 
 ## テストの実行(履歴)
@@ -75,6 +75,7 @@
 - モデル/画面の項目との一致(モレ・ダブリ): 未実施
 - 機能/テーブル・行・セル: NC
 	- 2026-12-11T22:35:53.813226 NC [不足] 品目がない
+	- 2026-12-12T11:25:22.372595 NC [不足・改善] 不足:注文、注文番号など基本情報がない。明細もわからない。 改善:テーブルで発注をテーブルinテーブルで明細を表示。これは営業の注文も同じく展開する。
 - 機能/インプット(テキスト・チェックボックス・セレクトなど): 未実施
 - 機能/ダイアログ: 未実施
 - 機能/ローディング: 未実施

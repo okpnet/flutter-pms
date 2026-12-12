@@ -209,7 +209,7 @@ const List<EntityDefinition> itemDefinitions = [
     owner: 'item',
     nest: NestedList(
       parent: 'item',
-      where: {'catalog_item': '1'},
+      where: {'catalog_item': 'はい'},
       menuGroup: 'purchasing',
     ),
     uniqueKeys: [

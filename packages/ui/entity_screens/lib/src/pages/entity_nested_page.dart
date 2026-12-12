@@ -20,6 +20,9 @@ class EntityNestedPage extends StatefulWidget {
     required this.scope,
     required this.onAdd,
     required this.onEdit,
+    this.title,
+    this.onNewParent,
+    this.onEditParent,
   });
 
   /// 子の実体のキー。
@@ -31,6 +34,13 @@ class EntityNestedPage extends StatefulWidget {
 
   /// 子 [child] を編集する。
   final Future<void> Function(EntityRecord child) onEdit;
+
+  /// 見出し。null のときは子の実体の名称。親の台帳として開くときは、親の名称を渡す。
+  final String? title;
+
+  /// 親を新規登録する・親 [parent] を編集する(編集モードのとき。親の台帳として開くときだけ渡す)。
+  final Future<void> Function()? onNewParent;
+  final Future<void> Function(EntityRecord parent)? onEditParent;
 
   @override
   State<EntityNestedPage> createState() => _EntityNestedPageState();
@@ -104,12 +114,22 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
     if (mounted) _reload();
   }
 
+  Future<void> _newParent() async {
+    await widget.onNewParent!();
+    if (mounted) _reload();
+  }
+
+  Future<void> _editParent(EntityRecord parent) async {
+    await widget.onEditParent!(parent);
+    if (mounted) _reload();
+  }
+
   Future<void> _edit(EntityRecord child) async {
     await widget.onEdit(child);
     if (mounted) _reload();
   }
 
-  /// 親の表に出す項目(文字・数値・参照・真偽の先頭から 4つまで)。
+  /// 親の表に出す項目(文字・数値・参照・真偽の先頭から 5つまで)。
   List<FieldDefinition> _parentFields(EntityDefinition d) => [
     for (final f in d.fields)
       if (f.kind == FieldKind.text ||
@@ -117,7 +137,7 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
           f.kind == FieldKind.reference ||
           f.kind == FieldKind.flag)
         f,
-  ].take(4).toList();
+  ].take(5).toList();
 
   String _valueOf(
     FieldDefinition f,
@@ -138,9 +158,16 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
     final scope = widget.scope;
     final s = scope.strings;
     return ScreenScaffold(
-      title: scope.labels.entity(widget.entityKey),
+      title: widget.title ?? scope.labels.entity(widget.entityKey),
       group: scope.groupLabel,
       actions: [
+        if (_editing && widget.onNewParent != null)
+          TextButton.icon(
+            key: const ValueKey('nestedNewParent'),
+            icon: const Icon(Icons.add),
+            label: Text(s.nested.add),
+            onPressed: _newParent,
+          ),
         TextButton.icon(
           key: const ValueKey('nestedEdit'),
           icon: Icon(_editing ? Icons.check : Icons.edit_outlined),
@@ -255,6 +282,9 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
             editing: _editing,
             addLabel: s.nested.add,
             onAdd: () => _add(p.id),
+            onEditParent: widget.onEditParent == null
+                ? null
+                : () => _editParent(p),
             table: FlgTable<EntityRecord>(
               key: ValueKey('table:${p.id}:$_generation'),
               columns: childColumns,
@@ -284,6 +314,7 @@ class _ParentCard extends StatelessWidget {
     required this.editing,
     required this.addLabel,
     required this.onAdd,
+    this.onEditParent,
     required this.table,
     required this.rows,
   });
@@ -297,6 +328,7 @@ class _ParentCard extends StatelessWidget {
   final bool editing;
   final String addLabel;
   final VoidCallback onAdd;
+  final VoidCallback? onEditParent;
   final Widget table;
   final int rows;
 
@@ -336,6 +368,12 @@ class _ParentCard extends StatelessWidget {
                       Text('$count'),
                     ],
                   ),
+                  if (editing && onEditParent != null)
+                    IconButton(
+                      key: ValueKey('editParent:${title.first}'),
+                      icon: const Icon(Icons.edit_outlined),
+                      onPressed: onEditParent,
+                    ),
                 ],
               ),
             ),
