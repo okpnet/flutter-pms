@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../definition.dart';
 import '../i18n/strings.g.dart';
 import '../record.dart';
+import 'entity_list_page.dart';
 import 'entity_scope.dart';
 
 /// 子の台帳を、親の表の各行に子の表を入れた「表の中の表」で出す画面([EntityDefinition.nest])。
@@ -74,6 +75,17 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
   bool _editing = false;
   EntityRecord? _selected;
   int _generation = 0;
+  String _query = '';
+
+  /// 利用者が変えた列の幅・非表示(親の表。台帳と同じく、保存先から読み、変えるたびに保存する)。
+  ColumnLayout? _layout;
+
+  String get _layoutKey => '${widget.entityKey}:nested';
+
+  void _layoutChanged(ColumnLayout l) {
+    _layout = l;
+    widget.scope.columnLayouts?.save(_layoutKey, l);
+  }
 
   Future<_Loaded> _load() async {
     final catalog = widget.scope.catalog;
@@ -82,6 +94,7 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
     if (childRepo == null || nest == null) {
       throw StateError('表の中の表の指定が無い実体: ${widget.entityKey}');
     }
+    _layout ??= await widget.scope.columnLayouts?.load(_layoutKey);
     final parentRepo = catalog.repository(nest.parent);
     if (parentRepo == null) throw StateError('未登録の実体: ${nest.parent}');
     final parents = [
@@ -152,8 +165,8 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
       loaded.parentDefinition,
       scope.labels,
       loaded.parentNames,
-      yes: s.yes,
-      no: s.no,
+      yes: loaded.parentDefinition.compactFlags ? '✓' : s.yes,
+      no: loaded.parentDefinition.compactFlags ? '' : s.no,
       onDownload: (file) => scope.downloadFile(context, file),
       money: scope.money,
       languageCode: scope.languageCode,
@@ -179,62 +192,197 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
   @override
   Widget build(BuildContext context) {
     final scope = widget.scope;
-    final s = scope.strings;
     return ScreenScaffold(
       title: widget.title ?? scope.labels.entity(widget.entityKey),
       group: scope.groupLabel,
-      actions: [
-        if (_editing && widget.onNewParent != null)
-          TextButton.icon(
-            key: const ValueKey('nestedNewParent'),
-            icon: const Icon(Icons.add),
-            label: Text(s.nested.add),
-            onPressed: _newParent,
-          ),
-        // 選んだ親(行を選ぶ)に、子を追加する
-        if (_editing)
-          TextButton.icon(
-            key: const ValueKey('nestedAddChild'),
-            icon: const Icon(Icons.playlist_add),
-            label: Text(s.nested.add),
-            onPressed: _selected == null ? null : () => _add(_selected!.id),
-          ),
-        TextButton.icon(
-          key: const ValueKey('nestedEdit'),
-          icon: Icon(_editing ? Icons.check : Icons.edit_outlined),
-          label: Text(_editing ? s.nested.done : s.nested.edit),
-          onPressed: () => setState(() {
-            _editing = !_editing;
-            _selected = null;
-            _generation++;
-          }),
-        ),
-      ],
+      asOf: scope.asOfText,
+      backLabel: scope.strings.back,
       body: FutureBuilder<_Loaded>(
         future: _future,
         builder: (context, snapshot) {
-          if (snapshot.hasError) return Center(child: Text(s.loadFailed));
+          if (snapshot.hasError) {
+            return Center(child: Text(scope.strings.loadFailed));
+          }
           final loaded = snapshot.data;
           if (loaded == null) {
             return const LoadingIndicator.centered();
           }
-          return _body(loaded);
+          return _page(loaded);
         },
       ),
     );
   }
 
-  Widget _body(_Loaded loaded) {
+  /// 検索の対象の文字(親の値・参照の表示名と、子の値)。
+  String _text(_Loaded loaded, EntityRecord p) {
+    final b = StringBuffer();
+    void add(EntityDefinition d, EntityRecord r, ReferenceNames names) {
+      for (final f in d.fields) {
+        if (f.hidden) continue;
+        final v = r.valueOf(f.key);
+        b.write(' $v');
+        final name = names[f.key]?[v];
+        if (name != null) b.write(' $name');
+      }
+    }
+
+    add(loaded.parentDefinition, p, loaded.parentNames);
+    for (final c in loaded.children[p.id] ?? const <EntityRecord>[]) {
+      add(loaded.childDefinition, c, loaded.childNames);
+    }
+    return b.toString().toLowerCase();
+  }
+
+  /// 台帳と同じ画面の作り(検索・編集の切り替え・新規の見出し行、件数、区切り線、カードの中の表)。
+  Widget _page(_Loaded loaded) {
+    final scope = widget.scope;
+    final strings = scope.strings;
+    final theme = Theme.of(context);
+    final keyword = _query.trim().toLowerCase();
+    final parents = [
+      for (final p in loaded.parents)
+        if (keyword.isEmpty || _text(loaded, p).contains(keyword)) p,
+    ];
+    return LayoutBuilder(
+      builder: (context, constraints) => Align(
+        alignment: Alignment.topCenter,
+        child: SizedBox(
+          width: constraints.maxWidth,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+            child: SizedBox(
+              height: _cardHeight(constraints.maxHeight, parents.length),
+              child: Card(
+                margin: EdgeInsets.zero,
+                clipBehavior: Clip.antiAlias,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
+                      child: Row(
+                        children: [
+                          const Expanded(
+                            child: SizedBox.shrink(key: ValueKey('listHeader')),
+                          ),
+                          SizedBox(
+                            width: EntityListPage.searchWidth,
+                            child: TextField(
+                              key: const ValueKey('nestedSearch'),
+                              decoration: InputDecoration(
+                                prefixIcon: const Icon(Icons.search),
+                                hintText: strings.searchHint,
+                                isDense: true,
+                              ),
+                              onChanged: (v) => setState(() {
+                                _query = v;
+                                _selected = null;
+                              }),
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          OutlinedButton.icon(
+                            key: const ValueKey('nestedEdit'),
+                            icon: Icon(
+                              _editing ? Icons.check : Icons.edit_outlined,
+                              size: 18,
+                            ),
+                            label: Text(
+                              _editing ? strings.editDone : strings.editMode,
+                            ),
+                            onPressed: () => setState(() {
+                              _editing = !_editing;
+                              _selected = null;
+                              _generation++;
+                            }),
+                          ),
+                          if (_editing && widget.onNewParent != null) ...[
+                            const SizedBox(width: 8),
+                            FilledButton.icon(
+                              key: const ValueKey('nestedNewParent'),
+                              icon: const Icon(Icons.add, size: 18),
+                              label: Text(strings.create),
+                              onPressed: _newParent,
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+                      child: Text(
+                        '${strings.listCount(total: loaded.parents.length, shown: parents.length)}'
+                        '${_editing ? ' ${strings.editHint}' : ''}',
+                        key: const ValueKey('listCount'),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                    const Divider(height: 1),
+                    if (_editing) _childActionBar(loaded),
+                    Expanded(child: _table(loaded, parents)),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// 一覧のカードの高さ(台帳と同じ。画面の高さに追随する)。
+  double _cardHeight(double available, int rows) {
+    if (!available.isFinite) return 150 + (rows + 1) * 44;
+    final max = available - 32;
+    return max < 200 ? 200 : max;
+  }
+
+  /// 編集モードの操作バー: 選んだ親と、その親の子を追加するボタン(台帳の行の操作と同じ配置)。
+  Widget _childActionBar(_Loaded loaded) {
+    final strings = widget.scope.strings;
+    final p = _selected;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+      child: Row(
+        spacing: 12,
+        children: [
+          Expanded(
+            child: Text(
+              p == null
+                  ? strings.actionHint
+                  : '${strings.actionSelected}: ${_title(loaded, p)}',
+              key: const ValueKey('actionSelection'),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          OutlinedButton.icon(
+            key: const ValueKey('nestedAddChild'),
+            icon: const Icon(Icons.playlist_add),
+            label: Text(strings.nested.add),
+            onPressed: p == null ? null : () => _add(p.id),
+          ),
+        ],
+      ),
+    );
+  }
+
+  String _title(_Loaded loaded, EntityRecord p) {
+    final first = _parentColumns(loaded, widget.scope.strings).firstOrNull;
+    final name = first == null ? '' : first.read(p);
+    return name.isEmpty ? p.id : name;
+  }
+
+  Widget _table(_Loaded loaded, List<EntityRecord> parents) {
     final scope = widget.scope;
     final s = scope.strings;
-    if (loaded.parents.isEmpty) return Center(child: Text(s.noData));
-
     final childColumns = columnsOf(
       loaded.childDefinition,
       scope.labels,
       loaded.childNames,
-      yes: s.yes,
-      no: s.no,
+      yes: loaded.childDefinition.compactFlags ? '✓' : s.yes,
+      no: loaded.childDefinition.compactFlags ? '' : s.no,
       onDownload: (file) => scope.downloadFile(context, file),
       money: scope.money,
       languageCode: scope.languageCode,
@@ -242,36 +390,39 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
       updateAtLabel: s.updateAtLabel,
       updaterLabel: s.updaterLabel,
     );
-
+    final columns = _parentColumns(loaded, s);
     // 親の表(flgtable_lib)の各行を、子の表として展開する(初期はすべて開く)
-    return Padding(
-      padding: const EdgeInsets.all(12),
-      child: FlgTable<EntityRecord>(
-        key: ValueKey('nested:$_generation'),
-        columns: _parentColumns(loaded, s),
-        items: loaded.parents,
+    return FlgTable<EntityRecord>(
+      key: ValueKey(
+        'nested:$_generation:${scope.labels.entity(widget.entityKey)}:$_query',
+      ),
+      columns: columns,
+      items: parents,
+      rowKey: (r) => r.id,
+      config: TableConfig(
+        sortEnabled: true,
+        filterEnabled: true,
+        rowSelection: _editing ? RowSelectionMode.single : RowSelectionMode.none,
+        frozenColumnKey: columns.firstOrNull?.key,
+      ),
+      columnLayout: _layout,
+      onColumnLayoutChanged: scope.columnLayouts == null ? null : _layoutChanged,
+      rowStyles: loaded.parentDefinition.rowStyles,
+      events: TableEvents<EntityRecord>(
+        onRowActivated: _editing && widget.onEditParent != null
+            ? _editParent
+            : null,
+        onSelectionChanged: (rows) =>
+            setState(() => _selected = rows.firstOrNull),
+      ),
+      childTable: ChildTableDefinition<EntityRecord, EntityRecord>(
+        initiallyExpanded: true,
+        arrayGetter: (p) => loaded.children[p.id] ?? const [],
         rowKey: (r) => r.id,
-        config: const TableConfig(
-          sortEnabled: true,
-          filterEnabled: true,
-          rowSelection: RowSelectionMode.single,
-        ),
+        columns: childColumns,
+        config: const TableConfig(sortEnabled: true),
         events: TableEvents<EntityRecord>(
-          onRowActivated: _editing && widget.onEditParent != null
-              ? _editParent
-              : null,
-          onSelectionChanged: (rows) =>
-              setState(() => _selected = rows.firstOrNull),
-        ),
-        childTable: ChildTableDefinition<EntityRecord, EntityRecord>(
-          initiallyExpanded: true,
-          arrayGetter: (p) => loaded.children[p.id] ?? const [],
-          rowKey: (r) => r.id,
-          columns: childColumns,
-          config: const TableConfig(sortEnabled: true),
-          events: TableEvents<EntityRecord>(
-            onRowActivated: _editing ? _edit : null,
-          ),
+          onRowActivated: _editing ? _edit : null,
         ),
       ),
     );
