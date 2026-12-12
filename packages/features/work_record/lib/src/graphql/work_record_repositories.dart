@@ -14,7 +14,7 @@ import 'pick_repositories.dart';
 ///
 /// 対象はコンテナ(`container`)・成績書(`certificate`)。名称は多言語のラベル(`trans_label`)で、言語コード `ja` の値を読む。
 /// コンテナは、DB に親子の列が無いため、すべてトップに並べる。作業実績(`workrec`。読み込みが作業指示を必須にしている)・
-/// 在庫の状況(`stockstatus`。DB のビューの列が画面案の項目と合わない)・引当申請・引当要求・ビジター品目は、サンプルのまま。
+/// 在庫の状況(`stockstatus`)は、DB のビュー `v_stock_status` の列(数量・安全在庫・引当済み・出庫可能数。計算はビュー)をそのまま出す。引当申請・引当要求・ビジター品目は、サンプルのまま。
 /// 生成された型は、この中だけで使い、外へ出さない。抽出条件・並び順は無視する(サンプルと同じ)。
 ///
 /// パターン: Adapter(生成された読み込みの結果と、画面の [EntityRecord] を変換する)
@@ -23,6 +23,7 @@ List<IEntityRepository> workRecordRepositories(GraphQLClient client) {
   return [
     _ContainerRepository(_readOnly('container'), client, language),
     _CertificateRepository(_readOnly('certificate'), client, language),
+    _StockStatusRepository(_readOnly('stockstatus'), client, language),
     // 選択用(異常の登録などで、対象の作業実績・ロットを選ぶ)
     ...workRecordPickRepositories(client),
   ];
@@ -238,6 +239,69 @@ class _CertificateRepository extends _ReadOnlyRepository {
   Future<EntityRecord?> findById(String id) async {
     final rows = await _read(1, 0, {
       'transCertificateId': {'equalTo': id},
+    });
+    return rows.isEmpty ? null : rows.first;
+  }
+
+  @override
+  Future<List<EntityRecord>> findByParent(String? parentId) async => const [];
+}
+
+/// 在庫状況(DB のビュー `v_stock_status`。1 行 = ロット 1 件)。数量・出庫可能数・引当済みはビューの列で、画面で計算しない。
+class _StockStatusRepository extends _ReadOnlyRepository {
+  _StockStatusRepository(super.definition, super.client, super.language);
+
+  EntityRecord _record(Query$StockStatusPageRead$allVStockStatuses$nodes n) =>
+      EntityRecord(
+        id: n.transVisiterId,
+        values: {
+          'location': _ReadOnlyRepository.text(n.mstrLocationId),
+          'container': _ReadOnlyRepository.text(n.transContainerId),
+          'item': _ReadOnlyRepository.text(n.mstrItemId),
+          'qty': _ReadOnlyRepository.text(n.quantity),
+          'safety': _ReadOnlyRepository.text(n.safety),
+          'avail': _ReadOnlyRepository.text(n.available),
+          'reserved': _ReadOnlyRepository.text(n.reserved),
+        },
+      );
+
+  Future<List<EntityRecord>> _read(
+    int first,
+    int offset,
+    Map<String, dynamic> filter,
+  ) async {
+    final result = await client.query$StockStatusPageRead(
+      Options$Query$StockStatusPageRead(
+        variables: Variables$Query$StockStatusPageRead.fromJson({
+          'first': first,
+          'offset': offset,
+          if (filter.isNotEmpty) 'filter': filter,
+        }),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    return [
+      for (final n
+          in result.parsedData?.allVStockStatuses?.nodes ??
+              const <Query$StockStatusPageRead$allVStockStatuses$nodes?>[])
+        if (n != null) _record(n),
+    ];
+  }
+
+  @override
+  Future<List<EntityRecord>> find({
+    required int take,
+    int skip = 0,
+    Expression? predicate,
+    SortExpression? orders,
+  }) => _read(take, skip, const {});
+
+  @override
+  Future<EntityRecord?> findById(String id) async {
+    final rows = await _read(1, 0, {
+      'transVisiterId': {'equalTo': id},
     });
     return rows.isEmpty ? null : rows.first;
   }

@@ -94,6 +94,15 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
       final p = c.parentId;
       if (p != null) (children[p] ??= []).add(c);
     }
+    // 取得元が親を指定しない一覧を返せない(GraphQL 版は親ごとに読む)ときは、親ごとに読む
+    if (children.isEmpty && parents.isNotEmpty) {
+      final perParent = await Future.wait([
+        for (final p in parents) childRepo.findByParent(p.id),
+      ]);
+      for (var i = 0; i < parents.length; i++) {
+        if (perParent[i].isNotEmpty) children[parents[i].id] = perParent[i];
+      }
+    }
     return _Loaded(
       parentDefinition: parentRepo.definition,
       childDefinition: childRepo.definition,
