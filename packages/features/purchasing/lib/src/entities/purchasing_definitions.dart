@@ -275,6 +275,12 @@ const List<EntityDefinition> purchasingDefinitions = [
   EntityDefinition(
     key: 'purchaseline',
     owner: 'purchaserec',
+    nest: NestedList(
+      parent: 'purchaserec',
+      where: {},
+      menuGroup: 'purchasing',
+      replacesParent: true,
+    ),
     viewOnly: true,
     fields: [
       FieldDefinition(key: 'visiter_symbol', required: false, readOnly: true),
