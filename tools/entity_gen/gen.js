@@ -138,6 +138,9 @@ const KIND = { t: 'text', x: 'multiline', n: 'number', d: 'date', s: 'choice', r
 
 const byLabel = (key) => DOM.entities.find((x) => x.key === key)?.label ?? key;
 
+// 台帳の行をグレーアウトする条件(真偽の項目のキー。EntityDefinition.dimWhen)
+const DIM_WHEN = { orderdetail: ['cancel_closed', 'stop'], purdetail: ['cancel_closed', 'stop'] };
+
 function fromHtml(e) {
   const fields = e.fields.map(([key, label, kind = 't', extra = {}]) => {
     const k = KIND[kind];
@@ -525,9 +528,6 @@ const write = (file, text) => {
   fs.writeFileSync(file, text, 'utf8');
   if (file.endsWith('.dart')) written.push(file);
 };
-
-// 台帳の行をグレーアウトする条件(真偽の項目のキー。EntityDefinition.dimWhen)
-const DIM_WHEN = { orderdetail: ['cancel_closed', 'stop'], purdetail: ['cancel_closed', 'stop'] };
 
 function defsDart(pkg, list) {
   const body = list
