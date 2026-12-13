@@ -15,12 +15,13 @@ export class Calendar {
     this.wdInMonth = new Int32Array(n);
     this.wdDay = []; // k 番目(0 始まり)の稼働日の日付の番号
     let wdCount = 0;
+    const fixed = cfg.calendar.workdaysPerMonth > 0 ? this.fixedMonthly(cfg.calendar.workdaysPerMonth, hol, n) : null;
     for (let i = 0; i < n; i++) {
       const dt = new Date(this.startMs + i * 86400000);
       const dow = (dt.getUTCDay() + 6) % 7;
       const mm = String(dt.getUTCMonth() + 1).padStart(2, '0');
       const dd = String(dt.getUTCDate()).padStart(2, '0');
-      const isW = dow < 5 && !hol.has(`${mm}-${dd}`) ? 1 : 0;
+      const isW = (fixed ? fixed[i] : dow < 5 && !hol.has(`${mm}-${dd}`)) ? 1 : 0;
       this.workday[i] = isW;
       this.cum[i + 1] = this.cum[i] + isW;
       if (isW) this.wdDay.push(i);
@@ -33,6 +34,35 @@ export class Calendar {
       this.wdInMonth[i] =
         i < n - 1 && this.monthKey[i] === this.monthKey[i + 1] ? this.wdInMonth[i + 1] : this.wdOfMonth[i];
     }
+  }
+
+  /** 月ごとに、稼働日がちょうど k 日になるようにする。月〜金から祝日を除き、多いときは等間隔に間引き、足りないときは土曜を足す。 */
+  fixedMonthly(k, hol, n) {
+    const res = new Uint8Array(n);
+    const months = new Map();
+    for (let i = 0; i < n; i++) {
+      const dt = new Date(this.startMs + i * 86400000);
+      const key = dt.getUTCFullYear() * 12 + dt.getUTCMonth();
+      const dow = (dt.getUTCDay() + 6) % 7;
+      const mm = String(dt.getUTCMonth() + 1).padStart(2, '0');
+      const dd = String(dt.getUTCDate()).padStart(2, '0');
+      if (!months.has(key)) months.set(key, { wk: [], sat: [] });
+      const g = months.get(key);
+      if (hol.has(`${mm}-${dd}`)) continue;
+      if (dow < 5) g.wk.push(i);
+      else if (dow === 5) g.sat.push(i);
+    }
+    for (const g of months.values()) {
+      let pick = g.wk;
+      if (pick.length > k) {
+        const m = pick.length;
+        pick = Array.from({ length: k }, (_, j) => g.wk[Math.floor(((j + 0.5) * m) / k)]);
+      } else if (pick.length < k) {
+        pick = [...pick, ...g.sat.slice(0, k - pick.length)];
+      }
+      for (const i of pick) res[i] = 1;
+    }
+    return res;
   }
 
   day(t) {

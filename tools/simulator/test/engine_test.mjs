@@ -35,11 +35,15 @@ test('calendar: workdays, shifts and office hours', () => {
   assert.equal(cal.prodShift(10.5 * 60), -1); // 休憩
   assert.equal(cal.prodShift(16 * 60), 1); // 2 直
   assert.equal(cal.prodShift(3 * 60), -1); // 夜間
-  assert.equal(cal.prodShift(5 * 1440 + 8 * 60), -1); // 土曜
+  assert.equal(cal.prodShift(6 * 1440 + 8 * 60), -1); // 日曜
+  // 稼働日は、どの月も 21 日
+  const perMonth = new Map();
+  for (let d = 0; d < 36 * 28; d++) if (cal.isWorkday(d)) perMonth.set(cal.monthKey[d], (perMonth.get(cal.monthKey[d]) || 0) + 1);
+  assert.ok([...perMonth.values()].slice(0, 30).every((x) => x === 21));
   assert.equal(cal.officeOn(9 * 60), true);
   assert.equal(cal.officeOn(12.5 * 60), false);
   const t = cal.addWorkdays(0, 5); // 5 稼働日後(月曜の次の月曜)の始業
-  assert.equal(t, 7 * 1440 + 510);
+  assert.equal(t, 5 * 1440 + 510); // 1 月は平日が 20 日のため、最初の土曜(9 日)が稼働日
   assert.ok(cal.isWorkday(cal.day(t)));
 });
 

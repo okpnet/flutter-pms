@@ -2,7 +2,7 @@
 (function () {
 'use strict';
 // inputset.yaml を読み込めないとき(file:// で開いたとき)に使う、ビルド時の条件。
-const EMBEDDED_YAML = "# シミュレーターの条件。書かない項目は、src/engine/config.js の既定値。\n# 値の意味は CLAUDE.md の「追加する条件」。\nversion: 1\nseed: 12345            # 乱数の種(上下で共通)\nperiod:\n  years: 3             # 比較の単位(3 年)\n  warmupDays: 30       # 助走(集計しない)\n  startDate: \"2027-01-04\"   # 月曜\n\npeople:\n  sales: 10\n  planning: 5          # 生産管理\n  production: 90       # 製造(2 交代。各直 45 人)\n  maintenance: 10      # 設備保守\n  inspection: 5\n  shipping: 5\n  newcomerRatio: 0.2   # 新人の割合(動作が 2〜3 倍)\n\nequipment:\n  machines: { cutting: 8, turning: 8, milling: 8, grinding: 6, drilling: 4, welding: 3, assembly: 3 }\n  inspection: 20\n  forklifts: 2\n  autoRatio: 0.3       # 自動運転(無人)の工程の割合\n  maintMinutes: 240    # 月 1 回、各設備が 0.5 日(労働時間 8 時間の半分 = 240 分)停止する(保守の人が付く)\n\nprocess:\n  ratePerMin: 100      # 工数単価(円/分)。工程の時間 = 工程単価 ÷ これ\n\norder:\n  lotSize: 10\n  lots: [2, 50]        # 注文 = 20〜500 個\n  price: [2000, 200000]\n  rush: 0.05           # 特急\n  shorten: 0.05        # 納期短縮の要求\n  cancel: 0.01         # キャンセル(注文ごと 1%)\n  arrivalLoad: 1.0     # 到着する注文の量(キャパに対する割合)\n  suppliedRatio: 0.6   # 顧客の支給品\n\nsales:\n  overCapacityAccept: 0.2   # キャパオーバーでも、売上が目標に届かないとき受注する確率\n  targetAnnual: 5000000000  # 売上の目標値(1 年 50 億円。月に割って、月初からの進捗で判定)\n\nquality:\n  baseDefect: 0.0005        # 初期の不良(1 個あたり 0.05%)\n  perDelayDay: 0.00005      # 遅延が続く 1 日ごとに +0.005%\n  cap: 0.0005               # 上限 +0.05%\n  scale: 1                  # 不良の率の倍率(差を見やすくしたいときに上げる)\n  sample: 3                 # 抜き取り(1 ロット 3 個)\n\n# 不良の確率が初期値の 3 倍を超えたら、2 直が 24:00 から 2 時間の残業をして、遅れの解消をもくろむ\novertime:\n  defectMultiple: 3\n  minutes: 120\n\n# 上下の差(紙・エクセル / pms_app)は、config.js の variants。ここで上書きできる。\nvariants:\n  paper:\n    mrpError: 0.4           # エクセルの手計算で間違える確率\n    handoff: { base: 30, perMillion: 10, cap: 480 }   # 営業 → 生産管理の伝票回し(分)= base + 注文金額(百万円)× perMillion\n  app:\n    mrpError: 0\n    handoff: { base: 5, perMillion: 1, cap: 60 }\n";
+const EMBEDDED_YAML = "# シミュレーターの条件。書かない項目は、src/engine/config.js の既定値。\n# 値の意味は CLAUDE.md の「追加する条件」。\nversion: 1\nseed: 12345            # 乱数の種(上下で共通)\nperiod:\n  years: 3             # 比較の単位(3 年)\n  warmupDays: 30       # 助走(集計しない)\n  startDate: \"2027-01-04\"   # 月曜\n\ncalendar:\n  workdaysPerMonth: 21   # 稼働日は月 21 日(0 = 月〜金から祝日を除く)\n\npeople:\n  sales: 10\n  planning: 5          # 生産管理\n  production: 90       # 製造(2 交代。各直 45 人)\n  maintenance: 10      # 設備保守\n  inspection: 5\n  shipping: 5\n  newcomerRatio: 0.2   # 新人の割合(動作が 2〜3 倍)\n\nequipment:\n  machines: { cutting: 8, turning: 8, milling: 8, grinding: 6, drilling: 4, welding: 3, assembly: 3 }\n  inspection: 20\n  forklifts: 2\n  autoRatio: 0.3       # 自動運転(無人)の工程の割合\n  maintMinutes: 240    # 月 1 回、各設備が 0.5 日(労働時間 8 時間の半分 = 240 分)停止する(保守の人が付く)\n\nprocess:\n  ratePerMin: 100      # 工数単価(円/分)。工程の時間 = 工程単価 ÷ これ\n\norder:\n  lotSize: 10\n  lots: [2, 50]        # 注文 = 20〜500 個\n  price: [2000, 200000]\n  rush: 0.05           # 特急\n  shorten: 0.05        # 納期短縮の要求\n  cancel: 0.01         # キャンセル(注文ごと 1%)\n  arrivalLoad: 1.0     # 到着する注文の量(キャパに対する割合)\n  suppliedRatio: 0.6   # 顧客の支給品\n\nsales:\n  overCapacityAccept: 0.2   # キャパオーバーでも、売上が目標に届かないとき受注する確率\n  targetAnnual: 5000000000  # 売上の目標値(1 年 50 億円。月に割って、月初からの進捗で判定)\n\nquality:\n  baseDefect: 0.0005        # 初期の不良(1 個あたり 0.05%)\n  perDelayDay: 0.00005      # 遅延が続く 1 日ごとに +0.005%\n  cap: 0.0005               # 上限 +0.05%\n  scale: 1                  # 不良の率の倍率(差を見やすくしたいときに上げる)\n  sample: 3                 # 抜き取り(1 ロット 3 個)\n\n# 不良の確率が初期値の 3 倍を超えたら、2 直が 24:00 から 2 時間の残業をして、遅れの解消をもくろむ\novertime:\n  defectMultiple: 3\n  minutes: 120\n\n# 上下の差(紙・エクセル / pms_app)は、config.js の variants。ここで上書きできる。\nvariants:\n  paper:\n    mrpError: 0.4           # エクセルの手計算で間違える確率\n    handoff: { base: 30, perMillion: 10, cap: 480 }   # 営業 → 生産管理の伝票回し(分)= base + 注文金額(百万円)× perMillion\n  app:\n    mrpError: 0\n    handoff: { base: 5, perMillion: 1, cap: 60 }\n";
 // ---- src/engine/rng.js ----
 // 乱数(種を指定でき、同じ種なら同じ列になる)。
 // 同じ対象(注文・ロット・設備)には、種と名前から作った専用の列を使い、上下の比較で条件をそろえる。
@@ -89,6 +89,7 @@ const DEFAULTS = {
   dt: 2, // 1 ステップの分(人の動作の最小 2 分)
   period: { years: 3, warmupDays: 30, startDate: '2027-01-04' }, // 開始日は月曜
   calendar: {
+    workdaysPerMonth: 21, // 稼働日は、月 21 日(0 = 月〜金から祝日・休日を除く)
     holidays: [
       '01-01', '01-02', '01-03', '04-29', '05-03', '05-04', '05-05',
       '08-13', '08-14', '08-15', '08-16', '12-29', '12-30', '12-31',
@@ -192,12 +193,13 @@ class Calendar {
     this.wdInMonth = new Int32Array(n);
     this.wdDay = []; // k 番目(0 始まり)の稼働日の日付の番号
     let wdCount = 0;
+    const fixed = cfg.calendar.workdaysPerMonth > 0 ? this.fixedMonthly(cfg.calendar.workdaysPerMonth, hol, n) : null;
     for (let i = 0; i < n; i++) {
       const dt = new Date(this.startMs + i * 86400000);
       const dow = (dt.getUTCDay() + 6) % 7;
       const mm = String(dt.getUTCMonth() + 1).padStart(2, '0');
       const dd = String(dt.getUTCDate()).padStart(2, '0');
-      const isW = dow < 5 && !hol.has(`${mm}-${dd}`) ? 1 : 0;
+      const isW = (fixed ? fixed[i] : dow < 5 && !hol.has(`${mm}-${dd}`)) ? 1 : 0;
       this.workday[i] = isW;
       this.cum[i + 1] = this.cum[i] + isW;
       if (isW) this.wdDay.push(i);
@@ -210,6 +212,35 @@ class Calendar {
       this.wdInMonth[i] =
         i < n - 1 && this.monthKey[i] === this.monthKey[i + 1] ? this.wdInMonth[i + 1] : this.wdOfMonth[i];
     }
+  }
+
+  /** 月ごとに、稼働日がちょうど k 日になるようにする。月〜金から祝日を除き、多いときは等間隔に間引き、足りないときは土曜を足す。 */
+  fixedMonthly(k, hol, n) {
+    const res = new Uint8Array(n);
+    const months = new Map();
+    for (let i = 0; i < n; i++) {
+      const dt = new Date(this.startMs + i * 86400000);
+      const key = dt.getUTCFullYear() * 12 + dt.getUTCMonth();
+      const dow = (dt.getUTCDay() + 6) % 7;
+      const mm = String(dt.getUTCMonth() + 1).padStart(2, '0');
+      const dd = String(dt.getUTCDate()).padStart(2, '0');
+      if (!months.has(key)) months.set(key, { wk: [], sat: [] });
+      const g = months.get(key);
+      if (hol.has(`${mm}-${dd}`)) continue;
+      if (dow < 5) g.wk.push(i);
+      else if (dow === 5) g.sat.push(i);
+    }
+    for (const g of months.values()) {
+      let pick = g.wk;
+      if (pick.length > k) {
+        const m = pick.length;
+        pick = Array.from({ length: k }, (_, j) => g.wk[Math.floor(((j + 0.5) * m) / k)]);
+      } else if (pick.length < k) {
+        pick = [...pick, ...g.sat.slice(0, k - pick.length)];
+      }
+      for (const i of pick) res[i] = 1;
+    }
+    return res;
   }
 
   day(t) {

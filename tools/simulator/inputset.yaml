@@ -7,6 +7,9 @@ period:
   warmupDays: 30       # 助走(集計しない)
   startDate: "2027-01-04"   # 月曜
 
+calendar:
+  workdaysPerMonth: 21   # 稼働日は月 21 日(0 = 月〜金から祝日を除く)
+
 people:
   sales: 10
   planning: 5          # 生産管理
