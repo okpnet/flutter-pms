@@ -16,20 +16,38 @@ const CARDS = [
   { key: 'rev', title: '売上' },
 ];
 
+const ROWS = [
+  ['accept', '受注 / 断り'], ['late', '遅延中の注文'], ['wip', '仕掛(ロット)'], ['lead', '平均リードタイム'],
+  ['util', '設備稼働率'], ['pdef', '今の不良の確率'], ['ot', '残業(不良率が高いとき)'], ['search', '探した回数'],
+  ['mrp', 'MRP の誤り'], ['claim', 'クレーム'], ['fail', '故障 / 定期保全'],
+];
+
+function put(el, text) {
+  if (el._t !== text) {
+    el._t = text;
+    el.textContent = text;
+  }
+}
+
 export function createPanel(el, label) {
   el.innerHTML = `
     <div class="panel-title">${label}</div>
     ${CARDS.map((c) => `<div class="card" data-k="${c.key}"><div class="ct">${c.title}</div><div class="cv">—</div><div class="cs"></div><div class="cd"></div></div>`).join('')}
-    <table class="extra"><tbody></tbody></table>`;
-  const q = (k) => el.querySelector(`.card[data-k="${k}"]`);
-  const tbody = el.querySelector('tbody');
+    <table class="extra"><tbody>${ROWS.map(([k, t]) => `<tr><th>${t}</th><td data-r="${k}"></td></tr>`).join('')}</tbody></table>`;
+  const card = {};
+  for (const c of CARDS) {
+    const e = el.querySelector(`.card[data-k="${c.key}"]`);
+    card[c.key] = { v: e.querySelector('.cv'), s: e.querySelector('.cs'), d: e.querySelector('.cd') };
+  }
+  const cell = {};
+  for (const [k] of ROWS) cell[k] = el.querySelector(`td[data-r="${k}"]`);
   const set = (k, v, s, d, cls) => {
-    const c = q(k);
-    c.querySelector('.cv').textContent = v;
-    c.querySelector('.cs').textContent = s;
-    const dd = c.querySelector('.cd');
-    dd.textContent = d || '';
-    dd.className = `cd ${cls || ''}`;
+    const c = card[k];
+    put(c.v, v);
+    put(c.s, s);
+    put(c.d, d || '');
+    const name = `cd ${cls || ''}`;
+    if (c.d.className !== name) c.d.className = name;
   };
   return {
     update(s, o, other) {
@@ -49,19 +67,17 @@ export function createPanel(el, label) {
       set('otr', fmtPct(s.otr), `直近30日 ${fmtPct(s.otr30)} ・ 出荷 ${s.ship} 件`, dOtr[0], dOtr[1]);
       const dRev = diff(s.rev, other?.s.rev ?? null, fmtYen, true);
       set('rev', fmtYen(s.rev), `直近30日 ${fmtYen(s.rev30)}`, dRev[0], dRev[1]);
-      const rows = [
-        ['受注 / 断り', `${s.accepted} / ${s.rejected}`],
-        ['遅延中の注文', `${s.late} 件(遅延 ${s.delayDays} 日目)`],
-        ['仕掛(ロット)', `${s.wip}`],
-        ['平均リードタイム', `${s.avgLead.toFixed(1)} 日`],
-        ['設備稼働率', fmtPct(s.util, 0)],
-        ['今の不良の確率', fmtPct4(s.pDefect)],
-        ['探した回数', `${s.M.searches}(見つからない ${s.M.lostLots})`],
-        ['MRP の誤り', `${s.M.mrpErrors} / ${s.M.mrpRuns}`],
-        ['クレーム', `${s.M.claims}`],
-        ['故障 / 定期保全', `${s.M.failures} / ${s.M.maints} 回`],
-      ];
-      tbody.innerHTML = rows.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('');
+      put(cell.accept, `${s.accepted} / ${s.rejected}`);
+      put(cell.late, `${s.late} 件(遅延 ${s.delayDays} 日目)`);
+      put(cell.wip, `${s.wip}`);
+      put(cell.lead, `${s.avgLead.toFixed(1)} 日`);
+      put(cell.util, fmtPct(s.util, 0));
+      put(cell.pdef, fmtPct4(s.pDefect));
+      put(cell.ot, `${s.M.otDays} 日(${(s.M.otMin / 60).toFixed(0)} 時間)`);
+      put(cell.search, `${s.M.searches}(見つからない ${s.M.lostLots})`);
+      put(cell.mrp, `${s.M.mrpErrors} / ${s.M.mrpRuns}`);
+      put(cell.claim, `${s.M.claims}`);
+      put(cell.fail, `${s.M.failures} / ${s.M.maints} 回`);
     },
   };
 }

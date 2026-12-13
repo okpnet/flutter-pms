@@ -98,7 +98,7 @@ function newMetrics() {
     produced: 0, internalDef: 0, escapedDef: 0, defCost: 0, claims: 0, remakes: 0, rechecks: 0, reworkDone: 0,
     mrpRuns: 0, mrpErrors: 0, entryErrors: 0, reMrp: 0,
     searches: 0, lostLots: 0, instrLost: 0, misreads: 0, overflow: 0, outsourced: 0,
-    failures: 0, downMin: 0, inquiries: 0, maints: 0,
+    failures: 0, downMin: 0, inquiries: 0, maints: 0, otDays: 0, otMin: 0,
     pt: {},
   };
 }
@@ -141,7 +141,7 @@ export class Sim {
     }
     this.machines = world.layout.machines.map((m) => ({
       id: m.id, type: m.type, x: m.x, y: m.y, state: 'idle', rem: 0, lot: null, worker: null,
-      lastItem: -1, pendingMaint: false, repair: 0, minor: false, auto: false, runAcc: 0,
+      lastItem: -1, pendingMaint: false, repair: 0, minor: false, auto: false, runAcc: 0, busyAcc: 0, downAcc: 0, maintAcc: 0,
       rng: rngFor(cfg.seed, 'machine', m.id),
     }));
     this.workers = [];
@@ -168,6 +168,8 @@ export class Sim {
     this.dayDef = new Int32Array(n);
     this.dayDefCost = new Float64Array(n);
     this.dayProd = new Int32Array(n);
+    this.dayOT = new Uint8Array(n); // その日の夜(翌日の 0 時から)に、残業をする日
+    this.overtimeNow = false;
     this.dayBase = 0;
     this.M = newMetrics();
     this.curDay = -1;
@@ -216,6 +218,12 @@ export class Sim {
     const day = Math.floor(t / 1440);
     if (day !== this.curDay) this.newDay(day);
     this.shift = cal.prodShift(t);
+    this.overtimeNow = false;
+    if (this.shift < 0 && day > 0 && this.dayOT[day - 1] && t - day * 1440 < this.cfg.overtime.minutes) {
+      this.shift = 1; // 2 直の残業(前の日の夜の続き)
+      this.overtimeNow = true;
+      this.M.otMin += this.dt;
+    }
     this.officeOn = cal.officeOn(t);
 
     while (this.heap.peekT() <= t) this.heap.pop()[2]();
@@ -294,7 +302,11 @@ export class Sim {
     const q = this.cfg.quality;
     if (late > 0) this.delayDays++;
     else this.delayDays = 0;
-    void q;
+    // 不良の確率が初期値の 3 倍を超えたら、今夜、2 時間の残業をして、遅れの解消をもくろむ
+    if (this.pDefect() > this.cfg.overtime.defectMultiple * q.baseDefect * q.scale) {
+      this.dayOT[this.day] = 1;
+      this.M.otDays++;
+    }
   }
 
   pDefect() {
@@ -887,6 +899,10 @@ export class Sim {
     void cal;
     let att = 0;
     for (const m of this.machines) {
+      // 画面の平滑化のため、状態ごとの時間を積む
+      if (m.state === 'broken') m.downAcc += dt;
+      else if (m.state === 'maint') m.maintAcc += dt;
+      else if (m.state !== 'idle') m.busyAcc += dt;
       switch (m.state) {
         case 'pre':
           att++;

@@ -12,12 +12,18 @@ let pair = null;
 let views = null;
 let panels = null;
 let playing = true;
-let speedKey = '1week';
+let speedKey = '1day'; // 既定は 1 日/秒(速すぎると、設備の状態が速く入れ替わって見づらい)
 let last = 0;
 let carry = 0;
 let notice = '';
+let lastDraw = 0; // 描画は 30 回/秒まで
+let lastPanel = 0; // 指標・時計の文字は 4 回/秒まで(DOM の書き換えが重いため)
 const params = new URLSearchParams(location.search); // ?speed=max&pauseAt=300(確認用: 300 日目で止める)
 const pauseAt = Number(params.get('pauseAt') || 0);
+const bench = params.has('bench'); // ?bench: 1 フレームの処理時間(ミリ秒)を、上の文字に出す(確認用)
+let benchStep = 0;
+let benchDraw = 0;
+let stepStart = 0;
 
 async function loadInput() {
   // 配信(http)で開いたときは inputset.yaml を読み込む。file:// で直接開いたときは読み込めないため、
@@ -46,23 +52,46 @@ function start(newInput) {
     carry = 0;
     last = performance.now();
     $('status').textContent = notice;
-    render();
+    render(true);
   }, 30);
 }
 
-function render() {
-  if (!pair) return;
-  const sp = pair.paper.summary();
-  const sa = pair.app.summary();
+function drawPlans() {
   views[0].draw(pair.paper);
   views[1].draw(pair.app);
+}
+
+function updatePanels() {
+  const sp = pair.paper.summary();
+  const sa = pair.app.summary();
   panels[0].update(sp, pair.paper, { name: 'アプリ', s: sa });
   panels[1].update(sa, pair.app, { name: '紙', s: sp });
   const day = pair.paper.day;
   const total = pair.paper.horizon / 1440;
-  $('clock').textContent = pair.paper.cal.dateString(pair.paper.t) + (day < pair.paper.warmupDays ? '  (助走・集計しない)' : '');
+  setText($('clock'), pair.paper.cal.dateString(pair.paper.t) + (day < pair.paper.warmupDays ? '  (助走・集計しない)' : ''));
   $('progress').style.width = `${Math.min(100, (day / total) * 100)}%`;
-  $('pace').textContent = pair.paper.finished && pair.app.finished ? '終了' : '';
+  setText($('pace'), pair.paper.finished && pair.app.finished ? '終了' : '');
+}
+
+function setText(el, text) {
+  if (el._t !== text) {
+    el._t = text;
+    el.textContent = text;
+  }
+}
+
+/** 描画と文字の更新を、間引いて行う(毎回の再描画は、ちらつきと遅れのもと)。 */
+function render(force) {
+  if (!pair) return;
+  const now = performance.now();
+  if (force || now - lastDraw >= 33) {
+    lastDraw = now;
+    drawPlans();
+  }
+  if (force || now - lastPanel >= 250) {
+    lastPanel = now;
+    updatePanels();
+  }
 }
 
 function frame(now) {
@@ -73,22 +102,30 @@ function frame(now) {
   if (pauseAt && pair.paper.day >= pauseAt && playing) {
     playing = false;
     syncSpeedButtons();
+    render(true);
   }
   if (playing && !(pair.paper.finished && pair.app.finished)) {
     const sp = SPEEDS[speedKey];
     const t0 = performance.now();
+    stepStart = t0;
     if (sp === Infinity) {
-      while (performance.now() - t0 < 14 && !(pair.paper.finished && pair.app.finished) && !(pauseAt && pair.paper.day >= pauseAt)) step();
+      while (performance.now() - t0 < 8 && !(pair.paper.finished && pair.app.finished) && !(pauseAt && pair.paper.day >= pauseAt)) step();
     } else {
       carry += (sp * dtReal) / pair.cfg.dt;
-      while (carry >= 1 && performance.now() - t0 < 14 && !(pauseAt && pair.paper.day >= pauseAt)) {
+      while (carry >= 1 && performance.now() - t0 < 8 && !(pauseAt && pair.paper.day >= pauseAt)) {
         step();
         carry -= 1;
       }
-      if (carry > 3000) carry = 3000;
+      if (carry > 1500) carry = 1500; // 間に合わないときは、遅れを溜めずに、実際の速さで進める
     }
   }
-  render();
+  const t1 = performance.now();
+  render(false);
+  if (bench) {
+    benchStep = benchStep * 0.9 + (t1 - stepStart) * 0.1;
+    benchDraw = benchDraw * 0.9 + (performance.now() - t1) * 0.1;
+    $('pace').textContent = `計算 ${benchStep.toFixed(1)}ms / 描画 ${benchDraw.toFixed(1)}ms`;
+  }
 }
 
 function step() {

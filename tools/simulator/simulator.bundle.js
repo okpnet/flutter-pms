@@ -2,7 +2,7 @@
 (function () {
 'use strict';
 // inputset.yaml を読み込めないとき(file:// で開いたとき)に使う、ビルド時の条件。
-const EMBEDDED_YAML = "# シミュレーターの条件。書かない項目は、src/engine/config.js の既定値。\n# 値の意味は CLAUDE.md の「追加する条件」。\nversion: 1\nseed: 12345            # 乱数の種(上下で共通)\nperiod:\n  years: 3             # 比較の単位(3 年)\n  warmupDays: 30       # 助走(集計しない)\n  startDate: \"2027-01-04\"   # 月曜\n\npeople:\n  sales: 10\n  planning: 5          # 生産管理\n  production: 90       # 製造(2 交代。各直 45 人)\n  maintenance: 10      # 設備保守\n  inspection: 5\n  shipping: 5\n  newcomerRatio: 0.2   # 新人の割合(動作が 2〜3 倍)\n\nequipment:\n  machines: { cutting: 8, turning: 8, milling: 8, grinding: 6, drilling: 4, welding: 3, assembly: 3 }\n  inspection: 20\n  forklifts: 2\n  autoRatio: 0.3       # 自動運転(無人)の工程の割合\n  maintMinutes: 240    # 月 1 回、各設備が 0.5 日(労働時間 8 時間の半分 = 240 分)停止する(保守の人が付く)\n\nprocess:\n  ratePerMin: 100      # 工数単価(円/分)。工程の時間 = 工程単価 ÷ これ\n\norder:\n  lotSize: 10\n  lots: [2, 50]        # 注文 = 20〜500 個\n  price: [2000, 200000]\n  rush: 0.05           # 特急\n  shorten: 0.05        # 納期短縮の要求\n  cancel: 0.01         # キャンセル(注文ごと 1%)\n  arrivalLoad: 1.0     # 到着する注文の量(キャパに対する割合)\n  suppliedRatio: 0.6   # 顧客の支給品\n\nsales:\n  overCapacityAccept: 0.2   # キャパオーバーでも、売上が目標に届かないとき受注する確率\n  targetAnnual: 5000000000  # 売上の目標値(1 年 50 億円。月に割って、月初からの進捗で判定)\n\nquality:\n  baseDefect: 0.00003       # 初期の不良(1 個あたり 0.003%)\n  perDelayDay: 0.00005      # 遅延が続く 1 日ごとに +0.005%\n  cap: 0.0005               # 上限 +0.05%\n  scale: 1                  # 不良の率の倍率(差を見やすくしたいときに上げる)\n  sample: 3                 # 抜き取り(1 ロット 3 個)\n\n# 上下の差(紙・エクセル / pms_app)は、config.js の variants。ここで上書きできる。\nvariants:\n  paper:\n    mrpError: 0.4           # エクセルの手計算で間違える確率\n    handoff: { base: 30, perMillion: 10, cap: 480 }   # 営業 → 生産管理の伝票回し(分)= base + 注文金額(百万円)× perMillion\n  app:\n    mrpError: 0\n    handoff: { base: 5, perMillion: 1, cap: 60 }\n";
+const EMBEDDED_YAML = "# シミュレーターの条件。書かない項目は、src/engine/config.js の既定値。\n# 値の意味は CLAUDE.md の「追加する条件」。\nversion: 1\nseed: 12345            # 乱数の種(上下で共通)\nperiod:\n  years: 3             # 比較の単位(3 年)\n  warmupDays: 30       # 助走(集計しない)\n  startDate: \"2027-01-04\"   # 月曜\n\npeople:\n  sales: 10\n  planning: 5          # 生産管理\n  production: 90       # 製造(2 交代。各直 45 人)\n  maintenance: 10      # 設備保守\n  inspection: 5\n  shipping: 5\n  newcomerRatio: 0.2   # 新人の割合(動作が 2〜3 倍)\n\nequipment:\n  machines: { cutting: 8, turning: 8, milling: 8, grinding: 6, drilling: 4, welding: 3, assembly: 3 }\n  inspection: 20\n  forklifts: 2\n  autoRatio: 0.3       # 自動運転(無人)の工程の割合\n  maintMinutes: 240    # 月 1 回、各設備が 0.5 日(労働時間 8 時間の半分 = 240 分)停止する(保守の人が付く)\n\nprocess:\n  ratePerMin: 100      # 工数単価(円/分)。工程の時間 = 工程単価 ÷ これ\n\norder:\n  lotSize: 10\n  lots: [2, 50]        # 注文 = 20〜500 個\n  price: [2000, 200000]\n  rush: 0.05           # 特急\n  shorten: 0.05        # 納期短縮の要求\n  cancel: 0.01         # キャンセル(注文ごと 1%)\n  arrivalLoad: 1.0     # 到着する注文の量(キャパに対する割合)\n  suppliedRatio: 0.6   # 顧客の支給品\n\nsales:\n  overCapacityAccept: 0.2   # キャパオーバーでも、売上が目標に届かないとき受注する確率\n  targetAnnual: 5000000000  # 売上の目標値(1 年 50 億円。月に割って、月初からの進捗で判定)\n\nquality:\n  baseDefect: 0.00003       # 初期の不良(1 個あたり 0.003%)\n  perDelayDay: 0.00005      # 遅延が続く 1 日ごとに +0.005%\n  cap: 0.0005               # 上限 +0.05%\n  scale: 1                  # 不良の率の倍率(差を見やすくしたいときに上げる)\n  sample: 3                 # 抜き取り(1 ロット 3 個)\n\n# 不良の確率が初期値の 3 倍を超えたら、2 直が 24:00 から 2 時間の残業をして、遅れの解消をもくろむ\novertime:\n  defectMultiple: 3\n  minutes: 120\n\n# 上下の差(紙・エクセル / pms_app)は、config.js の variants。ここで上書きできる。\nvariants:\n  paper:\n    mrpError: 0.4           # エクセルの手計算で間違える確率\n    handoff: { base: 30, perMillion: 10, cap: 480 }   # 営業 → 生産管理の伝票回し(分)= base + 注文金額(百万円)× perMillion\n  app:\n    mrpError: 0\n    handoff: { base: 5, perMillion: 1, cap: 60 }\n";
 // ---- src/engine/rng.js ----
 // 乱数(種を指定でき、同じ種なら同じ列になる)。
 // 同じ対象(注文・ロット・設備)には、種と名前から作った専用の列を使い、上下の比較で条件をそろえる。
@@ -109,6 +109,8 @@ const DEFAULTS = {
     inspection: 20, forklifts: 2, forkliftSpeed: 2,
     mtbfHours: 480, repair: [30, 240], minorRatio: 0.3, maintMinutes: 240, autoRatio: 0.3,
   },
+  // 不良の確率が初期値の何倍を超えたら、2 直が残業して(24:00 から)遅れの解消をもくろむか
+  overtime: { defectMultiple: 3, minutes: 120 },
   market: { customers: 20, suppliers: 30, contractors: 20, items: 500, carriers: 5, topCustomers: 5, topShare: 0.6 },
   order: {
     lotSize: 10, lots: [2, 50], price: [2000, 200000], size: [10, 1000],
@@ -441,7 +443,7 @@ function newMetrics() {
     produced: 0, internalDef: 0, escapedDef: 0, defCost: 0, claims: 0, remakes: 0, rechecks: 0, reworkDone: 0,
     mrpRuns: 0, mrpErrors: 0, entryErrors: 0, reMrp: 0,
     searches: 0, lostLots: 0, instrLost: 0, misreads: 0, overflow: 0, outsourced: 0,
-    failures: 0, downMin: 0, inquiries: 0, maints: 0,
+    failures: 0, downMin: 0, inquiries: 0, maints: 0, otDays: 0, otMin: 0,
     pt: {},
   };
 }
@@ -484,7 +486,7 @@ class Sim {
     }
     this.machines = world.layout.machines.map((m) => ({
       id: m.id, type: m.type, x: m.x, y: m.y, state: 'idle', rem: 0, lot: null, worker: null,
-      lastItem: -1, pendingMaint: false, repair: 0, minor: false, auto: false, runAcc: 0,
+      lastItem: -1, pendingMaint: false, repair: 0, minor: false, auto: false, runAcc: 0, busyAcc: 0, downAcc: 0, maintAcc: 0,
       rng: rngFor(cfg.seed, 'machine', m.id),
     }));
     this.workers = [];
@@ -511,6 +513,8 @@ class Sim {
     this.dayDef = new Int32Array(n);
     this.dayDefCost = new Float64Array(n);
     this.dayProd = new Int32Array(n);
+    this.dayOT = new Uint8Array(n); // その日の夜(翌日の 0 時から)に、残業をする日
+    this.overtimeNow = false;
     this.dayBase = 0;
     this.M = newMetrics();
     this.curDay = -1;
@@ -559,6 +563,12 @@ class Sim {
     const day = Math.floor(t / 1440);
     if (day !== this.curDay) this.newDay(day);
     this.shift = cal.prodShift(t);
+    this.overtimeNow = false;
+    if (this.shift < 0 && day > 0 && this.dayOT[day - 1] && t - day * 1440 < this.cfg.overtime.minutes) {
+      this.shift = 1; // 2 直の残業(前の日の夜の続き)
+      this.overtimeNow = true;
+      this.M.otMin += this.dt;
+    }
     this.officeOn = cal.officeOn(t);
 
     while (this.heap.peekT() <= t) this.heap.pop()[2]();
@@ -637,7 +647,11 @@ class Sim {
     const q = this.cfg.quality;
     if (late > 0) this.delayDays++;
     else this.delayDays = 0;
-    void q;
+    // 不良の確率が初期値の 3 倍を超えたら、今夜、2 時間の残業をして、遅れの解消をもくろむ
+    if (this.pDefect() > this.cfg.overtime.defectMultiple * q.baseDefect * q.scale) {
+      this.dayOT[this.day] = 1;
+      this.M.otDays++;
+    }
   }
 
   pDefect() {
@@ -1230,6 +1244,10 @@ class Sim {
     void cal;
     let att = 0;
     for (const m of this.machines) {
+      // 画面の平滑化のため、状態ごとの時間を積む
+      if (m.state === 'broken') m.downAcc += dt;
+      else if (m.state === 'maint') m.maintAcc += dt;
+      else if (m.state !== 'idle') m.busyAcc += dt;
       switch (m.state) {
         case 'pre':
           att++;
@@ -1696,13 +1714,28 @@ function stateColor(m, shift) {
   }
 }
 
+function mix(c1, c2, f) {
+  const a = [parseInt(c1.slice(1, 3), 16), parseInt(c1.slice(3, 5), 16), parseInt(c1.slice(5, 7), 16)];
+  const b = [parseInt(c2.slice(1, 3), 16), parseInt(c2.slice(3, 5), 16), parseInt(c2.slice(5, 7), 16)];
+  return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * f)).join(',')})`;
+}
+
 function createView(canvas) {
   const ctx = canvas.getContext('2d');
   let w = 0;
   let h = 0;
   let dpr = 1;
+  let dirty = true; // 大きさが変わったときだけ、測り直す(毎回の測定は、画面の再計算を起こして遅くなる)
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => (dirty = true)).observe(canvas);
+  // 速く進めているとき、設備の状態は画面の更新より速く入れ替わる。そこで、前回の描画からの時間の割合で色を決める。
+  let lastT = -1;
+  let lastBusy = [];
+  let lastDown = [];
+  let lastMaint = [];
 
   function resize() {
+    if (!dirty && w > 0) return;
+    dirty = false;
     const r = canvas.getBoundingClientRect();
     dpr = window.devicePixelRatio || 1;
     const nw = Math.max(50, Math.floor(r.width));
@@ -1787,10 +1820,19 @@ function createView(canvas) {
     ctx.fillStyle = COLORS.text;
     ctx.fillText(`検査 ${sim.desk.insp.busy}/${sim.desk.insp.srv.length}`, X(ia.x) + 2, Y(ia.y + ia.h) + 1);
 
-    // 設備
+    // 設備(速く進めているときは、前回の描画からの稼働の割合で色を決める)
     const side = 3 * s;
+    const dT = sim.t - lastT;
+    const smooth = lastT >= 0 && dT > 90;
     for (const m of sim.machines) {
-      ctx.fillStyle = stateColor(m, sim.shift);
+      if (smooth) {
+        const busy = (m.busyAcc - (lastBusy[m.id] || 0)) / dT;
+        const down = (m.downAcc - (lastDown[m.id] || 0)) / dT;
+        const maint = (m.maintAcc - (lastMaint[m.id] || 0)) / dT;
+        ctx.fillStyle = down > 0.3 ? COLORS.broken : maint > 0.3 ? COLORS.maint : mix(COLORS.idle, COLORS.run, Math.min(1, busy));
+      } else {
+        ctx.fillStyle = stateColor(m, sim.shift);
+      }
       ctx.fillRect(X(m.x) - side / 2, Y(m.y) - side / 2, side, side);
       if (m.lot && m.state !== 'idle' && !m.lot.order.internal && sim.t > m.lot.order.dueT) {
         ctx.strokeStyle = COLORS.late;
@@ -1803,10 +1845,23 @@ function createView(canvas) {
       ctx.fillRect(X(m.x) - side / 2, Y(m.y) - side / 2, side, side);
     }
 
-    // 人(製造)
+    // 人(製造)。速く進めているときは、1 人ずつではなく、人数で示す
     let idleIdx = 0;
     const wip = L.zones.wip;
+    if (smooth) {
+      let on = 0;
+      let busyW = 0;
+      for (const wk of sim.workers) {
+        if (sim.shift === wk.shift) {
+          on++;
+          if (wk.state !== 'idle') busyW++;
+        }
+      }
+      ctx.fillStyle = COLORS.worker;
+      ctx.fillText(`作業者 ${busyW}/${on}`, X(wip.x) + 3, Y(wip.y) + 2 + fs * 1.4);
+    }
     for (const wk of sim.workers) {
+      if (smooth) break;
       const onDuty = sim.shift === wk.shift;
       if (!onDuty && wk.state === 'idle') continue;
       let x;
@@ -1830,7 +1885,7 @@ function createView(canvas) {
     }
     // フォークリフト
     for (const f of sim.forklifts) {
-      if (f.state !== 'move' || !f.from) continue;
+      if (smooth || f.state !== 'move' || !f.from) continue;
       const p = 1 - Math.max(0, f.rem) / Math.max(1, f.total);
       const x = f.from.x + (f.to.x - f.from.x) * p;
       const y = f.from.y + (f.to.y - f.from.y) * p;
@@ -1864,7 +1919,15 @@ function createView(canvas) {
       ctx.fillText(`遅延中のロット ${counts.late}`, X(L.zones.ship.x) + 3, Y(L.zones.ship.y) + 2 + fs * 1.4);
     }
     ctx.fillStyle = COLORS.text;
-    const phase = sim.shift === 0 ? '1直' : sim.shift === 1 ? '2直' : sim.officeOn ? '事務所' : sim.cal.isWorkday(sim.day) ? '休憩・夜間' : '休日';
+    if (sim.machines.length) {
+      lastT = sim.t;
+      for (const m of sim.machines) {
+        lastBusy[m.id] = m.busyAcc;
+        lastDown[m.id] = m.downAcc;
+        lastMaint[m.id] = m.maintAcc;
+      }
+    }
+    const phase = sim.overtimeNow ? '2直 残業' : sim.shift === 0 ? '1直' : sim.shift === 1 ? '2直' : sim.officeOn ? '事務所' : sim.cal.isWorkday(sim.day) ? '休憩・夜間' : '休日';
     ctx.fillText(`${phase}  出荷 ${counts.pack ? '待ち' + counts.pack : ''}`, X(L.zones.ship.x) + 3, Y(L.zones.ship.y + L.zones.ship.h) - fs - 2);
   }
 
@@ -1891,20 +1954,38 @@ const CARDS = [
   { key: 'rev', title: '売上' },
 ];
 
+const ROWS = [
+  ['accept', '受注 / 断り'], ['late', '遅延中の注文'], ['wip', '仕掛(ロット)'], ['lead', '平均リードタイム'],
+  ['util', '設備稼働率'], ['pdef', '今の不良の確率'], ['ot', '残業(不良率が高いとき)'], ['search', '探した回数'],
+  ['mrp', 'MRP の誤り'], ['claim', 'クレーム'], ['fail', '故障 / 定期保全'],
+];
+
+function put(el, text) {
+  if (el._t !== text) {
+    el._t = text;
+    el.textContent = text;
+  }
+}
+
 function createPanel(el, label) {
   el.innerHTML = `
     <div class="panel-title">${label}</div>
     ${CARDS.map((c) => `<div class="card" data-k="${c.key}"><div class="ct">${c.title}</div><div class="cv">—</div><div class="cs"></div><div class="cd"></div></div>`).join('')}
-    <table class="extra"><tbody></tbody></table>`;
-  const q = (k) => el.querySelector(`.card[data-k="${k}"]`);
-  const tbody = el.querySelector('tbody');
+    <table class="extra"><tbody>${ROWS.map(([k, t]) => `<tr><th>${t}</th><td data-r="${k}"></td></tr>`).join('')}</tbody></table>`;
+  const card = {};
+  for (const c of CARDS) {
+    const e = el.querySelector(`.card[data-k="${c.key}"]`);
+    card[c.key] = { v: e.querySelector('.cv'), s: e.querySelector('.cs'), d: e.querySelector('.cd') };
+  }
+  const cell = {};
+  for (const [k] of ROWS) cell[k] = el.querySelector(`td[data-r="${k}"]`);
   const set = (k, v, s, d, cls) => {
-    const c = q(k);
-    c.querySelector('.cv').textContent = v;
-    c.querySelector('.cs').textContent = s;
-    const dd = c.querySelector('.cd');
-    dd.textContent = d || '';
-    dd.className = `cd ${cls || ''}`;
+    const c = card[k];
+    put(c.v, v);
+    put(c.s, s);
+    put(c.d, d || '');
+    const name = `cd ${cls || ''}`;
+    if (c.d.className !== name) c.d.className = name;
   };
   return {
     update(s, o, other) {
@@ -1924,19 +2005,17 @@ function createPanel(el, label) {
       set('otr', fmtPct(s.otr), `直近30日 ${fmtPct(s.otr30)} ・ 出荷 ${s.ship} 件`, dOtr[0], dOtr[1]);
       const dRev = diff(s.rev, other?.s.rev ?? null, fmtYen, true);
       set('rev', fmtYen(s.rev), `直近30日 ${fmtYen(s.rev30)}`, dRev[0], dRev[1]);
-      const rows = [
-        ['受注 / 断り', `${s.accepted} / ${s.rejected}`],
-        ['遅延中の注文', `${s.late} 件(遅延 ${s.delayDays} 日目)`],
-        ['仕掛(ロット)', `${s.wip}`],
-        ['平均リードタイム', `${s.avgLead.toFixed(1)} 日`],
-        ['設備稼働率', fmtPct(s.util, 0)],
-        ['今の不良の確率', fmtPct4(s.pDefect)],
-        ['探した回数', `${s.M.searches}(見つからない ${s.M.lostLots})`],
-        ['MRP の誤り', `${s.M.mrpErrors} / ${s.M.mrpRuns}`],
-        ['クレーム', `${s.M.claims}`],
-        ['故障 / 定期保全', `${s.M.failures} / ${s.M.maints} 回`],
-      ];
-      tbody.innerHTML = rows.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('');
+      put(cell.accept, `${s.accepted} / ${s.rejected}`);
+      put(cell.late, `${s.late} 件(遅延 ${s.delayDays} 日目)`);
+      put(cell.wip, `${s.wip}`);
+      put(cell.lead, `${s.avgLead.toFixed(1)} 日`);
+      put(cell.util, fmtPct(s.util, 0));
+      put(cell.pdef, fmtPct4(s.pDefect));
+      put(cell.ot, `${s.M.otDays} 日(${(s.M.otMin / 60).toFixed(0)} 時間)`);
+      put(cell.search, `${s.M.searches}(見つからない ${s.M.lostLots})`);
+      put(cell.mrp, `${s.M.mrpErrors} / ${s.M.mrpRuns}`);
+      put(cell.claim, `${s.M.claims}`);
+      put(cell.fail, `${s.M.failures} / ${s.M.maints} 回`);
     },
   };
 }
@@ -1953,12 +2032,18 @@ let pair = null;
 let views = null;
 let panels = null;
 let playing = true;
-let speedKey = '1week';
+let speedKey = '1day'; // 既定は 1 日/秒(速すぎると、設備の状態が速く入れ替わって見づらい)
 let last = 0;
 let carry = 0;
 let notice = '';
+let lastDraw = 0; // 描画は 30 回/秒まで
+let lastPanel = 0; // 指標・時計の文字は 4 回/秒まで(DOM の書き換えが重いため)
 const params = new URLSearchParams(location.search); // ?speed=max&pauseAt=300(確認用: 300 日目で止める)
 const pauseAt = Number(params.get('pauseAt') || 0);
+const bench = params.has('bench'); // ?bench: 1 フレームの処理時間(ミリ秒)を、上の文字に出す(確認用)
+let benchStep = 0;
+let benchDraw = 0;
+let stepStart = 0;
 
 async function loadInput() {
   // 配信(http)で開いたときは inputset.yaml を読み込む。file:// で直接開いたときは読み込めないため、
@@ -1987,23 +2072,46 @@ function start(newInput) {
     carry = 0;
     last = performance.now();
     $('status').textContent = notice;
-    render();
+    render(true);
   }, 30);
 }
 
-function render() {
-  if (!pair) return;
-  const sp = pair.paper.summary();
-  const sa = pair.app.summary();
+function drawPlans() {
   views[0].draw(pair.paper);
   views[1].draw(pair.app);
+}
+
+function updatePanels() {
+  const sp = pair.paper.summary();
+  const sa = pair.app.summary();
   panels[0].update(sp, pair.paper, { name: 'アプリ', s: sa });
   panels[1].update(sa, pair.app, { name: '紙', s: sp });
   const day = pair.paper.day;
   const total = pair.paper.horizon / 1440;
-  $('clock').textContent = pair.paper.cal.dateString(pair.paper.t) + (day < pair.paper.warmupDays ? '  (助走・集計しない)' : '');
+  setText($('clock'), pair.paper.cal.dateString(pair.paper.t) + (day < pair.paper.warmupDays ? '  (助走・集計しない)' : ''));
   $('progress').style.width = `${Math.min(100, (day / total) * 100)}%`;
-  $('pace').textContent = pair.paper.finished && pair.app.finished ? '終了' : '';
+  setText($('pace'), pair.paper.finished && pair.app.finished ? '終了' : '');
+}
+
+function setText(el, text) {
+  if (el._t !== text) {
+    el._t = text;
+    el.textContent = text;
+  }
+}
+
+/** 描画と文字の更新を、間引いて行う(毎回の再描画は、ちらつきと遅れのもと)。 */
+function render(force) {
+  if (!pair) return;
+  const now = performance.now();
+  if (force || now - lastDraw >= 33) {
+    lastDraw = now;
+    drawPlans();
+  }
+  if (force || now - lastPanel >= 250) {
+    lastPanel = now;
+    updatePanels();
+  }
 }
 
 function frame(now) {
@@ -2014,22 +2122,30 @@ function frame(now) {
   if (pauseAt && pair.paper.day >= pauseAt && playing) {
     playing = false;
     syncSpeedButtons();
+    render(true);
   }
   if (playing && !(pair.paper.finished && pair.app.finished)) {
     const sp = SPEEDS[speedKey];
     const t0 = performance.now();
+    stepStart = t0;
     if (sp === Infinity) {
-      while (performance.now() - t0 < 14 && !(pair.paper.finished && pair.app.finished) && !(pauseAt && pair.paper.day >= pauseAt)) step();
+      while (performance.now() - t0 < 8 && !(pair.paper.finished && pair.app.finished) && !(pauseAt && pair.paper.day >= pauseAt)) step();
     } else {
       carry += (sp * dtReal) / pair.cfg.dt;
-      while (carry >= 1 && performance.now() - t0 < 14 && !(pauseAt && pair.paper.day >= pauseAt)) {
+      while (carry >= 1 && performance.now() - t0 < 8 && !(pauseAt && pair.paper.day >= pauseAt)) {
         step();
         carry -= 1;
       }
-      if (carry > 3000) carry = 3000;
+      if (carry > 1500) carry = 1500; // 間に合わないときは、遅れを溜めずに、実際の速さで進める
     }
   }
-  render();
+  const t1 = performance.now();
+  render(false);
+  if (bench) {
+    benchStep = benchStep * 0.9 + (t1 - stepStart) * 0.1;
+    benchDraw = benchDraw * 0.9 + (performance.now() - t1) * 0.1;
+    $('pace').textContent = `計算 ${benchStep.toFixed(1)}ms / 描画 ${benchDraw.toFixed(1)}ms`;
+  }
 }
 
 function step() {

@@ -24,13 +24,28 @@ function stateColor(m, shift) {
   }
 }
 
+function mix(c1, c2, f) {
+  const a = [parseInt(c1.slice(1, 3), 16), parseInt(c1.slice(3, 5), 16), parseInt(c1.slice(5, 7), 16)];
+  const b = [parseInt(c2.slice(1, 3), 16), parseInt(c2.slice(3, 5), 16), parseInt(c2.slice(5, 7), 16)];
+  return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * f)).join(',')})`;
+}
+
 export function createView(canvas) {
   const ctx = canvas.getContext('2d');
   let w = 0;
   let h = 0;
   let dpr = 1;
+  let dirty = true; // 大きさが変わったときだけ、測り直す(毎回の測定は、画面の再計算を起こして遅くなる)
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => (dirty = true)).observe(canvas);
+  // 速く進めているとき、設備の状態は画面の更新より速く入れ替わる。そこで、前回の描画からの時間の割合で色を決める。
+  let lastT = -1;
+  let lastBusy = [];
+  let lastDown = [];
+  let lastMaint = [];
 
   function resize() {
+    if (!dirty && w > 0) return;
+    dirty = false;
     const r = canvas.getBoundingClientRect();
     dpr = window.devicePixelRatio || 1;
     const nw = Math.max(50, Math.floor(r.width));
@@ -115,10 +130,19 @@ export function createView(canvas) {
     ctx.fillStyle = COLORS.text;
     ctx.fillText(`検査 ${sim.desk.insp.busy}/${sim.desk.insp.srv.length}`, X(ia.x) + 2, Y(ia.y + ia.h) + 1);
 
-    // 設備
+    // 設備(速く進めているときは、前回の描画からの稼働の割合で色を決める)
     const side = 3 * s;
+    const dT = sim.t - lastT;
+    const smooth = lastT >= 0 && dT > 90;
     for (const m of sim.machines) {
-      ctx.fillStyle = stateColor(m, sim.shift);
+      if (smooth) {
+        const busy = (m.busyAcc - (lastBusy[m.id] || 0)) / dT;
+        const down = (m.downAcc - (lastDown[m.id] || 0)) / dT;
+        const maint = (m.maintAcc - (lastMaint[m.id] || 0)) / dT;
+        ctx.fillStyle = down > 0.3 ? COLORS.broken : maint > 0.3 ? COLORS.maint : mix(COLORS.idle, COLORS.run, Math.min(1, busy));
+      } else {
+        ctx.fillStyle = stateColor(m, sim.shift);
+      }
       ctx.fillRect(X(m.x) - side / 2, Y(m.y) - side / 2, side, side);
       if (m.lot && m.state !== 'idle' && !m.lot.order.internal && sim.t > m.lot.order.dueT) {
         ctx.strokeStyle = COLORS.late;
@@ -131,10 +155,23 @@ export function createView(canvas) {
       ctx.fillRect(X(m.x) - side / 2, Y(m.y) - side / 2, side, side);
     }
 
-    // 人(製造)
+    // 人(製造)。速く進めているときは、1 人ずつではなく、人数で示す
     let idleIdx = 0;
     const wip = L.zones.wip;
+    if (smooth) {
+      let on = 0;
+      let busyW = 0;
+      for (const wk of sim.workers) {
+        if (sim.shift === wk.shift) {
+          on++;
+          if (wk.state !== 'idle') busyW++;
+        }
+      }
+      ctx.fillStyle = COLORS.worker;
+      ctx.fillText(`作業者 ${busyW}/${on}`, X(wip.x) + 3, Y(wip.y) + 2 + fs * 1.4);
+    }
     for (const wk of sim.workers) {
+      if (smooth) break;
       const onDuty = sim.shift === wk.shift;
       if (!onDuty && wk.state === 'idle') continue;
       let x;
@@ -158,7 +195,7 @@ export function createView(canvas) {
     }
     // フォークリフト
     for (const f of sim.forklifts) {
-      if (f.state !== 'move' || !f.from) continue;
+      if (smooth || f.state !== 'move' || !f.from) continue;
       const p = 1 - Math.max(0, f.rem) / Math.max(1, f.total);
       const x = f.from.x + (f.to.x - f.from.x) * p;
       const y = f.from.y + (f.to.y - f.from.y) * p;
@@ -192,7 +229,15 @@ export function createView(canvas) {
       ctx.fillText(`遅延中のロット ${counts.late}`, X(L.zones.ship.x) + 3, Y(L.zones.ship.y) + 2 + fs * 1.4);
     }
     ctx.fillStyle = COLORS.text;
-    const phase = sim.shift === 0 ? '1直' : sim.shift === 1 ? '2直' : sim.officeOn ? '事務所' : sim.cal.isWorkday(sim.day) ? '休憩・夜間' : '休日';
+    if (sim.machines.length) {
+      lastT = sim.t;
+      for (const m of sim.machines) {
+        lastBusy[m.id] = m.busyAcc;
+        lastDown[m.id] = m.downAcc;
+        lastMaint[m.id] = m.maintAcc;
+      }
+    }
+    const phase = sim.overtimeNow ? '2直 残業' : sim.shift === 0 ? '1直' : sim.shift === 1 ? '2直' : sim.officeOn ? '事務所' : sim.cal.isWorkday(sim.day) ? '休憩・夜間' : '休日';
     ctx.fillText(`${phase}  出荷 ${counts.pack ? '待ち' + counts.pack : ''}`, X(L.zones.ship.x) + 3, Y(L.zones.ship.y + L.zones.ship.h) - fs - 2);
   }
 

@@ -47,6 +47,11 @@ quality:
   scale: 1                  # 不良の率の倍率(差を見やすくしたいときに上げる)
   sample: 3                 # 抜き取り(1 ロット 3 個)
 
+# 不良の確率が初期値の 3 倍を超えたら、2 直が 24:00 から 2 時間の残業をして、遅れの解消をもくろむ
+overtime:
+  defectMultiple: 3
+  minutes: 120
+
 # 上下の差(紙・エクセル / pms_app)は、config.js の variants。ここで上書きできる。
 variants:
   paper:
