@@ -1,0 +1,72 @@
+# シミュレーターの条件。書かない項目は、src/engine/config.js の既定値。
+# 値の意味は CLAUDE.md の「追加する条件」。
+version: 1
+seed: 12345            # 乱数の種(上下で共通)
+period:
+  years: 3             # 比較の単位(3 年)
+  warmupDays: 30       # 助走(集計しない)
+  startDate: "2027-01-04"   # 月曜
+
+calendar:
+  workdaysPerMonth: 21   # 稼働日は月 21 日(0 = 月〜金から祝日を除く)
+
+people:
+  sales: 10
+  planning: 5          # 生産管理
+  production: 90       # 製造(2 交代。各直 45 人)
+  maintenance: 10      # 設備保守
+  inspection: 5
+  shipping: 5
+  newcomerRatio: 0.2   # 新人の割合(動作が 2〜3 倍)
+
+equipment:
+  machines: { cutting: 8, turning: 8, milling: 8, grinding: 6, drilling: 4, welding: 3, assembly: 3 }
+  inspection: 20
+  forklifts: 2
+  autoRatio: 0.3       # 自動運転(無人)の工程の割合
+  maintMinutes: 240    # 月 1 回、各設備が 0.5 日(労働時間 8 時間の半分 = 240 分)停止する(保守の人が付く)
+
+process:
+  ratePerMin: 100      # 工数単価(円/分)。工程の時間 = 工程単価 ÷ これ
+
+order:
+  drainDays: 0         # 最後の注文の締め(0 = 終了まで注文が来る。期間内に出荷した分だけが売上。仕掛は売上にしない)
+  lotSize: 10
+  lots: [2, 50]        # 注文 = 20〜500 個
+  price: [2000, 200000]
+  rush: 0.05           # 特急
+  shorten: 0.05        # 納期短縮の要求
+  cancel: 0.01         # キャンセル(注文ごと 1%)
+  arrivalLoad: 1.7     # 到着する注文の量(キャパに対する割合)
+  suppliedRatio: 0.6   # 顧客の支給品
+
+sales:
+  overCapacityAccept: 0.2   # キャパオーバーでも、売上が目標に届かないとき受注する確率
+  targetAnnual: 5000000000  # 売上の目標値(1 年 50 億円。月に割って、月初からの進捗で判定)
+
+quality:
+  baseDefect: 0.001        # 初期の不良(1 個あたり 0.1%)
+  perDelayDay: 0.00005      # 遅延が続く 1 日ごとに +0.005%
+  cap: 0.0005               # 上限 +0.05%
+  scale: 1                  # 不良の率の倍率(差を見やすくしたいときに上げる)
+  sample: 3                 # 抜き取り(1 ロット 3 個)
+
+# 不良の確率が初期値の 3 倍を超えたら、2 直が 24:00 から 2 時間の残業をして、遅れの解消をもくろむ
+overtime:
+  defectMultiple: 3
+  minutes: 120
+  defectPerDay: 0
+  defectCap: 0.05
+
+# 上下の差(紙・エクセル / pms_app)は、config.js の variants。ここで上書きできる。
+variants:
+  paper:
+    mrpError: 0.4           # エクセルの手計算で間違える確率
+    handoff: { base: 30, perMillion: 10, cap: 480 }   # 営業 → 生産管理の伝票回し(分)= base + 注文金額(百万円)× perMillion
+  app:
+    mrpError: 0
+    handoff: { base: 5, perMillion: 1, cap: 60 }
+
+# 納期遅延の罰: 直近 30 日の残業が 20 時間を超えているあいだ、新しい注文を取りこぼす
+penalty:
+  dropOvertimeHours: 20

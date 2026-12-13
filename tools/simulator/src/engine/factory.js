@@ -98,7 +98,7 @@ function newMetrics() {
     produced: 0, internalDef: 0, escapedDef: 0, defCost: 0, claims: 0, remakes: 0, rechecks: 0, reworkDone: 0,
     mrpRuns: 0, mrpErrors: 0, entryErrors: 0, reMrp: 0,
     searches: 0, lostLots: 0, instrLost: 0, misreads: 0, overflow: 0, outsourced: 0,
-    failures: 0, downMin: 0, inquiries: 0, maints: 0, otDays: 0, otDaysRate: 0, otDaysLate: 0, otDaysDefect: 0, otMin: 0,
+    failures: 0, downMin: 0, inquiries: 0, maints: 0, otDays: 0, otDaysRate: 0, otDaysLate: 0, otDaysDefect: 0, dropped: 0, lateCanceled: 0, otMin: 0,
     pt: {},
   };
 }
@@ -169,6 +169,7 @@ export class Sim {
     this.dayDefCost = new Float64Array(n);
     this.dayProd = new Int32Array(n);
     this.otStreak = 0;
+    this.otDayMin = new Float32Array(n); // 日ごとの残業の分(直近 30 日の合計で、注文の取りこぼしを決める)
     this.lastWorkday = -1;
     this.dayOT = new Uint8Array(n); // その日の夜(翌日の 0 時から)に、残業をする日
     this.overtimeNow = false;
@@ -225,6 +226,7 @@ export class Sim {
       this.shift = 1; // 2 直の残業(前の日の夜の続き)
       this.overtimeNow = true;
       this.M.otMin += this.dt;
+      this.otDayMin[day] += this.dt;
     }
     this.officeOn = cal.officeOn(t);
 
@@ -300,6 +302,18 @@ export class Sim {
     if (this.V.loadSnapshot) {
       this.loadSnap = new Map();
       for (const o of this.active) this.loadSnap.set(o.id, o.remHours);
+    }
+    const lc = this.cfg.penalty.lateCancel;
+    if (lc.prob > 0) {
+      // 納期遅延の罰: 納期を graceDays 日過ぎても出荷できない注文を、顧客が取り消す(1 注文につき 1 回だけ決める)
+      const cut = this.active.filter((o) => !o.internal && !o.lateChecked && this.t > o.dueT + lc.graceDays * 1440);
+      for (const o of cut) {
+        o.lateChecked = true;
+        if (rngFor(this.cfg.seed, 'lateCancel', o.id).chance(lc.prob)) {
+          this.M.lateCanceled++;
+          this.cancelOrder(o);
+        }
+      }
     }
     let late = 0;
     for (const o of this.active) if (!o.internal && this.t > o.dueT) late++;
@@ -414,6 +428,13 @@ export class Sim {
 
   decide(o) {
     const M = this.M;
+    const lim = this.cfg.penalty.dropOvertimeHours;
+    if (lim > 0 && this.sumDays(this.otDayMin, this.day - 29, this.day) / 60 > lim) {
+      // 納期遅延の罰: 直近 30 日の残業が lim 時間を超えているあいだは、新しい注文を取りこぼす
+      M.dropped++;
+      M.rejected++;
+      return;
+    }
     let ok = this.acceptAll || this.canAccept(o, o.dueT, o.estHours);
     let over = false;
     if (!ok && this.belowTarget() && this.rng.chance(this.cfg.sales.overCapacityAccept)) {

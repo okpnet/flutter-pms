@@ -49,6 +49,9 @@ export const DEFAULTS = {
     rushFactor: 0.5, errorDays: [2, 7],
   },
   sales: { overCapacityAccept: 0.2, targetAnnual: 5000000000, planningUtil: 0.95, capacityUtil: 0.85 },
+  // 納期遅延の罰(どちらも、既定は無し)。lateCancel = 納期を graceDays 日過ぎても出荷できない注文を、顧客が prob の確率で取り消す。
+  // dropOvertimeHours = 直近 30 日の残業が、この時間を超えているあいだ、新しい注文を取りこぼす(0 = しない)。
+  penalty: { lateCancel: { prob: 0, graceDays: 7 }, dropOvertimeHours: 0 },
   quality: {
     baseDefect: 0.0005, perDelayDay: 0.00005, cap: 0.0005, scale: 1,
     sample: 3, claimDays: [5, 30], trustPenalty: 0.05, trustDays: 90,

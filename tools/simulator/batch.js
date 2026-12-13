@@ -31,7 +31,7 @@ function runOne(seed) {
       売上: s.rev, 出荷: s.ship, 納期遵守率: s.otr, 不良率: s.defRate, 不良個数: s.def, 不良金額: s.defCost,
       受注: s.accepted, 断り: s.rejected, 目標未達で受注: s.acceptedOver, 平均リードタイム日: s.avgLead, 平均遅れ日: s.avgLate,
       設備稼働率: s.util, 探した回数: s.M.searches, 見つからない: s.M.lostLots, MRP誤り: s.M.mrpErrors, クレーム: s.M.claims,
-      キャンセル: s.M.canceled, 故障: s.M.failures, あふれ外注: s.M.outsourced, 人の時間: s.M.pt,
+      キャンセル: s.M.canceled, 遅れで取消: s.M.lateCanceled, 取りこぼし: s.M.dropped, 残業月平均時間: s.M.otMin / 60 / s.months, 故障: s.M.failures, あふれ外注: s.M.outsourced, 人の時間: s.M.pt,
     };
   }
   res.ms = Date.now() - t0;
@@ -48,7 +48,7 @@ for (let i = 0; i < n; i++) {
   );
 }
 
-const keys = ['売上', '出荷', '納期遵守率', '不良率', '不良個数', '不良金額', '受注', '断り', '平均リードタイム日', '設備稼働率', '探した回数', 'クレーム'];
+const keys = ['売上', '出荷', '納期遵守率', '不良率', '不良個数', '不良金額', '受注', '断り', '平均リードタイム日', '設備稼働率', '探した回数', 'クレーム', '遅れで取消', '取りこぼし', '残業月平均時間'];
 const stat = (arr) => {
   const m = arr.reduce((a, b) => a + b, 0) / arr.length;
   const sd = Math.sqrt(arr.reduce((a, b) => a + (b - m) ** 2, 0) / arr.length);
