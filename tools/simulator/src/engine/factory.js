@@ -1154,6 +1154,7 @@ export class Sim {
     const base = this.dayBase;
     const from30 = Math.max(base, d - 29);
     const M = this.M;
+    const months = Math.max(1, (d - base) / 30.4375); // 残業の月平均の分母(最初の 1 か月は、1 か月として割る)
     const rev = this.sumDays(this.dayRev, base, d);
     const rev30 = this.sumDays(this.dayRev, from30, d);
     const ship = this.sumDays(this.dayShip, base, d);
@@ -1175,7 +1176,7 @@ export class Sim {
       rev, rev30, ship, ship30, on, on30,
       otr: ship ? on / ship : null, otr30: ship30 ? on30 / ship30 : null,
       def, def30, prod, prod30, defRate: prod ? def / prod : 0, defRate30: prod30 ? def30 / prod30 : 0,
-      defCost, defCost30, wip, activeOrders: this.active.length, late: this.lateCount, delayDays: this.delayDays,
+      defCost, defCost30, wip, activeOrders: this.active.length, months, late: this.lateCount, delayDays: this.delayDays,
       util: run / prodMin, accepted: M.accepted, rejected: M.rejected, acceptedOver: M.acceptedOver,
       avgLead: M.shipped ? M.leadSum / M.shipped : 0, avgLate: M.shipped - M.onTime > 0 ? M.lateDays / (M.shipped - M.onTime) : 0,
       pDefect: this.pDefect(), M,

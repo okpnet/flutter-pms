@@ -1499,6 +1499,7 @@ class Sim {
     const base = this.dayBase;
     const from30 = Math.max(base, d - 29);
     const M = this.M;
+    const months = Math.max(1, (d - base) / 30.4375); // 残業の月平均の分母(最初の 1 か月は、1 か月として割る)
     const rev = this.sumDays(this.dayRev, base, d);
     const rev30 = this.sumDays(this.dayRev, from30, d);
     const ship = this.sumDays(this.dayShip, base, d);
@@ -1520,7 +1521,7 @@ class Sim {
       rev, rev30, ship, ship30, on, on30,
       otr: ship ? on / ship : null, otr30: ship30 ? on30 / ship30 : null,
       def, def30, prod, prod30, defRate: prod ? def / prod : 0, defRate30: prod30 ? def30 / prod30 : 0,
-      defCost, defCost30, wip, activeOrders: this.active.length, late: this.lateCount, delayDays: this.delayDays,
+      defCost, defCost30, wip, activeOrders: this.active.length, months, late: this.lateCount, delayDays: this.delayDays,
       util: run / prodMin, accepted: M.accepted, rejected: M.rejected, acceptedOver: M.acceptedOver,
       avgLead: M.shipped ? M.leadSum / M.shipped : 0, avgLate: M.shipped - M.onTime > 0 ? M.lateDays / (M.shipped - M.onTime) : 0,
       pDefect: this.pDefect(), M,
@@ -1971,7 +1972,7 @@ const CARDS = [
 
 const ROWS = [
   ['accept', '受注 / 断り'], ['late', '遅延中の注文'], ['wip', '仕掛(ロット)'], ['lead', '平均リードタイム'],
-  ['util', '設備稼働率'], ['pdef', '今の不良の確率'], ['ot', '残業 合計'], ['otr', ' ├ 不良率が高い'], ['otl', ' ├ 納期遅延が発生'], ['otd', ' └ 不良が発生'], ['search', '探した回数'],
+  ['util', '設備稼働率'], ['pdef', '今の不良の確率'], ['ot', '残業 月平均'], ['otr', ' ├ 不良率が高い'], ['otl', ' ├ 納期遅延が発生'], ['otd', ' └ 不良が発生'], ['search', '探した回数'],
   ['mrp', 'MRP の誤り'], ['claim', 'クレーム'], ['fail', '故障 / 定期保全'],
 ];
 
@@ -2026,10 +2027,11 @@ function createPanel(el, label) {
       put(cell.lead, `${s.avgLead.toFixed(1)} 日`);
       put(cell.util, fmtPct(s.util, 0));
       put(cell.pdef, fmtPct4(s.pDefect));
-      put(cell.ot, `${s.M.otDays} 日 ・ ${(s.M.otMin / 60).toFixed(0)} 時間`);
-      put(cell.otr, `${s.M.otDaysRate} 日(夜)`);
-      put(cell.otl, `${s.M.otDaysLate} 日(夜)`);
-      put(cell.otd, `${s.M.otDaysDefect} 日(夜)`);
+      const mo = (x) => (x / s.months).toFixed(1);
+      put(cell.ot, `${mo(s.M.otDays)} 日 ・ ${(s.M.otMin / 60 / s.months).toFixed(1)} 時間 /月`);
+      put(cell.otr, `${mo(s.M.otDaysRate)} 日(夜)/月`);
+      put(cell.otl, `${mo(s.M.otDaysLate)} 日(夜)/月`);
+      put(cell.otd, `${mo(s.M.otDaysDefect)} 日(夜)/月`);
       put(cell.search, `${s.M.searches}(見つからない ${s.M.lostLots})`);
       put(cell.mrp, `${s.M.mrpErrors} / ${s.M.mrpRuns}`);
       put(cell.claim, `${s.M.claims}`);
