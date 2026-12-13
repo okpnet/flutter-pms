@@ -19,13 +19,13 @@ export const DEFAULTS = {
     },
   },
   people: {
-    sales: 10, planning: 5, production: 20, maintenance: 3, inspection: 5, shipping: 5,
+    sales: 10, planning: 5, production: 90, maintenance: 10, inspection: 5, shipping: 5,
     newcomerRatio: 0.2, newcomerFactor: [2, 3], walkSpeed: 1.2, slotsPerWorker: 2,
   },
   equipment: {
     machines: { cutting: 8, turning: 8, milling: 8, grinding: 6, drilling: 4, welding: 3, assembly: 3 },
     inspection: 20, forklifts: 2, forkliftSpeed: 2,
-    mtbfHours: 480, repair: [30, 240], minorRatio: 0.3, maintMinutes: 120, autoRatio: 0.3,
+    mtbfHours: 480, repair: [30, 240], minorRatio: 0.3, maintMinutes: 240, autoRatio: 0.3,
   },
   market: { customers: 20, suppliers: 30, contractors: 20, items: 500, carriers: 5, topCustomers: 5, topShare: 0.6 },
   order: {
@@ -35,7 +35,8 @@ export const DEFAULTS = {
     surfaceRatio: 0.3, specialRatio: 0.05, suppliedRatio: 0.6, bigSize: 300,
   },
   process: {
-    machiningRatio: 0.4, wage: 8000, procs: [3, 8], setup: [15, 90], quickSetup: 5,
+    machiningRatio: 0.4, ratePerMin: 100, // 工数単価(円/分)
+    procs: [3, 8], setup: [15, 90], quickSetup: 5,
     newItemSetupFactor: 1.5, handlingMin: 2,
     outsource: { surface: [3, 5], special: [5, 10], overflow: [3, 7], overflowWaitDays: 3 },
   },
@@ -44,7 +45,7 @@ export const DEFAULTS = {
     supplyLead: [3, 10], supplyLate: { prob: 0.08, days: [1, 7] }, supplyShort: { prob: 0.01, days: 7 },
     rushFactor: 0.5, errorDays: [2, 7],
   },
-  sales: { overCapacityAccept: 0.2, targetRatio: 0.85, planningUtil: 0.95, capacityUtil: 0.85, targetMonthly: 'auto' },
+  sales: { overCapacityAccept: 0.2, targetAnnual: 5000000000, planningUtil: 0.95, capacityUtil: 0.85 },
   quality: {
     baseDefect: 0.00003, perDelayDay: 0.00005, cap: 0.0005, scale: 1,
     sample: 3, claimDays: [5, 30], trustPenalty: 0.05, trustDays: 90,
@@ -55,6 +56,7 @@ export const DEFAULTS = {
     paper: {
       label: 'pms_appなし(紙伝票・エクセル)',
       orderEntryMin: 20, entryError: 0.01, mrpMin: [30, 60], mrpError: 0.4,
+      handoff: { base: 30, perMillion: 10, cap: 480 }, // 営業 → 生産管理の伝票回し(分)= base + 注文金額(百万円)× perMillion
       searchMin: [5, 20], lostLotProb: 0.02, lostLotMin: 240, recordMin: 2, scanMin: 0, labelMin: 0, misread: 0,
       batchRelease: true, instructionLost: 0.01, changeMiss: 0.03,
       loadSnapshot: true, loadError: 0.15, detectLagDays: [0, 1],
@@ -64,6 +66,7 @@ export const DEFAULTS = {
     app: {
       label: 'pms_appあり(バーコード・ラベル)',
       orderEntryMin: 10, entryError: 0.01, mrpMin: [5, 5], mrpError: 0,
+      handoff: { base: 5, perMillion: 1, cap: 60 },
       searchMin: [0, 0], lostLotProb: 0, lostLotMin: 0, recordMin: 2, scanMin: 2, labelMin: 2, misread: 0.005,
       batchRelease: false, instructionLost: 0, changeMiss: 0,
       loadSnapshot: false, loadError: 0, detectLagDays: [0, 0],

@@ -59,6 +59,7 @@ export function createPanel(el, label) {
         ['探した回数', `${s.M.searches}(見つからない ${s.M.lostLots})`],
         ['MRP の誤り', `${s.M.mrpErrors} / ${s.M.mrpRuns}`],
         ['クレーム', `${s.M.claims}`],
+        ['故障 / 定期保全', `${s.M.failures} / ${s.M.maints} 回`],
       ];
       tbody.innerHTML = rows.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('');
     },

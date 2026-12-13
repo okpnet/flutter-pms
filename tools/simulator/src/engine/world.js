@@ -42,7 +42,7 @@ export function buildWorld(cfg) {
       const idx = r.weighted(pool.map((p) => p.w));
       const type = pool[idx].t;
       pool.splice(idx, 1);
-      const pieceMin = Math.max(0.5, ((price * pr.machiningRatio) / total / pr.wage) * 60);
+      const pieceMin = Math.max(0.5, (price * pr.machiningRatio) / total / pr.ratePerMin);
       route.push({ kind: 'machine', type, pieceMin, setup: r.range(pr.setup[0], pr.setup[1]), auto: r.chance(cfg.equipment.autoRatio) });
     }
     for (const out of outs) route.push({ kind: 'out', out });
@@ -125,7 +125,8 @@ export function buildWorld(cfg) {
     });
     const calDays = Math.ceil(0.45 * 365);
     const naive = 1000; // 詰め込みの量(1 日の注文の数。多めに)
-    const satLambda = Math.min(naive, (3 * 400) / meanHours);
+    const totalMachines = Object.values(cfg.equipment.machines).reduce((a, b) => a + b, 0);
+    const satLambda = Math.min(naive, (4 * totalMachines * 16) / meanHours);
     const calWorld = {
       cfg: calCfg, cal, layout, items, supplierLead, types, estHours, horizonDays, capHoursPerDay: 1e9, targetMonthly: 0,
       candidates: genCandidates(satLambda, 'calibration-orders', calDays),
@@ -150,10 +151,7 @@ export function buildWorld(cfg) {
   capHoursPerDay *= cfg.sales.capacityUtil;
   const lambda = (o.arrivalLoad * capHoursPerDay) / meanHours; // 稼働日あたりの注文の件数
   const revPerHour = meanRevenue / meanHours;
-  const targetMonthly =
-    cfg.sales.targetMonthly === 'auto'
-      ? cfg.sales.targetRatio * capHoursPerDay * 21 * revPerHour
-      : Number(cfg.sales.targetMonthly);
+  const targetMonthly = cfg.sales.targetAnnual / 12; // 売上(受注)の目標。1 年の目標を月に割る
   const candidates = genCandidates(lambda, 'orders', horizonDays - 60); // 最後の 2 か月は、注文を出さない(出荷まで見届ける)
 
   return {

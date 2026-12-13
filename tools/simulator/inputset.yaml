@@ -10,8 +10,8 @@ period:
 people:
   sales: 10
   planning: 5          # 生産管理
-  production: 20       # 製造(2 交代。各直 10 人)
-  maintenance: 3       # 設備保守
+  production: 90       # 製造(2 交代。各直 45 人)
+  maintenance: 10      # 設備保守
   inspection: 5
   shipping: 5
   newcomerRatio: 0.2   # 新人の割合(動作が 2〜3 倍)
@@ -21,6 +21,10 @@ equipment:
   inspection: 20
   forklifts: 2
   autoRatio: 0.3       # 自動運転(無人)の工程の割合
+  maintMinutes: 240    # 月 1 回、各設備が 0.5 日(労働時間 8 時間の半分 = 240 分)停止する(保守の人が付く)
+
+process:
+  ratePerMin: 100      # 工数単価(円/分)。工程の時間 = 工程単価 ÷ これ
 
 order:
   lotSize: 10
@@ -34,8 +38,7 @@ order:
 
 sales:
   overCapacityAccept: 0.2   # キャパオーバーでも、売上が目標に届かないとき受注する確率
-  targetRatio: 0.85         # 売上の目標値(キャパを満たしたときの売上に対する割合)
-  targetMonthly: auto       # 数値(円/月)で指定してもよい
+  targetAnnual: 5000000000  # 売上の目標値(1 年 50 億円。月に割って、月初からの進捗で判定)
 
 quality:
   baseDefect: 0.00003       # 初期の不良(1 個あたり 0.003%)
@@ -48,5 +51,7 @@ quality:
 variants:
   paper:
     mrpError: 0.4           # エクセルの手計算で間違える確率
+    handoff: { base: 30, perMillion: 10, cap: 480 }   # 営業 → 生産管理の伝票回し(分)= base + 注文金額(百万円)× perMillion
   app:
     mrpError: 0
+    handoff: { base: 5, perMillion: 1, cap: 60 }

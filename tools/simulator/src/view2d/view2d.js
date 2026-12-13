@@ -147,8 +147,8 @@ export function createView(canvas) {
         x = f ? f.to.x : wip.x + 2;
         y = f ? f.to.y : wip.y + 3;
       } else {
-        x = wip.x + 2 + (idleIdx % 9) * 2;
-        y = wip.y + 3.5 + Math.floor(idleIdx / 9) * 1.8;
+        x = wip.x + 1.5 + (idleIdx % 16) * 1.25;
+        y = wip.y + 3 + Math.floor(idleIdx / 16) * 1.3;
         idleIdx++;
       }
       ctx.fillStyle = wk.newcomer ? COLORS.newcomer : COLORS.worker;

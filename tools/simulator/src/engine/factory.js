@@ -98,7 +98,7 @@ function newMetrics() {
     produced: 0, internalDef: 0, escapedDef: 0, defCost: 0, claims: 0, remakes: 0, rechecks: 0, reworkDone: 0,
     mrpRuns: 0, mrpErrors: 0, entryErrors: 0, reMrp: 0,
     searches: 0, lostLots: 0, instrLost: 0, misreads: 0, overflow: 0, outsourced: 0,
-    failures: 0, downMin: 0, inquiries: 0,
+    failures: 0, downMin: 0, inquiries: 0, maints: 0,
     pt: {},
   };
 }
@@ -404,7 +404,12 @@ export class Sim {
     const c = o.cand;
     if (c.cancel) this.at(o.accT + c.cancelAt * span, () => this.cancelOrder(o));
     if (c.shorten) this.at(o.accT + c.shortenAt * span, () => this.onShortenRequest(o, c.shortenCut));
-    this.desk.planning.add(this.between(this.V.mrpMin) * this.fac(), this.t, 'mrp', () => this.mrpDone(o));
+    // 営業が生産管理へ伝票を回す(注文金額が大きいほど時間がかかる)→ 生産管理の MRP
+    const h = this.V.handoff;
+    const handoff = Math.min(h.cap, h.base + (o.revenue / 1e6) * h.perMillion);
+    this.desk.sales.add(handoff * this.fac(), this.t, 'handoff', () => {
+      this.desk.planning.add(this.between(this.V.mrpMin) * this.fac(), this.t, 'mrp', () => this.mrpDone(o));
+    });
   }
 
   onShortenRequest(o, cut) {
@@ -876,6 +881,7 @@ export class Sim {
         m.pendingMaint = false;
         m.state = 'maint';
         m.rem = q.maintMinutes;
+        this.M.maints++;
       }
     }
     void cal;
@@ -1009,7 +1015,7 @@ export class Sim {
     let att = this.attended;
     for (const m of this.machines) {
       if (free.length === 0 || att >= slotCap) break;
-      if (m.state !== 'idle') continue;
+      if (m.state !== 'idle' || m.pendingMaint) continue; // 保全の順番の設備は、新しい作業をしない
       const qu = this.queues[m.type];
       if (qu.length === 0) continue;
       const lot = this.pick(qu);
