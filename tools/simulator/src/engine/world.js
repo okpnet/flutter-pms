@@ -152,7 +152,7 @@ export function buildWorld(cfg) {
   const lambda = (o.arrivalLoad * capHoursPerDay) / meanHours; // 稼働日あたりの注文の件数
   const revPerHour = meanRevenue / meanHours;
   const targetMonthly = cfg.sales.targetAnnual / 12; // 売上(受注)の目標。1 年の目標を月に割る
-  const candidates = genCandidates(lambda, 'orders', horizonDays - 60); // 最後の 2 か月は、注文を出さない(出荷まで見届ける)
+  const candidates = genCandidates(lambda, 'orders', horizonDays - (o.drainDays ?? 60)); // 最後の drainDays 日は、注文を出さない(出荷まで見届ける。0 = 終了まで注文が来て、期間内に出荷した分だけが売上)
 
   return {
     cfg, cal, layout, items, candidates, supplierLead, types, estHours,

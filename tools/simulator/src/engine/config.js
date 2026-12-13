@@ -34,7 +34,7 @@ export const DEFAULTS = {
   order: {
     lotSize: 10, lots: [2, 50], price: [2000, 200000], size: [10, 1000],
     rush: 0.05, rushDivisor: 3, shorten: 0.05, shortenCut: [0.2, 0.5], cancel: 0.01,
-    arrivalLoad: 1.0, newItemRatio: 0.3, stdLeadDays: 20, surfaceExtra: 5, specialExtra: 10,
+    arrivalLoad: 1.0, drainDays: 60, newItemRatio: 0.3, stdLeadDays: 20, surfaceExtra: 5, specialExtra: 10,
     surfaceRatio: 0.3, specialRatio: 0.05, suppliedRatio: 0.6, bigSize: 300,
   },
   process: {
