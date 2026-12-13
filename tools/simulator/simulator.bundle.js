@@ -133,7 +133,8 @@ const DEFAULTS = {
   sales: { overCapacityAccept: 0.2, targetAnnual: 5000000000, planningUtil: 0.95, capacityUtil: 0.85 },
   // 納期遅延の罰(どちらも、既定は無し)。lateCancel = 納期を graceDays 日過ぎても出荷できない注文を、顧客が prob の確率で取り消す。
   // dropOvertimeHours = 直近 30 日の残業が、この時間を超えているあいだ、新しい注文を取りこぼす(0 = しない)。
-  penalty: { lateCancel: { prob: 0, graceDays: 7 }, dropOvertimeHours: 0 },
+  // dropMonthlyOvertimeHours = その月の残業の合計が、この時間を超えたら、その月の残りの注文を取りこぼす(0 = しない)。
+  penalty: { lateCancel: { prob: 0, graceDays: 7 }, dropOvertimeHours: 0, dropMonthlyOvertimeHours: 0 },
   quality: {
     baseDefect: 0.0005, perDelayDay: 0.00005, cap: 0.0005, scale: 1,
     sample: 3, claimDays: [5, 30], trustPenalty: 0.05, trustDays: 90,
@@ -548,6 +549,7 @@ class Sim {
     this.dayDefCost = new Float64Array(n);
     this.dayProd = new Int32Array(n);
     this.otStreak = 0;
+    this.otMonthMin = 0; // その月の残業の分(月が変わると 0 に戻る)
     this.otDayMin = new Float32Array(n); // 日ごとの残業の分(直近 30 日の合計で、注文の取りこぼしを決める)
     this.lastWorkday = -1;
     this.dayOT = new Uint8Array(n); // その日の夜(翌日の 0 時から)に、残業をする日
@@ -606,6 +608,7 @@ class Sim {
       this.overtimeNow = true;
       this.M.otMin += this.dt;
       this.otDayMin[day] += this.dt;
+      this.otMonthMin += this.dt;
     }
     this.officeOn = cal.officeOn(t);
 
@@ -636,6 +639,7 @@ class Sim {
     if (mk !== this.monthKey) {
       this.monthKey = mk;
       this.intakeMonth = 0;
+      this.otMonthMin = 0;
     }
     if (cal.isWorkday(day)) {
       // 残業の夜が続いた稼働日の数(残業のない稼働日で 0 に戻る)。疲れによる不良の増加に使う
@@ -808,7 +812,8 @@ class Sim {
   decide(o) {
     const M = this.M;
     const lim = this.cfg.penalty.dropOvertimeHours;
-    if (lim > 0 && this.sumDays(this.otDayMin, this.day - 29, this.day) / 60 > lim) {
+    const limM = this.cfg.penalty.dropMonthlyOvertimeHours;
+    if ((limM > 0 && this.otMonthMin / 60 > limM) || (lim > 0 && this.sumDays(this.otDayMin, this.day - 29, this.day) / 60 > lim)) {
       // 納期遅延の罰: 直近 30 日の残業が lim 時間を超えているあいだは、新しい注文を取りこぼす
       M.dropped++;
       M.rejected++;
