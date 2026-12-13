@@ -224,6 +224,7 @@ PurchaseRecPage: &PurchaseRecPage
 # trans_purchase_recの台帳の読み込み(発注明細を決めずに、受入実績の全体を引く。受入実績の台帳 e_purchaserec 用)
 PurchaseRecLedgerPage:
   kind: read
+  lightRead: true # 一覧の列だけを読む(子のレコード数は読まない)
   from: trans_purchase_rec
   filter: true
   requiredWhere:

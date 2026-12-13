@@ -351,8 +351,8 @@
                 +   文書コンテンツ情報[DocumentContentPageEdit]
                 +   文書コンテンツ体系情報[DocumentContentTreePageEdit]<!--親の付け替え(ドラッグ&ドロップ)-->
 1.  レポート
-    +   レポートひな形台帳[ReportPage]
-        +   レポートひな形情報[ReportPageEdit]
+    +   レポートひな形台帳[ReportForScreenPage]
+        +   レポートひな形情報[ReportMasterPageEdit,ReportMasterPageCreate]
 1.  異常報告
     +   異常報告台帳[ComplaintPage]
     +   異常の種類別一覧[ComplaintKindPage]<!--外部の異常・内部の異常(v_complaint_kind)-->
@@ -554,7 +554,6 @@
         +   OrderDetailPlanning 台帳[OrderDetailPlanningPage]<!--受注明細の計画状況(未計画かどうか)-->
     1.  quality_document_model/document.yaml
         +   QualityDocumentFileBody 項目[QualityDocumentFileBodyFields]<!--ファイル(trans_file)の名前・種類-->
-        +   DocumentReport 台帳[DocumentReportPage]
     1.  quality_model/complaint.yaml
         +   ComplaintFileBody 項目[ComplaintFileBodyFields]<!--ファイル(trans_file)の名前・種類-->
     1.  resource_model/equipment_tag.yaml
@@ -718,3 +717,121 @@
         +   AuditCheckitemLedger 台帳[AuditCheckitemLedgerPage]<!--監査標準の項目(判定の式つき)-->
         +   AuditCheckitemLedger 情報[AuditCheckitemLedgerPageEdit]
         +   AuditCheckitemLedger 登録[AuditCheckitemLedgerPageCreate]
+1.  2026-12 追加分(page.md に未記載だったモデルの定義。モデルパッケージの YAML ごと)
+    1.  announcement_model/announcement.yaml
+        +   Announcement 台帳[AnnouncementPage]
+        +   AnnouncementMarkRead 登録[AnnouncementMarkReadPageCall]
+    1.  barcode_entry_model/scan.yaml
+        +   ScanReplacedWorkPlan 台帳[ScanReplacedWorkPlanPage]
+    1.  cost_model/cost.yaml
+        +   CostItemUnit 台帳[CostItemUnitPage]
+        +   CostItemValuation 台帳[CostItemValuationPage]
+        +   CostVisiterValuation 台帳[CostVisiterValuationPage]
+        +   CostWorkRecord 台帳[CostWorkRecordPage]
+    1.  document_approval_model/document_approval.yaml
+        +   DocumentRequestApproval 登録[DocumentRequestApprovalPageCall]
+    1.  item_model/item_provision.yaml
+        +   ItemProvision 台帳[ItemProvisionPage]
+        +   ItemProvision 情報[ItemProvisionPageEdit]
+        +   ItemProvision 登録[ItemProvisionPageCreate]
+    1.  item_model/item_supplier.yaml
+        +   ItemSupplier 登録[ItemSupplierPageCreate]
+    1.  item_model/item_supplier_cost.yaml
+        +   ItemSupplierCost 台帳[ItemSupplierCostPage]
+    1.  manual_model/manual.yaml
+        +   ManualRequestApproval 登録[ManualRequestApprovalPageCall]
+    1.  plan_change_model/change_reason.yaml
+        +   ChangeReason 台帳[ChangeReasonPage]
+    1.  plan_change_model/plan_change.yaml
+        +   PlanChangeOrderDetailCancel 登録[PlanChangeOrderDetailCancelPageCall]
+        +   PlanChangeOrderDetailSetStop 登録[PlanChangeOrderDetailSetStopPageCall]
+    1.  production_plan_model/operations_plan_unreserved.yaml
+        +   OperationsPlanUnreserved 台帳[OperationsPlanUnreservedPage]
+    1.  production_plan_model/plan.yaml
+        +   WorkPlanReorder 登録[WorkPlanReorderPageCall]
+        +   WorkPlanReplace 登録[WorkPlanReplacePageCall]
+        +   WorkPlanAdd 登録[WorkPlanAddPageCall]
+        +   ProductionOrderRegister 登録[ProductionOrderRegisterPageCall]
+    1.  purchasing_model/purchase.yaml
+        +   PurchaseRecLedger 台帳[PurchaseRecLedgerPage]
+        +   PurchaseRecVisiterLedger 台帳[PurchaseRecVisiterLedgerPage]
+        +   PurchaseRecCertification 台帳[PurchaseRecCertificationPage]
+        +   PurchaseRecCertification 情報[PurchaseRecCertificationPageEdit]
+        +   PurchaseRecCertification 登録[PurchaseRecCertificationPageCreate]
+    1.  purchasing_model/purchase_amount_series.yaml
+        +   PurchaseDetailAmountGraph 台帳[PurchaseDetailAmountGraphPage]
+    1.  purchasing_model/purchase_detail_unreserved.yaml
+        +   PurchaseDetailUnreserved 台帳[PurchaseDetailUnreservedPage]
+    1.  purchasing_model/purchase_rec_amount.yaml
+        +   PurchaseRecAmountGraph 台帳[PurchaseRecAmountGraphPage]
+    1.  purchasing_model/unrecognized.yaml
+        +   Unrecognized 登録[UnrecognizedPageCreate]
+        +   UnrecognizedDetail 登録[UnrecognizedDetailPageCreate]
+    1.  quality_model/complaint.yaml
+        +   ComplaintRegister 登録[ComplaintRegisterPageCall]
+        +   ComplaintEquipment 登録[ComplaintEquipmentPageCreate]
+        +   ComplaintProcess 登録[ComplaintProcessPageCreate]
+        +   ComplaintKindPurchaseRec 登録[ComplaintKindPurchaseRecPageCreate]
+        +   ComplaintKindWork 登録[ComplaintKindWorkPageCreate]
+        +   ComplaintOrder 登録[ComplaintOrderPageCreate]
+        +   ComplaintStakeholder 登録[ComplaintStakeholderPageCreate]
+        +   ComplaintList 台帳[ComplaintListPage]
+        +   ComplaintWorkRecordLookup 台帳[ComplaintWorkRecordLookupPage]
+        +   ComplaintVisiterLookup 台帳[ComplaintVisiterLookupPage]
+    1.  quality_model/complaint_graph.yaml
+        +   ComplaintKindCost 台帳[ComplaintKindCostPage]
+        +   ComplaintRateItem 台帳[ComplaintRateItemPage]
+    1.  quality_model/rate_series.yaml
+        +   WorkPlanEfficiency 台帳[WorkPlanEfficiencyPage]
+        +   ComplaintRateSeries 台帳[ComplaintRateSeriesPage]
+    1.  report_model/report.yaml
+        +   ReportForScreen 台帳[ReportForScreenPage]
+        +   ReportSetDefault 登録[ReportSetDefaultPageCall]
+        +   ReportMaster 登録[ReportMasterPageCreate]
+        +   ReportMaster 情報[ReportMasterPageEdit]
+        +   ReportMasterAppellationSave 登録[ReportMasterAppellationSavePageCall]
+    1.  resource_model/equipment.yaml
+        +   EnvelopeMeasurement 項目[EnvelopeMeasurementReadFields]
+        +   EquipmentEnvelope 項目[EquipmentEnvelopeReadFields]
+    1.  resource_model/equipment_lent.yaml
+        +   EquipmentLent 台帳[EquipmentLentPage]
+        +   EquipmentLent 情報[EquipmentLentPageEdit]
+        +   EquipmentLent 登録[EquipmentLentPageCreate]
+    1.  resource_model/equipment_provision.yaml
+        +   EquipmentProvision 台帳[EquipmentProvisionPage]
+        +   EquipmentProvision 情報[EquipmentProvisionPageEdit]
+        +   EquipmentProvision 登録[EquipmentProvisionPageCreate]
+    1.  resource_model/inspection_report.yaml
+        +   InspectionReport 台帳[InspectionReportPage]
+        +   InspectionReport 情報[InspectionReportPageEdit]
+        +   InspectionReport 登録[InspectionReportPageCreate]
+    1.  resource_model/maintenance.yaml
+        +   InspectSchEquipmentHistory 項目[InspectSchEquipmentHistoryFields]
+    1.  return_model/return_kind.yaml
+        +   ReturnKind 台帳[ReturnKindPage]
+    1.  sales_model/order_amount.yaml
+        +   OrderAmountGraph 台帳[OrderAmountGraphPage]
+    1.  sales_model/shipping_amount.yaml
+        +   ShippingAmountGraph 台帳[ShippingAmountGraphPage]
+    1.  shared_master_model/stakeholder.yaml
+        +   StakeholderContactSummary 項目[StakeholderContactSummaryFields]
+    1.  shared_master_model/stakeholder_page.yaml
+        +   StakeholderContactSummary 台帳[StakeholderContactSummaryPage]
+    1.  shared_master_model/stakeholder_provision.yaml
+        +   StakeholderProvision 台帳[StakeholderProvisionPage]
+        +   StakeholderProvision 情報[StakeholderProvisionPageEdit]
+        +   StakeholderProvision 登録[StakeholderProvisionPageCreate]
+    1.  system_model/currency.yaml
+        +   Currency 台帳[CurrencyPage]
+        +   Currency 情報[CurrencyPageEdit]
+        +   Currency 登録[CurrencyPageCreate]
+        +   CurrencyAppellationSave 登録[CurrencyAppellationSavePageCall]
+        +   CurrencyRateLatest 台帳[CurrencyRateLatestPage]
+        +   CurrencyRate 台帳[CurrencyRatePage]
+        +   CurrencyRate 登録[CurrencyRatePageCreate]
+        +   CurrencyRate 情報[CurrencyRatePageEdit]
+    1.  work_record_model/stock_status.yaml
+        +   StockStatus 台帳[StockStatusPage]
+    1.  work_record_model/visiter.yaml
+        +   WorkRecordPick 台帳[WorkRecordPickPage]
+        +   LotPick 台帳[LotPickPage]

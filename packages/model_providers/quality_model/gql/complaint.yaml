@@ -681,6 +681,7 @@ ComplaintListPage:
 # 異常の登録で、作業実績・ロットを、シンボル(バーコード)から ID に解決する
 ComplaintWorkRecordLookupPage:
   kind: read
+  lightRead: true # 選択肢の照会(子のレコード数は読まない)
   from: trans_work_record
   filter: true
   columns:
@@ -689,6 +690,7 @@ ComplaintWorkRecordLookupPage:
 
 ComplaintVisiterLookupPage:
   kind: read
+  lightRead: true # 選択肢の照会(子のレコード数は読まない)
   from: trans_visiter
   filter: true
   columns:
