@@ -19,6 +19,7 @@
   #status, #pace { color: var(--sub); font-size: 13px; }
   #speed { width: 160px; }
   #speedLabel { font-size: 12px; min-width: 70px; font-variant-numeric: tabular-nums; }
+  #years { width: 56px; font: inherit; font-size: 13px; padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; }
   #seed { width: 80px; font: inherit; font-size: 13px; padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; }
   .bar { height: 3px; background: #e2e8f0; }
   #progress { height: 3px; width: 0; background: var(--accent); }
@@ -49,7 +50,8 @@
 <body>
 <header>
   <h1>pms シミュレーター</h1>
-  <button id="play">一時停止</button>
+  <button id="play">再生</button>
+  <div class="grp"><label>年数</label><input id="years" type="number" min="1" max="10" step="1" value="3" title="実行する年数(1 年単位)。変えると、最初から(止めた状態)になります"><label>年</label></div>
   <div class="grp"><label>速さ</label>
     <input id="speed" type="range" min="0" max="1000" step="1" value="250" title="再生の速さ(実時間 1 秒あたりに進める時間)">
     <span id="speedLabel">1.0 日/秒</span>
