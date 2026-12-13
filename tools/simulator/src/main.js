@@ -1,0 +1,131 @@
+// 画面の入口。inputset.yaml を読み込み、開いた瞬間から再生する。
+import jsyaml from '../vendor/js-yaml.mjs';
+import { createPair } from './engine/index.js';
+import { createView, LEGEND } from './view2d/view2d.js';
+import { createPanel } from './view2d/panel.js';
+
+const SPEEDS = { '1h': 60, '6h': 360, '1day': 1440, '1week': 10080, '1month': 43200, max: Infinity };
+const $ = (id) => document.getElementById(id);
+
+let input = null;
+let pair = null;
+let views = null;
+let panels = null;
+let playing = true;
+let speedKey = '1week';
+let last = 0;
+let carry = 0;
+const params = new URLSearchParams(location.search); // ?speed=max&pauseAt=300(確認用: 300 日目で止める)
+const pauseAt = Number(params.get('pauseAt') || 0);
+
+async function loadInput() {
+  const res = await fetch('inputset.yaml', { cache: 'no-store' });
+  if (!res.ok) throw new Error(`inputset.yaml を読み込めません(${res.status})`);
+  return jsyaml.load(await res.text());
+}
+
+function start(newInput) {
+  input = newInput;
+  $('status').textContent = '準備中(キャパを測っています)…';
+  // 描画を先に更新させてから、重い準備をする
+  setTimeout(() => {
+    pair = createPair(input);
+    views = [createView($('plan-paper')), createView($('plan-app'))];
+    panels = [createPanel($('panel-paper'), pair.cfg.variants.paper.label), createPanel($('panel-app'), pair.cfg.variants.app.label)];
+    speedKey = params.get('speed') && SPEEDS[params.get('speed')] ? params.get('speed') : input.speed?.default && SPEEDS[input.speed.default] ? input.speed.default : speedKey;
+    syncSpeedButtons();
+    carry = 0;
+    last = performance.now();
+    $('status').textContent = '';
+    render();
+  }, 30);
+}
+
+function render() {
+  if (!pair) return;
+  const sp = pair.paper.summary();
+  const sa = pair.app.summary();
+  views[0].draw(pair.paper);
+  views[1].draw(pair.app);
+  panels[0].update(sp, pair.paper, { name: 'アプリ', s: sa });
+  panels[1].update(sa, pair.app, { name: '紙', s: sp });
+  const day = pair.paper.day;
+  const total = pair.paper.horizon / 1440;
+  $('clock').textContent = pair.paper.cal.dateString(pair.paper.t) + (day < pair.paper.warmupDays ? '  (助走・集計しない)' : '');
+  $('progress').style.width = `${Math.min(100, (day / total) * 100)}%`;
+  $('pace').textContent = pair.paper.finished && pair.app.finished ? '終了' : '';
+}
+
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (!pair) return;
+  const dtReal = Math.min(0.1, (now - last) / 1000);
+  last = now;
+  if (pauseAt && pair.paper.day >= pauseAt && playing) {
+    playing = false;
+    syncSpeedButtons();
+  }
+  if (playing && !(pair.paper.finished && pair.app.finished)) {
+    const sp = SPEEDS[speedKey];
+    const t0 = performance.now();
+    if (sp === Infinity) {
+      while (performance.now() - t0 < 14 && !(pair.paper.finished && pair.app.finished) && !(pauseAt && pair.paper.day >= pauseAt)) step();
+    } else {
+      carry += (sp * dtReal) / pair.cfg.dt;
+      while (carry >= 1 && performance.now() - t0 < 14 && !(pauseAt && pair.paper.day >= pauseAt)) {
+        step();
+        carry -= 1;
+      }
+      if (carry > 3000) carry = 3000;
+    }
+  }
+  render();
+}
+
+function step() {
+  pair.paper.step();
+  pair.app.step();
+}
+
+function syncSpeedButtons() {
+  for (const b of document.querySelectorAll('[data-speed]')) b.classList.toggle('on', b.dataset.speed === speedKey);
+  $('play').textContent = playing ? '一時停止' : '再開';
+}
+
+function init() {
+  const legend = $('legend');
+  legend.innerHTML = LEGEND.map(([t, c]) => `<span><i style="background:${c}"></i>${t}</span>`).join('') +
+    '<span><i class="dot" style="background:#1d4ed8"></i>作業者</span><span><i class="dot" style="background:#f97316"></i>新人</span><span><i style="background:#a16207"></i>フォークリフト</span><span><i class="ring"></i>遅延中のロットの設備</span>';
+  $('play').addEventListener('click', () => {
+    playing = !playing;
+    syncSpeedButtons();
+  });
+  for (const b of document.querySelectorAll('[data-speed]')) {
+    b.addEventListener('click', () => {
+      speedKey = b.dataset.speed;
+      syncSpeedButtons();
+    });
+  }
+  $('reset').addEventListener('click', () => start(input));
+  $('pick').addEventListener('change', async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    start(jsyaml.load(await f.text()));
+  });
+  $('seed').addEventListener('change', (e) => {
+    const v = Number(e.target.value);
+    if (Number.isFinite(v)) start({ ...input, seed: v });
+  });
+  syncSpeedButtons();
+  loadInput()
+    .then((inp) => {
+      $('seed').value = inp.seed ?? 12345;
+      start(inp);
+    })
+    .catch((e) => {
+      $('status').textContent = `${e.message}。ファイルを選んでください。`;
+    });
+  requestAnimationFrame(frame);
+}
+
+init();

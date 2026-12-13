@@ -1,0 +1,87 @@
+// 条件の既定値。`inputset.yaml` の値で上書きする(欠けた値は既定値)。
+// 値の意味は `CLAUDE.md` の「追加する条件」。
+
+export const DEFAULTS = {
+  version: 1,
+  seed: 12345,
+  dt: 2, // 1 ステップの分(人の動作の最小 2 分)
+  period: { years: 3, warmupDays: 30, startDate: '2027-01-04' }, // 開始日は月曜
+  calendar: {
+    holidays: [
+      '01-01', '01-02', '01-03', '04-29', '05-03', '05-04', '05-05',
+      '08-13', '08-14', '08-15', '08-16', '12-29', '12-30', '12-31',
+    ],
+    // 分(0:00 からの分)。break は休憩。
+    shifts: {
+      early: { start: 360, end: 900, break: [600, 660] },
+      late: { start: 900, end: 1440, break: [1140, 1200] },
+      day: { start: 510, end: 1050, break: [720, 780] },
+    },
+  },
+  people: {
+    sales: 10, planning: 5, production: 20, maintenance: 3, inspection: 5, shipping: 5,
+    newcomerRatio: 0.2, newcomerFactor: [2, 3], walkSpeed: 1.2, slotsPerWorker: 2,
+  },
+  equipment: {
+    machines: { cutting: 8, turning: 8, milling: 8, grinding: 6, drilling: 4, welding: 3, assembly: 3 },
+    inspection: 20, forklifts: 2, forkliftSpeed: 2,
+    mtbfHours: 480, repair: [30, 240], minorRatio: 0.3, maintMinutes: 120, autoRatio: 0.3,
+  },
+  market: { customers: 20, suppliers: 30, contractors: 20, items: 500, carriers: 5, topCustomers: 5, topShare: 0.6 },
+  order: {
+    lotSize: 10, lots: [2, 50], price: [2000, 200000], size: [10, 1000],
+    rush: 0.05, rushDivisor: 3, shorten: 0.05, shortenCut: [0.2, 0.5], cancel: 0.01,
+    arrivalLoad: 1.0, newItemRatio: 0.3, stdLeadDays: 20, surfaceExtra: 5, specialExtra: 10,
+    surfaceRatio: 0.3, specialRatio: 0.05, suppliedRatio: 0.6, bigSize: 300,
+  },
+  process: {
+    machiningRatio: 0.4, wage: 8000, procs: [3, 8], setup: [15, 90], quickSetup: 5,
+    newItemSetupFactor: 1.5, handlingMin: 2,
+    outsource: { surface: [3, 5], special: [5, 10], overflow: [3, 7], overflowWaitDays: 3 },
+  },
+  material: {
+    purchaseLate: { prob: 0.1, days: [1, 5] }, purchaseShort: { prob: 0.02, days: 5 },
+    supplyLead: [3, 10], supplyLate: { prob: 0.08, days: [1, 7] }, supplyShort: { prob: 0.01, days: 7 },
+    rushFactor: 0.5, errorDays: [2, 7],
+  },
+  sales: { overCapacityAccept: 0.2, targetRatio: 0.85, planningUtil: 0.95, capacityUtil: 0.85, targetMonthly: 'auto' },
+  quality: {
+    baseDefect: 0.00003, perDelayDay: 0.00005, cap: 0.0005, scale: 1,
+    sample: 3, claimDays: [5, 30], trustPenalty: 0.05, trustDays: 90,
+    sortMinPerPiece: 8, inspBaseMin: 6, inspSizeMin: 10, // 抜き取り 1 個の検査 = base + size/1000 × sizeMin
+  },
+  shipping: { trips: [660, 960], packMinPerLot: 4, rework: { days: 10, materialDays: 3 } },
+  variants: {
+    paper: {
+      label: 'pms_appなし(紙伝票・エクセル)',
+      orderEntryMin: 20, entryError: 0.01, mrpMin: [30, 60], mrpError: 0.4,
+      searchMin: [5, 20], lostLotProb: 0.02, lostLotMin: 240, recordMin: 2, scanMin: 0, labelMin: 0, misread: 0,
+      batchRelease: true, instructionLost: 0.01, changeMiss: 0.03,
+      loadSnapshot: true, loadError: 0.15, detectLagDays: [0, 1],
+      transcribeShip: true, traceMin: [30, 60], suspectLots: 5,
+      inquiryProb: 0.2, inquiryMin: [5, 10],
+    },
+    app: {
+      label: 'pms_appあり(バーコード・ラベル)',
+      orderEntryMin: 10, entryError: 0.01, mrpMin: [5, 5], mrpError: 0,
+      searchMin: [0, 0], lostLotProb: 0, lostLotMin: 0, recordMin: 2, scanMin: 2, labelMin: 2, misread: 0.005,
+      batchRelease: false, instructionLost: 0, changeMiss: 0,
+      loadSnapshot: false, loadError: 0, detectLagDays: [0, 0],
+      transcribeShip: false, traceMin: [3, 3], suspectLots: 2,
+      inquiryProb: 0.05, inquiryMin: [2, 2],
+    },
+  },
+};
+
+export function deepMerge(base, over) {
+  if (over === null || over === undefined) return base;
+  if (Array.isArray(base) || typeof base !== 'object' || base === null) return over;
+  if (typeof over !== 'object' || Array.isArray(over)) return over;
+  const out = { ...base };
+  for (const k of Object.keys(over)) out[k] = deepMerge(base[k], over[k]);
+  return out;
+}
+
+export function makeConfig(input) {
+  return deepMerge(DEFAULTS, input || {});
+}

@@ -1,0 +1,52 @@
+# シミュレーターの条件。書かない項目は、src/engine/config.js の既定値。
+# 値の意味は CLAUDE.md の「追加する条件」。
+version: 1
+seed: 12345            # 乱数の種(上下で共通)
+period:
+  years: 3             # 比較の単位(3 年)
+  warmupDays: 30       # 助走(集計しない)
+  startDate: "2027-01-04"   # 月曜
+
+people:
+  sales: 10
+  planning: 5          # 生産管理
+  production: 20       # 製造(2 交代。各直 10 人)
+  maintenance: 3       # 設備保守
+  inspection: 5
+  shipping: 5
+  newcomerRatio: 0.2   # 新人の割合(動作が 2〜3 倍)
+
+equipment:
+  machines: { cutting: 8, turning: 8, milling: 8, grinding: 6, drilling: 4, welding: 3, assembly: 3 }
+  inspection: 20
+  forklifts: 2
+  autoRatio: 0.3       # 自動運転(無人)の工程の割合
+
+order:
+  lotSize: 10
+  lots: [2, 50]        # 注文 = 20〜500 個
+  price: [2000, 200000]
+  rush: 0.05           # 特急
+  shorten: 0.05        # 納期短縮の要求
+  cancel: 0.01         # キャンセル(注文ごと 1%)
+  arrivalLoad: 1.0     # 到着する注文の量(キャパに対する割合)
+  suppliedRatio: 0.6   # 顧客の支給品
+
+sales:
+  overCapacityAccept: 0.2   # キャパオーバーでも、売上が目標に届かないとき受注する確率
+  targetRatio: 0.85         # 売上の目標値(キャパを満たしたときの売上に対する割合)
+  targetMonthly: auto       # 数値(円/月)で指定してもよい
+
+quality:
+  baseDefect: 0.00003       # 初期の不良(1 個あたり 0.003%)
+  perDelayDay: 0.00005      # 遅延が続く 1 日ごとに +0.005%
+  cap: 0.0005               # 上限 +0.05%
+  scale: 1                  # 不良の率の倍率(差を見やすくしたいときに上げる)
+  sample: 3                 # 抜き取り(1 ロット 3 個)
+
+# 上下の差(紙・エクセル / pms_app)は、config.js の variants。ここで上書きできる。
+variants:
+  paper:
+    mrpError: 0.4           # エクセルの手計算で間違える確率
+  app:
+    mrpError: 0

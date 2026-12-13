@@ -1,0 +1,11 @@
+{
+  "name": "pms-simulator",
+  "private": true,
+  "type": "module",
+  "description": "pms_app を使う場合と使わない場合の工場のシミュレーター(2D)。ブラウザで開く。",
+  "scripts": {
+    "serve": "node serve.js",
+    "batch": "node batch.js",
+    "test": "node --test test/"
+  }
+}

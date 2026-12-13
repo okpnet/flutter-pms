@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pms シミュレーター: 紙・エクセル と pms_app の比較</title>
+<style>
+  :root { --bg:#f1f5f9; --card:#ffffff; --line:#d7dee8; --text:#1e293b; --sub:#64748b; --good:#15803d; --bad:#b91c1c; --accent:#2563eb; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font-family: system-ui, "Yu Gothic UI", "Meiryo", sans-serif; color: var(--text); background: var(--bg); display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 10px; padding: 6px 12px; background: var(--card); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  header h1 { font-size: 15px; margin: 0 8px 0 0; }
+  button, .btn { font: inherit; font-size: 13px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--text); cursor: pointer; }
+  button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .grp { display: flex; gap: 4px; align-items: center; }
+  .grp label { font-size: 12px; color: var(--sub); }
+  #clock { font-variant-numeric: tabular-nums; font-weight: 600; margin-left: auto; }
+  #status, #pace { color: var(--sub); font-size: 13px; }
+  #seed { width: 80px; font: inherit; font-size: 13px; padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; }
+  .bar { height: 3px; background: #e2e8f0; }
+  #progress { height: 3px; width: 0; background: var(--accent); }
+  #legend { display: flex; gap: 12px; padding: 3px 12px; font-size: 11px; color: var(--sub); background: var(--card); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  #legend i { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: -1px; }
+  #legend i.dot { border-radius: 50%; }
+  #legend i.ring { background: #fff; border: 2px solid #dc2626; width: 8px; height: 8px; }
+  main { flex: 1; min-height: 0; display: grid; grid-template-rows: 1fr 1fr; gap: 6px; padding: 6px; }
+  .pane { min-height: 0; display: grid; grid-template-columns: 1fr 400px; gap: 6px; }
+  .plan { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 8px; min-width: 0; min-height: 0; overflow: hidden; }
+  .plan canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .tag { position: absolute; right: 8px; top: 6px; z-index: 2; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: rgba(255,255,255,.85); border: 1px solid var(--line); }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; overflow: auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; align-content: start; }
+  .panel-title, table.extra { grid-column: 1 / -1; }
+  .panel-title { font-size: 12px; font-weight: 700; color: var(--sub); }
+  .card { border: 1px solid var(--line); border-radius: 6px; padding: 3px 7px; min-width: 0; }
+  .ct { font-size: 11px; color: var(--sub); }
+  .cv { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .cs { font-size: 11px; color: var(--sub); }
+  .cd { font-size: 11px; min-height: 14px; }
+  .cd.good { color: var(--good); } .cd.bad { color: var(--bad); }
+  table.extra { border-collapse: collapse; font-size: 11px; width: 100%; }
+  table.extra th { text-align: left; font-weight: 400; color: var(--sub); padding: 1px 0; }
+  table.extra td { text-align: right; font-variant-numeric: tabular-nums; padding: 1px 0; }
+  @media (max-width: 900px) { .pane { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>pms シミュレーター</h1>
+  <button id="play">一時停止</button>
+  <div class="grp"><label>速さ(実時間 1 秒あたり)</label>
+    <button data-speed="1h">1時間</button><button data-speed="6h">6時間</button><button data-speed="1day">1日</button>
+    <button data-speed="1week">1週間</button><button data-speed="1month">1か月</button><button data-speed="max">最速</button></div>
+  <button id="reset">最初から</button>
+  <div class="grp"><label>種</label><input id="seed" type="number"></div>
+  <label class="btn">条件ファイルを選ぶ<input id="pick" type="file" accept=".yaml,.yml" hidden></label>
+  <span id="status"></span><span id="pace"></span>
+  <span id="clock"></span>
+</header>
+<div class="bar"><div id="progress"></div></div>
+<div id="legend"></div>
+<main>
+  <section class="pane">
+    <div class="plan"><canvas id="plan-paper"></canvas><div class="tag">上: pms_app を使わない(紙伝票・エクセル)</div></div>
+    <aside class="panel" id="panel-paper"></aside>
+  </section>
+  <section class="pane">
+    <div class="plan"><canvas id="plan-app"></canvas><div class="tag">下: pms_app を使う(バーコード・ラベル)</div></div>
+    <aside class="panel" id="panel-app"></aside>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+<noscript>JavaScript が必要です。</noscript>
+</body>
+</html>
