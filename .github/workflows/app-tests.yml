@@ -1,0 +1,87 @@
+# =====================================================================
+#  app-tests.yml  画面・部品(サーバーを使わない)のテストを行う
+# =====================================================================
+#
+# ■ やること
+#   1. Flutter と melos を用意し、依存を解決する
+#   2. GraphQL のモデル(*.graphql.dart。Git に入れていない)を生成する(本家スキーマは不要。画面用のスキーマはコミット済み)
+#   3. apps・features・core・ui・foundation のテストを、サーバーを使うもの(タグ server)を除いて実行する
+#      Flutter のパッケージは flutter test、純 Dart のパッケージは dart test。
+#
+# ■ サーバーを使うテストは server-tests.yml が行う(DB・PostGraphile を立ち上げる)。
+#   *_model のテストと、infra(接続の道具・JWT の検証)はここでは行わない。
+#
+# ■ セキュリティの方針(server-tests.yml と同じ)
+#   - 秘密情報は一切使わない。GITHUB_TOKEN は読み取りだけ。pull_request_target は使わない。
+#   - 使うアクションはコミットのハッシュで固定する。
+#
+# ■ いつ動かすか
+#   (a) 手動(workflow_dispatch): Actions タブの「Run workflow」。
+#   (b) main への push で、画面・部品・アプリ・このファイルを変えたとき(paths)。
+#   (c) コミットのメッセージに [skip ci] を入れると動かない。
+# =====================================================================
+
+name: app-tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/**"
+      - "packages/features/**"
+      - "packages/core/**"
+      - "packages/ui/**"
+      - "packages/foundation/**"
+      - "packages/model_providers/**"   # 画面が使うモデルが変わったとき
+      - "pubspec.yaml"
+      - ".github/workflows/app-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+
+    steps:
+      - name: ソースコードを取得
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Flutter を用意
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: 依存を解決して melos を用意
+        run: |
+          flutter pub get
+          dart pub global activate melos
+          echo "$HOME/.pub-cache/bin" >> "$GITHUB_PATH"
+          melos bootstrap
+
+      # モデルは Git に入れていないため、テストの前に生成する(CLAUDE.md「GraphQL モデルの利用」)。
+      - name: モデルを生成(*.graphql.dart)
+        run: melos run gql:build
+
+      # Flutter のパッケージ。サーバーを使うテスト(タグ server)・*_model・infra は除く。
+      - name: Flutter のテスト
+        run: |
+          melos exec -c 1 --flutter --dir-exists=test \
+            --ignore="*_model" --ignore="data_test_harness" --ignore="jwt_verification_test" -- \
+            flutter test --exclude-tags server
+
+      # 純 Dart のパッケージ。
+      - name: 純 Dart のテスト
+        run: |
+          melos exec -c 1 --no-flutter --dir-exists=test \
+            --ignore="*_model" --ignore="data_test_harness" --ignore="jwt_verification_test" -- \
+            dart test --exclude-tags server
