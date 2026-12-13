@@ -168,6 +168,8 @@ export class Sim {
     this.dayDef = new Int32Array(n);
     this.dayDefCost = new Float64Array(n);
     this.dayProd = new Int32Array(n);
+    this.otStreak = 0;
+    this.lastWorkday = -1;
     this.dayOT = new Uint8Array(n); // その日の夜(翌日の 0 時から)に、残業をする日
     this.overtimeNow = false;
     this.dayBase = 0;
@@ -255,6 +257,9 @@ export class Sim {
       this.intakeMonth = 0;
     }
     if (cal.isWorkday(day)) {
+      // 残業の夜が続いた稼働日の数(残業のない稼働日で 0 に戻る)。疲れによる不良の増加に使う
+      if (this.lastWorkday >= 0) this.otStreak = this.dayOT[this.lastWorkday] ? this.otStreak + 1 : 0;
+      this.lastWorkday = day;
       const wd = cal.wdOfMonth[day];
       for (const m of this.machines) if ((m.id % 20) + 1 === wd) m.pendingMaint = true;
     }
@@ -322,7 +327,9 @@ export class Sim {
 
   pDefect() {
     const q = this.cfg.quality;
-    return (q.baseDefect + Math.min(q.cap, q.perDelayDay * this.delayDays)) * q.scale;
+    const ov = this.cfg.overtime;
+    const tired = ov.defectPerDay > 0 ? Math.min(ov.defectCap, ov.defectPerDay * this.otStreak) : 0; // 残業が続くほど不良が増える(倍率 scale は掛けない)
+    return (q.baseDefect + Math.min(q.cap, q.perDelayDay * this.delayDays)) * q.scale + tired;
   }
 
   // ---- 注文 ----

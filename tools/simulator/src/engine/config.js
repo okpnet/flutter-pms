@@ -29,7 +29,7 @@ export const DEFAULTS = {
     mtbfHours: 480, repair: [30, 240], minorRatio: 0.3, maintMinutes: 240, autoRatio: 0.3,
   },
   // 不良の確率が初期値の何倍を超えたら、2 直が残業して(24:00 から)遅れの解消をもくろむか
-  overtime: { defectMultiple: 3, minutes: 120 },
+  overtime: { defectMultiple: 3, minutes: 120, defectPerDay: 0, defectCap: 0.05 }, // defectPerDay: 残業の夜が続く 1 稼働日ごとに、不良の確率に足す量(0 = 足さない)。defectCap: その上限
   market: { customers: 20, suppliers: 30, contractors: 20, items: 500, carriers: 5, topCustomers: 5, topShare: 0.6 },
   order: {
     lotSize: 10, lots: [2, 50], price: [2000, 200000], size: [10, 1000],

@@ -111,7 +111,7 @@ const DEFAULTS = {
     mtbfHours: 480, repair: [30, 240], minorRatio: 0.3, maintMinutes: 240, autoRatio: 0.3,
   },
   // 不良の確率が初期値の何倍を超えたら、2 直が残業して(24:00 から)遅れの解消をもくろむか
-  overtime: { defectMultiple: 3, minutes: 120 },
+  overtime: { defectMultiple: 3, minutes: 120, defectPerDay: 0, defectCap: 0.05 }, // defectPerDay: 残業の夜が続く 1 稼働日ごとに、不良の確率に足す量(0 = 足さない)。defectCap: その上限
   market: { customers: 20, suppliers: 30, contractors: 20, items: 500, carriers: 5, topCustomers: 5, topShare: 0.6 },
   order: {
     lotSize: 10, lots: [2, 50], price: [2000, 200000], size: [10, 1000],
@@ -544,6 +544,8 @@ class Sim {
     this.dayDef = new Int32Array(n);
     this.dayDefCost = new Float64Array(n);
     this.dayProd = new Int32Array(n);
+    this.otStreak = 0;
+    this.lastWorkday = -1;
     this.dayOT = new Uint8Array(n); // その日の夜(翌日の 0 時から)に、残業をする日
     this.overtimeNow = false;
     this.dayBase = 0;
@@ -631,6 +633,9 @@ class Sim {
       this.intakeMonth = 0;
     }
     if (cal.isWorkday(day)) {
+      // 残業の夜が続いた稼働日の数(残業のない稼働日で 0 に戻る)。疲れによる不良の増加に使う
+      if (this.lastWorkday >= 0) this.otStreak = this.dayOT[this.lastWorkday] ? this.otStreak + 1 : 0;
+      this.lastWorkday = day;
       const wd = cal.wdOfMonth[day];
       for (const m of this.machines) if ((m.id % 20) + 1 === wd) m.pendingMaint = true;
     }
@@ -698,7 +703,9 @@ class Sim {
 
   pDefect() {
     const q = this.cfg.quality;
-    return (q.baseDefect + Math.min(q.cap, q.perDelayDay * this.delayDays)) * q.scale;
+    const ov = this.cfg.overtime;
+    const tired = ov.defectPerDay > 0 ? Math.min(ov.defectCap, ov.defectPerDay * this.otStreak) : 0; // 残業が続くほど不良が増える(倍率 scale は掛けない)
+    return (q.baseDefect + Math.min(q.cap, q.perDelayDay * this.delayDays)) * q.scale + tired;
   }
 
   // ---- 注文 ----
