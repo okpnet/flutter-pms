@@ -49,7 +49,7 @@ export const DEFAULTS = {
   },
   sales: { overCapacityAccept: 0.2, targetAnnual: 5000000000, planningUtil: 0.95, capacityUtil: 0.85 },
   quality: {
-    baseDefect: 0.00003, perDelayDay: 0.00005, cap: 0.0005, scale: 1,
+    baseDefect: 0.0005, perDelayDay: 0.00005, cap: 0.0005, scale: 1,
     sample: 3, claimDays: [5, 30], trustPenalty: 0.05, trustDays: 90,
     sortMinPerPiece: 8, inspBaseMin: 6, inspSizeMin: 10, // 抜き取り 1 個の検査 = base + size/1000 × sizeMin
   },

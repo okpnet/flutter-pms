@@ -98,7 +98,7 @@ function newMetrics() {
     produced: 0, internalDef: 0, escapedDef: 0, defCost: 0, claims: 0, remakes: 0, rechecks: 0, reworkDone: 0,
     mrpRuns: 0, mrpErrors: 0, entryErrors: 0, reMrp: 0,
     searches: 0, lostLots: 0, instrLost: 0, misreads: 0, overflow: 0, outsourced: 0,
-    failures: 0, downMin: 0, inquiries: 0, maints: 0, otDays: 0, otDaysRate: 0, otDaysLate: 0, otMin: 0,
+    failures: 0, downMin: 0, inquiries: 0, maints: 0, otDays: 0, otDaysRate: 0, otDaysLate: 0, otDaysDefect: 0, otMin: 0,
     pt: {},
   };
 }
@@ -308,7 +308,7 @@ export class Sim {
     if (late > 0) this.requestOvertime(2);
   }
 
-  /** 今夜(その日の 24:00 から)の残業を決める。bit 1 = 不良の確率が高い、bit 2 = 納期遅延が発生している。 */
+  /** 今夜(その日の 24:00 から)の残業を決める。bit 1 = 不良の確率が高い、bit 2 = 納期遅延が発生している、bit 4 = 不良が発生した(作り直し・クレーム)。 */
   requestOvertime(bit) {
     const d = this.day;
     const had = this.dayOT[d];
@@ -316,7 +316,8 @@ export class Sim {
     this.dayOT[d] = had | bit;
     if (!had) this.M.otDays++;
     if (bit === 1) this.M.otDaysRate++;
-    else this.M.otDaysLate++;
+    else if (bit === 2) this.M.otDaysLate++;
+    else this.M.otDaysDefect++;
   }
 
   pDefect() {
@@ -698,6 +699,7 @@ export class Sim {
     M.defCost += d * o.item.price;
     this.dayDef[this.day] += d;
     this.dayDefCost[this.day] += d * o.item.price;
+    this.requestOvertime(4); // 不良の作り直しのため、今夜、残業する
     lot.n -= d;
     lot.defects = 0;
     // 作り直し(特急)
@@ -805,6 +807,7 @@ export class Sim {
     M.defCost += bad * o.item.price;
     this.dayDef[this.day] += bad;
     this.dayDefCost[this.day] += bad * o.item.price;
+    this.requestOvertime(4); // クレームの対応のため、今夜、残業する
     this.penalties.push({ customer: o.customer, until: this.t + q.trustDays * 1440, p: q.trustPenalty });
     this.traceOut(o);
     // 作り直しの特急の注文(売上なし)

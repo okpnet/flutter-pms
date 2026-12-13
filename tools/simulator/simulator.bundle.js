@@ -2,7 +2,7 @@
 (function () {
 'use strict';
 // inputset.yaml を読み込めないとき(file:// で開いたとき)に使う、ビルド時の条件。
-const EMBEDDED_YAML = "# シミュレーターの条件。書かない項目は、src/engine/config.js の既定値。\n# 値の意味は CLAUDE.md の「追加する条件」。\nversion: 1\nseed: 12345            # 乱数の種(上下で共通)\nperiod:\n  years: 3             # 比較の単位(3 年)\n  warmupDays: 30       # 助走(集計しない)\n  startDate: \"2027-01-04\"   # 月曜\n\npeople:\n  sales: 10\n  planning: 5          # 生産管理\n  production: 90       # 製造(2 交代。各直 45 人)\n  maintenance: 10      # 設備保守\n  inspection: 5\n  shipping: 5\n  newcomerRatio: 0.2   # 新人の割合(動作が 2〜3 倍)\n\nequipment:\n  machines: { cutting: 8, turning: 8, milling: 8, grinding: 6, drilling: 4, welding: 3, assembly: 3 }\n  inspection: 20\n  forklifts: 2\n  autoRatio: 0.3       # 自動運転(無人)の工程の割合\n  maintMinutes: 240    # 月 1 回、各設備が 0.5 日(労働時間 8 時間の半分 = 240 分)停止する(保守の人が付く)\n\nprocess:\n  ratePerMin: 100      # 工数単価(円/分)。工程の時間 = 工程単価 ÷ これ\n\norder:\n  lotSize: 10\n  lots: [2, 50]        # 注文 = 20〜500 個\n  price: [2000, 200000]\n  rush: 0.05           # 特急\n  shorten: 0.05        # 納期短縮の要求\n  cancel: 0.01         # キャンセル(注文ごと 1%)\n  arrivalLoad: 1.0     # 到着する注文の量(キャパに対する割合)\n  suppliedRatio: 0.6   # 顧客の支給品\n\nsales:\n  overCapacityAccept: 0.2   # キャパオーバーでも、売上が目標に届かないとき受注する確率\n  targetAnnual: 5000000000  # 売上の目標値(1 年 50 億円。月に割って、月初からの進捗で判定)\n\nquality:\n  baseDefect: 0.00003       # 初期の不良(1 個あたり 0.003%)\n  perDelayDay: 0.00005      # 遅延が続く 1 日ごとに +0.005%\n  cap: 0.0005               # 上限 +0.05%\n  scale: 1                  # 不良の率の倍率(差を見やすくしたいときに上げる)\n  sample: 3                 # 抜き取り(1 ロット 3 個)\n\n# 不良の確率が初期値の 3 倍を超えたら、2 直が 24:00 から 2 時間の残業をして、遅れの解消をもくろむ\novertime:\n  defectMultiple: 3\n  minutes: 120\n\n# 上下の差(紙・エクセル / pms_app)は、config.js の variants。ここで上書きできる。\nvariants:\n  paper:\n    mrpError: 0.4           # エクセルの手計算で間違える確率\n    handoff: { base: 30, perMillion: 10, cap: 480 }   # 営業 → 生産管理の伝票回し(分)= base + 注文金額(百万円)× perMillion\n  app:\n    mrpError: 0\n    handoff: { base: 5, perMillion: 1, cap: 60 }\n";
+const EMBEDDED_YAML = "# シミュレーターの条件。書かない項目は、src/engine/config.js の既定値。\n# 値の意味は CLAUDE.md の「追加する条件」。\nversion: 1\nseed: 12345            # 乱数の種(上下で共通)\nperiod:\n  years: 3             # 比較の単位(3 年)\n  warmupDays: 30       # 助走(集計しない)\n  startDate: \"2027-01-04\"   # 月曜\n\npeople:\n  sales: 10\n  planning: 5          # 生産管理\n  production: 90       # 製造(2 交代。各直 45 人)\n  maintenance: 10      # 設備保守\n  inspection: 5\n  shipping: 5\n  newcomerRatio: 0.2   # 新人の割合(動作が 2〜3 倍)\n\nequipment:\n  machines: { cutting: 8, turning: 8, milling: 8, grinding: 6, drilling: 4, welding: 3, assembly: 3 }\n  inspection: 20\n  forklifts: 2\n  autoRatio: 0.3       # 自動運転(無人)の工程の割合\n  maintMinutes: 240    # 月 1 回、各設備が 0.5 日(労働時間 8 時間の半分 = 240 分)停止する(保守の人が付く)\n\nprocess:\n  ratePerMin: 100      # 工数単価(円/分)。工程の時間 = 工程単価 ÷ これ\n\norder:\n  lotSize: 10\n  lots: [2, 50]        # 注文 = 20〜500 個\n  price: [2000, 200000]\n  rush: 0.05           # 特急\n  shorten: 0.05        # 納期短縮の要求\n  cancel: 0.01         # キャンセル(注文ごと 1%)\n  arrivalLoad: 1.0     # 到着する注文の量(キャパに対する割合)\n  suppliedRatio: 0.6   # 顧客の支給品\n\nsales:\n  overCapacityAccept: 0.2   # キャパオーバーでも、売上が目標に届かないとき受注する確率\n  targetAnnual: 5000000000  # 売上の目標値(1 年 50 億円。月に割って、月初からの進捗で判定)\n\nquality:\n  baseDefect: 0.0005        # 初期の不良(1 個あたり 0.05%)\n  perDelayDay: 0.00005      # 遅延が続く 1 日ごとに +0.005%\n  cap: 0.0005               # 上限 +0.05%\n  scale: 1                  # 不良の率の倍率(差を見やすくしたいときに上げる)\n  sample: 3                 # 抜き取り(1 ロット 3 個)\n\n# 不良の確率が初期値の 3 倍を超えたら、2 直が 24:00 から 2 時間の残業をして、遅れの解消をもくろむ\novertime:\n  defectMultiple: 3\n  minutes: 120\n\n# 上下の差(紙・エクセル / pms_app)は、config.js の variants。ここで上書きできる。\nvariants:\n  paper:\n    mrpError: 0.4           # エクセルの手計算で間違える確率\n    handoff: { base: 30, perMillion: 10, cap: 480 }   # 営業 → 生産管理の伝票回し(分)= base + 注文金額(百万円)× perMillion\n  app:\n    mrpError: 0\n    handoff: { base: 5, perMillion: 1, cap: 60 }\n";
 // ---- src/engine/rng.js ----
 // 乱数(種を指定でき、同じ種なら同じ列になる)。
 // 同じ対象(注文・ロット・設備)には、種と名前から作った専用の列を使い、上下の比較で条件をそろえる。
@@ -131,7 +131,7 @@ const DEFAULTS = {
   },
   sales: { overCapacityAccept: 0.2, targetAnnual: 5000000000, planningUtil: 0.95, capacityUtil: 0.85 },
   quality: {
-    baseDefect: 0.00003, perDelayDay: 0.00005, cap: 0.0005, scale: 1,
+    baseDefect: 0.0005, perDelayDay: 0.00005, cap: 0.0005, scale: 1,
     sample: 3, claimDays: [5, 30], trustPenalty: 0.05, trustDays: 90,
     sortMinPerPiece: 8, inspBaseMin: 6, inspSizeMin: 10, // 抜き取り 1 個の検査 = base + size/1000 × sizeMin
   },
@@ -443,7 +443,7 @@ function newMetrics() {
     produced: 0, internalDef: 0, escapedDef: 0, defCost: 0, claims: 0, remakes: 0, rechecks: 0, reworkDone: 0,
     mrpRuns: 0, mrpErrors: 0, entryErrors: 0, reMrp: 0,
     searches: 0, lostLots: 0, instrLost: 0, misreads: 0, overflow: 0, outsourced: 0,
-    failures: 0, downMin: 0, inquiries: 0, maints: 0, otDays: 0, otDaysRate: 0, otDaysLate: 0, otMin: 0,
+    failures: 0, downMin: 0, inquiries: 0, maints: 0, otDays: 0, otDaysRate: 0, otDaysLate: 0, otDaysDefect: 0, otMin: 0,
     pt: {},
   };
 }
@@ -653,7 +653,7 @@ class Sim {
     if (late > 0) this.requestOvertime(2);
   }
 
-  /** 今夜(その日の 24:00 から)の残業を決める。bit 1 = 不良の確率が高い、bit 2 = 納期遅延が発生している。 */
+  /** 今夜(その日の 24:00 から)の残業を決める。bit 1 = 不良の確率が高い、bit 2 = 納期遅延が発生している、bit 4 = 不良が発生した(作り直し・クレーム)。 */
   requestOvertime(bit) {
     const d = this.day;
     const had = this.dayOT[d];
@@ -661,7 +661,8 @@ class Sim {
     this.dayOT[d] = had | bit;
     if (!had) this.M.otDays++;
     if (bit === 1) this.M.otDaysRate++;
-    else this.M.otDaysLate++;
+    else if (bit === 2) this.M.otDaysLate++;
+    else this.M.otDaysDefect++;
   }
 
   pDefect() {
@@ -1043,6 +1044,7 @@ class Sim {
     M.defCost += d * o.item.price;
     this.dayDef[this.day] += d;
     this.dayDefCost[this.day] += d * o.item.price;
+    this.requestOvertime(4); // 不良の作り直しのため、今夜、残業する
     lot.n -= d;
     lot.defects = 0;
     // 作り直し(特急)
@@ -1150,6 +1152,7 @@ class Sim {
     M.defCost += bad * o.item.price;
     this.dayDef[this.day] += bad;
     this.dayDefCost[this.day] += bad * o.item.price;
+    this.requestOvertime(4); // クレームの対応のため、今夜、残業する
     this.penalties.push({ customer: o.customer, until: this.t + q.trustDays * 1440, p: q.trustPenalty });
     this.traceOut(o);
     // 作り直しの特急の注文(売上なし)
@@ -1968,7 +1971,7 @@ const CARDS = [
 
 const ROWS = [
   ['accept', '受注 / 断り'], ['late', '遅延中の注文'], ['wip', '仕掛(ロット)'], ['lead', '平均リードタイム'],
-  ['util', '設備稼働率'], ['pdef', '今の不良の確率'], ['ot', '残業 合計'], ['otr', ' ├ 不良率が高い'], ['otd', ' └ 納期遅延が発生'], ['search', '探した回数'],
+  ['util', '設備稼働率'], ['pdef', '今の不良の確率'], ['ot', '残業 合計'], ['otr', ' ├ 不良率が高い'], ['otl', ' ├ 納期遅延が発生'], ['otd', ' └ 不良が発生'], ['search', '探した回数'],
   ['mrp', 'MRP の誤り'], ['claim', 'クレーム'], ['fail', '故障 / 定期保全'],
 ];
 
@@ -2025,7 +2028,8 @@ function createPanel(el, label) {
       put(cell.pdef, fmtPct4(s.pDefect));
       put(cell.ot, `${s.M.otDays} 日 ・ ${(s.M.otMin / 60).toFixed(0)} 時間`);
       put(cell.otr, `${s.M.otDaysRate} 日(夜)`);
-      put(cell.otd, `${s.M.otDaysLate} 日(夜)`);
+      put(cell.otl, `${s.M.otDaysLate} 日(夜)`);
+      put(cell.otd, `${s.M.otDaysDefect} 日(夜)`);
       put(cell.search, `${s.M.searches}(見つからない ${s.M.lostLots})`);
       put(cell.mrp, `${s.M.mrpErrors} / ${s.M.mrpRuns}`);
       put(cell.claim, `${s.M.claims}`);
