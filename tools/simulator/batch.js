@@ -1,5 +1,5 @@
 // 画面なしで、複数の種で上下を一括実行し、平均と幅を出す。
-// 使い方: node batch.js [種の本数=10] [年数=3] [--out out/結果名]
+// 使い方: node batch.js [種の本数=10] [年数=3] [--out out/結果名] [--input 条件ファイル]
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,7 +13,9 @@ const years = Number(args.find((a) => /^\d+(\.\d+)?y$/.test(a))?.replace('y', ''
 const outIdx = args.indexOf('--out');
 const outName = outIdx >= 0 ? args[outIdx + 1] : null;
 
-const input = jsyaml.load(fs.readFileSync(path.join(here, 'inputset.yaml'), 'utf8'));
+const inIdx = args.indexOf('--input');
+const inputFile = inIdx >= 0 ? args[inIdx + 1] : 'inputset.yaml'; // 別の条件ファイルを使うとき: --input inputs/load80.yaml
+const input = jsyaml.load(fs.readFileSync(path.resolve(here, inputFile), 'utf8'));
 if (years) input.period = { ...(input.period || {}), years };
 
 function runOne(seed) {
