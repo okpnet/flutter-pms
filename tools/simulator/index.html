@@ -17,6 +17,8 @@
   .grp label { font-size: 12px; color: var(--sub); }
   #clock { font-variant-numeric: tabular-nums; font-weight: 600; margin-left: auto; }
   #status, #pace { color: var(--sub); font-size: 13px; }
+  #speed { width: 160px; }
+  #speedLabel { font-size: 12px; min-width: 70px; font-variant-numeric: tabular-nums; }
   #seed { width: 80px; font: inherit; font-size: 13px; padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; }
   .bar { height: 3px; background: #e2e8f0; }
   #progress { height: 3px; width: 0; background: var(--accent); }
@@ -48,7 +50,9 @@
 <header>
   <h1>pms シミュレーター</h1>
   <button id="play">一時停止</button>
-  <div class="grp"><label>速さ(実時間 1 秒あたり)</label>
+  <div class="grp"><label>速さ</label>
+    <input id="speed" type="range" min="0" max="1000" step="1" value="250" title="再生の速さ(実時間 1 秒あたりに進める時間)">
+    <span id="speedLabel">1.0 日/秒</span>
     <button data-speed="1h">1時間</button><button data-speed="6h">6時間</button><button data-speed="1day">1日</button>
     <button data-speed="1week">1週間</button><button data-speed="1month">1か月</button><button data-speed="max">最速</button></div>
   <button id="reset">最初から</button>

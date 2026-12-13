@@ -443,7 +443,7 @@ function newMetrics() {
     produced: 0, internalDef: 0, escapedDef: 0, defCost: 0, claims: 0, remakes: 0, rechecks: 0, reworkDone: 0,
     mrpRuns: 0, mrpErrors: 0, entryErrors: 0, reMrp: 0,
     searches: 0, lostLots: 0, instrLost: 0, misreads: 0, overflow: 0, outsourced: 0,
-    failures: 0, downMin: 0, inquiries: 0, maints: 0, otDays: 0, otMin: 0,
+    failures: 0, downMin: 0, inquiries: 0, maints: 0, otDays: 0, otDaysRate: 0, otDaysDefect: 0, otMin: 0,
     pt: {},
   };
 }
@@ -648,10 +648,18 @@ class Sim {
     if (late > 0) this.delayDays++;
     else this.delayDays = 0;
     // 不良の確率が初期値の 3 倍を超えたら、今夜、2 時間の残業をして、遅れの解消をもくろむ
-    if (this.pDefect() > this.cfg.overtime.defectMultiple * q.baseDefect * q.scale) {
-      this.dayOT[this.day] = 1;
-      this.M.otDays++;
-    }
+    if (this.pDefect() > this.cfg.overtime.defectMultiple * q.baseDefect * q.scale) this.requestOvertime(1);
+  }
+
+  /** 今夜(その日の 24:00 から)の残業を決める。bit 1 = 不良の確率が高い、bit 2 = 不良が発生した。 */
+  requestOvertime(bit) {
+    const d = this.day;
+    const had = this.dayOT[d];
+    if (had & bit) return;
+    this.dayOT[d] = had | bit;
+    if (!had) this.M.otDays++;
+    if (bit === 1) this.M.otDaysRate++;
+    else this.M.otDaysDefect++;
   }
 
   pDefect() {
@@ -1033,6 +1041,7 @@ class Sim {
     M.defCost += d * o.item.price;
     this.dayDef[this.day] += d;
     this.dayDefCost[this.day] += d * o.item.price;
+    this.requestOvertime(2); // 不良が発生したときも、今夜、残業して作り直しを進める
     lot.n -= d;
     lot.defects = 0;
     // 作り直し(特急)
@@ -1140,6 +1149,7 @@ class Sim {
     M.defCost += bad * o.item.price;
     this.dayDef[this.day] += bad;
     this.dayDefCost[this.day] += bad * o.item.price;
+    this.requestOvertime(2);
     this.penalties.push({ customer: o.customer, until: this.t + q.trustDays * 1440, p: q.trustPenalty });
     this.traceOut(o);
     // 作り直しの特急の注文(売上なし)
@@ -1927,8 +1937,10 @@ function createView(canvas) {
         lastMaint[m.id] = m.maintAcc;
       }
     }
+    const tonight = sim.dayOT[sim.day] ? '(今夜 残業)' : '';
     const phase = sim.overtimeNow ? '2直 残業' : sim.shift === 0 ? '1直' : sim.shift === 1 ? '2直' : sim.officeOn ? '事務所' : sim.cal.isWorkday(sim.day) ? '休憩・夜間' : '休日';
-    ctx.fillText(`${phase}  出荷 ${counts.pack ? '待ち' + counts.pack : ''}`, X(L.zones.ship.x) + 3, Y(L.zones.ship.y + L.zones.ship.h) - fs - 2);
+    ctx.fillStyle = sim.overtimeNow || tonight ? COLORS.newcomer : COLORS.text;
+    ctx.fillText(`${phase}${tonight}  出荷 ${counts.pack ? '待ち' + counts.pack : ''}`, X(L.zones.ship.x) + 3, Y(L.zones.ship.y + L.zones.ship.h) - fs - 2);
   }
 
   return { draw };
@@ -1956,7 +1968,7 @@ const CARDS = [
 
 const ROWS = [
   ['accept', '受注 / 断り'], ['late', '遅延中の注文'], ['wip', '仕掛(ロット)'], ['lead', '平均リードタイム'],
-  ['util', '設備稼働率'], ['pdef', '今の不良の確率'], ['ot', '残業(不良率が高いとき)'], ['search', '探した回数'],
+  ['util', '設備稼働率'], ['pdef', '今の不良の確率'], ['ot', '残業 合計'], ['otr', ' ├ 不良率が高い'], ['otd', ' └ 不良が発生'], ['search', '探した回数'],
   ['mrp', 'MRP の誤り'], ['claim', 'クレーム'], ['fail', '故障 / 定期保全'],
 ];
 
@@ -2011,7 +2023,9 @@ function createPanel(el, label) {
       put(cell.lead, `${s.avgLead.toFixed(1)} 日`);
       put(cell.util, fmtPct(s.util, 0));
       put(cell.pdef, fmtPct4(s.pDefect));
-      put(cell.ot, `${s.M.otDays} 日(${(s.M.otMin / 60).toFixed(0)} 時間)`);
+      put(cell.ot, `${s.M.otDays} 日 ・ ${(s.M.otMin / 60).toFixed(0)} 時間`);
+      put(cell.otr, `${s.M.otDaysRate} 日(夜)`);
+      put(cell.otd, `${s.M.otDaysDefect} 日(夜)`);
       put(cell.search, `${s.M.searches}(見つからない ${s.M.lostLots})`);
       put(cell.mrp, `${s.M.mrpErrors} / ${s.M.mrpRuns}`);
       put(cell.claim, `${s.M.claims}`);
@@ -2025,14 +2039,22 @@ function createPanel(el, label) {
 // 画面の入口。inputset.yaml を読み込み、開いた瞬間から再生する。
 
 const SPEEDS = { '1h': 60, '6h': 360, '1day': 1440, '1week': 10080, '1month': 43200, max: Infinity };
+const LEVER_MIN = 30; // 分/秒
+const LEVER_MAX = 432000; // 分/秒(300 日/秒)
 const $ = (id) => document.getElementById(id);
+
+function fmtSpeed(m) {
+  if (m >= 1440) return `${(m / 1440).toFixed(m >= 14400 ? 0 : 1)} 日/秒`;
+  if (m >= 60) return `${(m / 60).toFixed(1)} 時間/秒`;
+  return `${Math.round(m)} 分/秒`;
+}
 
 let input = null;
 let pair = null;
 let views = null;
 let panels = null;
 let playing = true;
-let speedKey = '1day'; // 既定は 1 日/秒(速すぎると、設備の状態が速く入れ替わって見づらい)
+let speed = 1440; // 実時間 1 秒あたりに進める、工場の中の分。既定は 1 日/秒(速すぎると、設備の状態が速く入れ替わって見づらい)
 let last = 0;
 let carry = 0;
 let notice = '';
@@ -2067,7 +2089,9 @@ function start(newInput) {
     pair = createPair(input);
     views = [createView($('plan-paper')), createView($('plan-app'))];
     panels = [createPanel($('panel-paper'), pair.cfg.variants.paper.label), createPanel($('panel-app'), pair.cfg.variants.app.label)];
-    speedKey = params.get('speed') && SPEEDS[params.get('speed')] ? params.get('speed') : input.speed?.default && SPEEDS[input.speed.default] ? input.speed.default : speedKey;
+    const key = params.get('speed') || input.speed?.default;
+    if (key && SPEEDS[key]) speed = SPEEDS[key];
+    else if (key && Number(key) > 0) speed = Number(key); // 分/秒の数値でも指定できる
     syncSpeedButtons();
     carry = 0;
     last = performance.now();
@@ -2125,7 +2149,7 @@ function frame(now) {
     render(true);
   }
   if (playing && !(pair.paper.finished && pair.app.finished)) {
-    const sp = SPEEDS[speedKey];
+    const sp = speed;
     const t0 = performance.now();
     stepStart = t0;
     if (sp === Infinity) {
@@ -2154,7 +2178,12 @@ function step() {
 }
 
 function syncSpeedButtons() {
-  for (const b of document.querySelectorAll('[data-speed]')) b.classList.toggle('on', b.dataset.speed === speedKey);
+  for (const b of document.querySelectorAll('[data-speed]')) b.classList.toggle('on', SPEEDS[b.dataset.speed] === speed);
+  // レバー(対数): 30 分/秒 〜 10 か月/秒。最速は、レバーの右端の先(無限)
+  const lever = $('speed');
+  if (speed === Infinity) lever.value = lever.max;
+  else lever.value = String(Math.round((Math.log(speed / LEVER_MIN) / Math.log(LEVER_MAX / LEVER_MIN)) * 1000));
+  $('speedLabel').textContent = speed === Infinity ? '最速' : fmtSpeed(speed);
   $('play').textContent = playing ? '一時停止' : '再開';
 }
 
@@ -2168,7 +2197,7 @@ function init() {
   });
   for (const b of document.querySelectorAll('[data-speed]')) {
     b.addEventListener('click', () => {
-      speedKey = b.dataset.speed;
+      speed = SPEEDS[b.dataset.speed];
       syncSpeedButtons();
     });
   }
@@ -2181,6 +2210,12 @@ function init() {
   $('seed').addEventListener('change', (e) => {
     const v = Number(e.target.value);
     if (Number.isFinite(v)) start({ ...input, seed: v });
+  });
+  $('speed').addEventListener('input', (e) => {
+    // レバーを動かしている間は、右端の先(最速)にはならない
+    speed = LEVER_MIN * Math.pow(LEVER_MAX / LEVER_MIN, Number(e.target.value) / 1000);
+    $('speedLabel').textContent = fmtSpeed(speed);
+    for (const b of document.querySelectorAll('[data-speed]')) b.classList.remove('on');
   });
   syncSpeedButtons();
   loadInput()

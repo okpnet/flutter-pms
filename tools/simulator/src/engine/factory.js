@@ -98,7 +98,7 @@ function newMetrics() {
     produced: 0, internalDef: 0, escapedDef: 0, defCost: 0, claims: 0, remakes: 0, rechecks: 0, reworkDone: 0,
     mrpRuns: 0, mrpErrors: 0, entryErrors: 0, reMrp: 0,
     searches: 0, lostLots: 0, instrLost: 0, misreads: 0, overflow: 0, outsourced: 0,
-    failures: 0, downMin: 0, inquiries: 0, maints: 0, otDays: 0, otMin: 0,
+    failures: 0, downMin: 0, inquiries: 0, maints: 0, otDays: 0, otDaysRate: 0, otDaysDefect: 0, otMin: 0,
     pt: {},
   };
 }
@@ -303,10 +303,18 @@ export class Sim {
     if (late > 0) this.delayDays++;
     else this.delayDays = 0;
     // 不良の確率が初期値の 3 倍を超えたら、今夜、2 時間の残業をして、遅れの解消をもくろむ
-    if (this.pDefect() > this.cfg.overtime.defectMultiple * q.baseDefect * q.scale) {
-      this.dayOT[this.day] = 1;
-      this.M.otDays++;
-    }
+    if (this.pDefect() > this.cfg.overtime.defectMultiple * q.baseDefect * q.scale) this.requestOvertime(1);
+  }
+
+  /** 今夜(その日の 24:00 から)の残業を決める。bit 1 = 不良の確率が高い、bit 2 = 不良が発生した。 */
+  requestOvertime(bit) {
+    const d = this.day;
+    const had = this.dayOT[d];
+    if (had & bit) return;
+    this.dayOT[d] = had | bit;
+    if (!had) this.M.otDays++;
+    if (bit === 1) this.M.otDaysRate++;
+    else this.M.otDaysDefect++;
   }
 
   pDefect() {
@@ -688,6 +696,7 @@ export class Sim {
     M.defCost += d * o.item.price;
     this.dayDef[this.day] += d;
     this.dayDefCost[this.day] += d * o.item.price;
+    this.requestOvertime(2); // 不良が発生したときも、今夜、残業して作り直しを進める
     lot.n -= d;
     lot.defects = 0;
     // 作り直し(特急)
@@ -795,6 +804,7 @@ export class Sim {
     M.defCost += bad * o.item.price;
     this.dayDef[this.day] += bad;
     this.dayDefCost[this.day] += bad * o.item.price;
+    this.requestOvertime(2);
     this.penalties.push({ customer: o.customer, until: this.t + q.trustDays * 1440, p: q.trustPenalty });
     this.traceOut(o);
     // 作り直しの特急の注文(売上なし)

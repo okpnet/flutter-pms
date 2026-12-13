@@ -237,8 +237,10 @@ export function createView(canvas) {
         lastMaint[m.id] = m.maintAcc;
       }
     }
+    const tonight = sim.dayOT[sim.day] ? '(今夜 残業)' : '';
     const phase = sim.overtimeNow ? '2直 残業' : sim.shift === 0 ? '1直' : sim.shift === 1 ? '2直' : sim.officeOn ? '事務所' : sim.cal.isWorkday(sim.day) ? '休憩・夜間' : '休日';
-    ctx.fillText(`${phase}  出荷 ${counts.pack ? '待ち' + counts.pack : ''}`, X(L.zones.ship.x) + 3, Y(L.zones.ship.y + L.zones.ship.h) - fs - 2);
+    ctx.fillStyle = sim.overtimeNow || tonight ? COLORS.newcomer : COLORS.text;
+    ctx.fillText(`${phase}${tonight}  出荷 ${counts.pack ? '待ち' + counts.pack : ''}`, X(L.zones.ship.x) + 3, Y(L.zones.ship.y + L.zones.ship.h) - fs - 2);
   }
 
   return { draw };

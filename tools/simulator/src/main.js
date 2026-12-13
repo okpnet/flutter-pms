@@ -5,14 +5,22 @@ import { createView, LEGEND } from './view2d/view2d.js';
 import { createPanel } from './view2d/panel.js';
 
 const SPEEDS = { '1h': 60, '6h': 360, '1day': 1440, '1week': 10080, '1month': 43200, max: Infinity };
+const LEVER_MIN = 30; // 分/秒
+const LEVER_MAX = 432000; // 分/秒(300 日/秒)
 const $ = (id) => document.getElementById(id);
+
+function fmtSpeed(m) {
+  if (m >= 1440) return `${(m / 1440).toFixed(m >= 14400 ? 0 : 1)} 日/秒`;
+  if (m >= 60) return `${(m / 60).toFixed(1)} 時間/秒`;
+  return `${Math.round(m)} 分/秒`;
+}
 
 let input = null;
 let pair = null;
 let views = null;
 let panels = null;
 let playing = true;
-let speedKey = '1day'; // 既定は 1 日/秒(速すぎると、設備の状態が速く入れ替わって見づらい)
+let speed = 1440; // 実時間 1 秒あたりに進める、工場の中の分。既定は 1 日/秒(速すぎると、設備の状態が速く入れ替わって見づらい)
 let last = 0;
 let carry = 0;
 let notice = '';
@@ -47,7 +55,9 @@ function start(newInput) {
     pair = createPair(input);
     views = [createView($('plan-paper')), createView($('plan-app'))];
     panels = [createPanel($('panel-paper'), pair.cfg.variants.paper.label), createPanel($('panel-app'), pair.cfg.variants.app.label)];
-    speedKey = params.get('speed') && SPEEDS[params.get('speed')] ? params.get('speed') : input.speed?.default && SPEEDS[input.speed.default] ? input.speed.default : speedKey;
+    const key = params.get('speed') || input.speed?.default;
+    if (key && SPEEDS[key]) speed = SPEEDS[key];
+    else if (key && Number(key) > 0) speed = Number(key); // 分/秒の数値でも指定できる
     syncSpeedButtons();
     carry = 0;
     last = performance.now();
@@ -105,7 +115,7 @@ function frame(now) {
     render(true);
   }
   if (playing && !(pair.paper.finished && pair.app.finished)) {
-    const sp = SPEEDS[speedKey];
+    const sp = speed;
     const t0 = performance.now();
     stepStart = t0;
     if (sp === Infinity) {
@@ -134,7 +144,12 @@ function step() {
 }
 
 function syncSpeedButtons() {
-  for (const b of document.querySelectorAll('[data-speed]')) b.classList.toggle('on', b.dataset.speed === speedKey);
+  for (const b of document.querySelectorAll('[data-speed]')) b.classList.toggle('on', SPEEDS[b.dataset.speed] === speed);
+  // レバー(対数): 30 分/秒 〜 10 か月/秒。最速は、レバーの右端の先(無限)
+  const lever = $('speed');
+  if (speed === Infinity) lever.value = lever.max;
+  else lever.value = String(Math.round((Math.log(speed / LEVER_MIN) / Math.log(LEVER_MAX / LEVER_MIN)) * 1000));
+  $('speedLabel').textContent = speed === Infinity ? '最速' : fmtSpeed(speed);
   $('play').textContent = playing ? '一時停止' : '再開';
 }
 
@@ -148,7 +163,7 @@ function init() {
   });
   for (const b of document.querySelectorAll('[data-speed]')) {
     b.addEventListener('click', () => {
-      speedKey = b.dataset.speed;
+      speed = SPEEDS[b.dataset.speed];
       syncSpeedButtons();
     });
   }
@@ -161,6 +176,12 @@ function init() {
   $('seed').addEventListener('change', (e) => {
     const v = Number(e.target.value);
     if (Number.isFinite(v)) start({ ...input, seed: v });
+  });
+  $('speed').addEventListener('input', (e) => {
+    // レバーを動かしている間は、右端の先(最速)にはならない
+    speed = LEVER_MIN * Math.pow(LEVER_MAX / LEVER_MIN, Number(e.target.value) / 1000);
+    $('speedLabel').textContent = fmtSpeed(speed);
+    for (const b of document.querySelectorAll('[data-speed]')) b.classList.remove('on');
   });
   syncSpeedButtons();
   loadInput()
