@@ -1,5 +1,5 @@
 // 画面の入口。inputset.yaml を読み込み、開いた瞬間から再生する。
-import jsyaml from '../vendor/js-yaml.mjs';
+import jsyaml from '../vendor/js-yaml.mjs'; // ブラウザ用のまとめ(build.js)では、vendor/js-yaml.min.js の jsyaml を使う
 import { createPair } from './engine/index.js';
 import { createView, LEGEND } from './view2d/view2d.js';
 import { createPanel } from './view2d/panel.js';
@@ -15,13 +15,22 @@ let playing = true;
 let speedKey = '1week';
 let last = 0;
 let carry = 0;
+let notice = '';
 const params = new URLSearchParams(location.search); // ?speed=max&pauseAt=300(確認用: 300 日目で止める)
 const pauseAt = Number(params.get('pauseAt') || 0);
 
 async function loadInput() {
-  const res = await fetch('inputset.yaml', { cache: 'no-store' });
-  if (!res.ok) throw new Error(`inputset.yaml を読み込めません(${res.status})`);
-  return jsyaml.load(await res.text());
+  // 配信(http)で開いたときは inputset.yaml を読み込む。file:// で直接開いたときは読み込めないため、
+  // ビルド時の内蔵の条件で始める(最新の inputset.yaml を使うには、start.bat か「条件ファイルを選ぶ」)。
+  try {
+    const res = await fetch('inputset.yaml', { cache: 'no-store' });
+    if (!res.ok) throw new Error(String(res.status));
+    return jsyaml.load(await res.text());
+  } catch (e) {
+    if (typeof EMBEDDED_YAML === 'undefined') throw e;
+    notice = 'inputset.yaml を読み込めないため、内蔵の条件で始めました(最新の inputset.yaml は、start.bat で開くか「条件ファイルを選ぶ」)。';
+    return jsyaml.load(EMBEDDED_YAML);
+  }
 }
 
 function start(newInput) {
@@ -36,7 +45,7 @@ function start(newInput) {
     syncSpeedButtons();
     carry = 0;
     last = performance.now();
-    $('status').textContent = '';
+    $('status').textContent = notice;
     render();
   }, 30);
 }

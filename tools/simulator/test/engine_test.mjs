@@ -6,6 +6,7 @@ import { Rng, rngFor } from '../src/engine/rng.js';
 import { Calendar } from '../src/engine/calendar.js';
 import { makeConfig } from '../src/engine/config.js';
 import { createPair } from '../src/engine/index.js';
+import { buildBundle } from '../build.js';
 
 const input = jsyaml.load(fs.readFileSync(new URL('../inputset.yaml', import.meta.url), 'utf8'));
 const short = (seed = 1) => ({ ...input, seed, period: { ...input.period, years: 0.3 } });
@@ -88,4 +89,10 @@ test('quality: defect scale raises defects', () => {
   const lo = createPair({ ...short(2), quality: { scale: 1 } });
   const hi = createPair({ ...short(2), quality: { scale: 100 } });
   assert.ok(run(hi.app).def > run(lo.app).def);
+});
+
+// ブラウザ用のまとめ(simulator.bundle.js)が、src と inputset.yaml に対して最新であること。古いときは node build.js
+test('bundle: simulator.bundle.js is up to date', () => {
+  const file = fs.readFileSync(new URL('../simulator.bundle.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+  assert.equal(file, buildBundle());
 });

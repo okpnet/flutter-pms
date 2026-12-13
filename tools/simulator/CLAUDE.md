@@ -68,7 +68,7 @@ FA用設備の部品加工を生産する工場。小さいモノ(10mmX10mmX10mm
 3. 平面図は上下で同じ配置。人・フォークリフト・ロットを点で動かし、設備は稼働・待ち・段取り・故障・夜間停止を色で示す。ロットは、遅延中は赤の縁取りにする。
 4. 表示とシミュレーションの中身(エンジン)は分け、描画は差し替えられる形にする(将来、3D の描画に差し替える)。
 5. 指標パネル(右側。上下とも同じ項目): 不良率・不良金額・納期遵守率・売上。直近 30 日と累計を並べる。上下の差も 1 行で出す。
-6. YAML の読み込みは、ブラウザの `file://` では ES モジュールと `fetch` が使えないため、簡易な配信(`node serve.js`。依存なし)で開く。YAML の読み込み部品は同梱(`vendor/js-yaml.mjs`。ネットワーク不要)。画面の「条件ファイルを選ぶ」でも読める。確認用に `?speed=max&pauseAt=300`(最速で 300 日目に止める)を付けられる。
+6. 開き方は 2 通り。(a) `start.bat`(または `node serve.js` → http://localhost:8780/): `inputset.yaml` を読み込む。(b) `index.html` を直接開く(`file://`): ブラウザが ES モジュールと `fetch` を禁止するため、ブラウザ用のまとめ(`simulator.bundle.js`)と、ビルド時の内蔵の条件で始める(最新の `inputset.yaml` を使うには、(a) か、画面の「条件ファイルを選ぶ」)。YAML の読み込み部品は同梱(`vendor/js-yaml.min.js`・`vendor/js-yaml.mjs`。ネットワーク不要)。確認用に `?speed=max&pauseAt=300`(最速で 300 日目に止める)を付けられる。
 
 ## 追加する条件(一般的な工場を参考にした仮定。値は `inputset.yaml` で変えられる)
 ### 時間・カレンダー
@@ -186,9 +186,10 @@ layout: { ... }                           # 平面図
 | `src/engine` | 中身(画面を知らない)。`world.js`(品目・注文の列・キャパの測定)・`factory.js`(工場 1 つ分。2 分ごと)・`calendar.js`・`layout.js`(平面図 100 × 40m)・`rng.js`・`config.js` |
 | `src/view2d` | 2D の描画(`view2d.js`)と指標のパネル(`panel.js`)。3D にするときは、同じ形の `src/view3d` に差し替える |
 | `batch.js` | 画面なしで、複数の種を一括実行(平均・幅・CSV・JSON) |
-| `serve.js` | 配信(`node serve.js` → http://localhost:8780/) |
+| `serve.js`・`start.bat` | 配信(`node serve.js` → http://localhost:8780/)。`start.bat` は配信とブラウザを一度に起動する |
+| `build.js`・`simulator.bundle.js` | ブラウザ用に、`src` を 1 本にまとめる(`node build.js`。生成物なので直接編集しない)。`src` か `inputset.yaml` を直したら再実行する(テストが、最新かを確かめる) |
 | `test/engine_test.mjs` | `node --test test/`(Node 18 は、テスト名を英語にする) |
-実行: `cd tools/simulator; node serve.js` を起動して、ブラウザで http://localhost:8780/ を開く。
+実行: `tools/simulator/start.bat` を実行する(または `index.html` を直接開く)。
 
 ## 決定した提案(すべて推奨どおり)
 1. 構成は、純粋な JavaScript(ビルドなし)。描画は差し替えられる形にして、3D は `src/view3d` を足す。
