@@ -114,6 +114,9 @@ class AccessControlStrings$bulk$ja {
 	/// ja: 'ページ'
 	String get colPage => 'ページ';
 
+	/// ja: 'パス'
+	String get colPath => 'パス';
+
 	/// ja: '該当するアクセスパスがありません。'
 	String get empty => '該当するアクセスパスがありません。';
 
@@ -337,6 +340,7 @@ extension on AccessControlStrings {
 			'bulk.colAllow' => '許可',
 			'bulk.colWrite' => '書き込み',
 			'bulk.colPage' => 'ページ',
+			'bulk.colPath' => 'パス',
 			'bulk.empty' => '該当するアクセスパスがありません。',
 			'bulk.noChanges' => '変更はありません。',
 			'bulk.changes' => ({required Object n}) => '${n} 件の変更があります(色の付いた行)。',

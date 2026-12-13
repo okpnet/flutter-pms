@@ -28,6 +28,8 @@ class WorkRegisterPage extends ConsumerStatefulWidget {
 }
 
 class _WorkRegisterPageState extends ConsumerState<WorkRegisterPage> {
+  String _query = '';
+
   late Future<List<PlanRow>> _future = ref.read(workRegisterGatewayProvider).plans();
   int _generation = 0;
 
@@ -416,18 +418,39 @@ class _WorkRegisterPageState extends ConsumerState<WorkRegisterPage> {
             ...plans.where((p) => p.id != first),
           ];
           final byId = {for (final p in plans) p.id: p};
-          return FlgTable<PlanRow>(
-            // 登録や言語の変更のあと、表を作り直す
-            key: ValueKey('plans:$_generation:${s.register.title}'),
-            columns: _planColumns(s),
-            items: ordered,
-            rowKey: (p) => p.id,
-            config: const TableConfig(rowHeight: 48),
-            childTable: ChildTableDefinition<PlanRow, StepRow>(
-              arrayGetter: (p) => p.steps,
-              rowKey: (r) => r.id,
-              columns: _stepColumns(s, byId),
-              config: const TableConfig(rowHeight: 56),
+          final columns = _planColumns(s);
+          final keyword = _query.trim().toLowerCase();
+          final shown = [
+            for (final p in ordered)
+              if (keyword.isEmpty ||
+                  columns.any((c) => c.read(p).toLowerCase().contains(keyword)))
+                p,
+          ];
+          // 台帳の定型の外枠(検索・件数)に、生産計画の表(子の表 = 工程計画明細)を入れる
+          return LedgerFrame(
+            searchHint: scope.strings.searchHint,
+            onSearchChanged: (v) => setState(() => _query = v),
+            countText: scope.strings.listCount(
+              total: plans.length,
+              shown: shown.length,
+            ),
+            body: FlgTable<PlanRow>(
+              // 登録や言語の変更・検索のあと、表を作り直す
+              key: ValueKey('plans:$_generation:${s.register.title}:$_query'),
+              columns: columns,
+              items: shown,
+              rowKey: (p) => p.id,
+              config: const TableConfig(
+                rowHeight: 48,
+                sortEnabled: true,
+                filterEnabled: true,
+              ),
+              childTable: ChildTableDefinition<PlanRow, StepRow>(
+                arrayGetter: (p) => p.steps,
+                rowKey: (r) => r.id,
+                columns: _stepColumns(s, byId),
+                config: const TableConfig(rowHeight: 56),
+              ),
             ),
           );
         },

@@ -18,6 +18,7 @@ kinds:
   recurrence_prevention: Recurrence prevention
 list:
   searchHint: Search subject, detail, applicant
+  count: 'Showing ${shown} of ${total}.'
   selectAll: Select all
   clearSelection: Clear selection
   approve: Approve

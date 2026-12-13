@@ -176,6 +176,42 @@ class _ApprovalStepsPageState extends ConsumerState<ApprovalStepsPage> {
         readOnly: true,
       ),
     ];
+    final emptyText = Padding(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      child: Text(s.empty as String, key: const Key('as-empty')),
+    );
+    final table = FlgTable<ApprovalStep>(
+      key: ValueKey('steps:$_generation'),
+      columns: columns,
+      items: _steps,
+      rowKey: (r) => r.id,
+      config: const TableConfig(dragEnabled: true),
+      events: TableEvents<ApprovalStep>(
+        onRowActivated: _busy ? null : _edit,
+        onAfterDrop: _onDropped,
+      ),
+    );
+    final addButton = FilledButton(key: const Key('as-add'), onPressed: _busy ? null : _add, child: Text(s.add as String));
+    final failedText = _actionFailed ? Text(s.actionFailed as String, key: const Key('as-action-failed'), style: TextStyle(color: scheme.error)) : null;
+    // 単独の画面は、台帳の定型の外枠(カード・見出し行・区切り線)に表を入れる
+    if (!widget.embedded) {
+      return LedgerFrame(
+        actions: [addButton],
+        countText: s.hint as String,
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (widget.patternName.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+                child: Text((s.pattern as dynamic)(name: widget.patternName) as String, key: const Key('as-pattern'), style: text.titleMedium),
+              ),
+            if (failedText != null) Padding(padding: const EdgeInsets.fromLTRB(20, 8, 20, 0), child: failedText),
+            Expanded(child: _steps.isEmpty ? Align(alignment: Alignment.topLeft, child: Padding(padding: const EdgeInsets.symmetric(horizontal: 8), child: emptyText)) : table),
+          ],
+        ),
+      );
+    }
     final children = <Widget>[
         if (widget.embedded) Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(s.title as String, style: text.titleMedium)),
         if (widget.patternName.isNotEmpty)
@@ -193,31 +229,15 @@ class _ApprovalStepsPageState extends ConsumerState<ApprovalStepsPage> {
           spacing: 12,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            FilledButton(key: const Key('as-add'), onPressed: _busy ? null : _add, child: Text(s.add as String)),
-            if (_actionFailed) Text(s.actionFailed as String, key: const Key('as-action-failed'), style: TextStyle(color: scheme.error)),
+            addButton,
+            ?failedText,
           ],
         ),
         const SizedBox(height: 12),
         if (_steps.isEmpty)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            child: Text(s.empty as String, key: const Key('as-empty')),
-          )
+          emptyText
         else
-          SizedBox(
-            height: (_steps.length + 1) * 44.0 + 16,
-            child: FlgTable<ApprovalStep>(
-              key: ValueKey('steps:$_generation'),
-              columns: columns,
-              items: _steps,
-              rowKey: (r) => r.id,
-              config: const TableConfig(dragEnabled: true),
-              events: TableEvents<ApprovalStep>(
-                onRowActivated: _busy ? null : _edit,
-                onAfterDrop: _onDropped,
-              ),
-            ),
-          ),
+          SizedBox(height: (_steps.length + 1) * 44.0 + 16, child: table),
     ];
     if (widget.embedded) return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children);
     return ListView(padding: const EdgeInsets.fromLTRB(24, 8, 24, 32), children: children);

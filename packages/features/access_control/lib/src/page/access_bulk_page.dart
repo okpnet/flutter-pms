@@ -1,5 +1,6 @@
 import 'package:app_shell/app_shell.dart';
 import 'package:entity_screens/entity_screens.dart';
+import 'package:flgtable_lib/flgtable_lib.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -47,7 +48,7 @@ class _AccessBulkPageState extends ConsumerState<AccessBulkPage> {
   List<EntityRecord> _paths = const [];
   Map<String, EntityRecord> _existing = {}; // アクセスパス ID → 保存済みの行
   final Map<String, _Setting> _settings = {};
-  final TextEditingController _filter = TextEditingController();
+  String _filterText = '';
   bool _loadingTargets = true;
   bool _loadingRows = false;
   bool _failed = false;
@@ -64,7 +65,6 @@ class _AccessBulkPageState extends ConsumerState<AccessBulkPage> {
 
   @override
   void dispose() {
-    _filter.dispose();
     super.dispose();
   }
 
@@ -209,7 +209,7 @@ class _AccessBulkPageState extends ConsumerState<AccessBulkPage> {
   });
 
   List<EntityRecord> _visible() {
-    final q = _filter.text.trim().toLowerCase();
+    final q = _filterText.trim().toLowerCase();
     if (q.isEmpty) return _paths;
     return [
       for (final p in _paths)
@@ -243,9 +243,7 @@ class _AccessBulkPageState extends ConsumerState<AccessBulkPage> {
                 else if (_loadingRows)
                   const Padding(padding: EdgeInsets.all(24), child: LoadingIndicator.centered())
                 else ...[
-                  _toolbar(s),
-                  const SizedBox(height: 8),
-                  _table(s, scheme),
+                  _ledger(s, scheme),
                   if (!_readOnly) ...[
                     const SizedBox(height: 16),
                     _status(s, scheme),
@@ -320,128 +318,104 @@ class _AccessBulkPageState extends ConsumerState<AccessBulkPage> {
     );
   }
 
-  Widget _toolbar(dynamic s) {
-    return Wrap(
-      spacing: 12,
-      runSpacing: 8,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        SizedBox(
-          width: 280,
-          child: TextField(
-            key: const Key('ab-filter'),
-            controller: _filter,
-            decoration: InputDecoration(
-              isDense: true,
-              prefixIcon: const Icon(Icons.search, size: 18),
-              hintText: s.filter as String,
-              border: const OutlineInputBorder(),
-            ),
-            onChanged: (_) => setState(() {}),
-          ),
-        ),
+  /// 台帳の定型の枠(検索・一括の操作・表)。許可・書き込みの列はチェックボックス。
+  Widget _ledger(dynamic s, ColorScheme scheme) {
+    final rows = [
+      for (final p in _visible())
+        if (!_readOnly || (_settings[p.id]?.allowed ?? false)) p,
+    ];
+    return LedgerFrame(
+      height: 150.0 + 48.0 * (rows.isEmpty ? 1 : rows.length.clamp(1, 10)),
+      padding: EdgeInsets.zero,
+      searchHint: s.filter as String,
+      searchKey: const Key('ab-filter'),
+      onSearchChanged: (v) => setState(() => _filterText = v),
+      actions: [
         if (!_readOnly) ...[
           OutlinedButton(key: const Key('ab-all'), onPressed: () => _setAll(true), child: Text(s.allowAll as String)),
           OutlinedButton(key: const Key('ab-none'), onPressed: () => _setAll(false), child: Text(s.denyAll as String)),
         ],
       ],
-    );
-  }
-
-  Widget _table(dynamic s, ColorScheme scheme) {
-    final rows = [
-      for (final p in _visible())
-        if (!_readOnly || (_settings[p.id]?.allowed ?? false)) p,
-    ];
-    if (rows.isEmpty) {
-      return Padding(padding: const EdgeInsets.symmetric(vertical: 12), child: Text(s.empty as String, key: const Key('ab-empty')));
-    }
-    return Card(
-      margin: EdgeInsets.zero,
-      child: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            child: Row(
-              children: [
-                SizedBox(width: 72, child: Text(s.colAllow as String, style: const TextStyle(fontWeight: FontWeight.w700))),
-                SizedBox(width: 72, child: Text(s.colWrite as String, style: const TextStyle(fontWeight: FontWeight.w700))),
-                Expanded(child: Text(s.colPage as String, style: const TextStyle(fontWeight: FontWeight.w700))),
+      body: rows.isEmpty
+          ? Center(child: Text(s.empty as String, key: const Key('ab-empty')))
+          : FlgTable<EntityRecord>(
+              items: rows,
+              rowKey: (p) => p.id,
+              config: const TableConfig(rowHeight: 56, sortEnabled: true, filterEnabled: true),
+              rowStyles: [
+                RowStyleRule<EntityRecord>(when: (p) => _changed(p.id), opacity: 1, background: scheme.primaryContainer.withValues(alpha: 0.35)),
+              ],
+              columns: [
+                ColumnDefinition<EntityRecord>(
+                  key: 'allow',
+                  label: s.colAllow as String,
+                  getter: (p) => (_settings[p.id]?.allowed ?? false) ? '1' : '',
+                  sortable: false,
+                  filterable: false,
+                  width: 90,
+                  renderer: BuilderCellRenderer<EntityRecord>((ctx, cell) {
+                    final p = cell.item;
+                    final setting = _settings[p.id] ?? _Setting(allowed: false, write: false);
+                    return Checkbox(
+                      key: Key('ab-allow:${p.id}'),
+                      value: setting.allowed,
+                      onChanged: _saving || _readOnly
+                          ? null
+                          : (v) => setState(() {
+                              setting.allowed = v ?? false;
+                              if (!setting.allowed) setting.write = false;
+                              _saved = false;
+                            }),
+                    );
+                  }),
+                ),
+                ColumnDefinition<EntityRecord>(
+                  key: 'write',
+                  label: s.colWrite as String,
+                  getter: (p) => (_settings[p.id]?.write ?? false) ? '1' : '',
+                  sortable: false,
+                  filterable: false,
+                  width: 90,
+                  renderer: BuilderCellRenderer<EntityRecord>((ctx, cell) {
+                    final p = cell.item;
+                    final setting = _settings[p.id] ?? _Setting(allowed: false, write: false);
+                    return Checkbox(
+                      key: Key('ab-write:${p.id}'),
+                      value: setting.write,
+                      onChanged: _saving || _readOnly || !setting.allowed
+                          ? null
+                          : (v) => setState(() {
+                              setting.write = v ?? false;
+                              _saved = false;
+                            }),
+                    );
+                  }),
+                ),
+                ColumnDefinition<EntityRecord>(
+                  key: 'page',
+                  label: s.colPage as String,
+                  getter: (p) => p.valueOf('name_ja').isEmpty ? p.valueOf('name_en') : p.valueOf('name_ja'),
+                  width: 320,
+                  renderer: BuilderCellRenderer<EntityRecord>((ctx, cell) {
+                    final p = cell.item;
+                    return Row(
+                      children: [
+                        Flexible(child: Text(cell.text, maxLines: 1, overflow: TextOverflow.ellipsis)),
+                        if (_readOnly && (_fromDepartment[p.id] ?? false)) ...[
+                          const SizedBox(width: 8),
+                          Chip(
+                            key: Key('ab-from-dept:${p.id}'),
+                            label: Text(ref.read(accessControlStringsProvider).bulk.fromDepartment),
+                            visualDensity: VisualDensity.compact,
+                          ),
+                        ],
+                      ],
+                    );
+                  }),
+                ),
+                ColumnDefinition<EntityRecord>(key: 'path', label: s.colPath as String, getter: (p) => p.valueOf('usecase_path'), width: 320),
               ],
             ),
-          ),
-          const Divider(height: 1),
-          for (final p in rows) _row(p, scheme),
-        ],
-      ),
-    );
-  }
-
-  Widget _row(EntityRecord p, ColorScheme scheme) {
-    final setting = _settings[p.id] ?? _Setting(allowed: false, write: false);
-    final changed = _changed(p.id);
-    final name = p.valueOf('name_ja').isEmpty ? p.valueOf('name_en') : p.valueOf('name_ja');
-    return Container(
-      color: changed ? scheme.primaryContainer.withValues(alpha: 0.35) : null,
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 72,
-            child: Checkbox(
-              key: Key('ab-allow:${p.id}'),
-              value: setting.allowed,
-              onChanged: _saving || _readOnly
-                  ? null
-                  : (v) => setState(() {
-                      setting.allowed = v ?? false;
-                      if (!setting.allowed) setting.write = false;
-                      _saved = false;
-                    }),
-            ),
-          ),
-          SizedBox(
-            width: 72,
-            child: Checkbox(
-              key: Key('ab-write:${p.id}'),
-              value: setting.write,
-              onChanged: _saving || _readOnly || !setting.allowed
-                  ? null
-                  : (v) => setState(() {
-                      setting.write = v ?? false;
-                      _saved = false;
-                    }),
-            ),
-          ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Flexible(child: Text(name)),
-                      if (_readOnly && (_fromDepartment[p.id] ?? false)) ...[
-                        const SizedBox(width: 8),
-                        Chip(
-                          key: Key('ab-from-dept:${p.id}'),
-                          label: Text(ref.read(accessControlStringsProvider).bulk.fromDepartment),
-                          visualDensity: VisualDensity.compact,
-                        ),
-                      ],
-                    ],
-                  ),
-                  Text(
-                    p.valueOf('usecase_path'),
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 

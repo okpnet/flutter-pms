@@ -356,6 +356,9 @@ class ProductionPlanStrings$mrp$result$ja {
 	/// ja: '検索'
 	String get search => '検索';
 
+	/// ja: '全${total}件のうち${shown}件を表示。'
+	String count({required Object total, required Object shown}) => '全${total}件のうち${shown}件を表示。';
+
 	/// ja: '判断'
 	String get decisionFilter => '判断';
 
@@ -1122,6 +1125,7 @@ extension on ProductionPlanStrings {
 			'mrp.failure.code' => 'エラーコード',
 			'mrp.result.title' => 'MRPの結果（提案の一覧）',
 			'mrp.result.search' => '検索',
+			'mrp.result.count' => ({required Object total, required Object shown}) => '全${total}件のうち${shown}件を表示。',
 			'mrp.result.decisionFilter' => '判断',
 			'mrp.result.all' => 'すべて',
 			'mrp.result.noRows' => '該当する提案がありません',

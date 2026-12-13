@@ -24,6 +24,8 @@ dependencies:
   graphql: ^5.2.3
   entity_screens:
     path: ../../ui/entity_screens
+  flgtable_lib:
+    path: ../../ui/flgtable_lib
   app_shell:
     path: ../../ui/app_shell
   loadux_lib:

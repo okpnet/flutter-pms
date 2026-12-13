@@ -1,5 +1,6 @@
 import 'package:app_shell/app_shell.dart';
 import 'package:feature_shared/feature_shared.dart' show userSummaryProvider;
+import 'package:flgtable_lib/flgtable_lib.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -25,31 +26,15 @@ class ApprovalListPage extends ConsumerStatefulWidget {
 class _ApprovalListPageState extends ConsumerState<ApprovalListPage> {
   /// 選択はタブ(区分)ごと。
   final Map<String, Set<String>> _selected = {};
-  final _search = TextEditingController();
-  int _sortColumn = 3; // 申請日
-  var _ascending = true;
-
-  @override
-  void dispose() {
-    _search.dispose();
-    super.dispose();
-  }
+  var _query = '';
+  final Map<String, FlgTableController<PendingApproval>> _controllers = {};
 
   List<PendingApproval> _rows(List<PendingApproval> all, String kind) {
-    final q = _search.text.trim().toLowerCase();
-    final rows = all.where((e) => e.kind == kind).where((e) {
+    final q = _query.trim().toLowerCase();
+    return all.where((e) => e.kind == kind).where((e) {
       if (q.isEmpty) return true;
       return '${e.subject} ${e.detail} ${e.applicant} ${e.reference}'.toLowerCase().contains(q);
     }).toList();
-    int cmp(PendingApproval a, PendingApproval b) => switch (_sortColumn) {
-      0 => a.subject.compareTo(b.subject),
-      1 => a.detail.compareTo(b.detail),
-      2 => a.applicant.compareTo(b.applicant),
-      3 => (a.appliedAt ?? DateTime(0)).compareTo(b.appliedAt ?? DateTime(0)),
-      _ => a.stepPriority.compareTo(b.stepPriority),
-    };
-    rows.sort((a, b) => _ascending ? cmp(a, b) : cmp(b, a));
-    return rows;
   }
 
   Future<void> _approve(List<PendingApproval> picked) async {
@@ -130,116 +115,93 @@ class _ApprovalListPageState extends ConsumerState<ApprovalListPage> {
     final selected = _selected.putIfAbsent(kind, () => <String>{});
     // 一覧にない(承認して消えた)行の選択は数えない
     selected.removeWhere((id) => !all.any((e) => e.preapprovalId == id));
-    final locator = ref.watch(approvalTargetLocatorProvider);
     final picked = rows.where((r) => selected.contains(r.preapprovalId)).toList();
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            SizedBox(
-              width: 280,
-              child: TextField(
-                key: const Key('approval-search'),
-                controller: _search,
-                decoration: InputDecoration(hintText: s.list.searchHint, prefixIcon: const Icon(Icons.search), isDense: true, border: const OutlineInputBorder()),
-                onChanged: (_) => setState(() {}),
-              ),
-            ),
-            OutlinedButton(
-              key: const Key('approval-select-all'),
-              onPressed: rows.isEmpty ? null : () => setState(() => selected.addAll(rows.map((r) => r.preapprovalId))),
-              child: Text(s.list.selectAll),
-            ),
-            OutlinedButton(
-              key: const Key('approval-clear'),
-              onPressed: selected.isEmpty ? null : () => setState(selected.clear),
-              child: Text(s.list.clearSelection),
-            ),
-            FilledButton.icon(
-              key: const Key('approval-approve'),
-              onPressed: picked.isEmpty ? null : () => _approve(picked),
-              icon: const Icon(Icons.check),
-              label: Text('${s.list.approve}(${picked.length})'),
-            ),
-          ],
+    final ctrl = _controllers.putIfAbsent(kind, FlgTableController<PendingApproval>.new);
+    final scheme = Theme.of(context).colorScheme;
+    return LedgerFrame(
+      searchHint: s.list.searchHint,
+      searchKey: const Key('approval-search'),
+      onSearchChanged: (v) => setState(() => _query = v),
+      countText: s.list.count(total: all.where((e) => e.kind == kind).length, shown: rows.length),
+      actions: [
+        OutlinedButton(
+          key: const Key('approval-select-all'),
+          onPressed: rows.isEmpty ? null : ctrl.selectAll,
+          child: Text(s.list.selectAll),
         ),
-        const SizedBox(height: 12),
-        Expanded(
-          child: rows.isEmpty
-              ? Center(child: Text(s.empty, key: const Key('approval-empty')))
-              : SingleChildScrollView(
-                  child: SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: DataTable(
-                      key: Key('approval-table-$kind'),
-                      sortColumnIndex: _sortColumn,
-                      sortAscending: _ascending,
-                      showCheckboxColumn: true,
-                      onSelectAll: (v) => setState(() {
-                        if (v == true) {
-                          selected.addAll(rows.map((r) => r.preapprovalId));
-                        } else {
-                          selected.clear();
-                        }
-                      }),
-                      columns: [
-                        DataColumn(label: Text(s.list.cols.subject), onSort: _sort),
-                        DataColumn(label: Text(s.list.cols.detail), onSort: _sort),
-                        DataColumn(label: Text(s.list.cols.applicant), onSort: _sort),
-                        DataColumn(label: Text(s.list.cols.appliedAt), onSort: _sort),
-                        DataColumn(label: Text(s.list.cols.step), onSort: _sort),
-                        const DataColumn(label: SizedBox()),
-                      ],
-                      rows: [
-                        for (final r in rows)
-                          DataRow(
-                            key: ValueKey('approval-row-${r.preapprovalId}'),
-                            selected: selected.contains(r.preapprovalId),
-                            onSelectChanged: (v) => setState(() {
-                              if (v == true) {
-                                selected.add(r.preapprovalId);
-                              } else {
-                                selected.remove(r.preapprovalId);
-                              }
-                            }),
-                            cells: [
-                              DataCell(Text('${r.reference} ${r.subject}'.trim())),
-                              DataCell(Text(r.detail)),
-                              DataCell(Text(r.applicant)),
-                              DataCell(Text(approvalDateText(r.appliedAt))),
-                              DataCell(Text(r.stepName.isEmpty ? s.list.step(n: r.stepPriority) : '${s.list.step(n: r.stepPriority)} ${r.stepName}')),
-                              DataCell(
-                                locator(r.kind, r.targetId) == null
-                                    ? const SizedBox()
-                                    : TextButton(
-                                        key: Key('approval-refer-${r.preapprovalId}'),
-                                        onPressed: () => context.go(locator(r.kind, r.targetId)!),
-                                        child: Text(s.list.refer),
-                                      ),
-                              ),
-                            ],
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
+        OutlinedButton(
+          key: const Key('approval-clear'),
+          onPressed: selected.isEmpty ? null : ctrl.clearSelection,
+          child: Text(s.list.clearSelection),
         ),
-        if (selected.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.only(top: 8),
-            child: Text(s.list.selectedNote(n: selected.length), key: const Key('approval-selected-note')),
-          ),
+        FilledButton.icon(
+          key: const Key('approval-approve'),
+          onPressed: picked.isEmpty ? null : () => _approve(picked),
+          icon: const Icon(Icons.check),
+          label: Text('${s.list.approve}(${picked.length})'),
+        ),
       ],
+      footer: selected.isEmpty
+          ? null
+          : Padding(
+              padding: const EdgeInsets.all(12),
+              child: Text(s.list.selectedNote(n: selected.length), key: const Key('approval-selected-note')),
+            ),
+      body: rows.isEmpty
+          ? Center(child: Text(s.empty, key: const Key('approval-empty')))
+          : FlgTable<PendingApproval>(
+              key: Key('approval-table-$kind'),
+              controller: ctrl,
+              items: rows,
+              rowKey: (r) => r.preapprovalId,
+              config: const TableConfig(
+                rowSelection: RowSelectionMode.multiple,
+                sortEnabled: true,
+                filterEnabled: true,
+                frozenColumnKey: 'subject',
+                rowHeight: 48,
+                initialSort: SortCondition('appliedAt'),
+              ),
+              events: TableEvents<PendingApproval>(
+                onSelectionChanged: (rowsPicked) => setState(() {
+                  selected
+                    ..clear()
+                    ..addAll(rowsPicked.map((r) => r.preapprovalId));
+                }),
+              ),
+              columns: [
+                ColumnDefinition<PendingApproval>(key: 'subject', label: s.list.cols.subject, getter: (r) => '${r.reference} ${r.subject}'.trim(), width: 260),
+                ColumnDefinition<PendingApproval>(key: 'detail', label: s.list.cols.detail, getter: (r) => r.detail, width: 260),
+                ColumnDefinition<PendingApproval>(key: 'applicant', label: s.list.cols.applicant, getter: (r) => r.applicant, width: 140),
+                ColumnDefinition<PendingApproval>(key: 'appliedAt', label: s.list.cols.appliedAt, getter: (r) => approvalDateText(r.appliedAt), width: 120),
+                ColumnDefinition<PendingApproval>(
+                  key: 'step',
+                  label: s.list.cols.step,
+                  getter: (r) => r.stepName.isEmpty ? s.list.step(n: r.stepPriority) : '${s.list.step(n: r.stepPriority)} ${r.stepName}',
+                  width: 160,
+                ),
+                ColumnDefinition<PendingApproval>(
+                  key: 'refer',
+                  label: '',
+                  getter: (r) => '',
+                  sortable: false,
+                  filterable: false,
+                  exportable: false,
+                  width: 100,
+                  renderer: BuilderCellRenderer<PendingApproval>((ctx, cell) {
+                    final r = cell.item;
+                    final path = ref.read(approvalTargetLocatorProvider)(r.kind, r.targetId);
+                    if (path == null) return const SizedBox();
+                    return TextButton(
+                      key: Key('approval-refer-${r.preapprovalId}'),
+                      onPressed: () => context.go(path),
+                      child: Text(s.list.refer, style: TextStyle(color: scheme.primary)),
+                    );
+                  }),
+                ),
+              ],
+            ),
     );
   }
-
-  void _sort(int column, bool ascending) => setState(() {
-    _sortColumn = column;
-    _ascending = ascending;
-  });
 }

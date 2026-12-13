@@ -50,7 +50,7 @@ void main() {
         'm1': const ManualApproval(published: true, statusLabel: '公開', controlNumber: 'QM-001', versionCode: 'A'),
       },
     );
-    expect(find.byKey(const Key('manual-ledger-header')), findsOneWidget);
+    expect(find.text('管理番号'), findsOneWidget);
     expect(find.byKey(const Key('manual-ledger-row-m1')), findsOneWidget);
     expect(find.text('QM-001'), findsOneWidget);
     expect(find.byKey(const Key('manual-ledger-status-m1')), findsOneWidget);

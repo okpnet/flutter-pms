@@ -1,3 +1,4 @@
+import 'package:flgtable_lib/flgtable_lib.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -144,24 +145,18 @@ class _ApprovalDialogState extends ConsumerState<_ApprovalDialog> {
             Text(s.dialog.note),
             const SizedBox(height: 10),
             Flexible(
-              child: SingleChildScrollView(
-                child: DataTable(
+              child: SizedBox(
+                height: 56.0 + 44.0 * widget.items.length.clamp(1, 6),
+                child: FlgTable<PendingApproval>(
                   key: const Key('approval-confirm-table'),
-                  columnSpacing: 16,
+                  items: widget.items,
+                  rowKey: (i) => i.preapprovalId,
+                  config: const TableConfig(rowHeight: 44),
                   columns: [
-                    DataColumn(label: Text(s.list.cols.subject)),
-                    DataColumn(label: Text(s.list.cols.detail)),
-                    DataColumn(label: Text(s.list.cols.applicant)),
-                    DataColumn(label: Text(s.list.cols.appliedAt)),
-                  ],
-                  rows: [
-                    for (final i in widget.items)
-                      DataRow(cells: [
-                        DataCell(Text('${approvalKindLabel(s, i.kind)} ${i.reference} ${i.subject}'.trim())),
-                        DataCell(Text(i.detail)),
-                        DataCell(Text(i.applicant)),
-                        DataCell(Text(approvalDateText(i.appliedAt))),
-                      ]),
+                    ColumnDefinition<PendingApproval>(key: 'subject', label: s.list.cols.subject, getter: (i) => '${approvalKindLabel(s, i.kind)} ${i.reference} ${i.subject}'.trim(), width: 260),
+                    ColumnDefinition<PendingApproval>(key: 'detail', label: s.list.cols.detail, getter: (i) => i.detail, width: 200),
+                    ColumnDefinition<PendingApproval>(key: 'applicant', label: s.list.cols.applicant, getter: (i) => i.applicant, width: 120),
+                    ColumnDefinition<PendingApproval>(key: 'appliedAt', label: s.list.cols.appliedAt, getter: (i) => approvalDateText(i.appliedAt), width: 110),
                   ],
                 ),
               ),

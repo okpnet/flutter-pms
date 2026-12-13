@@ -87,6 +87,7 @@ class _ApprovalStrings$list$en extends ApprovalStrings$list$ja {
 
 	// Translations
 	@override String get searchHint => 'Search subject, detail, applicant';
+	@override String count({required Object shown, required Object total}) => 'Showing ${shown} of ${total}.';
 	@override String get selectAll => 'Select all';
 	@override String get clearSelection => 'Clear selection';
 	@override String get approve => 'Approve';
@@ -187,6 +188,7 @@ extension on ApprovalStringsEn {
 			'kinds.disposal' => 'Dispositions',
 			'kinds.recurrence_prevention' => 'Recurrence prevention',
 			'list.searchHint' => 'Search subject, detail, applicant',
+			'list.count' => ({required Object shown, required Object total}) => 'Showing ${shown} of ${total}.',
 			'list.selectAll' => 'Select all',
 			'list.clearSelection' => 'Clear selection',
 			'list.approve' => 'Approve',

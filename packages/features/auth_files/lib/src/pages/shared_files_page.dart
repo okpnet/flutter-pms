@@ -1,5 +1,6 @@
 import 'package:loadux_lib/loadux_lib.dart';
 import 'package:app_shell/app_shell.dart';
+import 'package:flgtable_lib/flgtable_lib.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pbapi/pbapi.dart';
@@ -151,31 +152,34 @@ class _SharedFilesPageState extends ConsumerState<SharedFilesPage>
           const SizedBox(height: 12),
           if (history != null && history.isEmpty) Text(t.files.empty),
           if (history != null && history.isNotEmpty)
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: DataTable(
+            LedgerFrame(
+              height: 120 + 48.0 * history.length.clamp(1, 8),
+              padding: EdgeInsets.zero,
+              countText: t.files.count(n: history.length),
+              body: FlgTable<StoredFile>(
+                items: history,
+                rowKey: (f) => '${f.revision}',
+                config: const TableConfig(rowHeight: 48, sortEnabled: true, filterEnabled: true, frozenColumnKey: 'revision'),
                 columns: [
-                  DataColumn(label: Text(t.files.revision)),
-                  DataColumn(label: Text(t.files.name)),
-                  DataColumn(label: Text(t.files.size)),
-                  const DataColumn(label: SizedBox.shrink()),
-                ],
-                rows: [
-                  for (final f in history)
-                    DataRow(
-                      cells: [
-                        DataCell(Text('${f.revision}')),
-                        DataCell(Text(f.originalName)),
-                        DataCell(Text(_size(f.sizeBytes))),
-                        DataCell(
-                          IconButton(
-                            tooltip: t.files.download,
-                            icon: const Icon(Icons.download),
-                            onPressed: busy ? null : () => _download(f),
-                          ),
-                        ),
-                      ],
+                  ColumnDefinition<StoredFile>(key: 'revision', label: t.files.revision, getter: (f) => '${f.revision}', type: ColumnType.number, width: 80),
+                  ColumnDefinition<StoredFile>(key: 'name', label: t.files.name, getter: (f) => f.originalName, width: 320),
+                  ColumnDefinition<StoredFile>(key: 'size', label: t.files.size, getter: (f) => _size(f.sizeBytes), sortable: false, filterable: false, width: 120),
+                  ColumnDefinition<StoredFile>(
+                    key: 'download',
+                    label: '',
+                    getter: (f) => '',
+                    sortable: false,
+                    filterable: false,
+                    exportable: false,
+                    width: 80,
+                    renderer: BuilderCellRenderer<StoredFile>(
+                      (ctx, cell) => IconButton(
+                        tooltip: t.files.download,
+                        icon: const Icon(Icons.download),
+                        onPressed: busy ? null : () => _download(cell.item),
+                      ),
                     ),
+                  ),
                 ],
               ),
             ),

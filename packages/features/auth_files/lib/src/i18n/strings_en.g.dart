@@ -222,6 +222,7 @@ class _AuthFilesStrings$files$en extends AuthFilesStrings$files$ja {
 	@override String get download => 'Download';
 	@override String get downloaded => 'Saved.';
 	@override String get empty => 'There is no file with this ID.';
+	@override String count({required Object n}) => '${n} files';
 	@override String get revision => 'Revision';
 	@override String get name => 'File name';
 	@override String get size => 'Size';
@@ -396,6 +397,7 @@ extension on AuthFilesStringsEn {
 			'files.download' => 'Download',
 			'files.downloaded' => 'Saved.',
 			'files.empty' => 'There is no file with this ID.',
+			'files.count' => ({required Object n}) => '${n} files',
 			'files.revision' => 'Revision',
 			'files.name' => 'File name',
 			'files.size' => 'Size',

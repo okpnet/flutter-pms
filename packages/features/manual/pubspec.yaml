@@ -16,6 +16,8 @@ dependencies:
     path: ../../core/feature_shared
   baton_lib:
     path: ../../core/baton_lib
+  flgtable_lib:
+    path: ../../ui/flgtable_lib
   app_shell:
     path: ../../ui/app_shell
   markdown_pdf:

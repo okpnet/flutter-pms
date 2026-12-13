@@ -72,6 +72,7 @@ class _AccessControlStrings$bulk$en extends AccessControlStrings$bulk$ja {
 	@override String get colAllow => 'Allow';
 	@override String get colWrite => 'Write';
 	@override String get colPage => 'Page';
+	@override String get colPath => 'Path';
 	@override String get empty => 'No matching access paths.';
 	@override String get noChanges => 'No changes.';
 	@override String changes({required Object n}) => '${n} changes (highlighted rows).';
@@ -232,6 +233,7 @@ extension on AccessControlStringsEn {
 			'bulk.colAllow' => 'Allow',
 			'bulk.colWrite' => 'Write',
 			'bulk.colPage' => 'Page',
+			'bulk.colPath' => 'Path',
 			'bulk.empty' => 'No matching access paths.',
 			'bulk.noChanges' => 'No changes.',
 			'bulk.changes' => ({required Object n}) => '${n} changes (highlighted rows).',

@@ -92,6 +92,7 @@ files:
   download: Download
   downloaded: Saved.
   empty: There is no file with this ID.
+  count: '{n} files'
   revision: Revision
   name: File name
   size: Size

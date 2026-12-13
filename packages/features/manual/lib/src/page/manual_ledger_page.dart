@@ -1,4 +1,5 @@
 import 'package:app_shell/app_shell.dart';
+import 'package:flgtable_lib/flgtable_lib.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:feature_shared/feature_shared.dart';
@@ -41,19 +42,19 @@ class _ManualLedgerPageState extends ConsumerState<ManualLedgerPage> {
     return [a.controlNumber, r.title, a.versionCode, a.statusLabel].any((t) => t.toLowerCase().contains(q));
   }
 
-  /// 読める文書で、検索に当てはまるもの(いま台帳に出している行)。
-  List<ManualPageRecord> _visible(List<ManualPageRecord> roots, bool canEdit) => [
+  /// 読める文書で、検索に当てはまるもの(いま台帳に出している行)。承認の状態は文書ごとに取る。
+  List<_LedgerRow> _visible(List<ManualPageRecord> roots, bool canEdit) => [
     for (final r in roots)
-      if (_shown(r, canEdit)) r,
+      if (_rowOf(r, canEdit) case final row?) row,
   ];
 
-  bool _shown(ManualPageRecord r, bool canEdit) {
+  _LedgerRow? _rowOf(ManualPageRecord r, bool canEdit) {
     final a = ref.watch(manualApprovalProvider(r.id)).value ?? ManualApproval.none;
-    return (a.readable || canEdit) && _matches(r, a);
+    return (a.readable || canEdit) && _matches(r, a) ? _LedgerRow(r, a) : null;
   }
 
   /// いま台帳に出している行を帳票の要求にして、帳票の出力の画面へ進む([print] は開いてすぐ印刷)。
-  Future<void> _openReport(List<ManualPageRecord> rows, {required bool print}) async {
+  Future<void> _openReport(List<_LedgerRow> rows, {required bool print}) async {
     final s = ref.read(manualStringsProvider);
     final request = EntityReportRequest(
       accessPath: _accessPath,
@@ -66,16 +67,14 @@ class _ManualLedgerPageState extends ConsumerState<ManualLedgerPage> {
         EntityReportColumn(key: 'updatedAt', label: s.ledger.updatedAt),
       ],
       loadRows: () async => [
-        for (final r in rows)
-          await ref.read(manualApprovalProvider(r.id).future).then(
-            (a) => <String, Object?>{
-              'controlNumber': a.controlNumber,
-              'name': r.title,
-              'version': a.versionCode,
-              'status': a.statusLabel,
-              'updatedAt': manualDateText(r.updatedAt),
-            },
-          ),
+        for (final row in rows)
+          <String, Object?>{
+            'controlNumber': row.approval.controlNumber,
+            'name': row.root.title,
+            'version': row.approval.versionCode,
+            'status': row.approval.statusLabel,
+            'updatedAt': manualDateText(row.root.updatedAt),
+          },
       ],
     );
     ref.read(entityReportRequestsProvider.notifier).put(request);
@@ -102,184 +101,103 @@ class _ManualLedgerPageState extends ConsumerState<ManualLedgerPage> {
     final roots = state.wiki.roots;
     final rows = _visible(roots, canEdit);
     final reportOn = ref.watch(entityReportEnabledProvider);
-    final theme = Theme.of(context);
     // 他の台帳(受注など)と同じ並び: カードの中の上段に「検索 → プレビュー → 印刷 → 編集 → 新規」、件数、区切り、表。
     return ScreenScaffold(
       title: s.ledger.title,
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          final height = constraints.maxHeight.isFinite
-              ? (constraints.maxHeight - 32 < 200 ? 200.0 : constraints.maxHeight - 32)
-              : 150.0 + (rows.length + 1) * 44;
-          return Align(
-            alignment: Alignment.topCenter,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-              child: SizedBox(
-                height: height,
-                child: Card(
-                  margin: EdgeInsets.zero,
-                  clipBehavior: Clip.antiAlias,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
-                        child: Row(
-                          children: [
-                            const Expanded(child: SizedBox.shrink()),
-                            SizedBox(
-                              width: 320,
-                              child: TextField(
-                                key: const Key('manual-ledger-search'),
-                                decoration: InputDecoration(
-                                  prefixIcon: const Icon(Icons.search),
-                                  hintText: s.ledger.searchHint,
-                                  isDense: true,
-                                ),
-                                onChanged: (v) => setState(() => _query = v),
-                              ),
-                            ),
-                            const SizedBox(width: 12),
-                            if (reportOn) ...[
-                              OutlinedButton.icon(
-                                key: const Key('manual-ledger-report'),
-                                onPressed: () => _openReport(rows, print: false),
-                                icon: const Icon(Icons.description_outlined, size: 18),
-                                label: Text(s.ledger.preview),
-                              ),
-                              const SizedBox(width: 8),
-                              OutlinedButton.icon(
-                                key: const Key('manual-ledger-print'),
-                                onPressed: () => _openReport(rows, print: true),
-                                icon: const Icon(Icons.print_outlined, size: 18),
-                                label: Text(s.ledger.print),
-                              ),
-                              const SizedBox(width: 8),
-                            ],
-                            if (canEdit)
-                              OutlinedButton.icon(
-                                key: const Key('manual-ledger-edit-mode'),
-                                icon: Icon(_editing ? Icons.check : Icons.edit_outlined, size: 18),
-                                label: Text(_editing ? s.ledger.editDone : s.ledger.editMode),
-                                onPressed: () => setState(() => _editing = !_editing),
-                              ),
-                            if (canEdit && _editing) ...[
-                              const SizedBox(width: 8),
-                              FilledButton.icon(
-                                key: const Key('manual-ledger-add'),
-                                onPressed: addRoot,
-                                icon: const Icon(Icons.add, size: 18),
-                                label: Text(s.ledger.addRoot),
-                              ),
-                            ],
-                          ],
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-                        child: Text(
-                          s.ledger.listCount(total: roots.length, shown: rows.length),
-                          key: const Key('manual-ledger-count'),
-                          style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-                        ),
-                      ),
-                      const Divider(height: 1),
-                      Expanded(
-                        child: roots.isEmpty
-                            ? Center(child: Text(s.ledger.empty, key: const Key('manual-ledger-empty')))
-                            : ListView(
-                                children: [
-                                  const _HeaderRow(),
-                                  if (rows.isEmpty)
-                                    Padding(
-                                      padding: const EdgeInsets.all(16),
-                                      child: Text(s.ledger.noMatch, key: const Key('manual-ledger-no-match')),
-                                    ),
-                                  for (final r in rows) _Row(root: r, canEdit: canEdit),
-                                ],
-                              ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+      body: LedgerFrame(
+        searchHint: s.ledger.searchHint,
+        searchKey: const Key('manual-ledger-search'),
+        onSearchChanged: (v) => setState(() => _query = v),
+        countText: s.ledger.listCount(total: roots.length, shown: rows.length),
+        actions: [
+          if (reportOn) ...[
+            OutlinedButton.icon(
+              key: const Key('manual-ledger-report'),
+              onPressed: () => _openReport(rows, print: false),
+              icon: const Icon(Icons.description_outlined, size: 18),
+              label: Text(s.ledger.preview),
             ),
-          );
-        },
-      ),
-    );
-  }
-}
-
-const _widths = <double>[140, 0, 90, 120, 130];
-
-class _HeaderRow extends ConsumerWidget {
-  const _HeaderRow();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final s = ref.watch(manualStringsProvider);
-    final scheme = Theme.of(context).colorScheme;
-    final style = Theme.of(context).textTheme.labelLarge?.copyWith(color: scheme.onSurfaceVariant);
-    Widget cell(String t, int i) => i == 1
-        ? Expanded(child: Text(t, style: style))
-        : SizedBox(width: _widths[i], child: Text(t, style: style));
-    return Container(
-      key: const Key('manual-ledger-header'),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(border: Border(bottom: BorderSide(color: scheme.outlineVariant))),
-      child: Row(
-        children: [
-          cell(s.ledger.controlNumber, 0),
-          cell(s.ledger.name, 1),
-          cell(s.ledger.version, 2),
-          cell(s.ledger.status, 3),
-          cell(s.ledger.updatedAt, 4),
-        ],
-      ),
-    );
-  }
-}
-
-/// 台帳の 1 行。承認の状態は文書ごとに取り(`manualApprovalProvider`)、読めない文書は何も出さない。
-class _Row extends ConsumerWidget {
-  const _Row({required this.root, required this.canEdit});
-
-  final ManualPageRecord root;
-  final bool canEdit;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final approval = ref.watch(manualApprovalProvider(root.id)).value ?? ManualApproval.none;
-    if (!approval.readable && !canEdit) return const SizedBox.shrink();
-    final scheme = Theme.of(context).colorScheme;
-    // 編集の権限がある人が承認待ちの文書を開くときは、編集の状態で開く
-    final edit = canEdit && approval.pending;
-    final status = approval.statusLabel;
-    return InkWell(
-      key: Key('manual-ledger-row-${root.id}'),
-      onTap: () => context.go(ManualPaths.pageOf(root.id, edit: edit)),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-        decoration: BoxDecoration(border: Border(bottom: BorderSide(color: scheme.outlineVariant))),
-        child: Row(
-          children: [
-            SizedBox(width: _widths[0], child: Text(approval.controlNumber)),
-            Expanded(child: Text(root.title)),
-            SizedBox(width: _widths[2], child: Text(approval.versionCode)),
-            SizedBox(
-              width: _widths[3],
-              child: Text(
-                status,
-                key: Key('manual-ledger-status-${root.id}'),
-                style: TextStyle(color: approval.pending ? scheme.tertiary : null),
-              ),
+            OutlinedButton.icon(
+              key: const Key('manual-ledger-print'),
+              onPressed: () => _openReport(rows, print: true),
+              icon: const Icon(Icons.print_outlined, size: 18),
+              label: Text(s.ledger.print),
             ),
-            SizedBox(width: _widths[4], child: Text(manualDateText(root.updatedAt))),
           ],
-        ),
+          if (canEdit)
+            OutlinedButton.icon(
+              key: const Key('manual-ledger-edit-mode'),
+              icon: Icon(_editing ? Icons.check : Icons.edit_outlined, size: 18),
+              label: Text(_editing ? s.ledger.editDone : s.ledger.editMode),
+              onPressed: () => setState(() => _editing = !_editing),
+            ),
+          if (canEdit && _editing)
+            FilledButton.icon(
+              key: const Key('manual-ledger-add'),
+              onPressed: addRoot,
+              icon: const Icon(Icons.add, size: 18),
+              label: Text(s.ledger.addRoot),
+            ),
+        ],
+        body: roots.isEmpty
+            ? Center(child: Text(s.ledger.empty, key: const Key('manual-ledger-empty')))
+            : rows.isEmpty
+            ? Center(child: Text(s.ledger.noMatch, key: const Key('manual-ledger-no-match')))
+            : FlgTable<_LedgerRow>(
+                items: rows,
+                rowKey: (r) => r.root.id,
+                config: const TableConfig(
+                  rowHeight: 48,
+                  rowSelection: RowSelectionMode.single,
+                  sortEnabled: true,
+                  filterEnabled: true,
+                  frozenColumnKey: 'controlNumber',
+                ),
+                events: TableEvents<_LedgerRow>(
+                  // 行を押すと開く(編集の権限がある人が承認待ちを開くときは、編集の状態で)
+                  onSelectionChanged: (picked) {
+                    if (picked.isEmpty) return;
+                    final r = picked.first;
+                    context.go(ManualPaths.pageOf(r.root.id, edit: canEdit && r.approval.pending));
+                  },
+                ),
+                columns: [
+                  ColumnDefinition<_LedgerRow>(
+                    key: 'controlNumber',
+                    label: s.ledger.controlNumber,
+                    getter: (r) => r.approval.controlNumber,
+                    width: 160,
+                    renderer: BuilderCellRenderer<_LedgerRow>(
+                      (ctx, cell) => Text(cell.text, key: Key('manual-ledger-row-${cell.item.root.id}'), maxLines: 1, overflow: TextOverflow.ellipsis),
+                    ),
+                  ),
+                  ColumnDefinition<_LedgerRow>(key: 'name', label: s.ledger.name, getter: (r) => r.root.title, width: 360),
+                  ColumnDefinition<_LedgerRow>(key: 'version', label: s.ledger.version, getter: (r) => r.approval.versionCode, width: 100),
+                  ColumnDefinition<_LedgerRow>(
+                    key: 'status',
+                    label: s.ledger.status,
+                    getter: (r) => r.approval.statusLabel,
+                    width: 140,
+                    renderer: BuilderCellRenderer<_LedgerRow>(
+                      (ctx, cell) => Text(
+                        cell.text,
+                        key: Key('manual-ledger-status-${cell.item.root.id}'),
+                        maxLines: 1,
+                        style: TextStyle(color: cell.item.approval.pending ? Theme.of(ctx).colorScheme.tertiary : null),
+                      ),
+                    ),
+                  ),
+                  ColumnDefinition<_LedgerRow>(key: 'updatedAt', label: s.ledger.updatedAt, getter: (r) => manualDateText(r.root.updatedAt), width: 140),
+                ],
+              ),
       ),
     );
   }
+}
+
+/// 台帳の 1 行(ルートの文書と、その承認の状態)。
+class _LedgerRow {
+  const _LedgerRow(this.root, this.approval);
+  final ManualPageRecord root;
+  final ManualApproval approval;
 }

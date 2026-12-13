@@ -71,7 +71,7 @@ class EntityListPage extends StatefulWidget {
   onReparent;
 
   /// 検索窓の幅(20〜30 文字ぶん)。
-  static const double searchWidth = 320;
+  static const double searchWidth = LedgerFrame.searchWidth;
 
   @override
   State<EntityListPage> createState() => _EntityListPageState();
@@ -233,136 +233,40 @@ class _EntityListPageState extends State<EntityListPage> {
   Widget _page(_Loaded loaded) {
     final scope = widget.scope;
     final strings = scope.strings;
-    final theme = Theme.of(context);
     final records = _filtered(loaded);
     final chip = loaded.definition.isTree
         ? null
         : _chipField(loaded.definition);
-    return LayoutBuilder(
-      builder: (context, constraints) => Align(
-        alignment: Alignment.topCenter,
-        child: SizedBox(
-          // 内容の幅(スマートフォン 95%・それ以外 90%・上限 1600)は、見出しの枠(ScreenScaffold)が決める
-          width: constraints.maxWidth,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                SizedBox(
-                  height: _cardHeight(
-                    constraints.maxHeight,
-                    records.length,
-                    extra: _hasTotal(loaded.definition) ? 44 : 0,
-                  ),
-                  child: Card(
-                    margin: EdgeInsets.zero,
-                    clipBehavior: Clip.antiAlias,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
-                          child: Row(
-                            children: [
-                              // 画面の見出し(ページの見出し)と重ねないため、一覧のカードには見出しを付けない
-                              // (カードが 1 つの画面。検索・操作を右に寄せる余白だけ)
-                              const Expanded(
-                                child: SizedBox.shrink(
-                                  key: ValueKey('listHeader'),
-                                ),
-                              ),
-                              // 検索は表の見出しの中央に置く(表との結びつきを強くする)。木は、絞り込むと親が消えるため出さない
-                              if (!loaded.definition.isTree) ...[
-                                SizedBox(
-                                  width: EntityListPage.searchWidth,
-                                  child: _searchField(),
-                                ),
-                                const SizedBox(width: 12),
-                              ],
-                              if (widget.headerActions != null)
-                                for (final w in widget.headerActions!(
-                                  context,
-                                  _reload,
-                                )) ...[w, const SizedBox(width: 8)],
-                              if (widget.twoModes &&
-                                  !loaded.definition.viewOnly &&
-                                  widget.canEdit)
-                                OutlinedButton.icon(
-                                  key: const ValueKey('listEditMode'),
-                                  icon: Icon(
-                                    _editing
-                                        ? Icons.check
-                                        : Icons.edit_outlined,
-                                    size: 18,
-                                  ),
-                                  label: Text(
-                                    _editing
-                                        ? strings.editDone
-                                        : strings.editMode,
-                                  ),
-                                  onPressed: () =>
-                                      setState(() => _editing = !_editing),
-                                ),
-                              if (widget.showCreate && _canEdit) ...[
-                                const SizedBox(width: 8),
-                                FilledButton.icon(
-                                  key: const ValueKey('listCreate'),
-                                  icon: const Icon(Icons.add, size: 18),
-                                  label: Text(strings.create),
-                                  onPressed: _create,
-                                ),
-                              ],
-                            ],
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-                          child: Text(
-                            '${strings.listCount(total: loaded.records.length, shown: records.length)}'
-                            '${widget.twoModes && _editing ? ' ${strings.editHint}' : ''}',
-                            key: const ValueKey('listCount'),
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: theme.colorScheme.onSurfaceVariant,
-                            ),
-                          ),
-                        ),
-                        if (chip != null) _chipBand(chip),
-                        const Divider(height: 1),
-                        Expanded(child: _table(loaded, records)),
-                        ?_totalBand(loaded.definition, records),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
+    return LedgerFrame(
+      searchHint: loaded.definition.isTree ? null : strings.searchHint,
+      onSearchChanged: (v) => setState(() => _query = v),
+      extraHeight: _hasTotal(loaded.definition) ? 44 : 0,
+      actions: [
+        if (widget.headerActions != null)
+          ...widget.headerActions!(context, _reload),
+        if (widget.twoModes && !loaded.definition.viewOnly && widget.canEdit)
+          OutlinedButton.icon(
+            key: const ValueKey('listEditMode'),
+            icon: Icon(_editing ? Icons.check : Icons.edit_outlined, size: 18),
+            label: Text(_editing ? strings.editDone : strings.editMode),
+            onPressed: () => setState(() => _editing = !_editing),
           ),
-        ),
-      ),
+        if (widget.showCreate && _canEdit)
+          FilledButton.icon(
+            key: const ValueKey('listCreate'),
+            icon: const Icon(Icons.add, size: 18),
+            label: Text(strings.create),
+            onPressed: _create,
+          ),
+      ],
+      countText:
+          '${strings.listCount(total: loaded.records.length, shown: records.length)}'
+          '${widget.twoModes && _editing ? ' ${strings.editHint}' : ''}',
+      chips: chip == null ? null : _chipBand(chip),
+      body: _table(loaded, records),
+      footer: _totalBand(loaded.definition, records),
     );
   }
-
-  /// 一覧のカードの高さ。画面の高さに追随する(上下にストレッチ。行が少なくても、画面の残りいっぱいに広げる)。
-  /// 高さが決まらない(無限)ときだけ、行数に合わせる。
-  double _cardHeight(double available, int rows, {double extra = 0}) {
-    const head = 150.0; // 見出し・件数・区切り・チップ
-    const rowHeight = 44.0;
-    if (!available.isFinite) return head + extra + (rows + 1) * rowHeight;
-    final max = available - 32; // 上下の余白
-    return max < 200 ? 200 : max;
-  }
-
-  /// 検索窓(表の見出しの中央)。
-  Widget _searchField() => TextField(
-    key: const ValueKey('listSearch'),
-    decoration: InputDecoration(
-      prefixIcon: const Icon(Icons.search),
-      hintText: widget.scope.strings.searchHint,
-      isDense: true,
-    ),
-    onChanged: (v) => setState(() => _query = v),
-  );
 
   bool _hasTotal(EntityDefinition definition) =>
       definition.fields.any((f) => f.total && f.kind == FieldKind.number);

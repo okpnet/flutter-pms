@@ -46,6 +46,7 @@ mrp:
   result:
     title: MRPの結果（提案の一覧）
     search: 検索
+    count: 全${total}件のうち${shown}件を表示。
     decisionFilter: 判断
     all: すべて
     noRows: 該当する提案がありません

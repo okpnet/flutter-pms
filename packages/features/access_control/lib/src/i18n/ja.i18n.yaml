@@ -22,6 +22,7 @@ bulk:
   colAllow: 許可
   colWrite: 書き込み
   colPage: ページ
+  colPath: パス
   empty: 該当するアクセスパスがありません。
   noChanges: 変更はありません。
   changes: '${n} 件の変更があります(色の付いた行)。'

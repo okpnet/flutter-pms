@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import '../definition.dart';
 import '../i18n/strings.g.dart';
 import '../record.dart';
-import 'entity_list_page.dart';
 import 'entity_scope.dart';
 
 /// 子の台帳を、親の表の各行に子の表を入れた「表の中の表」で出す画面([EntityDefinition.nest])。
@@ -237,106 +236,43 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
   Widget _page(_Loaded loaded) {
     final scope = widget.scope;
     final strings = scope.strings;
-    final theme = Theme.of(context);
     final keyword = _query.trim().toLowerCase();
     final parents = [
       for (final p in loaded.parents)
         if (keyword.isEmpty || _text(loaded, p).contains(keyword)) p,
     ];
-    return LayoutBuilder(
-      builder: (context, constraints) => Align(
-        alignment: Alignment.topCenter,
-        child: SizedBox(
-          width: constraints.maxWidth,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-            child: SizedBox(
-              height: _cardHeight(constraints.maxHeight, parents.length),
-              child: Card(
-                margin: EdgeInsets.zero,
-                clipBehavior: Clip.antiAlias,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
-                      child: Row(
-                        children: [
-                          const Expanded(
-                            child: SizedBox.shrink(key: ValueKey('listHeader')),
-                          ),
-                          SizedBox(
-                            width: EntityListPage.searchWidth,
-                            child: TextField(
-                              key: const ValueKey('nestedSearch'),
-                              decoration: InputDecoration(
-                                prefixIcon: const Icon(Icons.search),
-                                hintText: strings.searchHint,
-                                isDense: true,
-                              ),
-                              onChanged: (v) => setState(() {
-                                _query = v;
-                                _selected = null;
-                              }),
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          OutlinedButton.icon(
-                            key: const ValueKey('nestedEdit'),
-                            icon: Icon(
-                              _editing ? Icons.check : Icons.edit_outlined,
-                              size: 18,
-                            ),
-                            label: Text(
-                              _editing ? strings.editDone : strings.editMode,
-                            ),
-                            onPressed: () => setState(() {
-                              _editing = !_editing;
-                              _selected = null;
-                              _generation++;
-                            }),
-                          ),
-                          if (_editing && widget.onNewParent != null) ...[
-                            const SizedBox(width: 8),
-                            FilledButton.icon(
-                              key: const ValueKey('nestedNewParent'),
-                              icon: const Icon(Icons.add, size: 18),
-                              label: Text(strings.create),
-                              onPressed: _newParent,
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-                      child: Text(
-                        '${strings.listCount(total: loaded.parents.length, shown: parents.length)}'
-                        '${_editing ? ' ${strings.editHint}' : ''}',
-                        key: const ValueKey('listCount'),
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ),
-                    const Divider(height: 1),
-                    if (_editing) _childActionBar(loaded),
-                    Expanded(child: _table(loaded, parents)),
-                  ],
-                ),
-              ),
-            ),
-          ),
+    return LedgerFrame(
+      searchHint: strings.searchHint,
+      searchKey: const ValueKey('nestedSearch'),
+      onSearchChanged: (v) => setState(() {
+        _query = v;
+        _selected = null;
+      }),
+      actions: [
+        OutlinedButton.icon(
+          key: const ValueKey('nestedEdit'),
+          icon: Icon(_editing ? Icons.check : Icons.edit_outlined, size: 18),
+          label: Text(_editing ? strings.editDone : strings.editMode),
+          onPressed: () => setState(() {
+            _editing = !_editing;
+            _selected = null;
+            _generation++;
+          }),
         ),
-      ),
+        if (_editing && widget.onNewParent != null)
+          FilledButton.icon(
+            key: const ValueKey('nestedNewParent'),
+            icon: const Icon(Icons.add, size: 18),
+            label: Text(strings.create),
+            onPressed: _newParent,
+          ),
+      ],
+      countText:
+          '${strings.listCount(total: loaded.parents.length, shown: parents.length)}'
+          '${_editing ? ' ${strings.editHint}' : ''}',
+      actionBar: _editing ? _childActionBar(loaded) : null,
+      body: _table(loaded, parents),
     );
-  }
-
-  /// 一覧のカードの高さ(台帳と同じ。画面の高さに追随する)。
-  double _cardHeight(double available, int rows) {
-    if (!available.isFinite) return 150 + (rows + 1) * 44;
-    final max = available - 32;
-    return max < 200 ? 200 : max;
   }
 
   /// 編集モードの操作バー: 選んだ親と、その親の子を追加するボタン(台帳の行の操作と同じ配置)。

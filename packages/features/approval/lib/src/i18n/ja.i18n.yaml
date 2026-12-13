@@ -19,6 +19,7 @@ kinds:
   recurrence_prevention: 再発防止
 list:
   searchHint: 件名・内容・申請者で検索
+  count: '全${total}件のうち${shown}件を表示。'
   selectAll: すべて選択
   clearSelection: 選択を解除
   approve: 承認する

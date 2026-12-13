@@ -45,6 +45,7 @@ mrp:
   result:
     title: MRP result (suggestions)
     search: Search
+    count: Showing ${shown} of ${total}.
     decisionFilter: Decision
     all: All
     noRows: No matching suggestions

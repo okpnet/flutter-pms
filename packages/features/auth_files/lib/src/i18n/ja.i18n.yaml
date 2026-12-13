@@ -92,6 +92,7 @@ files:
   download: ダウンロード
   downloaded: 保存しました。
   empty: このIDのファイルはありません。
+  count: 全{n}件
   revision: 版
   name: ファイル名
   size: サイズ

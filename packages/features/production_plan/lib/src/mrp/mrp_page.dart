@@ -833,58 +833,55 @@ class _MrpPageState extends ConsumerState<MrpPage> {
       const SizedBox(height: 12),
       Text(t.result.title as String, style: theme.textTheme.titleMedium),
       const SizedBox(height: 8),
-      Row(
-        spacing: 12,
-        children: [
-          Expanded(
-            child: TextField(
-              key: const ValueKey('mrpSearch'),
-              decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.search),
-                hintText: t.result.search as String,
-                isDense: true,
-              ),
-              onChanged: (v) => setState(() => _search = v),
+      // 結果の表は、台帳の定型の外枠(カード・検索・件数・区切り線)に入れる(画面の一部のため、高さを指定する)
+      LedgerFrame(
+        height: 620,
+        padding: EdgeInsets.zero,
+        searchHint: t.result.search as String,
+        searchKey: const ValueKey('mrpSearch'),
+        onSearchChanged: (v) => setState(() => _search = v),
+        countText: (t.result.count as dynamic)(
+          total: r.suggestions.length,
+          shown: rows.length,
+        ) as String,
+        chips: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              children: [
+                ChoiceChip(
+                  key: const ValueKey('mrpDecision:all'),
+                  label: Text(t.result.all as String),
+                  selected: _judgement == null,
+                  onSelected: (_) => setState(() => _judgement = null),
+                ),
+                for (final j in _Judgement.values)
+                  ChoiceChip(
+                    key: ValueKey('mrpDecision:${j.name}'),
+                    label: Text(_judgementLabel(t, j)),
+                    selected: _judgement == j,
+                    onSelected: (_) => setState(() => _judgement = j),
+                  ),
+              ],
             ),
-          ),
-        ],
-      ),
-      const SizedBox(height: 8),
-      Wrap(
-        spacing: 8,
-        children: [
-          ChoiceChip(
-            key: const ValueKey('mrpDecision:all'),
-            label: Text(t.result.all as String),
-            selected: _judgement == null,
-            onSelected: (_) => setState(() => _judgement = null),
-          ),
-          for (final j in _Judgement.values)
-            ChoiceChip(
-              key: ValueKey('mrpDecision:${j.name}'),
-              label: Text(_judgementLabel(t, j)),
-              selected: _judgement == j,
-              onSelected: (_) => setState(() => _judgement = j),
-            ),
-        ],
-      ),
-      const SizedBox(height: 8),
-      if (rows.isEmpty)
-        Padding(
-          padding: const EdgeInsets.all(16),
-          child: Center(child: Text(t.result.noRows as String)),
-        )
-      else
-        SizedBox(
-          height: 520,
-          child: FlgTable<MrpSuggestion>(
-            key: ValueKey('mrpTable:${_judgement?.name}:$keyword'),
-            columns: columns,
-            items: rows,
-            rowKey: (s) => '${s.symbol}|${s.itemCode}|${s.message}',
-            config: const TableConfig(sortEnabled: true, filterEnabled: true),
           ),
         ),
+        body: rows.isEmpty
+            ? Center(child: Text(t.result.noRows as String))
+            : FlgTable<MrpSuggestion>(
+                key: ValueKey('mrpTable:${_judgement?.name}:$keyword'),
+                columns: columns,
+                items: rows,
+                rowKey: (s) => '${s.symbol}|${s.itemCode}|${s.message}',
+                config: const TableConfig(
+                  sortEnabled: true,
+                  filterEnabled: true,
+                ),
+              ),
+      ),
     ];
   }
 }

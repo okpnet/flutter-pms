@@ -196,6 +196,7 @@ class _ProductionPlanStrings$mrp$result$en extends ProductionPlanStrings$mrp$res
 	// Translations
 	@override String get title => 'MRP result (suggestions)';
 	@override String get search => 'Search';
+	@override String count({required Object shown, required Object total}) => 'Showing ${shown} of ${total}.';
 	@override String get decisionFilter => 'Decision';
 	@override String get all => 'All';
 	@override String get noRows => 'No matching suggestions';
@@ -352,6 +353,7 @@ extension on ProductionPlanStringsEn {
 			'mrp.failure.code' => 'Error code',
 			'mrp.result.title' => 'MRP result (suggestions)',
 			'mrp.result.search' => 'Search',
+			'mrp.result.count' => ({required Object shown, required Object total}) => 'Showing ${shown} of ${total}.',
 			'mrp.result.decisionFilter' => 'Decision',
 			'mrp.result.all' => 'All',
 			'mrp.result.noRows' => 'No matching suggestions',

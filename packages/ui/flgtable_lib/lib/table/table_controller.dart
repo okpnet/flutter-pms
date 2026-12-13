@@ -13,6 +13,8 @@ abstract interface class TableControllerHost<T> {
   bool get canRedo;
   bool undo();
   bool redo();
+  void selectAll();
+  void clearSelection();
 }
 
 /// テーブルをアプリ側から操作するためのコントローラ。
@@ -51,6 +53,12 @@ class FlgTableController<T> {
   /// 取り消し/やり直しができるか。
   bool get canUndo => _h.canUndo;
   bool get canRedo => _h.canRedo;
+
+  /// 表示している(絞り込み後の)行をすべて選ぶ。行選択が`multiple`のときだけ。選択の通知(`onSelectionChanged`)も行う。
+  void selectAll() => _h.selectAll();
+
+  /// 選択を解除する。選択の通知(`onSelectionChanged`)も行う。
+  void clearSelection() => _h.clearSelection();
 
   /// 直前の操作を取り消す。取り消せたときtrue。
   bool undo() => _h.undo();

@@ -695,6 +695,23 @@ abstract class _TableBaseState<T, W extends TableWidgetBase<T>>
   List<T> get visibleItems => List.unmodifiable(_view().rows);
 
   @override
+  void selectAll() {
+    if (_cfg.rowSelection != RowSelectionMode.multiple) return;
+    setState(() {
+      _selected
+        ..clear()
+        ..addAll([for (final r in _view().rows) _key(r)]);
+    });
+    _notifySelection();
+  }
+
+  @override
+  void clearSelection() {
+    setState(_selected.clear);
+    _notifySelection();
+  }
+
+  @override
   SortCondition? get sort => _sort;
 
   @override

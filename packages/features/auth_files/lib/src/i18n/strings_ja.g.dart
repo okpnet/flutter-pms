@@ -386,6 +386,9 @@ class AuthFilesStrings$files$ja {
 	/// ja: 'このIDのファイルはありません。'
 	String get empty => 'このIDのファイルはありません。';
 
+	/// ja: '全{n}件'
+	String count({required Object n}) => '全${n}件';
+
 	/// ja: '版'
 	String get revision => '版';
 
@@ -623,6 +626,7 @@ extension on AuthFilesStrings {
 			'files.download' => 'ダウンロード',
 			'files.downloaded' => '保存しました。',
 			'files.empty' => 'このIDのファイルはありません。',
+			'files.count' => ({required Object n}) => '全${n}件',
 			'files.revision' => '版',
 			'files.name' => 'ファイル名',
 			'files.size' => 'サイズ',

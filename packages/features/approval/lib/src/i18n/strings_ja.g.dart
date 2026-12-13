@@ -120,6 +120,9 @@ class ApprovalStrings$list$ja {
 	/// ja: '件名・内容・申請者で検索'
 	String get searchHint => '件名・内容・申請者で検索';
 
+	/// ja: '全${total}件のうち${shown}件を表示。'
+	String count({required Object total, required Object shown}) => '全${total}件のうち${shown}件を表示。';
+
 	/// ja: 'すべて選択'
 	String get selectAll => 'すべて選択';
 
@@ -291,6 +294,7 @@ extension on ApprovalStrings {
 			'kinds.disposal' => '異常の処置',
 			'kinds.recurrence_prevention' => '再発防止',
 			'list.searchHint' => '件名・内容・申請者で検索',
+			'list.count' => ({required Object total, required Object shown}) => '全${total}件のうち${shown}件を表示。',
 			'list.selectAll' => 'すべて選択',
 			'list.clearSelection' => '選択を解除',
 			'list.approve' => '承認する',
