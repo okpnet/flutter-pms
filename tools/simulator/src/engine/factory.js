@@ -98,7 +98,7 @@ function newMetrics() {
     produced: 0, internalDef: 0, escapedDef: 0, defCost: 0, claims: 0, remakes: 0, rechecks: 0, reworkDone: 0,
     mrpRuns: 0, mrpErrors: 0, entryErrors: 0, reMrp: 0,
     searches: 0, lostLots: 0, instrLost: 0, misreads: 0, overflow: 0, outsourced: 0,
-    failures: 0, downMin: 0, inquiries: 0, maints: 0, otDays: 0, otDaysRate: 0, otDaysLate: 0, otDaysDefect: 0, dropped: 0, lateCanceled: 0, defReMrp: 0, satWork: 0, extended: 0, dropLate: 0, otMin: 0,
+    failures: 0, downMin: 0, inquiries: 0, maints: 0, otDays: 0, otDaysRate: 0, otDaysLate: 0, otDaysDefect: 0, dropped: 0, lateCanceled: 0, defOtSkipped: 0, defReMrp: 0, satWork: 0, extended: 0, dropLate: 0, otMin: 0,
     pt: {},
   };
 }
@@ -369,6 +369,16 @@ export class Sim {
     if (bit === 1) this.M.otDaysRate++;
     else if (bit === 2) this.M.otDaysLate++;
     else this.M.otDaysDefect++;
+  }
+
+  /** 不良で残業するか。既定は、いつも残業する。defectOvertimeSlackDays > 0 のときは、作り直す注文の納期までの余裕が、その営業日より少ないときだけ。 */
+  defectOvertime(o) {
+    const slack = this.cfg.policy.defectOvertimeSlackDays;
+    if (slack > 0 && o.dueT > this.t && this.cal.workdaysBetween(this.cal.day(this.t), this.cal.day(o.dueT)) >= slack) {
+      this.M.defOtSkipped++;
+      return;
+    }
+    this.requestOvertime(4);
   }
 
   pDefect() {
@@ -771,7 +781,7 @@ export class Sim {
     M.defCost += d * o.item.price;
     this.dayDef[this.day] += d;
     this.dayDefCost[this.day] += d * o.item.price;
-    this.requestOvertime(4); // 不良の作り直しのため、今夜、残業する
+    this.defectOvertime(o); // 不良の作り直しのため、今夜、残業する(納期が間に合うなら、残業しない設定もある)
     lot.n -= d;
     lot.defects = 0;
     // 作り直し(特急)
@@ -898,7 +908,7 @@ export class Sim {
     M.defCost += bad * o.item.price;
     this.dayDef[this.day] += bad;
     this.dayDefCost[this.day] += bad * o.item.price;
-    this.requestOvertime(4); // クレームの対応のため、今夜、残業する
+    this.defectOvertime(o); // クレームの対応のため、今夜、残業する
     this.penalties.push({ customer: o.customer, until: this.t + q.trustDays * 1440, p: q.trustPenalty });
     this.traceOut(o);
     // 作り直しの特急の注文(売上なし)

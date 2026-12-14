@@ -138,9 +138,10 @@ const DEFAULTS = {
   // 納期遅れへの対応(既定は無し)。dueExtendMaxDays = 納期遅れが出ている夕方ごとに、遅れていない他の注文の納期を 1 日ずつ、最大この日数まで延ばす(遵守率は、もとの納期で数える)。
   // mrpOnDefect = 不良の作り直しの材料を、再 MRP で手配する(生産管理の机で計算。正しければ 1 営業日で届く。間違えると(紙は 40%)、材料の遅れの日数(material.errorDays)かかる)。false = 一律 3 営業日(shipping.rework.materialDays)。
   // overtimeLateRate = 納期遅延率(遅れの注文 ÷ 受注中の注文)がこれを超えた夕方に、納期遅れの残業をする(0 = 遅れの注文が 1 件でもあれば)。
+  // defectOvertimeSlackDays = 不良の残業は、作り直す注文の納期までの余裕(営業日)が、この日数より少ないとき(納期を過ぎているときを含む)だけにする(0 = 不良が出たら、いつも残業)。
   // saturdayOnLate = 金曜の夕方に納期遅れがあれば、土曜に出勤する(週 6 勤)。dropLateRate = 納期遅延率(遅れの注文 ÷ 受注中の注文)がこれを超えているあいだ、新しい注文を取りこぼす。
   // overtimeMonthlyCapHours = 残業の月の上限(時間。0 = 上限なし)。
-  policy: { mrpOnDefect: false, overtimeLateRate: 0, dueExtendMaxDays: 0, saturdayOnLate: false, dropLateRate: 0, overtimeMonthlyCapHours: 0 },
+  policy: { mrpOnDefect: false, defectOvertimeSlackDays: 0, overtimeLateRate: 0, dueExtendMaxDays: 0, saturdayOnLate: false, dropLateRate: 0, overtimeMonthlyCapHours: 0 },
   quality: {
     baseDefect: 0.0005, perDelayDay: 0.00005, cap: 0.0005, scale: 1,
     sample: 3, claimDays: [5, 30], trustPenalty: 0.05, trustDays: 90,
@@ -484,7 +485,7 @@ function newMetrics() {
     produced: 0, internalDef: 0, escapedDef: 0, defCost: 0, claims: 0, remakes: 0, rechecks: 0, reworkDone: 0,
     mrpRuns: 0, mrpErrors: 0, entryErrors: 0, reMrp: 0,
     searches: 0, lostLots: 0, instrLost: 0, misreads: 0, overflow: 0, outsourced: 0,
-    failures: 0, downMin: 0, inquiries: 0, maints: 0, otDays: 0, otDaysRate: 0, otDaysLate: 0, otDaysDefect: 0, dropped: 0, lateCanceled: 0, defReMrp: 0, satWork: 0, extended: 0, dropLate: 0, otMin: 0,
+    failures: 0, downMin: 0, inquiries: 0, maints: 0, otDays: 0, otDaysRate: 0, otDaysLate: 0, otDaysDefect: 0, dropped: 0, lateCanceled: 0, defOtSkipped: 0, defReMrp: 0, satWork: 0, extended: 0, dropLate: 0, otMin: 0,
     pt: {},
   };
 }
@@ -755,6 +756,16 @@ class Sim {
     if (bit === 1) this.M.otDaysRate++;
     else if (bit === 2) this.M.otDaysLate++;
     else this.M.otDaysDefect++;
+  }
+
+  /** 不良で残業するか。既定は、いつも残業する。defectOvertimeSlackDays > 0 のときは、作り直す注文の納期までの余裕が、その営業日より少ないときだけ。 */
+  defectOvertime(o) {
+    const slack = this.cfg.policy.defectOvertimeSlackDays;
+    if (slack > 0 && o.dueT > this.t && this.cal.workdaysBetween(this.cal.day(this.t), this.cal.day(o.dueT)) >= slack) {
+      this.M.defOtSkipped++;
+      return;
+    }
+    this.requestOvertime(4);
   }
 
   pDefect() {
@@ -1157,7 +1168,7 @@ class Sim {
     M.defCost += d * o.item.price;
     this.dayDef[this.day] += d;
     this.dayDefCost[this.day] += d * o.item.price;
-    this.requestOvertime(4); // 不良の作り直しのため、今夜、残業する
+    this.defectOvertime(o); // 不良の作り直しのため、今夜、残業する(納期が間に合うなら、残業しない設定もある)
     lot.n -= d;
     lot.defects = 0;
     // 作り直し(特急)
@@ -1284,7 +1295,7 @@ class Sim {
     M.defCost += bad * o.item.price;
     this.dayDef[this.day] += bad;
     this.dayDefCost[this.day] += bad * o.item.price;
-    this.requestOvertime(4); // クレームの対応のため、今夜、残業する
+    this.defectOvertime(o); // クレームの対応のため、今夜、残業する
     this.penalties.push({ customer: o.customer, until: this.t + q.trustDays * 1440, p: q.trustPenalty });
     this.traceOut(o);
     // 作り直しの特急の注文(売上なし)
