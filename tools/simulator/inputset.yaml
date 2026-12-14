@@ -51,10 +51,19 @@ quality:
   scale: 1                  # 不良の率の倍率(差を見やすくしたいときに上げる)
   sample: 3                 # 抜き取り(1 ロット 3 個)
 
-# 不良の確率が初期値の 3 倍を超えたら、2 直が 24:00 から 2 時間の残業をして、遅れの解消をもくろむ
+# 残業(2 直が 24:00 から 2 時間)。不良と納期遅れで残業する。残業の夜が続くほど、不良の確率が増える。
 overtime:
-  defectMultiple: 3
+  defectMultiple: 0         # 0 = 「不良の確率が初期値の何倍を超えたら」の判定はしない
   minutes: 120
+  defectPerDay: 0.00005     # 残業の夜が続く 1 稼働日ごとに、不良の確率に +0.005 ポイント(残業のない稼働日で 0 に戻る)
+  defectCap: 0.03           # その増加分の上限(3%。仮置き)
+
+# 納期遅れへの対応(条件 42〜45)
+policy:
+  mrpOnDefect: true             # 不良が出たら、作り直しの材料を再 MRP で手配する
+  overtimeLateRate: 0.05        # 納期遅延率(遅れの注文 ÷ 受注中の注文)が 5% を超えた夕方に、納期遅れの残業をする
+  defectOvertimeSlackDays: 5    # 不良の残業は、作り直す注文の納期までの余裕が 5 営業日未満のときだけ
+  overtimeMonthlyCapHours: 40   # 残業の月の上限(時間)
 
 # 上下の差(紙・エクセル / pms_app)は、config.js の variants。ここで上書きできる。
 variants:
