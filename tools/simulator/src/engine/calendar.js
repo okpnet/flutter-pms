@@ -72,9 +72,9 @@ export class Calendar {
     return this.workday[day] === 1;
   }
   /** 生産の直。0 = 1 直、1 = 2 直、-1 = 誰もいない(休み・休憩・夜間)。 */
-  prodShift(t) {
+  prodShift(t, extra) {
     const d = Math.floor(t / 1440);
-    if (!this.workday[d]) return -1;
+    if (!this.workday[d] && !(extra && extra[d])) return -1; // extra = 工場ごとの臨時の出勤日(休日出勤)
     const m = t - d * 1440;
     const e = this.sh.early;
     const l = this.sh.late;

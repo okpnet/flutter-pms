@@ -98,7 +98,7 @@ function newMetrics() {
     produced: 0, internalDef: 0, escapedDef: 0, defCost: 0, claims: 0, remakes: 0, rechecks: 0, reworkDone: 0,
     mrpRuns: 0, mrpErrors: 0, entryErrors: 0, reMrp: 0,
     searches: 0, lostLots: 0, instrLost: 0, misreads: 0, overflow: 0, outsourced: 0,
-    failures: 0, downMin: 0, inquiries: 0, maints: 0, otDays: 0, otDaysRate: 0, otDaysLate: 0, otDaysDefect: 0, dropped: 0, lateCanceled: 0, otMin: 0,
+    failures: 0, downMin: 0, inquiries: 0, maints: 0, otDays: 0, otDaysRate: 0, otDaysLate: 0, otDaysDefect: 0, dropped: 0, lateCanceled: 0, satWork: 0, extended: 0, dropLate: 0, otMin: 0,
     pt: {},
   };
 }
@@ -169,6 +169,8 @@ export class Sim {
     this.dayDefCost = new Float64Array(n);
     this.dayProd = new Int32Array(n);
     this.otStreak = 0;
+    this.extraWork = new Uint8Array(n); // 休日出勤の日(土曜)
+    this.otPlanMonth = 0; // その月に決めた残業の分(上限の判定)
     this.otMonthMin = 0; // その月の残業の分(月が変わると 0 に戻る)
     this.otDayMin = new Float32Array(n); // 日ごとの残業の分(直近 30 日の合計で、注文の取りこぼしを決める)
     this.lastWorkday = -1;
@@ -181,6 +183,7 @@ export class Sim {
     this.intakeMonth = 0;
     this.delayDays = 0;
     this.lateCount = 0;
+    this.lateRate = 0;
     this.shift = -1;
     this.officeOn = false;
     this.attended = 0;
@@ -221,7 +224,7 @@ export class Sim {
     const cal = this.cal;
     const day = Math.floor(t / 1440);
     if (day !== this.curDay) this.newDay(day);
-    this.shift = cal.prodShift(t);
+    this.shift = cal.prodShift(t, this.extraWork);
     this.overtimeNow = false;
     if (this.shift < 0 && day > 0 && this.dayOT[day - 1] && t - day * 1440 < this.cfg.overtime.minutes) {
       this.shift = 1; // 2 直の残業(前の日の夜の続き)
@@ -260,6 +263,7 @@ export class Sim {
       this.monthKey = mk;
       this.intakeMonth = 0;
       this.otMonthMin = 0;
+      this.otPlanMonth = 0;
     }
     if (cal.isWorkday(day)) {
       // 残業の夜が続いた稼働日の数(残業のない稼働日で 0 に戻る)。疲れによる不良の増加に使う
@@ -319,13 +323,33 @@ export class Sim {
       }
     }
     let late = 0;
-    for (const o of this.active) if (!o.internal && this.t > o.dueT) late++;
+    let ext = 0;
+    for (const o of this.active) {
+      if (o.internal) continue;
+      ext++;
+      if (this.t > o.dueT) late++;
+    }
     this.lateCount = late;
+    this.lateRate = ext > 0 ? late / ext : 0; // 納期遅延率(延ばした納期で数える)
+    const pol = this.cfg.policy;
+    if (late > 0 && pol.dueExtendMaxDays > 0) {
+      // 納期遅れが出ているあいだ、遅れていない他の注文の納期を、1 日ずつ、最大 dueExtendMaxDays 日まで延ばす
+      for (const o of this.active) {
+        if (o.internal || this.t > o.dueT || (o.extDays || 0) >= pol.dueExtendMaxDays) continue;
+        o.dueT += 1440;
+        o.extDays = (o.extDays || 0) + 1;
+        this.M.extended++;
+      }
+    }
+    if (late > 0 && pol.saturdayOnLate && this.day % 7 === 4 && !this.cal.workday[this.day + 1]) {
+      this.extraWork[this.day + 1] = 1; // 金曜の夕方に納期遅れがあれば、土曜に出勤する(開始日は月曜)
+      this.M.satWork++;
+    }
     const q = this.cfg.quality;
     if (late > 0) this.delayDays++;
     else this.delayDays = 0;
     // 不良の確率が初期値の 3 倍を超えたら、今夜、2 時間の残業をして、遅れの解消をもくろむ
-    if (this.pDefect() > this.cfg.overtime.defectMultiple * q.baseDefect * q.scale) this.requestOvertime(1);
+    if (this.cfg.overtime.defectMultiple > 0 && this.pDefect() > this.cfg.overtime.defectMultiple * q.baseDefect * q.scale) this.requestOvertime(1);
     // 納期遅延が発生している(納期を過ぎた受注がある)ときも、今夜、残業して遅れを取り戻す
     if (late > 0) this.requestOvertime(2);
   }
@@ -335,6 +359,11 @@ export class Sim {
     const d = this.day;
     const had = this.dayOT[d];
     if (had & bit) return;
+    const capH = this.cfg.policy.overtimeMonthlyCapHours;
+    if (!had && capH > 0) {
+      if ((this.otPlanMonth + this.cfg.overtime.minutes) / 60 > capH) return; // 月の上限に達したら、残業しない
+      this.otPlanMonth += this.cfg.overtime.minutes;
+    }
     this.dayOT[d] = had | bit;
     if (!had) this.M.otDays++;
     if (bit === 1) this.M.otDaysRate++;
@@ -401,6 +430,7 @@ export class Sim {
     const lead = this.stdLeadDays(o.item, c.rush);
     const dueDay = this.cal.day(this.cal.addWorkdays(c.t, lead));
     o.dueT = dueDay * 1440 + this.cal.sh.day.end;
+    o.dueOrig = o.dueT; // 遵守率は、もとの納期で数える
     o.dueSched = o.dueT;
     this.desk.sales.add(this.V.orderEntryMin * this.fac(), c.t, 'entry', () => this.decide(o));
   }
@@ -433,6 +463,14 @@ export class Sim {
     const M = this.M;
     const lim = this.cfg.penalty.dropOvertimeHours;
     const limM = this.cfg.penalty.dropMonthlyOvertimeHours;
+    const dl = this.cfg.policy.dropLateRate;
+    if (!this.acceptAll && dl > 0 && this.lateRate > dl) {
+      // 納期遅延率が dl を超えているあいだは、新しい注文を取りこぼす
+      M.dropped++;
+      M.dropLate++;
+      M.rejected++;
+      return;
+    }
     if ((limM > 0 && this.otMonthMin / 60 > limM) || (lim > 0 && this.sumDays(this.otDayMin, this.day - 29, this.day) / 60 > lim)) {
       // 納期遅延の罰: 直近 30 日の残業が lim 時間を超えているあいだは、新しい注文を取りこぼす
       M.dropped++;
@@ -483,6 +521,8 @@ export class Sim {
       if (!ok) return;
       M.shortenOk++;
       o.dueT = newDue;
+      o.dueOrig = newDue;
+      o.extDays = 0;
       if (this.V.batchRelease) {
         if (!this.rng.chance(this.V.changeMiss)) o.pendingDue = newDue;
       } else {
@@ -816,11 +856,12 @@ export class Sim {
     M.leadSum += (this.t - o.cand.t) / 1440;
     this.dayRev[day] += rev;
     this.dayShip[day]++;
-    if (this.t <= o.dueT) {
+    const dueO = o.dueOrig ?? o.dueT;
+    if (this.t <= dueO) {
       M.onTime++;
       this.dayOn[day]++;
     } else {
-      M.lateDays += (this.t - o.dueT) / 1440;
+      M.lateDays += (this.t - dueO) / 1440;
     }
     this.removeActive(o);
     if (bad > 0) {

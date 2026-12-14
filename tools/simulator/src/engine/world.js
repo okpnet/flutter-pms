@@ -122,6 +122,11 @@ export function buildWorld(cfg) {
     const calCfg = deepMerge(cfg, {
       period: { years: 0.45, warmupDays: 0 },
       sales: { capacityHours: 1e9 },
+      // キャパの測定には、方針・罰・不良の条件を入れない(条件を変えても、注文の量は同じにする)
+      policy: { dueExtendMaxDays: 0, saturdayOnLate: false, dropLateRate: 0, overtimeMonthlyCapHours: 0 },
+      penalty: { lateCancel: { prob: 0 }, dropOvertimeHours: 0, dropMonthlyOvertimeHours: 0 },
+      overtime: { defectPerDay: 0 },
+      quality: { baseDefect: 0.0005 },
     });
     const calDays = Math.ceil(0.45 * 365);
     const naive = 1000; // 詰め込みの量(1 日の注文の数。多めに)
