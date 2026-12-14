@@ -54,9 +54,10 @@ export const DEFAULTS = {
   // dropMonthlyOvertimeHours = その月の残業の合計が、この時間を超えたら、その月の残りの注文を取りこぼす(0 = しない)。
   penalty: { lateCancel: { prob: 0, graceDays: 7 }, dropOvertimeHours: 0, dropMonthlyOvertimeHours: 0 },
   // 納期遅れへの対応(既定は無し)。dueExtendMaxDays = 納期遅れが出ている夕方ごとに、遅れていない他の注文の納期を 1 日ずつ、最大この日数まで延ばす(遵守率は、もとの納期で数える)。
+  // mrpOnDefect = 不良の作り直しの材料を、再 MRP で手配する(生産管理の机で計算。正しければ 1 営業日で届く。間違えると(紙は 40%)、材料の遅れの日数(material.errorDays)かかる)。false = 一律 3 営業日(shipping.rework.materialDays)。
   // saturdayOnLate = 金曜の夕方に納期遅れがあれば、土曜に出勤する(週 6 勤)。dropLateRate = 納期遅延率(遅れの注文 ÷ 受注中の注文)がこれを超えているあいだ、新しい注文を取りこぼす。
   // overtimeMonthlyCapHours = 残業の月の上限(時間。0 = 上限なし)。
-  policy: { dueExtendMaxDays: 0, saturdayOnLate: false, dropLateRate: 0, overtimeMonthlyCapHours: 0 },
+  policy: { mrpOnDefect: false, dueExtendMaxDays: 0, saturdayOnLate: false, dropLateRate: 0, overtimeMonthlyCapHours: 0 },
   quality: {
     baseDefect: 0.0005, perDelayDay: 0.00005, cap: 0.0005, scale: 1,
     sample: 3, claimDays: [5, 30], trustPenalty: 0.05, trustDays: 90,

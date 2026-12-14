@@ -98,7 +98,7 @@ function newMetrics() {
     produced: 0, internalDef: 0, escapedDef: 0, defCost: 0, claims: 0, remakes: 0, rechecks: 0, reworkDone: 0,
     mrpRuns: 0, mrpErrors: 0, entryErrors: 0, reMrp: 0,
     searches: 0, lostLots: 0, instrLost: 0, misreads: 0, overflow: 0, outsourced: 0,
-    failures: 0, downMin: 0, inquiries: 0, maints: 0, otDays: 0, otDaysRate: 0, otDaysLate: 0, otDaysDefect: 0, dropped: 0, lateCanceled: 0, satWork: 0, extended: 0, dropLate: 0, otMin: 0,
+    failures: 0, downMin: 0, inquiries: 0, maints: 0, otDays: 0, otDaysRate: 0, otDaysLate: 0, otDaysDefect: 0, dropped: 0, lateCanceled: 0, defReMrp: 0, satWork: 0, extended: 0, dropLate: 0, otMin: 0,
     pt: {},
   };
 }
@@ -779,9 +779,27 @@ export class Sim {
     re.remake = true;
     o.lots.push(re);
     M.remakes++;
-    const at = this.cal.addWorkdays(this.t, this.cfg.shipping.rework.materialDays);
-    re.matAt = at;
-    this.at(at, () => this.matArrive(re));
+    this.remakeMaterial(re, o);
+  }
+
+  /** 作り直しの材料の手配。既定は一律の日数。mrpOnDefect のときは、再 MRP(生産管理の机で計算。紙は間違えることがある)で手配する。 */
+  remakeMaterial(re, o) {
+    if (!this.cfg.policy.mrpOnDefect) {
+      const at = this.cal.addWorkdays(this.t, this.cfg.shipping.rework.materialDays);
+      re.matAt = at;
+      this.at(at, () => this.matArrive(re));
+      return;
+    }
+    this.M.reMrp++;
+    this.M.defReMrp++;
+    this.desk.planning.add(this.between(this.V.mrpMin) * this.fac(), this.t, 'mrp', () => {
+      if (re.canceled || o.canceled) return;
+      const err = this.V.mrpError > 0 && this.rng.chance(this.V.mrpError);
+      const ea = this.cfg.material.errorDays;
+      if (err) this.M.mrpErrors++;
+      const days = err ? this.rng.int(ea[0], ea[1]) : 1;
+      this.setMat(re, this.cal.addWorkdays(this.t, days));
+    });
   }
 
   /** 不良の影響範囲を調べる(紙は伝票をたどる)。疑わしいロットを再検査する。 */
@@ -897,9 +915,7 @@ export class Sim {
     lot.remake = true;
     re.lots.push(lot);
     M.remakes++;
-    const at = this.cal.addWorkdays(this.t, this.cfg.shipping.rework.materialDays);
-    lot.matAt = at;
-    this.at(at, () => this.matArrive(lot));
+    this.remakeMaterial(lot, re);
   }
 
   // ---- 人・フォークリフト ----

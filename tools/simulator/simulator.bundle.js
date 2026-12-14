@@ -136,9 +136,10 @@ const DEFAULTS = {
   // dropMonthlyOvertimeHours = その月の残業の合計が、この時間を超えたら、その月の残りの注文を取りこぼす(0 = しない)。
   penalty: { lateCancel: { prob: 0, graceDays: 7 }, dropOvertimeHours: 0, dropMonthlyOvertimeHours: 0 },
   // 納期遅れへの対応(既定は無し)。dueExtendMaxDays = 納期遅れが出ている夕方ごとに、遅れていない他の注文の納期を 1 日ずつ、最大この日数まで延ばす(遵守率は、もとの納期で数える)。
+  // mrpOnDefect = 不良の作り直しの材料を、再 MRP で手配する(生産管理の机で計算。正しければ 1 営業日で届く。間違えると(紙は 40%)、材料の遅れの日数(material.errorDays)かかる)。false = 一律 3 営業日(shipping.rework.materialDays)。
   // saturdayOnLate = 金曜の夕方に納期遅れがあれば、土曜に出勤する(週 6 勤)。dropLateRate = 納期遅延率(遅れの注文 ÷ 受注中の注文)がこれを超えているあいだ、新しい注文を取りこぼす。
   // overtimeMonthlyCapHours = 残業の月の上限(時間。0 = 上限なし)。
-  policy: { dueExtendMaxDays: 0, saturdayOnLate: false, dropLateRate: 0, overtimeMonthlyCapHours: 0 },
+  policy: { mrpOnDefect: false, dueExtendMaxDays: 0, saturdayOnLate: false, dropLateRate: 0, overtimeMonthlyCapHours: 0 },
   quality: {
     baseDefect: 0.0005, perDelayDay: 0.00005, cap: 0.0005, scale: 1,
     sample: 3, claimDays: [5, 30], trustPenalty: 0.05, trustDays: 90,
@@ -482,7 +483,7 @@ function newMetrics() {
     produced: 0, internalDef: 0, escapedDef: 0, defCost: 0, claims: 0, remakes: 0, rechecks: 0, reworkDone: 0,
     mrpRuns: 0, mrpErrors: 0, entryErrors: 0, reMrp: 0,
     searches: 0, lostLots: 0, instrLost: 0, misreads: 0, overflow: 0, outsourced: 0,
-    failures: 0, downMin: 0, inquiries: 0, maints: 0, otDays: 0, otDaysRate: 0, otDaysLate: 0, otDaysDefect: 0, dropped: 0, lateCanceled: 0, satWork: 0, extended: 0, dropLate: 0, otMin: 0,
+    failures: 0, downMin: 0, inquiries: 0, maints: 0, otDays: 0, otDaysRate: 0, otDaysLate: 0, otDaysDefect: 0, dropped: 0, lateCanceled: 0, defReMrp: 0, satWork: 0, extended: 0, dropLate: 0, otMin: 0,
     pt: {},
   };
 }
@@ -1163,9 +1164,27 @@ class Sim {
     re.remake = true;
     o.lots.push(re);
     M.remakes++;
-    const at = this.cal.addWorkdays(this.t, this.cfg.shipping.rework.materialDays);
-    re.matAt = at;
-    this.at(at, () => this.matArrive(re));
+    this.remakeMaterial(re, o);
+  }
+
+  /** 作り直しの材料の手配。既定は一律の日数。mrpOnDefect のときは、再 MRP(生産管理の机で計算。紙は間違えることがある)で手配する。 */
+  remakeMaterial(re, o) {
+    if (!this.cfg.policy.mrpOnDefect) {
+      const at = this.cal.addWorkdays(this.t, this.cfg.shipping.rework.materialDays);
+      re.matAt = at;
+      this.at(at, () => this.matArrive(re));
+      return;
+    }
+    this.M.reMrp++;
+    this.M.defReMrp++;
+    this.desk.planning.add(this.between(this.V.mrpMin) * this.fac(), this.t, 'mrp', () => {
+      if (re.canceled || o.canceled) return;
+      const err = this.V.mrpError > 0 && this.rng.chance(this.V.mrpError);
+      const ea = this.cfg.material.errorDays;
+      if (err) this.M.mrpErrors++;
+      const days = err ? this.rng.int(ea[0], ea[1]) : 1;
+      this.setMat(re, this.cal.addWorkdays(this.t, days));
+    });
   }
 
   /** 不良の影響範囲を調べる(紙は伝票をたどる)。疑わしいロットを再検査する。 */
@@ -1281,9 +1300,7 @@ class Sim {
     lot.remake = true;
     re.lots.push(lot);
     M.remakes++;
-    const at = this.cal.addWorkdays(this.t, this.cfg.shipping.rework.materialDays);
-    lot.matAt = at;
-    this.at(at, () => this.matArrive(lot));
+    this.remakeMaterial(lot, re);
   }
 
   // ---- 人・フォークリフト ----
