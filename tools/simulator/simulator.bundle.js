@@ -137,9 +137,10 @@ const DEFAULTS = {
   penalty: { lateCancel: { prob: 0, graceDays: 7 }, dropOvertimeHours: 0, dropMonthlyOvertimeHours: 0 },
   // 納期遅れへの対応(既定は無し)。dueExtendMaxDays = 納期遅れが出ている夕方ごとに、遅れていない他の注文の納期を 1 日ずつ、最大この日数まで延ばす(遵守率は、もとの納期で数える)。
   // mrpOnDefect = 不良の作り直しの材料を、再 MRP で手配する(生産管理の机で計算。正しければ 1 営業日で届く。間違えると(紙は 40%)、材料の遅れの日数(material.errorDays)かかる)。false = 一律 3 営業日(shipping.rework.materialDays)。
+  // overtimeLateRate = 納期遅延率(遅れの注文 ÷ 受注中の注文)がこれを超えた夕方に、納期遅れの残業をする(0 = 遅れの注文が 1 件でもあれば)。
   // saturdayOnLate = 金曜の夕方に納期遅れがあれば、土曜に出勤する(週 6 勤)。dropLateRate = 納期遅延率(遅れの注文 ÷ 受注中の注文)がこれを超えているあいだ、新しい注文を取りこぼす。
   // overtimeMonthlyCapHours = 残業の月の上限(時間。0 = 上限なし)。
-  policy: { mrpOnDefect: false, dueExtendMaxDays: 0, saturdayOnLate: false, dropLateRate: 0, overtimeMonthlyCapHours: 0 },
+  policy: { mrpOnDefect: false, overtimeLateRate: 0, dueExtendMaxDays: 0, saturdayOnLate: false, dropLateRate: 0, overtimeMonthlyCapHours: 0 },
   quality: {
     baseDefect: 0.0005, perDelayDay: 0.00005, cap: 0.0005, scale: 1,
     sample: 3, claimDays: [5, 30], trustPenalty: 0.05, trustDays: 90,
@@ -736,7 +737,7 @@ class Sim {
     // 不良の確率が初期値の 3 倍を超えたら、今夜、2 時間の残業をして、遅れの解消をもくろむ
     if (this.cfg.overtime.defectMultiple > 0 && this.pDefect() > this.cfg.overtime.defectMultiple * q.baseDefect * q.scale) this.requestOvertime(1);
     // 納期遅延が発生している(納期を過ぎた受注がある)ときも、今夜、残業して遅れを取り戻す
-    if (late > 0) this.requestOvertime(2);
+    if (late > 0 && this.lateRate > this.cfg.policy.overtimeLateRate) this.requestOvertime(2);
   }
 
   /** 今夜(その日の 24:00 から)の残業を決める。bit 1 = 不良の確率が高い、bit 2 = 納期遅延が発生している、bit 4 = 不良が発生した(作り直し・クレーム)。 */

@@ -1,8 +1,8 @@
-// MRP の優位性の検証: node sweep_mrp.mjs <初期の不良率> <残業ごとの増加量> <不良で再MRP: 1|0> [種の本数=10] [注文の量=1.7]
+// MRP の優位性の検証: node sweep_mrp.mjs <初期の不良率> <残業ごとの増加量> <不良で再MRP: 1|0> [種の本数=10] [注文の量=1.7] [残業にする納期遅延率=0(1 件でも)]
 import fs from 'node:fs';
 import jsyaml from './vendor/js-yaml.mjs';
 import { createPair } from './src/engine/index.js';
-const [base, inc, mrp, nArg, loadArg] = process.argv.slice(2).map(Number);
+const [base, inc, mrp, nArg, loadArg, lateArg] = process.argv.slice(2).map(Number);
 const N = nArg || 10;
 const input = jsyaml.load(fs.readFileSync('inputset.yaml', 'utf8'));
 const acc = { paper: {}, app: {} };
@@ -12,7 +12,7 @@ for (let i = 0; i < N; i++) {
     order: { ...input.order, arrivalLoad: loadArg || 1.7 },
     quality: { ...input.quality, baseDefect: base },
     overtime: { defectMultiple: 0, minutes: 120, defectPerDay: inc, defectCap: 0.03 },
-    policy: { mrpOnDefect: mrp === 1, overtimeMonthlyCapHours: 40 },
+    policy: { mrpOnDefect: mrp === 1, overtimeLateRate: lateArg || 0, overtimeMonthlyCapHours: 40 },
   };
   const p = createPair(cfg);
   for (const k of ['paper', 'app']) {

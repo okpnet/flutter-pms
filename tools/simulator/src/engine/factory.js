@@ -351,7 +351,7 @@ export class Sim {
     // 不良の確率が初期値の 3 倍を超えたら、今夜、2 時間の残業をして、遅れの解消をもくろむ
     if (this.cfg.overtime.defectMultiple > 0 && this.pDefect() > this.cfg.overtime.defectMultiple * q.baseDefect * q.scale) this.requestOvertime(1);
     // 納期遅延が発生している(納期を過ぎた受注がある)ときも、今夜、残業して遅れを取り戻す
-    if (late > 0) this.requestOvertime(2);
+    if (late > 0 && this.lateRate > this.cfg.policy.overtimeLateRate) this.requestOvertime(2);
   }
 
   /** 今夜(その日の 24:00 から)の残業を決める。bit 1 = 不良の確率が高い、bit 2 = 納期遅延が発生している、bit 4 = 不良が発生した(作り直し・クレーム)。 */
