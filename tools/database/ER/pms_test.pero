@@ -2,7 +2,7 @@
   "formatVersion": 3,
   "appVersion": "0.1.0",
   "id": 538067658,
-  "nextId": 6376,
+  "nextId": 6419,
   "properties": {
     "outputFileName": "pms_test",
     "outputFolder": "",
@@ -11849,6 +11849,99 @@
         6372,
         6373,
         6374
+      ],
+      "schema": "tests"
+    },
+    {
+      "id": 6407,
+      "kind": "trigger",
+      "name": "trg_01_updatetimes_sim_run",
+      "external": false,
+      "call": {
+        "postgresql": "",
+        "mysql": "",
+        "sqlserver": "",
+        "sqlite": ""
+      },
+      "bodies": {
+        "postgresql": "CREATE OR REPLACE FUNCTION tests.trg_01_updatetimes_sim_run() RETURNS trigger AS\r\n$BODY$\r\nBEGIN\r\n    IF (TG_OP = 'UPDATE') THEN\r\n        NEW.update_at:=now();\r\n        RETURN NEW;\r\n    ELSEIF (TG_OP='INSERT') THEN\r\n        NEW.sim_run_id := gen_random_uuid();\r\n        NEW.update_at:=now();\r\n        RETURN NEW;\r\n    ELSEIF (TG_OP = 'DELETE') THEN\r\n        RETURN OLD;\r\n    END IF;\r\nEND\r\n$BODY$\r\nLANGUAGE plpgsql VOLATILE;",
+        "mysql": "",
+        "sqlserver": "",
+        "sqlite": ""
+      },
+      "comment": "",
+      "args": "",
+      "dependsOnTableIds": [],
+      "schema": "tests"
+    },
+    {
+      "id": 6408,
+      "kind": "trigger",
+      "name": "trg_01_updatetimes_sim_candidate",
+      "external": false,
+      "call": {
+        "postgresql": "",
+        "mysql": "",
+        "sqlserver": "",
+        "sqlite": ""
+      },
+      "bodies": {
+        "postgresql": "CREATE OR REPLACE FUNCTION tests.trg_01_updatetimes_sim_candidate() RETURNS trigger AS\r\n$BODY$\r\nBEGIN\r\n    IF (TG_OP = 'UPDATE') THEN\r\n        NEW.update_at:=now();\r\n        RETURN NEW;\r\n    ELSEIF (TG_OP='INSERT') THEN\r\n        NEW.sim_candidate_id := gen_random_uuid();\r\n        NEW.update_at:=now();\r\n        RETURN NEW;\r\n    ELSEIF (TG_OP = 'DELETE') THEN\r\n        RETURN OLD;\r\n    END IF;\r\nEND\r\n$BODY$\r\nLANGUAGE plpgsql VOLATILE;",
+        "mysql": "",
+        "sqlserver": "",
+        "sqlite": ""
+      },
+      "comment": "",
+      "args": "",
+      "dependsOnTableIds": [],
+      "schema": "tests"
+    },
+    {
+      "id": 6409,
+      "kind": "trigger",
+      "name": "trg_01_updatetimes_sim_mrp_result",
+      "external": false,
+      "call": {
+        "postgresql": "",
+        "mysql": "",
+        "sqlserver": "",
+        "sqlite": ""
+      },
+      "bodies": {
+        "postgresql": "CREATE OR REPLACE FUNCTION tests.trg_01_updatetimes_sim_mrp_result() RETURNS trigger AS\r\n$BODY$\r\nBEGIN\r\n    IF (TG_OP = 'UPDATE') THEN\r\n        NEW.update_at:=now();\r\n        RETURN NEW;\r\n    ELSEIF (TG_OP='INSERT') THEN\r\n        NEW.sim_mrp_result_id := gen_random_uuid();\r\n        NEW.update_at:=now();\r\n        RETURN NEW;\r\n    ELSEIF (TG_OP = 'DELETE') THEN\r\n        RETURN OLD;\r\n    END IF;\r\nEND\r\n$BODY$\r\nLANGUAGE plpgsql VOLATILE;",
+        "mysql": "",
+        "sqlserver": "",
+        "sqlite": ""
+      },
+      "comment": "",
+      "args": "",
+      "dependsOnTableIds": [],
+      "schema": "tests"
+    },
+    {
+      "id": 6410,
+      "kind": "function",
+      "name": "sim_save",
+      "external": false,
+      "call": {
+        "postgresql": "",
+        "mysql": "",
+        "sqlserver": "",
+        "sqlite": ""
+      },
+      "bodies": {
+        "postgresql": "CREATE OR REPLACE FUNCTION tests.sim_save(\n    p_snapshot jsonb,\n    p_result jsonb,\n    p_mrp_preview boolean DEFAULT false,\n    p_remarks varchar DEFAULT NULL,\n    p_staff_id uuid DEFAULT NULL,\n    p_mrp_result jsonb DEFAULT NULL,\n    p_mrp_run_id uuid DEFAULT NULL\n) RETURNS tests.sim_run AS $$\nDECLARE\n    v_st record; v_run tests.sim_run; c jsonb; v_h integer; v_trials integer;\nBEGIN\n    SELECT * INTO v_st FROM tests.op_staff(p_staff_id);\n    IF p_snapshot IS NULL OR jsonb_typeof(p_snapshot) <> 'object' THEN\n        RAISE EXCEPTION '条件(p_snapshot)はオブジェクトで渡してください' USING ERRCODE = 'OPR02';\n    END IF;\n    IF p_result IS NULL OR jsonb_typeof(p_result) <> 'object' THEN\n        RAISE EXCEPTION '結果(p_result)はオブジェクトで渡してください' USING ERRCODE = 'OPR02';\n    END IF;\n    v_h := COALESCE((p_snapshot ->> 'horizon_days')::integer, 365);\n    v_trials := COALESCE((p_result ->> 'trials')::integer, 1);\n    IF v_h < 1 OR v_h > 3660 OR v_trials < 1 THEN\n        RAISE EXCEPTION '期間・試行回数が不正です(期間 %, 試行 %)', v_h, v_trials USING ERRCODE = 'OPR02';\n    END IF;\n    IF p_snapshot -> 'candidate' IS NOT NULL AND jsonb_typeof(p_snapshot -> 'candidate') <> 'array' THEN\n        RAISE EXCEPTION '候補は配列で渡してください' USING ERRCODE = 'OPR02';\n    END IF;\n    INSERT INTO tests.sim_run (mrp_preview, horizon_days, trials, seed, answer_due, trans_mrp_run_id, snapshot, result, summary,\n        staff_history_id, staff_id, remarks, update_user_id, update_user_history_id)\n    VALUES (COALESCE(p_mrp_preview, FALSE), v_h, v_trials, (p_result ->> 'seed')::bigint, (p_result ->> 'answer_due')::timestamp, p_mrp_run_id,\n        p_snapshot, p_result, p_result -> 'summary', v_st.staff_history_id, v_st.staff_id, p_remarks, v_st.staff_id, v_st.staff_history_id)\n    RETURNING * INTO v_run;\n    FOR c IN SELECT * FROM jsonb_array_elements(COALESCE(p_snapshot -> 'candidate', '[]'::jsonb)) LOOP\n        IF (c ->> 'item_id') IS NULL OR COALESCE((c ->> 'quantity')::numeric, 0) <= 0 THEN\n            RAISE EXCEPTION '候補には item_id と、0 より大きい quantity が必要です' USING ERRCODE = 'OPR02';\n        END IF;\n        INSERT INTO tests.sim_candidate (sim_run_id, item_id, quantity, express, desired_due, update_user_id, update_user_history_id)\n        VALUES (v_run.sim_run_id, (c ->> 'item_id')::uuid, (c ->> 'quantity')::numeric, COALESCE((c ->> 'express')::boolean, FALSE),\n                (c ->> 'desired_due')::timestamp, v_st.staff_id, v_st.staff_history_id);\n    END LOOP;\n    IF p_mrp_result IS NOT NULL THEN\n        INSERT INTO tests.sim_mrp_result (sim_run_id, result, update_user_id, update_user_history_id)\n        VALUES (v_run.sim_run_id, p_mrp_result, v_st.staff_id, v_st.staff_history_id);\n    END IF;\n    RETURN v_run;\nEND\n$$ LANGUAGE plpgsql VOLATILE;",
+        "mysql": "",
+        "sqlserver": "",
+        "sqlite": ""
+      },
+      "comment": "シミュレーションの結果の保存(実行・候補・MRP の結果。1トランザクション)。p_snapshot = 条件(simulation_snapshot の戻り。candidate の配列を候補の表へ写す)、p_result = 結果(trials・seed・answer_due・summary を持てる)。担当者は引数、省略時は JWT の staff_id。errcode OPR00 担当者が無い / OPR02 引数が不正。戻り値は実行",
+      "args": "jsonb, jsonb, boolean, varchar, uuid, jsonb, uuid",
+      "dependsOnTableIds": [
+        6389,
+        6399,
+        6405,
+        1995
       ],
       "schema": "tests"
     }
@@ -70316,6 +70409,591 @@
       },
       "preQuery": "",
       "postQuery": "COMMENT ON COLUMN tests.v_sim_calibration_equipment.complaint_count IS '設備の異常の件数';\nCOMMENT ON COLUMN tests.v_sim_calibration_equipment.worked_days IS '稼働した日数(今日より前の、休日でない日)';"
+    },
+    {
+      "id": 6389,
+      "kind": "table",
+      "logicalName": "シミュレーションの実行(1 行 = 1 回。追記のみ。運用の表への外部キーを持たない)",
+      "physicalName": "sim_run",
+      "comment": "シミュレーションの実行(1 行 = 1 回。追記のみ。運用の表への外部キーを持たない)",
+      "locked": false,
+      "columns": [
+        {
+          "id": 6376,
+          "logicalName": "シミュレーション実行ID",
+          "physicalName": "sim_run_id",
+          "typeId": "uuid",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": true,
+          "notNull": true,
+          "defaultKind": "method",
+          "defaultValue": "",
+          "defaultMethodId": 10,
+          "defaultExpression": "",
+          "comment": "シミュレーション実行ID"
+        },
+        {
+          "id": 6377,
+          "logicalName": "実行日時",
+          "physicalName": "run_at",
+          "typeId": "timestamp",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": true,
+          "defaultKind": "method",
+          "defaultValue": "",
+          "defaultMethodId": 17,
+          "defaultExpression": "",
+          "comment": "実行日時"
+        },
+        {
+          "id": 6378,
+          "logicalName": "MRP の事前検証(false は納期調整)",
+          "physicalName": "mrp_preview",
+          "typeId": "boolean",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": true,
+          "defaultKind": "value",
+          "defaultValue": "false",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "MRP の事前検証(false は納期調整)"
+        },
+        {
+          "id": 6379,
+          "logicalName": "期限までの日数",
+          "physicalName": "horizon_days",
+          "typeId": "integer",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": true,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "期限までの日数"
+        },
+        {
+          "id": 6380,
+          "logicalName": "試行回数",
+          "physicalName": "trials",
+          "typeId": "integer",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": true,
+          "defaultKind": "value",
+          "defaultValue": "1",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "試行回数"
+        },
+        {
+          "id": 6381,
+          "logicalName": "乱数の種(同じ種で同じ結果)",
+          "physicalName": "seed",
+          "typeId": "bigint",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": false,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "乱数の種(同じ種で同じ結果)"
+        },
+        {
+          "id": 6382,
+          "logicalName": "回答納期(納期調整)",
+          "physicalName": "answer_due",
+          "typeId": "timestamp",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": false,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "回答納期(納期調整)"
+        },
+        {
+          "id": 6383,
+          "logicalName": "MRP の実行ID(値。外部キーではない)",
+          "physicalName": "trans_mrp_run_id",
+          "typeId": "uuid",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": false,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "MRP の実行ID(値。外部キーではない)"
+        },
+        {
+          "id": 6384,
+          "logicalName": "条件のスナップショット(simulation_snapshot の戻りの写し)",
+          "physicalName": "snapshot",
+          "typeId": "jsonb",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": true,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "条件のスナップショット(simulation_snapshot の戻りの写し)"
+        },
+        {
+          "id": 6385,
+          "logicalName": "結果(刻みごとの時系列・注文ごとの予測)",
+          "physicalName": "result",
+          "typeId": "jsonb",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": true,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "結果(刻みごとの時系列・注文ごとの予測)"
+        },
+        {
+          "id": 6386,
+          "logicalName": "要約(履歴の一覧で並べる値)",
+          "physicalName": "summary",
+          "typeId": "jsonb",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": false,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "要約(履歴の一覧で並べる値)"
+        },
+        {
+          "id": 6387,
+          "logicalName": "担当者履歴ID(値)",
+          "physicalName": "staff_history_id",
+          "typeId": "uuid",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": true,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "担当者履歴ID(値)"
+        },
+        {
+          "id": 6388,
+          "logicalName": "担当者ID(値)",
+          "physicalName": "staff_id",
+          "typeId": "uuid",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": true,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "担当者ID(値)"
+        }
+      ],
+      "indexes": [],
+      "uniques": [
+        {
+          "id": 6390,
+          "nameMode": "manual",
+          "name": "sim_run_ix1",
+          "columnIds": [
+            5896
+          ],
+          "nullsNotDistinct": false
+        }
+      ],
+      "checks": [
+        {
+          "id": 6391,
+          "nameMode": "manual",
+          "name": "sim_run_ck1",
+          "expression": "horizon_days >= 1 AND horizon_days <= 3660"
+        },
+        {
+          "id": 6392,
+          "nameMode": "manual",
+          "name": "sim_run_ck2",
+          "expression": "trials >= 1"
+        }
+      ],
+      "preQuery": "",
+      "postQuery": "",
+      "triggers": [
+        {
+          "id": 6411,
+          "source": "public",
+          "methodId": 6407,
+          "inlineBodies": {
+            "postgresql": "",
+            "mysql": "",
+            "sqlserver": "",
+            "sqlite": ""
+          },
+          "nameMode": "manual",
+          "name": "trg_01_updatetimes_sim_run",
+          "timing": "BEFORE",
+          "events": [
+            "INSERT",
+            "UPDATE",
+            "DELETE"
+          ],
+          "forEach": "ROW",
+          "when": "",
+          "args": "",
+          "updateColumnIds": []
+        },
+        {
+          "id": 6412,
+          "source": "public",
+          "methodId": 5,
+          "inlineBodies": {
+            "postgresql": "",
+            "mysql": "",
+            "sqlserver": "",
+            "sqlite": ""
+          },
+          "nameMode": "manual",
+          "name": "trg_04_symbol_sim_run",
+          "timing": "BEFORE",
+          "events": [
+            "INSERT"
+          ],
+          "forEach": "ROW",
+          "when": "",
+          "args": "",
+          "updateColumnIds": []
+        }
+      ]
+    },
+    {
+      "id": 6399,
+      "kind": "table",
+      "logicalName": "シミュレーションの候補の注文(まだ登録していない注文。追記のみ。品目は値で写す)",
+      "physicalName": "sim_candidate",
+      "comment": "シミュレーションの候補の注文(まだ登録していない注文。追記のみ。品目は値で写す)",
+      "locked": false,
+      "columns": [
+        {
+          "id": 6393,
+          "logicalName": "候補ID",
+          "physicalName": "sim_candidate_id",
+          "typeId": "uuid",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": true,
+          "notNull": true,
+          "defaultKind": "method",
+          "defaultValue": "",
+          "defaultMethodId": 10,
+          "defaultExpression": "",
+          "comment": "候補ID"
+        },
+        {
+          "id": 6394,
+          "logicalName": "シミュレーション実行ID",
+          "physicalName": "sim_run_id",
+          "typeId": "uuid",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": true,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "シミュレーション実行ID"
+        },
+        {
+          "id": 6395,
+          "logicalName": "品目ID(値。外部キーではない)",
+          "physicalName": "item_id",
+          "typeId": "uuid",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": true,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "品目ID(値。外部キーではない)"
+        },
+        {
+          "id": 6396,
+          "logicalName": "数量",
+          "physicalName": "quantity",
+          "typeId": "numeric",
+          "length": null,
+          "precision": 10,
+          "scale": 2,
+          "pk": false,
+          "notNull": true,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "数量"
+        },
+        {
+          "id": 6397,
+          "logicalName": "特急",
+          "physicalName": "express",
+          "typeId": "boolean",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": true,
+          "defaultKind": "value",
+          "defaultValue": "false",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "特急"
+        },
+        {
+          "id": 6398,
+          "logicalName": "希望の納期",
+          "physicalName": "desired_due",
+          "typeId": "timestamp",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": false,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "希望の納期"
+        }
+      ],
+      "indexes": [],
+      "uniques": [
+        {
+          "id": 6400,
+          "nameMode": "manual",
+          "name": "sim_candidate_ix1",
+          "columnIds": [
+            5896
+          ],
+          "nullsNotDistinct": false
+        }
+      ],
+      "checks": [
+        {
+          "id": 6401,
+          "nameMode": "manual",
+          "name": "sim_candidate_ck1",
+          "expression": "quantity > 0"
+        }
+      ],
+      "preQuery": "",
+      "postQuery": "",
+      "triggers": [
+        {
+          "id": 6413,
+          "source": "public",
+          "methodId": 6408,
+          "inlineBodies": {
+            "postgresql": "",
+            "mysql": "",
+            "sqlserver": "",
+            "sqlite": ""
+          },
+          "nameMode": "manual",
+          "name": "trg_01_updatetimes_sim_candidate",
+          "timing": "BEFORE",
+          "events": [
+            "INSERT",
+            "UPDATE",
+            "DELETE"
+          ],
+          "forEach": "ROW",
+          "when": "",
+          "args": "",
+          "updateColumnIds": []
+        },
+        {
+          "id": 6414,
+          "source": "public",
+          "methodId": 5,
+          "inlineBodies": {
+            "postgresql": "",
+            "mysql": "",
+            "sqlserver": "",
+            "sqlite": ""
+          },
+          "nameMode": "manual",
+          "name": "trg_04_symbol_sim_candidate",
+          "timing": "BEFORE",
+          "events": [
+            "INSERT"
+          ],
+          "forEach": "ROW",
+          "when": "",
+          "args": "",
+          "updateColumnIds": []
+        }
+      ]
+    },
+    {
+      "id": 6405,
+      "kind": "table",
+      "logicalName": "MRP の事前検証で読み出した結果(提案・ペギング・負荷。巻き戻した後も残す写し。追記のみ)",
+      "physicalName": "sim_mrp_result",
+      "comment": "MRP の事前検証で読み出した結果(提案・ペギング・負荷。巻き戻した後も残す写し。追記のみ)",
+      "locked": false,
+      "columns": [
+        {
+          "id": 6402,
+          "logicalName": "MRP 結果ID",
+          "physicalName": "sim_mrp_result_id",
+          "typeId": "uuid",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": true,
+          "notNull": true,
+          "defaultKind": "method",
+          "defaultValue": "",
+          "defaultMethodId": 10,
+          "defaultExpression": "",
+          "comment": "MRP 結果ID"
+        },
+        {
+          "id": 6403,
+          "logicalName": "シミュレーション実行ID",
+          "physicalName": "sim_run_id",
+          "typeId": "uuid",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": true,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "シミュレーション実行ID"
+        },
+        {
+          "id": 6404,
+          "logicalName": "結果(jsonb)",
+          "physicalName": "result",
+          "typeId": "jsonb",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": true,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "結果(jsonb)"
+        }
+      ],
+      "indexes": [],
+      "uniques": [
+        {
+          "id": 6406,
+          "nameMode": "manual",
+          "name": "sim_mrp_result_ix1",
+          "columnIds": [
+            5896
+          ],
+          "nullsNotDistinct": false
+        }
+      ],
+      "checks": [],
+      "preQuery": "",
+      "postQuery": "",
+      "triggers": [
+        {
+          "id": 6415,
+          "source": "public",
+          "methodId": 6409,
+          "inlineBodies": {
+            "postgresql": "",
+            "mysql": "",
+            "sqlserver": "",
+            "sqlite": ""
+          },
+          "nameMode": "manual",
+          "name": "trg_01_updatetimes_sim_mrp_result",
+          "timing": "BEFORE",
+          "events": [
+            "INSERT",
+            "UPDATE",
+            "DELETE"
+          ],
+          "forEach": "ROW",
+          "when": "",
+          "args": "",
+          "updateColumnIds": []
+        },
+        {
+          "id": 6416,
+          "source": "public",
+          "methodId": 5,
+          "inlineBodies": {
+            "postgresql": "",
+            "mysql": "",
+            "sqlserver": "",
+            "sqlite": ""
+          },
+          "nameMode": "manual",
+          "name": "trg_04_symbol_sim_mrp_result",
+          "timing": "BEFORE",
+          "events": [
+            "INSERT"
+          ],
+          "forEach": "ROW",
+          "when": "",
+          "args": "",
+          "updateColumnIds": []
+        }
+      ]
     }
   ],
   "relationships": [
@@ -88398,6 +89076,46 @@
       "onDelete": "none",
       "onUpdate": "none",
       "deferrable": "deferred"
+    },
+    {
+      "id": 6417,
+      "kind": "relationship",
+      "locked": false,
+      "parentId": 6389,
+      "childId": 6399,
+      "columnPairs": [
+        {
+          "parentColumnId": 6376,
+          "childColumnId": 6394
+        }
+      ],
+      "dependency": false,
+      "childMultiplicity": "many",
+      "nameMode": "manual",
+      "name": "sim_candidate_fk1",
+      "onDelete": "none",
+      "onUpdate": "none",
+      "deferrable": "deferred"
+    },
+    {
+      "id": 6418,
+      "kind": "relationship",
+      "locked": false,
+      "parentId": 6389,
+      "childId": 6405,
+      "columnPairs": [
+        {
+          "parentColumnId": 6376,
+          "childColumnId": 6403
+        }
+      ],
+      "dependency": false,
+      "childMultiplicity": "many",
+      "nameMode": "manual",
+      "name": "sim_mrp_result_fk1",
+      "onDelete": "none",
+      "onUpdate": "none",
+      "deferrable": "deferred"
     }
   ],
   "diagrams": [
@@ -90125,6 +90843,24 @@
           "entityId": 6337,
           "x": 500.0,
           "y": 2108.0,
+          "collapsed": false
+        },
+        {
+          "entityId": 6389,
+          "x": 40.0,
+          "y": 2448.0,
+          "collapsed": false
+        },
+        {
+          "entityId": 6399,
+          "x": 500.0,
+          "y": 2448.0,
+          "collapsed": false
+        },
+        {
+          "entityId": 6405,
+          "x": 960.0,
+          "y": 2448.0,
           "collapsed": false
         }
       ],
