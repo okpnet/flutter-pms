@@ -86,6 +86,7 @@ Future<List<Override>> exampleOverrides(
   VirtualFilePicker? picker,
   VirtualFileSaver? saver,
 }) async {
+  if (exampleLive) return _liveOverrides(logger);
   final store = InMemoryTokenStore();
   final connection = await PbConnection.open(
     url: virtualPocketbaseUrl,
@@ -146,6 +147,54 @@ Future<List<Override>> exampleOverrides(
       final allowed = user?.allowedPaths;
       return allowed == null ? MenuAccess.all : MenuAccess.of(allowed);
     }),
+    localeProvider.overrideWith(SystemLocaleNotifier.new),
+    themeLoggerProvider.overrideWithValue(logger),
+    appNameProvider.overrideWith(
+      (ref) => ref.watch(appCoreStringsProvider).app.title,
+    ),
+  ];
+}
+
+/// 実際のサーバーに接続するか。`--dart-define=POCKETBASE_URL=…` と `--dart-define=GRAPHQL_URL=…` の
+/// **両方**を指定したときだけ true。指定しないときは、これまでどおり仮想のサーバー・サンプルの取得元で動く。
+///
+/// 接続した画面(シミュレーションなど、DB の条件を使う機能)は、`pms_app` の実物と同じ接続で動く。
+bool get exampleLive => pocketbaseUrl.isNotEmpty && graphqlUrl.isNotEmpty;
+
+/// 実接続の組み立て。`pms_app` の `main()` と同じ(PocketBase の接続・メンテナンスの確認・GraphQL の取得元・
+/// メニューの許可の判定)を使い、トークンの保存先だけメモリにする(評価用のため、ログインを次の起動へ残さない)。
+Future<List<Override>> _liveOverrides(ILoggerProvider logger) async {
+  final store = InMemoryTokenStore();
+  final connection = await PbConnection.open(
+    url: pocketbaseUrl,
+    logger: logger,
+    tokenStore: store,
+  );
+  final boot = await loadBackstageBoot(
+    store: InMemoryBackstageStore(),
+    launch: BackstageLaunch(
+      pocketbaseUrl: pocketbaseUrl,
+      graphqlUrl: graphqlUrl,
+      maintenanceUrl: maintenanceUrl,
+    ),
+  );
+  return [
+    loggerProvider.overrideWithValue(logger),
+    commandBusProvider.overrideWith(createFeatureCommandBus),
+    ...backstageOverrides(boot),
+    ...sessionOverrides(url: maintenanceUrl),
+    ...dashboardOverrides(),
+    ...userSummaryOverrides(),
+    ...manualOverrides(),
+    ...approvalOverrides(),
+    ...announcementOverrides(),
+    ...moneyOverrides(),
+    ...exchangeOverrides(),
+    ...reportOverrides(),
+    entityFileTransferProvider.overrideWith(PocketBaseEntityFileTransfer.new),
+    ...graphqlOverrides(),
+    pbConnectionProvider.overrideWithValue(connection),
+    tokenStoreProvider.overrideWithValue(store),
     localeProvider.overrideWith(SystemLocaleNotifier.new),
     themeLoggerProvider.overrideWithValue(logger),
     appNameProvider.overrideWith(

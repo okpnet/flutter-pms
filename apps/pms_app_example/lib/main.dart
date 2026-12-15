@@ -28,11 +28,13 @@ Future<void> main() async {
         child: Stack(
           children: [
             RepaintBoundary(key: captureKey, child: const AppMain()),
-            Positioned(
-              right: 12,
-              bottom: 12,
-              child: VerificationPanel(server: server),
-            ),
+            // 実接続のときは、仮想のサーバーの再現パネルは意味が無いため出さない
+            if (!exampleLive)
+              Positioned(
+                right: 12,
+                bottom: 12,
+                child: VerificationPanel(server: server),
+              ),
             Positioned.fill(
               child: EvaluationPanel(
                 store: dir == null ? null : ScreensStore(dir),
