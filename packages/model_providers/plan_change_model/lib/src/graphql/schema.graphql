@@ -787,6 +787,15 @@ input MstrItemFilter {
   vShippingDeliveryCompliancesByMstrItemIdExist: Boolean
   vShippingOrderStatusesByMstrItemIdExist: Boolean
   vShippingRecordAmountsByItemIdExist: Boolean
+  vSimCalibrationTasksByItemIdExist: Boolean
+  vSimItemBomsByParentItemIdExist: Boolean
+  vSimItemBomsByChildItemIdExist: Boolean
+  vSimItemRoutesByItemIdExist: Boolean
+  vSimItemSuppliersByItemIdExist: Boolean
+  vSimOpenOrdersByItemIdExist: Boolean
+  vSimPlansByItemIdExist: Boolean
+  vSimSuppliesByItemIdExist: Boolean
+  vSimWipsByItemIdExist: Boolean
   vStockStatusesByMstrItemIdExist: Boolean
   vSupplyDetailBalancesByItemIdExist: Boolean
   vVisiterItemsByMstrItemIdExist: Boolean
@@ -1065,6 +1074,7 @@ input TransOrderDetailFilter {
   vPlanChangeUnreflectedsByTransOrderDetailIdExist: Boolean
   vResourcePlanCoveragesByTransOrderDetailIdExist: Boolean
   vShippingRecordAmountsByTransOrderDetailIdExist: Boolean
+  vSimOpenOrderByTransOrderDetailIdExists: Boolean
   vSupplyDetailBalancesByTransOrderDetailIdExist: Boolean
   vWorkPlanRegistrablesByTransOrderDetailIdExist: Boolean
   historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean

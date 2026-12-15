@@ -1630,6 +1630,11 @@ input MstrStakeholderFilter {
   vShippingDeliveryCompliancesByCustomerIdExist: Boolean
   vShippingOrderStatusesByCustomerIdExist: Boolean
   vShippingRecordAmountsByCustomerIdExist: Boolean
+  vSimCalibrationCancelByCustomerIdExists: Boolean
+  vSimCalibrationSupplierBySupplierIdExists: Boolean
+  vSimItemSuppliersBySupplierIdExist: Boolean
+  vSimOpenOrdersByCustomerIdExist: Boolean
+  vSimSuppliesBySupplierIdExist: Boolean
   vStakeholderOutsourceAvailableCountByMstrStakeholderId: VStakeholderOutsourceAvailableCountFilter
   vStakeholderOutsourceAvailableCountByMstrStakeholderIdExists: Boolean
   vStakeholderStakeholderContactCountByMstrStakeholderId: VStakeholderStakeholderContactCountFilter
@@ -2358,6 +2363,7 @@ input TransVisiterFilter {
   vPlanChangesByTransVisiterIdExist: Boolean
   vShelfInventoryStatusByTransVisiterIdExists: Boolean
   vShelfInventoryStatusesByParentTransVisiterIdExist: Boolean
+  vSimWipByTransVisiterIdExists: Boolean
   vStockStatusByTransVisiterIdExists: Boolean
   vVisiterComplaintVisiterCountByTransVisiterIdExists: Boolean
   vVisiterConveyCountByTransVisiterIdExists: Boolean

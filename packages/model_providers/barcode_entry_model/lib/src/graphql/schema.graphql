@@ -1498,6 +1498,8 @@ input MstrEquipmentFilter {
   vInspectionStatusesByMstrEquipmentIdExist: Boolean
   vMrpPendingSuggestionsByMstrEquipmentIdExist: Boolean
   vMrpSuggestionsByMstrEquipmentIdExist: Boolean
+  vSimCalibrationEquipmentByEquipmentIdExists: Boolean
+  vSimEquipmentDaysByEquipmentIdExist: Boolean
   mstrEquipmentKindByMstrEquipmentCategoryIdExists: Boolean
   mstrLocationByMstrLocationIdExists: Boolean
   historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
@@ -1624,6 +1626,15 @@ input MstrItemFilter {
   vShippingDeliveryCompliancesByMstrItemIdExist: Boolean
   vShippingOrderStatusesByMstrItemIdExist: Boolean
   vShippingRecordAmountsByItemIdExist: Boolean
+  vSimCalibrationTasksByItemIdExist: Boolean
+  vSimItemBomsByParentItemIdExist: Boolean
+  vSimItemBomsByChildItemIdExist: Boolean
+  vSimItemRoutesByItemIdExist: Boolean
+  vSimItemSuppliersByItemIdExist: Boolean
+  vSimOpenOrdersByItemIdExist: Boolean
+  vSimPlansByItemIdExist: Boolean
+  vSimSuppliesByItemIdExist: Boolean
+  vSimWipsByItemIdExist: Boolean
   vStockStatusesByMstrItemIdExist: Boolean
   vSupplyDetailBalancesByItemIdExist: Boolean
   vVisiterItemsByMstrItemIdExist: Boolean
@@ -1666,6 +1677,9 @@ input MstrTaskFilter {
   transTaskRisksByMstrTaskIdExist: Boolean
   transComplaintProcessesByMstrTaskIdExist: Boolean
   vComplaintKindsByMstrTaskIdExist: Boolean
+  vSimCalibrationTasksByTaskIdExist: Boolean
+  vSimItemRoutesByTaskIdExist: Boolean
+  vSimPlansByTaskIdExist: Boolean
   vTaskComplaintProcessCountByMstrTaskIdExists: Boolean
   vTaskDescendantByAncestorMstrTaskIdExists: Boolean
   vTaskOperationTaskCountByMstrTaskIdExists: Boolean
@@ -2116,6 +2130,7 @@ input TransOperationsPlanFilter {
   vOperationsPlanWorkPlanCountByTransOperationsPlanIdExists: Boolean
   vPlanChangesByTransOperationsPlanIdExist: Boolean
   vPlanChangeUnreflectedsByTransOperationsPlanIdExist: Boolean
+  vSimPlansByTransOperationsPlanIdExist: Boolean
   vWorkPlanDeliveryCompliancesByTransOperationsPlanIdExist: Boolean
   vWorkPlanRegistrablesByTransOperationsPlanIdExist: Boolean
   transResourcePlanByTransResourcePlanId: TransResourcePlanFilter
@@ -2272,6 +2287,7 @@ input TransVisiterFilter {
   vPlanChangesByTransVisiterIdExist: Boolean
   vShelfInventoryStatusByTransVisiterIdExists: Boolean
   vShelfInventoryStatusesByParentTransVisiterIdExist: Boolean
+  vSimWipByTransVisiterIdExists: Boolean
   vStockStatusByTransVisiterIdExists: Boolean
   vVisiterComplaintVisiterCountByTransVisiterIdExists: Boolean
   vVisiterConveyCountByTransVisiterIdExists: Boolean
@@ -2317,6 +2333,7 @@ input TransWorkPlanFilter {
   transMrpSuggestionTasksByTransWorkPlanIdExist: Boolean
   transWorkRecordsByTransWorkPlanIdExist: Boolean
   vRegisterTargetsByTransWorkPlanIdExist: Boolean
+  vSimPlanByTransWorkPlanIdExists: Boolean
   vWorkPlanDeliveryComplianceByTransWorkPlanIdExists: Boolean
   vWorkPlanEfficiencyByTransWorkPlanIdExists: Boolean
   vWorkPlanProductRezCountByTransWorkPlanIdExists: Boolean

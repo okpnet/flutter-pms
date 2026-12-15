@@ -2026,6 +2026,15 @@ input MstrItemFilter {
   vShippingDeliveryCompliancesByMstrItemIdExist: Boolean
   vShippingOrderStatusesByMstrItemIdExist: Boolean
   vShippingRecordAmountsByItemIdExist: Boolean
+  vSimCalibrationTasksByItemIdExist: Boolean
+  vSimItemBomsByParentItemIdExist: Boolean
+  vSimItemBomsByChildItemIdExist: Boolean
+  vSimItemRoutesByItemIdExist: Boolean
+  vSimItemSuppliersByItemIdExist: Boolean
+  vSimOpenOrdersByItemIdExist: Boolean
+  vSimPlansByItemIdExist: Boolean
+  vSimSuppliesByItemIdExist: Boolean
+  vSimWipsByItemIdExist: Boolean
   vStockStatusesByMstrItemIdExist: Boolean
   vSupplyDetailBalancesByItemIdExist: Boolean
   vVisiterItemsByMstrItemIdExist: Boolean
@@ -2643,6 +2652,9 @@ input MstrTaskFilter {
   transTaskRisksByMstrTaskIdExist: Boolean
   transComplaintProcessesByMstrTaskIdExist: Boolean
   vComplaintKindsByMstrTaskIdExist: Boolean
+  vSimCalibrationTasksByTaskIdExist: Boolean
+  vSimItemRoutesByTaskIdExist: Boolean
+  vSimPlansByTaskIdExist: Boolean
   vTaskComplaintProcessCountByMstrTaskId: VTaskComplaintProcessCountFilter
   vTaskComplaintProcessCountByMstrTaskIdExists: Boolean
   vTaskDescendantByAncestorMstrTaskId: VTaskDescendantFilter

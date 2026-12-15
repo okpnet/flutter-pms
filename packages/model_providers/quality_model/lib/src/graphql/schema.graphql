@@ -3850,6 +3850,11 @@ input MstrStakeholderFilter {
   vShippingDeliveryCompliancesByCustomerIdExist: Boolean
   vShippingOrderStatusesByCustomerIdExist: Boolean
   vShippingRecordAmountsByCustomerIdExist: Boolean
+  vSimCalibrationCancelByCustomerIdExists: Boolean
+  vSimCalibrationSupplierBySupplierIdExists: Boolean
+  vSimItemSuppliersBySupplierIdExist: Boolean
+  vSimOpenOrdersByCustomerIdExist: Boolean
+  vSimSuppliesBySupplierIdExist: Boolean
   vStakeholderOutsourceAvailableCountByMstrStakeholderId: VStakeholderOutsourceAvailableCountFilter
   vStakeholderOutsourceAvailableCountByMstrStakeholderIdExists: Boolean
   vStakeholderStakeholderContactCountByMstrStakeholderId: VStakeholderStakeholderContactCountFilter
@@ -3895,6 +3900,9 @@ input MstrTaskFilter {
   transTaskRisksByMstrTaskIdExist: Boolean
   transComplaintProcessesByMstrTaskIdExist: Boolean
   vComplaintKindsByMstrTaskIdExist: Boolean
+  vSimCalibrationTasksByTaskIdExist: Boolean
+  vSimItemRoutesByTaskIdExist: Boolean
+  vSimPlansByTaskIdExist: Boolean
   vTaskComplaintProcessCountByMstrTaskIdExists: Boolean
   vTaskDescendantByAncestorMstrTaskIdExists: Boolean
   vTaskOperationTaskCountByMstrTaskIdExists: Boolean
@@ -5696,6 +5704,7 @@ input TransVisiterFilter {
   vPlanChangesByTransVisiterIdExist: Boolean
   vShelfInventoryStatusByTransVisiterIdExists: Boolean
   vShelfInventoryStatusesByParentTransVisiterIdExist: Boolean
+  vSimWipByTransVisiterIdExists: Boolean
   vStockStatusByTransVisiterIdExists: Boolean
   vVisiterComplaintVisiterCountByTransVisiterIdExists: Boolean
   vVisiterConveyCountByTransVisiterIdExists: Boolean

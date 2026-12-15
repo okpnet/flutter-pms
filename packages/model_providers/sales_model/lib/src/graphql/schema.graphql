@@ -1654,6 +1654,11 @@ input MstrStakeholderFilter {
   vShippingDeliveryCompliancesByCustomerIdExist: Boolean
   vShippingOrderStatusesByCustomerIdExist: Boolean
   vShippingRecordAmountsByCustomerIdExist: Boolean
+  vSimCalibrationCancelByCustomerIdExists: Boolean
+  vSimCalibrationSupplierBySupplierIdExists: Boolean
+  vSimItemSuppliersBySupplierIdExist: Boolean
+  vSimOpenOrdersByCustomerIdExist: Boolean
+  vSimSuppliesBySupplierIdExist: Boolean
   vStakeholderOutsourceAvailableCountByMstrStakeholderId: VStakeholderOutsourceAvailableCountFilter
   vStakeholderOutsourceAvailableCountByMstrStakeholderIdExists: Boolean
   vStakeholderStakeholderContactCountByMstrStakeholderId: VStakeholderStakeholderContactCountFilter
@@ -2026,6 +2031,7 @@ input TransOrderDetailFilter {
   vPlanChangeUnreflectedsByTransOrderDetailIdExist: Boolean
   vResourcePlanCoveragesByTransOrderDetailIdExist: Boolean
   vShippingRecordAmountsByTransOrderDetailIdExist: Boolean
+  vSimOpenOrderByTransOrderDetailIdExists: Boolean
   vSupplyDetailBalancesByTransOrderDetailIdExist: Boolean
   vWorkPlanRegistrablesByTransOrderDetailIdExist: Boolean
   historyInfoStaffByUpdateUserHistoryIdAndUpdateUserId: HistoryInfoStaffFilter
@@ -2157,6 +2163,7 @@ input TransOrderFilter {
   vOrderOrderRiskCountByTransOrderIdExists: Boolean
   vOrderShippingOrderCountByTransOrderId: VOrderShippingOrderCountFilter
   vOrderShippingOrderCountByTransOrderIdExists: Boolean
+  vSimOpenOrdersByTransOrderIdExist: Boolean
   historyMstrStakeholderByStakeholderHistoryIdAndStakeholderIdExists: Boolean
   historyMstrStakeholderContactByStakeholderContactHistoryIdAndStakeholderContactIdExists: Boolean
   transApprovalPatternByTransApprovalPatternIdExists: Boolean
