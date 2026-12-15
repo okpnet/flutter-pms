@@ -1800,6 +1800,9 @@ input HistoryInfoStaffFilter {
   transReturnsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
   transReturnDetailsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
   transReturnVisitersByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
+  transQuotationsByStaffHistoryIdAndStaffIdExist: Boolean
+  transQuotationsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
+  transQuotationDetailsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
   infoAppsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
   infoAccessPathsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
   infoDepartmentAccessPathsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
@@ -3022,6 +3025,7 @@ input TransOrderFilter {
   transShippingOrdersByTransOrderIdExist: Boolean
   transSuppliesByTransOrderIdExist: Boolean
   transReturnsByTransOrderIdExist: Boolean
+  transQuotationsByTransOrderIdExist: Boolean
   transOrderRisksByTransOrderIdExist: Boolean
   transComplaintOrdersByTransOrderIdExist: Boolean
   vApprovalPendingsByTransOrderIdExist: Boolean

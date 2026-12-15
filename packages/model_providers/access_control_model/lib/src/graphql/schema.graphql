@@ -70,6 +70,8 @@ enum InfoAppsOrderBy {
   DISPOSAL_APPROVAL_PATTERN_ID_DESC
   RECURRENCE_PREVENTION_APPROVAL_PATTERN_ID_ASC
   RECURRENCE_PREVENTION_APPROVAL_PATTERN_ID_DESC
+  QUOTATION_APPROVAL_PATTERN_ID_ASC
+  QUOTATION_APPROVAL_PATTERN_ID_DESC
   MSTR_CURRENCY_ID_ASC
   MSTR_CURRENCY_ID_DESC
   REVISION_ASC
@@ -593,6 +595,9 @@ input HistoryInfoStaffFilter {
   transReturnsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
   transReturnDetailsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
   transReturnVisitersByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
+  transQuotationsByStaffHistoryIdAndStaffIdExist: Boolean
+  transQuotationsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
+  transQuotationDetailsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
   infoAppsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
   infoAccessPathsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
   infoDepartmentAccessPathsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
@@ -871,6 +876,7 @@ input InfoAppFilter {
   complaintApprovalPatternId: UUIDFilter
   disposalApprovalPatternId: UUIDFilter
   recurrencePreventionApprovalPatternId: UUIDFilter
+  quotationApprovalPatternId: UUIDFilter
   mstrCurrencyId: UUIDFilter
   revision: IntFilter
   symbol: StringFilter
@@ -894,6 +900,7 @@ input InfoAppFilter {
   mstrApprovalPatternByComplaintApprovalPatternIdExists: Boolean
   mstrApprovalPatternByDisposalApprovalPatternIdExists: Boolean
   mstrApprovalPatternByRecurrencePreventionApprovalPatternIdExists: Boolean
+  mstrApprovalPatternByQuotationApprovalPatternIdExists: Boolean
   historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
   and: [InfoAppFilter!]
   or: [InfoAppFilter!]

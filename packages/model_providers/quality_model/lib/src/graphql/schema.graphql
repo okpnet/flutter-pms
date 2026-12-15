@@ -3176,6 +3176,9 @@ input HistoryInfoStaffFilter {
   transReturnsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
   transReturnDetailsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
   transReturnVisitersByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
+  transQuotationsByStaffHistoryIdAndStaffIdExist: Boolean
+  transQuotationsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
+  transQuotationDetailsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
   infoAppsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
   infoAccessPathsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
   infoDepartmentAccessPathsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
@@ -3608,6 +3611,7 @@ input MstrApprovalPatternFilter {
   infoAppsByComplaintApprovalPatternIdExist: Boolean
   infoAppsByDisposalApprovalPatternIdExist: Boolean
   infoAppsByRecurrencePreventionApprovalPatternIdExist: Boolean
+  infoAppsByQuotationApprovalPatternIdExist: Boolean
   mstrApprovalScopePatternsByMstrApprovalPatternIdExist: Boolean
   historyMstrApprovalPatternsByMstrApprovalPatternIdExist: Boolean
   mstrApprovalPatternDetailsByMstrApprovalPatternIdExist: Boolean
@@ -4270,6 +4274,7 @@ input TransApprovalPatternFilter {
   transPurchasesByTransApprovalPatternIdExist: Boolean
   transComplaintsByApprovalsExist: Boolean
   transShippingOrdersByTransApprovalPatternIdExist: Boolean
+  transQuotationsByTransApprovalPatternIdExist: Boolean
   mstrDocumentsByTransApprovalPatternIdExist: Boolean
   transPreapprovalsByTransApprovalPatternIdExist: Boolean
   transDisposalsByApprovalsExist: Boolean

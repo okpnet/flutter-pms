@@ -1226,6 +1226,9 @@ input HistoryInfoStaffFilter {
   transReturnsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
   transReturnDetailsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
   transReturnVisitersByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
+  transQuotationsByStaffHistoryIdAndStaffIdExist: Boolean
+  transQuotationsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
+  transQuotationDetailsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
   infoAppsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
   infoAccessPathsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
   infoDepartmentAccessPathsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
@@ -1469,6 +1472,7 @@ input HistoryMstrStakeholderFilter {
   transSuppliesByStakeholderHistoryIdAndStakeholderIdExist: Boolean
   transVisiterOwnersByOwnerStakeholderHistoryIdAndOwnerStakeholderIdExist: Boolean
   transReturnsByStakeholderHistoryIdAndStakeholderIdExist: Boolean
+  transQuotationsByStakeholderHistoryIdAndStakeholderIdExist: Boolean
   transInspectSchDetailsByStakeholderHistoryIdAndStakeholderIdExist: Boolean
   transInspectRecordsByStakeholderHistoryIdAndStakeholderIdExist: Boolean
   transComplaintStakeholdersByStakeholderHistoryIdAndStakeholderIdExist: Boolean
@@ -2138,6 +2142,7 @@ input TransOrderFilter {
   transShippingOrdersByTransOrderIdExist: Boolean
   transSuppliesByTransOrderIdExist: Boolean
   transReturnsByTransOrderIdExist: Boolean
+  transQuotationsByTransOrderIdExist: Boolean
   transOrderRisksByTransOrderIdExist: Boolean
   transComplaintOrdersByTransOrderIdExist: Boolean
   vApprovalPendingsByTransOrderIdExist: Boolean

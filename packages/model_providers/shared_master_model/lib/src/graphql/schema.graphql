@@ -449,6 +449,9 @@ input HistoryInfoStaffFilter {
   transReturnsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
   transReturnDetailsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
   transReturnVisitersByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
+  transQuotationsByStaffHistoryIdAndStaffIdExist: Boolean
+  transQuotationsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
+  transQuotationDetailsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
   infoAppsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
   infoAccessPathsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean
   infoDepartmentAccessPathsByUpdateUserHistoryIdAndUpdateUserIdExist: Boolean

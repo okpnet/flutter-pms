@@ -40,6 +40,8 @@ enum InfoAppsOrderBy {
   DISPOSAL_APPROVAL_PATTERN_ID_DESC
   RECURRENCE_PREVENTION_APPROVAL_PATTERN_ID_ASC
   RECURRENCE_PREVENTION_APPROVAL_PATTERN_ID_DESC
+  QUOTATION_APPROVAL_PATTERN_ID_ASC
+  QUOTATION_APPROVAL_PATTERN_ID_DESC
   MSTR_CURRENCY_ID_ASC
   MSTR_CURRENCY_ID_DESC
   REVISION_ASC
@@ -148,6 +150,10 @@ enum VApprovalPendingsOrderBy {
   APPROVER_DESC
   ACTIONABLE_ASC
   ACTIONABLE_DESC
+  IS_QUOTATION_ASC
+  IS_QUOTATION_DESC
+  TRANS_QUOTATION_ID_ASC
+  TRANS_QUOTATION_ID_DESC
   PRIMARY_KEY_ASC
   PRIMARY_KEY_DESC
 }
@@ -580,6 +586,7 @@ input InfoAppFilter {
   complaintApprovalPatternId: UUIDFilter
   disposalApprovalPatternId: UUIDFilter
   recurrencePreventionApprovalPatternId: UUIDFilter
+  quotationApprovalPatternId: UUIDFilter
   mstrCurrencyId: UUIDFilter
   revision: IntFilter
   symbol: StringFilter
@@ -603,6 +610,7 @@ input InfoAppFilter {
   mstrApprovalPatternByComplaintApprovalPatternIdExists: Boolean
   mstrApprovalPatternByDisposalApprovalPatternIdExists: Boolean
   mstrApprovalPatternByRecurrencePreventionApprovalPatternIdExists: Boolean
+  mstrApprovalPatternByQuotationApprovalPatternIdExists: Boolean
   historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
   and: [InfoAppFilter!]
   or: [InfoAppFilter!]
@@ -735,6 +743,7 @@ input MstrApprovalPatternFilter {
   infoAppsByComplaintApprovalPatternIdExist: Boolean
   infoAppsByDisposalApprovalPatternIdExist: Boolean
   infoAppsByRecurrencePreventionApprovalPatternIdExist: Boolean
+  infoAppsByQuotationApprovalPatternIdExist: Boolean
   mstrApprovalScopePatternsByMstrApprovalPatternIdExist: Boolean
   historyMstrApprovalPatternsByMstrApprovalPatternIdExist: Boolean
   mstrApprovalPatternDetailsByMstrApprovalPatternIdExist: Boolean
@@ -977,6 +986,8 @@ input VApprovalPendingFilter {
   appliedAt: DatetimeFilter
   approver: BooleanFilter
   actionable: BooleanFilter
+  isQuotation: BooleanFilter
+  transQuotationId: UUIDFilter
   transPreapprovalByTransPreapprovalIdExists: Boolean
   transApprovalPatternByTransApprovalPatternIdExists: Boolean
   mstrApprovalByMstrApprovalId: MstrApprovalFilter
@@ -989,6 +1000,7 @@ input VApprovalPendingFilter {
   transPurchaseByTransPurchaseIdExists: Boolean
   transUnrecognizedByTransUnrecognizedIdExists: Boolean
   transShippingOrderByTransShippingOrderIdExists: Boolean
+  transQuotationByTransQuotationIdExists: Boolean
   infoStaffByApplicantStaffId: InfoStaffFilter
   infoStaffByApplicantStaffIdExists: Boolean
   and: [VApprovalPendingFilter!]
