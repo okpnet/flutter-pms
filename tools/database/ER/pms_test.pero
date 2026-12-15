@@ -2,7 +2,7 @@
   "formatVersion": 3,
   "appVersion": "0.1.0",
   "id": 538067658,
-  "nextId": 6305,
+  "nextId": 6362,
   "properties": {
     "outputFileName": "pms_test",
     "outputFolder": "",
@@ -6663,7 +6663,7 @@
         "sqlite": ""
       },
       "bodies": {
-        "postgresql": "CREATE OR REPLACE FUNCTION tests.trg_02_history_info_app() RETURNS trigger AS\r\n$BODY$\r\nDECLARE\r\n    revisions int;\r\nBEGIN\r\n    IF (TG_OP = 'UPDATE') OR (TG_OP='INSERT') THEN\r\n        SELECT Max(revision) INTO revisions FROM tests.history_info_app WHERE info_app_id=NEW.info_app_id;\r\n        IF (revisions >= 0) THEN\r\n            IF (\r\n                NEW.info_app_id,\r\n                NEW.info_company_id,\r\n                NEW.name,\r\n                NEW.settings,\r\n                NEW.document_approval_pattern_id,\r\n                NEW.order_approval_pattern_id,\r\n                NEW.purchase_approval_pattern_id,\r\n                NEW.unrecognized_approval_pattern_id,\r\n                NEW.shipping_order_approval_pattern_id,\r\n                NEW.complaint_approval_pattern_id,\r\n                NEW.disposal_approval_pattern_id,\r\n                NEW.recurrence_prevention_approval_pattern_id,\r\n                NEW.mstr_currency_id,\r\n                NEW.symbol,\r\n                NEW.remarks,\r\n                NEW.remove\r\n            ) IS NOT DISTINCT FROM (\r\n                OLD.info_app_id,\r\n                OLD.info_company_id,\r\n                OLD.name,\r\n                OLD.settings,\r\n                OLD.document_approval_pattern_id,\r\n                OLD.order_approval_pattern_id,\r\n                OLD.purchase_approval_pattern_id,\r\n                OLD.unrecognized_approval_pattern_id,\r\n                OLD.shipping_order_approval_pattern_id,\r\n                OLD.complaint_approval_pattern_id,\r\n                OLD.disposal_approval_pattern_id,\r\n                OLD.recurrence_prevention_approval_pattern_id,\r\n                OLD.mstr_currency_id,\r\n                OLD.symbol,\r\n                OLD.remarks,\r\n                OLD.remove\r\n            )\r\n            THEN\r\n                RETURN NULL;\r\n            END IF;\r\n            NEW.revision := revisions + 1;\r\n        ELSE\r\n            NEW.revision := 1;\r\n        END IF;\r\n        INSERT INTO tests.history_info_app (\r\n            info_app_id,\r\n            info_company_id,\r\n            name,\r\n            revision,\r\n            settings,\r\n            document_approval_pattern_id,\r\n            order_approval_pattern_id,\r\n            purchase_approval_pattern_id,\r\n            unrecognized_approval_pattern_id,\r\n            shipping_order_approval_pattern_id,\r\n            complaint_approval_pattern_id,\r\n            disposal_approval_pattern_id,\r\n            recurrence_prevention_approval_pattern_id,\r\n            mstr_currency_id,\r\n            symbol,\r\n            remarks,\r\n            update_at,\r\n            update_user_id,\r\n            update_user_history_id,\r\n            remove\r\n        )\r\n        VALUES\r\n        (\r\n            NEW.info_app_id,\r\n            NEW.info_company_id,\r\n            NEW.name,\r\n            NEW.revision,\r\n            NEW.settings,\r\n            NEW.document_approval_pattern_id,\r\n            NEW.order_approval_pattern_id,\r\n            NEW.purchase_approval_pattern_id,\r\n            NEW.unrecognized_approval_pattern_id,\r\n            NEW.shipping_order_approval_pattern_id,\r\n            NEW.complaint_approval_pattern_id,\r\n            NEW.disposal_approval_pattern_id,\r\n            NEW.recurrence_prevention_approval_pattern_id,\r\n            NEW.mstr_currency_id,\r\n            NEW.symbol,\r\n            NEW.remarks,\r\n            NEW.update_at,\r\n            NEW.update_user_id,\r\n            NEW.update_user_history_id,\r\n            NEW.remove\r\n        );\r\n        RETURN NEW;\r\n    ELSEIF (TG_OP = 'DELETE') THEN\r\n        RETURN OLD;\r\n    END IF;\r\nEND\r\n$BODY$\r\nLANGUAGE plpgsql VOLATILE;",
+        "postgresql": "CREATE OR REPLACE FUNCTION tests.trg_02_history_info_app() RETURNS trigger AS\r\n$BODY$\r\nDECLARE\r\n    revisions int;\r\nBEGIN\r\n    IF (TG_OP = 'UPDATE') OR (TG_OP='INSERT') THEN\r\n        SELECT Max(revision) INTO revisions FROM tests.history_info_app WHERE info_app_id=NEW.info_app_id;\r\n        IF (revisions >= 0) THEN\r\n            IF (\r\n                NEW.info_app_id,\r\n                NEW.info_company_id,\r\n                NEW.name,\r\n                NEW.settings,\r\n                NEW.document_approval_pattern_id,\r\n                NEW.order_approval_pattern_id,\r\n                NEW.purchase_approval_pattern_id,\r\n                NEW.unrecognized_approval_pattern_id,\r\n                NEW.shipping_order_approval_pattern_id,\r\n                NEW.complaint_approval_pattern_id,\r\n                NEW.disposal_approval_pattern_id,\r\n                NEW.recurrence_prevention_approval_pattern_id,\r\n                NEW.quotation_approval_pattern_id,\r\n                NEW.mstr_currency_id,\r\n                NEW.symbol,\r\n                NEW.remarks,\r\n                NEW.remove\r\n            ) IS NOT DISTINCT FROM (\r\n                OLD.info_app_id,\r\n                OLD.info_company_id,\r\n                OLD.name,\r\n                OLD.settings,\r\n                OLD.document_approval_pattern_id,\r\n                OLD.order_approval_pattern_id,\r\n                OLD.purchase_approval_pattern_id,\r\n                OLD.unrecognized_approval_pattern_id,\r\n                OLD.shipping_order_approval_pattern_id,\r\n                OLD.complaint_approval_pattern_id,\r\n                OLD.disposal_approval_pattern_id,\r\n                OLD.recurrence_prevention_approval_pattern_id,\r\n                OLD.quotation_approval_pattern_id,\r\n                OLD.mstr_currency_id,\r\n                OLD.symbol,\r\n                OLD.remarks,\r\n                OLD.remove\r\n            )\r\n            THEN\r\n                RETURN NULL;\r\n            END IF;\r\n            NEW.revision := revisions + 1;\r\n        ELSE\r\n            NEW.revision := 1;\r\n        END IF;\r\n        INSERT INTO tests.history_info_app (\r\n            info_app_id,\r\n            info_company_id,\r\n            name,\r\n            revision,\r\n            settings,\r\n            document_approval_pattern_id,\r\n            order_approval_pattern_id,\r\n            purchase_approval_pattern_id,\r\n            unrecognized_approval_pattern_id,\r\n            shipping_order_approval_pattern_id,\r\n            complaint_approval_pattern_id,\r\n            disposal_approval_pattern_id,\r\n            recurrence_prevention_approval_pattern_id,\r\n            quotation_approval_pattern_id,\r\n            mstr_currency_id,\r\n            symbol,\r\n            remarks,\r\n            update_at,\r\n            update_user_id,\r\n            update_user_history_id,\r\n            remove\r\n        )\r\n        VALUES\r\n        (\r\n            NEW.info_app_id,\r\n            NEW.info_company_id,\r\n            NEW.name,\r\n            NEW.revision,\r\n            NEW.settings,\r\n            NEW.document_approval_pattern_id,\r\n            NEW.order_approval_pattern_id,\r\n            NEW.purchase_approval_pattern_id,\r\n            NEW.unrecognized_approval_pattern_id,\r\n            NEW.shipping_order_approval_pattern_id,\r\n            NEW.complaint_approval_pattern_id,\r\n            NEW.disposal_approval_pattern_id,\r\n            NEW.recurrence_prevention_approval_pattern_id,\r\n            NEW.quotation_approval_pattern_id,\r\n            NEW.mstr_currency_id,\r\n            NEW.symbol,\r\n            NEW.remarks,\r\n            NEW.update_at,\r\n            NEW.update_user_id,\r\n            NEW.update_user_history_id,\r\n            NEW.remove\r\n        );\r\n        RETURN NEW;\r\n    ELSEIF (TG_OP = 'DELETE') THEN\r\n        RETURN OLD;\r\n    END IF;\r\nEND\r\n$BODY$\r\nLANGUAGE plpgsql VOLATILE;",
         "mysql": "",
         "sqlserver": "",
         "sqlite": ""
@@ -11561,9 +11561,7 @@
       },
       "comment": "@omit\n管理者(ロール pms_admin)だけが登録・変更できる表の保護(ADM01)",
       "args": "",
-      "dependsOnTableIds": [
-        
-      ],
+      "dependsOnTableIds": [],
       "schema": "tests"
     },
     {
@@ -11741,6 +11739,79 @@
         3154,
         3077,
         2214,
+        3281
+      ],
+      "schema": "tests"
+    },
+    {
+      "id": 6344,
+      "kind": "trigger",
+      "name": "trg_01_updatetimes_trans_quotation",
+      "external": false,
+      "call": {
+        "postgresql": "",
+        "mysql": "",
+        "sqlserver": "",
+        "sqlite": ""
+      },
+      "bodies": {
+        "postgresql": "CREATE OR REPLACE FUNCTION tests.trg_01_updatetimes_trans_quotation() RETURNS trigger AS\r\n$BODY$\r\nBEGIN\r\n    IF (TG_OP = 'UPDATE') THEN\r\n        NEW.update_at:=now();\r\n        RETURN NEW;\r\n    ELSEIF (TG_OP='INSERT') THEN\r\n        NEW.trans_quotation_id := gen_random_uuid();\r\n        NEW.update_at:=now();\r\n        RETURN NEW;\r\n    ELSEIF (TG_OP = 'DELETE') THEN\r\n        RETURN OLD;\r\n    END IF;\r\nEND\r\n$BODY$\r\nLANGUAGE plpgsql VOLATILE;",
+        "mysql": "",
+        "sqlserver": "",
+        "sqlite": ""
+      },
+      "comment": "",
+      "args": "",
+      "dependsOnTableIds": [],
+      "schema": "tests"
+    },
+    {
+      "id": 6345,
+      "kind": "trigger",
+      "name": "trg_01_updatetimes_trans_quotation_detail",
+      "external": false,
+      "call": {
+        "postgresql": "",
+        "mysql": "",
+        "sqlserver": "",
+        "sqlite": ""
+      },
+      "bodies": {
+        "postgresql": "CREATE OR REPLACE FUNCTION tests.trg_01_updatetimes_trans_quotation_detail() RETURNS trigger AS\r\n$BODY$\r\nBEGIN\r\n    IF (TG_OP = 'UPDATE') THEN\r\n        NEW.update_at:=now();\r\n        RETURN NEW;\r\n    ELSEIF (TG_OP='INSERT') THEN\r\n        NEW.trans_quotation_detail_id := gen_random_uuid();\r\n        NEW.update_at:=now();\r\n        RETURN NEW;\r\n    ELSEIF (TG_OP = 'DELETE') THEN\r\n        RETURN OLD;\r\n    END IF;\r\nEND\r\n$BODY$\r\nLANGUAGE plpgsql VOLATILE;",
+        "mysql": "",
+        "sqlserver": "",
+        "sqlite": ""
+      },
+      "comment": "",
+      "args": "",
+      "dependsOnTableIds": [],
+      "schema": "tests"
+    },
+    {
+      "id": 6346,
+      "kind": "function",
+      "name": "quotation_register",
+      "external": false,
+      "call": {
+        "postgresql": "",
+        "mysql": "",
+        "sqlserver": "",
+        "sqlite": ""
+      },
+      "bodies": {
+        "postgresql": "CREATE OR REPLACE FUNCTION tests.quotation_register(\n    p_stakeholder_id uuid,\n    p_details jsonb,\n    p_valid_until date DEFAULT NULL,\n    p_parent_id uuid DEFAULT NULL,\n    p_submit boolean DEFAULT false,\n    p_remarks varchar DEFAULT NULL,\n    p_staff_id uuid DEFAULT NULL\n) RETURNS tests.trans_quotation AS $$\nDECLARE\n    v_st record; v_stake_hist uuid; v_q tests.trans_quotation; d jsonb;\nBEGIN\n    SELECT * INTO v_st FROM tests.op_staff(p_staff_id);\n    v_stake_hist := tests.mrp_hist_stakeholder(p_stakeholder_id);\n    IF v_stake_hist IS NULL THEN\n        RAISE EXCEPTION '顧客が見つかりません (%)', p_stakeholder_id USING ERRCODE = 'OPR00';\n    END IF;\n    IF p_details IS NULL OR jsonb_typeof(p_details) <> 'array' OR jsonb_array_length(p_details) = 0 THEN\n        RAISE EXCEPTION '明細(p_details)は1件以上の配列で渡してください' USING ERRCODE = 'OPR02';\n    END IF;\n    IF p_parent_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM tests.trans_quotation AS q WHERE q.trans_quotation_id = p_parent_id AND q.remove IS FALSE) THEN\n        RAISE EXCEPTION '改訂元の見積が見つかりません (%)', p_parent_id USING ERRCODE = 'OPR01';\n    END IF;\n    INSERT INTO tests.trans_quotation (stakeholder_history_id, stakeholder_id, valid_until, submitted_at, parent_trans_quotation_id,\n        staff_history_id, staff_id, remarks, update_user_id, update_user_history_id)\n    VALUES (v_stake_hist, p_stakeholder_id, p_valid_until, CASE WHEN p_submit THEN now() END, p_parent_id,\n        v_st.staff_history_id, v_st.staff_id, p_remarks, v_st.staff_id, v_st.staff_history_id)\n    RETURNING * INTO v_q;\n    FOR d IN SELECT * FROM jsonb_array_elements(p_details) LOOP\n        IF (d->>'item_id') IS NULL OR COALESCE((d->>'quantity')::numeric, 0) <= 0 THEN\n            RAISE EXCEPTION '明細には item_id と、0 より大きい quantity が必要です' USING ERRCODE = 'OPR02';\n        END IF;\n        IF tests.mrp_hist_item((d->>'item_id')::uuid) IS NULL THEN\n            RAISE EXCEPTION '品目が見つかりません (%)', d->>'item_id' USING ERRCODE = 'OPR01';\n        END IF;\n        INSERT INTO tests.trans_quotation_detail (trans_quotation_id, item_history_id, item_id, quantity, unit_price,\n            cost_base, cost_missing, express, desired_due, answer_due, due_p50, due_p90, on_time_probability, sim_run_id,\n            update_user_id, update_user_history_id)\n        VALUES (v_q.trans_quotation_id, tests.mrp_hist_item((d->>'item_id')::uuid), (d->>'item_id')::uuid, (d->>'quantity')::numeric,\n            (d->>'unit_price')::numeric,\n            CASE WHEN COALESCE((d->>'cost_missing')::boolean, false) THEN NULL ELSE (d->>'cost_base')::numeric END,\n            COALESCE((d->>'cost_missing')::boolean, false), COALESCE((d->>'express')::boolean, false),\n            (d->>'desired_due')::timestamp, (d->>'answer_due')::timestamp, (d->>'due_p50')::timestamp, (d->>'due_p90')::timestamp,\n            (d->>'on_time_probability')::numeric, (d->>'sim_run_id')::uuid,\n            v_st.staff_id, v_st.staff_history_id);\n    END LOOP;\n    RETURN v_q;\nEND\n$$ LANGUAGE plpgsql VOLATILE;",
+        "mysql": "",
+        "sqlserver": "",
+        "sqlite": ""
+      },
+      "comment": "見積の登録(伝票・明細。1トランザクション)。p_details は jsonb の配列(item_id・quantity が必須)。登録が申請(info_app の見積の承認パターンがあれば承認が始まる)。戻り値は見積",
+      "args": "uuid, jsonb, date, uuid, boolean, varchar, uuid",
+      "dependsOnTableIds": [
+        6318,
+        6337,
+        2855,
+        1995,
+        3378,
         3281
       ],
       "schema": "tests"
@@ -41517,6 +41588,22 @@
           "comment": "再発防止の承認パターン"
         },
         {
+          "id": 6343,
+          "logicalName": "見積の承認パターン",
+          "physicalName": "quotation_approval_pattern_id",
+          "typeId": "uuid",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": false,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "見積の承認パターン"
+        },
+        {
           "id": 6237,
           "logicalName": "基準通貨ID(標準の通貨)",
           "physicalName": "mstr_currency_id",
@@ -51594,6 +51681,22 @@
           "defaultMethodId": null,
           "defaultExpression": "",
           "comment": "再発防止の承認パターン"
+        },
+        {
+          "id": 6342,
+          "logicalName": "見積の承認パターン",
+          "physicalName": "quotation_approval_pattern_id",
+          "typeId": "uuid",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": false,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "見積の承認パターン"
         },
         {
           "id": 6236,
@@ -67530,7 +67633,7 @@
       "kind": "view",
       "logicalName": "",
       "physicalName": "v_approval_pending",
-      "comment": "@primaryKey trans_preapproval_id\n@foreignKey (trans_preapproval_id) references trans_preapproval (trans_preapproval_id)\n@foreignKey (trans_approval_pattern_id) references trans_approval_pattern (trans_approval_pattern_id)\n@foreignKey (mstr_approval_id) references mstr_approval (mstr_approval_id)\n@foreignKey (mstr_document_id) references mstr_document (mstr_document_id)\n@foreignKey (trans_complaint_id) references trans_complaint (trans_complaint_id)\n@foreignKey (trans_disposal_id) references trans_disposal (trans_disposal_id)\n@foreignKey (trans_recurrence_prevention_id) references trans_recurrence_prevention (trans_recurrence_prevention_id)\n@foreignKey (trans_order_id) references trans_order (trans_order_id)\n@foreignKey (trans_purchase_id) references trans_purchase (trans_purchase_id)\n@foreignKey (trans_unrecognized_id) references trans_unrecognized (trans_unrecognized_id)\n@foreignKey (trans_shipping_order_id) references trans_shipping_order (trans_shipping_order_id)\n@foreignKey (applicant_staff_id) references info_staff (info_staff_id)\n承認待ちの一覧(1 行 = 判断されていない承認の段 1 つ)。対象の区分は boolean の列(is_document・is_order…。ちょうど 1 つ true)で、対象の ID は区分ごとの列。申請者(applicant_staff_id)は対象の登録者(更新者)、申請日(applied_at)は対象の登録の日時。approver はログイン中の担当者(JWT の staff_id)がこの段の該当者か、actionable は順位が小さい段がすべて承認済みか。承認一覧は approver かつ actionable の行を出す。区分・順序の判定は、このビューだけで定義する",
+      "comment": "@primaryKey trans_preapproval_id\n@foreignKey (trans_preapproval_id) references trans_preapproval (trans_preapproval_id)\n@foreignKey (trans_approval_pattern_id) references trans_approval_pattern (trans_approval_pattern_id)\n@foreignKey (mstr_approval_id) references mstr_approval (mstr_approval_id)\n@foreignKey (mstr_document_id) references mstr_document (mstr_document_id)\n@foreignKey (trans_complaint_id) references trans_complaint (trans_complaint_id)\n@foreignKey (trans_disposal_id) references trans_disposal (trans_disposal_id)\n@foreignKey (trans_recurrence_prevention_id) references trans_recurrence_prevention (trans_recurrence_prevention_id)\n@foreignKey (trans_order_id) references trans_order (trans_order_id)\n@foreignKey (trans_purchase_id) references trans_purchase (trans_purchase_id)\n@foreignKey (trans_unrecognized_id) references trans_unrecognized (trans_unrecognized_id)\n@foreignKey (trans_shipping_order_id) references trans_shipping_order (trans_shipping_order_id)\n@foreignKey (trans_quotation_id) references trans_quotation (trans_quotation_id)\n@foreignKey (applicant_staff_id) references info_staff (info_staff_id)\n承認待ちの一覧(1 行 = 判断されていない承認の段 1 つ)。対象の区分は boolean の列(is_document・is_order…。ちょうど 1 つ true)で、対象の ID は区分ごとの列。申請者(applicant_staff_id)は対象の登録者(更新者)、申請日(applied_at)は対象の登録の日時。approver はログイン中の担当者(JWT の staff_id)がこの段の該当者か、actionable は順位が小さい段がすべて承認済みか。承認一覧は approver かつ actionable の行を出す。区分・順序の判定は、このビューだけで定義する",
       "locked": false,
       "viewType": "sql",
       "join": {
@@ -67544,10 +67647,10 @@
         "columns": []
       },
       "sql": {
-        "sql": "SELECT\n    pre.trans_preapproval_id\n    , src.trans_approval_pattern_id\n    , pre.mstr_approval_id\n    , a.priority AS approval_priority\n    , a.names AS approval_names\n    , a.info_position_id\n    , a.info_department_id\n    , pre.period\n    , src.is_document\n    , src.is_complaint\n    , src.is_disposal\n    , src.is_recurrence_prevention\n    , src.is_order\n    , src.is_purchase\n    , src.is_unrecognized\n    , src.is_shipping_order\n    , src.mstr_document_id\n    , src.trans_complaint_id\n    , src.trans_disposal_id\n    , src.trans_recurrence_prevention_id\n    , src.trans_order_id\n    , src.trans_purchase_id\n    , src.trans_unrecognized_id\n    , src.trans_shipping_order_id\n    , src.target_symbol\n    , src.applicant_staff_id\n    , src.applicant_staff_history_id\n    , src.applied_at\n    , EXISTS (SELECT 1 FROM tests.info_assign AS ia\n        WHERE ia.info_staff_id = NULLIF(current_setting('jwt.claims.staff_id', true), '')::uuid AND ia.remove IS FALSE AND ia.enable IS TRUE\n          AND ia.info_position_id = a.info_position_id\n          AND (a.info_department_id IS NULL OR ia.info_department_id = a.info_department_id)) AS approver\n    , NOT EXISTS (\n        SELECT 1 FROM tests.trans_preapproval AS q\n        INNER JOIN tests.mstr_approval AS a2 ON a2.mstr_approval_id = q.mstr_approval_id\n        WHERE q.trans_approval_pattern_id = pre.trans_approval_pattern_id AND q.remove IS FALSE AND a2.priority < a.priority\n          AND NOT COALESCE((SELECT r.approved FROM tests.trans_approved AS r WHERE r.trans_preapproval_id = q.trans_preapproval_id AND r.remove IS FALSE\n                            ORDER BY r.update_at DESC LIMIT 1), false)\n      ) AS actionable\nFROM (\n    SELECT t.trans_approval_pattern_id AS trans_approval_pattern_id, true AS is_document, false AS is_complaint, false AS is_disposal, false AS is_recurrence_prevention, false AS is_order, false AS is_purchase, false AS is_unrecognized, false AS is_shipping_order, t.mstr_document_id AS mstr_document_id, NULL::uuid AS trans_complaint_id, NULL::uuid AS trans_disposal_id, NULL::uuid AS trans_recurrence_prevention_id, NULL::uuid AS trans_order_id, NULL::uuid AS trans_purchase_id, NULL::uuid AS trans_unrecognized_id, NULL::uuid AS trans_shipping_order_id, t.symbol AS target_symbol,\n           t.update_user_id AS applicant_staff_id, t.update_user_history_id AS applicant_staff_history_id, t.update_at AS applied_at\n    FROM tests.mstr_document AS t WHERE t.remove IS FALSE AND t.trans_approval_pattern_id IS NOT NULL\n    UNION ALL\n    SELECT t.approvals AS trans_approval_pattern_id, false AS is_document, true AS is_complaint, false AS is_disposal, false AS is_recurrence_prevention, false AS is_order, false AS is_purchase, false AS is_unrecognized, false AS is_shipping_order, NULL::uuid AS mstr_document_id, t.trans_complaint_id AS trans_complaint_id, NULL::uuid AS trans_disposal_id, NULL::uuid AS trans_recurrence_prevention_id, NULL::uuid AS trans_order_id, NULL::uuid AS trans_purchase_id, NULL::uuid AS trans_unrecognized_id, NULL::uuid AS trans_shipping_order_id, t.symbol AS target_symbol,\n           t.update_user_id AS applicant_staff_id, t.update_user_history_id AS applicant_staff_history_id, t.update_at AS applied_at\n    FROM tests.trans_complaint AS t WHERE t.remove IS FALSE AND t.approvals IS NOT NULL\n    UNION ALL\n    SELECT t.approvals AS trans_approval_pattern_id, false AS is_document, false AS is_complaint, true AS is_disposal, false AS is_recurrence_prevention, false AS is_order, false AS is_purchase, false AS is_unrecognized, false AS is_shipping_order, NULL::uuid AS mstr_document_id, NULL::uuid AS trans_complaint_id, t.trans_disposal_id AS trans_disposal_id, NULL::uuid AS trans_recurrence_prevention_id, NULL::uuid AS trans_order_id, NULL::uuid AS trans_purchase_id, NULL::uuid AS trans_unrecognized_id, NULL::uuid AS trans_shipping_order_id, t.symbol AS target_symbol,\n           t.update_user_id AS applicant_staff_id, t.update_user_history_id AS applicant_staff_history_id, t.update_at AS applied_at\n    FROM tests.trans_disposal AS t WHERE t.remove IS FALSE AND t.approvals IS NOT NULL\n    UNION ALL\n    SELECT t.approvals AS trans_approval_pattern_id, false AS is_document, false AS is_complaint, false AS is_disposal, true AS is_recurrence_prevention, false AS is_order, false AS is_purchase, false AS is_unrecognized, false AS is_shipping_order, NULL::uuid AS mstr_document_id, NULL::uuid AS trans_complaint_id, NULL::uuid AS trans_disposal_id, t.trans_recurrence_prevention_id AS trans_recurrence_prevention_id, NULL::uuid AS trans_order_id, NULL::uuid AS trans_purchase_id, NULL::uuid AS trans_unrecognized_id, NULL::uuid AS trans_shipping_order_id, t.symbol AS target_symbol,\n           t.update_user_id AS applicant_staff_id, t.update_user_history_id AS applicant_staff_history_id, t.update_at AS applied_at\n    FROM tests.trans_recurrence_prevention AS t WHERE t.remove IS FALSE AND t.approvals IS NOT NULL\n    UNION ALL\n    SELECT t.trans_approval_pattern_id AS trans_approval_pattern_id, false AS is_document, false AS is_complaint, false AS is_disposal, false AS is_recurrence_prevention, true AS is_order, false AS is_purchase, false AS is_unrecognized, false AS is_shipping_order, NULL::uuid AS mstr_document_id, NULL::uuid AS trans_complaint_id, NULL::uuid AS trans_disposal_id, NULL::uuid AS trans_recurrence_prevention_id, t.trans_order_id AS trans_order_id, NULL::uuid AS trans_purchase_id, NULL::uuid AS trans_unrecognized_id, NULL::uuid AS trans_shipping_order_id, t.symbol AS target_symbol,\n           t.update_user_id AS applicant_staff_id, t.update_user_history_id AS applicant_staff_history_id, t.update_at AS applied_at\n    FROM tests.trans_order AS t WHERE t.remove IS FALSE AND t.trans_approval_pattern_id IS NOT NULL\n    UNION ALL\n    SELECT t.trans_approval_pattern_id AS trans_approval_pattern_id, false AS is_document, false AS is_complaint, false AS is_disposal, false AS is_recurrence_prevention, false AS is_order, true AS is_purchase, false AS is_unrecognized, false AS is_shipping_order, NULL::uuid AS mstr_document_id, NULL::uuid AS trans_complaint_id, NULL::uuid AS trans_disposal_id, NULL::uuid AS trans_recurrence_prevention_id, NULL::uuid AS trans_order_id, t.trans_purchase_id AS trans_purchase_id, NULL::uuid AS trans_unrecognized_id, NULL::uuid AS trans_shipping_order_id, t.symbol AS target_symbol,\n           t.update_user_id AS applicant_staff_id, t.update_user_history_id AS applicant_staff_history_id, COALESCE(t.register_at, t.update_at) AS applied_at\n    FROM tests.trans_purchase AS t WHERE t.remove IS FALSE AND t.trans_approval_pattern_id IS NOT NULL\n    UNION ALL\n    SELECT t.trans_approval_pattern_id AS trans_approval_pattern_id, false AS is_document, false AS is_complaint, false AS is_disposal, false AS is_recurrence_prevention, false AS is_order, false AS is_purchase, true AS is_unrecognized, false AS is_shipping_order, NULL::uuid AS mstr_document_id, NULL::uuid AS trans_complaint_id, NULL::uuid AS trans_disposal_id, NULL::uuid AS trans_recurrence_prevention_id, NULL::uuid AS trans_order_id, NULL::uuid AS trans_purchase_id, t.trans_unrecognized_id AS trans_unrecognized_id, NULL::uuid AS trans_shipping_order_id, t.symbol AS target_symbol,\n           t.update_user_id AS applicant_staff_id, t.update_user_history_id AS applicant_staff_history_id, t.update_at AS applied_at\n    FROM tests.trans_unrecognized AS t WHERE t.remove IS FALSE AND t.trans_approval_pattern_id IS NOT NULL\n    UNION ALL\n    SELECT t.trans_approval_pattern_id AS trans_approval_pattern_id, false AS is_document, false AS is_complaint, false AS is_disposal, false AS is_recurrence_prevention, false AS is_order, false AS is_purchase, false AS is_unrecognized, true AS is_shipping_order, NULL::uuid AS mstr_document_id, NULL::uuid AS trans_complaint_id, NULL::uuid AS trans_disposal_id, NULL::uuid AS trans_recurrence_prevention_id, NULL::uuid AS trans_order_id, NULL::uuid AS trans_purchase_id, NULL::uuid AS trans_unrecognized_id, t.trans_shipping_order_id AS trans_shipping_order_id, t.symbol AS target_symbol,\n           t.update_user_id AS applicant_staff_id, t.update_user_history_id AS applicant_staff_history_id, t.update_at AS applied_at\n    FROM tests.trans_shipping_order AS t WHERE t.remove IS FALSE AND t.trans_approval_pattern_id IS NOT NULL\n) AS src\nINNER JOIN tests.trans_preapproval AS pre ON pre.trans_approval_pattern_id = src.trans_approval_pattern_id AND pre.remove IS FALSE\nINNER JOIN tests.mstr_approval AS a ON a.mstr_approval_id = pre.mstr_approval_id\nWHERE NOT EXISTS (SELECT 1 FROM tests.trans_approved AS r WHERE r.trans_preapproval_id = pre.trans_preapproval_id AND r.remove IS FALSE)"
+        "sql": "SELECT\n    pre.trans_preapproval_id\n    , src.trans_approval_pattern_id\n    , pre.mstr_approval_id\n    , a.priority AS approval_priority\n    , a.names AS approval_names\n    , a.info_position_id\n    , a.info_department_id\n    , pre.period\n    , src.is_document\n    , src.is_complaint\n    , src.is_disposal\n    , src.is_recurrence_prevention\n    , src.is_order\n    , src.is_purchase\n    , src.is_unrecognized\n    , src.is_shipping_order\n    , src.mstr_document_id\n    , src.trans_complaint_id\n    , src.trans_disposal_id\n    , src.trans_recurrence_prevention_id\n    , src.trans_order_id\n    , src.trans_purchase_id\n    , src.trans_unrecognized_id\n    , src.trans_shipping_order_id\n    , src.target_symbol\n    , src.applicant_staff_id\n    , src.applicant_staff_history_id\n    , src.applied_at\n    , EXISTS (SELECT 1 FROM tests.info_assign AS ia\n        WHERE ia.info_staff_id = NULLIF(current_setting('jwt.claims.staff_id', true), '')::uuid AND ia.remove IS FALSE AND ia.enable IS TRUE\n          AND ia.info_position_id = a.info_position_id\n          AND (a.info_department_id IS NULL OR ia.info_department_id = a.info_department_id)) AS approver\n    , NOT EXISTS (\n        SELECT 1 FROM tests.trans_preapproval AS q\n        INNER JOIN tests.mstr_approval AS a2 ON a2.mstr_approval_id = q.mstr_approval_id\n        WHERE q.trans_approval_pattern_id = pre.trans_approval_pattern_id AND q.remove IS FALSE AND a2.priority < a.priority\n          AND NOT COALESCE((SELECT r.approved FROM tests.trans_approved AS r WHERE r.trans_preapproval_id = q.trans_preapproval_id AND r.remove IS FALSE\n                            ORDER BY r.update_at DESC LIMIT 1), false)\n      ) AS actionable\n    , src.is_quotation\n    , src.trans_quotation_id\nFROM (\n    SELECT t.trans_approval_pattern_id AS trans_approval_pattern_id, true AS is_document, false AS is_complaint, false AS is_disposal, false AS is_recurrence_prevention, false AS is_order, false AS is_purchase, false AS is_unrecognized, false AS is_shipping_order, t.mstr_document_id AS mstr_document_id, NULL::uuid AS trans_complaint_id, NULL::uuid AS trans_disposal_id, NULL::uuid AS trans_recurrence_prevention_id, NULL::uuid AS trans_order_id, NULL::uuid AS trans_purchase_id, NULL::uuid AS trans_unrecognized_id, NULL::uuid AS trans_shipping_order_id, false AS is_quotation, NULL::uuid AS trans_quotation_id, t.symbol AS target_symbol,\n           t.update_user_id AS applicant_staff_id, t.update_user_history_id AS applicant_staff_history_id, t.update_at AS applied_at\n    FROM tests.mstr_document AS t WHERE t.remove IS FALSE AND t.trans_approval_pattern_id IS NOT NULL\n    UNION ALL\n    SELECT t.approvals AS trans_approval_pattern_id, false AS is_document, true AS is_complaint, false AS is_disposal, false AS is_recurrence_prevention, false AS is_order, false AS is_purchase, false AS is_unrecognized, false AS is_shipping_order, NULL::uuid AS mstr_document_id, t.trans_complaint_id AS trans_complaint_id, NULL::uuid AS trans_disposal_id, NULL::uuid AS trans_recurrence_prevention_id, NULL::uuid AS trans_order_id, NULL::uuid AS trans_purchase_id, NULL::uuid AS trans_unrecognized_id, NULL::uuid AS trans_shipping_order_id, false AS is_quotation, NULL::uuid AS trans_quotation_id, t.symbol AS target_symbol,\n           t.update_user_id AS applicant_staff_id, t.update_user_history_id AS applicant_staff_history_id, t.update_at AS applied_at\n    FROM tests.trans_complaint AS t WHERE t.remove IS FALSE AND t.approvals IS NOT NULL\n    UNION ALL\n    SELECT t.approvals AS trans_approval_pattern_id, false AS is_document, false AS is_complaint, true AS is_disposal, false AS is_recurrence_prevention, false AS is_order, false AS is_purchase, false AS is_unrecognized, false AS is_shipping_order, NULL::uuid AS mstr_document_id, NULL::uuid AS trans_complaint_id, t.trans_disposal_id AS trans_disposal_id, NULL::uuid AS trans_recurrence_prevention_id, NULL::uuid AS trans_order_id, NULL::uuid AS trans_purchase_id, NULL::uuid AS trans_unrecognized_id, NULL::uuid AS trans_shipping_order_id, false AS is_quotation, NULL::uuid AS trans_quotation_id, t.symbol AS target_symbol,\n           t.update_user_id AS applicant_staff_id, t.update_user_history_id AS applicant_staff_history_id, t.update_at AS applied_at\n    FROM tests.trans_disposal AS t WHERE t.remove IS FALSE AND t.approvals IS NOT NULL\n    UNION ALL\n    SELECT t.approvals AS trans_approval_pattern_id, false AS is_document, false AS is_complaint, false AS is_disposal, true AS is_recurrence_prevention, false AS is_order, false AS is_purchase, false AS is_unrecognized, false AS is_shipping_order, NULL::uuid AS mstr_document_id, NULL::uuid AS trans_complaint_id, NULL::uuid AS trans_disposal_id, t.trans_recurrence_prevention_id AS trans_recurrence_prevention_id, NULL::uuid AS trans_order_id, NULL::uuid AS trans_purchase_id, NULL::uuid AS trans_unrecognized_id, NULL::uuid AS trans_shipping_order_id, false AS is_quotation, NULL::uuid AS trans_quotation_id, t.symbol AS target_symbol,\n           t.update_user_id AS applicant_staff_id, t.update_user_history_id AS applicant_staff_history_id, t.update_at AS applied_at\n    FROM tests.trans_recurrence_prevention AS t WHERE t.remove IS FALSE AND t.approvals IS NOT NULL\n    UNION ALL\n    SELECT t.trans_approval_pattern_id AS trans_approval_pattern_id, false AS is_document, false AS is_complaint, false AS is_disposal, false AS is_recurrence_prevention, true AS is_order, false AS is_purchase, false AS is_unrecognized, false AS is_shipping_order, NULL::uuid AS mstr_document_id, NULL::uuid AS trans_complaint_id, NULL::uuid AS trans_disposal_id, NULL::uuid AS trans_recurrence_prevention_id, t.trans_order_id AS trans_order_id, NULL::uuid AS trans_purchase_id, NULL::uuid AS trans_unrecognized_id, NULL::uuid AS trans_shipping_order_id, false AS is_quotation, NULL::uuid AS trans_quotation_id, t.symbol AS target_symbol,\n           t.update_user_id AS applicant_staff_id, t.update_user_history_id AS applicant_staff_history_id, t.update_at AS applied_at\n    FROM tests.trans_order AS t WHERE t.remove IS FALSE AND t.trans_approval_pattern_id IS NOT NULL\n    UNION ALL\n    SELECT t.trans_approval_pattern_id AS trans_approval_pattern_id, false AS is_document, false AS is_complaint, false AS is_disposal, false AS is_recurrence_prevention, false AS is_order, true AS is_purchase, false AS is_unrecognized, false AS is_shipping_order, NULL::uuid AS mstr_document_id, NULL::uuid AS trans_complaint_id, NULL::uuid AS trans_disposal_id, NULL::uuid AS trans_recurrence_prevention_id, NULL::uuid AS trans_order_id, t.trans_purchase_id AS trans_purchase_id, NULL::uuid AS trans_unrecognized_id, NULL::uuid AS trans_shipping_order_id, false AS is_quotation, NULL::uuid AS trans_quotation_id, t.symbol AS target_symbol,\n           t.update_user_id AS applicant_staff_id, t.update_user_history_id AS applicant_staff_history_id, COALESCE(t.register_at, t.update_at) AS applied_at\n    FROM tests.trans_purchase AS t WHERE t.remove IS FALSE AND t.trans_approval_pattern_id IS NOT NULL\n    UNION ALL\n    SELECT t.trans_approval_pattern_id AS trans_approval_pattern_id, false AS is_document, false AS is_complaint, false AS is_disposal, false AS is_recurrence_prevention, false AS is_order, false AS is_purchase, true AS is_unrecognized, false AS is_shipping_order, NULL::uuid AS mstr_document_id, NULL::uuid AS trans_complaint_id, NULL::uuid AS trans_disposal_id, NULL::uuid AS trans_recurrence_prevention_id, NULL::uuid AS trans_order_id, NULL::uuid AS trans_purchase_id, t.trans_unrecognized_id AS trans_unrecognized_id, NULL::uuid AS trans_shipping_order_id, false AS is_quotation, NULL::uuid AS trans_quotation_id, t.symbol AS target_symbol,\n           t.update_user_id AS applicant_staff_id, t.update_user_history_id AS applicant_staff_history_id, t.update_at AS applied_at\n    FROM tests.trans_unrecognized AS t WHERE t.remove IS FALSE AND t.trans_approval_pattern_id IS NOT NULL\n    UNION ALL\n    SELECT t.trans_approval_pattern_id AS trans_approval_pattern_id, false AS is_document, false AS is_complaint, false AS is_disposal, false AS is_recurrence_prevention, false AS is_order, false AS is_purchase, false AS is_unrecognized, true AS is_shipping_order, NULL::uuid AS mstr_document_id, NULL::uuid AS trans_complaint_id, NULL::uuid AS trans_disposal_id, NULL::uuid AS trans_recurrence_prevention_id, NULL::uuid AS trans_order_id, NULL::uuid AS trans_purchase_id, NULL::uuid AS trans_unrecognized_id, t.trans_shipping_order_id AS trans_shipping_order_id, false AS is_quotation, NULL::uuid AS trans_quotation_id, t.symbol AS target_symbol,\n           t.update_user_id AS applicant_staff_id, t.update_user_history_id AS applicant_staff_history_id, t.update_at AS applied_at\n    FROM tests.trans_shipping_order AS t WHERE t.remove IS FALSE AND t.trans_approval_pattern_id IS NOT NULL\n    UNION ALL\n    SELECT t.trans_approval_pattern_id AS trans_approval_pattern_id, false AS is_document, false AS is_complaint, false AS is_disposal, false AS is_recurrence_prevention, false AS is_order, false AS is_purchase, false AS is_unrecognized, false AS is_shipping_order, NULL::uuid AS mstr_document_id, NULL::uuid AS trans_complaint_id, NULL::uuid AS trans_disposal_id, NULL::uuid AS trans_recurrence_prevention_id, NULL::uuid AS trans_order_id, NULL::uuid AS trans_purchase_id, NULL::uuid AS trans_unrecognized_id, NULL::uuid AS trans_shipping_order_id, true AS is_quotation, t.trans_quotation_id AS trans_quotation_id, t.symbol AS target_symbol,\n           t.update_user_id AS applicant_staff_id, t.update_user_history_id AS applicant_staff_history_id, t.update_at AS applied_at\n    FROM tests.trans_quotation AS t WHERE t.remove IS FALSE AND t.trans_approval_pattern_id IS NOT NULL\n) AS src\nINNER JOIN tests.trans_preapproval AS pre ON pre.trans_approval_pattern_id = src.trans_approval_pattern_id AND pre.remove IS FALSE\nINNER JOIN tests.mstr_approval AS a ON a.mstr_approval_id = pre.mstr_approval_id\nWHERE NOT EXISTS (SELECT 1 FROM tests.trans_approved AS r WHERE r.trans_preapproval_id = pre.trans_preapproval_id AND r.remove IS FALSE)"
       },
       "preQuery": "",
-      "postQuery": "COMMENT ON COLUMN tests.v_approval_pending.trans_preapproval_id IS '承認前ID(承認の段 1 つ)';\nCOMMENT ON COLUMN tests.v_approval_pending.trans_approval_pattern_id IS '承認実行パターンID';\nCOMMENT ON COLUMN tests.v_approval_pending.mstr_approval_id IS '承認ID(承認の段)';\nCOMMENT ON COLUMN tests.v_approval_pending.approval_priority IS '承認の順位(小さい順に承認する。同じ順位は並行)';\nCOMMENT ON COLUMN tests.v_approval_pending.approval_names IS '承認の名称(呼称ID)';\nCOMMENT ON COLUMN tests.v_approval_pending.info_position_id IS '承認する役職ID';\nCOMMENT ON COLUMN tests.v_approval_pending.info_department_id IS '承認する部署ID(NULL は部署を問わない)';\nCOMMENT ON COLUMN tests.v_approval_pending.period IS '承認の期限';\nCOMMENT ON COLUMN tests.v_approval_pending.is_document IS '対象が文書';\nCOMMENT ON COLUMN tests.v_approval_pending.is_complaint IS '対象が異常';\nCOMMENT ON COLUMN tests.v_approval_pending.is_disposal IS '対象が異常の処置';\nCOMMENT ON COLUMN tests.v_approval_pending.is_recurrence_prevention IS '対象が再発防止';\nCOMMENT ON COLUMN tests.v_approval_pending.is_order IS '対象が受注';\nCOMMENT ON COLUMN tests.v_approval_pending.is_purchase IS '対象が発注';\nCOMMENT ON COLUMN tests.v_approval_pending.is_unrecognized IS '対象が非計上発注';\nCOMMENT ON COLUMN tests.v_approval_pending.is_shipping_order IS '対象が出荷オーダー(出荷予定)';\nCOMMENT ON COLUMN tests.v_approval_pending.mstr_document_id IS '対象の文書ID';\nCOMMENT ON COLUMN tests.v_approval_pending.trans_complaint_id IS '対象の異常ID';\nCOMMENT ON COLUMN tests.v_approval_pending.trans_disposal_id IS '対象の処置ID';\nCOMMENT ON COLUMN tests.v_approval_pending.trans_recurrence_prevention_id IS '対象の再発防止ID';\nCOMMENT ON COLUMN tests.v_approval_pending.trans_order_id IS '対象の受注ID';\nCOMMENT ON COLUMN tests.v_approval_pending.trans_purchase_id IS '対象の発注ID';\nCOMMENT ON COLUMN tests.v_approval_pending.trans_unrecognized_id IS '対象の非計上ID';\nCOMMENT ON COLUMN tests.v_approval_pending.trans_shipping_order_id IS '対象の出荷オーダーID';\nCOMMENT ON COLUMN tests.v_approval_pending.target_symbol IS '対象のリニアシンボル';\nCOMMENT ON COLUMN tests.v_approval_pending.applicant_staff_id IS '申請者(対象の登録者)の担当者ID';\nCOMMENT ON COLUMN tests.v_approval_pending.applicant_staff_history_id IS '申請者の担当者履歴ID';\nCOMMENT ON COLUMN tests.v_approval_pending.applied_at IS '申請日時(対象の登録の日時)';\nCOMMENT ON COLUMN tests.v_approval_pending.approver IS 'ログイン中の担当者がこの段の承認の該当者';\nCOMMENT ON COLUMN tests.v_approval_pending.actionable IS '承認できる状態(順位が小さい段がすべて承認済み)';"
+      "postQuery": "COMMENT ON COLUMN tests.v_approval_pending.trans_preapproval_id IS '承認前ID(承認の段 1 つ)';\nCOMMENT ON COLUMN tests.v_approval_pending.trans_approval_pattern_id IS '承認実行パターンID';\nCOMMENT ON COLUMN tests.v_approval_pending.mstr_approval_id IS '承認ID(承認の段)';\nCOMMENT ON COLUMN tests.v_approval_pending.approval_priority IS '承認の順位(小さい順に承認する。同じ順位は並行)';\nCOMMENT ON COLUMN tests.v_approval_pending.approval_names IS '承認の名称(呼称ID)';\nCOMMENT ON COLUMN tests.v_approval_pending.info_position_id IS '承認する役職ID';\nCOMMENT ON COLUMN tests.v_approval_pending.info_department_id IS '承認する部署ID(NULL は部署を問わない)';\nCOMMENT ON COLUMN tests.v_approval_pending.period IS '承認の期限';\nCOMMENT ON COLUMN tests.v_approval_pending.is_document IS '対象が文書';\nCOMMENT ON COLUMN tests.v_approval_pending.is_complaint IS '対象が異常';\nCOMMENT ON COLUMN tests.v_approval_pending.is_disposal IS '対象が異常の処置';\nCOMMENT ON COLUMN tests.v_approval_pending.is_recurrence_prevention IS '対象が再発防止';\nCOMMENT ON COLUMN tests.v_approval_pending.is_order IS '対象が受注';\nCOMMENT ON COLUMN tests.v_approval_pending.is_purchase IS '対象が発注';\nCOMMENT ON COLUMN tests.v_approval_pending.is_unrecognized IS '対象が非計上発注';\nCOMMENT ON COLUMN tests.v_approval_pending.is_shipping_order IS '対象が出荷オーダー(出荷予定)';\nCOMMENT ON COLUMN tests.v_approval_pending.mstr_document_id IS '対象の文書ID';\nCOMMENT ON COLUMN tests.v_approval_pending.trans_complaint_id IS '対象の異常ID';\nCOMMENT ON COLUMN tests.v_approval_pending.trans_disposal_id IS '対象の処置ID';\nCOMMENT ON COLUMN tests.v_approval_pending.trans_recurrence_prevention_id IS '対象の再発防止ID';\nCOMMENT ON COLUMN tests.v_approval_pending.trans_order_id IS '対象の受注ID';\nCOMMENT ON COLUMN tests.v_approval_pending.trans_purchase_id IS '対象の発注ID';\nCOMMENT ON COLUMN tests.v_approval_pending.trans_unrecognized_id IS '対象の非計上ID';\nCOMMENT ON COLUMN tests.v_approval_pending.trans_shipping_order_id IS '対象の出荷オーダーID';\nCOMMENT ON COLUMN tests.v_approval_pending.target_symbol IS '対象のリニアシンボル';\nCOMMENT ON COLUMN tests.v_approval_pending.applicant_staff_id IS '申請者(対象の登録者)の担当者ID';\nCOMMENT ON COLUMN tests.v_approval_pending.applicant_staff_history_id IS '申請者の担当者履歴ID';\nCOMMENT ON COLUMN tests.v_approval_pending.applied_at IS '申請日時(対象の登録の日時)';\nCOMMENT ON COLUMN tests.v_approval_pending.approver IS 'ログイン中の担当者がこの段の承認の該当者';\nCOMMENT ON COLUMN tests.v_approval_pending.actionable IS '承認できる状態(順位が小さい段がすべて承認済み)';\nCOMMENT ON COLUMN tests.v_approval_pending.is_quotation IS '対象が見積';\nCOMMENT ON COLUMN tests.v_approval_pending.trans_quotation_id IS '対象の見積ID';"
     },
     {
       "id": 6135,
@@ -69209,6 +69312,649 @@
       },
       "preQuery": "",
       "postQuery": "COMMENT ON COLUMN tests.v_report_for_screen.mstr_report_id IS 'レポートID';\nCOMMENT ON COLUMN tests.v_report_for_screen.symbol IS 'リニアシンボル';\nCOMMENT ON COLUMN tests.v_report_for_screen.code IS 'コード';\nCOMMENT ON COLUMN tests.v_report_for_screen.is_default IS '標準(画面ごとに 1 件まで)';\nCOMMENT ON COLUMN tests.v_report_for_screen.is_record IS 'レコードレポート(1 件を出す。false はリストレポート)';\nCOMMENT ON COLUMN tests.v_report_for_screen.revision IS 'レビジョン';\nCOMMENT ON COLUMN tests.v_report_for_screen.info_access_path_id IS 'アクセスパスID';\nCOMMENT ON COLUMN tests.v_report_for_screen.usecase_path IS '画面のパス(アクセスパス)';\nCOMMENT ON COLUMN tests.v_report_for_screen.names IS '名前(呼称)ID';\nCOMMENT ON COLUMN tests.v_report_for_screen.trans_file_id IS 'ファイルID';\nCOMMENT ON COLUMN tests.v_report_for_screen.file_name IS 'ファイル名';\nCOMMENT ON COLUMN tests.v_report_for_screen.file_media_type IS 'ファイルの種類';\nCOMMENT ON COLUMN tests.v_report_for_screen.has_file IS 'ファイルがある';\nCOMMENT ON COLUMN tests.v_report_for_screen.remarks IS '備考';\nCOMMENT ON COLUMN tests.v_report_for_screen.update_at IS '更新日時';"
+    },
+    {
+      "id": 6318,
+      "kind": "table",
+      "logicalName": "見積(顧客へ出した記録。追記のみ。改訂は新しい行。登録は quotation_register)",
+      "physicalName": "trans_quotation",
+      "comment": "見積(顧客へ出した記録。追記のみ。改訂は新しい行。登録は quotation_register)",
+      "locked": false,
+      "columns": [
+        {
+          "id": 6305,
+          "logicalName": "見積ID",
+          "physicalName": "trans_quotation_id",
+          "typeId": "uuid",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": true,
+          "notNull": true,
+          "defaultKind": "method",
+          "defaultValue": "",
+          "defaultMethodId": 10,
+          "defaultExpression": "",
+          "comment": "見積ID"
+        },
+        {
+          "id": 6306,
+          "logicalName": "顧客履歴ID",
+          "physicalName": "stakeholder_history_id",
+          "typeId": "uuid",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": true,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "顧客履歴ID"
+        },
+        {
+          "id": 6307,
+          "logicalName": "顧客ID",
+          "physicalName": "stakeholder_id",
+          "typeId": "uuid",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": true,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "顧客ID"
+        },
+        {
+          "id": 6308,
+          "logicalName": "見積日",
+          "physicalName": "quoted_at",
+          "typeId": "timestamp",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": true,
+          "defaultKind": "method",
+          "defaultValue": "",
+          "defaultMethodId": 17,
+          "defaultExpression": "",
+          "comment": "見積日"
+        },
+        {
+          "id": 6309,
+          "logicalName": "有効期限(切れた見積は、シミュレーションの条件から外す)",
+          "physicalName": "valid_until",
+          "typeId": "date",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": false,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "有効期限(切れた見積は、シミュレーションの条件から外す)"
+        },
+        {
+          "id": 6310,
+          "logicalName": "提出日時(NULL は未提出)",
+          "physicalName": "submitted_at",
+          "typeId": "timestamp",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": false,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "提出日時(NULL は未提出)"
+        },
+        {
+          "id": 6311,
+          "logicalName": "受注になった",
+          "physicalName": "ordered",
+          "typeId": "boolean",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": true,
+          "defaultKind": "value",
+          "defaultValue": "false",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "受注になった"
+        },
+        {
+          "id": 6312,
+          "logicalName": "受注になったときの受注ID",
+          "physicalName": "trans_order_id",
+          "typeId": "uuid",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": false,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "受注になったときの受注ID"
+        },
+        {
+          "id": 6313,
+          "logicalName": "失注・取り下げ",
+          "physicalName": "lost",
+          "typeId": "boolean",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": true,
+          "defaultKind": "value",
+          "defaultValue": "false",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "失注・取り下げ"
+        },
+        {
+          "id": 6314,
+          "logicalName": "改訂元の見積ID",
+          "physicalName": "parent_trans_quotation_id",
+          "typeId": "uuid",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": false,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "改訂元の見積ID"
+        },
+        {
+          "id": 6315,
+          "logicalName": "承認実行パターンID(登録が申請。info_app の見積の承認パターンがあるとき、登録のトリガーが作る。NULL は承認不要)",
+          "physicalName": "trans_approval_pattern_id",
+          "typeId": "uuid",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": false,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "承認実行パターンID(登録が申請。info_app の見積の承認パターンがあるとき、登録のトリガーが作る。NULL は承認不要)"
+        },
+        {
+          "id": 6316,
+          "logicalName": "担当者履歴ID",
+          "physicalName": "staff_history_id",
+          "typeId": "uuid",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": true,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "担当者履歴ID"
+        },
+        {
+          "id": 6317,
+          "logicalName": "担当者ID",
+          "physicalName": "staff_id",
+          "typeId": "uuid",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": true,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "担当者ID"
+        }
+      ],
+      "indexes": [],
+      "uniques": [
+        {
+          "id": 6319,
+          "nameMode": "manual",
+          "name": "trans_quotation_ix1",
+          "columnIds": [
+            5896
+          ],
+          "nullsNotDistinct": false
+        }
+      ],
+      "checks": [
+        {
+          "id": 6320,
+          "nameMode": "manual",
+          "name": "trans_quotation_ck1",
+          "expression": "NOT (ordered AND lost)"
+        },
+        {
+          "id": 6321,
+          "nameMode": "manual",
+          "name": "trans_quotation_ck2",
+          "expression": "NOT ordered OR trans_order_id IS NOT NULL"
+        }
+      ],
+      "preQuery": "",
+      "postQuery": "",
+      "triggers": [
+        {
+          "id": 6347,
+          "source": "public",
+          "methodId": 6344,
+          "inlineBodies": {
+            "postgresql": "",
+            "mysql": "",
+            "sqlserver": "",
+            "sqlite": ""
+          },
+          "nameMode": "manual",
+          "name": "trg_01_updatetimes_trans_quotation",
+          "timing": "BEFORE",
+          "events": [
+            "INSERT",
+            "UPDATE",
+            "DELETE"
+          ],
+          "forEach": "ROW",
+          "when": "",
+          "args": "",
+          "updateColumnIds": []
+        },
+        {
+          "id": 6348,
+          "source": "public",
+          "methodId": 5,
+          "inlineBodies": {
+            "postgresql": "",
+            "mysql": "",
+            "sqlserver": "",
+            "sqlite": ""
+          },
+          "nameMode": "manual",
+          "name": "trg_04_symbol_trans_quotation",
+          "timing": "BEFORE",
+          "events": [
+            "INSERT"
+          ],
+          "forEach": "ROW",
+          "when": "",
+          "args": "",
+          "updateColumnIds": []
+        },
+        {
+          "id": 6349,
+          "source": "public",
+          "methodId": 6063,
+          "inlineBodies": {
+            "postgresql": "",
+            "mysql": "",
+            "sqlserver": "",
+            "sqlite": ""
+          },
+          "nameMode": "manual",
+          "name": "trg_01_approval_request_trans_quotation",
+          "timing": "BEFORE",
+          "events": [
+            "INSERT"
+          ],
+          "forEach": "ROW",
+          "when": "",
+          "args": "'trans_approval_pattern_id', 'quotation_approval_pattern_id'",
+          "updateColumnIds": []
+        }
+      ]
+    },
+    {
+      "id": 6337,
+      "kind": "table",
+      "logicalName": "見積明細(提出時の値。原価の目安・納期の確からしさは写した値)",
+      "physicalName": "trans_quotation_detail",
+      "comment": "見積明細(提出時の値。原価の目安・納期の確からしさは写した値)",
+      "locked": false,
+      "columns": [
+        {
+          "id": 6322,
+          "logicalName": "見積明細ID",
+          "physicalName": "trans_quotation_detail_id",
+          "typeId": "uuid",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": true,
+          "notNull": true,
+          "defaultKind": "method",
+          "defaultValue": "",
+          "defaultMethodId": 10,
+          "defaultExpression": "",
+          "comment": "見積明細ID"
+        },
+        {
+          "id": 6323,
+          "logicalName": "見積ID",
+          "physicalName": "trans_quotation_id",
+          "typeId": "uuid",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": true,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "見積ID"
+        },
+        {
+          "id": 6324,
+          "logicalName": "品目履歴ID",
+          "physicalName": "item_history_id",
+          "typeId": "uuid",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": true,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "品目履歴ID"
+        },
+        {
+          "id": 6325,
+          "logicalName": "品目ID",
+          "physicalName": "item_id",
+          "typeId": "uuid",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": true,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "品目ID"
+        },
+        {
+          "id": 6326,
+          "logicalName": "数量",
+          "physicalName": "quantity",
+          "typeId": "numeric",
+          "length": null,
+          "precision": 10,
+          "scale": 2,
+          "pk": false,
+          "notNull": true,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "数量"
+        },
+        {
+          "id": 6327,
+          "logicalName": "提示の単価(通貨は顧客の通貨のまま。基準通貨への換算はビューだけ)",
+          "physicalName": "unit_price",
+          "typeId": "numeric",
+          "length": null,
+          "precision": 10,
+          "scale": 2,
+          "pk": false,
+          "notNull": false,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "提示の単価(通貨は顧客の通貨のまま。基準通貨への換算はビューだけ)"
+        },
+        {
+          "id": 6328,
+          "logicalName": "原価の目安(基準通貨。提出時の標準原価を写した値。cost_missing のときは NULL)",
+          "physicalName": "cost_base",
+          "typeId": "numeric",
+          "length": null,
+          "precision": 14,
+          "scale": 2,
+          "pk": false,
+          "notNull": false,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "原価の目安(基準通貨。提出時の標準原価を写した値。cost_missing のときは NULL)"
+        },
+        {
+          "id": 6329,
+          "logicalName": "原価を求められなかった(言い値の品目・為替のレート無しなど。黙って実績の単価で補わない)",
+          "physicalName": "cost_missing",
+          "typeId": "boolean",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": true,
+          "defaultKind": "value",
+          "defaultValue": "false",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "原価を求められなかった(言い値の品目・為替のレート無しなど。黙って実績の単価で補わない)"
+        },
+        {
+          "id": 6330,
+          "logicalName": "特急",
+          "physicalName": "express",
+          "typeId": "boolean",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": true,
+          "defaultKind": "value",
+          "defaultValue": "false",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "特急"
+        },
+        {
+          "id": 6331,
+          "logicalName": "希望の納期",
+          "physicalName": "desired_due",
+          "typeId": "timestamp",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": false,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "希望の納期"
+        },
+        {
+          "id": 6332,
+          "logicalName": "回答納期(顧客へ答えた納期)",
+          "physicalName": "answer_due",
+          "typeId": "timestamp",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": false,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "回答納期(顧客へ答えた納期)"
+        },
+        {
+          "id": 6333,
+          "logicalName": "完了日の予測(P50。シミュレーション)",
+          "physicalName": "due_p50",
+          "typeId": "timestamp",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": false,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "完了日の予測(P50。シミュレーション)"
+        },
+        {
+          "id": 6334,
+          "logicalName": "完了日の予測(P90。シミュレーション)",
+          "physicalName": "due_p90",
+          "typeId": "timestamp",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": false,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "完了日の予測(P90。シミュレーション)"
+        },
+        {
+          "id": 6335,
+          "logicalName": "希望の納期に間に合う確率(0〜1。シミュレーション)",
+          "physicalName": "on_time_probability",
+          "typeId": "numeric",
+          "length": null,
+          "precision": 5,
+          "scale": 4,
+          "pk": false,
+          "notNull": false,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "希望の納期に間に合う確率(0〜1。シミュレーション)"
+        },
+        {
+          "id": 6336,
+          "logicalName": "シミュレーションの実行ID(値で写す。sim_run との外部キーは持たない)",
+          "physicalName": "sim_run_id",
+          "typeId": "uuid",
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "pk": false,
+          "notNull": false,
+          "defaultKind": "none",
+          "defaultValue": "",
+          "defaultMethodId": null,
+          "defaultExpression": "",
+          "comment": "シミュレーションの実行ID(値で写す。sim_run との外部キーは持たない)"
+        }
+      ],
+      "indexes": [],
+      "uniques": [
+        {
+          "id": 6338,
+          "nameMode": "manual",
+          "name": "trans_quotation_detail_ix1",
+          "columnIds": [
+            5896
+          ],
+          "nullsNotDistinct": false
+        }
+      ],
+      "checks": [
+        {
+          "id": 6339,
+          "nameMode": "manual",
+          "name": "trans_quotation_detail_ck1",
+          "expression": "quantity > 0"
+        },
+        {
+          "id": 6340,
+          "nameMode": "manual",
+          "name": "trans_quotation_detail_ck2",
+          "expression": "on_time_probability IS NULL OR (on_time_probability >= 0 AND on_time_probability <= 1)"
+        },
+        {
+          "id": 6341,
+          "nameMode": "manual",
+          "name": "trans_quotation_detail_ck3",
+          "expression": "NOT cost_missing OR cost_base IS NULL"
+        }
+      ],
+      "preQuery": "",
+      "postQuery": "",
+      "triggers": [
+        {
+          "id": 6350,
+          "source": "public",
+          "methodId": 6345,
+          "inlineBodies": {
+            "postgresql": "",
+            "mysql": "",
+            "sqlserver": "",
+            "sqlite": ""
+          },
+          "nameMode": "manual",
+          "name": "trg_01_updatetimes_trans_quotation_detail",
+          "timing": "BEFORE",
+          "events": [
+            "INSERT",
+            "UPDATE",
+            "DELETE"
+          ],
+          "forEach": "ROW",
+          "when": "",
+          "args": "",
+          "updateColumnIds": []
+        },
+        {
+          "id": 6351,
+          "source": "public",
+          "methodId": 5,
+          "inlineBodies": {
+            "postgresql": "",
+            "mysql": "",
+            "sqlserver": "",
+            "sqlite": ""
+          },
+          "nameMode": "manual",
+          "name": "trg_04_symbol_trans_quotation_detail",
+          "timing": "BEFORE",
+          "events": [
+            "INSERT"
+          ],
+          "forEach": "ROW",
+          "when": "",
+          "args": "",
+          "updateColumnIds": []
+        }
+      ]
     }
   ],
   "relationships": [
@@ -87071,6 +87817,226 @@
       "onDelete": "none",
       "onUpdate": "none",
       "deferrable": "deferred"
+    },
+    {
+      "id": 6352,
+      "kind": "relationship",
+      "locked": false,
+      "parentId": 1821,
+      "childId": 6318,
+      "columnPairs": [
+        {
+          "parentColumnId": 1822,
+          "childColumnId": 6306
+        },
+        {
+          "parentColumnId": 1823,
+          "childColumnId": 6307
+        }
+      ],
+      "dependency": false,
+      "childMultiplicity": "many",
+      "nameMode": "manual",
+      "name": "trans_quotation_fk1",
+      "onDelete": "none",
+      "onUpdate": "none",
+      "deferrable": "deferred"
+    },
+    {
+      "id": 6353,
+      "kind": "relationship",
+      "locked": false,
+      "parentId": 1995,
+      "childId": 6318,
+      "columnPairs": [
+        {
+          "parentColumnId": 1996,
+          "childColumnId": 6316
+        },
+        {
+          "parentColumnId": 1997,
+          "childColumnId": 6317
+        }
+      ],
+      "dependency": false,
+      "childMultiplicity": "many",
+      "nameMode": "manual",
+      "name": "trans_quotation_fk2",
+      "onDelete": "none",
+      "onUpdate": "none",
+      "deferrable": "deferred"
+    },
+    {
+      "id": 6354,
+      "kind": "relationship",
+      "locked": false,
+      "parentId": 1995,
+      "childId": 6318,
+      "columnPairs": [
+        {
+          "parentColumnId": 1996,
+          "childColumnId": 5900
+        },
+        {
+          "parentColumnId": 1997,
+          "childColumnId": 5899
+        }
+      ],
+      "dependency": false,
+      "childMultiplicity": "many",
+      "nameMode": "manual",
+      "name": "trans_quotation_fk3",
+      "onDelete": "none",
+      "onUpdate": "none",
+      "deferrable": "deferred"
+    },
+    {
+      "id": 6355,
+      "kind": "relationship",
+      "locked": false,
+      "parentId": 3221,
+      "childId": 6318,
+      "columnPairs": [
+        {
+          "parentColumnId": 3222,
+          "childColumnId": 6312
+        }
+      ],
+      "dependency": false,
+      "childMultiplicity": "many",
+      "nameMode": "manual",
+      "name": "trans_quotation_fk4",
+      "onDelete": "none",
+      "onUpdate": "none",
+      "deferrable": "deferred"
+    },
+    {
+      "id": 6356,
+      "kind": "relationship",
+      "locked": false,
+      "parentId": 6318,
+      "childId": 6318,
+      "columnPairs": [
+        {
+          "parentColumnId": 6305,
+          "childColumnId": 6314
+        }
+      ],
+      "dependency": false,
+      "childMultiplicity": "many",
+      "nameMode": "manual",
+      "name": "trans_quotation_fk5",
+      "onDelete": "none",
+      "onUpdate": "none",
+      "deferrable": "deferred"
+    },
+    {
+      "id": 6357,
+      "kind": "relationship",
+      "locked": false,
+      "parentId": 2438,
+      "childId": 6318,
+      "columnPairs": [
+        {
+          "parentColumnId": 2439,
+          "childColumnId": 6315
+        }
+      ],
+      "dependency": false,
+      "childMultiplicity": "many",
+      "nameMode": "manual",
+      "name": "trans_quotation_fk6",
+      "onDelete": "none",
+      "onUpdate": "none",
+      "deferrable": "deferred"
+    },
+    {
+      "id": 6358,
+      "kind": "relationship",
+      "locked": false,
+      "parentId": 1709,
+      "childId": 6337,
+      "columnPairs": [
+        {
+          "parentColumnId": 1710,
+          "childColumnId": 6324
+        },
+        {
+          "parentColumnId": 1711,
+          "childColumnId": 6325
+        }
+      ],
+      "dependency": false,
+      "childMultiplicity": "many",
+      "nameMode": "manual",
+      "name": "trans_quotation_detail_fk1",
+      "onDelete": "none",
+      "onUpdate": "none",
+      "deferrable": "deferred"
+    },
+    {
+      "id": 6359,
+      "kind": "relationship",
+      "locked": false,
+      "parentId": 6318,
+      "childId": 6337,
+      "columnPairs": [
+        {
+          "parentColumnId": 6305,
+          "childColumnId": 6323
+        }
+      ],
+      "dependency": false,
+      "childMultiplicity": "many",
+      "nameMode": "manual",
+      "name": "trans_quotation_detail_fk2",
+      "onDelete": "none",
+      "onUpdate": "none",
+      "deferrable": "deferred"
+    },
+    {
+      "id": 6360,
+      "kind": "relationship",
+      "locked": false,
+      "parentId": 1995,
+      "childId": 6337,
+      "columnPairs": [
+        {
+          "parentColumnId": 1996,
+          "childColumnId": 5900
+        },
+        {
+          "parentColumnId": 1997,
+          "childColumnId": 5899
+        }
+      ],
+      "dependency": false,
+      "childMultiplicity": "many",
+      "nameMode": "manual",
+      "name": "trans_quotation_detail_fk3",
+      "onDelete": "none",
+      "onUpdate": "none",
+      "deferrable": "deferred"
+    },
+    {
+      "id": 6361,
+      "kind": "relationship",
+      "locked": false,
+      "parentId": 2417,
+      "childId": 2855,
+      "columnPairs": [
+        {
+          "parentColumnId": 2418,
+          "childColumnId": 6342
+        }
+      ],
+      "dependency": false,
+      "childMultiplicity": "many",
+      "nameMode": "manual",
+      "name": "info_app_quotation_approval_fk",
+      "onDelete": "none",
+      "onUpdate": "none",
+      "deferrable": "deferred"
     }
   ],
   "diagrams": [
@@ -88786,6 +89752,18 @@
           "entityId": 3221,
           "x": 505.0,
           "y": 467.0,
+          "collapsed": false
+        },
+        {
+          "entityId": 6318,
+          "x": 40.0,
+          "y": 2108.0,
+          "collapsed": false
+        },
+        {
+          "entityId": 6337,
+          "x": 500.0,
+          "y": 2108.0,
           "collapsed": false
         }
       ],

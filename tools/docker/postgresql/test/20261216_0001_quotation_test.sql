@@ -2,7 +2,7 @@
 -- 決定: issue/20261215_0001.md の追補 D(見積に承認を求める)・B(切り離し)
 -- 実行: 06 → 07_dummy → 09 で作った DB に対して。1 つのトランザクションで行い、最後に ROLLBACK する(DB は変わらない)。
 --   psql -v ON_ERROR_STOP=1 -d postgres -f 20261216_0001_quotation_test.sql
--- 06 に取り込む前は、同じフォルダの 20261216_0001_quotation_ddl.sql を先に流す(この下の \ir)。取り込んだあとは \ir の行を消す。
+-- 06 に取り込み済み(差分の DDL は 20261216_0001_quotation_ddl.sql。既存の DB に当てるときだけ使う)。
 -- Q1 登録: 明細・シンボル・顧客と品目の履歴 ID・承認パターンが無いときは承認不要(trans_approval_pattern_id = NULL)
 -- Q2 info_app の見積の承認パターンがあると、登録が申請になる(承認実行パターン・承認前・通知。v_approval_pending に is_quotation で出る)
 -- Q3 info_app の履歴: 見積の承認パターンの変更が、履歴(revision)に残る
@@ -16,7 +16,6 @@ SET search_path TO tests, public;
 
 BEGIN;
 
-\ir 20261216_0001_quotation_ddl.sql
 
 CREATE OR REPLACE FUNCTION pg_temp.nm2(p_ja varchar, p_en varchar DEFAULT NULL) RETURNS uuid AS $$
 DECLARE d uuid; a uuid;
