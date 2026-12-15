@@ -2,7 +2,7 @@
   "formatVersion": 3,
   "appVersion": "0.1.0",
   "id": 538067658,
-  "nextId": 6419,
+  "nextId": 6420,
   "properties": {
     "outputFileName": "pms_test",
     "outputFolder": "",
@@ -11941,6 +11941,34 @@
         6389,
         6399,
         6405,
+        1995
+      ],
+      "schema": "tests"
+    },
+    {
+      "id": 6419,
+      "kind": "function",
+      "name": "sim_mrp_preview",
+      "external": false,
+      "call": {
+        "postgresql": "",
+        "mysql": "",
+        "sqlserver": "",
+        "sqlite": ""
+      },
+      "bodies": {
+        "postgresql": "CREATE OR REPLACE FUNCTION tests.sim_mrp_preview(\n    p_order_detail_ids uuid[] DEFAULT NULL,\n    p_staff_id uuid DEFAULT NULL,\n    p_accept_late boolean DEFAULT FALSE,\n    p_wait_seconds integer DEFAULT 10\n) RETURNS jsonb AS $$\nDECLARE\n    v_st record;\n    v_run tests.trans_mrp_run;\n    v_result jsonb;\n    v_old_timeout text := current_setting('lock_timeout');\nBEGIN\n    SELECT * INTO v_st FROM tests.op_staff(p_staff_id);   -- 担当者が無いときは OPR00\n    IF p_order_detail_ids IS NOT NULL AND cardinality(p_order_detail_ids) = 0 THEN\n        RAISE EXCEPTION '対象の受注明細(p_order_detail_ids)が空です。全部を対象にするときは NULL を渡してください' USING ERRCODE = 'OPR02';\n    END IF;\n    IF p_wait_seconds IS NULL OR p_wait_seconds < 1 OR p_wait_seconds > 600 THEN\n        RAISE EXCEPTION '待ち時間(p_wait_seconds)は 1〜600 秒で指定してください' USING ERRCODE = 'OPR02';\n    END IF;\n    -- MRP の排他(同時に 1 つだけ)を、長く待たない。待ち時間の上限(この関数の中だけ)\n    PERFORM set_config('lock_timeout', (p_wait_seconds * 1000)::text || 'ms', true);\n    BEGIN\n        -- NULL は全受注の MRP(1)、指定ありは再 MRP(2)\n        v_run := tests.mrp_run(CASE WHEN p_order_detail_ids IS NULL THEN 1 ELSE 2 END::smallint,\n                               v_st.staff_id, p_order_detail_ids, COALESCE(p_accept_late, FALSE));\n        v_result := jsonb_build_object(\n            'run', to_jsonb(v_run),\n            'suggestion', COALESCE((SELECT jsonb_agg(to_jsonb(s) ORDER BY s.symbol) FROM tests.trans_mrp_suggestion AS s\n                                    WHERE s.trans_mrp_run_id = v_run.trans_mrp_run_id), '[]'::jsonb),\n            'pegging', COALESCE((SELECT jsonb_agg(to_jsonb(p) ORDER BY p.symbol) FROM tests.trans_mrp_pegging AS p\n                                 WHERE p.trans_mrp_run_id = v_run.trans_mrp_run_id), '[]'::jsonb),\n            'load', COALESCE((SELECT jsonb_agg(to_jsonb(l) ORDER BY l.symbol) FROM tests.trans_mrp_load AS l\n                              WHERE l.trans_mrp_run_id = v_run.trans_mrp_run_id), '[]'::jsonb));\n        -- 運用の表に何も残さないため、ここまでの書き込み(MRP の実行・提案・採番・失効・通知)を、副トランザクションごと巻き戻す\n        RAISE EXCEPTION 'sim_mrp_preview: rollback' USING ERRCODE = 'SIM01';\n    EXCEPTION\n        WHEN SQLSTATE 'SIM01' THEN NULL;\n        WHEN lock_not_available THEN\n            PERFORM set_config('lock_timeout', v_old_timeout, true);\n            RAISE EXCEPTION 'MRP を実行中です。しばらくしてからもう一度実行してください' USING ERRCODE = 'OPR03';\n    END;\n    PERFORM set_config('lock_timeout', v_old_timeout, true);\n    RETURN v_result || jsonb_build_object('rolled_back', TRUE);\nEND\n$$ LANGUAGE plpgsql VOLATILE;",
+        "mysql": "",
+        "sqlserver": "",
+        "sqlite": ""
+      },
+      "comment": "MRP の事前検証。mrp_run を実行して結果(提案・ペギング・負荷)を jsonb で返し、運用の表は何も変えずに巻き戻す(1トランザクション)。p_order_detail_ids が NULL は全受注の MRP、指定ありは再 MRP。mrp_run と同じ排他(同時実行しない)で、実行の間だけ MRP が待たされる。採番の欠番は出ない(採番の表も巻き戻る)。p_wait_seconds = 排他を待つ上限(秒。標準 10)。超えたら OPR03。errcode OPR00 担当者が無い / OPR02 対象が空・待ち時間が不正 / OPR03 MRP を実行中",
+      "args": "uuid[], uuid, boolean, integer",
+      "dependsOnTableIds": [
+        4036,
+        4055,
+        4119,
+        4137,
         1995
       ],
       "schema": "tests"
