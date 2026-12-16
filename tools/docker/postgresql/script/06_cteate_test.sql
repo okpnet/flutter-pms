@@ -4740,7 +4740,7 @@ CREATE TABLE tests.info_app (
   info_app_id uuid DEFAULT gen_random_uuid() NOT NULL,
   info_company_id uuid,
   name varchar(255) NOT NULL,
-  settings jsonb DEFAULT '{"version":1,"stamp":{"position":{"anchor":"topRight","offsetXmm":10,"offsetYmm":10,"pages":"first"},"opacity":0.6,"shape":{"kind":"roundRect","widthMm":32,"heightMm":32,"rotationDeg":0},"color":{"text":"#C62828","frame":"#C62828","fill":null},"labelLanguage":"ja","stages":"all","layer":"background","items":[{"field":"stamp_label","size":14,"line":1},{"field":"approved_at","format":"yyyy/MM/dd","size":10,"line":2},{"field":"approved_staff","format":"name","size":10,"line":3}],"pending":{"dashed":true,"color":"#757575"}},"pdf":{"page":{"size":"A4","orientation":"portrait","marginMm":{"top":22,"right":18,"bottom":20,"left":18}},"theme":{"vars":{"accent":"#0D47A1","muted":"#616161","line":"#BDBDBD"},"font":{"family":"NotoSansJP","monoFamily":"NotoSansJPMono","baseSize":10.5,"lineHeight":1.5},"colors":{"text":"#212121","heading":"$accent","link":"#1565C0","quote":"$muted","codeBackground":"#F5F5F5","tableBorder":"$line","tableHeaderBackground":"#ECEFF1","missingLink":"#C62828"},"headings":{"h1":{"size":20,"bold":true,"color":null,"spaceBeforeMm":0,"spaceAfterMm":5,"pageBreakBefore":true},"h2":{"size":15,"bold":true,"color":null,"spaceBeforeMm":6,"spaceAfterMm":3,"pageBreakBefore":false},"h3":{"size":12,"bold":true,"color":null,"spaceBeforeMm":4,"spaceAfterMm":2,"pageBreakBefore":false}},"paragraph":{"spaceAfterMm":2.5},"code":{"size":9},"table":{"borderWidth":0.5,"cellPaddingMm":1.5,"headerBold":true}},"header":{"enabled":true,"heightMm":10,"size":9,"color":"$muted","border":true,"firstPage":"same","left":"{title}","center":"","right":"{controlNumber}"},"footer":{"enabled":true,"heightMm":10,"size":9,"color":"$muted","border":true,"firstPage":"same","left":"{versionCode}  {statusLabel}","center":"{page} / {pages}","right":"{printedAt:yyyy/MM/dd}"},"custom":{"company":""}}}',
+  settings jsonb DEFAULT '{"version":1,"stamp":{"position":{"anchor":"topRight","offsetXmm":10,"offsetYmm":10,"pages":"first"},"opacity":0.6,"shape":{"kind":"roundRect","widthMm":32,"heightMm":32,"rotationDeg":0},"color":{"text":"#C62828","frame":"#C62828","fill":null},"labelLanguage":"ja","stages":"all","layer":"background","items":[{"field":"stamp_label","size":14,"line":1},{"field":"approved_at","format":"yyyy/MM/dd","size":10,"line":2},{"field":"approved_staff","format":"name","size":10,"line":3}],"pending":{"dashed":true,"color":"#757575"}},"pdf":{"page":{"size":"A4","orientation":"portrait","marginMm":{"top":22,"right":18,"bottom":20,"left":18}},"theme":{"vars":{"accent":"#0D47A1","muted":"#616161","line":"#BDBDBD"},"font":{"family":"NotoSansJP","monoFamily":"NotoSansJPMono","baseSize":10.5,"lineHeight":1.5},"colors":{"text":"#212121","heading":"$accent","link":"#1565C0","quote":"$muted","codeBackground":"#F5F5F5","tableBorder":"$line","tableHeaderBackground":"#ECEFF1","missingLink":"#C62828"},"headings":{"h1":{"size":20,"bold":true,"color":null,"spaceBeforeMm":0,"spaceAfterMm":5,"pageBreakBefore":true},"h2":{"size":15,"bold":true,"color":null,"spaceBeforeMm":6,"spaceAfterMm":3,"pageBreakBefore":false},"h3":{"size":12,"bold":true,"color":null,"spaceBeforeMm":4,"spaceAfterMm":2,"pageBreakBefore":false}},"paragraph":{"spaceAfterMm":2.5},"code":{"size":9},"table":{"borderWidth":0.5,"cellPaddingMm":1.5,"headerBold":true}},"header":{"enabled":true,"heightMm":10,"size":9,"color":"$muted","border":true,"firstPage":"same","left":"{title}","center":"","right":"{controlNumber}"},"footer":{"enabled":true,"heightMm":10,"size":9,"color":"$muted","border":true,"firstPage":"same","left":"{versionCode}  {statusLabel}","center":"{page} / {pages}","right":"{printedAt:yyyy/MM/dd}"},"custom":{"company":""}},"simulation":{"trials":200,"answerConfidence":0.9,"maxSteps":400,"useCalibration":true,"useFutureOrders":true,"equipmentFailure":false,"overtime":false,"workers":null}}',
   document_approval_pattern_id uuid,
   order_approval_pattern_id uuid,
   purchase_approval_pattern_id uuid,
@@ -12615,7 +12615,7 @@ CREATE TABLE tests.history_info_app (
   info_app_id uuid NOT NULL,
   info_company_id uuid,
   name varchar(255) NOT NULL,
-  settings jsonb DEFAULT '{"version":1,"stamp":{"position":{"anchor":"topRight","offsetXmm":10,"offsetYmm":10,"pages":"first"},"opacity":0.6,"shape":{"kind":"roundRect","widthMm":32,"heightMm":32,"rotationDeg":0},"color":{"text":"#C62828","frame":"#C62828","fill":null},"labelLanguage":"ja","stages":"all","layer":"background","items":[{"field":"stamp_label","size":14,"line":1},{"field":"approved_at","format":"yyyy/MM/dd","size":10,"line":2},{"field":"approved_staff","format":"name","size":10,"line":3}],"pending":{"dashed":true,"color":"#757575"}},"pdf":{"page":{"size":"A4","orientation":"portrait","marginMm":{"top":22,"right":18,"bottom":20,"left":18}},"theme":{"vars":{"accent":"#0D47A1","muted":"#616161","line":"#BDBDBD"},"font":{"family":"NotoSansJP","monoFamily":"NotoSansJPMono","baseSize":10.5,"lineHeight":1.5},"colors":{"text":"#212121","heading":"$accent","link":"#1565C0","quote":"$muted","codeBackground":"#F5F5F5","tableBorder":"$line","tableHeaderBackground":"#ECEFF1","missingLink":"#C62828"},"headings":{"h1":{"size":20,"bold":true,"color":null,"spaceBeforeMm":0,"spaceAfterMm":5,"pageBreakBefore":true},"h2":{"size":15,"bold":true,"color":null,"spaceBeforeMm":6,"spaceAfterMm":3,"pageBreakBefore":false},"h3":{"size":12,"bold":true,"color":null,"spaceBeforeMm":4,"spaceAfterMm":2,"pageBreakBefore":false}},"paragraph":{"spaceAfterMm":2.5},"code":{"size":9},"table":{"borderWidth":0.5,"cellPaddingMm":1.5,"headerBold":true}},"header":{"enabled":true,"heightMm":10,"size":9,"color":"$muted","border":true,"firstPage":"same","left":"{title}","center":"","right":"{controlNumber}"},"footer":{"enabled":true,"heightMm":10,"size":9,"color":"$muted","border":true,"firstPage":"same","left":"{versionCode}  {statusLabel}","center":"{page} / {pages}","right":"{printedAt:yyyy/MM/dd}"},"custom":{"company":""}}}',
+  settings jsonb DEFAULT '{"version":1,"stamp":{"position":{"anchor":"topRight","offsetXmm":10,"offsetYmm":10,"pages":"first"},"opacity":0.6,"shape":{"kind":"roundRect","widthMm":32,"heightMm":32,"rotationDeg":0},"color":{"text":"#C62828","frame":"#C62828","fill":null},"labelLanguage":"ja","stages":"all","layer":"background","items":[{"field":"stamp_label","size":14,"line":1},{"field":"approved_at","format":"yyyy/MM/dd","size":10,"line":2},{"field":"approved_staff","format":"name","size":10,"line":3}],"pending":{"dashed":true,"color":"#757575"}},"pdf":{"page":{"size":"A4","orientation":"portrait","marginMm":{"top":22,"right":18,"bottom":20,"left":18}},"theme":{"vars":{"accent":"#0D47A1","muted":"#616161","line":"#BDBDBD"},"font":{"family":"NotoSansJP","monoFamily":"NotoSansJPMono","baseSize":10.5,"lineHeight":1.5},"colors":{"text":"#212121","heading":"$accent","link":"#1565C0","quote":"$muted","codeBackground":"#F5F5F5","tableBorder":"$line","tableHeaderBackground":"#ECEFF1","missingLink":"#C62828"},"headings":{"h1":{"size":20,"bold":true,"color":null,"spaceBeforeMm":0,"spaceAfterMm":5,"pageBreakBefore":true},"h2":{"size":15,"bold":true,"color":null,"spaceBeforeMm":6,"spaceAfterMm":3,"pageBreakBefore":false},"h3":{"size":12,"bold":true,"color":null,"spaceBeforeMm":4,"spaceAfterMm":2,"pageBreakBefore":false}},"paragraph":{"spaceAfterMm":2.5},"code":{"size":9},"table":{"borderWidth":0.5,"cellPaddingMm":1.5,"headerBold":true}},"header":{"enabled":true,"heightMm":10,"size":9,"color":"$muted","border":true,"firstPage":"same","left":"{title}","center":"","right":"{controlNumber}"},"footer":{"enabled":true,"heightMm":10,"size":9,"color":"$muted","border":true,"firstPage":"same","left":"{versionCode}  {statusLabel}","center":"{page} / {pages}","right":"{printedAt:yyyy/MM/dd}"},"custom":{"company":""}},"simulation":{"trials":200,"answerConfidence":0.9,"maxSteps":400,"useCalibration":true,"useFutureOrders":true,"equipmentFailure":false,"overtime":false,"workers":null}}',
   document_approval_pattern_id uuid,
   order_approval_pattern_id uuid,
   purchase_approval_pattern_id uuid,
@@ -22766,7 +22766,8 @@ BEGIN
 
         FOR d IN
             SELECT * FROM _mrp_dem WHERE llc = v_llc
-            ORDER BY frozen DESC, (src = 3), need_at NULLS LAST, dem_id
+            ORDER BY frozen DESC, (src = 3), need_at NULLS LAST,
+                     root_od NULLS LAST, order_detail_id NULLS LAST, rp_id NULLS LAST, parent_op_id NULLS LAST, dem_id
         LOOP
             v_rem := d.qty;
             v_alloc := 0;
@@ -26242,16 +26243,11 @@ COMMENT ON COLUMN tests.v_complaint_rate_series.is_stakeholder IS '利害関係�
 COMMENT ON COLUMN tests.v_complaint_rate_series.event_date IS '対象の日(分母)または異常の発生日(分子)';
 COMMENT ON COLUMN tests.v_complaint_rate_series.quantity IS '件数または数量(ロットは棚ビジターの数量。ほかは 1)';
 
-CREATE VIEW tests.v_sim_equipment_day AS
+CREATE VIEW tests.v_sim_equipment AS
 SELECT
-    wc.mstr_work_calendar_id
-    , wc.symbol
-    , wc.mstr_equipment_id AS equipment_id
+    e.mstr_equipment_id AS equipment_id
+    , e.symbol
     , e.code AS equipment_code
-    , wc.work_date
-    , wc.start_time
-    , ROUND(EXTRACT(EPOCH FROM wc.work_interval) / 3600, 2) AS work_hours
-    , COALESCE(wc.holiday, FALSE) AS holiday
     , ARRAY(
         SELECT DISTINCT tl.mstr_task_id
         FROM tests.mstr_equipment_available AS ea
@@ -26260,22 +26256,17 @@ SELECT
         WHERE ea.mstr_equipment_id = e.mstr_equipment_id AND ea.remove IS FALSE
         ORDER BY 1
       ) AS task_ids
-FROM tests.mstr_work_calendar AS wc
-INNER JOIN tests.mstr_equipment AS e ON e.mstr_equipment_id = wc.mstr_equipment_id AND e.remove IS FALSE
-WHERE wc.remove IS FALSE;
+FROM tests.mstr_equipment AS e
+WHERE e.remove IS FALSE;
 
-COMMENT ON VIEW tests.v_sim_equipment_day IS '@primaryKey mstr_work_calendar_id
+COMMENT ON VIEW tests.v_sim_equipment IS '@primaryKey equipment_id
 @unique symbol
 @foreignKey (equipment_id) references mstr_equipment (mstr_equipment_id)
-シミュレーション用: 設備 × 日の稼働(開始・稼働時間・休日)と、設備が使える工程';
+シミュレーション用: 設備と、設備が使える工程(稼働日は simulation_snapshot が、稼働カレンダーから期間の日数分だけ展開する)';
 
-COMMENT ON COLUMN tests.v_sim_equipment_day.equipment_id IS '設備ID';
-COMMENT ON COLUMN tests.v_sim_equipment_day.equipment_code IS '設備コード';
-COMMENT ON COLUMN tests.v_sim_equipment_day.work_date IS '稼働日';
-COMMENT ON COLUMN tests.v_sim_equipment_day.start_time IS '稼働開始';
-COMMENT ON COLUMN tests.v_sim_equipment_day.work_hours IS '稼働時間(時間)';
-COMMENT ON COLUMN tests.v_sim_equipment_day.holiday IS '休日';
-COMMENT ON COLUMN tests.v_sim_equipment_day.task_ids IS '設備が使える工程(工程ID)';
+COMMENT ON COLUMN tests.v_sim_equipment.equipment_id IS '設備ID';
+COMMENT ON COLUMN tests.v_sim_equipment.equipment_code IS '設備コード';
+COMMENT ON COLUMN tests.v_sim_equipment.task_ids IS '設備が使える工程(工程ID)';
 
 CREATE VIEW tests.v_sim_item_route AS
 SELECT
@@ -26342,7 +26333,7 @@ COMMENT ON COLUMN tests.v_sim_item_route.sequence IS '工程の順';
 COMMENT ON COLUMN tests.v_sim_item_route.task_id IS '工程ID';
 COMMENT ON COLUMN tests.v_sim_item_route.task_code IS '工程コード';
 COMMENT ON COLUMN tests.v_sim_item_route.task_group_id IS '工程区分ID';
-COMMENT ON COLUMN tests.v_sim_item_route.standard_hours IS '標準時間(時間。MRP の mrp_task_hours と同じ)';
+COMMENT ON COLUMN tests.v_sim_item_route.standard_hours IS '標準時間(時間。生産計画 1 件の全数量あたり。MRP の mrp_task_hours と同じ)';
 COMMENT ON COLUMN tests.v_sim_item_route.equipment_ids IS '使える設備ID';
 COMMENT ON COLUMN tests.v_sim_item_route.outsourceable IS '外注できる';
 COMMENT ON COLUMN tests.v_sim_item_route.fully_outsourced IS '完全委託(使える設備が無く、外注だけ)';
@@ -26589,7 +26580,7 @@ WITH rec AS (
         , wr.trans_work_record_id
         , wr.qty
         , EXTRACT(EPOCH FROM (wr.stop_at - wr.start_at)) / 3600 AS actual_hours
-        , tests.mrp_task_hours(rp.item_id, wp.mstr_task_id) AS std_hours
+        , tests.mrp_task_hours(rp.item_id, wp.mstr_task_id) * wr.qty / COALESCE(NULLIF(op.quantity, 0), wr.qty) AS std_hours
     FROM tests.trans_work_record AS wr
     INNER JOIN tests.trans_work_plan AS wp ON wp.trans_work_plan_id = wr.trans_work_plan_id
     INNER JOIN tests.trans_operations_plan AS op ON op.trans_operations_plan_id = wp.trans_operations_plan_id
@@ -26608,8 +26599,8 @@ SELECT
     , i.symbol
     , COUNT(*)::integer AS record_count
     , SUM(r.qty) AS quantity
-    , AVG(r.actual_hours / (r.std_hours * r.qty)) FILTER (WHERE r.std_hours > 0) AS time_ratio_mean
-    , STDDEV_SAMP(r.actual_hours / (r.std_hours * r.qty)) FILTER (WHERE r.std_hours > 0) AS time_ratio_stddev
+    , AVG(r.actual_hours / r.std_hours) FILTER (WHERE r.std_hours > 0) AS time_ratio_mean
+    , STDDEV_SAMP(r.actual_hours / r.std_hours) FILTER (WHERE r.std_hours > 0) AS time_ratio_stddev
     , COALESCE(SUM(b.q), 0) AS defect_quantity
     , COALESCE(SUM(b.q), 0) / NULLIF(SUM(r.qty), 0) AS defect_rate
 FROM rec AS r
@@ -26625,7 +26616,7 @@ COMMENT ON VIEW tests.v_sim_calibration_task IS '@primaryKey item_id,task_id
 COMMENT ON COLUMN tests.v_sim_calibration_task.symbol IS '品目のリニアシンボル';
 COMMENT ON COLUMN tests.v_sim_calibration_task.record_count IS '実績の件数';
 COMMENT ON COLUMN tests.v_sim_calibration_task.quantity IS '実績の数量';
-COMMENT ON COLUMN tests.v_sim_calibration_task.time_ratio_mean IS '実績時間 ÷ 標準時間の平均(1 件が 1 個あたりの比)';
+COMMENT ON COLUMN tests.v_sim_calibration_task.time_ratio_mean IS '実績時間 ÷ 標準時間の平均(標準時間は、実績の数量ぶん = 標準 × 実績の数量 ÷ 計画の数量)';
 COMMENT ON COLUMN tests.v_sim_calibration_task.time_ratio_stddev IS '同じく標本標準偏差(2 件未満は NULL)';
 COMMENT ON COLUMN tests.v_sim_calibration_task.defect_quantity IS '不良の数量(作業の異常)';
 COMMENT ON COLUMN tests.v_sim_calibration_task.defect_rate IS '不良率(不良の数量 ÷ 実績の数量)';
@@ -28946,9 +28937,18 @@ BEGIN
         'horizon_days', v_h,
         'candidate', COALESCE(p_candidate, '[]'::jsonb),
         'settings', COALESCE((SELECT a.settings -> 'simulation' FROM tests.info_app AS a WHERE a.remove IS FALSE LIMIT 1), '{}'::jsonb),
-        'equipment_day', COALESCE((SELECT jsonb_agg(to_jsonb(x) ORDER BY x.equipment_id, x.work_date)
-            FROM tests.v_sim_equipment_day AS x
-            WHERE x.work_date BETWEEN CURRENT_DATE AND CURRENT_DATE + v_h), '[]'::jsonb),
+        'equipment', COALESCE((SELECT jsonb_agg(to_jsonb(x) ORDER BY x.equipment_id) FROM tests.v_sim_equipment AS x), '[]'::jsonb),
+        -- 設備 × 日: MRP と同じ引き方(設備の行 → 会社標準の行 → 月〜金 8 時間)。期間の外の日は出さない
+        'equipment_day', COALESCE((
+            SELECT jsonb_agg(jsonb_build_object(
+                       'equipment_id', e.equipment_id,
+                       'work_date', d.work_date,
+                       'start_time', tests.mrp_start_time(e.equipment_id, d.work_date),
+                       'work_hours', ROUND(tests.mrp_capacity(e.equipment_id, d.work_date), 2),
+                       'holiday', tests.mrp_capacity(e.equipment_id, d.work_date) <= 0)
+                   ORDER BY e.equipment_id, d.work_date)
+            FROM tests.v_sim_equipment AS e
+            CROSS JOIN LATERAL (SELECT g::date AS work_date FROM generate_series(CURRENT_DATE, CURRENT_DATE + v_h, INTERVAL '1 day') AS g) AS d), '[]'::jsonb),
         'item_route', COALESCE((SELECT jsonb_agg(to_jsonb(x) ORDER BY x.item_id, x.sequence) FROM tests.v_sim_item_route AS x), '[]'::jsonb),
         'item_bom', COALESCE((SELECT jsonb_agg(to_jsonb(x) ORDER BY x.parent_item_id, x.child_item_id) FROM tests.v_sim_item_bom AS x), '[]'::jsonb),
         'item_supplier', COALESCE((SELECT jsonb_agg(to_jsonb(x) ORDER BY x.item_id, x.priority) FROM tests.v_sim_item_supplier AS x), '[]'::jsonb),
@@ -28969,7 +28969,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql STABLE;
 
-COMMENT ON FUNCTION tests.simulation_snapshot(uuid[], jsonb, integer) IS 'シミュレーションの条件を 1 回で取り出す(読み取り専用)。p_order_detail_ids = 対象の受注明細(NULL は全部)。p_candidate = まだ登録していない候補の注文(配列)をそのまま返す。p_horizon_days = 期間(日。標準は 365)。errcode OPR02 = 引数が不正';
+COMMENT ON FUNCTION tests.simulation_snapshot(uuid[], jsonb, integer) IS 'シミュレーションの条件を 1 回で取り出す(読み取り専用)。p_order_detail_ids = 対象の受注明細(NULL は全部)。p_candidate = まだ登録していない候補の注文(配列)をそのまま返す。p_horizon_days = 期間(日。標準は 365)。設備 × 日は、MRP と同じ引き方(設備の行 → 会社標準の行 → 月〜金 8 時間)で、今日から期間の末日まで展開する。errcode OPR02 = 引数が不正';
 
 CREATE OR REPLACE FUNCTION tests.trg_01_updatetimes_trans_order_detail() RETURNS trigger AS
 $BODY$

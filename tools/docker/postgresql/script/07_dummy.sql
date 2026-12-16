@@ -1308,3 +1308,212 @@ BEGIN
             'expected_end_at', to_char(date_trunc('day', now() + interval '3 days') + interval '17 hours', 'YYYY-MM-DD HH24:MI'))),
         NULL, NULL, adm);
 END $$;
+
+-- #####################################################################
+-- 11. シミュレーションのダミー(納期調整・MRP の事前検証の確認用)
+-- #####################################################################
+\c test_avocado
+-- 1 の制御ボックスの題材に、シミュレーションの条件(simulation_snapshot)が埋まるように足す。すでにあれば何もしない。
+--   A. 設備を 2 台足す(レーザー加工機 2 号機・組立ライン 2)。工程場所は優先 2 で、同じ工程を 2 台で受け持つ
+--   B. 稼働カレンダーを 1 年先まで(会社標準 + 祝日 3 日 + 溶接ロボットの残業 + レーザー加工機の月 1 回の保全)
+--   C. 受注を 6 件足す(O-0007〜O-0012)。受注日は過去(到着の統計の元)。納期は、余裕あり(60・70 日後)・
+--      余裕なし(1 の O-0004 と、同じ納期が重なる O-0001/5/6)・過負荷(21・22 日後に大量の O-0011・O-0012(納期を 1 日ずらすのは、MRP の需要の並びの同順位が乱数のため))に分かれるようにする。
+--      O-0009 は一部キャンセル、O-0010 は停止
+--   D. 過去 12 週の作業実績 60 件(完了した生産計画 2 件。統計の元)と、不良の異常 3 件。完了した計画は MRP の供給に数えない
+--   E. 過去の発注の受入(仕入先の遅れの統計の元。鋼板 5 件のうち遅れ 2 件・制御基板 3 件のうち遅れ 1 件)と、遅れて届く予定の発注 1 件
+-- 日付はすべて実行日(current_date)からの相対値。
+SELECT set_config('init.admin_code', :'admin_code', false) \gset
+
+CREATE OR REPLACE FUNCTION pg_temp.nm(p_ja varchar, p_en varchar DEFAULT NULL) RETURNS uuid AS $$
+DECLARE d uuid; a uuid;
+BEGIN
+    INSERT INTO tests.shared_dictionary (remarks) VALUES (NULL) RETURNING shared_dictionary_id INTO d;
+    INSERT INTO tests.shared_dictionary_value (shared_dictionary_id, shared_language_code_id, dictionary_value)
+    SELECT d, l.shared_language_code_id, v.val
+    FROM (VALUES ('ja', p_ja), ('en', p_en)) AS v(code, val)
+    INNER JOIN tests.shared_language_code AS l ON l.code = v.code AND l.remove IS FALSE
+    WHERE v.val IS NOT NULL;
+    INSERT INTO tests.shared_appellations (shared_dictionary_name_id) VALUES (d) RETURNING shared_appellations_id INTO a;
+    RETURN a;
+END $$ LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION pg_temp.hist(p_table text, p_id uuid) RETURNS uuid AS $$
+DECLARE v uuid;
+BEGIN
+    EXECUTE format('SELECT history_id FROM tests.%I WHERE %I = $1 ORDER BY revision DESC LIMIT 1',
+                   'history_' || p_table, p_table || '_id') USING p_id INTO v;
+    RETURN v;
+END $$ LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION pg_temp.item(p_code text) RETURNS uuid AS $$
+    SELECT mstr_item_id FROM tests.mstr_item WHERE code = p_code AND remove IS FALSE LIMIT 1
+$$ LANGUAGE sql;
+
+CREATE OR REPLACE FUNCTION pg_temp.holiday(p_date date) RETURNS boolean AS $$
+    SELECT p_date IN (current_date + 120, current_date + 121, current_date + 200)
+$$ LANGUAGE sql;
+
+-- A. 設備 + B. 稼働カレンダー
+DO $$
+DECLARE r record; k uuid; u uuid; v uuid; eq uuid; tl uuid;
+BEGIN
+    IF EXISTS (SELECT 1 FROM tests.mstr_equipment WHERE code = 'LS02' AND remove IS FALSE) OR pg_temp.item('EQ-LS01') IS NULL THEN RETURN; END IF;
+    SELECT mstr_item_kind_id, shared_unit_id INTO k, u FROM tests.mstr_item WHERE mstr_item_id = pg_temp.item('EQ-LS01');
+    FOR r IN SELECT * FROM (VALUES
+        ('EQ-LS02', 'ファイバーレーザー加工機 2号機', 'Fiber laser #2', 'LS02', 'LASER', '02:00:00'::interval),
+        ('EQ-AS02', '組立ライン 2',                    'Assembly line #2', 'AS02', 'ASSY',  '00:00:00')
+    ) AS t(icode, ja, en, ecode, task, dlv) LOOP
+        INSERT INTO tests.mstr_item (mstr_item_kind_id, code, names, shared_unit_id, catalog_item)
+        VALUES (k, r.icode, pg_temp.nm(r.ja, r.en), u, false) RETURNING mstr_item_id INTO v;
+        INSERT INTO tests.mstr_equipment (mstr_item_id, code) VALUES (v, r.ecode) RETURNING mstr_equipment_id INTO eq;
+        INSERT INTO tests.mstr_task_location (mstr_task_id, priority)
+        SELECT t.mstr_task_id, 2 FROM tests.mstr_task AS t WHERE t.code = r.task AND t.remove IS FALSE
+        RETURNING mstr_task_location_id INTO tl;
+        INSERT INTO tests.mstr_equipment_available (mstr_task_location_id, mstr_equipment_id, delivery_interval) VALUES (tl, eq, r.dlv);
+    END LOOP;
+
+    -- 会社標準(設備なし)の 90 日後から 1 年後まで。土日と祝日は休み
+    INSERT INTO tests.mstr_work_calendar (work_date, mstr_equipment_id, start_time, work_interval, holiday, remarks)
+    SELECT g::date, NULL, '08:00',
+           CASE WHEN EXTRACT(ISODOW FROM g) >= 6 OR pg_temp.holiday(g::date) THEN '00:00'::interval ELSE '08:00'::interval END,
+           EXTRACT(ISODOW FROM g) >= 6 OR pg_temp.holiday(g::date),
+           CASE WHEN pg_temp.holiday(g::date) THEN '祝日' END
+    FROM generate_series(current_date + 90, current_date + 364, INTERVAL '1 day') AS g
+    WHERE NOT EXISTS (SELECT 1 FROM tests.mstr_work_calendar AS c WHERE c.work_date = g::date AND c.mstr_equipment_id IS NULL AND c.remove IS FALSE);
+    -- 祝日(1 の 90 日の中にあれば、その日も休みにする。今のところ 90 日の外)
+    -- 溶接ロボットの平日の残業(2 時間)を 1 年後まで
+    INSERT INTO tests.mstr_work_calendar (work_date, mstr_equipment_id, start_time, work_interval, holiday, remarks)
+    SELECT g::date, e.mstr_equipment_id, '08:00', '10:00', false, '残業2h'
+    FROM generate_series(current_date + 90, current_date + 364, INTERVAL '1 day') AS g
+    CROSS JOIN tests.mstr_equipment AS e
+    WHERE e.code = 'WD01' AND e.remove IS FALSE AND EXTRACT(ISODOW FROM g) < 6 AND NOT pg_temp.holiday(g::date)
+      AND NOT EXISTS (SELECT 1 FROM tests.mstr_work_calendar AS c WHERE c.work_date = g::date AND c.mstr_equipment_id = e.mstr_equipment_id AND c.remove IS FALSE);
+    -- レーザー加工機(1 号機・2 号機): 37 日後から 30 日おきの、直後の平日が保全で停止(月 1 回)
+    INSERT INTO tests.mstr_work_calendar (work_date, mstr_equipment_id, start_time, work_interval, holiday, remarks)
+    SELECT d.d, e.mstr_equipment_id, '08:00', '00:00', true, '定期保全'
+    FROM (SELECT (current_date + 37 + 30 * n
+                  + CASE EXTRACT(ISODOW FROM current_date + 37 + 30 * n) WHEN 6 THEN 2 WHEN 7 THEN 1 ELSE 0 END)::date AS d
+          FROM generate_series(0, 11) AS n) AS d
+    CROSS JOIN tests.mstr_equipment AS e
+    WHERE e.code IN ('LS01', 'LS02') AND e.remove IS FALSE AND d.d <= current_date + 364
+      AND NOT EXISTS (SELECT 1 FROM tests.mstr_work_calendar AS c WHERE c.work_date = d.d AND c.mstr_equipment_id = e.mstr_equipment_id AND c.remove IS FALSE);
+END $$;
+
+-- C. 受注
+DO $$
+DECLARE r record; o uuid; od uuid; c_towa uuid; c_kita uuid; cust uuid;
+BEGIN
+    IF EXISTS (SELECT 1 FROM tests.trans_order WHERE order_number = 'O-0007' AND remove IS FALSE) THEN RETURN; END IF;
+    SELECT stakeholder_id INTO c_towa FROM tests.trans_order WHERE order_number = 'O-0001' AND remove IS FALSE;
+    SELECT stakeholder_id INTO c_kita FROM tests.trans_order WHERE order_number = 'O-0003' AND remove IS FALSE;
+    IF c_towa IS NULL OR c_kita IS NULL THEN RETURN; END IF;
+    FOR r IN SELECT * FROM (VALUES
+        -- 受注番号  顧客      客先注番      品目     数量 単価    納期(日後) 受注日(日前) キャンセル 停止
+        ('O-0007', 'T', 'TW-26-001', 'P-100', 10, 48000, 60, 49, 0, false),   -- 余裕あり
+        ('O-0008', 'K', 'KK-7801',   'P-200',  5, 71000, 70, 42, 0, false),   -- 余裕あり
+        ('O-0009', 'T', 'TW-26-004', 'P-100', 20, 47000, 28, 35, 5, false),   -- 一部キャンセル
+        ('O-0010', 'K', 'KK-7812',   'P-200', 10, 72000, 42, 28, 0, true),    -- 停止
+        ('O-0011', 'T', 'TW-26-009', 'P-200', 60, 70000, 21, 14, 0, false),   -- 過負荷
+        ('O-0012', 'K', 'KK-7820',   'P-100', 50, 46000, 22,  7, 0, false)    -- 過負荷
+    ) AS t(no, cu, cno, item, qty, price, due, ago, cancel, stp) LOOP
+        cust := CASE r.cu WHEN 'T' THEN c_towa ELSE c_kita END;
+        INSERT INTO tests.trans_order (order_number, customer_order_number, stakeholder_history_id, stakeholder_id,
+                                       order_processing_date, delivery_date, deadline)
+        VALUES (r.no, r.cno, pg_temp.hist('mstr_stakeholder', cust), cust,
+                current_date - r.ago, current_date + r.due, current_date + r.due)
+        RETURNING trans_order_id INTO o;
+        INSERT INTO tests.trans_order_detail (trans_order_id, item_history_id, item_id, quantity, unit_price, delivery_date, deadline,
+                                              cancel_quantity, stop)
+        VALUES (o, pg_temp.hist('mstr_item', pg_temp.item(r.item)), pg_temp.item(r.item), r.qty, r.price,
+                current_date + r.due, current_date + r.due, r.cancel, r.stp);
+    END LOOP;
+END $$;
+
+-- D. 過去 12 週の作業実績 60 件(完了した生産計画 2 件)と、不良の異常 3 件
+DO $$
+DECLARE
+    adm uuid; r record; i integer; rp uuid; op uuid; wp uuid; wr uuid; q constant numeric := 5; plan_qty constant numeric := 60;
+    ratios constant numeric[] := ARRAY[0.9, 1.0, 1.1, 1.25, 0.95, 1.05, 1.0, 1.2, 0.9, 1.1, 1.0, 1.3];
+    std numeric; st timestamp; seq integer; defects integer := 0;
+BEGIN
+    IF EXISTS (SELECT 1 FROM tests.trans_resource_plan WHERE remarks = 'SIM-HISTORY' AND remove IS FALSE) OR pg_temp.item('CS-110') IS NULL THEN RETURN; END IF;
+    SELECT s.info_staff_id INTO adm FROM tests.info_staff AS s
+     WHERE s.remove IS FALSE
+     ORDER BY CASE WHEN upper(s.code) = upper(current_setting('init.admin_code')) THEN 0 ELSE 1 END, s.code LIMIT 1;
+    IF adm IS NULL THEN RETURN; END IF;
+    FOR r IN SELECT * FROM (VALUES
+        ('CS-110', 'LASER', 1), ('CS-110', 'BEND', 2), ('CS-110', 'WELD', 3),
+        ('P-100',  'ASSY',  1), ('P-100',  'INSP', 2)
+    ) AS t(item, task, sq) ORDER BY item, sq LOOP
+        -- 品目ごとに資材計画・生産計画を 1 つ(最初の工程のとき)
+        IF r.sq = 1 THEN
+            INSERT INTO tests.trans_resource_plan (register_at, quantity, deadline, item_history_id, item_id, remarks)
+            VALUES (current_date - 90, plan_qty, current_date - 1, pg_temp.hist('mstr_item', pg_temp.item(r.item)), pg_temp.item(r.item), 'SIM-HISTORY')
+            RETURNING trans_resource_plan_id INTO rp;
+            INSERT INTO tests.trans_operations_plan (trans_resource_plan_id, deadline, quantity)
+            VALUES (rp, current_date - 1, plan_qty) RETURNING trans_operations_plan_id INTO op;
+        END IF;
+        SELECT EXTRACT(EPOCH FROM iot.default_interval) / 3600 INTO std
+        FROM tests.mstr_item_operation_task AS iot
+        INNER JOIN tests.mstr_operation_task AS ot ON ot.mstr_operation_task_id = iot.mstr_operation_task_id AND ot.remove IS FALSE
+        INNER JOIN tests.mstr_task AS t ON t.mstr_task_id = ot.mstr_task_id AND t.code = r.task
+        WHERE iot.mstr_item_id = pg_temp.item(r.item) AND iot.remove IS FALSE ORDER BY iot.sequence LIMIT 1;
+        INSERT INTO tests.trans_work_plan (trans_operations_plan_id, mstr_task_id, sequence, interval_plan)
+        VALUES (op, (SELECT mstr_task_id FROM tests.mstr_task WHERE code = r.task AND remove IS FALSE),
+                r.sq, make_interval(secs => std * 3600))
+        RETURNING trans_work_plan_id INTO wp;
+        FOR i IN 1..12 LOOP
+            -- 1 週に 1 回。標準時間(全数量 60 個)の 5/60 に、比(0.9〜1.3)をかけた時間
+            st := (current_date - (84 - 7 * (i - 1)))::timestamp + interval '8 hours' + (r.sq - 1) * interval '1 hour';
+            INSERT INTO tests.trans_work_record (trans_work_plan_id, nth_time, start_at, stop_at, qty, update_user_id)
+            VALUES (wp, i, st, st + make_interval(secs => std * 3600 * (q / plan_qty) * ratios[i]), q, adm)
+            RETURNING trans_work_record_id INTO wr;
+            -- 不良の異常 3 件(筐体のレーザー 2 回目・曲げ 5 回目・組立 9 回目)
+            IF (r.task = 'LASER' AND i = 2) OR (r.task = 'BEND' AND i = 5) OR (r.task = 'ASSY' AND i = 9) THEN
+                PERFORM tests.complaint_register('{"ja":"作業不良(シミュレーションの統計用)"}'::jsonb, NULL, st + interval '1 hour',
+                                                 NULL, NULL, NULL, NULL, wr, NULL, NULL, 1, adm);
+                defects := defects + 1;
+            END IF;
+        END LOOP;
+    END LOOP;
+END $$;
+
+-- E. 過去の発注の受入と、遅れて届く予定の発注
+DO $$
+DECLARE
+    r record; p uuid; pd uuid; sup uuid; item uuid;
+BEGIN
+    IF EXISTS (SELECT 1 FROM tests.trans_purchase WHERE remarks = 'SIM-HISTORY' AND remove IS FALSE) THEN RETURN; END IF;
+    FOR r IN SELECT * FROM (VALUES
+        -- 品目       納期(日前) 受入の遅れ(日)  数量
+        ('MT-SPCC',  80, 0, 20), ('MT-SPCC', 66, 2, 20), ('MT-SPCC', 52, 0, 20), ('MT-SPCC', 38, 5, 20), ('MT-SPCC', 24, 0, 20),
+        ('PCB-130',  75, 0, 10), ('PCB-130', 55, 4, 10), ('PCB-130', 30, 0, 10)
+    ) AS t(item, ago, late, qty) LOOP
+        item := pg_temp.item(r.item);
+        SELECT s.mstr_stakeholder_id INTO sup FROM tests.mstr_item_supplier AS s
+         WHERE s.mstr_item_id = item AND s.remove IS FALSE ORDER BY s.priority LIMIT 1;
+        IF sup IS NULL THEN CONTINUE; END IF;
+        INSERT INTO tests.trans_purchase (stakeholder_history_id, stakeholder_id, register_at, purchase_order_date, deadline, remarks)
+        VALUES (pg_temp.hist('mstr_stakeholder', sup), sup, current_date - r.ago - 10, current_date - r.ago - 10, current_date - r.ago, 'SIM-HISTORY')
+        RETURNING trans_purchase_id INTO p;
+        INSERT INTO tests.trans_purchase_detail (trans_purchase_id, quantity, unit_price, period, item_history_id, item_id)
+        VALUES (p, r.qty, 100, current_date - r.ago, pg_temp.hist('mstr_item', item), item)
+        RETURNING trans_purchase_detail_id INTO pd;
+        INSERT INTO tests.trans_purchase_rec (trans_purchase_detail_id, receive_at, quantity)
+        VALUES (pd, current_date - r.ago + r.late, r.qty);
+    END LOOP;
+    -- 遅れて届く予定(納期は 2 日前で、まだ届いていない)
+    item := pg_temp.item('MT-SPCC');
+    SELECT s.mstr_stakeholder_id INTO sup FROM tests.mstr_item_supplier AS s
+     WHERE s.mstr_item_id = item AND s.remove IS FALSE ORDER BY s.priority LIMIT 1;
+    IF sup IS NOT NULL THEN
+        INSERT INTO tests.trans_purchase (stakeholder_history_id, stakeholder_id, register_at, purchase_order_date, deadline, remarks)
+        VALUES (pg_temp.hist('mstr_stakeholder', sup), sup, current_date - 12, current_date - 12, current_date - 2, 'SIM-HISTORY')
+        RETURNING trans_purchase_id INTO p;
+        INSERT INTO tests.trans_purchase_detail (trans_purchase_id, quantity, unit_price, period, item_history_id, item_id)
+        VALUES (p, 20, 100, current_date - 2, pg_temp.hist('mstr_item', item), item);
+    END IF;
+END $$;
+
+-- 棚ビジターの所有者をそろえる
+SELECT tests.visiter_owner_rebuild() AS lots_checked;
