@@ -4,3 +4,7 @@
 
 CREATE DATABASE :"db_svr";
 CREATE DATABASE :"db_test_svr";
+
+-- JIT はオフ(PostGraphile の複雑なビューの問い合わせで、JIT のコンパイルに十数秒かかり、20 秒の上限を超えたため)
+ALTER DATABASE :"db_svr" SET jit = off;
+ALTER DATABASE :"db_test_svr" SET jit = off;
