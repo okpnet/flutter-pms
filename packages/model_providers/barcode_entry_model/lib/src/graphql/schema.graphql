@@ -1499,7 +1499,7 @@ input MstrEquipmentFilter {
   vMrpPendingSuggestionsByMstrEquipmentIdExist: Boolean
   vMrpSuggestionsByMstrEquipmentIdExist: Boolean
   vSimCalibrationEquipmentByEquipmentIdExists: Boolean
-  vSimEquipmentDaysByEquipmentIdExist: Boolean
+  vSimEquipmentByEquipmentIdExists: Boolean
   mstrEquipmentKindByMstrEquipmentCategoryIdExists: Boolean
   mstrLocationByMstrLocationIdExists: Boolean
   historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
