@@ -835,3 +835,16 @@
     1.  work_record_model/visiter.yaml
         +   WorkRecordPick 台帳[WorkRecordPickPage]
         +   LotPick 台帳[LotPickPage]
+    1.  simulation_model/simulation.yaml
+        +   SimulationSnapshot 登録[SimulationSnapshotPageCall]<!--条件の取り出し(DB 関数 simulation_snapshot。読み取り専用の Query)-->
+        +   SimMrpPreview 登録[SimMrpPreviewPageCall]<!--MRP の事前検証(DB 関数 sim_mrp_preview。巻き戻す)-->
+        +   SimSave 登録[SimSavePageCall]<!--結果の保存(DB 関数 sim_save)-->
+        +   SimRun 台帳[SimRunPage]<!--保存した実行(履歴)-->
+        +   SimRunDetail 台帳[SimRunDetailPage]<!--実行の条件・結果(JSON)-->
+        +   SimCandidate 台帳[SimCandidatePage]<!--実行に使った候補の注文-->
+        +   SimMrpResult 台帳[SimMrpResultPage]<!--MRP の事前検証の結果-->
+    1.  simulation_model/quotation.yaml
+        +   QuotationRegister 登録[QuotationRegisterPageCall]<!--見積の登録(DB 関数 quotation_register)-->
+        +   QuotationToOrder 登録[QuotationToOrderPageCall]<!--見積 → 受注(DB 関数 quotation_to_order)-->
+        +   Quotation 台帳[QuotationPage]
+        +   QuotationDetail 台帳[QuotationDetailPage]
