@@ -13,10 +13,14 @@ class SimulationScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => ScreenBinder<SimulationViewModel>(
-        create: () => SimulationViewModel(gateway: ref.read(simulationGatewayProvider))
+        create: () => SimulationViewModel(
+          gateway: ref.read(simulationGatewayProvider),
+          canManage: ref.read(simulationCanManageProvider),
+        )
           ..reload.execute()
           ..refreshHistory.execute()
-          ..refreshQuotations.execute(),
+          ..refreshQuotations.execute()
+          ..loadSettings.execute(),
         builder: (context, vm, d) => const Material(
           type: MaterialType.transparency,
           child: SimulationView(),
@@ -30,7 +34,7 @@ class SimulationView extends ScreenView<SimulationViewModel> {
   @override
   Widget buildView(BuildContext context, SimulationViewModel vm, ScreenDesign d) {
     return DefaultTabController(
-      length: 4,
+      length: 5,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -39,6 +43,7 @@ class SimulationView extends ScreenView<SimulationViewModel> {
             Tab(text: context.label('sim.tab.mrp')),
             Tab(text: context.label('sim.tab.history')),
             Tab(text: context.label('sim.tab.quotation')),
+            Tab(text: context.label('sim.tab.settings')),
           ]),
           if (vm.isBusy) const LinearProgressIndicator(),
           _ErrorLine(vm: vm),
@@ -71,6 +76,9 @@ class SimulationView extends ScreenView<SimulationViewModel> {
                 _CandidatesPanel(vm: vm, d: d, showCustomer: true, showPrice: true),
                 SizedBox(height: d.gap),
                 _QuotationPanel(vm: vm, d: d),
+              ]),
+              ListView(padding: EdgeInsets.all(d.gap), children: [
+                _SettingsEditor(vm: vm, d: d),
               ]),
             ]),
           ),
@@ -572,4 +580,114 @@ class _QuotationPanel extends StatelessWidget {
           ],
         ),
       );
+}
+
+class _SettingsEditor extends StatelessWidget {
+  const _SettingsEditor({required this.vm, required this.d});
+  final SimulationViewModel vm;
+  final ScreenDesign d;
+
+  Widget _num(BuildContext context, String labelKey, String key) => SizedBox(
+        width: 190,
+        child: TextFormField(
+          key: ValueKey('${key}_${vm.settingsDraft.hashCode}'),
+          initialValue: vm.settingNum(key)?.toString() ?? '',
+          enabled: vm.canManage,
+          decoration: InputDecoration(labelText: context.label(labelKey), isDense: true),
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          onChanged: (v) => vm.setSettingNum(key, v),
+        ),
+      );
+
+  Widget _flag(BuildContext context, String labelKey, String key, {bool defaultValue = false}) => FilterChip(
+        label: Text(context.label(labelKey)),
+        selected: vm.settingFlag(key, defaultValue: defaultValue),
+        onSelected: vm.canManage ? (v) => vm.setSettingFlag(key, v) : null,
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final templateItem = vm.templateValue('item_id');
+    return ScreenPanel(
+      titleKey: 'sim.tab.settings',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(context.label('sim.s.note'), style: d.caption),
+          if (!vm.canManage) Text(context.label('sim.s.read_only'), style: d.body.copyWith(color: d.danger)),
+          SizedBox(height: d.gap),
+          Wrap(
+            spacing: d.gap,
+            runSpacing: d.gap,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              _num(context, 'sim.transfer', 'transferHours'),
+              _num(context, 'sim.setup', 'setupHours'),
+              _num(context, 'sim.overtime', 'overtimeHoursPerDay'),
+              _num(context, 'sim.workers', 'workers'),
+              _num(context, 'sim.s.repair', 'repairHours'),
+              DropdownButton<String>(
+                value: const ['none', 'expected', 'mean'].contains(vm.settingText('supplierDelay')) ? vm.settingText('supplierDelay') : 'none',
+                items: [
+                  for (final m in const ['none', 'expected', 'mean'])
+                    DropdownMenuItem(value: m, child: Text(context.label('sim.supplier_delay.$m'))),
+                ],
+                onChanged: vm.canManage ? (v) => vm.setSettingText('supplierDelay', v) : null,
+              ),
+              _flag(context, 'sim.s.failure', 'equipmentFailure'),
+              _flag(context, 'sim.defect', 'useDefectRate'),
+              _flag(context, 'sim.s.calibration', 'useCalibration', defaultValue: true),
+              _flag(context, 'sim.s.future', 'useFutureOrders'),
+            ],
+          ),
+          SizedBox(height: d.gap),
+          Wrap(
+            spacing: d.gap,
+            runSpacing: d.gap,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              DropdownButton<String?>(
+                value: vm.items.any((i) => i.id == templateItem) ? templateItem as String : null,
+                hint: Text(context.label('sim.s.future_item')),
+                items: [for (final i in vm.items) DropdownMenuItem(value: i.id, child: Text(i.code))],
+                onChanged: vm.canManage
+                    ? (v) {
+                        vm.setTemplateValue('item_id', v);
+                        vm.touched();
+                      }
+                    : null,
+              ),
+              SizedBox(
+                width: 190,
+                child: TextFormField(
+                  key: ValueKey('tq_${vm.settingsDraft.hashCode}'),
+                  initialValue: vm.templateValue('quantity')?.toString() ?? '',
+                  enabled: vm.canManage,
+                  decoration: InputDecoration(labelText: context.label('sim.s.future_qty'), isDense: true),
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  onChanged: (v) => vm.setTemplateValue('quantity', v),
+                ),
+              ),
+              SizedBox(
+                width: 190,
+                child: TextFormField(
+                  key: ValueKey('to_${vm.settingsDraft.hashCode}'),
+                  initialValue: vm.templateValue('due_offset_days')?.toString() ?? '',
+                  enabled: vm.canManage,
+                  decoration: InputDecoration(labelText: context.label('sim.s.future_offset'), isDense: true),
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  onChanged: (v) => vm.setTemplateValue('due_offset_days', v),
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: d.gap),
+          Wrap(spacing: d.gap, children: [
+            ActionButton(action: vm.loadSettings, labelKey: 'sim.s.load', icon: Icons.refresh),
+            ActionButton(action: vm.saveSettings, labelKey: 'sim.s.save', icon: Icons.save_outlined, filled: true),
+          ]),
+        ],
+      ),
+    );
+  }
 }

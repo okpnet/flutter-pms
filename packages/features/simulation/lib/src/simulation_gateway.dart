@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:graphql/client.dart';
+import 'package:pms_graphql/pms_graphql.dart' show AuditUserSource;
 import 'package:simulation_model/simulation_model.dart';
 
 /// 条件の取得元と MRP の事前検証の窓口。画面は、この型だけを知る。
@@ -28,6 +29,12 @@ abstract interface class ISimulationGateway {
 
   /// 見積の一覧(新しい順)。
   Future<List<QuotationRow>> listQuotations();
+
+  /// アプリの設定(`info_app.settings`)の全体。無いとき空。
+  Future<Map<String, Object?>> loadSettings();
+
+  /// アプリの設定の全体を書き戻す(書き込みは管理者だけ。DB も止める)。
+  Future<void> saveSettings(Map<String, Object?> settings);
 
   /// 見積 → 受注(`quotation_to_order`)。受注の番号を返す。
   Future<String> quotationToOrder({required String quotationId, String? orderNumber});
@@ -77,6 +84,9 @@ class SavedRun {
   final Map<String, Object?> summary;
 }
 
+/// 設定を書き換えられるか(管理者だけ。アプリが差し込む。既定は false)。
+final simulationCanManageProvider = Provider<bool>((ref) => false);
+
 /// 取得元の差し込み口。アプリが上書きする(既定は未設定で、使うと例外)。
 final simulationGatewayProvider = Provider<ISimulationGateway>(
   (ref) => throw StateError('simulationGatewayProvider が設定されていません'),
@@ -86,9 +96,13 @@ final simulationGatewayProvider = Provider<ISimulationGateway>(
 ///
 /// パターン: Adapter(生成されたモデルと、画面の [ISimulationGateway] を変換する)
 class GraphqlSimulationGateway implements ISimulationGateway {
-  GraphqlSimulationGateway(this.client);
+  GraphqlSimulationGateway(this.client, {this.auditUser});
 
   final GraphQLClient client;
+
+  /// 設定の書き込みの更新者(ログイン中の担当者)。
+  final AuditUserSource? auditUser;
+  String? _infoAppId;
 
   @override
   Future<Map<String, Object?>> snapshot({required int horizonDays}) async {
@@ -219,6 +233,47 @@ class GraphqlSimulationGateway implements ISimulationGateway {
   }
 
   @override
+  Future<Map<String, Object?>> loadSettings() async {
+    final r = await client.query(
+      QueryOptions(
+        document: documentNodeQuerySimulationSettingsPageRead,
+        variables: Variables$Query$SimulationSettingsPageRead(first: 1).toJson(),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = r.exception;
+    if (e != null) throw e;
+    final data = Query$SimulationSettingsPageRead.fromJson(Map<String, dynamic>.from(r.data!));
+    final node = (data.allInfoApps?.nodes ?? const []).firstOrNull;
+    if (node == null) return {};
+    _infoAppId = node.infoAppId;
+    final s = node.settings;
+    return s is Map ? Map<String, Object?>.from(s) : {};
+  }
+
+  @override
+  Future<void> saveSettings(Map<String, Object?> settings) async {
+    if (_infoAppId == null) await loadSettings();
+    final id = _infoAppId;
+    if (id == null) throw StateError('info_app が見つかりません');
+    final user = auditUser == null ? null : await auditUser!();
+    final r = await client.mutate(
+      MutationOptions(
+        document: documentNodeMutationSimulationSettingsPageEdit,
+        variables: Variables$Mutation$SimulationSettingsPageEdit(
+          infoAppId: id,
+          settings: settings,
+          updateUserId: user?.staffId,
+          updateUserHistoryId: user?.staffHistoryId,
+        ).toJson(),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = r.exception;
+    if (e != null) throw e;
+  }
+
+  @override
   Future<String> quotationToOrder({required String quotationId, String? orderNumber}) async {
     final r = await client.mutate(
       MutationOptions(
@@ -280,6 +335,15 @@ class SampleSimulationGateway implements ISimulationGateway {
   Future<List<SavedRun>> listRuns() async => List.of(_saved);
 
   final List<QuotationRow> _quotations = [];
+  Map<String, Object?> _settings = {};
+
+  @override
+  Future<Map<String, Object?>> loadSettings() async => Map<String, Object?>.from(_settings);
+
+  @override
+  Future<void> saveSettings(Map<String, Object?> settings) async {
+    _settings = Map<String, Object?>.from(settings);
+  }
 
   @override
   Future<void> registerQuotation({

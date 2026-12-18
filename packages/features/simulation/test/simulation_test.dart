@@ -167,6 +167,40 @@ void main() {
     expect(vm.error, isNotNull);
   });
 
+  test('設定の編集: 保存すると、計算に反映される。他の節は残る。不正な値は止める', () async {
+    final gw = SampleSimulationGateway(sampleSnapshot());
+    await gw.saveSettings({'stamp': {'keep': true}, 'simulation': {'trials': 200}});
+    final vm = SimulationViewModel(gateway: gw, canManage: true);
+    await vm.reload.execute();
+    await vm.loadSettings.execute();
+    expect(vm.settingsDraft['trials'], 200);
+
+    vm.setSettingNum('transferHours', 'abc');
+    await vm.saveSettings.execute();
+    expect((vm.saveSettings.lastError as SimulationInputException).kind, SimulationInputError.badSettings);
+
+    vm.setSettingNum('transferHours', '4');
+    vm.setSettingFlag('useDefectRate', true);
+    vm.setTemplateValue('quantity', '2');
+    await vm.saveSettings.execute();
+    expect(vm.saveSettings.lastError, isNull);
+    final saved = await gw.loadSettings();
+    expect(saved['stamp'], {'keep': true});
+    expect((saved['simulation'] as Map)['transferHours'], 4);
+    expect((saved['simulation'] as Map)['trials'], 200);
+    expect(((saved['simulation'] as Map)['futureOrderTemplate'] as Map)['quantity'], 2);
+
+    // 空にすると、その設定は消える
+    vm.setSettingNum('transferHours', '');
+    expect(vm.settingNum('transferHours'), isNull);
+  });
+
+  test('設定の編集: 管理者でなければ保存できない', () async {
+    final vm = SimulationViewModel(gateway: SampleSimulationGateway(sampleSnapshot()));
+    await vm.reload.execute();
+    expect(vm.saveSettings.canExecute, isFalse);
+  });
+
   testWidgets('画面: 結果の表・負荷のグラフ・前提が出る', (tester) async {
     tester.view.physicalSize = const Size(1400, 2400);
     tester.view.devicePixelRatio = 1;

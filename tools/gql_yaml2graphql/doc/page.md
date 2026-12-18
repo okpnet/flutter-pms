@@ -843,6 +843,8 @@
         +   SimRunDetail 台帳[SimRunDetailPage]<!--実行の条件・結果(JSON)-->
         +   SimCandidate 台帳[SimCandidatePage]<!--実行に使った候補の注文-->
         +   SimMrpResult 台帳[SimMrpResultPage]<!--MRP の事前検証の結果-->
+        +   SimulationSettings 台帳[SimulationSettingsPage]<!--シミュレーションの設定(info_app.settings の simulation の節)-->
+        +   SimulationSettings 情報[SimulationSettingsPageEdit]<!--管理者の画面だけ-->
     1.  simulation_model/quotation.yaml
         +   QuotationRegister 登録[QuotationRegisterPageCall]<!--見積の登録(DB 関数 quotation_register)-->
         +   QuotationToOrder 登録[QuotationToOrderPageCall]<!--見積 → 受注(DB 関数 quotation_to_order)-->

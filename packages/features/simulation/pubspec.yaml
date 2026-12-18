@@ -20,6 +20,8 @@ dependencies:
     path: ../../core/feature_shared
   screen_mvvm:
     path: ../../ui/screen_mvvm
+  pms_graphql:
+    path: ../../infra/pms_graphql
   graph_provider:
     path: ../../ui/graph_provider
   factory_sim:

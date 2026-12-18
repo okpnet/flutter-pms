@@ -127,3 +127,35 @@ SimMrpResultPage:
     - symbol
     - remarks
     - update_at
+
+# ---- シミュレーションの設定(info_app.settings の simulation の節)。読み取りは一般ユーザー、書き込みは管理者の画面だけ ----
+# info_app は固定の 1 件。設定は JSON(version と機能ごとのキー)で、simulation の節だけを差し替えて、全体を書き戻す。
+SimulationSettingsPage:
+  lightRead: true
+  kind: read
+  from: info_app
+  filter: true
+  defaultWhere:
+    - column: remove
+      operator: "="
+      value: false
+  columns:
+    - info_app_id
+    - name
+    - symbol
+    - revision
+    - settings
+    - update_at
+
+# 設定の更新(settings だけ。渡した列だけが変わる)。更新者は引数。書き込みは、DB でも管理者だけ(トリガー trg_00_admin_only_column。ADM01)
+SimulationSettingsPageEdit:
+  kind: edit
+  from: info_app
+  requiredWhere:
+    - info_app_id
+  withUpdater: true
+  columns:
+    - info_app_id
+    - settings
+    - update_user_id
+    - update_user_history_id

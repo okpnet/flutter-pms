@@ -9,6 +9,7 @@ export 'src/simulation_gateway.dart'
         SavedRun,
         SampleSimulationGateway,
         demoSimulationSnapshot,
+        simulationCanManageProvider,
         simulationGatewayProvider;
 export 'src/simulation_module.dart' show SimulationModule, simulationFeature;
 export 'src/simulation_view_model.dart'
