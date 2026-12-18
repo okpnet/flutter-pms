@@ -851,3 +851,4 @@
         +   QuotationToOrder 登録[QuotationToOrderPageCall]<!--見積 → 受注(DB 関数 quotation_to_order)-->
         +   Quotation 台帳[QuotationPage]
         +   QuotationDetail 台帳[QuotationDetailPage]
+        +   QuotationLost 情報[QuotationLostPageEdit]<!--失注・取り下げの印(lost だけ)-->

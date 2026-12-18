@@ -24,7 +24,9 @@
 1.  顧客の表示: 顧客の選択・見積の一覧には、顧客の「コード 名称」を出す(`SimulationCustomerPage`。言語コードの名称。名称が読めないときは受注の顧客の ID の先頭で代える)。
 1.  状態・区分をコード値で判定しない。入力の不備は例外の種類(`SimulationInputError`。設定の不正な値は `badSettings`)で持ち、画面が固定ラベル(`sim.error.<名前>`)にする。
 
+1.  見積の明細・失注・改訂: 一覧の「明細」で品目・数量・単価・特急・希望納期・回答納期を開閉する。「失注にする」は `lost` の印を付ける(戻せる。受注済みは DB の CHECK が止める。更新は `QuotationLostPageEdit`)。「改訂」は見積の明細を候補に読み込み、計算し直して「見積を登録」を押すと、改訂元(`parent_trans_quotation_id`)つきの新しい見積になる(元の見積は書き換えない)。ローカルの PostGraphile で、明細の取得・失注の切り替え・改訂元つきの登録を確認した。
+
 ## 未実施
-見積の明細の表示・失注の操作・改訂、DB の `info_access_path` への `/simulation` の登録(管理者以外がメニューで開くのに要る)。
+DB の `info_access_path` への `/simulation` の登録(管理者以外がメニューで開くのに要る)。
 
 使い方は `doc/contents/usage.md`、記録は `doc/log`。

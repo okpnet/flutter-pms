@@ -95,3 +95,16 @@ QuotationDetailPage:
     - symbol
     - remarks
     - update_at
+
+# 失注・取り下げの印(lost だけを更新。受注済みは DB の CHECK が止める。戻すときは false)
+QuotationLostPageEdit:
+  kind: edit
+  from: trans_quotation
+  requiredWhere:
+    - trans_quotation_id
+  withUpdater: true
+  columns:
+    - trans_quotation_id
+    - lost
+    - update_user_id
+    - update_user_history_id

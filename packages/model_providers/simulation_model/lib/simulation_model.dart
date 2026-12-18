@@ -10,6 +10,8 @@ export 'src/contents/sim_run_page_filter_spec.dart';
 export 'src/contents/simulation_customer_page_filter_spec.dart';
 export 'src/contents/simulation_settings_page_filter_spec.dart';
 export 'src/graphql/quotation_detail_page/quotation_detail_page_read.graphql.dart';
+export 'src/graphql/quotation_lost_page/quotation_lost_page_edit.graphql.dart';
+export 'src/graphql/quotation_lost_page/quotation_lost_page_remove.graphql.dart';
 export 'src/graphql/quotation_page/quotation_page_read.graphql.dart';
 export 'src/graphql/quotation_register_page/quotation_register_page_call.graphql.dart';
 export 'src/graphql/quotation_to_order_page/quotation_to_order_page_call.graphql.dart';

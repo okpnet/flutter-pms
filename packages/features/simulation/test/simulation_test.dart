@@ -167,6 +167,47 @@ void main() {
     expect(vm.error, isNotNull);
   });
 
+  test('見積: 明細の表示・失注の印・改訂(改訂元つきの新しい見積)', () async {
+    final vm = SimulationViewModel(gateway: SampleSimulationGateway(sampleSnapshot()));
+    await vm.reload.execute();
+    vm.addCandidate();
+    vm.candidates.single
+      ..customerId = 'C1'
+      ..unitPrice = 1200
+      ..quantity = 3;
+    await vm.registerQuotation.execute();
+    final q = vm.quotations.single;
+
+    await vm.showQuotationDetails(q.id);
+    expect(vm.quotationDetails[q.id]!.single.quantity, 3);
+    expect(vm.quotationDetails[q.id]!.single.unitPrice, 1200);
+    vm.hideQuotationDetails(q.id);
+    expect(vm.quotationDetails, isEmpty);
+
+    await vm.setLost(q.id, true);
+    expect(vm.quotations.single.lost, isTrue);
+    await vm.setLost(q.id, false);
+    expect(vm.quotations.single.lost, isFalse);
+
+    await vm.reviseQuotation(q);
+    expect(vm.reviseOf?.id, q.id);
+    expect(vm.candidates.single.quantity, 3);
+    expect(vm.candidates.single.unitPrice, 1200);
+    expect(vm.result, isNull); // 計算し直すまで登録できない
+    vm.run.execute();
+    vm.candidates.single.quantity = 5;
+    vm.run.execute();
+    await vm.registerQuotation.execute();
+    expect(vm.registerQuotation.lastError, isNull);
+    expect(vm.reviseOf, isNull);
+    expect(vm.quotations.length, 2);
+
+    // 受注済みは失注にできない
+    await vm.orderFromQuotation(vm.quotations.last.id);
+    await vm.setLost(vm.quotations.last.id, true);
+    expect(vm.error, isNotNull);
+  });
+
   test('設定の編集: 保存すると、計算に反映される。他の節は残る。不正な値は止める', () async {
     final gw = SampleSimulationGateway(sampleSnapshot());
     await gw.saveSettings({'stamp': {'keep': true}, 'simulation': {'trials': 200}});

@@ -333,6 +333,7 @@ type MstrStakeholdersConnection {
 
 type Mutation {
   updateInfoAppByInfoAppId(input: UpdateInfoAppByInfoAppIdInput!): UpdateInfoAppPayload
+  updateTransQuotationByTransQuotationId(input: UpdateTransQuotationByTransQuotationIdInput!): UpdateTransQuotationPayload
   quotationRegister(input: QuotationRegisterInput!): QuotationRegisterPayload
   quotationToOrder(input: QuotationToOrderInput!): QuotationToOrderPayload
   simMrpPreview(input: SimMrpPreviewInput!): SimMrpPreviewPayload
@@ -512,6 +513,10 @@ type TransQuotationsConnection {
 
 type UpdateInfoAppPayload {
   infoApp: InfoApp
+}
+
+type UpdateTransQuotationPayload {
+  transQuotation: TransQuotation
 }
 
 input BigFloatFilter {
@@ -1055,6 +1060,13 @@ input TransQuotationFilter {
   not: TransQuotationFilter
 }
 
+input TransQuotationPatch {
+  lost: Boolean
+  updateUserId: UUID
+  updateUserHistoryId: UUID
+  remove: Boolean
+}
+
 input UUIDFilter {
   isNull: Boolean
   equalTo: UUID
@@ -1072,4 +1084,9 @@ input UUIDFilter {
 input UpdateInfoAppByInfoAppIdInput {
   infoAppPatch: InfoAppPatch!
   infoAppId: UUID!
+}
+
+input UpdateTransQuotationByTransQuotationIdInput {
+  transQuotationPatch: TransQuotationPatch!
+  transQuotationId: UUID!
 }

@@ -25,7 +25,14 @@ abstract interface class ISimulationGateway {
     DateTime? validUntil,
     bool submit = false,
     String? remarks,
+    String? parentId,
   });
+
+  /// 見積の明細(1 見積分)。
+  Future<List<QuotationDetailRow>> listQuotationDetails(String quotationId);
+
+  /// 失注・取り下げの印を付ける(戻すときは false)。受注済みは DB が止める。
+  Future<void> setQuotationLost({required String quotationId, required bool lost});
 
   /// 見積の一覧(新しい順)。
   Future<List<QuotationRow>> listQuotations();
@@ -82,6 +89,24 @@ class QuotationRow {
   final bool ordered;
   final bool lost;
   final String? remarks;
+}
+
+/// 見積の明細の 1 行(提出時の値)。
+class QuotationDetailRow {
+  const QuotationDetailRow({
+    required this.itemId,
+    required this.quantity,
+    this.unitPrice,
+    this.express = false,
+    this.desiredDue,
+    this.answerDue,
+  });
+  final String itemId;
+  final double quantity;
+  final double? unitPrice;
+  final bool express;
+  final DateTime? desiredDue;
+  final DateTime? answerDue;
 }
 
 /// 保存した 1 回のシミュレーション(一覧の 1 行)。
@@ -211,6 +236,7 @@ class GraphqlSimulationGateway implements ISimulationGateway {
     DateTime? validUntil,
     bool submit = false,
     String? remarks,
+    String? parentId,
   }) async {
     final r = await client.mutate(
       MutationOptions(
@@ -221,6 +247,7 @@ class GraphqlSimulationGateway implements ISimulationGateway {
           pValidUntil: validUntil?.toIso8601String().substring(0, 10),
           pSubmit: submit,
           pRemarks: remarks,
+          pParentId: parentId,
         ).toJson(),
         fetchPolicy: FetchPolicy.noCache,
       ),
@@ -257,6 +284,58 @@ class GraphqlSimulationGateway implements ISimulationGateway {
             approvalRequired: n.transApprovalPatternId != null,
           ),
     ];
+  }
+
+  @override
+  Future<List<QuotationDetailRow>> listQuotationDetails(String quotationId) async {
+    final r = await client.query(
+      QueryOptions(
+        document: documentNodeQueryQuotationDetailPageRead,
+        variables: Variables$Query$QuotationDetailPageRead(
+          first: 100,
+          filter: Input$TransQuotationDetailFilter(transQuotationId: Input$UUIDFilter(equalTo: quotationId)),
+        ).toJson(),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = r.exception;
+    if (e != null) throw e;
+    final data = Query$QuotationDetailPageRead.fromJson(Map<String, dynamic>.from(r.data!));
+    final rows = [
+      for (final n in data.allTransQuotationDetails?.nodes ?? const [])
+        if (n != null)
+          (
+            symbol: n.symbol ?? '',
+            row: QuotationDetailRow(
+              itemId: n.itemId,
+              quantity: double.tryParse(n.quantity) ?? 0,
+              unitPrice: n.unitPrice == null ? null : double.tryParse(n.unitPrice!),
+              express: n.express,
+              desiredDue: n.desiredDue,
+              answerDue: n.answerDue,
+            ),
+          ),
+    ]..sort((a, b) => a.symbol.compareTo(b.symbol));
+    return [for (final x in rows) x.row];
+  }
+
+  @override
+  Future<void> setQuotationLost({required String quotationId, required bool lost}) async {
+    final user = auditUser == null ? null : await auditUser!();
+    final r = await client.mutate(
+      MutationOptions(
+        document: documentNodeMutationQuotationLostPageEdit,
+        variables: Variables$Mutation$QuotationLostPageEdit(
+          transQuotationId: quotationId,
+          lost: lost,
+          updateUserId: user?.staffId,
+          updateUserHistoryId: user?.staffHistoryId,
+        ).toJson(),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = r.exception;
+    if (e != null) throw e;
   }
 
   String? _languageId;
@@ -410,6 +489,7 @@ class SampleSimulationGateway implements ISimulationGateway {
   Future<List<SavedRun>> listRuns() async => List.of(_saved);
 
   final List<QuotationRow> _quotations = [];
+  final Map<String, List<QuotationDetailRow>> _details = {};
   Map<String, Object?> _settings = {};
 
   @override
@@ -427,8 +507,20 @@ class SampleSimulationGateway implements ISimulationGateway {
     DateTime? validUntil,
     bool submit = false,
     String? remarks,
+    String? parentId,
   }) async {
     final n = _quotations.length + 1;
+    _details['sample-quotation-$n'] = [
+      for (final d in details)
+        QuotationDetailRow(
+          itemId: d['item_id'] as String,
+          quantity: (d['quantity'] as num).toDouble(),
+          unitPrice: (d['unit_price'] as num?)?.toDouble(),
+          express: d['express'] == true,
+          desiredDue: DateTime.tryParse('${d['desired_due'] ?? ''}'),
+          answerDue: DateTime.tryParse('${d['answer_due'] ?? ''}'),
+        ),
+    ];
     _quotations.insert(
       0,
       QuotationRow(
@@ -447,6 +539,29 @@ class SampleSimulationGateway implements ISimulationGateway {
 
   @override
   Future<List<QuotationRow>> listQuotations() async => List.of(_quotations);
+
+  @override
+  Future<List<QuotationDetailRow>> listQuotationDetails(String quotationId) async => List.of(_details[quotationId] ?? const []);
+
+  @override
+  Future<void> setQuotationLost({required String quotationId, required bool lost}) async {
+    final i = _quotations.indexWhere((q) => q.id == quotationId);
+    if (i < 0) throw StateError('見積が見つかりません');
+    final q = _quotations[i];
+    if (q.ordered) throw StateError('受注済みの見積は失注にできません');
+    _quotations[i] = QuotationRow(
+      id: q.id,
+      stakeholderId: q.stakeholderId,
+      symbol: q.symbol,
+      quotedAt: q.quotedAt,
+      validUntil: q.validUntil,
+      submittedAt: q.submittedAt,
+      ordered: false,
+      lost: lost,
+      remarks: q.remarks,
+      approvalRequired: q.approvalRequired,
+    );
+  }
 
   @override
   Future<List<CustomerOption>> listCustomers() async {

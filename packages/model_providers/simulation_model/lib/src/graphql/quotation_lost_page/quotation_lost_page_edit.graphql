@@ -1,0 +1,27 @@
+# quotation_lost_page画面 - Edit(ミューテーション)
+#
+# 画面仕様: gql/*.yaml #QuotationLostPageEdit
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+mutation QuotationLostPageEdit(
+  $transQuotationId: UUID!
+  $lost: Boolean
+  $updateUserId: UUID
+  $updateUserHistoryId: UUID
+) {
+  updateTransQuotationByTransQuotationId(
+    input: {
+      transQuotationId: $transQuotationId
+      transQuotationPatch: {
+        lost: $lost
+        updateUserId: $updateUserId
+        updateUserHistoryId: $updateUserHistoryId
+      }
+    }
+  ) {
+    transQuotation {
+      transQuotationId
+      lost
+    }
+  }
+}

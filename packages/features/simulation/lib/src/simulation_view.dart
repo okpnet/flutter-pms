@@ -562,7 +562,12 @@ class _QuotationPanel extends StatelessWidget {
             ],
             SizedBox(height: d.gap),
             if (vm.quotations.isEmpty) Text(context.label('sim.q.empty'), style: d.body),
-            for (final q in vm.quotations)
+            if (vm.reviseOf != null)
+              Row(children: [
+                Expanded(child: Text(context.label('sim.q.revising', args: {'n': vm.reviseOf!.symbol}), style: d.body)),
+                TextButton(onPressed: vm.cancelRevise, child: Text(context.label('sim.q.revise_cancel'))),
+              ]),
+            for (final q in vm.quotations) ...[
               ListTile(
                 dense: true,
                 title: Text('${q.symbol}  ${_date(q.quotedAt)}'),
@@ -572,15 +577,57 @@ class _QuotationPanel extends StatelessWidget {
                   if (q.approvalRequired && !q.ordered) context.label('sim.q.approval'),
                   if (q.remarks != null && q.remarks!.isNotEmpty) q.remarks!,
                 ].join(' / ')),
-                trailing: q.ordered
-                    ? Text(context.label('sim.q.ordered'))
-                    : q.lost
-                        ? Text(context.label('sim.q.lost'))
-                        : TextButton(
-                            onPressed: () => vm.orderFromQuotation(q.id),
-                            child: Text(context.label('sim.q.to_order')),
-                          ),
+                trailing: Wrap(
+                  spacing: 4,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    TextButton(
+                      onPressed: () => vm.quotationDetails.containsKey(q.id)
+                          ? vm.hideQuotationDetails(q.id)
+                          : vm.showQuotationDetails(q.id),
+                      child: Text(context.label(vm.quotationDetails.containsKey(q.id) ? 'sim.q.hide' : 'sim.q.details')),
+                    ),
+                    TextButton(onPressed: () => vm.reviseQuotation(q), child: Text(context.label('sim.q.revise'))),
+                    if (q.ordered)
+                      Text(context.label('sim.q.ordered'))
+                    else ...[
+                      TextButton(
+                        onPressed: () => vm.setLost(q.id, !q.lost),
+                        child: Text(context.label(q.lost ? 'sim.q.unmark_lost' : 'sim.q.mark_lost')),
+                      ),
+                      if (q.lost)
+                        Text(context.label('sim.q.lost'))
+                      else
+                        TextButton(
+                          onPressed: () => vm.orderFromQuotation(q.id),
+                          child: Text(context.label('sim.q.to_order')),
+                        ),
+                    ],
+                  ],
+                ),
               ),
+              if (vm.quotationDetails[q.id] case final ds?)
+                Padding(
+                  padding: const EdgeInsets.only(left: 32, bottom: 8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (final x in ds)
+                        Text(
+                          [
+                            vm.itemCode(x.itemId),
+                            '×${x.quantity}',
+                            if (x.unitPrice != null) '@${x.unitPrice}',
+                            if (x.express) '★',
+                            if (x.desiredDue != null) _date(x.desiredDue).substring(0, 10),
+                            if (x.answerDue != null) '→ ${_date(x.answerDue).substring(0, 10)}',
+                          ].join('  '),
+                          style: d.body,
+                        ),
+                    ],
+                  ),
+                ),
+            ],
           ],
         ),
       );

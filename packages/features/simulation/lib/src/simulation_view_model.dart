@@ -177,6 +177,12 @@ class SimulationViewModel extends ViewModel {
   List<QuotationRow> quotations = const [];
   String? lastOrderNumber;
 
+  /// 改訂元の見積(改訂の候補を読み込んだあと、登録するまで)。
+  QuotationRow? reviseOf;
+
+  /// 開いている見積の明細(見積の ID → 明細)。
+  final Map<String, List<QuotationDetailRow>> quotationDetails = {};
+
   /// 保存のときの備考。
   String? remarks;
   List<SavedRun> history = const [];
@@ -184,6 +190,14 @@ class SimulationViewModel extends ViewModel {
   Map<String, Object?>? _snapshot;
   List<({String id, String code})> items = const [];
   List<CustomerOption> customers = const [];
+
+  /// 品目のコード(分からないときは ID の先頭)。
+  String itemCode(String id) {
+    for (final i in items) {
+      if (i.id == id) return i.code;
+    }
+    return id.length > 8 ? id.substring(0, 8) : id;
+  }
 
   /// 顧客の表示(「コード 名称」。分からないときは ID の先頭)。
   String customerLabel(String? id) {
@@ -384,7 +398,9 @@ class SimulationViewModel extends ViewModel {
       validUntil: validUntil,
       submit: submitQuotation,
       remarks: (remarks == null || remarks!.isEmpty) ? null : remarks,
+      parentId: reviseOf?.id,
     );
+    reviseOf = null;
     await _loadQuotations();
   }
 
@@ -401,6 +417,58 @@ class SimulationViewModel extends ViewModel {
     if (n == null) return;
     lastOrderNumber = n;
     await _loadQuotations();
+  }
+
+  /// 見積の明細を読む(開くとき)。
+  Future<void> showQuotationDetails(String quotationId) async {
+    final list = await runBusy(() => gateway.listQuotationDetails(quotationId));
+    if (list == null) return;
+    quotationDetails[quotationId] = list;
+    notifyListeners();
+  }
+
+  /// 明細の表示を閉じる。
+  void hideQuotationDetails(String quotationId) {
+    quotationDetails.remove(quotationId);
+    notifyListeners();
+  }
+
+  /// 失注の印を付ける・戻す。
+  Future<void> setLost(String quotationId, bool lost) async {
+    final ok = await runBusy(() async {
+      await gateway.setQuotationLost(quotationId: quotationId, lost: lost);
+      return true;
+    });
+    if (ok == null) return;
+    await _loadQuotations();
+  }
+
+  /// 改訂: 見積の明細を候補に読み込む。計算し直して「見積を登録」を押すと、改訂元つきの新しい見積になる。
+  Future<void> reviseQuotation(QuotationRow q) async {
+    final list = await runBusy(() => gateway.listQuotationDetails(q.id));
+    if (list == null || list.isEmpty) return;
+    candidates
+      ..clear()
+      ..addAll([
+        for (final d in list)
+          CandidateInput(
+            itemId: d.itemId,
+            quantity: d.quantity,
+            express: d.express,
+            desiredDue: d.desiredDue,
+            customerId: q.stakeholderId,
+            unitPrice: d.unitPrice,
+          ),
+      ]);
+    reviseOf = q;
+    result = null;
+    notifyListeners();
+  }
+
+  /// 改訂をやめる(候補はそのまま)。
+  void cancelRevise() {
+    reviseOf = null;
+    notifyListeners();
   }
 
   /// 候補を入れる前の、同じ受注の余裕日数(影響の比較用)。
