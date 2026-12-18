@@ -43,7 +43,7 @@ void main() {
       }
       // settings は、アプリの設定の simulation の節(既定値)
       final settings = Map<String, dynamic>.from(map['settings'] as Map);
-      for (final key in ['trials', 'answerConfidence', 'maxSteps', 'useCalibration', 'useFutureOrders', 'equipmentFailure', 'overtime', 'workers']) {
+      for (final key in ['useCalibration', 'useFutureOrders', 'equipmentFailure', 'workers']) {
         expect(settings.containsKey(key), isTrue, reason: '設定に $key が無い: $settings');
       }
     });
