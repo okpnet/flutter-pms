@@ -2,7 +2,7 @@
   "formatVersion": 3,
   "appVersion": "0.1.0",
   "id": 538067658,
-  "nextId": 6420,
+  "nextId": 6421,
   "properties": {
     "outputFileName": "pms_test",
     "outputFolder": "",
@@ -11969,6 +11969,36 @@
         4055,
         4119,
         4137,
+        1995
+      ],
+      "schema": "tests"
+    },
+    {
+      "id": 6420,
+      "kind": "function",
+      "name": "quotation_to_order",
+      "external": false,
+      "call": {
+        "postgresql": "",
+        "mysql": "",
+        "sqlserver": "",
+        "sqlite": ""
+      },
+      "bodies": {
+        "postgresql": "CREATE OR REPLACE FUNCTION tests.quotation_to_order(\n    p_quotation_id uuid,\n    p_order_number varchar DEFAULT NULL,\n    p_customer_order_number varchar DEFAULT NULL,\n    p_remarks varchar DEFAULT NULL,\n    p_staff_id uuid DEFAULT NULL\n) RETURNS tests.trans_order AS $$\nDECLARE\n    v_st record; v_q tests.trans_quotation; v_o tests.trans_order; d record;\n    v_n integer; v_pending integer; v_due timestamp; v_deadline timestamp;\nBEGIN\n    SELECT * INTO v_st FROM tests.op_staff(p_staff_id);\n    SELECT * INTO v_q FROM tests.trans_quotation AS q WHERE q.trans_quotation_id = p_quotation_id AND q.remove IS FALSE FOR UPDATE;\n    IF NOT FOUND THEN\n        RAISE EXCEPTION '見積が見つかりません (%)', p_quotation_id USING ERRCODE = 'OPR01';\n    END IF;\n    IF v_q.ordered THEN RAISE EXCEPTION 'すでに受注になっています (%)', v_q.symbol USING ERRCODE = 'OPR03'; END IF;\n    IF v_q.lost THEN RAISE EXCEPTION '失注・取り下げの見積は受注にできません (%)', v_q.symbol USING ERRCODE = 'OPR03'; END IF;\n    -- 承認が済んでいること(承認の段が 0 件、またはすべての段の最新の判断が承認)\n    IF v_q.trans_approval_pattern_id IS NOT NULL THEN\n        SELECT count(*) INTO v_pending\n        FROM tests.trans_preapproval AS p\n        WHERE p.trans_approval_pattern_id = v_q.trans_approval_pattern_id AND p.remove IS FALSE\n          AND NOT COALESCE((SELECT r.approved FROM tests.trans_approved AS r WHERE r.trans_preapproval_id = p.trans_preapproval_id AND r.remove IS FALSE\n                            ORDER BY r.update_at DESC LIMIT 1), false);\n        IF v_pending > 0 THEN\n            RAISE EXCEPTION '承認が済んでいない見積は受注にできません (%)', v_q.symbol USING ERRCODE = 'OPR03';\n        END IF;\n    END IF;\n    SELECT count(*) INTO v_n FROM tests.trans_quotation_detail AS qd WHERE qd.trans_quotation_id = v_q.trans_quotation_id AND qd.remove IS FALSE;\n    IF v_n = 0 THEN RAISE EXCEPTION '見積に明細がありません (%)', v_q.symbol USING ERRCODE = 'OPR01'; END IF;\n    IF EXISTS (SELECT 1 FROM tests.trans_quotation_detail AS qd WHERE qd.trans_quotation_id = v_q.trans_quotation_id AND qd.remove IS FALSE AND qd.unit_price IS NULL) THEN\n        RAISE EXCEPTION '単価の無い明細は受注にできません (%)', v_q.symbol USING ERRCODE = 'OPR02';\n    END IF;\n\n    -- 受注(受注番号は、省略時は見積番号。納期は明細の最も遅い日)\n    SELECT max(COALESCE(qd.answer_due, qd.desired_due)) INTO v_deadline\n    FROM tests.trans_quotation_detail AS qd WHERE qd.trans_quotation_id = v_q.trans_quotation_id AND qd.remove IS FALSE;\n    INSERT INTO tests.trans_order (order_number, customer_order_number, stakeholder_history_id, stakeholder_id,\n        order_processing_date, delivery_date, deadline, remarks, update_user_id, update_user_history_id)\n    VALUES (COALESCE(NULLIF(p_order_number, ''), v_q.symbol), p_customer_order_number, v_q.stakeholder_history_id, v_q.stakeholder_id,\n        now(), v_deadline, v_deadline, COALESCE(p_remarks, v_q.remarks), v_st.staff_id, v_st.staff_history_id)\n    RETURNING * INTO v_o;\n\n    FOR d IN SELECT * FROM tests.trans_quotation_detail AS qd\n             WHERE qd.trans_quotation_id = v_q.trans_quotation_id AND qd.remove IS FALSE ORDER BY qd.symbol LOOP\n        v_due := COALESCE(d.answer_due, d.desired_due);\n        INSERT INTO tests.trans_order_detail (trans_order_id, item_history_id, item_id, quantity, unit_price, delivery_date, deadline,\n            remarks, update_user_id, update_user_history_id)\n        VALUES (v_o.trans_order_id, d.item_history_id, d.item_id, d.quantity, d.unit_price, v_due, v_due,\n            d.remarks, v_st.staff_id, v_st.staff_history_id);\n    END LOOP;\n\n    UPDATE tests.trans_quotation SET ordered = TRUE, trans_order_id = v_o.trans_order_id,\n        update_user_id = v_st.staff_id, update_user_history_id = v_st.staff_history_id\n    WHERE trans_quotation_id = v_q.trans_quotation_id;\n    RETURN v_o;\nEND\n$$ LANGUAGE plpgsql VOLATILE;",
+        "mysql": "",
+        "sqlserver": "",
+        "sqlite": ""
+      },
+      "comment": "見積 → 受注(1 見積 = 1 受注・複数明細。1トランザクション)。承認が済んでいない・すでに受注・失注の見積、単価の無い明細は変換できない。納期は明細の回答納期(無ければ希望の納期)。見積に ordered と trans_order_id を付ける。戻り値は受注",
+      "args": "uuid, varchar, varchar, varchar, uuid",
+      "dependsOnTableIds": [
+        6318,
+        6337,
+        3221,
+        3077,
+        2427,
+        2380,
         1995
       ],
       "schema": "tests"
@@ -55123,15 +55153,6 @@
       ],
       "indexes": [],
       "uniques": [
-        {
-          "id": 4442,
-          "nameMode": "manual",
-          "name": "trans_order_detail_ix1",
-          "columnIds": [
-            3079
-          ],
-          "nullsNotDistinct": false
-        },
         {
           "id": 4443,
           "nameMode": "manual",

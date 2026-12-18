@@ -3040,7 +3040,7 @@ input TransOrderFilter {
   updateUserId: UUIDFilter
   updateUserHistoryId: UUIDFilter
   remove: BooleanFilter
-  transOrderDetailByTransOrderIdExists: Boolean
+  transOrderDetailsByTransOrderIdExist: Boolean
   transShippingOrdersByTransOrderIdExist: Boolean
   transSuppliesByTransOrderIdExist: Boolean
   transReturnsByTransOrderIdExist: Boolean
