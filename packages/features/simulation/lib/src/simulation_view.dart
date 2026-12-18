@@ -279,6 +279,7 @@ class _CandidatesPanel extends StatelessWidget {
       ),
     ],
     child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (var i = 0; i < vm.candidates.length; i++)
           Padding(
@@ -334,7 +335,7 @@ class _CandidateRow extends StatelessWidget {
         SizedBox(
           width: 100,
           child: TextFormField(
-            initialValue: '${c.quantity}',
+            initialValue: _num(c.quantity),
             decoration: InputDecoration(
               labelText: context.label('sim.quantity'),
               isDense: true,
@@ -359,7 +360,7 @@ class _CandidateRow extends StatelessWidget {
           SizedBox(
             width: 110,
             child: TextFormField(
-              initialValue: c.unitPrice?.toString() ?? '',
+              initialValue: c.unitPrice == null ? '' : _num(c.unitPrice!),
               decoration: InputDecoration(
                 labelText: context.label('sim.q.unit_price'),
                 isDense: true,
@@ -402,6 +403,10 @@ class _CandidateRow extends StatelessWidget {
     );
   }
 }
+
+/// 整数なら小数を出さない(3.0 → 3)。
+String _num(double v) =>
+    v == v.roundToDouble() ? v.toInt().toString() : v.toString();
 
 String _date(DateTime? t) => t == null
     ? ''
@@ -723,6 +728,11 @@ class _QuotationPanel extends StatelessWidget {
               },
             ),
             ActionButton(
+              action: vm.run,
+              labelKey: 'sim.run',
+              icon: Icons.play_arrow,
+            ),
+            ActionButton(
               action: vm.registerQuotation,
               labelKey: 'sim.q.register',
               icon: Icons.request_quote_outlined,
@@ -735,34 +745,47 @@ class _QuotationPanel extends StatelessWidget {
             ),
           ],
         ),
-        if (vm.lastOrderNumber != null) ...[
-          SizedBox(height: d.gap),
-          Text(
-            context.label('sim.q.order_done', args: {'n': vm.lastOrderNumber}),
-            style: d.body,
+        // 状態の行は、高さを固定する(出たり消えたりして、下の行のボタンが動かないように)
+        SizedBox(
+          height: 44,
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: vm.reviseOf != null
+                ? Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          context.label(
+                            'sim.q.revising',
+                            args: {'n': vm.reviseOf!.symbol},
+                          ),
+                          style: d.body,
+                        ),
+                      ),
+                      TextButton(
+                        onPressed: vm.cancelRevise,
+                        child: Text(context.label('sim.q.revise_cancel')),
+                      ),
+                    ],
+                  )
+                : vm.lastOrderNumber != null
+                ? Text(
+                    context.label(
+                      'sim.q.order_done',
+                      args: {'n': vm.lastOrderNumber},
+                    ),
+                    style: d.body,
+                  )
+                : vm.result == null
+                ? Text(
+                    context.label('sim.error.noResult'),
+                    style: d.body.copyWith(color: d.muted),
+                  )
+                : const SizedBox.shrink(),
           ),
-        ],
-        SizedBox(height: d.gap),
+        ),
         if (vm.quotations.isEmpty)
           Text(context.label('sim.q.empty'), style: d.body),
-        if (vm.reviseOf != null)
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  context.label(
-                    'sim.q.revising',
-                    args: {'n': vm.reviseOf!.symbol},
-                  ),
-                  style: d.body,
-                ),
-              ),
-              TextButton(
-                onPressed: vm.cancelRevise,
-                child: Text(context.label('sim.q.revise_cancel')),
-              ),
-            ],
-          ),
         for (final q in vm.quotations) ...[
           ListTile(
             dense: true,
@@ -829,9 +852,9 @@ class _QuotationPanel extends StatelessWidget {
                     Text(
                       [
                         vm.itemCode(x.itemId),
-                        '×${x.quantity}',
-                        if (x.unitPrice != null) '@${x.unitPrice}',
-                        if (x.express) '★',
+                        '×${_num(x.quantity)}',
+                        if (x.unitPrice != null) '@${_num(x.unitPrice!)}',
+                        if (x.express) context.label('sim.express'),
                         if (x.desiredDue != null)
                           _date(x.desiredDue).substring(0, 10),
                         if (x.answerDue != null)
