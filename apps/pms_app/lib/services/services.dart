@@ -14,4 +14,5 @@ export 'approval/approval_overrides.dart';
 export 'announcement/announcement_overrides.dart';
 export 'exchange/exchange_overrides.dart';
 export 'report/report_overrides.dart';
+export 'simulation/simulation_overrides.dart';
 export 'money/money_overrides.dart';

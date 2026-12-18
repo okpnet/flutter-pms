@@ -130,6 +130,7 @@ Future<List<Override>> exampleOverrides(
     ...moneyOverrides(),
     ...exchangeOverrides(),
     ...reportOverrides(),
+    ...simulationOverrides(),
     entityFileTransferProvider.overrideWith(PocketBaseEntityFileTransfer.new),
     ...graphqlOverrides(),
     // 通知(メモリ上の見本。題名・本文は、DB に言語別で持つ値と同じ形)。ダッシュボードの未読通知・通知の一覧を確かめる
@@ -191,6 +192,7 @@ Future<List<Override>> _liveOverrides(ILoggerProvider logger) async {
     ...moneyOverrides(),
     ...exchangeOverrides(),
     ...reportOverrides(),
+    ...simulationOverrides(),
     entityFileTransferProvider.overrideWith(PocketBaseEntityFileTransfer.new),
     ...graphqlOverrides(),
     pbConnectionProvider.overrideWithValue(connection),

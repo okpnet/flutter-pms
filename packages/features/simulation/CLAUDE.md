@@ -1,0 +1,26 @@
+# CLAUDE.md
+
+生産シミュレーション(納期の調整・MRP の事前検証)。ルートの `CLAUDE.md` の規則を適用する。計算は `packages/foundation/factory_sim`(決定的。方針は `issue/20261218_0002.md`)、画面は MVVM(`screen_mvvm`)。メニューは「生産」、パスは `/simulation`。
+
+## 構成
+| 場所 | 内容 |
+|---|---|
+| `lib/simulation_api.dart` | 契約(遷移先 `simulationDestination`・パス) |
+| `lib/simulation.dart` | 実装の入口(アプリだけが読み込む) |
+| `lib/src/simulation_gateway.dart` | `ISimulationGateway`(条件の取得 `snapshot`・MRP の事前検証 `mrpPreview`)。`GraphqlSimulationGateway`(`simulation_model`)・`SampleSimulationGateway`(メモリの見本。`demoSimulationSnapshot`)・差し込み口 `simulationGatewayProvider` |
+| `lib/src/simulation_view_model.dart` | 状態・操作(条件の読み込み・候補・設定の上書き・再計算・MRP の事前検証) |
+| `lib/src/simulation_view.dart` | 画面(タブ: 納期の調整・MRP の事前検証) |
+| `lib/src/simulation_labels.dart` | 固定ラベル(日本語・英語) |
+
+## 仕様
+1.  条件は DB から 1 回だけ読み(`simulation_snapshot`)、候補・設定を変えての再計算は、読み込んだ条件の上で行う(通信しない。同じ入力は同じ結果)。条件を新しくするのは「条件を読み込む」。
+1.  納期の調整: 候補の注文(品目・数量・希望納期・特急)を入れて計算すると、候補の完了日と、**既存の受注の余裕日数の変化**(候補なしの結果との差)が出る。特急の候補は先頭に入り、既存の受注が遅れるかどうかが分かる。
+1.  設備の負荷は `graph_provider` の `BarLineGraph`(棒 = 稼働時間、折れ線 = 能力の時間。軸を共有)で、時・日・週・月・年と設備を切り替えて出す。帯(P10〜P90)は無い(乱数を使わない)。
+1.  「モデルの前提」を結果と一緒に常に出す。入力が足りない条件(移動時間・段取り替えなど)は「要入力」の印で示し、既定の値で計算したことを伝える。
+1.  MRP の事前検証(`sim_mrp_preview`): 候補を仮の受注にして MRP を実行し、提案・ペギング・負荷の件数を出す。運用のデータは巻き戻る。顧客・希望納期が要る。**待ち時間が長い**(全受注の MRP は 100 件で約 5 秒)ため、GraphQL クライアントの待ち時間の上限(標準 20 秒)に注意する。
+1.  状態・区分をコード値で判定しない。入力の不備は例外の種類(`SimulationInputError`)で持ち、画面が固定ラベル(`sim.error.<名前>`)にする。
+
+## 未実施
+履歴(`sim_run` の保存と一覧。`sim_save`)、見積(`quotation_register`・`quotation_to_order`)の画面、顧客の名前の表示、DB の `info_access_path` への `/simulation` の登録(管理者以外がメニューで開くのに要る)、設定(`info_app.settings.simulation`)の編集画面。
+
+使い方は `doc/contents/usage.md`、記録は `doc/log`。

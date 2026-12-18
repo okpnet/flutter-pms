@@ -52,6 +52,7 @@ Future<void> main() async {
         ...exchangeOverrides(),
         //帳票(レポートマスタ)の管理(画面の標準にする)は管理者だけ
         ...reportOverrides(),
+        ...simulationOverrides(),
         //ファイルの項目の出し入れ(PocketBase の共有ファイル)
         entityFileTransferProvider.overrideWith(PocketBaseEntityFileTransfer.new),
         //画面の取得元(GRAPHQL_URL を指定したときだけ GraphQL 版)

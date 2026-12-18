@@ -1,0 +1,33 @@
+name: simulation
+description: "生産シミュレーション(納期の調整・MRP の事前検証)。計算は factory_sim(決定的)、画面は MVVM(screen_mvvm)。"
+version: 0.0.1
+publish_to: none
+
+resolution: workspace
+
+environment:
+  sdk: ^3.12.2 # Managed by Melos, change it in the bootstrap config of the root pubspec.yaml
+  flutter: ">=1.17.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.4.3 # Managed by Melos, change it in the bootstrap config of the root pubspec.yaml
+  graphql: ^5.2.3
+  simulation_model:
+    path: ../../model_providers/simulation_model
+  feature_shared:
+    path: ../../core/feature_shared
+  screen_mvvm:
+    path: ../../ui/screen_mvvm
+  graph_provider:
+    path: ../../ui/graph_provider
+  factory_sim:
+    path: ../../foundation/factory_sim
+  localized_values:
+    path: ../../foundation/localized_values
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0 # Managed by Melos, change it in the bootstrap config of the root pubspec.yaml

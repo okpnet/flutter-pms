@@ -68,6 +68,8 @@ dependencies:
     path: ../../packages/features/plan_change
   report:
     path: ../../packages/features/report
+  simulation:
+    path: ../../packages/features/simulation
   production_plan:
     path: ../../packages/features/production_plan
   production_process:

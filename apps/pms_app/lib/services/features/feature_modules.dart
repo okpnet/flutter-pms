@@ -19,6 +19,7 @@ import 'package:quality/quality.dart';
 import 'package:quality_common/quality_common.dart';
 import 'package:quality_document/quality_document.dart';
 import 'package:report/report.dart';
+import 'package:simulation/simulation.dart';
 import 'package:resource/resource.dart';
 import 'package:sales/sales.dart';
 import 'package:shared_master/shared_master.dart';
@@ -70,6 +71,8 @@ const List<FeatureModule> featureModules = [
   AnnouncementModule(),
   // 帳票の出力(MVVM の機能。メニューは「帳票」のグループ)
   ReportModule(),
+  // 生産シミュレーション(納期の調整・MRP の事前検証。MVVM の機能)
+  SimulationModule(),
   // 承認一覧(各メニューのグループの末尾に並ぶよう、最後に置く)
   ApprovalModule(),
   // 照会(閲覧のみの台帳を、メニューのグループごとにタブで 1 画面にまとめる)
