@@ -209,7 +209,7 @@ class GraphqlSimulationGateway implements ISimulationGateway {
             id: n.transQuotationId,
             symbol: n.symbol ?? '',
             quotedAt: n.quotedAt,
-            validUntil: n.validUntil,
+            validUntil: n.validUntil == null ? null : DateTime.tryParse(n.validUntil!),
             submittedAt: n.submittedAt,
             ordered: n.ordered,
             lost: n.lost,
