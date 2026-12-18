@@ -10,6 +10,34 @@ abstract interface class ISimulationGateway {
   /// `sim_mrp_preview`(DB の関数)の戻り。運用の表は何も変わらない(巻き戻す)。
   /// [candidates] は、顧客(`stakeholder_id`)・品目(`item_id`)・数量・納期(`deadline`)を持つ。
   Future<Map<String, Object?>> mrpPreview({required List<Map<String, Object?>> candidates});
+
+  /// 結果の保存(`sim_save`。追記のみ)。[snapshot] は条件(候補を含む)、[result] は結果(`answer_due`・`summary` を持てる)。
+  Future<void> saveRun({required Map<String, Object?> snapshot, required Map<String, Object?> result, String? remarks});
+
+  /// 保存した結果の一覧(新しい順)。
+  Future<List<SavedRun>> listRuns();
+}
+
+/// 保存した 1 回のシミュレーション(一覧の 1 行)。
+class SavedRun {
+  const SavedRun({
+    required this.id,
+    required this.symbol,
+    required this.runAt,
+    required this.horizonDays,
+    required this.mrpPreview,
+    this.answerDue,
+    this.remarks,
+    this.summary = const {},
+  });
+  final String id;
+  final String symbol;
+  final DateTime? runAt;
+  final int horizonDays;
+  final bool mrpPreview;
+  final DateTime? answerDue;
+  final String? remarks;
+  final Map<String, Object?> summary;
 }
 
 /// 取得元の差し込み口。アプリが上書きする(既定は未設定で、使うと例外)。
@@ -58,6 +86,47 @@ class GraphqlSimulationGateway implements ISimulationGateway {
     if (j is! Map) throw StateError('MRP の事前検証の結果を読み込めませんでした');
     return Map<String, Object?>.from(j);
   }
+
+  @override
+  Future<void> saveRun({required Map<String, Object?> snapshot, required Map<String, Object?> result, String? remarks}) async {
+    final r = await client.mutate(
+      MutationOptions(
+        document: documentNodeMutationSimSavePageCall,
+        variables: Variables$Mutation$SimSavePageCall(pSnapshot: snapshot, pResult: result, pRemarks: remarks).toJson(),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = r.exception;
+    if (e != null) throw e;
+  }
+
+  @override
+  Future<List<SavedRun>> listRuns() async {
+    final r = await client.query(
+      QueryOptions(
+        document: documentNodeQuerySimRunPageRead,
+        variables: Variables$Query$SimRunPageRead(first: 50).toJson(),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = r.exception;
+    if (e != null) throw e;
+    final data = Query$SimRunPageRead.fromJson(Map<String, dynamic>.from(r.data!));
+    return [
+      for (final n in data.allSimRuns?.nodes ?? const [])
+        if (n != null)
+          SavedRun(
+            id: n.simRunId,
+            symbol: n.symbol ?? '',
+            runAt: n.runAt,
+            horizonDays: n.horizonDays,
+            mrpPreview: n.mrpPreview,
+            answerDue: n.answerDue,
+            remarks: n.remarks,
+            summary: n.summary is Map ? Map<String, Object?>.from(n.summary as Map) : const {},
+          ),
+    ];
+  }
 }
 
 /// メモリ上の見本(サーバーに接続しない確認用)。
@@ -66,6 +135,7 @@ class SampleSimulationGateway implements ISimulationGateway {
 
   final Map<String, Object?> snapshotJson;
   final Map<String, Object?>? preview;
+  final List<SavedRun> _saved = [];
 
   @override
   Future<Map<String, Object?>> snapshot({required int horizonDays}) async => snapshotJson;
@@ -81,6 +151,28 @@ class SampleSimulationGateway implements ISimulationGateway {
         'candidate_detail': List.filled(candidates.length, null),
         'rolled_back': true,
       };
+
+  @override
+  Future<void> saveRun({required Map<String, Object?> snapshot, required Map<String, Object?> result, String? remarks}) async {
+    final n = _saved.length + 1;
+    final due = result['answer_due'];
+    _saved.insert(
+      0,
+      SavedRun(
+        id: 'sample-run-$n',
+        symbol: 'SAMPLE-${n.toString().padLeft(4, '0')}',
+        runAt: DateTime.now(),
+        horizonDays: (snapshot['horizon_days'] as num?)?.toInt() ?? 365,
+        mrpPreview: false,
+        answerDue: due is String ? DateTime.tryParse(due) : null,
+        remarks: remarks,
+        summary: result['summary'] is Map ? Map<String, Object?>.from(result['summary'] as Map) : const {},
+      ),
+    );
+  }
+
+  @override
+  Future<List<SavedRun>> listRuns() async => List.of(_saved);
 }
 
 /// 画面の確認用の見本の条件(今日から始まる。設備 2 台・品目 3 つ・受注 4 件。サーバーに接続しない)。

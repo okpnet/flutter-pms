@@ -13,7 +13,9 @@ class SimulationScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => ScreenBinder<SimulationViewModel>(
-        create: () => SimulationViewModel(gateway: ref.read(simulationGatewayProvider))..reload.execute(),
+        create: () => SimulationViewModel(gateway: ref.read(simulationGatewayProvider))
+          ..reload.execute()
+          ..refreshHistory.execute(),
         builder: (context, vm, d) => const Material(
           type: MaterialType.transparency,
           child: SimulationView(),
@@ -27,13 +29,14 @@ class SimulationView extends ScreenView<SimulationViewModel> {
   @override
   Widget buildView(BuildContext context, SimulationViewModel vm, ScreenDesign d) {
     return DefaultTabController(
-      length: 2,
+      length: 3,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           TabBar(tabs: [
             Tab(text: context.label('sim.tab.due')),
             Tab(text: context.label('sim.tab.mrp')),
+            Tab(text: context.label('sim.tab.history')),
           ]),
           if (vm.isBusy) const LinearProgressIndicator(),
           _ErrorLine(vm: vm),
@@ -56,6 +59,9 @@ class SimulationView extends ScreenView<SimulationViewModel> {
                 _CandidatesPanel(vm: vm, d: d, showCustomer: true),
                 SizedBox(height: d.gap),
                 _MrpPanel(vm: vm, d: d),
+              ]),
+              ListView(padding: EdgeInsets.all(d.gap), children: [
+                _HistoryPanel(vm: vm, d: d),
               ]),
             ]),
           ),
@@ -106,6 +112,14 @@ class _Toolbar extends StatelessWidget {
           ),
           ActionButton(action: vm.reload, labelKey: 'sim.reload', icon: Icons.refresh),
           ActionButton(action: vm.run, labelKey: 'sim.run', icon: Icons.play_arrow, filled: true),
+          SizedBox(
+            width: 220,
+            child: TextField(
+              decoration: InputDecoration(labelText: context.label('sim.remarks'), isDense: true),
+              onChanged: (v) => vm.remarks = v,
+            ),
+          ),
+          ActionButton(action: vm.save, labelKey: 'sim.save', icon: Icons.save_outlined),
         ],
       );
 }
@@ -440,4 +454,38 @@ class _MrpPanel extends StatelessWidget {
       ),
     );
   }
+}
+
+class _HistoryPanel extends StatelessWidget {
+  const _HistoryPanel({required this.vm, required this.d});
+  final SimulationViewModel vm;
+  final ScreenDesign d;
+
+  @override
+  Widget build(BuildContext context) => ScreenPanel(
+        titleKey: 'sim.tab.history',
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(context.label('sim.history.note'), style: d.caption),
+            SizedBox(height: d.gap),
+            ActionButton(action: vm.refreshHistory, labelKey: 'sim.history.refresh', icon: Icons.refresh),
+            SizedBox(height: d.gap),
+            if (vm.history.isEmpty) Text(context.label('sim.history.empty'), style: d.body),
+            for (final h in vm.history)
+              ListTile(
+                dense: true,
+                title: Text('${h.symbol}  ${_date(h.runAt)}'),
+                subtitle: Text([
+                  context.label('sim.history.summary', args: {
+                    'jobs': h.summary['jobs'] ?? '-',
+                    'late': h.summary['late'] ?? '-',
+                    'candidates': h.summary['candidates'] ?? '-',
+                  }),
+                  if (h.remarks != null && h.remarks!.isNotEmpty) h.remarks!,
+                ].join(' / ')),
+              ),
+          ],
+        ),
+      );
 }

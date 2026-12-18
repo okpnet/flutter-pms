@@ -119,6 +119,22 @@ void main() {
     expect(vm.mrpSummary!.rolledBack, isTrue);
   });
 
+  test('結果を保存すると、履歴に出る(追記のみ)', () async {
+    final vm = SimulationViewModel(gateway: SampleSimulationGateway(sampleSnapshot()));
+    await vm.reload.execute();
+    expect(vm.save.canExecute, isTrue);
+    vm.remarks = '試算';
+    vm.addCandidate();
+    vm.candidates.single.express = true;
+    await vm.run.execute();
+    await vm.save.execute();
+    await vm.save.execute();
+    expect(vm.history.length, 2);
+    expect(vm.history.first.remarks, '試算');
+    expect(vm.history.first.summary['candidates'], 1);
+    expect(vm.history.first.answerDue, isNotNull);
+  });
+
   testWidgets('画面: 結果の表・負荷のグラフ・前提が出る', (tester) async {
     tester.view.physicalSize = const Size(1400, 2400);
     tester.view.devicePixelRatio = 1;

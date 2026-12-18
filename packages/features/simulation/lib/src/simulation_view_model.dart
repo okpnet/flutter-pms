@@ -60,6 +60,8 @@ class SimulationViewModel extends ViewModel {
     reload = ViewAction(_load);
     run = ViewAction.sync(_compute);
     mrpPreview = ViewAction(_runMrp);
+    save = ViewAction(_save, canRun: () => result != null);
+    refreshHistory = ViewAction(_loadHistory);
   }
 
   final ISimulationGateway gateway;
@@ -82,6 +84,14 @@ class SimulationViewModel extends ViewModel {
   late final ViewAction reload;
   late final ViewAction run;
   late final ViewAction mrpPreview;
+
+  /// 結果の保存(追記のみ)と、保存した結果の一覧の読み直し。
+  late final ViewAction save;
+  late final ViewAction refreshHistory;
+
+  /// 保存のときの備考。
+  String? remarks;
+  List<SavedRun> history = const [];
 
   Map<String, Object?>? _snapshot;
   List<({String id, String code})> items = const [];
@@ -166,6 +176,48 @@ class SimulationViewModel extends ViewModel {
       'candidate': [for (final c in candidates) c.toSnapshot()],
     }, settings: s)
         .run();
+    notifyListeners();
+  }
+
+  Future<void> _save() async {
+    final snap = _snapshot;
+    final r = result;
+    if (snap == null || r == null) return;
+    final cands = r.candidates;
+    final base = snap['settings'];
+    await gateway.saveRun(
+      snapshot: {
+        ...snap,
+        'candidate': [for (final c in candidates) c.toSnapshot()],
+        'settings': {
+          if (base is Map) ...Map<String, Object?>.from(base),
+          ..._settings().toJson(),
+        },
+      },
+      result: {
+        'trials': 1,
+        if (cands.isNotEmpty)
+          'answer_due': cands
+              .map((j) => j.completionAt)
+              .reduce((a, b) => a.isAfter(b) ? a : b)
+              .toIso8601String(),
+        'summary': {
+          'jobs': r.jobs.length,
+          'late': r.jobs.where((j) => j.isLate).length,
+          'candidates': cands.length,
+          'assumptions_missing_input': r.assumptions.where((a) => a.missingInput).length,
+        },
+        'jobs': [for (final j in r.jobs) j.toJson()],
+      },
+      remarks: (remarks == null || remarks!.isEmpty) ? null : remarks,
+    );
+    await _loadHistory();
+  }
+
+  Future<void> _loadHistory() async {
+    final list = await runBusy(gateway.listRuns);
+    if (list == null) return;
+    history = list;
     notifyListeners();
   }
 

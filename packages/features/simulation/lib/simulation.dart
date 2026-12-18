@@ -5,6 +5,7 @@ export 'src/simulation_gateway.dart'
     show
         GraphqlSimulationGateway,
         ISimulationGateway,
+        SavedRun,
         SampleSimulationGateway,
         demoSimulationSnapshot,
         simulationGatewayProvider;

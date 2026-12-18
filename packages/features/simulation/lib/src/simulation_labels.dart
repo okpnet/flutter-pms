@@ -73,5 +73,15 @@ const _texts = <String, (String, String)>{
   'sim.error.noDue': ('MRP の事前検証には、希望納期が要ります。', 'A desired due date is required.'),
   'sim.error.noCustomer': ('MRP の事前検証には、顧客が要ります。', 'A customer is required.'),
   'sim.error.other': ('実行できませんでした', 'Could not run'),
+  'sim.tab.history': ('履歴', 'History'),
+  'sim.save': ('結果を保存', 'Save result'),
+  'sim.remarks': ('備考', 'Remarks'),
+  'sim.history.refresh': ('一覧を読み直す', 'Reload list'),
+  'sim.history.empty': ('保存した結果はありません。', 'No saved results.'),
+  'sim.history.note': (
+    '保存した結果は追記だけです(書き換え・削除はしません)。条件と結果は DB に残ります。',
+    'Saved results are append-only. Conditions and results are kept in the DB.',
+  ),
+  'sim.history.summary': ('受注 {jobs} 件 / 遅れ {late} 件 / 候補 {candidates} 件', 'Orders {jobs} / Late {late} / Candidates {candidates}'),
   'sim.busy': ('処理中…', 'Working…'),
 };
