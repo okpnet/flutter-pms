@@ -135,6 +135,38 @@ void main() {
     expect(vm.history.first.answerDue, isNotNull);
   });
 
+  test('見積: 候補から登録し、受注にできる。顧客が無い・混在は止める', () async {
+    final vm = SimulationViewModel(gateway: SampleSimulationGateway(sampleSnapshot()));
+    await vm.reload.execute();
+    expect(vm.registerQuotation.canExecute, isTrue);
+    vm.addCandidate();
+    vm.candidates.single.customerId = null;
+    await vm.registerQuotation.execute();
+    expect((vm.registerQuotation.lastError as SimulationInputException).kind, SimulationInputError.noCustomer);
+
+    vm.candidates.single
+      ..customerId = 'C1'
+      ..unitPrice = 1200;
+    vm.addCandidate();
+    vm.candidates.last.customerId = 'C2';
+    await vm.registerQuotation.execute();
+    expect((vm.registerQuotation.lastError as SimulationInputException).kind, SimulationInputError.mixedCustomers);
+
+    vm.removeCandidate(1);
+    vm.remarks = '見積メモ';
+    await vm.registerQuotation.execute();
+    expect(vm.registerQuotation.lastError, isNull);
+    expect(vm.quotations.single.ordered, isFalse);
+    expect(vm.quotations.single.remarks, '見積メモ');
+
+    await vm.orderFromQuotation(vm.quotations.single.id);
+    expect(vm.quotations.single.ordered, isTrue);
+    expect(vm.lastOrderNumber, isNotEmpty);
+    // 受注済みは、もう一度受注にできない(エラーは ViewModel のエラーに入る)
+    await vm.orderFromQuotation(vm.quotations.single.id);
+    expect(vm.error, isNotNull);
+  });
+
   testWidgets('画面: 結果の表・負荷のグラフ・前提が出る', (tester) async {
     tester.view.physicalSize = const Size(1400, 2400);
     tester.view.devicePixelRatio = 1;

@@ -16,6 +16,43 @@ abstract interface class ISimulationGateway {
 
   /// 保存した結果の一覧(新しい順)。
   Future<List<SavedRun>> listRuns();
+
+  /// 見積の登録(`quotation_register`)。[details] は明細の配列(item_id・quantity が必須)。
+  Future<void> registerQuotation({
+    required String customerId,
+    required List<Map<String, Object?>> details,
+    DateTime? validUntil,
+    bool submit = false,
+    String? remarks,
+  });
+
+  /// 見積の一覧(新しい順)。
+  Future<List<QuotationRow>> listQuotations();
+
+  /// 見積 → 受注(`quotation_to_order`)。受注の番号を返す。
+  Future<String> quotationToOrder({required String quotationId, String? orderNumber});
+}
+
+/// 見積の一覧の 1 行。
+class QuotationRow {
+  const QuotationRow({
+    required this.id,
+    required this.symbol,
+    required this.quotedAt,
+    required this.ordered,
+    required this.lost,
+    this.validUntil,
+    this.submittedAt,
+    this.remarks,
+  });
+  final String id;
+  final String symbol;
+  final DateTime? quotedAt;
+  final DateTime? validUntil;
+  final DateTime? submittedAt;
+  final bool ordered;
+  final bool lost;
+  final String? remarks;
 }
 
 /// 保存した 1 回のシミュレーション(一覧の 1 行)。
@@ -127,6 +164,74 @@ class GraphqlSimulationGateway implements ISimulationGateway {
           ),
     ];
   }
+
+  @override
+  Future<void> registerQuotation({
+    required String customerId,
+    required List<Map<String, Object?>> details,
+    DateTime? validUntil,
+    bool submit = false,
+    String? remarks,
+  }) async {
+    final r = await client.mutate(
+      MutationOptions(
+        document: documentNodeMutationQuotationRegisterPageCall,
+        variables: Variables$Mutation$QuotationRegisterPageCall(
+          pStakeholderId: customerId,
+          pDetails: details,
+          pValidUntil: validUntil?.toIso8601String().substring(0, 10),
+          pSubmit: submit,
+          pRemarks: remarks,
+        ).toJson(),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = r.exception;
+    if (e != null) throw e;
+  }
+
+  @override
+  Future<List<QuotationRow>> listQuotations() async {
+    final r = await client.query(
+      QueryOptions(
+        document: documentNodeQueryQuotationPageRead,
+        variables: Variables$Query$QuotationPageRead(first: 50).toJson(),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = r.exception;
+    if (e != null) throw e;
+    final data = Query$QuotationPageRead.fromJson(Map<String, dynamic>.from(r.data!));
+    return [
+      for (final n in data.allTransQuotations?.nodes ?? const [])
+        if (n != null)
+          QuotationRow(
+            id: n.transQuotationId,
+            symbol: n.symbol ?? '',
+            quotedAt: n.quotedAt,
+            validUntil: n.validUntil,
+            submittedAt: n.submittedAt,
+            ordered: n.ordered,
+            lost: n.lost,
+            remarks: n.remarks,
+          ),
+    ];
+  }
+
+  @override
+  Future<String> quotationToOrder({required String quotationId, String? orderNumber}) async {
+    final r = await client.mutate(
+      MutationOptions(
+        document: documentNodeMutationQuotationToOrderPageCall,
+        variables: Variables$Mutation$QuotationToOrderPageCall(pQuotationId: quotationId, pOrderNumber: orderNumber).toJson(),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = r.exception;
+    if (e != null) throw e;
+    final data = Mutation$QuotationToOrderPageCall.fromJson(Map<String, dynamic>.from(r.data!));
+    return data.quotationToOrder?.transOrder?.orderNumber ?? '';
+  }
 }
 
 /// メモリ上の見本(サーバーに接続しない確認用)。
@@ -173,6 +278,54 @@ class SampleSimulationGateway implements ISimulationGateway {
 
   @override
   Future<List<SavedRun>> listRuns() async => List.of(_saved);
+
+  final List<QuotationRow> _quotations = [];
+
+  @override
+  Future<void> registerQuotation({
+    required String customerId,
+    required List<Map<String, Object?>> details,
+    DateTime? validUntil,
+    bool submit = false,
+    String? remarks,
+  }) async {
+    final n = _quotations.length + 1;
+    _quotations.insert(
+      0,
+      QuotationRow(
+        id: 'sample-quotation-$n',
+        symbol: 'QUOTE-${n.toString().padLeft(4, '0')}',
+        quotedAt: DateTime.now(),
+        validUntil: validUntil,
+        submittedAt: submit ? DateTime.now() : null,
+        ordered: false,
+        lost: false,
+        remarks: remarks,
+      ),
+    );
+  }
+
+  @override
+  Future<List<QuotationRow>> listQuotations() async => List.of(_quotations);
+
+  @override
+  Future<String> quotationToOrder({required String quotationId, String? orderNumber}) async {
+    final i = _quotations.indexWhere((q) => q.id == quotationId);
+    if (i < 0) throw StateError('見積が見つかりません');
+    final q = _quotations[i];
+    if (q.ordered || q.lost) throw StateError('受注にできない見積です');
+    _quotations[i] = QuotationRow(
+      id: q.id,
+      symbol: q.symbol,
+      quotedAt: q.quotedAt,
+      validUntil: q.validUntil,
+      submittedAt: q.submittedAt,
+      ordered: true,
+      lost: false,
+      remarks: q.remarks,
+    );
+    return orderNumber ?? q.symbol;
+  }
 }
 
 /// 画面の確認用の見本の条件(今日から始まる。設備 2 台・品目 3 つ・受注 4 件。サーバーに接続しない)。

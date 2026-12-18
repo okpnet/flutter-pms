@@ -15,7 +15,8 @@ class SimulationScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => ScreenBinder<SimulationViewModel>(
         create: () => SimulationViewModel(gateway: ref.read(simulationGatewayProvider))
           ..reload.execute()
-          ..refreshHistory.execute(),
+          ..refreshHistory.execute()
+          ..refreshQuotations.execute(),
         builder: (context, vm, d) => const Material(
           type: MaterialType.transparency,
           child: SimulationView(),
@@ -29,7 +30,7 @@ class SimulationView extends ScreenView<SimulationViewModel> {
   @override
   Widget buildView(BuildContext context, SimulationViewModel vm, ScreenDesign d) {
     return DefaultTabController(
-      length: 3,
+      length: 4,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -37,6 +38,7 @@ class SimulationView extends ScreenView<SimulationViewModel> {
             Tab(text: context.label('sim.tab.due')),
             Tab(text: context.label('sim.tab.mrp')),
             Tab(text: context.label('sim.tab.history')),
+            Tab(text: context.label('sim.tab.quotation')),
           ]),
           if (vm.isBusy) const LinearProgressIndicator(),
           _ErrorLine(vm: vm),
@@ -62,6 +64,13 @@ class SimulationView extends ScreenView<SimulationViewModel> {
               ]),
               ListView(padding: EdgeInsets.all(d.gap), children: [
                 _HistoryPanel(vm: vm, d: d),
+              ]),
+              ListView(padding: EdgeInsets.all(d.gap), children: [
+                Text(context.label('sim.q.note'), style: d.body),
+                SizedBox(height: d.gap),
+                _CandidatesPanel(vm: vm, d: d, showCustomer: true, showPrice: true),
+                SizedBox(height: d.gap),
+                _QuotationPanel(vm: vm, d: d),
               ]),
             ]),
           ),
@@ -176,10 +185,11 @@ class _SettingsPanel extends StatelessWidget {
 }
 
 class _CandidatesPanel extends StatelessWidget {
-  const _CandidatesPanel({required this.vm, required this.d, required this.showCustomer});
+  const _CandidatesPanel({required this.vm, required this.d, required this.showCustomer, this.showPrice = false});
   final SimulationViewModel vm;
   final ScreenDesign d;
   final bool showCustomer;
+  final bool showPrice;
 
   @override
   Widget build(BuildContext context) => ScreenPanel(
@@ -197,7 +207,7 @@ class _CandidatesPanel extends StatelessWidget {
               Padding(
                 key: ObjectKey(vm.candidates[i]),
                 padding: EdgeInsets.only(bottom: d.gap),
-                child: _CandidateRow(vm: vm, index: i, d: d, showCustomer: showCustomer),
+                child: _CandidateRow(vm: vm, index: i, d: d, showCustomer: showCustomer, showPrice: showPrice),
               ),
           ],
         ),
@@ -205,11 +215,12 @@ class _CandidatesPanel extends StatelessWidget {
 }
 
 class _CandidateRow extends StatelessWidget {
-  const _CandidateRow({required this.vm, required this.index, required this.d, required this.showCustomer});
+  const _CandidateRow({required this.vm, required this.index, required this.d, required this.showCustomer, this.showPrice = false});
   final SimulationViewModel vm;
   final int index;
   final ScreenDesign d;
   final bool showCustomer;
+  final bool showPrice;
 
   @override
   Widget build(BuildContext context) {
@@ -245,6 +256,16 @@ class _CandidateRow extends StatelessWidget {
             onChanged: (v) => c.desiredDue = DateTime.tryParse(v),
           ),
         ),
+        if (showPrice)
+          SizedBox(
+            width: 110,
+            child: TextFormField(
+              initialValue: c.unitPrice?.toString() ?? '',
+              decoration: InputDecoration(labelText: context.label('sim.q.unit_price'), isDense: true),
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              onChanged: (v) => c.unitPrice = double.tryParse(v),
+            ),
+          ),
         FilterChip(
           label: Text(context.label('sim.express')),
           selected: c.express,
@@ -484,6 +505,69 @@ class _HistoryPanel extends StatelessWidget {
                   }),
                   if (h.remarks != null && h.remarks!.isNotEmpty) h.remarks!,
                 ].join(' / ')),
+              ),
+          ],
+        ),
+      );
+}
+
+class _QuotationPanel extends StatelessWidget {
+  const _QuotationPanel({required this.vm, required this.d});
+  final SimulationViewModel vm;
+  final ScreenDesign d;
+
+  @override
+  Widget build(BuildContext context) => ScreenPanel(
+        titleKey: 'sim.tab.quotation',
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Wrap(
+              spacing: d.gap,
+              runSpacing: d.gap,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                SizedBox(
+                  width: 210,
+                  child: TextField(
+                    decoration: InputDecoration(labelText: context.label('sim.q.valid_until'), isDense: true),
+                    onChanged: (v) => vm.validUntil = DateTime.tryParse(v),
+                  ),
+                ),
+                FilterChip(
+                  label: Text(context.label('sim.q.submit')),
+                  selected: vm.submitQuotation,
+                  onSelected: (v) {
+                    vm.submitQuotation = v;
+                    vm.touched();
+                  },
+                ),
+                ActionButton(action: vm.registerQuotation, labelKey: 'sim.q.register', icon: Icons.request_quote_outlined, filled: true),
+                ActionButton(action: vm.refreshQuotations, labelKey: 'sim.q.refresh', icon: Icons.refresh),
+              ],
+            ),
+            if (vm.lastOrderNumber != null) ...[
+              SizedBox(height: d.gap),
+              Text(context.label('sim.q.order_done', args: {'n': vm.lastOrderNumber}), style: d.body),
+            ],
+            SizedBox(height: d.gap),
+            if (vm.quotations.isEmpty) Text(context.label('sim.q.empty'), style: d.body),
+            for (final q in vm.quotations)
+              ListTile(
+                dense: true,
+                title: Text('${q.symbol}  ${_date(q.quotedAt)}'),
+                subtitle: Text([
+                  if (q.validUntil != null) _date(q.validUntil).substring(0, 10),
+                  if (q.remarks != null && q.remarks!.isNotEmpty) q.remarks!,
+                ].join(' / ')),
+                trailing: q.ordered
+                    ? Text(context.label('sim.q.ordered'))
+                    : q.lost
+                        ? Text(context.label('sim.q.lost'))
+                        : TextButton(
+                            onPressed: () => vm.orderFromQuotation(q.id),
+                            child: Text(context.label('sim.q.to_order')),
+                          ),
               ),
           ],
         ),

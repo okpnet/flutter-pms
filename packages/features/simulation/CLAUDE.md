@@ -7,9 +7,9 @@
 |---|---|
 | `lib/simulation_api.dart` | 契約(遷移先 `simulationDestination`・パス) |
 | `lib/simulation.dart` | 実装の入口(アプリだけが読み込む) |
-| `lib/src/simulation_gateway.dart` | `ISimulationGateway`(条件の取得 `snapshot`・MRP の事前検証 `mrpPreview`・結果の保存 `saveRun`・一覧 `listRuns`)。`GraphqlSimulationGateway`(`simulation_model`)・`SampleSimulationGateway`(メモリの見本。`demoSimulationSnapshot`)・差し込み口 `simulationGatewayProvider` |
+| `lib/src/simulation_gateway.dart` | `ISimulationGateway`(条件の取得 `snapshot`・MRP の事前検証 `mrpPreview`・結果の保存 `saveRun`・一覧 `listRuns`・見積の登録 `registerQuotation`・一覧 `listQuotations`・受注への変換 `quotationToOrder`)。`GraphqlSimulationGateway`(`simulation_model`)・`SampleSimulationGateway`(メモリの見本。`demoSimulationSnapshot`)・差し込み口 `simulationGatewayProvider` |
 | `lib/src/simulation_view_model.dart` | 状態・操作(条件の読み込み・候補・設定の上書き・再計算・MRP の事前検証) |
-| `lib/src/simulation_view.dart` | 画面(タブ: 納期の調整・MRP の事前検証・履歴) |
+| `lib/src/simulation_view.dart` | 画面(タブ: 納期の調整・MRP の事前検証・履歴・見積) |
 | `lib/src/simulation_labels.dart` | 固定ラベル(日本語・英語) |
 
 ## 仕様
@@ -19,9 +19,10 @@
 1.  「モデルの前提」を結果と一緒に常に出す。入力が足りない条件(移動時間・段取り替えなど)は「要入力」の印で示し、既定の値で計算したことを伝える。
 1.  MRP の事前検証(`sim_mrp_preview`): 候補を仮の受注にして MRP を実行し、提案・ペギング・負荷の件数を出す。運用のデータは巻き戻る。顧客・希望納期が要る。**待ち時間が長い**(全受注の MRP は 100 件で約 5 秒)ため、GraphQL クライアントの待ち時間の上限(標準 20 秒)に注意する。
 1.  履歴: 「結果を保存」で `sim_save`(追記のみ。条件・結果・要約を DB に残す。試行回数は 1)を呼び、履歴のタブに `sim_run` の一覧(新しい順 50 件)を出す。書き換え・削除は無い。GraphQL 版の保存・一覧は、サーバーのデータを変えるため通信テストを書いていない(ローカルでの確認が要る)。
+1.  見積: 「見積」のタブで、納期調整の候補(顧客・品目・数量・希望納期・特急・単価)から `quotation_register` で見積を登録する。明細の回答納期は、シミュレーションの完了日(先に「計算する」)。顧客は 1 社だけ(混在は止める)。「提出する」を付けると提出済みで登録する(承認パターンがあれば承認が始まる)。一覧の「受注にする」は `quotation_to_order`(1 見積 = 1 受注・複数明細。承認が済んでいない・すでに受注・失注・単価の無い明細は DB が止める)。登録・変換はサーバーのデータを変えるため、GraphQL 版の通信テストは書いていない(ローカルでの確認が要る)。
 1.  状態・区分をコード値で判定しない。入力の不備は例外の種類(`SimulationInputError`)で持ち、画面が固定ラベル(`sim.error.<名前>`)にする。
 
 ## 未実施
-見積(`quotation_register`・`quotation_to_order`)の画面、顧客の名前の表示、DB の `info_access_path` への `/simulation` の登録(管理者以外がメニューで開くのに要る)、設定(`info_app.settings.simulation`)の編集画面。
+顧客の名前の表示、見積の明細の表示・失注の操作・改訂、DB の `info_access_path` への `/simulation` の登録(管理者以外がメニューで開くのに要る)、設定(`info_app.settings.simulation`)の編集画面。
 
 使い方は `doc/contents/usage.md`、記録は `doc/log`。
