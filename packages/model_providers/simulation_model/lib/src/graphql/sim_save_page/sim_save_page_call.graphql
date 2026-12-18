@@ -1,0 +1,40 @@
+# sim_save_page画面 - Call(DBの関数の呼び出し)
+#
+# 画面仕様: gql/*.yaml #SimSavePageCall
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+mutation SimSavePageCall(
+  $pSnapshot: JSON
+  $pResult: JSON
+  $pMrpPreview: Boolean
+  $pRemarks: String
+  $pStaffId: UUID
+  $pMrpResult: JSON
+  $pMrpRunId: UUID
+) {
+  simSave(
+    input: {
+      pSnapshot: $pSnapshot
+      pResult: $pResult
+      pMrpPreview: $pMrpPreview
+      pRemarks: $pRemarks
+      pStaffId: $pStaffId
+      pMrpResult: $pMrpResult
+      pMrpRunId: $pMrpRunId
+    }
+  ) {
+    simRun {
+      simRunId
+      runAt
+      mrpPreview
+      horizonDays
+      trials
+      seed
+      answerDue
+      transMrpRunId
+      symbol
+      remarks
+      updateAt
+    }
+  }
+}

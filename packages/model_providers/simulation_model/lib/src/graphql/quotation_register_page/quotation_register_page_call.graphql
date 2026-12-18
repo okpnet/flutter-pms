@@ -1,0 +1,39 @@
+# quotation_register_page画面 - Call(DBの関数の呼び出し)
+#
+# 画面仕様: gql/*.yaml #QuotationRegisterPageCall
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+mutation QuotationRegisterPageCall(
+  $pStakeholderId: UUID
+  $pDetails: JSON
+  $pValidUntil: Date
+  $pParentId: UUID
+  $pSubmit: Boolean
+  $pRemarks: String
+  $pStaffId: UUID
+) {
+  quotationRegister(
+    input: {
+      pStakeholderId: $pStakeholderId
+      pDetails: $pDetails
+      pValidUntil: $pValidUntil
+      pParentId: $pParentId
+      pSubmit: $pSubmit
+      pRemarks: $pRemarks
+      pStaffId: $pStaffId
+    }
+  ) {
+    transQuotation {
+      transQuotationId
+      symbol
+      stakeholderId
+      quotedAt
+      validUntil
+      submittedAt
+      ordered
+      lost
+      transApprovalPatternId
+      updateAt
+    }
+  }
+}

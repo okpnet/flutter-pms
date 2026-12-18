@@ -35,6 +35,7 @@
 | `announcement_model` | 通知(`trans_announcement` の一覧・既読にする関数 `announcement_mark_read`) |
 | `cost_model` | 原価(`v_item_unit_cost`・`v_item_valuation`・`v_visiter_valuation`。読み取りだけ) |
 | `manual_model` | マニュアル(Wiki)の DB 版(ルートの文書・文書コンテンツ・本文(共有テキスト)・履歴・呼称と文章の保存・文書の登録・公開と承認のビュー) |
+| `simulation_model` | シミュレーション(納期の調整・MRP の検証)と見積(`simulation_snapshot`・`sim_mrp_preview`・`sim_save`・`quotation_register`・`quotation_to_order` の呼び出し、実行・候補・MRP の結果・見積・見積明細の読み込み)。`simMrpPreview` は、全受注の検証が長くなるため、呼ぶ側で待ち時間(`GraphQLClientProvider` の `timeLimit`)を長くする |
 
 ## ダッシュボード用のビュー
 

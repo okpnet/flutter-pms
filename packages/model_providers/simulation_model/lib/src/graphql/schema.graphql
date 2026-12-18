@@ -1,0 +1,682 @@
+# このファイルは gql_schema_pruner が生成した画面用スキーマです。直接編集しないでください。
+# 再生成: melos run gql:prune(本家スキーマ .schema/schema.graphql が必要)
+
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+scalar BigFloat
+
+scalar BigInt
+
+scalar Cursor
+
+scalar Date
+
+scalar Datetime
+
+scalar JSON
+
+scalar UUID
+
+enum SimCandidatesOrderBy {
+  NATURAL
+  SIM_CANDIDATE_ID_ASC
+  SIM_CANDIDATE_ID_DESC
+  SIM_RUN_ID_ASC
+  SIM_RUN_ID_DESC
+  ITEM_ID_ASC
+  ITEM_ID_DESC
+  QUANTITY_ASC
+  QUANTITY_DESC
+  EXPRESS_ASC
+  EXPRESS_DESC
+  DESIRED_DUE_ASC
+  DESIRED_DUE_DESC
+  SYMBOL_ASC
+  SYMBOL_DESC
+  REMARKS_ASC
+  REMARKS_DESC
+  UPDATE_AT_ASC
+  UPDATE_AT_DESC
+  UPDATE_USER_ID_ASC
+  UPDATE_USER_ID_DESC
+  UPDATE_USER_HISTORY_ID_ASC
+  UPDATE_USER_HISTORY_ID_DESC
+  REMOVE_ASC
+  REMOVE_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
+enum SimMrpResultsOrderBy {
+  NATURAL
+  SIM_MRP_RESULT_ID_ASC
+  SIM_MRP_RESULT_ID_DESC
+  SIM_RUN_ID_ASC
+  SIM_RUN_ID_DESC
+  RESULT_ASC
+  RESULT_DESC
+  SYMBOL_ASC
+  SYMBOL_DESC
+  REMARKS_ASC
+  REMARKS_DESC
+  UPDATE_AT_ASC
+  UPDATE_AT_DESC
+  UPDATE_USER_ID_ASC
+  UPDATE_USER_ID_DESC
+  UPDATE_USER_HISTORY_ID_ASC
+  UPDATE_USER_HISTORY_ID_DESC
+  REMOVE_ASC
+  REMOVE_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
+enum SimRunsOrderBy {
+  NATURAL
+  SIM_RUN_ID_ASC
+  SIM_RUN_ID_DESC
+  RUN_AT_ASC
+  RUN_AT_DESC
+  MRP_PREVIEW_ASC
+  MRP_PREVIEW_DESC
+  HORIZON_DAYS_ASC
+  HORIZON_DAYS_DESC
+  TRIALS_ASC
+  TRIALS_DESC
+  SEED_ASC
+  SEED_DESC
+  ANSWER_DUE_ASC
+  ANSWER_DUE_DESC
+  TRANS_MRP_RUN_ID_ASC
+  TRANS_MRP_RUN_ID_DESC
+  SNAPSHOT_ASC
+  SNAPSHOT_DESC
+  RESULT_ASC
+  RESULT_DESC
+  SUMMARY_ASC
+  SUMMARY_DESC
+  STAFF_HISTORY_ID_ASC
+  STAFF_HISTORY_ID_DESC
+  STAFF_ID_ASC
+  STAFF_ID_DESC
+  SYMBOL_ASC
+  SYMBOL_DESC
+  REMARKS_ASC
+  REMARKS_DESC
+  UPDATE_AT_ASC
+  UPDATE_AT_DESC
+  UPDATE_USER_ID_ASC
+  UPDATE_USER_ID_DESC
+  UPDATE_USER_HISTORY_ID_ASC
+  UPDATE_USER_HISTORY_ID_DESC
+  REMOVE_ASC
+  REMOVE_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
+enum TransQuotationDetailsOrderBy {
+  NATURAL
+  TRANS_QUOTATION_DETAIL_ID_ASC
+  TRANS_QUOTATION_DETAIL_ID_DESC
+  TRANS_QUOTATION_ID_ASC
+  TRANS_QUOTATION_ID_DESC
+  ITEM_HISTORY_ID_ASC
+  ITEM_HISTORY_ID_DESC
+  ITEM_ID_ASC
+  ITEM_ID_DESC
+  QUANTITY_ASC
+  QUANTITY_DESC
+  UNIT_PRICE_ASC
+  UNIT_PRICE_DESC
+  COST_BASE_ASC
+  COST_BASE_DESC
+  COST_MISSING_ASC
+  COST_MISSING_DESC
+  EXPRESS_ASC
+  EXPRESS_DESC
+  DESIRED_DUE_ASC
+  DESIRED_DUE_DESC
+  ANSWER_DUE_ASC
+  ANSWER_DUE_DESC
+  DUE_P50_ASC
+  DUE_P50_DESC
+  DUE_P90_ASC
+  DUE_P90_DESC
+  ON_TIME_PROBABILITY_ASC
+  ON_TIME_PROBABILITY_DESC
+  SIM_RUN_ID_ASC
+  SIM_RUN_ID_DESC
+  SYMBOL_ASC
+  SYMBOL_DESC
+  REMARKS_ASC
+  REMARKS_DESC
+  UPDATE_AT_ASC
+  UPDATE_AT_DESC
+  UPDATE_USER_ID_ASC
+  UPDATE_USER_ID_DESC
+  UPDATE_USER_HISTORY_ID_ASC
+  UPDATE_USER_HISTORY_ID_DESC
+  REMOVE_ASC
+  REMOVE_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
+enum TransQuotationsOrderBy {
+  NATURAL
+  TRANS_QUOTATION_ID_ASC
+  TRANS_QUOTATION_ID_DESC
+  STAKEHOLDER_HISTORY_ID_ASC
+  STAKEHOLDER_HISTORY_ID_DESC
+  STAKEHOLDER_ID_ASC
+  STAKEHOLDER_ID_DESC
+  QUOTED_AT_ASC
+  QUOTED_AT_DESC
+  VALID_UNTIL_ASC
+  VALID_UNTIL_DESC
+  SUBMITTED_AT_ASC
+  SUBMITTED_AT_DESC
+  ORDERED_ASC
+  ORDERED_DESC
+  TRANS_ORDER_ID_ASC
+  TRANS_ORDER_ID_DESC
+  LOST_ASC
+  LOST_DESC
+  PARENT_TRANS_QUOTATION_ID_ASC
+  PARENT_TRANS_QUOTATION_ID_DESC
+  TRANS_APPROVAL_PATTERN_ID_ASC
+  TRANS_APPROVAL_PATTERN_ID_DESC
+  STAFF_HISTORY_ID_ASC
+  STAFF_HISTORY_ID_DESC
+  STAFF_ID_ASC
+  STAFF_ID_DESC
+  SYMBOL_ASC
+  SYMBOL_DESC
+  REMARKS_ASC
+  REMARKS_DESC
+  UPDATE_AT_ASC
+  UPDATE_AT_DESC
+  UPDATE_USER_ID_ASC
+  UPDATE_USER_ID_DESC
+  UPDATE_USER_HISTORY_ID_ASC
+  UPDATE_USER_HISTORY_ID_DESC
+  REMOVE_ASC
+  REMOVE_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
+type Mutation {
+  quotationRegister(input: QuotationRegisterInput!): QuotationRegisterPayload
+  quotationToOrder(input: QuotationToOrderInput!): QuotationToOrderPayload
+  simMrpPreview(input: SimMrpPreviewInput!): SimMrpPreviewPayload
+  simSave(input: SimSaveInput!): SimSavePayload
+}
+
+type PageInfo {
+  hasNextPage: Boolean!
+  endCursor: Cursor
+}
+
+type Query {
+  allSimCandidates(first: Int, offset: Int, orderBy: [SimCandidatesOrderBy!] = [PRIMARY_KEY_ASC], filter: SimCandidateFilter): SimCandidatesConnection
+  allSimMrpResults(first: Int, offset: Int, orderBy: [SimMrpResultsOrderBy!] = [PRIMARY_KEY_ASC], filter: SimMrpResultFilter): SimMrpResultsConnection
+  allSimRuns(first: Int, offset: Int, orderBy: [SimRunsOrderBy!] = [PRIMARY_KEY_ASC], filter: SimRunFilter): SimRunsConnection
+  allTransQuotations(first: Int, offset: Int, orderBy: [TransQuotationsOrderBy!] = [PRIMARY_KEY_ASC], filter: TransQuotationFilter): TransQuotationsConnection
+  allTransQuotationDetails(first: Int, offset: Int, orderBy: [TransQuotationDetailsOrderBy!] = [PRIMARY_KEY_ASC], filter: TransQuotationDetailFilter): TransQuotationDetailsConnection
+  simulationSnapshot(pOrderDetailIds: [UUID], pCandidate: JSON, pHorizonDays: Int): JSON
+}
+
+type QuotationRegisterPayload {
+  transQuotation: TransQuotation
+}
+
+type QuotationToOrderPayload {
+  transOrder: TransOrder
+}
+
+type SimCandidate {
+  simCandidateId: UUID!
+  simRunId: UUID!
+  itemId: UUID!
+  quantity: BigFloat!
+  express: Boolean!
+  desiredDue: Datetime
+  symbol: String
+  remarks: String
+  updateAt: Datetime
+  remove: Boolean
+}
+
+type SimCandidatesConnection {
+  nodes: [SimCandidate]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type SimMrpPreviewPayload {
+  json: JSON
+}
+
+type SimMrpResult {
+  simMrpResultId: UUID!
+  simRunId: UUID!
+  result: JSON!
+  symbol: String
+  remarks: String
+  updateAt: Datetime
+  remove: Boolean
+}
+
+type SimMrpResultsConnection {
+  nodes: [SimMrpResult]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type SimRun {
+  simRunId: UUID!
+  runAt: Datetime!
+  mrpPreview: Boolean!
+  horizonDays: Int!
+  trials: Int!
+  seed: BigInt
+  answerDue: Datetime
+  transMrpRunId: UUID
+  snapshot: JSON!
+  result: JSON!
+  summary: JSON
+  staffId: UUID!
+  symbol: String
+  remarks: String
+  updateAt: Datetime
+  remove: Boolean
+}
+
+type SimRunsConnection {
+  nodes: [SimRun]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type SimSavePayload {
+  simRun: SimRun
+}
+
+type TransOrder {
+  transOrderId: UUID!
+  orderNumber: String!
+  stakeholderId: UUID
+  deliveryDate: Datetime
+  deadline: Datetime
+  symbol: String
+  updateAt: Datetime
+}
+
+type TransQuotation {
+  transQuotationId: UUID!
+  stakeholderId: UUID!
+  quotedAt: Datetime!
+  validUntil: Date
+  submittedAt: Datetime
+  ordered: Boolean!
+  transOrderId: UUID
+  lost: Boolean!
+  parentTransQuotationId: UUID
+  transApprovalPatternId: UUID
+  staffId: UUID!
+  symbol: String
+  remarks: String
+  updateAt: Datetime
+  remove: Boolean
+}
+
+type TransQuotationDetail {
+  transQuotationDetailId: UUID!
+  transQuotationId: UUID!
+  itemId: UUID!
+  quantity: BigFloat!
+  unitPrice: BigFloat
+  costBase: BigFloat
+  costMissing: Boolean!
+  express: Boolean!
+  desiredDue: Datetime
+  answerDue: Datetime
+  dueP50: Datetime
+  dueP90: Datetime
+  onTimeProbability: BigFloat
+  simRunId: UUID
+  symbol: String
+  remarks: String
+  updateAt: Datetime
+  remove: Boolean
+}
+
+type TransQuotationDetailsConnection {
+  nodes: [TransQuotationDetail]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type TransQuotationsConnection {
+  nodes: [TransQuotation]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+input BigFloatFilter {
+  isNull: Boolean
+  equalTo: BigFloat
+  notEqualTo: BigFloat
+  distinctFrom: BigFloat
+  notDistinctFrom: BigFloat
+  in: [BigFloat!]
+  notIn: [BigFloat!]
+  lessThan: BigFloat
+  lessThanOrEqualTo: BigFloat
+  greaterThan: BigFloat
+  greaterThanOrEqualTo: BigFloat
+}
+
+input BigIntFilter {
+  isNull: Boolean
+  equalTo: BigInt
+  notEqualTo: BigInt
+  distinctFrom: BigInt
+  notDistinctFrom: BigInt
+  in: [BigInt!]
+  notIn: [BigInt!]
+  lessThan: BigInt
+  lessThanOrEqualTo: BigInt
+  greaterThan: BigInt
+  greaterThanOrEqualTo: BigInt
+}
+
+input BooleanFilter {
+  isNull: Boolean
+  equalTo: Boolean
+  notEqualTo: Boolean
+  distinctFrom: Boolean
+  notDistinctFrom: Boolean
+  in: [Boolean!]
+  notIn: [Boolean!]
+  lessThan: Boolean
+  lessThanOrEqualTo: Boolean
+  greaterThan: Boolean
+  greaterThanOrEqualTo: Boolean
+}
+
+input DateFilter {
+  isNull: Boolean
+  equalTo: Date
+  notEqualTo: Date
+  distinctFrom: Date
+  notDistinctFrom: Date
+  in: [Date!]
+  notIn: [Date!]
+  lessThan: Date
+  lessThanOrEqualTo: Date
+  greaterThan: Date
+  greaterThanOrEqualTo: Date
+}
+
+input DatetimeFilter {
+  isNull: Boolean
+  equalTo: Datetime
+  notEqualTo: Datetime
+  distinctFrom: Datetime
+  notDistinctFrom: Datetime
+  in: [Datetime!]
+  notIn: [Datetime!]
+  lessThan: Datetime
+  lessThanOrEqualTo: Datetime
+  greaterThan: Datetime
+  greaterThanOrEqualTo: Datetime
+}
+
+input IntFilter {
+  isNull: Boolean
+  equalTo: Int
+  notEqualTo: Int
+  distinctFrom: Int
+  notDistinctFrom: Int
+  in: [Int!]
+  notIn: [Int!]
+  lessThan: Int
+  lessThanOrEqualTo: Int
+  greaterThan: Int
+  greaterThanOrEqualTo: Int
+}
+
+input JSONFilter {
+  isNull: Boolean
+  equalTo: JSON
+  notEqualTo: JSON
+  distinctFrom: JSON
+  notDistinctFrom: JSON
+  in: [JSON!]
+  notIn: [JSON!]
+  lessThan: JSON
+  lessThanOrEqualTo: JSON
+  greaterThan: JSON
+  greaterThanOrEqualTo: JSON
+  contains: JSON
+  containsKey: String
+  containsAllKeys: [String!]
+  containsAnyKeys: [String!]
+  containedBy: JSON
+}
+
+input QuotationRegisterInput {
+  pStakeholderId: UUID
+  pDetails: JSON
+  pValidUntil: Date
+  pParentId: UUID
+  pSubmit: Boolean
+  pRemarks: String
+  pStaffId: UUID
+}
+
+input QuotationToOrderInput {
+  pQuotationId: UUID
+  pOrderNumber: String
+  pCustomerOrderNumber: String
+  pRemarks: String
+  pStaffId: UUID
+}
+
+input SimCandidateFilter {
+  simCandidateId: UUIDFilter
+  simRunId: UUIDFilter
+  itemId: UUIDFilter
+  quantity: BigFloatFilter
+  express: BooleanFilter
+  desiredDue: DatetimeFilter
+  symbol: StringFilter
+  remarks: StringFilter
+  updateAt: DatetimeFilter
+  updateUserId: UUIDFilter
+  updateUserHistoryId: UUIDFilter
+  remove: BooleanFilter
+  and: [SimCandidateFilter!]
+  or: [SimCandidateFilter!]
+  not: SimCandidateFilter
+}
+
+input SimMrpPreviewInput {
+  pOrderDetailIds: [UUID]
+  pStaffId: UUID
+  pAcceptLate: Boolean
+  pWaitSeconds: Int
+  pCandidates: JSON
+}
+
+input SimMrpResultFilter {
+  simMrpResultId: UUIDFilter
+  simRunId: UUIDFilter
+  result: JSONFilter
+  symbol: StringFilter
+  remarks: StringFilter
+  updateAt: DatetimeFilter
+  updateUserId: UUIDFilter
+  updateUserHistoryId: UUIDFilter
+  remove: BooleanFilter
+  and: [SimMrpResultFilter!]
+  or: [SimMrpResultFilter!]
+  not: SimMrpResultFilter
+}
+
+input SimRunFilter {
+  simRunId: UUIDFilter
+  runAt: DatetimeFilter
+  mrpPreview: BooleanFilter
+  horizonDays: IntFilter
+  trials: IntFilter
+  seed: BigIntFilter
+  answerDue: DatetimeFilter
+  transMrpRunId: UUIDFilter
+  snapshot: JSONFilter
+  result: JSONFilter
+  summary: JSONFilter
+  staffHistoryId: UUIDFilter
+  staffId: UUIDFilter
+  symbol: StringFilter
+  remarks: StringFilter
+  updateAt: DatetimeFilter
+  updateUserId: UUIDFilter
+  updateUserHistoryId: UUIDFilter
+  remove: BooleanFilter
+  simCandidatesBySimRunIdExist: Boolean
+  simMrpResultsBySimRunIdExist: Boolean
+  and: [SimRunFilter!]
+  or: [SimRunFilter!]
+  not: SimRunFilter
+}
+
+input SimSaveInput {
+  pSnapshot: JSON
+  pResult: JSON
+  pMrpPreview: Boolean
+  pRemarks: String
+  pStaffId: UUID
+  pMrpResult: JSON
+  pMrpRunId: UUID
+}
+
+input StringFilter {
+  isNull: Boolean
+  equalTo: String
+  notEqualTo: String
+  distinctFrom: String
+  notDistinctFrom: String
+  in: [String!]
+  notIn: [String!]
+  lessThan: String
+  lessThanOrEqualTo: String
+  greaterThan: String
+  greaterThanOrEqualTo: String
+  includes: String
+  notIncludes: String
+  includesInsensitive: String
+  notIncludesInsensitive: String
+  startsWith: String
+  notStartsWith: String
+  startsWithInsensitive: String
+  notStartsWithInsensitive: String
+  endsWith: String
+  notEndsWith: String
+  endsWithInsensitive: String
+  notEndsWithInsensitive: String
+  like: String
+  notLike: String
+  likeInsensitive: String
+  notLikeInsensitive: String
+  equalToInsensitive: String
+  notEqualToInsensitive: String
+  distinctFromInsensitive: String
+  notDistinctFromInsensitive: String
+  inInsensitive: [String!]
+  notInInsensitive: [String!]
+  lessThanInsensitive: String
+  lessThanOrEqualToInsensitive: String
+  greaterThanInsensitive: String
+  greaterThanOrEqualToInsensitive: String
+}
+
+input TransQuotationDetailFilter {
+  transQuotationDetailId: UUIDFilter
+  transQuotationId: UUIDFilter
+  itemHistoryId: UUIDFilter
+  itemId: UUIDFilter
+  quantity: BigFloatFilter
+  unitPrice: BigFloatFilter
+  costBase: BigFloatFilter
+  costMissing: BooleanFilter
+  express: BooleanFilter
+  desiredDue: DatetimeFilter
+  answerDue: DatetimeFilter
+  dueP50: DatetimeFilter
+  dueP90: DatetimeFilter
+  onTimeProbability: BigFloatFilter
+  simRunId: UUIDFilter
+  symbol: StringFilter
+  remarks: StringFilter
+  updateAt: DatetimeFilter
+  updateUserId: UUIDFilter
+  updateUserHistoryId: UUIDFilter
+  remove: BooleanFilter
+  historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
+  and: [TransQuotationDetailFilter!]
+  or: [TransQuotationDetailFilter!]
+  not: TransQuotationDetailFilter
+}
+
+input TransQuotationFilter {
+  transQuotationId: UUIDFilter
+  stakeholderHistoryId: UUIDFilter
+  stakeholderId: UUIDFilter
+  quotedAt: DatetimeFilter
+  validUntil: DateFilter
+  submittedAt: DatetimeFilter
+  ordered: BooleanFilter
+  transOrderId: UUIDFilter
+  lost: BooleanFilter
+  parentTransQuotationId: UUIDFilter
+  transApprovalPatternId: UUIDFilter
+  staffHistoryId: UUIDFilter
+  staffId: UUIDFilter
+  symbol: StringFilter
+  remarks: StringFilter
+  updateAt: DatetimeFilter
+  updateUserId: UUIDFilter
+  updateUserHistoryId: UUIDFilter
+  remove: BooleanFilter
+  transQuotationsByParentTransQuotationIdExist: Boolean
+  transQuotationDetailsByTransQuotationIdExist: Boolean
+  vApprovalPendingsByTransQuotationIdExist: Boolean
+  transOrderByTransOrderIdExists: Boolean
+  transQuotationByParentTransQuotationIdExists: Boolean
+  transApprovalPatternByTransApprovalPatternIdExists: Boolean
+  historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
+  and: [TransQuotationFilter!]
+  or: [TransQuotationFilter!]
+  not: TransQuotationFilter
+}
+
+input UUIDFilter {
+  isNull: Boolean
+  equalTo: UUID
+  notEqualTo: UUID
+  distinctFrom: UUID
+  notDistinctFrom: UUID
+  in: [UUID!]
+  notIn: [UUID!]
+  lessThan: UUID
+  lessThanOrEqualTo: UUID
+  greaterThan: UUID
+  greaterThanOrEqualTo: UUID
+}

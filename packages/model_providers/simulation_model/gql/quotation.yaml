@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=../../schema.json
+
+# 見積(納期の調整のあとに、顧客へ出した記録)。追記のみ。改訂は新しい行(parent_trans_quotation_id)、取り消しは remove = true。
+# DB の正は 06_cteate_test.sql(trans_quotation・trans_quotation_detail・quotation_register・quotation_to_order)。決定は issue/20261215_0001.md(追補 2・7)。
+
+# 見積の登録(DB 関数 quotation_register。伝票・明細。1 トランザクション)。登録が申請(info_app の見積の承認パターンがあれば承認が始まる)。
+# 引数: pStakeholderId(顧客)・pDetails(明細の配列。item_id・quantity が必須、unit_price・cost_base・cost_missing・express・desired_due・answer_due・due_p50・due_p90・on_time_probability・sim_run_id)・
+#   pValidUntil・pParentId(改訂元)・pSubmit(提出する)・pRemarks・pStaffId。
+# errcode: OPR00 顧客・担当者が無い / OPR01 改訂元・品目が無い / OPR02 明細が不正。
+QuotationRegisterPageCall:
+  kind: function
+  mutation: quotationRegister
+  returns: transQuotation
+  columns:
+    - trans_quotation_id
+    - symbol
+    - stakeholder_id
+    - quoted_at
+    - valid_until
+    - submitted_at
+    - ordered
+    - lost
+    - trans_approval_pattern_id
+    - update_at
+
+# 見積 → 受注(DB 関数 quotation_to_order。1 見積 = 1 受注・複数明細。1 トランザクション)。承認が済んでいない・すでに受注・失注の見積、単価の無い明細は変換できない。
+# 引数: pQuotationId・pOrderNumber(省略は見積番号)・pCustomerOrderNumber・pRemarks・pStaffId。
+# errcode: OPR00 担当者が無い / OPR01 見積・明細が無い / OPR02 単価の無い明細 / OPR03 すでに受注・失注・承認が済んでいない。
+QuotationToOrderPageCall:
+  kind: function
+  mutation: quotationToOrder
+  returns: transOrder
+  columns:
+    - trans_order_id
+    - order_number
+    - symbol
+    - stakeholder_id
+    - delivery_date
+    - deadline
+    - update_at
+
+# 見積の一覧(1 行 = 見積 1 件)
+QuotationPage:
+  kind: read
+  from: trans_quotation
+  filter: true
+  defaultWhere:
+    - column: remove
+      operator: "="
+      value: false
+  defaultSort:
+    desc:
+      sortColumns:
+        - quoted_at
+  columns:
+    - trans_quotation_id
+    - symbol
+    - stakeholder_id
+    - quoted_at
+    - valid_until
+    - submitted_at
+    - ordered
+    - trans_order_id
+    - lost
+    - parent_trans_quotation_id
+    - trans_approval_pattern_id
+    - staff_id
+    - remarks
+    - update_at
+
+# 見積明細(提出時の値。原価の目安・納期の確からしさは写した値)
+QuotationDetailPage:
+  kind: read
+  from: trans_quotation_detail
+  filter: true
+  defaultWhere:
+    - column: remove
+      operator: "="
+      value: false
+  columns:
+    - trans_quotation_detail_id
+    - trans_quotation_id
+    - item_id
+    - quantity
+    - unit_price
+    - cost_base
+    - cost_missing
+    - express
+    - desired_due
+    - answer_due
+    - due_p50
+    - due_p90
+    - on_time_probability
+    - sim_run_id
+    - symbol
+    - remarks
+    - update_at

@@ -1,0 +1,34 @@
+# sim_mrp_result_page画面 - Read(一覧取得クエリ)
+#
+# 画面仕様: gql/*.yaml #SimMrpResultPage
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+query SimMrpResultPageRead(
+  $first: Int!
+  $offset: Int
+  $filter: SimMrpResultFilter = {and: []}
+  $orderBy: [SimMrpResultsOrderBy!]
+  $removed: Boolean = false
+) {
+  allSimMrpResults(
+    first: $first
+    offset: $offset
+    orderBy: $orderBy
+    filter: { and: [{ remove: { equalTo: $removed } }, $filter] }
+  ) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      simMrpResultId
+      simRunId
+      result
+      symbol
+      remarks
+      updateAt
+      remove
+    }
+  }
+}

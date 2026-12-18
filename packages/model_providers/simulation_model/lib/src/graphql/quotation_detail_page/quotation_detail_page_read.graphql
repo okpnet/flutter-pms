@@ -1,0 +1,45 @@
+# quotation_detail_page画面 - Read(一覧取得クエリ)
+#
+# 画面仕様: gql/*.yaml #QuotationDetailPage
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+query QuotationDetailPageRead(
+  $first: Int!
+  $offset: Int
+  $filter: TransQuotationDetailFilter = {and: []}
+  $orderBy: [TransQuotationDetailsOrderBy!]
+  $removed: Boolean = false
+) {
+  allTransQuotationDetails(
+    first: $first
+    offset: $offset
+    orderBy: $orderBy
+    filter: { and: [{ remove: { equalTo: $removed } }, $filter] }
+  ) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      transQuotationDetailId
+      transQuotationId
+      itemId
+      quantity
+      unitPrice
+      costBase
+      costMissing
+      express
+      desiredDue
+      answerDue
+      dueP50
+      dueP90
+      onTimeProbability
+      simRunId
+      symbol
+      remarks
+      updateAt
+      remove
+    }
+  }
+}

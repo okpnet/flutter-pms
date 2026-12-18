@@ -1,0 +1,12 @@
+# simulation_snapshot_page画面 - Call(DBの関数(STABLE)の呼び出し。Query)
+#
+# 画面仕様: gql/*.yaml #SimulationSnapshotPageCall
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+query SimulationSnapshotPageCall(
+  $pOrderDetailIds: [UUID]
+  $pCandidate: JSON
+  $pHorizonDays: Int
+) {
+  simulationSnapshot(pOrderDetailIds: $pOrderDetailIds, pCandidate: $pCandidate, pHorizonDays: $pHorizonDays)
+}

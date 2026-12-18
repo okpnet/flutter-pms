@@ -142,8 +142,10 @@ class FunctionGenerator {
     final rowType = schema.connectionNodeType[q.typeName] ?? q.typeName;
     final isConnection = schema.connectionNodeType.containsKey(q.typeName);
     final row = schema.objects[rowType];
+    // 戻り値がスカラー(JSON・Int など)の関数は、列の指定が不要で、フィールドをそのまま選ぶ(波括弧なし)
+    final isScalar = row == null && !isConnection;
     final result = <String>[];
-    for (final c in (node['columns'] as List?) ?? const []) {
+    for (final c in isScalar ? const [] : (node['columns'] as List?) ?? const []) {
       if (c is! String) {
         log.error(name, '戻り値の列は列名(文字列)だけを指定できます: $c');
         continue;
@@ -154,7 +156,7 @@ class FunctionGenerator {
       }
       result.add(camel(c));
     }
-    if (result.isEmpty && log.errors.length == before) log.error(name, '`columns`が空です');
+    if (!isScalar && result.isEmpty && log.errors.length == before) log.error(name, '`columns`が空です');
     if (log.errors.length > before) return null;
 
     final dir = directoryOf(name);
@@ -175,7 +177,14 @@ class FunctionGenerator {
       }
       b.writeln(') {');
     }
-    b.writeln(args.isEmpty ? '  $qName {' : '  $qName(${args.join(', ')}) {');
+    final head = args.isEmpty ? '  $qName' : '  $qName(${args.join(', ')})';
+    if (isScalar) {
+      b
+        ..writeln(head)
+        ..writeln('}');
+      return b.toString();
+    }
+    b.writeln('$head {');
     final pad = isConnection ? '      ' : '    ';
     if (isConnection) b.writeln('    nodes {');
     for (final r in result) {

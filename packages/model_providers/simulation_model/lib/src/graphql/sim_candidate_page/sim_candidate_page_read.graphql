@@ -1,0 +1,37 @@
+# sim_candidate_page画面 - Read(一覧取得クエリ)
+#
+# 画面仕様: gql/*.yaml #SimCandidatePage
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+query SimCandidatePageRead(
+  $first: Int!
+  $offset: Int
+  $filter: SimCandidateFilter = {and: []}
+  $orderBy: [SimCandidatesOrderBy!]
+  $removed: Boolean = false
+) {
+  allSimCandidates(
+    first: $first
+    offset: $offset
+    orderBy: $orderBy
+    filter: { and: [{ remove: { equalTo: $removed } }, $filter] }
+  ) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      simCandidateId
+      simRunId
+      itemId
+      quantity
+      express
+      desiredDue
+      symbol
+      remarks
+      updateAt
+      remove
+    }
+  }
+}

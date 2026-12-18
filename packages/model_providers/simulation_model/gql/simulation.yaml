@@ -1,0 +1,129 @@
+# yaml-language-server: $schema=../../schema.json
+
+# シミュレーション(納期の調整・MRP の検証)の DB 関数と、保存した結果の読み込み。
+# DB の正は tools/docker/postgresql/script/06_cteate_test.sql(simulation_snapshot・sim_mrp_preview・sim_save・sim_run ほか)。
+# 経緯・決定は issue/20261215_0001.md。条件の取り出し(simulation_snapshot)と結果の保存(sim_save)は、1 回の呼び出し = 1 トランザクション。
+
+# ---- DB の関数 ----
+
+# シミュレーションの条件を 1 回で取り出す(DB 関数 simulation_snapshot。STABLE = Query。読み取り専用)。
+# 引数: pOrderDetailIds(対象の受注明細。NULL は全部)・pCandidate(登録前の候補の注文の配列。そのまま返る)・pHorizonDays(期間の日数。標準 365)。
+# 戻り値は JSON(equipment・equipment_day・item_route・item_bom・item_supplier・open_order・plan・wip・supply・calibration・settings・candidate)。
+# errcode: OPR02 引数が不正。
+SimulationSnapshotPageCall:
+  kind: function
+  query: simulationSnapshot
+
+# MRP の事前検証(DB 関数 sim_mrp_preview。VOLATILE = mutation。mrp_run を実行して結果を返し、運用の表は巻き戻す)。
+# 引数: pOrderDetailIds(NULL は全受注の MRP、指定ありは再 MRP)・pStaffId・pAcceptLate・pWaitSeconds(排他を待つ上限の秒。標準 10)・
+#   pCandidates(登録前の候補の注文。stakeholder_id・item_id・quantity・deadline が必須)。
+# 戻り値は JSON(run・suggestion・pegging・load・candidate_detail・rolled_back)。
+# errcode: OPR00 担当者・顧客が無い / OPR01 品目が無い / OPR02 引数が不正 / OPR03 MRP を実行中。全受注の事前検証は、受注の件数に比例して長くなる(クライアントの待ち時間に注意)。
+SimMrpPreviewPageCall:
+  kind: function
+  mutation: simMrpPreview
+  returns: json
+
+# シミュレーションの結果の保存(DB 関数 sim_save。実行・候補・MRP の結果。1 トランザクション)。
+# 引数: pSnapshot(条件。simulation_snapshot の戻り)・pResult(結果。trials・seed・answer_due・summary)・pMrpPreview・pRemarks・pStaffId・pMrpResult・pMrpRunId。
+# errcode: OPR00 担当者が無い / OPR02 引数が不正。
+SimSavePageCall:
+  kind: function
+  mutation: simSave
+  returns: simRun
+  columns:
+    - sim_run_id
+    - run_at
+    - mrp_preview
+    - horizon_days
+    - trials
+    - seed
+    - answer_due
+    - trans_mrp_run_id
+    - symbol
+    - remarks
+    - update_at
+
+# ---- 保存した結果の読み込み(履歴)。追記のみ。画面から書き換えない ----
+
+# 実行(1 行 = 保存した 1 回のシミュレーション)。summary は結果の要約(JSON)。条件(snapshot)・結果(result)は大きいため、一覧には含めない(SimRunDetailPage)
+SimRunPage:
+  kind: read
+  from: sim_run
+  filter: true
+  defaultWhere:
+    - column: remove
+      operator: "="
+      value: false
+  defaultSort:
+    desc:
+      sortColumns:
+        - run_at
+  columns:
+    - sim_run_id
+    - run_at
+    - mrp_preview
+    - horizon_days
+    - trials
+    - seed
+    - answer_due
+    - trans_mrp_run_id
+    - summary
+    - staff_id
+    - symbol
+    - remarks
+    - update_at
+
+# 実行の詳細(条件 snapshot と結果 result の JSON。sim_run_id で絞って 1 件読む)
+SimRunDetailPage:
+  kind: read
+  from: sim_run
+  filter: true
+  defaultWhere:
+    - column: remove
+      operator: "="
+      value: false
+  columns:
+    - sim_run_id
+    - run_at
+    - snapshot
+    - result
+    - summary
+    - symbol
+
+# 候補(実行に使った、登録前の候補の注文)
+SimCandidatePage:
+  kind: read
+  from: sim_candidate
+  filter: true
+  defaultWhere:
+    - column: remove
+      operator: "="
+      value: false
+  columns:
+    - sim_candidate_id
+    - sim_run_id
+    - item_id
+    - quantity
+    - express
+    - desired_due
+    - symbol
+    - remarks
+    - update_at
+
+# MRP の事前検証の結果(実行ごとに 1 件。result は sim_mrp_preview の戻り)
+SimMrpResultPage:
+  kind: read
+  from: sim_mrp_result
+  filter: true
+  defaultWhere:
+    - column: remove
+      operator: "="
+      value: false
+  columns:
+    - sim_mrp_result_id
+    - sim_run_id
+    - result
+    - symbol
+    - remarks
+    - update_at

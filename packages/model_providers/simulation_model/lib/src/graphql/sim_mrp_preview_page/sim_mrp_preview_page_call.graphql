@@ -1,0 +1,24 @@
+# sim_mrp_preview_page画面 - Call(DBの関数の呼び出し)
+#
+# 画面仕様: gql/*.yaml #SimMrpPreviewPageCall
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+mutation SimMrpPreviewPageCall(
+  $pOrderDetailIds: [UUID]
+  $pStaffId: UUID
+  $pAcceptLate: Boolean
+  $pWaitSeconds: Int
+  $pCandidates: JSON
+) {
+  simMrpPreview(
+    input: {
+      pOrderDetailIds: $pOrderDetailIds
+      pStaffId: $pStaffId
+      pAcceptLate: $pAcceptLate
+      pWaitSeconds: $pWaitSeconds
+      pCandidates: $pCandidates
+    }
+  ) {
+    json
+  }
+}

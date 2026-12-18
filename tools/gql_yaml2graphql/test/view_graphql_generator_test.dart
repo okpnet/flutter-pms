@@ -305,6 +305,28 @@ scalar UUID
     expect(text, isNot(contains('mutation')));
   });
 
+  test('戻り値がスカラー(JSON など)の STABLE の関数は、query: で columns なしに、フィールドをそのまま選ぶ', () {
+    final r = generateAll(
+      viewYaml: '''
+SimulationSnapshotPageCall:
+  kind: function
+  query: simulationSnapshot
+''',
+      schemaText: '''
+type Query { simulationSnapshot(pOrderDetailIds: [UUID], pCandidate: JSON, pHorizonDays: Int): JSON }
+scalar UUID
+scalar JSON
+''',
+    );
+    expect(r.log.errors, isEmpty);
+    final text = r.files['simulation_snapshot_page/simulation_snapshot_page_call.graphql']!;
+    expect(text, contains('query SimulationSnapshotPageCall('));
+    expect(text, contains(r'$pOrderDetailIds: [UUID]'));
+    expect(text, contains(r'simulationSnapshot(pOrderDetailIds: $pOrderDetailIds, pCandidate: $pCandidate, pHorizonDays: $pHorizonDays)'));
+    expect(text, isNot(contains('{\n    nodes')));
+    expect(text, isNot(contains('nodes')));
+  });
+
   test('Query のフィールドが無いときはエラー', () {
     final r = generateAll(
       viewYaml: '''
