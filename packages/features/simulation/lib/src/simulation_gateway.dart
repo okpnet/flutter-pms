@@ -66,8 +66,12 @@ class QuotationRow {
     this.validUntil,
     this.submittedAt,
     this.remarks,
+    this.approvalRequired = false,
   });
   final String id;
+
+  /// 承認の実行が付いている(承認が済むまで受注にできない)。
+  final bool approvalRequired;
 
   /// 顧客(利害関係者)の ID。
   final String stakeholderId;
@@ -250,6 +254,7 @@ class GraphqlSimulationGateway implements ISimulationGateway {
             ordered: n.ordered,
             lost: n.lost,
             remarks: n.remarks,
+            approvalRequired: n.transApprovalPatternId != null,
           ),
     ];
   }
@@ -470,6 +475,7 @@ class SampleSimulationGateway implements ISimulationGateway {
       ordered: true,
       lost: false,
       remarks: q.remarks,
+      approvalRequired: q.approvalRequired,
     );
     return orderNumber ?? q.symbol;
   }

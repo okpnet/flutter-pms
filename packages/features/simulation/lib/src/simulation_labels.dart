@@ -72,6 +72,8 @@ const _texts = <String, (String, String)>{
   'sim.error.badQuantity': ('数量は 0 より大きくしてください。', 'Quantity must be greater than 0.'),
   'sim.error.noDue': ('MRP の事前検証には、希望納期が要ります。', 'A desired due date is required.'),
   'sim.error.noCustomer': ('MRP の事前検証には、顧客が要ります。', 'A customer is required.'),
+  'sim.q.approval': ('承認が必要', 'Approval required'),
+  'sim.error.notApproved': ('承認が済んでいない見積は受注にできません。承認一覧で承認してください。', 'Not approved yet. Approve it in the approval list first.'),
   'sim.error.other': ('実行できませんでした', 'Could not run'),
   'sim.tab.history': ('履歴', 'History'),
   'sim.save': ('結果を保存', 'Save result'),

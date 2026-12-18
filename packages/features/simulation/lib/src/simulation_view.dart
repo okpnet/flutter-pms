@@ -99,7 +99,9 @@ class _ErrorLine extends StatelessWidget {
     final d = ScreenDesign.of(context);
     final text = e is SimulationInputException
         ? context.label('sim.error.${e.kind.name}')
-        : '${context.label('sim.error.other')}: $e';
+        : e.toString().contains('承認が済んでいない見積')
+            ? context.label('sim.error.notApproved')
+            : '${context.label('sim.error.other')}: $e';
     return Padding(
       padding: EdgeInsets.all(d.gap),
       child: Text(text, style: d.body.copyWith(color: d.danger)),
@@ -567,6 +569,7 @@ class _QuotationPanel extends StatelessWidget {
                 subtitle: Text([
                   if (q.stakeholderId.isNotEmpty) vm.customerLabel(q.stakeholderId),
                   if (q.validUntil != null) _date(q.validUntil).substring(0, 10),
+                  if (q.approvalRequired && !q.ordered) context.label('sim.q.approval'),
                   if (q.remarks != null && q.remarks!.isNotEmpty) q.remarks!,
                 ].join(' / ')),
                 trailing: q.ordered
