@@ -3,7 +3,7 @@
 -- 1 つのトランザクションで行い、最後に ROLLBACK する。
 --   psql -v ON_ERROR_STOP=1 -d postgres -f 20261217_0002_sim_settings_test.sql
 -- T1 既定の設定に simulation の節があり、既存の節(version・stamp・pdf)は残っている
--- T2 simulation の既定値(試行回数・信頼水準・根拠のない仮定は無効)
+-- T2 simulation の既定値(古いキーが無い・実績の統計は使う・根拠のない仮定は無効)
 -- T3 履歴の表(history_info_app)の既定値にも同じ節がある
 -- T4 一般ユーザー(pms_user のメンバーで pms_admin でない)は変更できない(ADM01)。管理者は変更できる
 \getenv db_test_svr DB_TEST_SVR
@@ -22,13 +22,11 @@ BEGIN
         RAISE EXCEPTION 'T1: 節が足りない(%)', (SELECT array_agg(k) FROM jsonb_object_keys(v_s) AS k);
     END IF;
     -- T2
-    IF (v_s #>> '{simulation,trials}')::int <> 200
-       OR (v_s #>> '{simulation,answerConfidence}')::numeric <> 0.9
-       OR (v_s #>> '{simulation,maxSteps}')::int <> 400
+    IF v_s #> '{simulation,trials}' IS NOT NULL OR v_s #> '{simulation,answerConfidence}' IS NOT NULL
+       OR v_s #> '{simulation,maxSteps}' IS NOT NULL OR v_s #> '{simulation,overtime}' IS NOT NULL
        OR (v_s #>> '{simulation,useCalibration}')::boolean IS NOT TRUE
-       OR (v_s #>> '{simulation,useFutureOrders}')::boolean IS NOT TRUE
+       OR (v_s #>> '{simulation,useFutureOrders}')::boolean IS NOT FALSE
        OR (v_s #>> '{simulation,equipmentFailure}')::boolean IS NOT FALSE
-       OR (v_s #>> '{simulation,overtime}')::boolean IS NOT FALSE
        OR jsonb_typeof(v_s #> '{simulation,workers}') <> 'null' THEN
         RAISE EXCEPTION 'T2: 既定値が違う(%)', v_s -> 'simulation';
     END IF;
