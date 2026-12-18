@@ -845,6 +845,7 @@
         +   SimMrpResult 台帳[SimMrpResultPage]<!--MRP の事前検証の結果-->
         +   SimulationSettings 台帳[SimulationSettingsPage]<!--シミュレーションの設定(info_app.settings の simulation の節)-->
         +   SimulationSettings 情報[SimulationSettingsPageEdit]<!--管理者の画面だけ-->
+        +   SimulationCustomer 台帳[SimulationCustomerPage]<!--顧客の名称(選択と表示)-->
     1.  simulation_model/quotation.yaml
         +   QuotationRegister 登録[QuotationRegisterPageCall]<!--見積の登録(DB 関数 quotation_register)-->
         +   QuotationToOrder 登録[QuotationToOrderPageCall]<!--見積 → 受注(DB 関数 quotation_to_order)-->

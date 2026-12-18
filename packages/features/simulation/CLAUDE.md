@@ -7,7 +7,7 @@
 |---|---|
 | `lib/simulation_api.dart` | 契約(遷移先 `simulationDestination`・パス) |
 | `lib/simulation.dart` | 実装の入口(アプリだけが読み込む) |
-| `lib/src/simulation_gateway.dart` | `ISimulationGateway`(条件の取得 `snapshot`・MRP の事前検証 `mrpPreview`・結果の保存 `saveRun`・一覧 `listRuns`・見積の登録 `registerQuotation`・一覧 `listQuotations`・受注への変換 `quotationToOrder`・設定の読み書き `loadSettings`・`saveSettings`)。`GraphqlSimulationGateway`(`simulation_model`)・`SampleSimulationGateway`(メモリの見本。`demoSimulationSnapshot`)・差し込み口 `simulationGatewayProvider` |
+| `lib/src/simulation_gateway.dart` | `ISimulationGateway`(条件の取得 `snapshot`・MRP の事前検証 `mrpPreview`・結果の保存 `saveRun`・一覧 `listRuns`・見積の登録 `registerQuotation`・一覧 `listQuotations`・受注への変換 `quotationToOrder`・顧客の一覧 `listCustomers`・設定の読み書き `loadSettings`・`saveSettings`)。`GraphqlSimulationGateway`(`simulation_model`)・`SampleSimulationGateway`(メモリの見本。`demoSimulationSnapshot`)・差し込み口 `simulationGatewayProvider` |
 | `lib/src/simulation_view_model.dart` | 状態・操作(条件の読み込み・候補・設定の上書き・再計算・MRP の事前検証) |
 | `lib/src/simulation_view.dart` | 画面(タブ: 納期の調整・MRP の事前検証・履歴・見積・設定) |
 | `lib/src/simulation_labels.dart` | 固定ラベル(日本語・英語) |
@@ -21,9 +21,10 @@
 1.  履歴: 「結果を保存」で `sim_save`(追記のみ。条件・結果・要約を DB に残す。試行回数は 1)を呼び、履歴のタブに `sim_run` の一覧(新しい順 50 件)を出す。書き換え・削除は無い。GraphQL 版の保存・一覧は、サーバーのデータを変えるため通信テストを書いていない(ローカルでの確認が要る)。
 1.  見積: 「見積」のタブで、納期調整の候補(顧客・品目・数量・希望納期・特急・単価)から `quotation_register` で見積を登録する。明細の回答納期は、シミュレーションの完了日(先に「計算する」)。顧客は 1 社だけ(混在は止める)。「提出する」を付けると提出済みで登録する(承認パターンがあれば承認が始まる)。一覧の「受注にする」は `quotation_to_order`(1 見積 = 1 受注・複数明細。承認が済んでいない・すでに受注・失注・単価の無い明細は DB が止める)。登録・変換はサーバーのデータを変えるため、GraphQL 版の通信テストは書いていない(ローカルでの確認が要る)。
 1.  設定: 「設定」のタブで、`info_app.settings` の `simulation` の節(移動時間・段取り替え・残業・作業者・修理時間・仕入先の遅れ・不良率・実績の補正・故障・将来の受注とその型)を編集する。読み書きは設定の全体の JSON で、`simulation` の節だけを差し替える(他の節・この画面が知らないキーはそのまま残す)。書き換えは管理者だけ(`simulationCanManageProvider`。DB もトリガーで止める。一般ユーザーは閲覧のみ)。計算では、「納期の調整」のタブの入力が DB の設定より優先される。保存すると、条件を読み直して計算し直す。
+1.  顧客の表示: 顧客の選択・見積の一覧には、顧客の「コード 名称」を出す(`SimulationCustomerPage`。言語コードの名称。名称が読めないときは受注の顧客の ID の先頭で代える)。
 1.  状態・区分をコード値で判定しない。入力の不備は例外の種類(`SimulationInputError`。設定の不正な値は `badSettings`)で持ち、画面が固定ラベル(`sim.error.<名前>`)にする。
 
 ## 未実施
-顧客の名前の表示、見積の明細の表示・失注の操作・改訂、DB の `info_access_path` への `/simulation` の登録(管理者以外がメニューで開くのに要る)。
+見積の明細の表示・失注の操作・改訂、DB の `info_access_path` への `/simulation` の登録(管理者以外がメニューで開くのに要る)。
 
 使い方は `doc/contents/usage.md`、記録は `doc/log`。

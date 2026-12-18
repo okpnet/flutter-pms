@@ -5,9 +5,11 @@ export 'src/simulation_gateway.dart'
     show
         GraphqlSimulationGateway,
         ISimulationGateway,
+        CustomerOption,
         QuotationRow,
         SavedRun,
         SampleSimulationGateway,
+        demoSimulationCustomers,
         demoSimulationSnapshot,
         simulationCanManageProvider,
         simulationGatewayProvider;

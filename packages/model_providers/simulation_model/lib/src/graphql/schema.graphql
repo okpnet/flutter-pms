@@ -68,6 +68,50 @@ enum InfoAppsOrderBy {
   PRIMARY_KEY_DESC
 }
 
+enum MstrStakeholdersOrderBy {
+  NATURAL
+  MSTR_STAKEHOLDER_ID_ASC
+  MSTR_STAKEHOLDER_ID_DESC
+  IS_CUSTOMER_ASC
+  IS_CUSTOMER_DESC
+  IS_SUPPLIER_ASC
+  IS_SUPPLIER_DESC
+  IS_LOGISTICS_ASC
+  IS_LOGISTICS_DESC
+  CODE_ASC
+  CODE_DESC
+  CONTROL_CODE_ASC
+  CONTROL_CODE_DESC
+  NAMES_ASC
+  NAMES_DESC
+  MAIL_ASC
+  MAIL_DESC
+  INFO_ADDRESS_ID_ASC
+  INFO_ADDRESS_ID_DESC
+  MSTR_SHIPPING_KIND_ID_ASC
+  MSTR_SHIPPING_KIND_ID_DESC
+  MSTR_CURRENCY_ID_ASC
+  MSTR_CURRENCY_ID_DESC
+  ACCEPTANCE_DAY_ASC
+  ACCEPTANCE_DAY_DESC
+  REVISION_ASC
+  REVISION_DESC
+  SYMBOL_ASC
+  SYMBOL_DESC
+  REMARKS_ASC
+  REMARKS_DESC
+  UPDATE_AT_ASC
+  UPDATE_AT_DESC
+  UPDATE_USER_ID_ASC
+  UPDATE_USER_ID_DESC
+  UPDATE_USER_HISTORY_ID_ASC
+  UPDATE_USER_HISTORY_ID_DESC
+  REMOVE_ASC
+  REMOVE_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
 enum SimCandidatesOrderBy {
   NATURAL
   SIM_CANDIDATE_ID_ASC
@@ -274,6 +318,19 @@ type InfoAppsConnection {
   totalCount: Int!
 }
 
+type MstrStakeholder {
+  mstrStakeholderId: UUID!
+  code: String!
+  symbol: String
+  sharedAppellationByNames: SharedAppellation
+}
+
+type MstrStakeholdersConnection {
+  nodes: [MstrStakeholder]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
 type Mutation {
   updateInfoAppByInfoAppId(input: UpdateInfoAppByInfoAppIdInput!): UpdateInfoAppPayload
   quotationRegister(input: QuotationRegisterInput!): QuotationRegisterPayload
@@ -289,6 +346,7 @@ type PageInfo {
 
 type Query {
   allInfoApps(first: Int, offset: Int, orderBy: [InfoAppsOrderBy!] = [PRIMARY_KEY_ASC], filter: InfoAppFilter): InfoAppsConnection
+  allMstrStakeholders(first: Int, offset: Int, orderBy: [MstrStakeholdersOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrStakeholderFilter): MstrStakeholdersConnection
   allSimCandidates(first: Int, offset: Int, orderBy: [SimCandidatesOrderBy!] = [PRIMARY_KEY_ASC], filter: SimCandidateFilter): SimCandidatesConnection
   allSimMrpResults(first: Int, offset: Int, orderBy: [SimMrpResultsOrderBy!] = [PRIMARY_KEY_ASC], filter: SimMrpResultFilter): SimMrpResultsConnection
   allSimRuns(first: Int, offset: Int, orderBy: [SimRunsOrderBy!] = [PRIMARY_KEY_ASC], filter: SimRunFilter): SimRunsConnection
@@ -303,6 +361,24 @@ type QuotationRegisterPayload {
 
 type QuotationToOrderPayload {
   transOrder: TransOrder
+}
+
+type SharedAppellation {
+  sharedAppellationsId: UUID!
+  sharedDictionaryBySharedDictionaryNameId: SharedDictionary
+}
+
+type SharedDictionary {
+  sharedDictionaryId: UUID!
+  sharedDictionaryValuesBySharedDictionaryId(condition: SharedDictionaryValueCondition): SharedDictionaryValuesConnection!
+}
+
+type SharedDictionaryValue {
+  dictionaryValue: String!
+}
+
+type SharedDictionaryValuesConnection {
+  nodes: [SharedDictionaryValue]!
 }
 
 type SimCandidate {
@@ -592,6 +668,69 @@ input JSONFilter {
   containedBy: JSON
 }
 
+input MstrStakeholderFilter {
+  mstrStakeholderId: UUIDFilter
+  isCustomer: BooleanFilter
+  isSupplier: BooleanFilter
+  isLogistics: BooleanFilter
+  code: StringFilter
+  controlCode: StringFilter
+  names: UUIDFilter
+  mail: StringFilter
+  infoAddressId: UUIDFilter
+  mstrShippingKindId: UUIDFilter
+  mstrCurrencyId: UUIDFilter
+  acceptanceDay: IntFilter
+  revision: IntFilter
+  symbol: StringFilter
+  remarks: StringFilter
+  updateAt: DatetimeFilter
+  updateUserId: UUIDFilter
+  updateUserHistoryId: UUIDFilter
+  remove: BooleanFilter
+  mstrStakeholderContactsByMstrStakeholderIdExist: Boolean
+  historyMstrStakeholdersByMstrStakeholderIdExist: Boolean
+  mstrOutsourceAvailablesByMstrStakeholderIdExist: Boolean
+  mstrItemSuppliersByMstrStakeholderIdExist: Boolean
+  mstrInspectionsByExternalInspectionExist: Boolean
+  mstrStakeholderProvisionsByMstrStakeholderIdExist: Boolean
+  transAuditsByMstrStakeholderIdExist: Boolean
+  vCancelOpenItemsByStakeholderIdExist: Boolean
+  vComplaintsByPartyStakeholderIdExist: Boolean
+  vComplaintKindsByStakeholderIdExist: Boolean
+  vExternalPropertiesByOwnerStakeholderIdExist: Boolean
+  vInspectionStatusesBySupplierIdExist: Boolean
+  vItemSupplierCostsBySupplierIdExist: Boolean
+  vMrpPendingSuggestionsByStakeholderIdExist: Boolean
+  vMrpPurchasePlansByStakeholderIdExist: Boolean
+  vMrpSuggestionsByStakeholderIdExist: Boolean
+  vOrderDetailAmountsByCustomerIdExist: Boolean
+  vPurchaseAmountsBySupplierIdExist: Boolean
+  vPurchaseDeliveryCompliancesBySupplierIdExist: Boolean
+  vPurchaseDetailAmountsBySupplierIdExist: Boolean
+  vPurchaseRecAmountsBySupplierIdExist: Boolean
+  vSalesRecordsByCustomerIdExist: Boolean
+  vShippingDeliveryCompliancesByCustomerIdExist: Boolean
+  vShippingOrderStatusesByCustomerIdExist: Boolean
+  vShippingRecordAmountsByCustomerIdExist: Boolean
+  vSimCalibrationCancelByCustomerIdExists: Boolean
+  vSimCalibrationSupplierBySupplierIdExists: Boolean
+  vSimItemSuppliersBySupplierIdExist: Boolean
+  vSimOpenOrdersByCustomerIdExist: Boolean
+  vSimSuppliesBySupplierIdExist: Boolean
+  vStakeholderOutsourceAvailableCountByMstrStakeholderIdExists: Boolean
+  vStakeholderStakeholderContactCountByMstrStakeholderIdExists: Boolean
+  vStakeholderStakeholderProvisionCountByMstrStakeholderIdExists: Boolean
+  vSupplyDetailBalancesByStakeholderIdExist: Boolean
+  sharedAppellationByNames: SharedAppellationFilter
+  infoAddressByInfoAddressIdExists: Boolean
+  mstrShippingKindByMstrShippingKindIdExists: Boolean
+  historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
+  and: [MstrStakeholderFilter!]
+  or: [MstrStakeholderFilter!]
+  not: MstrStakeholderFilter
+}
+
 input QuotationRegisterInput {
   pStakeholderId: UUID
   pDetails: JSON
@@ -608,6 +747,134 @@ input QuotationToOrderInput {
   pCustomerOrderNumber: String
   pRemarks: String
   pStaffId: UUID
+}
+
+input SharedAppellationFilter {
+  sharedAppellationsId: UUIDFilter
+  sharedDictionaryNameId: UUIDFilter
+  sharedDictionaryPronunciationId: UUIDFilter
+  sharedDictionaryNicknameId: UUIDFilter
+  revision: IntFilter
+  symbol: StringFilter
+  remarks: StringFilter
+  updateAt: DatetimeFilter
+  updateUserId: UUIDFilter
+  updateUserHistoryId: UUIDFilter
+  remove: BooleanFilter
+  infoAddressesByAddress1Exist: Boolean
+  infoAddressesByAddress2Exist: Boolean
+  infoAddressesByBuildingExist: Boolean
+  infoCompaniesByNamesExist: Boolean
+  infoCompaniesByCeoNamesExist: Boolean
+  infoStaffsByNamesExist: Boolean
+  historyInfoStaffsByNamesExist: Boolean
+  sharedUnitsByNamesExist: Boolean
+  mstrItemKindsByNamesExist: Boolean
+  mstrManufacturersByNamesExist: Boolean
+  mstrItemsByNamesExist: Boolean
+  mstrShippingKindsByNamesExist: Boolean
+  mstrCurrenciesByNamesExist: Boolean
+  mstrStakeholdersByNamesExist: Boolean
+  mstrStakeholderContactsByOfficeNamesExist: Boolean
+  mstrStakeholderContactsByDepartmentNamesExist: Boolean
+  mstrStakeholderContactsByContactPersonNamesExist: Boolean
+  mstrApprovalPatternsByNamesExist: Boolean
+  mstrChangeReasonsByNamesExist: Boolean
+  mstrSettlementKindsByNamesExist: Boolean
+  infoOfficesByNamesExist: Boolean
+  infoDepartmentsByNamesExist: Boolean
+  mstrLocationsByNamesExist: Boolean
+  mstrTaskGroupsByNamesExist: Boolean
+  mstrTasksByNamesExist: Boolean
+  mstrEquipmentKindsByNamesExist: Boolean
+  mstrReturnKindsByNamesExist: Boolean
+  infoAccessPathsByNamesExist: Boolean
+  mstrOperationsByNamesExist: Boolean
+  mstrItemOperationsByNamesExist: Boolean
+  infoDepartmentKindValuesByNamesExist: Boolean
+  mstrInspectionKindsByNamesExist: Boolean
+  mstrItemSizeKindsByNamesExist: Boolean
+  historyMstrItemKindsByNamesExist: Boolean
+  historySharedAppellationsBySharedAppellationsIdExist: Boolean
+  infoStaffIconsByNamesExist: Boolean
+  mstrDocumentTiersByNamesExist: Boolean
+  mstrDocumentsByTitlesExist: Boolean
+  mstrDocumentContentsByTitlesExist: Boolean
+  mstrInspectionOperationsByNamesExist: Boolean
+  mstrInspectionsByNamesExist: Boolean
+  infoPositionsByNamesExist: Boolean
+  infoProvisionsByNamesExist: Boolean
+  mstrApprovalsByNamesExist: Boolean
+  mstrOperationTasksByNamesExist: Boolean
+  mstrReportsByNamesExist: Boolean
+  mstrTaskTreesByNamesExist: Boolean
+  mstrItemTreesByNamesExist: Boolean
+  mstrAuditStdsByNamesExist: Boolean
+  mstrAuditStdCheckitemsByNamesExist: Boolean
+  historyMstrAuditStdCheckitemsByNamesExist: Boolean
+  mstrEquipmentTagsByNamesExist: Boolean
+  mstrLicensesByNamesExist: Boolean
+  infoAccessPathApprovalsByNamesExist: Boolean
+  mstrCapabilitiesByNamesExist: Boolean
+  vReportForScreensByNamesExist: Boolean
+  sharedDictionaryBySharedDictionaryNameId: SharedDictionaryFilter
+  sharedDictionaryBySharedDictionaryPronunciationIdExists: Boolean
+  sharedDictionaryBySharedDictionaryNicknameIdExists: Boolean
+  historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
+  and: [SharedAppellationFilter!]
+  or: [SharedAppellationFilter!]
+  not: SharedAppellationFilter
+}
+
+input SharedDictionaryFilter {
+  sharedDictionaryId: UUIDFilter
+  revision: IntFilter
+  symbol: StringFilter
+  remarks: StringFilter
+  updateAt: DatetimeFilter
+  updateUserId: UUIDFilter
+  updateUserHistoryId: UUIDFilter
+  remove: BooleanFilter
+  sharedAppellationsBySharedDictionaryNameIdExist: Boolean
+  sharedAppellationsBySharedDictionaryPronunciationIdExist: Boolean
+  sharedAppellationsBySharedDictionaryNicknameIdExist: Boolean
+  sharedDictionaryValuesBySharedDictionaryId: SharedDictionaryToManySharedDictionaryValueFilter
+  sharedDictionaryValuesBySharedDictionaryIdExist: Boolean
+  historySharedDictionariesBySharedDictionaryIdExist: Boolean
+  vDictionaryDictionaryValueCountBySharedDictionaryIdExists: Boolean
+  historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
+  and: [SharedDictionaryFilter!]
+  or: [SharedDictionaryFilter!]
+  not: SharedDictionaryFilter
+}
+
+input SharedDictionaryToManySharedDictionaryValueFilter {
+  every: SharedDictionaryValueFilter
+  some: SharedDictionaryValueFilter
+  none: SharedDictionaryValueFilter
+}
+
+input SharedDictionaryValueCondition {
+  sharedLanguageCodeId: UUID
+}
+
+input SharedDictionaryValueFilter {
+  sharedDictionaryValueId: UUIDFilter
+  sharedLanguageCodeId: UUIDFilter
+  sharedDictionaryId: UUIDFilter
+  dictionaryValue: StringFilter
+  revision: IntFilter
+  symbol: StringFilter
+  remarks: StringFilter
+  updateAt: DatetimeFilter
+  updateUserId: UUIDFilter
+  updateUserHistoryId: UUIDFilter
+  remove: BooleanFilter
+  historySharedDictionaryValuesBySharedDictionaryValueIdExist: Boolean
+  historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
+  and: [SharedDictionaryValueFilter!]
+  or: [SharedDictionaryValueFilter!]
+  not: SharedDictionaryValueFilter
 }
 
 input SimCandidateFilter {

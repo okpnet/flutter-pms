@@ -183,7 +183,16 @@ class SimulationViewModel extends ViewModel {
 
   Map<String, Object?>? _snapshot;
   List<({String id, String code})> items = const [];
-  List<({String id, String? label})> customers = const [];
+  List<CustomerOption> customers = const [];
+
+  /// 顧客の表示(「コード 名称」。分からないときは ID の先頭)。
+  String customerLabel(String? id) {
+    if (id == null || id.isEmpty) return '';
+    for (final c in customers) {
+      if (c.id == id) return c.label;
+    }
+    return id.length > 8 ? id.substring(0, 8) : id;
+  }
   List<({String id, String code})> equipments = const [];
 
   /// 候補なしの結果(基準)と、候補ありの結果。
@@ -203,12 +212,20 @@ class SimulationViewModel extends ViewModel {
         if (r['item_id'] is String && seen.add(r['item_id'] as String))
           (id: r['item_id'] as String, code: '${r['item_code'] ?? r['item_id']}')
     ]..sort((a, b) => a.code.compareTo(b.code));
-    final c = <String>{};
-    customers = [
-      for (final r in _rows(snap['open_order']))
-        if (r['customer_id'] is String && c.add(r['customer_id'] as String))
-          (id: r['customer_id'] as String, label: null)
-    ];
+    // 顧客の名称。取れなくても、受注の顧客の ID で計算・選択はできる
+    try {
+      customers = await gateway.listCustomers();
+    } on Object {
+      customers = const [];
+    }
+    if (customers.isEmpty) {
+      final c = <String>{};
+      customers = [
+        for (final r in _rows(snap['open_order']))
+          if (r['customer_id'] is String && c.add(r['customer_id'] as String))
+            CustomerOption(id: r['customer_id'] as String, code: (r['customer_id'] as String).substring(0, 8))
+      ];
+    }
     equipments = [
       for (final r in _rows(snap['equipment']))
         if (r['equipment_id'] is String)

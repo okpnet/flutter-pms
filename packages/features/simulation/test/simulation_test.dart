@@ -201,6 +201,28 @@ void main() {
     expect(vm.saveSettings.canExecute, isFalse);
   });
 
+  test('顧客の名称: 名称があれば「コード 名称」、無ければコード(ID の先頭)で出す', () async {
+    final named = SimulationViewModel(
+      gateway: SampleSimulationGateway(sampleSnapshot(), customers: const [
+        CustomerOption(id: 'C0000001-0000-0000-0000-000000000000', code: 'C-001', name: 'デモ顧客'),
+      ]),
+    );
+    await named.reload.execute();
+    expect(named.customerLabel('C0000001-0000-0000-0000-000000000000'), 'C-001 デモ顧客');
+    expect(named.customerLabel('zzzzzzzz-1'), 'zzzzzzzz');
+    expect(named.customerLabel(null), '');
+
+    final plain = SimulationViewModel(gateway: SampleSimulationGateway(sampleSnapshot()));
+    await plain.reload.execute();
+    expect(plain.customers.single.label, 'C0000001');
+
+    // 見積の一覧に、顧客が入る
+    named.addCandidate();
+    named.candidates.single.customerId = 'C0000001-0000-0000-0000-000000000000';
+    await named.registerQuotation.execute();
+    expect(named.quotations.single.stakeholderId, 'C0000001-0000-0000-0000-000000000000');
+  });
+
   testWidgets('画面: 結果の表・負荷のグラフ・前提が出る', (tester) async {
     tester.view.physicalSize = const Size(1400, 2400);
     tester.view.devicePixelRatio = 1;

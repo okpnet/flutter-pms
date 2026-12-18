@@ -30,6 +30,9 @@ abstract interface class ISimulationGateway {
   /// 見積の一覧(新しい順)。
   Future<List<QuotationRow>> listQuotations();
 
+  /// 顧客の一覧(コード順。名称は言語コードの値)。
+  Future<List<CustomerOption>> listCustomers();
+
   /// アプリの設定(`info_app.settings`)の全体。無いとき空。
   Future<Map<String, Object?>> loadSettings();
 
@@ -40,10 +43,22 @@ abstract interface class ISimulationGateway {
   Future<String> quotationToOrder({required String quotationId, String? orderNumber});
 }
 
+/// 顧客の選択肢(コードと名称)。
+class CustomerOption {
+  const CustomerOption({required this.id, required this.code, this.name = ''});
+  final String id;
+  final String code;
+  final String name;
+
+  /// 画面に出す文字(名称があれば「コード 名称」、無ければコード)。
+  String get label => name.isEmpty ? code : '$code $name';
+}
+
 /// 見積の一覧の 1 行。
 class QuotationRow {
   const QuotationRow({
     required this.id,
+    this.stakeholderId = '',
     required this.symbol,
     required this.quotedAt,
     required this.ordered,
@@ -53,6 +68,9 @@ class QuotationRow {
     this.remarks,
   });
   final String id;
+
+  /// 顧客(利害関係者)の ID。
+  final String stakeholderId;
   final String symbol;
   final DateTime? quotedAt;
   final DateTime? validUntil;
@@ -96,7 +114,10 @@ final simulationGatewayProvider = Provider<ISimulationGateway>(
 ///
 /// パターン: Adapter(生成されたモデルと、画面の [ISimulationGateway] を変換する)
 class GraphqlSimulationGateway implements ISimulationGateway {
-  GraphqlSimulationGateway(this.client, {this.auditUser});
+  GraphqlSimulationGateway(this.client, {this.auditUser, this.languageCode = 'ja'});
+
+  /// 名称を読む言語(言語コード。既定 ja)。
+  final String languageCode;
 
   final GraphQLClient client;
 
@@ -221,6 +242,7 @@ class GraphqlSimulationGateway implements ISimulationGateway {
         if (n != null)
           QuotationRow(
             id: n.transQuotationId,
+            stakeholderId: n.stakeholderId,
             symbol: n.symbol ?? '',
             quotedAt: n.quotedAt,
             validUntil: n.validUntil == null ? null : DateTime.tryParse(n.validUntil!),
@@ -229,6 +251,51 @@ class GraphqlSimulationGateway implements ISimulationGateway {
             lost: n.lost,
             remarks: n.remarks,
           ),
+    ];
+  }
+
+  String? _languageId;
+
+  Future<String> _language() async {
+    if (_languageId != null) return _languageId!;
+    final r = await client.query(
+      QueryOptions(
+        document: gql('query { allSharedLanguageCodes(first: 20, filter: {remove: {equalTo: false}}) { nodes { sharedLanguageCodeId code } } }'),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = r.exception;
+    if (e != null) throw e;
+    final nodes = (r.data?['allSharedLanguageCodes'] as Map?)?['nodes'] as List? ?? const [];
+    for (final n in nodes.whereType<Map>()) {
+      if ('${n['code']}'.toLowerCase() == languageCode.toLowerCase()) {
+        return _languageId = n['sharedLanguageCodeId'] as String;
+      }
+    }
+    throw StateError('言語コード $languageCode が見つかりません');
+  }
+
+  @override
+  Future<List<CustomerOption>> listCustomers() async {
+    final r = await client.query(
+      QueryOptions(
+        document: documentNodeQuerySimulationCustomerPageRead,
+        variables: {'first': 1000, 'languageCodeId': await _language(), 'orderBy': ['CODE_ASC']},
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = r.exception;
+    if (e != null) throw e;
+    final nodes = (r.data?['allMstrStakeholders'] as Map?)?['nodes'] as List? ?? const [];
+    String name(Object? labels) {
+      final dict = (labels as Map?)?['sharedDictionaryBySharedDictionaryNameId'];
+      final ns = ((dict as Map?)?['value'] as Map?)?['nodes'] as List?;
+      return ns == null || ns.isEmpty ? '' : '${(ns.first as Map)['dictionaryValue'] ?? ''}';
+    }
+
+    return [
+      for (final n in nodes.whereType<Map>())
+        CustomerOption(id: '${n['mstrStakeholderId']}', code: '${n['code'] ?? ''}', name: name(n['labels'])),
     ];
   }
 
@@ -291,7 +358,10 @@ class GraphqlSimulationGateway implements ISimulationGateway {
 
 /// メモリ上の見本(サーバーに接続しない確認用)。
 class SampleSimulationGateway implements ISimulationGateway {
-  SampleSimulationGateway(this.snapshotJson, {this.preview});
+  SampleSimulationGateway(this.snapshotJson, {this.preview, this.customers = const []});
+
+  /// 顧客の見本(無いときは、受注の顧客の ID をコードにして名称なし)。
+  final List<CustomerOption> customers;
 
   final Map<String, Object?> snapshotJson;
   final Map<String, Object?>? preview;
@@ -358,6 +428,7 @@ class SampleSimulationGateway implements ISimulationGateway {
       0,
       QuotationRow(
         id: 'sample-quotation-$n',
+        stakeholderId: customerId,
         symbol: 'QUOTE-${n.toString().padLeft(4, '0')}',
         quotedAt: DateTime.now(),
         validUntil: validUntil,
@@ -373,6 +444,17 @@ class SampleSimulationGateway implements ISimulationGateway {
   Future<List<QuotationRow>> listQuotations() async => List.of(_quotations);
 
   @override
+  Future<List<CustomerOption>> listCustomers() async {
+    if (customers.isNotEmpty) return customers;
+    final ids = <String>{};
+    for (final o in (snapshotJson['open_order'] as List? ?? const [])) {
+      final c = o is Map ? o['customer_id'] : null;
+      if (c is String) ids.add(c);
+    }
+    return [for (final id in ids) CustomerOption(id: id, code: id.length > 8 ? id.substring(0, 8) : id)];
+  }
+
+  @override
   Future<String> quotationToOrder({required String quotationId, String? orderNumber}) async {
     final i = _quotations.indexWhere((q) => q.id == quotationId);
     if (i < 0) throw StateError('見積が見つかりません');
@@ -380,6 +462,7 @@ class SampleSimulationGateway implements ISimulationGateway {
     if (q.ordered || q.lost) throw StateError('受注にできない見積です');
     _quotations[i] = QuotationRow(
       id: q.id,
+      stakeholderId: q.stakeholderId,
       symbol: q.symbol,
       quotedAt: q.quotedAt,
       validUntil: q.validUntil,
@@ -391,6 +474,11 @@ class SampleSimulationGateway implements ISimulationGateway {
     return orderNumber ?? q.symbol;
   }
 }
+
+/// 画面の確認用の見本の顧客。
+const demoSimulationCustomers = [
+  CustomerOption(id: 'demo-customer-0001', code: 'C-001', name: 'デモ顧客'),
+];
 
 /// 画面の確認用の見本の条件(今日から始まる。設備 2 台・品目 3 つ・受注 4 件。サーバーに接続しない)。
 Map<String, Object?> demoSimulationSnapshot({DateTime? today, int horizonDays = 365}) {

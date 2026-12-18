@@ -4,6 +4,7 @@ import 'package:simulation/simulation.dart'
     show
         GraphqlSimulationGateway,
         SampleSimulationGateway,
+        demoSimulationCustomers,
         demoSimulationSnapshot,
         simulationCanManageProvider,
         simulationGatewayProvider;
@@ -23,7 +24,7 @@ import '../session/pocketbase_user_identity.dart';
 List<Override> simulationOverrides() => [
   simulationGatewayProvider.overrideWith((ref) {
     final client = ref.watch(graphqlClientProvider);
-    if (client == null) return SampleSimulationGateway(demoSimulationSnapshot());
+    if (client == null) return SampleSimulationGateway(demoSimulationSnapshot(), customers: demoSimulationCustomers);
     return GraphqlSimulationGateway(client, auditUser: ref.watch(auditUserProvider));
   }),
   simulationCanManageProvider.overrideWith((ref) {

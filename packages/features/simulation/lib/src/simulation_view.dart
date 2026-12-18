@@ -288,7 +288,7 @@ class _CandidateRow extends StatelessWidget {
             hint: Text(context.label('sim.customer')),
             items: [
               for (final x in vm.customers)
-                DropdownMenuItem(value: x.id, child: Text(x.id.substring(0, 8))),
+                DropdownMenuItem(value: x.id, child: Text(x.label)),
             ],
             onChanged: (v) {
               c.customerId = v;
@@ -565,6 +565,7 @@ class _QuotationPanel extends StatelessWidget {
                 dense: true,
                 title: Text('${q.symbol}  ${_date(q.quotedAt)}'),
                 subtitle: Text([
+                  if (q.stakeholderId.isNotEmpty) vm.customerLabel(q.stakeholderId),
                   if (q.validUntil != null) _date(q.validUntil).substring(0, 10),
                   if (q.remarks != null && q.remarks!.isNotEmpty) q.remarks!,
                 ].join(' / ')),
