@@ -84,6 +84,19 @@ EntityDefinition _writableDefinition(
   return EntityDefinition(
     key: d.key,
     owner: d.owner,
+    isTree: d.isTree,
+    treeTitle: d.treeTitle,
+    treeTags: d.treeTags,
+    inlineInOwner: d.inlineInOwner,
+    uniqueKeys: d.uniqueKeys,
+    reverseLists: d.reverseLists,
+    // 表の中の表・行の操作を落とすと、台帳が開けない
+    nest: d.nest,
+    viewOnly: d.viewOnly,
+    rowActions: d.rowActions,
+    inMenu: d.inMenu,
+    compactFlags: d.compactFlags,
+    confirmSave: d.confirmSave,
     dimWhen: d.dimWhen,
     fields: [
       for (final f in d.fields)
