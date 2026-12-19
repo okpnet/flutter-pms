@@ -24,11 +24,11 @@
 					- nodes [定義:無 必要:無]
 						- dictionaryValue / 値 [定義:無 必要:無]
 	- transOperationsPlanId / 生産計画ID [定義:無 必要:無]
-	- operations_plan [定義:無 必要:無]
+	- operationsPlan [定義:無 必要:無]
 		- transOperationsPlanId / 生産計画ID [定義:無 必要:無]
 		- quantity / 生産数量 [定義:無 必要:無]
 		- transResourcePlanId / 資材計画ID [定義:無 必要:無]
-		- resource_plan [定義:無 必要:無]
+		- resourcePlan [定義:無 必要:無]
 			- transResourcePlanId / 資材計画ID [定義:無 必要:無]
 			- itemId / 品目ID [定義:無 必要:無]
 			- itemHistoryId / 品目履歴ID [定義:無 必要:無]
@@ -165,7 +165,7 @@
 					- nodes [定義:無 必要:無]
 						- dictionaryValue / 値 [定義:無 必要:無]
 	- transOperationsPlanId / 生産計画ID [定義:無 必要:無]
-	- operations_plan [定義:無 必要:無]
+	- operationsPlan [定義:無 必要:無]
 		- transOperationsPlanId / 生産計画ID [定義:無 必要:無]
 		- remove / 削除 [定義:無 必要:無] (共通列)
 - packages/model_providers/barcode_entry_model/lib/src/graphql/scan_staff_history_page/scan_staff_history_page_read.graphql(パスの先頭: scan_staff_history)

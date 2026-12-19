@@ -215,7 +215,7 @@
             "needed": false
           },
           {
-            "property": "operations_plan",
+            "property": "operationsPlan",
             "field": "transOperationsPlanByTransOperationsPlanId",
             "type": "TransOperationsPlan",
             "logical": "",
@@ -251,7 +251,7 @@
                 "needed": false
               },
               {
-                "property": "resource_plan",
+                "property": "resourcePlan",
                 "field": "transResourcePlanByTransResourcePlanId",
                 "type": "TransResourcePlan",
                 "logical": "",
@@ -1785,7 +1785,7 @@
             "needed": false
           },
           {
-            "property": "operations_plan",
+            "property": "operationsPlan",
             "field": "transOperationsPlanByTransOperationsPlanId",
             "type": "TransOperationsPlan",
             "logical": "",
