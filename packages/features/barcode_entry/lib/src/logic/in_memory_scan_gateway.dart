@@ -138,7 +138,7 @@ class InMemoryScanGateway implements IScanGateway {
   List<String> get sampleSymbols => _targets.keys.toList();
 
   @override
-  Future<ScanTarget?> find(String symbol) async =>
+  Future<ScanTarget?> find(String symbol, {SymbolKind? kind}) async =>
       _targets[symbol.trim().toUpperCase()];
 
   static const _operators = {

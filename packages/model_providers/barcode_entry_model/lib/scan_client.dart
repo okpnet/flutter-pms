@@ -132,13 +132,44 @@ class ScanShelfHolding {
 }
 
 class ScanClient {
-  ScanClient({required this.client, required this.languageCodeId, DateTime Function()? now})
-    : _now = now ?? DateTime.now;
+  /// [languageCodeId] を省くと、[languageCode](既定 ja)から最初の1回だけ引く。
+  ScanClient({required this.client, String? languageCodeId, this.languageCode = 'ja', DateTime Function()? now})
+    : _languageCodeId = languageCodeId,
+      _now = now ?? DateTime.now;
 
   final GraphQLClient client;
 
+  /// 名称の言語の `shared_language_code` の code(id を渡さないとき、これで引く)。
+  final String languageCode;
+  String? _languageCodeId;
+  Future<String>? _languageLookup;
+
   /// 名称の言語(`shared_language_code` の id)。
-  final String languageCodeId;
+  Future<String> _lang() async {
+    final known = _languageCodeId;
+    if (known != null) return known;
+    return _languageLookup ??= _lookupLanguage().then((v) => _languageCodeId = v, onError: (Object e) {
+      _languageLookup = null;
+      throw e;
+    });
+  }
+
+  Future<String> _lookupLanguage() async {
+    final result = await client.query(
+      QueryOptions(
+        document: gql(
+          'query { allSharedLanguageCodes(first: 20, filter: {remove: {equalTo: false}}) { nodes { sharedLanguageCodeId code } } }',
+        ),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    if (result.hasException) throw result.exception!;
+    final nodes = ((result.data?['allSharedLanguageCodes'] as Map?)?['nodes'] as List?) ?? const [];
+    for (final n in nodes) {
+      if ((n['code'] as String).toLowerCase() == languageCode.toLowerCase()) return n['sharedLanguageCodeId'] as String;
+    }
+    throw StateError('言語コードが見つかりません: $languageCode');
+  }
   final DateTime Function() _now;
 
   // ---- 通信 ----
@@ -216,7 +247,7 @@ class ScanClient {
 
   Future<ScanFound?> findWorkPlan(String symbol) async {
     final rows = await _nodes(scan.documentNodeQueryScanWorkPlanPageRead, 'allTransWorkPlans', {
-      'languageCodeId': languageCodeId,
+      'languageCodeId': await _lang(),
       ..._eq(symbol),
     });
     if (rows.isEmpty) return null;
@@ -252,7 +283,7 @@ class ScanClient {
   /// 生産計画が生きているときは、その生産計画のいまの作業指示(工程順)も返す。
   Future<ScanReplaced?> findReplacedWork(String symbol) async {
     final rows = await _nodes(scan.documentNodeQueryScanReplacedWorkPlanPageRead, 'allTransWorkPlans', {
-      'languageCodeId': languageCodeId,
+      'languageCodeId': await _lang(),
       ..._eq(symbol),
     });
     if (rows.isEmpty) return null;
@@ -263,7 +294,7 @@ class ScanClient {
     final planId = (plan?['transOperationsPlanId'] ?? r['transOperationsPlanId']) as String?;
     if (!cancelled && planId != null) {
       final works = await _nodes(scan.documentNodeQueryScanWorkPlanPageRead, 'allTransWorkPlans', {
-        'languageCodeId': languageCodeId,
+        'languageCodeId': await _lang(),
         'filter': {
           'transOperationsPlanId': {'equalTo': planId},
         },
@@ -281,7 +312,7 @@ class ScanClient {
 
   Future<ScanFound?> findContainer(String symbol) async {
     final rows = await _nodes(scan.documentNodeQueryScanContainerPageRead, 'allTransContainers', {
-      'languageCodeId': languageCodeId,
+      'languageCodeId': await _lang(),
       ..._eq(symbol),
     });
     if (rows.isEmpty) return null;
@@ -323,7 +354,7 @@ class ScanClient {
 
   Future<ScanFound?> findItem(String symbol) async {
     final rows = await _nodes(scan.documentNodeQueryScanItemPageRead, 'allMstrItems', {
-      'languageCodeId': languageCodeId,
+      'languageCodeId': await _lang(),
       ..._eq(symbol),
     });
     if (rows.isEmpty) return null;
@@ -361,7 +392,7 @@ class ScanClient {
   Future<String> _itemName(String? itemId) async {
     if (itemId == null) return '';
     final rows = await _nodes(scan.documentNodeQueryScanItemPageRead, 'allMstrItems', {
-      'languageCodeId': languageCodeId,
+      'languageCodeId': await _lang(),
       'filter': {
         'mstrItemId': {'equalTo': itemId},
       },
@@ -665,7 +696,7 @@ class ScanClient {
       });
       if (records.isNotEmpty) continue;
       final items = await _nodes(scan.documentNodeQueryScanInspectionPageRead, 'allMstrInspections', {
-        'languageCodeId': languageCodeId,
+        'languageCodeId': await _lang(),
         'filter': {
           'mstrInspectionId': {'equalTo': d['inspectionId']},
         },
@@ -732,7 +763,7 @@ class ScanClient {
     );
     await _create(
       qu.documentNodeMutationComplaintLabelValuePageCreate,
-      {'transLabelId': label, 'sharedLanguageCodeId': languageCodeId, 'labelValue': text},
+      {'transLabelId': label, 'sharedLanguageCodeId': await _lang(), 'labelValue': text},
       'createTransLabelValue',
       'transLabelValue',
       'transLabelValueId',
@@ -752,7 +783,7 @@ class ScanClient {
       qu.documentNodeMutationComplaintTextValuePageCreate,
       {
         'transTextId': id,
-        'sharedLanguageCodeId': languageCodeId,
+        'sharedLanguageCodeId': await _lang(),
         'charCount': text.length,
         'leadText': text.length > 80 ? text.substring(0, 80) : text,
         'textValue': text,
@@ -804,7 +835,7 @@ class ScanClient {
   /// 担当者を symbol で引く(担当者のバーコードの読み取り)。無ければ null。
   Future<ScanStaff?> findStaff(String symbol) async {
     final rows = await _nodes(scan.documentNodeQueryScanStaffPageRead, 'allInfoStaffs', {
-      'languageCodeId': languageCodeId,
+      'languageCodeId': await _lang(),
       ..._eq(symbol),
     });
     if (rows.isEmpty) return null;
@@ -822,7 +853,7 @@ class ScanClient {
     if (ids.isEmpty) return const {};
     final rows = await _nodes(scan.documentNodeQueryScanItemPageRead, 'allMstrItems', {
       'first': ids.length,
-      'languageCodeId': languageCodeId,
+      'languageCodeId': await _lang(),
       'filter': {
         'mstrItemId': {'in': ids},
       },
@@ -869,7 +900,7 @@ class ScanClient {
     if (links.isEmpty) return const [];
     final rows = await _nodes(scan.documentNodeQueryScanContainerPageRead, 'allTransContainers', {
       'first': links.length,
-      'languageCodeId': languageCodeId,
+      'languageCodeId': await _lang(),
       'filter': {
         'transContainerId': {'in': [for (final l in links) l['transContainerId'] as String]},
       },
@@ -904,7 +935,7 @@ class ScanClient {
     if (byContainer.isEmpty) return const [];
     final containers = await _nodes(scan.documentNodeQueryScanContainerPageRead, 'allTransContainers', {
       'first': byContainer.length,
-      'languageCodeId': languageCodeId,
+      'languageCodeId': await _lang(),
       'filter': {
         'transContainerId': {'in': byContainer.keys.toList()},
       },
@@ -945,7 +976,7 @@ class ScanClient {
     if (byContainer.isEmpty) return const [];
     final containers = await _nodes(scan.documentNodeQueryScanContainerPageRead, 'allTransContainers', {
       'first': byContainer.length,
-      'languageCodeId': languageCodeId,
+      'languageCodeId': await _lang(),
       'filter': {
         'transContainerId': {'in': byContainer.keys.toList()},
       },

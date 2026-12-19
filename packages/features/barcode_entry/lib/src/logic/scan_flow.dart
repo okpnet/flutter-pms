@@ -793,7 +793,7 @@ class ScanFlow extends Notifier<ScanState> {
     final parsed = BarcodeCode.parse(v);
     final code = parsed.code;
     if (code == null) return _gateway.find(v);
-    final byCode = await _gateway.find(parsed.symbol);
+    final byCode = await _gateway.find(parsed.symbol, kind: code.kind);
     if (byCode != null && byCode.kind == code.kind) return byCode;
     return _gateway.find(v);
   }

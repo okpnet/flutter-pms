@@ -126,8 +126,16 @@ class GraphqlScanGateway implements IScanGateway {
   }
 
   @override
-  Future<ScanTarget?> find(String symbol) async {
-    final f = await client.find(symbol.trim());
+  Future<ScanTarget?> find(String symbol, {SymbolKind? kind}) async {
+    final sym = symbol.trim();
+    final f = switch (kind) {
+      SymbolKind.work => await client.findWorkPlan(sym),
+      SymbolKind.shelf => await client.findContainer(sym),
+      SymbolKind.purchase => await client.findPurchaseDetail(sym),
+      SymbolKind.item => await client.findItem(sym),
+      SymbolKind.equipment => await client.findEquipment(sym),
+      _ => await client.find(sym),
+    };
     if (f == null) return null;
     _found[_key(f.symbol)] = f;
     _found[_key(symbol)] = f;

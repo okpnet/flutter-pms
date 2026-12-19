@@ -70,6 +70,7 @@ Future<void> main() async {
         ...reportOverrides(),
         ...simulationOverrides(),
         ...mrpOverrides(),
+        ...barcodeOverrides(),
         //ファイルの項目の出し入れ(PocketBase の共有ファイル)
         entityFileTransferProvider.overrideWith(PocketBaseEntityFileTransfer.new),
         //画面の取得元(GRAPHQL_URL を指定したときだけ GraphQL 版)

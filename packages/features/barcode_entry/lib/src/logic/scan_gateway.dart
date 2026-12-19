@@ -6,7 +6,9 @@ import 'scan_models.dart';
 /// GraphQL 版はこのインターフェイスを実装して差し替える。失敗は例外で返す。
 abstract interface class IScanGateway {
   /// symbol(設備はコード)から対象を引く。登録がなければ null。
-  Future<ScanTarget?> find(String symbol);
+  ///
+  /// [kind] を渡すと、その種類の対象だけを引く(symbol は表をまたいで重複しうるため、バーコードのコードで種類が分かるとき)。
+  Future<ScanTarget?> find(String symbol, {SymbolKind? kind});
 
   /// 変更・取消で無くなった作業指示(論理削除された作業指示)を symbol で引く。無い・取得元が未対応なら null。
   /// 作業指示書を印刷したあとに作業指示が差し替わったときに、読み込んだ工程が「無くなった」ことを警告するために使う。

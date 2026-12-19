@@ -45,6 +45,7 @@ graph TD;
 | `ST` | 担当者(作業者のバーコード。最初に読み取って、以降の登録の担当者にする。メニューの種類ではなく人を表す。symbol は `info_staff` の `symbol`) | staff |
 1.  コードと symbol の分解は `BarcodeCode.parse`(大文字小文字を区別しない)。画面・流れはコードの形式を知らない(`ScanFlow` だけが分解して、取得元に symbol を渡す)。
 1.  コード付きは、コードを外した symbol を照会し、コードの種類と対象の種類が一致したときだけ採用する。一致しない・見つからないときは、全体を従来の symbol として照会する(コードの無い従来の symbol も、コードに似た接頭辞の symbol もそのまま読める)。
+1.  symbol は表をまたいで重複しうる(作業指示と発注明細など)。コード付きは、取得元の `find(symbol, kind:)` にコードの種類を渡し、その種類の対象だけを引く。
 1.  発行(印刷)は `BarcodeCode.encode(symbol)`。symbol は DB のトリガーが付けるので、DB は変えない。
 1.  他の画面からの遷移は `BarcodeEntryDestination(code:, symbol:, itemSymbol:)`。`symbol`(棚など)を読み込んだ次に `itemSymbol`(品目)を読み込んだものとして進める(例: 棚移動で棚と品目を読み込んだ状態から、数量入力を始める)。パスは `/barcode?symbol=<コード付き>&item=<コード付き>`。
 

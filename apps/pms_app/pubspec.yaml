@@ -100,6 +100,8 @@ dependencies:
     path: ../../packages/features/access_control
   barcode_entry:
     path: ../../packages/features/barcode_entry
+  barcode_entry_model:
+    path: ../../packages/model_providers/barcode_entry_model
   backstage:
     path: ../../packages/features/backstage
   work_record:

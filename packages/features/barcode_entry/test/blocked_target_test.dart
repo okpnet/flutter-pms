@@ -6,7 +6,7 @@ import 'package:logger_provider/logger_provider.dart';
 /// 停止中・終わっている(打ち切り・全部キャンセル)対象を返す取得元。
 class _BlockedGateway extends InMemoryScanGateway {
   @override
-  Future<ScanTarget?> find(String symbol) async => switch (symbol) {
+  Future<ScanTarget?> find(String symbol, {SymbolKind? kind}) async => switch (symbol) {
     'WO-STOPPED' => const WorkOrderTarget(
       symbol: 'WO-STOPPED',
       itemName: '品目',
