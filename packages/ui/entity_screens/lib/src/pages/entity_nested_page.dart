@@ -24,6 +24,7 @@ class EntityNestedPage extends StatefulWidget {
     this.title,
     this.onNewParent,
     this.onEditParent,
+    this.onAction,
     this.parentHiddenFields = const {},
   });
 
@@ -46,6 +47,10 @@ class EntityNestedPage extends StatefulWidget {
   /// 親を新規登録する・親 [parent] を編集する(編集モードのとき。親の台帳として開くときだけ渡す)。
   final Future<void> Function()? onNewParent;
   final Future<void> Function(EntityRecord parent)? onEditParent;
+
+  /// 子の行への操作([EntityDefinition.rowActions])の処理。null のときは、子の行を選べない・操作を出さない。
+  /// 編集モードで子の行を選ぶと、操作バーのメニューに、その行に使える操作が出る(台帳と同じ作り)。
+  final Future<void> Function(RowAction action, EntityRecord child)? onAction;
 
   @override
   State<EntityNestedPage> createState() => _EntityNestedPageState();
@@ -73,6 +78,9 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
   late Future<_Loaded> _future = _load();
   bool _editing = false;
   EntityRecord? _selected;
+
+  /// 選んだ子の行(親の行を選ぶと外れる。どちらか一方だけが操作の対象)。
+  EntityRecord? _selectedChild;
   int _generation = 0;
   String _query = '';
 
@@ -130,6 +138,8 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
 
   void _reload() => setState(() {
     _generation++;
+    _selected = null;
+    _selectedChild = null;
     _future = _load();
   });
 
@@ -247,6 +257,7 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
       onSearchChanged: (v) => setState(() {
         _query = v;
         _selected = null;
+        _selectedChild = null;
       }),
       actions: [
         OutlinedButton.icon(
@@ -256,6 +267,7 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
           onPressed: () => setState(() {
             _editing = !_editing;
             _selected = null;
+            _selectedChild = null;
             _generation++;
           }),
         ),
@@ -279,6 +291,14 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
   Widget _childActionBar(_Loaded loaded) {
     final strings = widget.scope.strings;
     final p = _selected;
+    final c = _selectedChild;
+    final actions = c == null
+        ? const <RowAction>[]
+        : [
+            for (final a in loaded.childDefinition.rowActions)
+              if (a.visibleFor(c)) a,
+          ];
+    final childName = c == null ? null : _childTitle(loaded, c);
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
       child: Row(
@@ -286,13 +306,41 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
         children: [
           Expanded(
             child: Text(
-              p == null
+              c != null
+                  ? '${strings.actionSelected}: $childName'
+                  : p == null
                   ? strings.actionHint
                   : '${strings.actionSelected}: ${_title(loaded, p)}',
               key: const ValueKey('actionSelection'),
               overflow: TextOverflow.ellipsis,
             ),
           ),
+          if (widget.onAction != null && loaded.childDefinition.rowActions.isNotEmpty)
+            MenuAnchor(
+              menuChildren: [
+                for (final a in actions)
+                  MenuItemButton(
+                    key: ValueKey('action:${a.key}'),
+                    onPressed: () async {
+                      await widget.onAction!(a, c!);
+                      if (mounted) _reload();
+                    },
+                    child: Text(
+                      widget.scope.labels.field(widget.entityKey, a.key),
+                    ),
+                  ),
+              ],
+              builder: (context, controller, _) => OutlinedButton.icon(
+                key: const ValueKey('actionMenu'),
+                icon: const Icon(Icons.arrow_drop_down),
+                label: Text(strings.actionMenu),
+                onPressed: actions.isEmpty
+                    ? null
+                    : () => controller.isOpen
+                          ? controller.close()
+                          : controller.open(),
+              ),
+            ),
           OutlinedButton.icon(
             key: const ValueKey('nestedAddChild'),
             icon: const Icon(Icons.playlist_add),
@@ -302,6 +350,22 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
         ],
       ),
     );
+  }
+
+  /// 子の行の名前(子の表の先頭の列の値)。
+  String _childTitle(_Loaded loaded, EntityRecord c) {
+    final s = widget.scope;
+    final first = columnsOf(
+      loaded.childDefinition,
+      s.labels,
+      loaded.childNames,
+      yes: s.strings.yes,
+      no: s.strings.no,
+      money: s.money,
+      languageCode: s.languageCode,
+    ).firstOrNull;
+    final name = first == null ? '' : first.read(c);
+    return name.isEmpty ? c.id : name;
   }
 
   String _title(_Loaded loaded, EntityRecord p) {
@@ -327,6 +391,8 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
       updaterLabel: s.updaterLabel,
     );
     final columns = _parentColumns(loaded, s);
+    final childActions =
+        widget.onAction != null && loaded.childDefinition.rowActions.isNotEmpty;
     // 親の表(flgtable_lib)の各行を、子の表として展開する(初期はすべて開く)
     return FlgTable<EntityRecord>(
       key: ValueKey(
@@ -348,17 +414,35 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
         onRowActivated: _editing && widget.onEditParent != null
             ? _editParent
             : null,
-        onSelectionChanged: (rows) =>
-            setState(() => _selected = rows.firstOrNull),
+        onSelectionChanged: (rows) => setState(() {
+          _selected = rows.firstOrNull;
+          if (_selected != null) _selectedChild = null;
+        }),
       ),
       childTable: ChildTableDefinition<EntityRecord, EntityRecord>(
         initiallyExpanded: true,
         arrayGetter: (p) => loaded.children[p.id] ?? const [],
         rowKey: (r) => r.id,
         columns: childColumns,
-        config: const TableConfig(sortEnabled: true),
+        config: TableConfig(
+          sortEnabled: true,
+          // 子の行への操作があるときは、編集モードで子の行も選べる(上部の操作バーから操作する)
+          rowSelection: _editing && childActions
+              ? RowSelectionMode.single
+              : RowSelectionMode.none,
+        ),
         events: TableEvents<EntityRecord>(
           onRowActivated: _editing ? _edit : null,
+          onSelectionChanged: (rows) => setState(() {
+            final r = rows.firstOrNull;
+            // 選び直したとき、別の表の選択が残らないよう、最後に選んだ行だけを対象にする
+            if (r != null) {
+              _selectedChild = r;
+              _selected = null;
+            } else if (_selectedChild != null) {
+              _selectedChild = null;
+            }
+          }),
         ),
       ),
     );

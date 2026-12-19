@@ -528,6 +528,20 @@ abstract class EntityFeatureModule
             : (p) => bus.execute(EntityEditDestination(parentKey, id: p.id)),
         onAdd: (parentId) =>
             bus.execute(EntityEditDestination(key, parentId: parentId)),
+        // 子の行への操作(編集モードで子の行を選び、上部の「操作」から選ぶ。台帳の行の操作と同じ処理)
+        onAction: (action, child) async {
+          if (action.key == recordReportActionKey) {
+            await openRecordReport(ref, key, child);
+            return;
+          }
+          if (await handleRowAction(ref, action, child)) return;
+          await bus.execute(
+            EntityEditDestination(
+              action.target,
+              initialValues: action.initialValuesOf(child),
+            ),
+          );
+        },
         onEdit: (child) => bus.execute(
           EntityEditDestination(key, id: child.id, parentId: child.parentId),
         ),
