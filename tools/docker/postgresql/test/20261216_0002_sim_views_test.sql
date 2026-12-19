@@ -1,5 +1,5 @@
 -- 20261216_0002 シミュレーションの条件(v_sim_* と simulation_snapshot)の SQL テスト(S1〜S8)
--- 決定: issue/20261215_0001.md の 5.1。読み取り専用。
+-- 決定: issue/202612.md#20261215_0001 の 5.1。読み取り専用。
 -- 実行: 06 → 07_dummy → 09 で作った DB に対して。1 つのトランザクションで行い、最後に ROLLBACK する(DB は変わらない)。
 --   psql -v ON_ERROR_STOP=1 -d postgres -f 20261216_0002_sim_views_test.sql
 -- 06 に取り込み済み(差分の DDL は 20261216_0002_sim_views_ddl.sql。既存の DB に当てるときだけ使う)。

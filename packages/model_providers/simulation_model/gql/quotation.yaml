@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schema.json
 
 # 見積(納期の調整のあとに、顧客へ出した記録)。追記のみ。改訂は新しい行(parent_trans_quotation_id)、取り消しは remove = true。
-# DB の正は 06_cteate_test.sql(trans_quotation・trans_quotation_detail・quotation_register・quotation_to_order)。決定は issue/20261215_0001.md(追補 2・7)。
+# DB の正は 06_cteate_test.sql(trans_quotation・trans_quotation_detail・quotation_register・quotation_to_order)。決定は issue/202612.md#20261215_0001(追補 2・7)。
 
 # 見積の登録(DB 関数 quotation_register。伝票・明細。1 トランザクション)。登録が申請(info_app の見積の承認パターンがあれば承認が始まる)。
 # 引数: pStakeholderId(顧客)・pDetails(明細の配列。item_id・quantity が必須、unit_price・cost_base・cost_missing・express・desired_due・answer_due・due_p50・due_p90・on_time_probability・sim_run_id)・

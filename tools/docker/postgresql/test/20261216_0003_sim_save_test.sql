@@ -1,5 +1,5 @@
 -- 20261216_0003 シミュレーションの結果の保存(sim_run・sim_candidate・sim_mrp_result・sim_save)の SQL テスト(R1〜R7)
--- 決定: issue/20261215_0001.md の 5.3・B.4(運用の表と切り離す)。
+-- 決定: issue/202612.md#20261215_0001 の 5.3・B.4(運用の表と切り離す)。
 -- 実行: 06 → 07_dummy → 09 で作った DB に対して。1 つのトランザクションで行い、最後に ROLLBACK する(DB は変わらない)。
 --   psql -v ON_ERROR_STOP=1 -d postgres -f 20261216_0003_sim_save_test.sql
 -- R1 保存: 実行・候補・MRP の結果が 1 回で入る。担当者・履歴 ID・シンボル・期間・試行・種・回答納期・要約が入る

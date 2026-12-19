@@ -1,5 +1,5 @@
 -- 20261216_0001 見積(trans_quotation・trans_quotation_detail)と、見積の承認(info_app の列・履歴・トリガー)の差分。既存の DB に当てる DDL
--- 決定: issue/20261215_0001.md の追補 D(見積に承認を求める)。06_cteate_test.sql へは PERO のデータ経由で取り込む
+-- 決定: issue/202612.md#20261215_0001 の追補 D(見積に承認を求める)。06_cteate_test.sql へは PERO のデータ経由で取り込む
 -- 切り離し: 見積は運用の記録(追記のみ)。シミュレーション(sim_*)の表とは外部キーでつながない(値で写す)
 SET search_path TO tests, public;
 

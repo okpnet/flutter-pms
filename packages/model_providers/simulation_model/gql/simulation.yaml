@@ -2,7 +2,7 @@
 
 # シミュレーション(納期の調整・MRP の検証)の DB 関数と、保存した結果の読み込み。
 # DB の正は tools/docker/postgresql/script/06_cteate_test.sql(simulation_snapshot・sim_mrp_preview・sim_save・sim_run ほか)。
-# 経緯・決定は issue/20261215_0001.md。条件の取り出し(simulation_snapshot)と結果の保存(sim_save)は、1 回の呼び出し = 1 トランザクション。
+# 経緯・決定は issue/202612.md#20261215_0001。条件の取り出し(simulation_snapshot)と結果の保存(sim_save)は、1 回の呼び出し = 1 トランザクション。
 
 # ---- DB の関数 ----
 

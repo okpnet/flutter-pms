@@ -1,5 +1,5 @@
 -- 20261216_0002 シミュレーションの条件を取り出すビュー(v_sim_*)と simulation_snapshot の DDL(差分)
--- 決定: issue/20261215_0001.md の 5.1。読み取り専用(表は増えない)。
+-- 決定: issue/202612.md#20261215_0001 の 5.1。読み取り専用(表は増えない)。
 -- 既存の DB に当てるときだけ使う(取り込み後は 06 に入る)。\getenv db_test_svr DB_TEST_SVR / \connect :"db_test_svr" で当てる。
 \getenv db_test_svr DB_TEST_SVR
 \connect :"db_test_svr"

@@ -1,5 +1,5 @@
 -- 20261209_0004 作業指示の追加の関数 work_plan_add の SQL テスト。
--- 決定: issue/20261202_0002.md の A(作業指示の新規登録)。同じ形の関数: work_plan_reorder・work_plan_replace(20261202_0001)
+-- 決定: issue/202612.md#20261202_0002 の A(作業指示の新規登録)。同じ形の関数: work_plan_reorder・work_plan_replace(20261202_0001)
 -- 実行: 06 → 07_dummy → 09 で作った DB に対して。1 つのトランザクションで行い、最後に ROLLBACK する。
 --   psql -v ON_ERROR_STOP=1 -d postgres -f 20261209_0004_work_plan_add_test.sql
 -- A1 生産計画の工程順の最後(有効な作業指示の最大 + 1)に足す。新しい symbol が付く。生産計画の版(revision)が +1

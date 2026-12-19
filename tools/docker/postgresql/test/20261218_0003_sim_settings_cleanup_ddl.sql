@@ -1,5 +1,5 @@
 -- 20261218_0003 設定(info_app.settings)の simulation の節の整理(差分)
--- 決定: issue/20261218_0002.md の 14。エンジン(factory_sim)が読まない古いキー(trials・answerConfidence・maxSteps・overtime)を既定値から外す。
+-- 決定: issue/202612.md#20261218_0002 の 14。エンジン(factory_sim)が読まない古いキー(trials・answerConfidence・maxSteps・overtime)を既定値から外す。
 --   残業は overtimeHoursPerDay(時間/日)で持つ(入力が無いときは「要入力」)。乱数を使わないため、試行回数・信頼水準は無い。
 --   useFutureOrders の既定は false(エンジンの既定と同じ。将来の受注の型 futureOrderTemplate を入れたときだけ使う)。
 -- 既存の DB に当てるときだけ使う(取り込み後は 06 に入る)。

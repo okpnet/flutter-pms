@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-生産シミュレーション(納期の調整・MRP の事前検証)。ルートの `CLAUDE.md` の規則を適用する。計算は `packages/foundation/factory_sim`(決定的。方針は `issue/20261218_0002.md`)、画面は MVVM(`screen_mvvm`)。メニューは「生産」、パスは `/simulation`。
+生産シミュレーション(納期の調整・MRP の事前検証)。ルートの `CLAUDE.md` の規則を適用する。計算は `packages/foundation/factory_sim`(決定的。方針は `issue/202612.md#20261218_0002`)、画面は MVVM(`screen_mvvm`)。メニューは「生産」、パスは `/simulation`。
 
 ## 構成
 | 場所 | 内容 |

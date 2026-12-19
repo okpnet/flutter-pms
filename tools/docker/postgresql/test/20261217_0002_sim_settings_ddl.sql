@@ -1,5 +1,5 @@
 -- 20261217_0002 設定(info_app.settings)の simulation の節の既定値の DDL(差分)
--- 決定: issue/20261215_0001.md の 5.4。調整できる条件。書き込みは既存のトリガー trg_00_admin_only_column(管理者だけ。ADM01)。
+-- 決定: issue/202612.md#20261215_0001 の 5.4。調整できる条件。書き込みは既存のトリガー trg_00_admin_only_column(管理者だけ。ADM01)。
 -- 既定は「実績の統計から求めた値だけを使い、根拠のない仮定は無効」(モデルの前提)。
 --   trials 試行回数 / answerConfidence 回答納期の信頼水準(0〜1。標準 90%) / maxSteps 時系列の刻みの上限
 --   useCalibration 実績の統計(v_sim_calibration_*)を使う / useFutureOrders 今後の受注の見込みを使う
