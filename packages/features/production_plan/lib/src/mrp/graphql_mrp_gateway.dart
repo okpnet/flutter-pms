@@ -14,7 +14,8 @@ import 'mrp_models.dart';
 class GraphqlMrpGateway implements IMrpGateway {
   GraphqlMrpGateway({
     required this.client,
-    required this.languageCodeId,
+    this.languageCodeId,
+    this.languageCode = 'ja',
     this.pageSize = 500,
     this.timeout = const Duration(minutes: 10),
     DateTime Function()? now,
@@ -22,8 +23,12 @@ class GraphqlMrpGateway implements IMrpGateway {
 
   final GraphQLClient client;
 
-  /// 品目名の言語(`shared_language_code` の id)。
-  final String languageCodeId;
+  /// 品目名の言語(`shared_language_code` の id)。省略したときは、[languageCode] の ID を最初の 1 回だけ引く。
+  final String? languageCodeId;
+
+  /// [languageCodeId] を省略したときに引く言語コード(大文字小文字は区別しない)。
+  final String languageCode;
+  String? _resolvedLanguageId;
 
   /// 実行(`mrpExecute`)の通信の制限時間。サーバー側の制限(57014)より長くしておく。
   final Duration timeout;
@@ -281,6 +286,31 @@ class GraphqlMrpGateway implements IMrpGateway {
     );
   }
 
+  /// 品目名の言語の ID。指定があればそれ、無ければ言語コードで引く(最初の 1 回だけ)。
+  Future<String> _language() async {
+    final given = languageCodeId ?? _resolvedLanguageId;
+    if (given != null) return given;
+    final result = await client.query(
+      QueryOptions(
+        document: gql(
+          'query { allSharedLanguageCodes(first: 20, filter: {remove: {equalTo: false}}) { nodes { sharedLanguageCodeId code } } }',
+        ),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final failure = failureOf(result.exception);
+    if (failure != null) throw failure;
+    final nodes =
+        (result.data?['allSharedLanguageCodes'] as Map?)?['nodes'] as List? ??
+        const [];
+    for (final n in nodes.whereType<Map>()) {
+      if ('${n['code']}'.toLowerCase() == languageCode.toLowerCase()) {
+        return _resolvedLanguageId = n['sharedLanguageCodeId'] as String;
+      }
+    }
+    throw MrpFailure('MRP_LANGUAGE', '言語コード $languageCode が見つかりません');
+  }
+
   /// 実行 [runId] の提案を、順番(`seq`)どおりにすべて読み込む。
   Future<List<MrpSuggestion>> fetchSuggestions(String runId) async {
     final suggestions = <MrpSuggestion>[];
@@ -294,7 +324,7 @@ class GraphqlMrpGateway implements IMrpGateway {
               transMrpRunId: Input$UUIDFilter(equalTo: runId),
             ),
             orderBy: [Enum$VMrpSuggestionsOrderBy.SEQ_ASC],
-            languageCodeId: languageCodeId,
+            languageCodeId: await _language(),
           ),
           fetchPolicy: FetchPolicy.noCache,
         ),

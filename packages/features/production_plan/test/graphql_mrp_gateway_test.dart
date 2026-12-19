@@ -209,7 +209,11 @@ void main() {
           fetchPolicy: FetchPolicy.noCache,
         ),
       );
-      expect(lang.hasException, isFalse, reason: '${server.url} ${lang.exception}');
+      expect(
+        lang.hasException,
+        isFalse,
+        reason: '${server.url} ${lang.exception}',
+      );
       final languageId =
           (lang.data!['allSharedLanguageCodes']['nodes'] as List).firstWhere(
                 (n) => (n['code'] as String).toUpperCase() == 'JA',
@@ -551,6 +555,15 @@ void main() {
       expect(issues.single.itemCode, 'S-3001');
       expect(issues.single.message, '工程が削除されています');
       expect(issues.single.severity, 1);
+    });
+  });
+
+  group('検証用サーバー(言語の ID を省略したとき)', () {
+    serverTest('言語コードから品目名の言語の ID を引いて、提案を読み込める(存在しない実行は空)', (server) async {
+      final client = _clientTo(server.url, headers: server.provider.headers);
+      final gateway = GraphqlMrpGateway(client: client);
+      final suggestions = await gateway.fetchSuggestions(_zeroId);
+      expect(suggestions, isEmpty);
     });
   });
 }
