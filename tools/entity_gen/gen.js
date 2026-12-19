@@ -163,7 +163,7 @@ function fromHtml(e) {
   // 行のボタン(actions): 別の実体の新規登録を、行の値(params: 開く先の項目 → この行の項目。id はこの行の id)を初期値にして開く。
   // whenAny を指定すると、そのどれかの真偽の項目がオンの行にだけ出す(行の種類を真偽の列で見分ける台帳用)
   const rowActions = e.actions
-    ? e.actions.map((x) => ({ key: x.key, label: x.label, target: x.target, params: x.params, whenAny: x.whenAny }))
+    ? e.actions.map((x) => ({ key: x.key, label: x.label, target: x.target, params: x.params, whenAny: x.whenAny, whenNone: x.whenNone }))
     : e.action && e.action.to !== 'complaint' // 異常の登録への遷移は、各機能が手書きで足す(引当予約の遷移ではない)
       ? [{ key: 'reserve', label: e.action.label, target: 'stockrez', params: { [e.action.param]: 'id' } }]
       : undefined;
@@ -280,12 +280,12 @@ const FIELD_ADDITIONS = {
     /* trans_order_detail.master_error_count: MRP 用のマスタ不備の件数(計算列。読み取り専用) */
     { after: 'fixed_price', field: { key: 'master_error_count', label: 'マスタ不備件数', kind: 'number', required: false, readOnly: true }, sample: () => '0' },
     /* キャンセル・停止は、操作の DB 関数(order_detail_cancel・order_detail_set_stop)で変える。残は DB のビュー(v_order_detail_balance)の列(画面で計算しない) */
-    { after: 'master_error_count', field: { key: 'cancel_quantity', label: 'キャンセル数量', kind: 'number', required: false, readOnly: true }, sample: () => '0' },
+    { after: 'quantity', field: { key: 'cancel_quantity', label: 'キャンセル数量', kind: 'number', required: false, readOnly: true }, sample: () => '0' },
     { after: 'cancel_quantity', field: { key: 'stop', label: '停止', kind: 'flag', required: false, readOnly: true }, sample: empty },
     { after: 'stop', field: { key: 'remaining_quantity', label: '残', kind: 'number', required: false, readOnly: true }, sample: empty },
     { after: 'remaining_quantity', field: { key: 'open_quantity', label: '受注残(停止中は0)', kind: 'number', required: false, readOnly: true }, sample: empty },
     { after: 'open_quantity', field: { key: 'cancel_closed', label: '全部キャンセル済み', kind: 'flag', required: false, readOnly: true }, sample: empty },
-    { after: 'cancel_closed', field: { key: 'settlement_amount', label: '精算額', kind: 'number', required: false, readOnly: true }, sample: empty },
+    { after: 'master_error_count', field: { key: 'settlement_amount', label: '精算額', kind: 'number', required: false, readOnly: true }, sample: empty },
     /* 取引の通貨(顧客の履歴の通貨。v_order_detail_amount)。金額の項目は、この行の通貨の記号で出す。基準通貨の金額は、最新のレートでの目安(換算は DB のビュー) */
     { after: 'settlement_amount', field: { key: 'currency_symbol', label: '通貨記号', kind: 'text', required: false, readOnly: true, hidden: true, inList: false }, sample: empty },
     { after: 'currency_symbol', field: { key: 'amount_base', label: '基準通貨の金額(目安)', kind: 'number', required: false, readOnly: true }, sample: empty },
@@ -577,7 +577,7 @@ function defsDart(pkg, list) {
       if (e.dimWhen?.length) a.push(`dimWhen: [${e.dimWhen.map(dq).join(', ')}]`);
       if (e.compactFlags) a.push('compactFlags: true');
       if (e.confirmSave) a.push('confirmSave: true');
-      if (e.rowActions) a.push(`rowActions: [${e.rowActions.map((r) => `RowAction(key: ${dq(r.key)}, target: ${dq(r.target)}, initialValues: {${Object.entries(r.params).map(([k, v]) => `${dq(k)}: ${v === 'id' ? 'RowAction.idSource' : dq(v)}`).join(', ')}}${r.whenAny ? `, whenAny: [${r.whenAny.map(dq).join(', ')}]` : ''})`).join(', ')}]`);
+      if (e.rowActions) a.push(`rowActions: [${e.rowActions.map((r) => `RowAction(key: ${dq(r.key)}, target: ${dq(r.target)}, initialValues: {${Object.entries(r.params).map(([k, v]) => `${dq(k)}: ${v === 'id' ? 'RowAction.idSource' : dq(v)}`).join(', ')}}${r.whenAny ? `, whenAny: [${r.whenAny.map(dq).join(', ')}]` : ''}${r.whenNone ? `, whenNone: [${r.whenNone.map(dq).join(', ')}]` : ''})`).join(', ')}]`);
       if (uniq) a.push(`uniqueKeys: [${uniq.map((k) => `[${k.map(dq).join(', ')}]`).join(', ')}]`);
       const rev = REVERSE[e.key];
       if (rev) a.push(`reverseLists: [${rev.map((r) => `ReverseList(entity: ${dq(r.entity)}, field: ${dq(r.field)})`).join(', ')}]`);

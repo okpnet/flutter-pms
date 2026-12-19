@@ -302,6 +302,7 @@ class RowAction {
     required this.target,
     this.initialValues = const {},
     this.whenAny = const [],
+    this.whenNone = const [],
   });
 
   /// ボタンの識別子(名称を引くキー。実体の項目のキーと重ならない名前にする)。
@@ -318,9 +319,14 @@ class RowAction {
   /// 行の種類を真偽の列(チェック)で見分ける台帳で、種類ごとに使える操作だけを出すため(コード値で分岐しない)。
   final List<String> whenAny;
 
+  /// ボタンを出さない条件(この行の真偽の項目のキー)。どれもオンでない([flagOn] でない)行にだけボタンを出す。空のときは条件なし。
+  /// 「停止中でないときだけ停止」のように、状態を真偽の列で判定して、使えない操作を出さないため([whenAny] と併用できる。両方を満たす行に出す)。
+  final List<String> whenNone;
+
   /// この行にボタンを出すか。
   bool visibleFor(EntityRecord record) =>
-      whenAny.isEmpty || whenAny.any((k) => record.valueOf(k) == flagOn);
+      (whenAny.isEmpty || whenAny.any((k) => record.valueOf(k) == flagOn)) &&
+      whenNone.every((k) => record.valueOf(k) != flagOn);
 
   /// この行から、[target] の初期値を作る。
   Map<String, String> initialValuesOf(EntityRecord record) => {
@@ -336,6 +342,7 @@ class RowAction {
     'target': target,
     'initialValues': initialValues,
     if (whenAny.isNotEmpty) 'whenAny': whenAny,
+    if (whenNone.isNotEmpty) 'whenNone': whenNone,
   };
 }
 
