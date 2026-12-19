@@ -50,7 +50,7 @@ ScanWorkPlanPage:
           <<: *AppellationLabelsReadFields
     - trans_operations_plan_id
     - name: operations_plan
-      as: operations_plan
+      as: operationsPlan
       arrayType: toFirstOne
       using: trans_operations_plan_id
       kind: read
@@ -60,7 +60,7 @@ ScanWorkPlanPage:
         - quantity
         - trans_resource_plan_id
         - name: resource_plan
-          as: resource_plan
+          as: resourcePlan
           arrayType: toFirstOne
           using: trans_resource_plan_id
           kind: read
@@ -106,7 +106,7 @@ ScanReplacedWorkPlanPage:
           <<: *AppellationLabelsReadFields
     - trans_operations_plan_id
     - name: operations_plan
-      as: operations_plan
+      as: operationsPlan
       arrayType: toFirstOne
       using: trans_operations_plan_id
       kind: read

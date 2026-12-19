@@ -48,7 +48,7 @@ query ScanReplacedWorkPlanPageRead(
 
       transOperationsPlanId
 
-      operations_plan: transOperationsPlanByTransOperationsPlanId {
+      operationsPlan: transOperationsPlanByTransOperationsPlanId {
         transOperationsPlanId
         remove
       }

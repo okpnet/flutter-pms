@@ -56,12 +56,12 @@ query ScanWorkPlanPageRead(
 
       transOperationsPlanId
 
-      operations_plan: transOperationsPlanByTransOperationsPlanId {
+      operationsPlan: transOperationsPlanByTransOperationsPlanId {
         transOperationsPlanId
         quantity
         transResourcePlanId
 
-        resource_plan: transResourcePlanByTransResourcePlanId {
+        resourcePlan: transResourcePlanByTransResourcePlanId {
           transResourcePlanId
           itemId
           itemHistoryId
