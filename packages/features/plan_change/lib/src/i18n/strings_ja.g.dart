@@ -72,6 +72,11 @@ class PlanChangeStrings$entity$ja {
 	late final PlanChangeStrings$entity$actordercancel$ja actordercancel = PlanChangeStrings$entity$actordercancel$ja.internal(_root);
 	late final PlanChangeStrings$entity$actorderstop$ja actorderstop = PlanChangeStrings$entity$actorderstop$ja.internal(_root);
 	late final PlanChangeStrings$entity$actorderresume$ja actorderresume = PlanChangeStrings$entity$actorderresume$ja.internal(_root);
+	late final PlanChangeStrings$entity$actpurstop$ja actpurstop = PlanChangeStrings$entity$actpurstop$ja.internal(_root);
+	late final PlanChangeStrings$entity$actpurresume$ja actpurresume = PlanChangeStrings$entity$actpurresume$ja.internal(_root);
+	late final PlanChangeStrings$entity$actopsstop$ja actopsstop = PlanChangeStrings$entity$actopsstop$ja.internal(_root);
+	late final PlanChangeStrings$entity$actopsresume$ja actopsresume = PlanChangeStrings$entity$actopsresume$ja.internal(_root);
+	late final PlanChangeStrings$entity$actopsdiscontinue$ja actopsdiscontinue = PlanChangeStrings$entity$actopsdiscontinue$ja.internal(_root);
 	late final PlanChangeStrings$entity$changereason$ja changereason = PlanChangeStrings$entity$changereason$ja.internal(_root);
 }
 
@@ -269,6 +274,76 @@ class PlanChangeStrings$entity$actorderresume$ja {
 	String get title => '受注明細の再開';
 
 	late final PlanChangeStrings$entity$actorderresume$fields$ja fields = PlanChangeStrings$entity$actorderresume$fields$ja.internal(_root);
+}
+
+// Path: entity.actpurstop
+class PlanChangeStrings$entity$actpurstop$ja {
+	PlanChangeStrings$entity$actpurstop$ja.internal(this._root);
+
+	final PlanChangeStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '発注明細の停止'
+	String get title => '発注明細の停止';
+
+	late final PlanChangeStrings$entity$actpurstop$fields$ja fields = PlanChangeStrings$entity$actpurstop$fields$ja.internal(_root);
+}
+
+// Path: entity.actpurresume
+class PlanChangeStrings$entity$actpurresume$ja {
+	PlanChangeStrings$entity$actpurresume$ja.internal(this._root);
+
+	final PlanChangeStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '発注明細の再開'
+	String get title => '発注明細の再開';
+
+	late final PlanChangeStrings$entity$actpurresume$fields$ja fields = PlanChangeStrings$entity$actpurresume$fields$ja.internal(_root);
+}
+
+// Path: entity.actopsstop
+class PlanChangeStrings$entity$actopsstop$ja {
+	PlanChangeStrings$entity$actopsstop$ja.internal(this._root);
+
+	final PlanChangeStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '生産計画の停止'
+	String get title => '生産計画の停止';
+
+	late final PlanChangeStrings$entity$actopsstop$fields$ja fields = PlanChangeStrings$entity$actopsstop$fields$ja.internal(_root);
+}
+
+// Path: entity.actopsresume
+class PlanChangeStrings$entity$actopsresume$ja {
+	PlanChangeStrings$entity$actopsresume$ja.internal(this._root);
+
+	final PlanChangeStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '生産計画の再開'
+	String get title => '生産計画の再開';
+
+	late final PlanChangeStrings$entity$actopsresume$fields$ja fields = PlanChangeStrings$entity$actopsresume$fields$ja.internal(_root);
+}
+
+// Path: entity.actopsdiscontinue
+class PlanChangeStrings$entity$actopsdiscontinue$ja {
+	PlanChangeStrings$entity$actopsdiscontinue$ja.internal(this._root);
+
+	final PlanChangeStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '生産計画の打ち切り'
+	String get title => '生産計画の打ち切り';
+
+	late final PlanChangeStrings$entity$actopsdiscontinue$fields$ja fields = PlanChangeStrings$entity$actopsdiscontinue$fields$ja.internal(_root);
 }
 
 // Path: entity.changereason
@@ -774,6 +849,111 @@ class PlanChangeStrings$entity$actorderresume$fields$ja {
 	String get f_reason => '理由';
 }
 
+// Path: entity.actpurstop.fields
+class PlanChangeStrings$entity$actpurstop$fields$ja {
+	PlanChangeStrings$entity$actpurstop$fields$ja.internal(this._root);
+
+	final PlanChangeStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '対象'
+	String get f_target => '対象';
+
+	/// ja: '品目'
+	String get f_item => '品目';
+
+	/// ja: '変更理由'
+	String get f_change_reason => '変更理由';
+
+	/// ja: '理由'
+	String get f_reason => '理由';
+}
+
+// Path: entity.actpurresume.fields
+class PlanChangeStrings$entity$actpurresume$fields$ja {
+	PlanChangeStrings$entity$actpurresume$fields$ja.internal(this._root);
+
+	final PlanChangeStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '対象'
+	String get f_target => '対象';
+
+	/// ja: '品目'
+	String get f_item => '品目';
+
+	/// ja: '変更理由'
+	String get f_change_reason => '変更理由';
+
+	/// ja: '理由'
+	String get f_reason => '理由';
+}
+
+// Path: entity.actopsstop.fields
+class PlanChangeStrings$entity$actopsstop$fields$ja {
+	PlanChangeStrings$entity$actopsstop$fields$ja.internal(this._root);
+
+	final PlanChangeStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '対象'
+	String get f_target => '対象';
+
+	/// ja: '品目'
+	String get f_item => '品目';
+
+	/// ja: '変更理由'
+	String get f_change_reason => '変更理由';
+
+	/// ja: '理由'
+	String get f_reason => '理由';
+}
+
+// Path: entity.actopsresume.fields
+class PlanChangeStrings$entity$actopsresume$fields$ja {
+	PlanChangeStrings$entity$actopsresume$fields$ja.internal(this._root);
+
+	final PlanChangeStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '対象'
+	String get f_target => '対象';
+
+	/// ja: '品目'
+	String get f_item => '品目';
+
+	/// ja: '変更理由'
+	String get f_change_reason => '変更理由';
+
+	/// ja: '理由'
+	String get f_reason => '理由';
+}
+
+// Path: entity.actopsdiscontinue.fields
+class PlanChangeStrings$entity$actopsdiscontinue$fields$ja {
+	PlanChangeStrings$entity$actopsdiscontinue$fields$ja.internal(this._root);
+
+	final PlanChangeStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '対象'
+	String get f_target => '対象';
+
+	/// ja: '品目'
+	String get f_item => '品目';
+
+	/// ja: '変更理由'
+	String get f_change_reason => '変更理由';
+
+	/// ja: '理由'
+	String get f_reason => '理由';
+}
+
 // Path: entity.changereason.fields
 class PlanChangeStrings$entity$changereason$fields$ja {
 	PlanChangeStrings$entity$changereason$fields$ja.internal(this._root);
@@ -942,6 +1122,31 @@ extension on PlanChangeStrings {
 			'entity.actorderresume.fields.f_item' => '品目',
 			'entity.actorderresume.fields.f_change_reason' => '変更理由',
 			'entity.actorderresume.fields.f_reason' => '理由',
+			'entity.actpurstop.title' => '発注明細の停止',
+			'entity.actpurstop.fields.f_target' => '対象',
+			'entity.actpurstop.fields.f_item' => '品目',
+			'entity.actpurstop.fields.f_change_reason' => '変更理由',
+			'entity.actpurstop.fields.f_reason' => '理由',
+			'entity.actpurresume.title' => '発注明細の再開',
+			'entity.actpurresume.fields.f_target' => '対象',
+			'entity.actpurresume.fields.f_item' => '品目',
+			'entity.actpurresume.fields.f_change_reason' => '変更理由',
+			'entity.actpurresume.fields.f_reason' => '理由',
+			'entity.actopsstop.title' => '生産計画の停止',
+			'entity.actopsstop.fields.f_target' => '対象',
+			'entity.actopsstop.fields.f_item' => '品目',
+			'entity.actopsstop.fields.f_change_reason' => '変更理由',
+			'entity.actopsstop.fields.f_reason' => '理由',
+			'entity.actopsresume.title' => '生産計画の再開',
+			'entity.actopsresume.fields.f_target' => '対象',
+			'entity.actopsresume.fields.f_item' => '品目',
+			'entity.actopsresume.fields.f_change_reason' => '変更理由',
+			'entity.actopsresume.fields.f_reason' => '理由',
+			'entity.actopsdiscontinue.title' => '生産計画の打ち切り',
+			'entity.actopsdiscontinue.fields.f_target' => '対象',
+			'entity.actopsdiscontinue.fields.f_item' => '品目',
+			'entity.actopsdiscontinue.fields.f_change_reason' => '変更理由',
+			'entity.actopsdiscontinue.fields.f_reason' => '理由',
 			'entity.changereason.title' => '変更理由',
 			'entity.changereason.fields.f_code' => 'コード',
 			'entity.changereason.fields.f_name' => '名称',

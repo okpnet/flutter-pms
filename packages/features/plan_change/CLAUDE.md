@@ -33,7 +33,19 @@
 `example/`(Windows 向けのビジュアルテスト。`flutter run -d windows`。サンプルの取得元で、履歴・未処置一覧を開き、行を選んで、上部のメニューから操作の入力画面を確認できる。`flutter test` は起動と画面遷移を確認する)。
 
 ## 受注明細の操作(キャンセル・停止・再開)
-受注明細の台帳(`sales` の `orderdetail`)の上部の「操作」メニューに、「キャンセル」「停止」「再開」を出す(`sales` の行の操作。開く先の実体 `actordercancel`・`actorderstop`・`actorderresume` は、この機能が持つ。機能同士はコンパイル時に依存しない)。保存は DB の関数 `order_detail_cancel`(数量 0 より大きく残以下)・`order_detail_set_stop`(`p_stop` = true で停止、false で再開)で、計画変更が追記される(`CancelOpenActions.cancelOrderDetail`・`setOrderDetailStop`。モデルは `PlanChangeOrderDetailCancelPageCall`・`PlanChangeOrderDetailSetStopPageCall`)。「再開」は停止中の行(`stop` の列)だけに出す。ほかは行の状態を画面で判定せず、すでに停止・全部キャンセル済み・残を超える数量などは DB が止める(`OPR02`・`OPR03`)。**生産計画の処置(打ち切り・停止・続ける)と品物の処置は、キャンセルの保存と同じ流れにせず、キャンセルのあとに未処置一覧から別の操作で行う**(生産計画の停止・打ち切りの操作画面は未作成)。
+受注明細の台帳(`sales` の `orderdetail`)の上部の「操作」メニューに、「キャンセル」「停止」「再開」を出す(`sales` の行の操作。開く先の実体 `actordercancel`・`actorderstop`・`actorderresume` は、この機能が持つ。機能同士はコンパイル時に依存しない)。保存は DB の関数 `order_detail_cancel`(数量 0 より大きく残以下)・`order_detail_set_stop`(`p_stop` = true で停止、false で再開)で、計画変更が追記される(`CancelOpenActions.cancelOrderDetail`・`setOrderDetailStop`。モデルは `PlanChangeOrderDetailCancelPageCall`・`PlanChangeOrderDetailSetStopPageCall`)。「再開」は停止中の行(`stop` の列)だけに出す。ほかは行の状態を画面で判定せず、すでに停止・全部キャンセル済み・残を超える数量などは DB が止める(`OPR02`・`OPR03`)。**生産計画の処置(打ち切り・停止・続ける)と品物の処置は、キャンセルの保存と同じ流れにせず、キャンセルのあとに未処置一覧から別の操作で行う**。
+
+## 発注明細・生産計画の操作
+受注明細と同じ作りで、発注明細(`purchasing` の `purdetail`)の「キャンセル」「停止」「再開」と、生産計画(`production_plan` の `opsplan`)の「停止」「再開」「打ち切り」を、台帳の上部の「操作」メニューに出す(それぞれの機能の行の操作。開く先の実体はこの機能が持つ。機能同士はコンパイル時に依存しない)。
+| 対象 | 操作 | 開く先 | DB の関数 | 出す行 |
+|---|---|---|---|---|
+| 発注明細 | キャンセル | `actpurcancel` | `purchase_detail_cancel` | 全部キャンセル済み(`cancel_closed`)でない |
+| 発注明細 | 停止 | `actpurstop` | `purchase_detail_set_stop` | 停止中・全部キャンセル済みでない |
+| 発注明細 | 再開 | `actpurresume` | 同上(`p_stop` = false) | 停止中(`stop`) |
+| 生産計画 | 停止 | `actopsstop` | `operations_plan_set_stop` | 停止中・打ち切り済みでない |
+| 生産計画 | 再開 | `actopsresume` | 同上(`p_stop` = false) | 停止中で、打ち切り済みでない |
+| 生産計画 | 打ち切り | `actopsdiscontinue` | `operations_plan_discontinue` | 打ち切り済み(`discontinue`)でない |
+出し分けは、行の状態の boolean の列(`RowAction.whenAny`・`whenNone`)だけで決める(状態の判定を画面に持たない)。それ以外(受入済みを超える数量・すでに停止など)は DB が止める(`OPR02`・`OPR03`)。打ち切りは戻せない。仕掛品の処置は、打ち切りのあとに未処置一覧から行う。モデルは `PlanChangePurchaseDetailSetStopPageCall`・`PlanChangeOperationsPlanSetStopPageCall`・`PlanChangeOperationsPlanDiscontinuePageCall`(呼び出しは `CancelOpenActions.setPurchaseDetailStop`・`setOperationsPlanStop`・`discontinueOperationsPlan`)。生産計画の行には品目の列が無いため、操作の画面の品目は出さない。
 
 ## 引き渡しの精算
 「顧客への引き渡し」(`actlotdeliver`)の入力は、任意で精算区分(`settlementkind`。DB の `mstr_settlement_kind`。読み取りだけの参照先。メニューには出さない)と精算の金額を持つ。区分と金額は、そろえて入れる(片方だけは項目のエラー)。受注明細は、未処置一覧の行(`v_cancel_open_item.trans_order_detail_id`。隠し項目 `order_detail`)から渡す。渡すと、DB の `lot_deliver` が、同じトランザクションで精算(請求書 1 行)も登録して、計画変更につなぐ(ロットの品目と受注明細の品目が違うと `OPR02`)。
@@ -66,6 +78,11 @@
 | 受注明細のキャンセル | `actordercancel` | テーブル構造 | 4 | `item` |
 | 受注明細の停止 | `actorderstop` | テーブル構造 | 3 | `item` |
 | 受注明細の再開 | `actorderresume` | テーブル構造 | 3 | `item` |
+| 発注明細の停止 | `actpurstop` | テーブル構造 | 3 | `item` |
+| 発注明細の再開 | `actpurresume` | テーブル構造 | 3 | `item` |
+| 生産計画の停止 | `actopsstop` | テーブル構造 | 3 | `item` |
+| 生産計画の再開 | `actopsresume` | テーブル構造 | 3 | `item` |
+| 生産計画の打ち切り | `actopsdiscontinue` | テーブル構造 | 3 | `item` |
 <!-- entity_gen:end -->
 
 

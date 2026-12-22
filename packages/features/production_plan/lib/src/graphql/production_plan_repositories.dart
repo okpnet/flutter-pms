@@ -65,6 +65,8 @@ EntityDefinition _writableDefinition(
   return EntityDefinition(
     key: d.key,
     owner: d.owner,
+    // 行の操作を落とすと、操作(停止・再開・打ち切りなど)が出ない
+    rowActions: d.rowActions,
     fields: [
       for (final f in d.fields)
         if (supplied.contains(f.key))

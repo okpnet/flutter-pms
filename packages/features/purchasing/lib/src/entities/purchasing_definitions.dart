@@ -136,6 +136,28 @@ const List<EntityDefinition> purchasingDefinitions = [
         target: 'stockrez',
         initialValues: {'purdetail': RowAction.idSource},
       ),
+      RowAction(
+        key: 'do_purchase_cancel',
+        target: 'actpurcancel',
+        initialValues: {
+          'target': RowAction.idSource,
+          'item': 'item_id',
+          'quantity': 'quantity',
+        },
+        whenNone: ['cancel_closed'],
+      ),
+      RowAction(
+        key: 'do_purchase_stop',
+        target: 'actpurstop',
+        initialValues: {'target': RowAction.idSource, 'item': 'item_id'},
+        whenNone: ['stop', 'cancel_closed'],
+      ),
+      RowAction(
+        key: 'do_purchase_resume',
+        target: 'actpurresume',
+        initialValues: {'target': RowAction.idSource, 'item': 'item_id'},
+        whenAny: ['stop'],
+      ),
     ],
     fields: [
       FieldDefinition(key: 'symbol', required: false, readOnly: true),

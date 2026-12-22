@@ -20,8 +20,8 @@ void main() {
       final keys = planChangeRepositories(
         c,
       ).map((r) => r.definition.key).where((k) => k.startsWith('act')).toList();
-      expect(keys, hasLength(11));
-      expect(keys, containsAll(['actordercancel', 'actorderstop', 'actorderresume']));
+      expect(keys, hasLength(16));
+      expect(keys, containsAll(['actordercancel', 'actorderstop', 'actorderresume', 'actpurstop', 'actpurresume', 'actopsstop', 'actopsresume', 'actopsdiscontinue']));
       for (final k in keys) {
         final r = repo(c, k);
         expect(r.definition.inMenu, isFalse, reason: k);

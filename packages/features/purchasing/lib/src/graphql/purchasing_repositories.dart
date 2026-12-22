@@ -580,7 +580,9 @@ class _PurchaseDetailRepository extends _ReadOnlyRepository {
     ];
   }
 
-  /// 親(発注)が決まらない一覧(参照の選択肢)は、発注番号・数量だけを引く。台帳の「表の中の表」は、親ごとに [findByParent] を使う。
+  /// 親(発注)が決まらない一覧(参照の選択肢・表の中の表)は、発注ごとに読んでまとめる(読み込みが発注を必須にしているため)。
+  /// 表の中の表は、先にこの [find] を呼ぶ。番号・数量だけの軽い値を返すと、停止・単価・品目などの列が空になり、
+  /// 行の操作の出し分け(停止中か)も効かないため、完全な値を返す。
   @override
   Future<List<EntityRecord>> find({
     required int take,
@@ -591,28 +593,31 @@ class _PurchaseDetailRepository extends _ReadOnlyRepository {
     final result = await client.query(
       QueryOptions(
         document: gql(
-          'query(\$first: Int!, \$offset: Int) { allTransPurchaseDetails(first: \$first, offset: \$offset, filter: {remove: {equalTo: false}}) { nodes { transPurchaseDetailId transPurchaseId symbol quantity } } }',
+          'query { allTransPurchases(filter: {remove: {equalTo: false}}) { nodes { transPurchaseId } } }',
         ),
-        variables: {'first': take, 'offset': skip},
         fetchPolicy: FetchPolicy.noCache,
       ),
     );
     final e = result.exception;
     if (e != null) throw e;
-    final nodes =
-        (result.data?['allTransPurchaseDetails'] as Map?)?['nodes'] as List? ??
-        const [];
-    return [
-      for (final n in nodes.cast<Map>())
-        EntityRecord(
-          id: n['transPurchaseDetailId'] as String,
-          parentId: n['transPurchaseId'] as String?,
-          values: {
-            'symbol': _ReadOnlyRepository.text(n['symbol']),
-            'quantity': _ReadOnlyRepository.number(n['quantity']),
-          },
-        ),
+    final ids = [
+      for (final n
+          in ((result.data?['allTransPurchases'] as Map?)?['nodes'] as List? ??
+                  const [])
+              .cast<Map>())
+        n['transPurchaseId'] as String,
     ];
+    final rows = <EntityRecord>[];
+    // 通信が集中しないよう、発注を 10 件ずつ読む
+    for (var i = 0; i < ids.length; i += 10) {
+      final part = await Future.wait([
+        for (final id in ids.skip(i).take(10)) _read(id, 200, 0, const {}),
+      ]);
+      for (final r in part) {
+        rows.addAll(r);
+      }
+    }
+    return skip >= rows.length ? const [] : rows.skip(skip).take(take).toList();
   }
 
   @override

@@ -365,6 +365,7 @@ class _ProductionOrderSectionState
                     label: Text(s.discontinued as String),
                     visualDensity: VisualDensity.compact,
                   ),
+                _planActions(s, plan),
                 TextButton.icon(
                   key: ValueKey('po-add-${r.id}'),
                   onPressed: _busy ? null : () => _addWork(plan),
@@ -394,6 +395,60 @@ class _ProductionOrderSectionState
         ),
       ),
     );
+  }
+
+  /// 生産計画の行の操作(停止・再開・打ち切り)。出す操作は、行の状態の boolean の列で決める(定義の `rowActions`。`whenAny`・`whenNone`)。
+  /// 開く先の実体(`plan_change` が持つ)は CommandBus で開き、戻ったら読み直す。引当予約など、ここで扱わない操作は出さない。
+  Widget _planActions(dynamic s, _Plan plan) {
+    final labels = <String, String>{
+      'do_plan_stop': s.stopPlan as String,
+      'do_plan_resume': s.resumePlan as String,
+      'do_plan_discontinue': s.discontinuePlan as String,
+    };
+    final actions = [
+      for (final a
+          in _catalog.repository('opsplan')?.definition.rowActions ??
+              const <RowAction>[])
+        if (labels.containsKey(a.key) && a.visibleFor(plan.record)) a,
+    ];
+    if (actions.isEmpty) return const SizedBox.shrink();
+    final id = plan.record.id;
+    return PopupMenuButton<RowAction>(
+      key: ValueKey('po-actions-$id'),
+      enabled: !_busy,
+      tooltip: s.planActions as String,
+      onSelected: (a) => _runPlanAction(a, plan.record),
+      itemBuilder: (_) => [
+        for (final a in actions)
+          PopupMenuItem<RowAction>(
+            key: ValueKey('po-action-${a.key}-$id'),
+            value: a,
+            child: Text(labels[a.key]!),
+          ),
+      ],
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(s.planActions as String),
+            const Icon(Icons.arrow_drop_down, size: 20),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _runPlanAction(RowAction a, EntityRecord plan) async {
+    await ref
+        .read(commandBusProvider)
+        .execute(
+          EntityEditDestination(
+            a.target,
+            initialValues: a.initialValuesOf(plan),
+          ),
+        );
+    if (mounted) await _load();
   }
 
   Widget _workTile(

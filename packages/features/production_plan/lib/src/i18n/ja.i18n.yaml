@@ -124,6 +124,10 @@ productionOrder:
   planSummary: '数量 ${quantity} / 期限 ${deadline}'
   stopped: 停止中
   discontinued: 打ち切り
+  planActions: 操作
+  stopPlan: 停止
+  resumePlan: 再開
+  discontinuePlan: 打ち切り
   addWork: 作業指示を追加
   noWorks: 作業指示はありません。
   empty: この生産品目の生産計画はありません。
@@ -169,6 +173,9 @@ entity:
       f_deadline: "完了期限"
       f_remarks: "備考"
       f_reserve: "引当予約"
+      f_do_plan_stop: "停止"
+      f_do_plan_resume: "再開"
+      f_do_plan_discontinue: "打ち切り"
   workplan:
     title: "作業指示"
     fields:

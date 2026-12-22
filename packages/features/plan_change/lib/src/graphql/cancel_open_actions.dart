@@ -285,6 +285,68 @@ class CancelOpenActions {
     return _result(r.parsedData?.orderDetailSetStop?.transPlanChange);
   }
 
+  /// 発注明細の停止([stop] = true)・再開(false)。全部キャンセル済みは停止できない(`OPR03`)。
+  Future<CancelOpenActionResult> setPurchaseDetailStop(
+    String purchaseDetailId, {
+    required bool stop,
+    String? changeReasonId,
+    String? reason,
+  }) async {
+    final r = await _client.mutate$PlanChangePurchaseDetailSetStopPageCall(
+      Options$Mutation$PlanChangePurchaseDetailSetStopPageCall(
+        variables: Variables$Mutation$PlanChangePurchaseDetailSetStopPageCall(
+          pPurchaseDetailId: purchaseDetailId,
+          pStop: stop,
+          pChangeReasonId: changeReasonId,
+          pReason: reason,
+        ),
+      ),
+    );
+    _check(r.exception);
+    return _result(r.parsedData?.purchaseDetailSetStop?.transPlanChange);
+  }
+
+  /// 生産計画の停止([stop] = true)・再開(false)。打ち切り済みは変えられない(`OPR03`)。
+  Future<CancelOpenActionResult> setOperationsPlanStop(
+    String operationsPlanId, {
+    required bool stop,
+    String? changeReasonId,
+    String? reason,
+  }) async {
+    final r = await _client.mutate$PlanChangeOperationsPlanSetStopPageCall(
+      Options$Mutation$PlanChangeOperationsPlanSetStopPageCall(
+        variables: Variables$Mutation$PlanChangeOperationsPlanSetStopPageCall(
+          pOperationsPlanId: operationsPlanId,
+          pStop: stop,
+          pChangeReasonId: changeReasonId,
+          pReason: reason,
+        ),
+      ),
+    );
+    _check(r.exception);
+    return _result(r.parsedData?.operationsPlanSetStop?.transPlanChange);
+  }
+
+  /// 生産計画の打ち切り(戻さない)。仕掛品は、続けて未処置一覧から処置する。
+  Future<CancelOpenActionResult> discontinueOperationsPlan(
+    String operationsPlanId, {
+    String? changeReasonId,
+    String? reason,
+  }) async {
+    final r = await _client.mutate$PlanChangeOperationsPlanDiscontinuePageCall(
+      Options$Mutation$PlanChangeOperationsPlanDiscontinuePageCall(
+        variables:
+            Variables$Mutation$PlanChangeOperationsPlanDiscontinuePageCall(
+              pOperationsPlanId: operationsPlanId,
+              pChangeReasonId: changeReasonId,
+              pReason: reason,
+            ),
+      ),
+    );
+    _check(r.exception);
+    return _result(r.parsedData?.operationsPlanDiscontinue?.transPlanChange);
+  }
+
   static CancelOpenActionResult _result(dynamic n) {
     if (n == null) {
       throw const CancelOpenActionException('OPR01', '結果が返りませんでした');

@@ -84,6 +84,10 @@ class _ProductionPlanStrings$productionOrder$en extends ProductionPlanStrings$pr
 	@override String planSummary({required Object quantity, required Object deadline}) => 'Quantity ${quantity} / Due ${deadline}';
 	@override String get stopped => 'Stopped';
 	@override String get discontinued => 'Discontinued';
+	@override String get planActions => 'Actions';
+	@override String get stopPlan => 'Stop';
+	@override String get resumePlan => 'Resume';
+	@override String get discontinuePlan => 'Discontinue';
 	@override String get addWork => 'Add work order';
 	@override String get noWorks => 'No work orders.';
 	@override String get empty => 'This production item has no production plans.';
@@ -422,6 +426,10 @@ extension on ProductionPlanStringsEn {
 			'productionOrder.planSummary' => ({required Object quantity, required Object deadline}) => 'Quantity ${quantity} / Due ${deadline}',
 			'productionOrder.stopped' => 'Stopped',
 			'productionOrder.discontinued' => 'Discontinued',
+			'productionOrder.planActions' => 'Actions',
+			'productionOrder.stopPlan' => 'Stop',
+			'productionOrder.resumePlan' => 'Resume',
+			'productionOrder.discontinuePlan' => 'Discontinue',
 			'productionOrder.addWork' => 'Add work order',
 			'productionOrder.noWorks' => 'No work orders.',
 			'productionOrder.empty' => 'This production item has no production plans.',

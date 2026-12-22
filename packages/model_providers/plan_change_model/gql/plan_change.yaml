@@ -342,3 +342,45 @@ PlanChangeOrderDetailSetStopPageCall:
     - scrap
     - deliver
     - trans_container_id
+
+# 発注明細の停止・再開(p_stop)。全部キャンセル済みは停止できない(OPR03)。発注明細の台帳の行の操作から呼ぶ
+PlanChangePurchaseDetailSetStopPageCall:
+  kind: function
+  mutation: purchaseDetailSetStop
+  returns: transPlanChange
+  columns:
+    - trans_plan_change_id
+    - symbol
+    - release
+    - hold
+    - scrap
+    - deliver
+    - trans_container_id
+
+# 生産計画の停止・再開(p_stop)。打ち切り済みは変えられない(OPR03)。生産計画の台帳の行の操作から呼ぶ
+PlanChangeOperationsPlanSetStopPageCall:
+  kind: function
+  mutation: operationsPlanSetStop
+  returns: transPlanChange
+  columns:
+    - trans_plan_change_id
+    - symbol
+    - release
+    - hold
+    - scrap
+    - deliver
+    - trans_container_id
+
+# 生産計画の打ち切り(戻さない)。仕掛品は、続けて未処置一覧から処置する
+PlanChangeOperationsPlanDiscontinuePageCall:
+  kind: function
+  mutation: operationsPlanDiscontinue
+  returns: transPlanChange
+  columns:
+    - trans_plan_change_id
+    - symbol
+    - release
+    - hold
+    - scrap
+    - deliver
+    - trans_container_id

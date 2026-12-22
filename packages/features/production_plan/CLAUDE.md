@@ -88,6 +88,7 @@
 `lib/src/graphql/production_plan_repositories.dart` の `productionPlanRepositories(GraphQLClient, {AuditUserSource? auditUser})` が、資材計画(`resplan`)・生産計画(`opsplan`)の取得元を作る。アプリ(`pms_app` の `graphql_overrides.dart`)が `entityRepositoryOverridesProvider` に渡すと、サンプルの代わりに使われる(`GRAPHQL_URL` を指定したときだけ)。
 1.  書き込み: 資材計画・生産計画は、登録・更新・削除(論理削除。`remove = true`)ができる。履歴ID+IDの参照(品目)は、画面の ID から最新の履歴(`revision` が最大)を引いて送る。更新者(`update_user_id`・`update_user_history_id`)は、ログイン中の担当者(アプリの認証のセッションの担当者の ID と、その最新の履歴の ID。`pms_graphql` の `AuditUserResolver`)を、アプリが `auditUser` として渡し、登録・更新・論理削除で送る(渡されていない・ログインしていないときは送らない)。必須・数値・日付の検証は取得元が行い、`EntityValidationException` で返す。キャンセル・停止・打ち切り・残など操作の DB 関数やビューで決まる項目は読み取り専用で、ここから書かない。
 1.  生産計画は、停止・打ち切りを読み取り専用の項目で持つ。停止・打ち切りの操作は、DB の関数(`operations_plan_set_stop`・`operations_plan_discontinue`)で行い、画面は別に作る。
+1.  生産計画の行の操作(停止・再開・打ち切り)は、生産指示の編集画面の生産計画のカード(`ProductionOrderSection`)の「操作」メニューから行う(生産計画は台帳・表の中の表に出ないため)。出し分けは状態の列(`stop`・`discontinue`)で決め、開く先の実体は `plan_change` が持つ(`plan_change/CLAUDE.md` の「発注明細・生産計画の操作」)。取得元の定義の作り直しは、`rowActions` を引き継ぐ。
 1.  実体の定義(項目・表示名)は、DB に合わせて生成する(`tools/open-design/tools/gen-schema.js` が、`packages/model_providers` の YAML と `06_cteate_test.sql` から画面案を生成し、`tools/entity_gen/gen.js` が各機能の定義にする)。顧客・発注先・品目などの履歴ID+IDの参照は、IDの項目(`stakeholder_id`・`item_id`)として定義に入る。キャンセル数量・停止・打ち切り・残など、操作の DB 関数や DB のビューで決まる項目は、`gen.js` の `FIELD_ADDITIONS` が読み取り専用の項目として足す。生成物は直接編集しない。
 1.  生成された型は、この中だけで使い、外へ出さない。抽出条件・並び順は無視する(絞り込みと並べ替えはテーブル側)。言語コード `ja` の ID は、最初の1回だけ引く。
 ## example と多言語

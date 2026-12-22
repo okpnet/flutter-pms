@@ -120,6 +120,10 @@ productionOrder:
   planSummary: 'Quantity ${quantity} / Due ${deadline}'
   stopped: Stopped
   discontinued: Discontinued
+  planActions: Actions
+  stopPlan: Stop
+  resumePlan: Resume
+  discontinuePlan: Discontinue
   addWork: Add work order
   noWorks: No work orders.
   empty: This production item has no production plans.

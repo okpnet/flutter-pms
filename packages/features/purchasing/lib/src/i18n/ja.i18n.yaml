@@ -64,6 +64,9 @@ entity:
       f_amount_base: "基準通貨の金額(目安)"
       f_rate_provisional: "レートが仮"
       f_reserve: "引当予約"
+      f_do_purchase_cancel: "キャンセル"
+      f_do_purchase_stop: "停止"
+      f_do_purchase_resume: "再開"
   purchaserec:
     title: "受入実績"
     fields:

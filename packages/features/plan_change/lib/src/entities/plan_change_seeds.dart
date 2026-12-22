@@ -150,4 +150,9 @@ const Map<String, List<EntityRecord>> planChangeSeeds = {
   'actordercancel': [],
   'actorderstop': [],
   'actorderresume': [],
+  'actpurstop': [],
+  'actpurresume': [],
+  'actopsstop': [],
+  'actopsresume': [],
+  'actopsdiscontinue': [],
 };

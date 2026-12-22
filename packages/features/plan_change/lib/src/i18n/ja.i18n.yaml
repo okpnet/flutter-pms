@@ -167,6 +167,41 @@ entity:
       f_item: "品目"
       f_change_reason: "変更理由"
       f_reason: "理由"
+  actpurstop:
+    title: "発注明細の停止"
+    fields:
+      f_target: "対象"
+      f_item: "品目"
+      f_change_reason: "変更理由"
+      f_reason: "理由"
+  actpurresume:
+    title: "発注明細の再開"
+    fields:
+      f_target: "対象"
+      f_item: "品目"
+      f_change_reason: "変更理由"
+      f_reason: "理由"
+  actopsstop:
+    title: "生産計画の停止"
+    fields:
+      f_target: "対象"
+      f_item: "品目"
+      f_change_reason: "変更理由"
+      f_reason: "理由"
+  actopsresume:
+    title: "生産計画の再開"
+    fields:
+      f_target: "対象"
+      f_item: "品目"
+      f_change_reason: "変更理由"
+      f_reason: "理由"
+  actopsdiscontinue:
+    title: "生産計画の打ち切り"
+    fields:
+      f_target: "対象"
+      f_item: "品目"
+      f_change_reason: "変更理由"
+      f_reason: "理由"
   changereason:
     title: "変更理由"
     fields:

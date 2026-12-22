@@ -123,6 +123,35 @@ final Map<String, _Operation> _operations = {
     changeReasonId: i.changeReason,
     reason: i.reason,
   ),
+  'actpurstop': (a, i) => a.setPurchaseDetailStop(
+    i.target,
+    stop: true,
+    changeReasonId: i.changeReason,
+    reason: i.reason,
+  ),
+  'actpurresume': (a, i) => a.setPurchaseDetailStop(
+    i.target,
+    stop: false,
+    changeReasonId: i.changeReason,
+    reason: i.reason,
+  ),
+  'actopsstop': (a, i) => a.setOperationsPlanStop(
+    i.target,
+    stop: true,
+    changeReasonId: i.changeReason,
+    reason: i.reason,
+  ),
+  'actopsresume': (a, i) => a.setOperationsPlanStop(
+    i.target,
+    stop: false,
+    changeReasonId: i.changeReason,
+    reason: i.reason,
+  ),
+  'actopsdiscontinue': (a, i) => a.discontinueOperationsPlan(
+    i.target,
+    changeReasonId: i.changeReason,
+    reason: i.reason,
+  ),
 };
 
 class _OperationRepository implements IEntityRepository {

@@ -114,6 +114,18 @@ class ProductionPlanStrings$productionOrder$ja {
 	/// ja: '打ち切り'
 	String get discontinued => '打ち切り';
 
+	/// ja: '操作'
+	String get planActions => '操作';
+
+	/// ja: '停止'
+	String get stopPlan => '停止';
+
+	/// ja: '再開'
+	String get resumePlan => '再開';
+
+	/// ja: '打ち切り'
+	String get discontinuePlan => '打ち切り';
+
 	/// ja: '作業指示を追加'
 	String get addWork => '作業指示を追加';
 
@@ -812,6 +824,15 @@ class ProductionPlanStrings$entity$opsplan$fields$ja {
 
 	/// ja: '引当予約'
 	String get f_reserve => '引当予約';
+
+	/// ja: '停止'
+	String get f_do_plan_stop => '停止';
+
+	/// ja: '再開'
+	String get f_do_plan_resume => '再開';
+
+	/// ja: '打ち切り'
+	String get f_do_plan_discontinue => '打ち切り';
 }
 
 // Path: entity.workplan.fields
@@ -1194,6 +1215,10 @@ extension on ProductionPlanStrings {
 			'productionOrder.planSummary' => ({required Object quantity, required Object deadline}) => '数量 ${quantity} / 期限 ${deadline}',
 			'productionOrder.stopped' => '停止中',
 			'productionOrder.discontinued' => '打ち切り',
+			'productionOrder.planActions' => '操作',
+			'productionOrder.stopPlan' => '停止',
+			'productionOrder.resumePlan' => '再開',
+			'productionOrder.discontinuePlan' => '打ち切り',
 			'productionOrder.addWork' => '作業指示を追加',
 			'productionOrder.noWorks' => '作業指示はありません。',
 			'productionOrder.empty' => 'この生産品目の生産計画はありません。',
@@ -1232,6 +1257,9 @@ extension on ProductionPlanStrings {
 			'entity.opsplan.fields.f_deadline' => '完了期限',
 			'entity.opsplan.fields.f_remarks' => '備考',
 			'entity.opsplan.fields.f_reserve' => '引当予約',
+			'entity.opsplan.fields.f_do_plan_stop' => '停止',
+			'entity.opsplan.fields.f_do_plan_resume' => '再開',
+			'entity.opsplan.fields.f_do_plan_discontinue' => '打ち切り',
 			'entity.workplan.title' => '作業指示',
 			'entity.workplan.fields.f_mstr_task_id' => '工程',
 			'entity.workplan.fields.f_sequence' => '工程順',

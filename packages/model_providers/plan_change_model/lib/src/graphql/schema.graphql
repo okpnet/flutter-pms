@@ -351,10 +351,21 @@ type Mutation {
   lotHold(input: LotHoldInput!): LotHoldPayload
   lotRelease(input: LotReleaseInput!): LotReleasePayload
   lotScrap(input: LotScrapInput!): LotScrapPayload
+  operationsPlanDiscontinue(input: OperationsPlanDiscontinueInput!): OperationsPlanDiscontinuePayload
+  operationsPlanSetStop(input: OperationsPlanSetStopInput!): OperationsPlanSetStopPayload
   orderDetailCancel(input: OrderDetailCancelInput!): OrderDetailCancelPayload
   orderDetailSetStop(input: OrderDetailSetStopInput!): OrderDetailSetStopPayload
   purchaseDetailCancel(input: PurchaseDetailCancelInput!): PurchaseDetailCancelPayload
+  purchaseDetailSetStop(input: PurchaseDetailSetStopInput!): PurchaseDetailSetStopPayload
   shippingOrderDetailCancel(input: ShippingOrderDetailCancelInput!): ShippingOrderDetailCancelPayload
+}
+
+type OperationsPlanDiscontinuePayload {
+  transPlanChange: TransPlanChange
+}
+
+type OperationsPlanSetStopPayload {
+  transPlanChange: TransPlanChange
 }
 
 type OrderDetailCancelPayload {
@@ -371,6 +382,10 @@ type PageInfo {
 }
 
 type PurchaseDetailCancelPayload {
+  transPlanChange: TransPlanChange
+}
+
+type PurchaseDetailSetStopPayload {
   transPlanChange: TransPlanChange
 }
 
@@ -817,6 +832,27 @@ input MstrSettlementKindFilter {
   remove: BooleanFilter
 }
 
+input OperationsPlanDiscontinueInput {
+  pOperationsPlanId: UUID
+  pChangeReasonId: UUID
+  pReason: String
+  pStakeholderId: UUID
+  pStaffId: UUID
+  pParentPlanChangeId: UUID
+  pRemarks: String
+}
+
+input OperationsPlanSetStopInput {
+  pOperationsPlanId: UUID
+  pStop: Boolean
+  pChangeReasonId: UUID
+  pReason: String
+  pStakeholderId: UUID
+  pStaffId: UUID
+  pParentPlanChangeId: UUID
+  pRemarks: String
+}
+
 input OrderDetailCancelInput {
   pOrderDetailId: UUID
   pQuantity: BigFloat
@@ -842,6 +878,17 @@ input OrderDetailSetStopInput {
 input PurchaseDetailCancelInput {
   pPurchaseDetailId: UUID
   pQuantity: BigFloat
+  pChangeReasonId: UUID
+  pReason: String
+  pStakeholderId: UUID
+  pStaffId: UUID
+  pParentPlanChangeId: UUID
+  pRemarks: String
+}
+
+input PurchaseDetailSetStopInput {
+  pPurchaseDetailId: UUID
+  pStop: Boolean
   pChangeReasonId: UUID
   pReason: String
   pStakeholderId: UUID

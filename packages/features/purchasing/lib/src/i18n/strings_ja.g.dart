@@ -362,6 +362,15 @@ class PurchasingStrings$entity$purdetail$fields$ja {
 
 	/// ja: '引当予約'
 	String get f_reserve => '引当予約';
+
+	/// ja: 'キャンセル'
+	String get f_do_purchase_cancel => 'キャンセル';
+
+	/// ja: '停止'
+	String get f_do_purchase_stop => '停止';
+
+	/// ja: '再開'
+	String get f_do_purchase_resume => '再開';
 }
 
 // Path: entity.purchaserec.fields
@@ -504,6 +513,9 @@ extension on PurchasingStrings {
 			'entity.purdetail.fields.f_amount_base' => '基準通貨の金額(目安)',
 			'entity.purdetail.fields.f_rate_provisional' => 'レートが仮',
 			'entity.purdetail.fields.f_reserve' => '引当予約',
+			'entity.purdetail.fields.f_do_purchase_cancel' => 'キャンセル',
+			'entity.purdetail.fields.f_do_purchase_stop' => '停止',
+			'entity.purdetail.fields.f_do_purchase_resume' => '再開',
 			'entity.purchaserec.title' => '受入実績',
 			'entity.purchaserec.fields.f_purchase_symbol' => '発注番号',
 			'entity.purchaserec.fields.f_trans_purchase_detail_id' => '発注明細',
