@@ -745,6 +745,9 @@
     1.  plan_change_model/plan_change.yaml
         +   PlanChangeOrderDetailCancel 登録[PlanChangeOrderDetailCancelPageCall]
         +   PlanChangeOrderDetailSetStop 登録[PlanChangeOrderDetailSetStopPageCall]
+        +   PlanChangePurchaseDetailSetStop 登録[PlanChangePurchaseDetailSetStopPageCall]
+        +   PlanChangeOperationsPlanSetStop 登録[PlanChangeOperationsPlanSetStopPageCall]
+        +   PlanChangeOperationsPlanDiscontinue 登録[PlanChangeOperationsPlanDiscontinuePageCall]
     1.  production_plan_model/operations_plan_unreserved.yaml
         +   OperationsPlanUnreserved 台帳[OperationsPlanUnreservedPage]
     1.  production_plan_model/plan.yaml

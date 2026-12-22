@@ -99,7 +99,10 @@ BEGIN
     -- 設備の行が無い日は、会社標準の行(設備なし)。休日の行は 0 時間
     UPDATE tests.mstr_work_calendar SET work_interval = '00:00', holiday = TRUE
     WHERE work_date = CURRENT_DATE + 4 AND mstr_equipment_id IS NULL AND remove IS FALSE;
-    IF NOT FOUND THEN RAISE EXCEPTION 'S5: 前提のダミーの会社標準のカレンダーが無い'; END IF;
+    -- 既に休日の行(土日)は、同じ値の更新を履歴のトリガーが握りつぶして FOUND にならないため、行の有無は別に確かめる
+    IF NOT EXISTS (SELECT 1 FROM tests.mstr_work_calendar WHERE work_date = CURRENT_DATE + 4 AND mstr_equipment_id IS NULL AND remove IS FALSE) THEN
+        RAISE EXCEPTION 'S5: 前提のダミーの会社標準のカレンダーが無い';
+    END IF;
     v_snap := tests.simulation_snapshot(NULL, NULL, 10);
     SELECT e INTO v_row FROM jsonb_array_elements(v_snap -> 'equipment_day') AS e
     WHERE (e ->> 'equipment_id')::uuid = v_id AND (e ->> 'work_date')::date = CURRENT_DATE + 3;
