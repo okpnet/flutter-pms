@@ -135,6 +135,12 @@ class EntityCatalog {
 
   /// 他の実体から選ぶときの表示(先頭の2項目をつなぐ。例「I-1000 ユニットA」)。
   static String displayLabel(EntityDefinition definition, EntityRecord record) {
+    // 名称もコードも持たない実体(受注明細・生産計画など)は、取得元が値として返す symbol(番号)を表示にする。
+    // UUID(record.id)のまま出ないようにするため。定義に symbol の項目があるものは、これまでどおり(項目の値)
+    final symbol = definition.field('symbol') == null && definition.field('name') == null
+        ? record.valueOf('symbol')
+        : '';
+    if (symbol.isNotEmpty) return symbol;
     final parts = [
       for (final f in definition.displayFields)
         if (record.valueOf(f.key).isNotEmpty) record.valueOf(f.key),

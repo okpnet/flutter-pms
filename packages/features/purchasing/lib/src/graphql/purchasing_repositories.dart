@@ -1082,6 +1082,8 @@ class _UnrecDetailRepository extends _ReadOnlyRepository {
             parentId: n.transUnrecognizedId,
             values: {
               ...entityUpdaterValue(n),
+              // 定義に項目は無いが、他の実体から選ぶときの表示(番号)に使う
+              'symbol': _ReadOnlyRepository.text(n.symbol),
               'item_id': _ReadOnlyRepository.text(n.itemId),
               'quantity': _ReadOnlyRepository.number(n.quantity),
               'unit_price': _ReadOnlyRepository.number(n.unitPrice),
@@ -1096,13 +1098,43 @@ class _UnrecDetailRepository extends _ReadOnlyRepository {
     ];
   }
 
+  /// 親(非計上)が決まらない一覧(参照の選択肢)は、非計上ごとに読んでまとめる(読み込みが非計上を必須にしているため)。
   @override
   Future<List<EntityRecord>> find({
     required int take,
     int skip = 0,
     Expression? predicate,
     SortExpression? orders,
-  }) async => const [];
+  }) async {
+    final result = await client.query(
+      QueryOptions(
+        document: gql(
+          'query { allTransUnrecognizeds(filter: {remove: {equalTo: false}}) { nodes { transUnrecognizedId } } }',
+        ),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    final ids = [
+      for (final n
+          in ((result.data?['allTransUnrecognizeds'] as Map?)?['nodes']
+                      as List? ??
+                  const [])
+              .cast<Map>())
+        n['transUnrecognizedId'] as String,
+    ];
+    final rows = <EntityRecord>[];
+    for (var i = 0; i < ids.length; i += 10) {
+      final part = await Future.wait([
+        for (final id in ids.skip(i).take(10)) _read(id, 200, 0, const {}),
+      ]);
+      for (final r in part) {
+        rows.addAll(r);
+      }
+    }
+    return skip >= rows.length ? const [] : rows.skip(skip).take(take).toList();
+  }
 
   @override
   Future<EntityRecord?> findById(String id) async {

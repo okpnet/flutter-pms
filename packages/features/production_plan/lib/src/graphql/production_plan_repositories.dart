@@ -466,6 +466,8 @@ class _OperationsPlanRepository extends _ReadOnlyRepository {
     parentId: n.transResourcePlanId,
     values: {
       ...entityUpdaterValue(n),
+      // 定義に項目は無いが、他の実体から選ぶときの表示(番号)に使う
+      'symbol': _ReadOnlyRepository.text(n.symbol),
       'deadline': _ReadOnlyRepository.date(n.deadline),
       'quantity': _ReadOnlyRepository.number(n.quantity),
       'remarks': _ReadOnlyRepository.text(n.remarks),
@@ -504,14 +506,14 @@ class _OperationsPlanRepository extends _ReadOnlyRepository {
     ];
   }
 
-  /// 親(資材計画)が決まらない一覧は、資材計画ごとに引く(台帳の「表の中の表」は、親ごとに [findByParent] を使う)。
+  /// 親(資材計画)を指定しない一覧(参照の選択肢)。生産計画は、資材計画を指定しなくても読める。
   @override
   Future<List<EntityRecord>> find({
     required int take,
     int skip = 0,
     Expression? predicate,
     SortExpression? orders,
-  }) async => const [];
+  }) => _read(take, skip, const {});
 
   @override
   Future<EntityRecord?> findById(String id) async {

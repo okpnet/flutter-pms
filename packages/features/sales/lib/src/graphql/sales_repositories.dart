@@ -460,6 +460,8 @@ class _OrderDetailRepository extends _ReadOnlyRepository {
       parentId: n.transOrderId,
       values: {
         ...entityUpdaterValue(n),
+        // 定義に項目は無いが、他の実体から選ぶときの表示(番号)に使う
+        'symbol': _ReadOnlyRepository.text(n.symbol),
         'item_id': _ReadOnlyRepository.text(n.itemId),
         'quantity': _ReadOnlyRepository.number(n.quantity),
         'unit_price': _ReadOnlyRepository.number(n.unitPrice),
@@ -513,14 +515,43 @@ class _OrderDetailRepository extends _ReadOnlyRepository {
     ];
   }
 
-  /// 親(受注)が決まらない一覧は、受注ごとに引く(台帳の「表の中の表」は、親ごとに [findByParent] を使う)。
+  /// 親(受注)が決まらない一覧(参照の選択肢)は、受注ごとに読んでまとめる(読み込みが受注を必須にしているため)。
+  /// 受注を 10 件ずつ読む。台帳の「表の中の表」も、先にこれを使う。
   @override
   Future<List<EntityRecord>> find({
     required int take,
     int skip = 0,
     Expression? predicate,
     SortExpression? orders,
-  }) async => const [];
+  }) async {
+    final result = await client.query(
+      QueryOptions(
+        document: gql(
+          'query { allTransOrders(filter: {remove: {equalTo: false}}) { nodes { transOrderId } } }',
+        ),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    final ids = [
+      for (final n
+          in ((result.data?['allTransOrders'] as Map?)?['nodes'] as List? ??
+                  const [])
+              .cast<Map>())
+        n['transOrderId'] as String,
+    ];
+    final rows = <EntityRecord>[];
+    for (var i = 0; i < ids.length; i += 10) {
+      final part = await Future.wait([
+        for (final id in ids.skip(i).take(10)) _read(id, 200, 0, const {}),
+      ]);
+      for (final r in part) {
+        rows.addAll(r);
+      }
+    }
+    return skip >= rows.length ? const [] : rows.skip(skip).take(take).toList();
+  }
 
   @override
   Future<EntityRecord?> findById(String id) async {
