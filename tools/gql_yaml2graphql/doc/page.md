@@ -550,6 +550,8 @@
         +   LotDeliver 登録[PlanChangeLotDeliverPageCall]<!--精算(区分・金額・受注明細)も同じトランザクションで登録できる-->
         +   ShippingOrderDetailCancel 登録[PlanChangeShippingOrderDetailCancelPageCall]
         +   PurchaseDetailCancel 登録[PlanChangePurchaseDetailCancelPageCall]
+        +   PurchaseDetailChange 登録[PlanChangePurchaseDetailChangePageCall]
+        +   OrderDetailChange 登録[PlanChangeOrderDetailChangePageCall]
     1.  production_plan_model/order_detail_planning.yaml
         +   OrderDetailPlanning 台帳[OrderDetailPlanningPage]<!--受注明細の計画状況(未計画かどうか)-->
     1.  quality_document_model/document.yaml
