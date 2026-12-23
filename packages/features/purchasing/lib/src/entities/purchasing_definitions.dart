@@ -158,6 +158,12 @@ const List<EntityDefinition> purchasingDefinitions = [
         initialValues: {'target': RowAction.idSource, 'item': 'item_id'},
         whenAny: ['stop'],
       ),
+      RowAction(
+        key: 'do_purchase_change',
+        target: 'actpurchange',
+        initialValues: {'target': RowAction.idSource, 'item': 'item_id'},
+        whenNone: ['cancel_closed'],
+      ),
     ],
     fields: [
       FieldDefinition(key: 'symbol', required: false, readOnly: true),

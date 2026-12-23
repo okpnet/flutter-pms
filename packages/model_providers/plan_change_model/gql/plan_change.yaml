@@ -384,3 +384,31 @@ PlanChangeOperationsPlanDiscontinuePageCall:
     - scrap
     - deliver
     - trans_container_id
+
+# 発注明細の納期の変更(p_new_period)。納期だけを渡し、数量は変えない。発注明細の台帳の行の操作から呼ぶ
+PlanChangePurchaseDetailChangePageCall:
+  kind: function
+  mutation: purchaseDetailChange
+  returns: transPlanChange
+  columns:
+    - trans_plan_change_id
+    - symbol
+    - release
+    - hold
+    - scrap
+    - deliver
+    - trans_container_id
+
+# 受注明細の納期の変更(p_new_deadline = MRP が見る完了期限)。出荷納期だけを変えても MRP には反映されないため、完了期限を渡す。受注明細の台帳の行の操作から呼ぶ
+PlanChangeOrderDetailChangePageCall:
+  kind: function
+  mutation: orderDetailChange
+  returns: transPlanChange
+  columns:
+    - trans_plan_change_id
+    - symbol
+    - release
+    - hold
+    - scrap
+    - deliver
+    - trans_container_id

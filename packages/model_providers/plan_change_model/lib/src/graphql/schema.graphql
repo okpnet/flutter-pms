@@ -354,8 +354,10 @@ type Mutation {
   operationsPlanDiscontinue(input: OperationsPlanDiscontinueInput!): OperationsPlanDiscontinuePayload
   operationsPlanSetStop(input: OperationsPlanSetStopInput!): OperationsPlanSetStopPayload
   orderDetailCancel(input: OrderDetailCancelInput!): OrderDetailCancelPayload
+  orderDetailChange(input: OrderDetailChangeInput!): OrderDetailChangePayload
   orderDetailSetStop(input: OrderDetailSetStopInput!): OrderDetailSetStopPayload
   purchaseDetailCancel(input: PurchaseDetailCancelInput!): PurchaseDetailCancelPayload
+  purchaseDetailChange(input: PurchaseDetailChangeInput!): PurchaseDetailChangePayload
   purchaseDetailSetStop(input: PurchaseDetailSetStopInput!): PurchaseDetailSetStopPayload
   shippingOrderDetailCancel(input: ShippingOrderDetailCancelInput!): ShippingOrderDetailCancelPayload
 }
@@ -372,6 +374,10 @@ type OrderDetailCancelPayload {
   transPlanChange: TransPlanChange
 }
 
+type OrderDetailChangePayload {
+  transPlanChange: TransPlanChange
+}
+
 type OrderDetailSetStopPayload {
   transPlanChange: TransPlanChange
 }
@@ -382,6 +388,10 @@ type PageInfo {
 }
 
 type PurchaseDetailCancelPayload {
+  transPlanChange: TransPlanChange
+}
+
+type PurchaseDetailChangePayload {
   transPlanChange: TransPlanChange
 }
 
@@ -864,6 +874,19 @@ input OrderDetailCancelInput {
   pRemarks: String
 }
 
+input OrderDetailChangeInput {
+  pOrderDetailId: UUID
+  pNewQuantity: BigFloat
+  pNewDeadline: Datetime
+  pNewDeliveryDate: Datetime
+  pChangeReasonId: UUID
+  pReason: String
+  pStakeholderId: UUID
+  pStaffId: UUID
+  pParentPlanChangeId: UUID
+  pRemarks: String
+}
+
 input OrderDetailSetStopInput {
   pOrderDetailId: UUID
   pStop: Boolean
@@ -878,6 +901,18 @@ input OrderDetailSetStopInput {
 input PurchaseDetailCancelInput {
   pPurchaseDetailId: UUID
   pQuantity: BigFloat
+  pChangeReasonId: UUID
+  pReason: String
+  pStakeholderId: UUID
+  pStaffId: UUID
+  pParentPlanChangeId: UUID
+  pRemarks: String
+}
+
+input PurchaseDetailChangeInput {
+  pPurchaseDetailId: UUID
+  pNewQuantity: BigFloat
+  pNewPeriod: Datetime
   pChangeReasonId: UUID
   pReason: String
   pStakeholderId: UUID

@@ -42,6 +42,8 @@
 | 発注明細 | キャンセル | `actpurcancel` | `purchase_detail_cancel` | 全部キャンセル済み(`cancel_closed`)でない |
 | 発注明細 | 停止 | `actpurstop` | `purchase_detail_set_stop` | 停止中・全部キャンセル済みでない |
 | 発注明細 | 再開 | `actpurresume` | 同上(`p_stop` = false) | 停止中(`stop`) |
+| 発注明細 | 納期の変更 | `actpurchange` | `purchase_detail_change`(`p_new_period`。数量は変えない) | 全部キャンセル済みでない |
+| 受注明細 | 納期の変更 | `actorderchange` | `order_detail_change`(`p_new_deadline` = MRP が見る完了期限。出荷納期だけでは MRP に反映されない) | 全部キャンセル済みでない |
 | 生産計画 | 停止 | `actopsstop` | `operations_plan_set_stop` | 停止中・打ち切り済みでない |
 | 生産計画 | 再開 | `actopsresume` | 同上(`p_stop` = false) | 停止中で、打ち切り済みでない |
 | 生産計画 | 打ち切り | `actopsdiscontinue` | `operations_plan_discontinue` | 打ち切り済み(`discontinue`)でない |
@@ -78,6 +80,8 @@
 | 受注明細のキャンセル | `actordercancel` | テーブル構造 | 4 | `item` |
 | 受注明細の停止 | `actorderstop` | テーブル構造 | 3 | `item` |
 | 受注明細の再開 | `actorderresume` | テーブル構造 | 3 | `item` |
+| 発注明細の納期の変更 | `actpurchange` | テーブル構造 | 4 | `item`, `changereason` |
+| 受注明細の納期の変更 | `actorderchange` | テーブル構造 | 4 | `item`, `changereason` |
 | 発注明細の停止 | `actpurstop` | テーブル構造 | 3 | `item` |
 | 発注明細の再開 | `actpurresume` | テーブル構造 | 3 | `item` |
 | 生産計画の停止 | `actopsstop` | テーブル構造 | 3 | `item` |

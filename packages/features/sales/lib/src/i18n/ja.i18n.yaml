@@ -42,6 +42,7 @@ entity:
       f_do_order_cancel: "キャンセル"
       f_do_order_stop: "停止"
       f_do_order_resume: "再開"
+      f_do_order_change: "納期の変更"
   shipplan:
     title: "出荷予定"
     fields:

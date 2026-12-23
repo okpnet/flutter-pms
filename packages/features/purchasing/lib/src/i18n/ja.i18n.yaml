@@ -67,6 +67,7 @@ entity:
       f_do_purchase_cancel: "キャンセル"
       f_do_purchase_stop: "停止"
       f_do_purchase_resume: "再開"
+      f_do_purchase_change: "納期の変更"
   purchaserec:
     title: "受入実績"
     fields:

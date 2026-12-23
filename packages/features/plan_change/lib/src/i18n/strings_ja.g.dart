@@ -72,6 +72,8 @@ class PlanChangeStrings$entity$ja {
 	late final PlanChangeStrings$entity$actordercancel$ja actordercancel = PlanChangeStrings$entity$actordercancel$ja.internal(_root);
 	late final PlanChangeStrings$entity$actorderstop$ja actorderstop = PlanChangeStrings$entity$actorderstop$ja.internal(_root);
 	late final PlanChangeStrings$entity$actorderresume$ja actorderresume = PlanChangeStrings$entity$actorderresume$ja.internal(_root);
+	late final PlanChangeStrings$entity$actpurchange$ja actpurchange = PlanChangeStrings$entity$actpurchange$ja.internal(_root);
+	late final PlanChangeStrings$entity$actorderchange$ja actorderchange = PlanChangeStrings$entity$actorderchange$ja.internal(_root);
 	late final PlanChangeStrings$entity$actpurstop$ja actpurstop = PlanChangeStrings$entity$actpurstop$ja.internal(_root);
 	late final PlanChangeStrings$entity$actpurresume$ja actpurresume = PlanChangeStrings$entity$actpurresume$ja.internal(_root);
 	late final PlanChangeStrings$entity$actopsstop$ja actopsstop = PlanChangeStrings$entity$actopsstop$ja.internal(_root);
@@ -274,6 +276,34 @@ class PlanChangeStrings$entity$actorderresume$ja {
 	String get title => '受注明細の再開';
 
 	late final PlanChangeStrings$entity$actorderresume$fields$ja fields = PlanChangeStrings$entity$actorderresume$fields$ja.internal(_root);
+}
+
+// Path: entity.actpurchange
+class PlanChangeStrings$entity$actpurchange$ja {
+	PlanChangeStrings$entity$actpurchange$ja.internal(this._root);
+
+	final PlanChangeStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '発注明細の納期の変更'
+	String get title => '発注明細の納期の変更';
+
+	late final PlanChangeStrings$entity$actpurchange$fields$ja fields = PlanChangeStrings$entity$actpurchange$fields$ja.internal(_root);
+}
+
+// Path: entity.actorderchange
+class PlanChangeStrings$entity$actorderchange$ja {
+	PlanChangeStrings$entity$actorderchange$ja.internal(this._root);
+
+	final PlanChangeStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '受注明細の納期の変更'
+	String get title => '受注明細の納期の変更';
+
+	late final PlanChangeStrings$entity$actorderchange$fields$ja fields = PlanChangeStrings$entity$actorderchange$fields$ja.internal(_root);
 }
 
 // Path: entity.actpurstop
@@ -849,6 +879,54 @@ class PlanChangeStrings$entity$actorderresume$fields$ja {
 	String get f_reason => '理由';
 }
 
+// Path: entity.actpurchange.fields
+class PlanChangeStrings$entity$actpurchange$fields$ja {
+	PlanChangeStrings$entity$actpurchange$fields$ja.internal(this._root);
+
+	final PlanChangeStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '対象'
+	String get f_target => '対象';
+
+	/// ja: '品目'
+	String get f_item => '品目';
+
+	/// ja: '新しい納期'
+	String get f_new_date => '新しい納期';
+
+	/// ja: '変更理由'
+	String get f_change_reason => '変更理由';
+
+	/// ja: '理由'
+	String get f_reason => '理由';
+}
+
+// Path: entity.actorderchange.fields
+class PlanChangeStrings$entity$actorderchange$fields$ja {
+	PlanChangeStrings$entity$actorderchange$fields$ja.internal(this._root);
+
+	final PlanChangeStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '対象'
+	String get f_target => '対象';
+
+	/// ja: '品目'
+	String get f_item => '品目';
+
+	/// ja: '新しい完了期限'
+	String get f_new_date => '新しい完了期限';
+
+	/// ja: '変更理由'
+	String get f_change_reason => '変更理由';
+
+	/// ja: '理由'
+	String get f_reason => '理由';
+}
+
 // Path: entity.actpurstop.fields
 class PlanChangeStrings$entity$actpurstop$fields$ja {
 	PlanChangeStrings$entity$actpurstop$fields$ja.internal(this._root);
@@ -1122,6 +1200,18 @@ extension on PlanChangeStrings {
 			'entity.actorderresume.fields.f_item' => '品目',
 			'entity.actorderresume.fields.f_change_reason' => '変更理由',
 			'entity.actorderresume.fields.f_reason' => '理由',
+			'entity.actpurchange.title' => '発注明細の納期の変更',
+			'entity.actpurchange.fields.f_target' => '対象',
+			'entity.actpurchange.fields.f_item' => '品目',
+			'entity.actpurchange.fields.f_new_date' => '新しい納期',
+			'entity.actpurchange.fields.f_change_reason' => '変更理由',
+			'entity.actpurchange.fields.f_reason' => '理由',
+			'entity.actorderchange.title' => '受注明細の納期の変更',
+			'entity.actorderchange.fields.f_target' => '対象',
+			'entity.actorderchange.fields.f_item' => '品目',
+			'entity.actorderchange.fields.f_new_date' => '新しい完了期限',
+			'entity.actorderchange.fields.f_change_reason' => '変更理由',
+			'entity.actorderchange.fields.f_reason' => '理由',
 			'entity.actpurstop.title' => '発注明細の停止',
 			'entity.actpurstop.fields.f_target' => '対象',
 			'entity.actpurstop.fields.f_item' => '品目',

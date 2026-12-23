@@ -65,6 +65,12 @@ const List<EntityDefinition> salesDefinitions = [
         initialValues: {'target': RowAction.idSource, 'item': 'item_id'},
         whenAny: ['stop'],
       ),
+      RowAction(
+        key: 'do_order_change',
+        target: 'actorderchange',
+        initialValues: {'target': RowAction.idSource, 'item': 'item_id'},
+        whenNone: ['cancel_closed'],
+      ),
     ],
     fields: [
       FieldDefinition(

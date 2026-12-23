@@ -243,6 +243,48 @@ class CancelOpenActions {
     return _result(r.parsedData?.purchaseDetailCancel?.transPlanChange);
   }
 
+  /// 発注明細の納期の変更。[newPeriod] は新しい納期(年月日)。数量は変えない。
+  Future<CancelOpenActionResult> changePurchaseDetailPeriod(
+    String purchaseDetailId, {
+    required String newPeriod,
+    String? changeReasonId,
+    String? reason,
+  }) async {
+    final r = await _client.mutate$PlanChangePurchaseDetailChangePageCall(
+      Options$Mutation$PlanChangePurchaseDetailChangePageCall(
+        variables: Variables$Mutation$PlanChangePurchaseDetailChangePageCall(
+          pPurchaseDetailId: purchaseDetailId,
+          pNewPeriod: DateTime.parse(newPeriod),
+          pChangeReasonId: changeReasonId,
+          pReason: reason,
+        ),
+      ),
+    );
+    _check(r.exception);
+    return _result(r.parsedData?.purchaseDetailChange?.transPlanChange);
+  }
+
+  /// 受注明細の納期の変更。[newDeadline] は新しい完了期限(MRP が見る期限。年月日)。数量は変えない。
+  Future<CancelOpenActionResult> changeOrderDetailDeadline(
+    String orderDetailId, {
+    required String newDeadline,
+    String? changeReasonId,
+    String? reason,
+  }) async {
+    final r = await _client.mutate$PlanChangeOrderDetailChangePageCall(
+      Options$Mutation$PlanChangeOrderDetailChangePageCall(
+        variables: Variables$Mutation$PlanChangeOrderDetailChangePageCall(
+          pOrderDetailId: orderDetailId,
+          pNewDeadline: DateTime.parse(newDeadline),
+          pChangeReasonId: changeReasonId,
+          pReason: reason,
+        ),
+      ),
+    );
+    _check(r.exception);
+    return _result(r.parsedData?.orderDetailChange?.transPlanChange);
+  }
+
   /// 受注明細のキャンセル(一部・全部)。[quantity] は 0 より大きく、残以下。
   Future<CancelOpenActionResult> cancelOrderDetail(
     String orderDetailId, {

@@ -40,6 +40,7 @@ class _Input {
     this.settlementKind,
     this.settlementAmount,
     this.orderDetail,
+    this.newDate,
   });
 
   final String target;
@@ -49,6 +50,7 @@ class _Input {
   final String? settlementKind;
   final String? settlementAmount;
   final String? orderDetail;
+  final String? newDate;
   final String? reason;
   final String? changeReason;
 }
@@ -132,6 +134,18 @@ final Map<String, _Operation> _operations = {
   'actpurresume': (a, i) => a.setPurchaseDetailStop(
     i.target,
     stop: false,
+    changeReasonId: i.changeReason,
+    reason: i.reason,
+  ),
+  'actpurchange': (a, i) => a.changePurchaseDetailPeriod(
+    i.target,
+    newPeriod: i.newDate!,
+    changeReasonId: i.changeReason,
+    reason: i.reason,
+  ),
+  'actorderchange': (a, i) => a.changeOrderDetailDeadline(
+    i.target,
+    newDeadline: i.newDate!,
     changeReasonId: i.changeReason,
     reason: i.reason,
   ),
@@ -219,6 +233,9 @@ class _OperationRepository implements IEntityRepository {
           orderDetail: record.valueOf('order_detail').isEmpty
               ? null
               : record.valueOf('order_detail'),
+          newDate: record.valueOf('new_date').isEmpty
+              ? null
+              : record.valueOf('new_date'),
         ),
       );
       return EntityRecord(id: result.planChangeId, values: record.values);

@@ -412,11 +412,14 @@
     { key: "do_order_cancel", label: "キャンセル", target: "actordercancel", params: { ...odp, quantity: "quantity" }, whenNone: ["cancel_closed"] },
     { key: "do_order_stop", label: "停止", target: "actorderstop", params: odp, whenNone: ["stop", "cancel_closed"] },
     { key: "do_order_resume", label: "再開", target: "actorderresume", params: odp, whenAny: ["stop"] },
+    { key: "do_order_change", label: "納期の変更", target: "actorderchange", params: odp, whenNone: ["cancel_closed"] },
   ];
   // 発注明細の操作(キャンセル・停止・再開。DB の関数 purchase_detail_cancel・purchase_detail_set_stop)と、
   // 生産計画の操作(停止・再開・打ち切り。operations_plan_set_stop・operations_plan_discontinue)。台帳の上部の「操作」メニューから開く。
   // 打ち切りは戻せない。仕掛品の処置は、続けて未処置一覧から行う。出し分けは受注明細と同じ(状態の boolean の列で決める)。
   op("actpurstop", "発注明細の停止", []);
+  op("actpurchange", "発注明細の納期の変更", [["new_date", "新しい納期", "d"]]);
+  op("actorderchange", "受注明細の納期の変更", [["new_date", "新しい完了期限", "d"]]);
   op("actpurresume", "発注明細の再開", []);
   op("actopsstop", "生産計画の停止", []);
   op("actopsresume", "生産計画の再開", []);
@@ -435,6 +438,7 @@
     { key: "do_purchase_cancel", label: "キャンセル", target: "actpurcancel", params: { ...pdp, quantity: "quantity" }, whenNone: ["cancel_closed"] },
     { key: "do_purchase_stop", label: "停止", target: "actpurstop", params: pdp, whenNone: ["stop", "cancel_closed"] },
     { key: "do_purchase_resume", label: "再開", target: "actpurresume", params: pdp, whenAny: ["stop"] },
+    { key: "do_purchase_change", label: "納期の変更", target: "actpurchange", params: pdp, whenNone: ["cancel_closed"] },
   ];
   const opE = D.entities.find((e) => e.key === "opsplan");
   const opp = { target: "id" };

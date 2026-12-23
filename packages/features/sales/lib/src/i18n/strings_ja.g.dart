@@ -236,6 +236,9 @@ class SalesStrings$entity$orderdetail$fields$ja {
 
 	/// ja: '再開'
 	String get f_do_order_resume => '再開';
+
+	/// ja: '納期の変更'
+	String get f_do_order_change => '納期の変更';
 }
 
 // Path: entity.shipplan.fields
@@ -330,6 +333,7 @@ extension on SalesStrings {
 			'entity.orderdetail.fields.f_do_order_cancel' => 'キャンセル',
 			'entity.orderdetail.fields.f_do_order_stop' => '停止',
 			'entity.orderdetail.fields.f_do_order_resume' => '再開',
+			'entity.orderdetail.fields.f_do_order_change' => '納期の変更',
 			'entity.shipplan.title' => '出荷予定',
 			'entity.shipplan.fields.f_order' => '受注',
 			'entity.shipplan.fields.f_code' => '出荷予定コード',

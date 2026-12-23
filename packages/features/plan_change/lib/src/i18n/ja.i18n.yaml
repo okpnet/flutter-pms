@@ -167,6 +167,22 @@ entity:
       f_item: "品目"
       f_change_reason: "変更理由"
       f_reason: "理由"
+  actpurchange:
+    title: "発注明細の納期の変更"
+    fields:
+      f_target: "対象"
+      f_item: "品目"
+      f_new_date: "新しい納期"
+      f_change_reason: "変更理由"
+      f_reason: "理由"
+  actorderchange:
+    title: "受注明細の納期の変更"
+    fields:
+      f_target: "対象"
+      f_item: "品目"
+      f_new_date: "新しい完了期限"
+      f_change_reason: "変更理由"
+      f_reason: "理由"
   actpurstop:
     title: "発注明細の停止"
     fields:
