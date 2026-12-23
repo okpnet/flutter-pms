@@ -43,6 +43,12 @@ List<IEntityRepository> productionPlanRepositories(
       language,
       auditUser: auditUser,
     ),
+    _MrpPendingRepository(
+      productionPlanDefinitions.firstWhere((d) => d.key == 'mrppending'),
+      client,
+      language,
+      auditUser: auditUser,
+    ),
     _PlanUnreservedRepository(
       productionPlanDefinitions.firstWhere((d) => d.key == 'planunreserved'),
       client,
@@ -888,6 +894,92 @@ class _PlanUnreservedRepository extends _ReadOnlyRepository {
     final rows = await _read(1, 0, {
       'transOperationsPlanId': {'equalTo': id},
     });
+    return rows.isEmpty ? null : rows.first;
+  }
+
+  @override
+  Future<List<EntityRecord>> findByParent(String? parentId) async => const [];
+}
+
+/// 要判断の提案(DB のビュー `v_mrp_suggestion` の、確定も破棄もしていない実行(`run_open`)の未判断(`undecided`))。
+/// 対象・動きは boolean の列で、画面で判定しない。読み取り専用。
+class _MrpPendingRepository extends _ReadOnlyRepository {
+  _MrpPendingRepository(
+    super.definition,
+    super.client,
+    super.language, {
+    super.auditUser,
+  });
+
+  Future<List<EntityRecord>> _read(
+    int first,
+    int offset, {
+    String? id,
+  }) async {
+    final result = await client.query$MrpSuggestionPageRead(
+      Options$Query$MrpSuggestionPageRead(
+        variables: Variables$Query$MrpSuggestionPageRead(
+          first: first,
+          offset: offset == 0 ? null : offset,
+          filter: Input$VMrpSuggestionFilter(
+            runOpen: Input$BooleanFilter(equalTo: true),
+            undecided: Input$BooleanFilter(equalTo: true),
+            transMrpSuggestionId: id == null
+                ? null
+                : Input$UUIDFilter(equalTo: id),
+          ),
+          orderBy: [Enum$VMrpSuggestionsOrderBy.SEQ_ASC],
+          languageCodeId: await language.id,
+        ),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    return [
+      for (final n
+          in result.parsedData?.allVMrpSuggestions?.nodes ??
+              const <Query$MrpSuggestionPageRead$allVMrpSuggestions$nodes?>[])
+        if (n != null)
+          EntityRecord(
+            id: n.transMrpSuggestionId,
+            values: {
+              'item': _ReadOnlyRepository.text(n.itemId),
+              'is_purchase': _ReadOnlyRepository.flag(n.isPurchase),
+              'is_production': _ReadOnlyRepository.flag(n.isProduction),
+              'is_outsource': _ReadOnlyRepository.flag(n.isOutsource),
+              'is_plan': _ReadOnlyRepository.flag(n.isPlan),
+              'is_exception': _ReadOnlyRepository.flag(n.isException),
+              'is_supply_request': _ReadOnlyRepository.flag(
+                n.isSupplyRequest,
+              ),
+              'is_new': _ReadOnlyRepository.flag(n.isNew),
+              'is_change': _ReadOnlyRepository.flag(n.isChange),
+              'is_cancel': _ReadOnlyRepository.flag(n.isCancel),
+              'is_option': _ReadOnlyRepository.flag(n.isOption),
+              'quantity': _ReadOnlyRepository.number(n.quantity),
+              'need_at': _ReadOnlyRepository.date(n.needAt),
+              'release_at': _ReadOnlyRepository.date(n.releaseAt),
+              'due_at': _ReadOnlyRepository.date(n.dueAt),
+              'late': _ReadOnlyRepository.flag(n.late),
+              'message': _ReadOnlyRepository.text(n.message),
+              'symbol': _ReadOnlyRepository.text(n.symbol),
+            },
+          ),
+    ];
+  }
+
+  @override
+  Future<List<EntityRecord>> find({
+    required int take,
+    int skip = 0,
+    Expression? predicate,
+    SortExpression? orders,
+  }) => _read(take, skip);
+
+  @override
+  Future<EntityRecord?> findById(String id) async {
+    final rows = await _read(1, 0, id: id);
     return rows.isEmpty ? null : rows.first;
   }
 
