@@ -58,6 +58,28 @@ enum SupplyScene {
     companyOwns: false,
   ),
 
+  /// 発注先へ無償で渡す(実績)。発注側。選んだロットを、発注先へ渡すコンテナへ移す(在庫が動く。自社の所有のまま)。
+  handoverFree(
+    TradeSide.purchase,
+    '発注先へ無償で渡す',
+    receive: false,
+    counterpartOwns: false,
+    companyOwns: false,
+    needsLot: true,
+    needsContainer: true,
+  ),
+
+  /// 発注先へ有償で渡す(実績)。発注側。選んだロットを、発注先へ渡すコンテナへ移す(在庫が動く。販売。単価を入れる)。
+  handoverPaid(
+    TradeSide.purchase,
+    '発注先へ有償で渡す',
+    receive: false,
+    counterpartOwns: true,
+    companyOwns: false,
+    needsLot: true,
+    needsContainer: true,
+  ),
+
   /// 発注先から戻る。発注側。自社の棚へ戻したロットをつなぐ。
   returnFromSupplier(
     TradeSide.purchase,
@@ -87,6 +109,7 @@ enum SupplyScene {
     required this.companyOwns,
     this.needsLot = false,
     this.needsComplaint = false,
+    this.needsContainer = false,
   });
 
   /// この場面を選べる側。
@@ -101,6 +124,9 @@ enum SupplyScene {
 
   /// ロットの選択が要る場面(ロットを動かす・つなぐ)。
   final bool needsLot;
+
+  /// 渡すコンテナの選択が要る場面(ロットを、このコンテナへ移す)。
+  final bool needsContainer;
 
   /// 起因の異常の選択が要る場面(無償 → 有償の切り替え。DB は、異常を渡したときだけ切り替えと判定する)。
   final bool needsComplaint;
@@ -123,6 +149,7 @@ enum SupplyScene {
     'companyOwns': companyOwns,
     'needsLot': needsLot,
     'needsComplaint': needsComplaint,
+    'needsContainer': needsContainer,
   };
 }
 
@@ -179,6 +206,13 @@ EntityDefinition supplyOperationDefinition(TradeSide side) => EntityDefinition(
       reference: 'resplan',
       picker: true,
       pickFilter: {'item_id': 'item'},
+    ),
+    // 発注先へ実際に渡す場面で選ぶ、移し先のコンテナ(発注先へ渡す分を置くコンテナ)
+    const FieldDefinition(
+      key: 'container',
+      kind: FieldKind.reference,
+      required: false,
+      reference: 'container',
     ),
     // 無償 → 有償の切り替えで選ぶ起因の異常(異常の機能が無いアプリでは選べない)
     const FieldDefinition(

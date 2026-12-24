@@ -100,9 +100,9 @@ SupplyRegisterRepository _repo(TradeSide side, _FakeLink link) {
   );
 }
 
-EntityRecord _input(String target, SupplyScene scene, {String price = '', String date = '', String lot = '', String complaint = ''}) => EntityRecord(
+EntityRecord _input(String target, SupplyScene scene, {String price = '', String date = '', String lot = '', String complaint = '', String container = ''}) => EntityRecord(
   id: '',
-  values: {'target': target, 'scene': scene.label, 'quantity': '5', 'unit_price': price, 'scheduled_at': date, 'reason': '', 'lot': lot, 'complaint': complaint},
+  values: {'target': target, 'scene': scene.label, 'quantity': '5', 'unit_price': price, 'scheduled_at': date, 'reason': '', 'lot': lot, 'complaint': complaint, 'container': container},
 );
 
 void main() {
@@ -116,6 +116,8 @@ void main() {
       expect(SupplyScene.of(TradeSide.purchase), [
         SupplyScene.freeToSupplier,
         SupplyScene.paidToSupplier,
+        SupplyScene.handoverFree,
+        SupplyScene.handoverPaid,
         SupplyScene.returnFromSupplier,
         SupplyScene.switchToPaid,
       ]);
@@ -123,6 +125,8 @@ void main() {
       expect(SupplyScene.values.where((s) => s.needsLot).map((s) => s.name), [
         'returnToCustomer',
         'transferToCompany',
+        'handoverFree',
+        'handoverPaid',
         'returnFromSupplier',
         'switchToPaid',
       ]);
@@ -149,7 +153,7 @@ void main() {
       expect(supplyOperationKeyOf(TradeSide.purchase), 'actpursupply');
       final order = tradeSupplyDefinitions.first;
       expect(order.field('scene')!.options, hasLength(3));
-      expect(tradeSupplyDefinitions[1].field('scene')!.options, hasLength(4));
+      expect(tradeSupplyDefinitions[1].field('scene')!.options, hasLength(6));
       // ロットは、同じ画面の品目で絞って選ぶ
       final lot = order.field('lot')!;
       expect([lot.reference, lot.picker, lot.pickFilter], ['supplylot', true, {'item': 'item'}]);
@@ -227,6 +231,20 @@ void main() {
       expect(calls[0].variables['pDetails'], contains('"lot_id":"lot-2"'));
       expect([calls[1].variables['pReceive'], calls[1].variables['pCompanyOwns']], [true, false]);
       expect(calls[1].variables['pDetails'], contains('"lot_id":"lot-3"'));
+    });
+
+    test('発注先へ実際に渡す: ロットと、移すコンテナ(container_id)を送る。コンテナが無いとエラー', () async {
+      final link = _link();
+      await _repo(TradeSide.purchase, link).save(_input('pd-1', SupplyScene.handoverPaid, price: '80', lot: 'lot-5', container: 'c-9'));
+      final v = link.calls.singleWhere((c) => c.name == 'SupplyRegisterPageCall').variables;
+      expect([v['pReceive'], v['pCounterpartOwns'], v['pCompanyOwns']], [false, true, false]);
+      expect(v['pDetails'], contains('"lot_id":"lot-5","container_id":"c-9"'));
+      link.calls.clear();
+      await expectLater(
+        _repo(TradeSide.purchase, link).save(_input('pd-1', SupplyScene.handoverFree, lot: 'lot-5')),
+        throwsA(isA<EntityValidationException>().having((e) => e.errors, 'errors', {'container': EntityFieldError.required})),
+      );
+      expect(link.calls, isEmpty);
     });
 
     test('無償 → 有償の切り替えは、起因の異常(pComplaintId)を送る', () async {
