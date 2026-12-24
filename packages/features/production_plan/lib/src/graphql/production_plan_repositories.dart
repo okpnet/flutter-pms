@@ -49,6 +49,24 @@ List<IEntityRepository> productionPlanRepositories(
       language,
       auditUser: auditUser,
     ),
+    _MrpPurchasePlanRepository(
+      productionPlanDefinitions.firstWhere((d) => d.key == 'mrppurchase'),
+      client,
+      language,
+      auditUser: auditUser,
+    ),
+    _MrpMasterIssueRepository(
+      productionPlanDefinitions.firstWhere((d) => d.key == 'mrpissue'),
+      client,
+      language,
+      auditUser: auditUser,
+    ),
+    _ResourcePlanCoverageRepository(
+      productionPlanDefinitions.firstWhere((d) => d.key == 'mrpcoverage'),
+      client,
+      language,
+      auditUser: auditUser,
+    ),
     _PlanUnreservedRepository(
       productionPlanDefinitions.firstWhere((d) => d.key == 'planunreserved'),
       client,
@@ -985,4 +1003,202 @@ class _MrpPendingRepository extends _ReadOnlyRepository {
 
   @override
   Future<List<EntityRecord>> findByParent(String? parentId) async => const [];
+}
+
+/// 読み取り専用の取得元の共通部(ID 指定の読み込みと、親なしの子の一覧を空にする)。
+abstract class _ViewRepository extends _ReadOnlyRepository {
+  _ViewRepository(
+    super.definition,
+    super.client,
+    super.language, {
+    super.auditUser,
+  });
+
+  Future<List<EntityRecord>> read(int first, int offset, {String? id});
+
+  @override
+  Future<List<EntityRecord>> find({
+    required int take,
+    int skip = 0,
+    Expression? predicate,
+    SortExpression? orders,
+  }) => read(take, skip);
+
+  @override
+  Future<EntityRecord?> findById(String id) async {
+    final rows = await read(1, 0, id: id);
+    return rows.isEmpty ? null : rows.first;
+  }
+
+  @override
+  Future<List<EntityRecord>> findByParent(String? parentId) async => const [];
+}
+
+/// 発注予定(DB のビュー `v_mrp_purchase_plan`)。最新の MRP の実行の分だけを出す。読み取り専用。
+class _MrpPurchasePlanRepository extends _ViewRepository {
+  _MrpPurchasePlanRepository(
+    super.definition,
+    super.client,
+    super.language, {
+    super.auditUser,
+  });
+
+  Future<String?> _latestRunId() async {
+    final r = await client.query$MrpRunPageRead(
+      Options$Query$MrpRunPageRead(
+        variables: Variables$Query$MrpRunPageRead(
+          first: 1,
+          orderBy: [Enum$VMrpRunsOrderBy.RUN_AT_DESC],
+        ),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = r.exception;
+    if (e != null) throw e;
+    final nodes = r.parsedData?.allVMrpRuns?.nodes;
+    if (nodes == null || nodes.isEmpty) return null;
+    return nodes.first?.transMrpRunId;
+  }
+
+  @override
+  Future<List<EntityRecord>> read(int first, int offset, {String? id}) async {
+    final runId = await _latestRunId();
+    if (runId == null) return const [];
+    final result = await client.query$MrpPurchasePlanPageRead(
+      Options$Query$MrpPurchasePlanPageRead(
+        variables: Variables$Query$MrpPurchasePlanPageRead(
+          first: first,
+          offset: offset == 0 ? null : offset,
+          filter: Input$VMrpPurchasePlanFilter(
+            transMrpRunId: Input$UUIDFilter(equalTo: runId),
+            planKey: id == null ? null : Input$StringFilter(equalTo: id),
+          ),
+          languageCodeId: await language.id,
+        ),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    return [
+      for (final n
+          in result.parsedData?.allVMrpPurchasePlans?.nodes ??
+              const <Query$MrpPurchasePlanPageRead$allVMrpPurchasePlans$nodes?>[])
+        if (n != null)
+          EntityRecord(
+            id: _ReadOnlyRepository.text(n.planKey),
+            values: {
+              'kind': _ReadOnlyRepository.text(n.kind),
+              'supplier': _ReadOnlyRepository.text(n.stakeholderId),
+              'release_date': _ReadOnlyRepository.date(n.releaseDate),
+              'due_date': _ReadOnlyRepository.date(n.dueDate),
+              'line_count': _ReadOnlyRepository.number(n.lineCount),
+              'amount': _ReadOnlyRepository.number(n.amount),
+              'late_count': _ReadOnlyRepository.number(n.lateCount),
+              'pending_count': _ReadOnlyRepository.number(n.pendingCount),
+            },
+          ),
+    ];
+  }
+}
+
+/// マスタ不備(DB のビュー `v_mrp_master_issue`)。文・重大度は DB が持つ(画面で組み立てない)。読み取り専用。
+class _MrpMasterIssueRepository extends _ViewRepository {
+  _MrpMasterIssueRepository(
+    super.definition,
+    super.client,
+    super.language, {
+    super.auditUser,
+  });
+
+  @override
+  Future<List<EntityRecord>> read(int first, int offset, {String? id}) async {
+    final result = await client.query$MrpMasterIssuePageRead(
+      Options$Query$MrpMasterIssuePageRead(
+        variables: Variables$Query$MrpMasterIssuePageRead(
+          first: first,
+          offset: offset == 0 ? null : offset,
+          filter: id == null
+              ? null
+              : Input$VMrpMasterIssueFilter(
+                  issueKey: Input$StringFilter(equalTo: id),
+                ),
+          languageCodeId: await language.id,
+        ),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    return [
+      for (final n
+          in result.parsedData?.allVMrpMasterIssues?.nodes ??
+              const <Query$MrpMasterIssuePageRead$allVMrpMasterIssues$nodes?>[])
+        if (n != null)
+          EntityRecord(
+            id: _ReadOnlyRepository.text(n.issueKey),
+            values: {
+              'item': _ReadOnlyRepository.text(n.itemId),
+              'issue_code': _ReadOnlyRepository.text(n.issueCode),
+              'severity': _ReadOnlyRepository.number(n.severity),
+              'message': _ReadOnlyRepository.text(n.message),
+              'ref_table': _ReadOnlyRepository.text(n.refTable),
+            },
+          ),
+    ];
+  }
+}
+
+/// 資材計画の充足状況(DB のビュー `v_resource_plan_coverage`)。不足はビューの列。読み取り専用。
+class _ResourcePlanCoverageRepository extends _ViewRepository {
+  _ResourcePlanCoverageRepository(
+    super.definition,
+    super.client,
+    super.language, {
+    super.auditUser,
+  });
+
+  @override
+  Future<List<EntityRecord>> read(int first, int offset, {String? id}) async {
+    final result = await client.query$ResourcePlanCoveragePageRead(
+      Options$Query$ResourcePlanCoveragePageRead(
+        variables: Variables$Query$ResourcePlanCoveragePageRead(
+          first: first,
+          offset: offset == 0 ? null : offset,
+          filter: id == null
+              ? null
+              : Input$VResourcePlanCoverageFilter(
+                  transResourcePlanId: Input$UUIDFilter(equalTo: id),
+                ),
+          languageCodeId: await language.id,
+        ),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    return [
+      for (final n
+          in result.parsedData?.allVResourcePlanCoverages?.nodes ??
+              const <Query$ResourcePlanCoveragePageRead$allVResourcePlanCoverages$nodes?>[])
+        if (n != null)
+          EntityRecord(
+            id: _ReadOnlyRepository.text(n.transResourcePlanId),
+            values: {
+              'item': _ReadOnlyRepository.text(n.itemId),
+              'plan_kind': _ReadOnlyRepository.text(n.planKind),
+              'deadline': _ReadOnlyRepository.date(n.deadline),
+              'quantity': _ReadOnlyRepository.number(n.quantity),
+              'reserved_stock': _ReadOnlyRepository.number(n.reservedStock),
+              'reserved_purchase': _ReadOnlyRepository.number(
+                n.reservedPurchase,
+              ),
+              'reserved_production': _ReadOnlyRepository.number(
+                n.reservedProduction,
+              ),
+              'shortage': _ReadOnlyRepository.number(n.shortage),
+            },
+          ),
+    ];
+  }
 }

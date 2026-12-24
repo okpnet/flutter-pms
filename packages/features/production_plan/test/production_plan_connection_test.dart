@@ -105,9 +105,9 @@ void main() {
 
     test('定義: 資材計画・生産計画は書き込める。停止・打ち切りは読み取り専用', () async {
       final repos = productionPlanRepositories(GraphQLClient(link: HttpLink('http://localhost:1'), cache: GraphQLCache()));
-      expect(repos.map((r) => r.definition.key), ['resplan', 'opsplan', 'workplan', 'mrppending', 'planunreserved']);
+      expect(repos.map((r) => r.definition.key), ['resplan', 'opsplan', 'workplan', 'mrppending', 'mrppurchase', 'mrpissue', 'mrpcoverage', 'planunreserved']);
       for (final r in repos) {
-        expect(r.definition.viewOnly, const {'planunreserved', 'mrppending'}.contains(r.definition.key));
+        expect(r.definition.viewOnly, const {'planunreserved', 'mrppending', 'mrppurchase', 'mrpissue', 'mrpcoverage'}.contains(r.definition.key));
       }
       final ops = repos[1].definition;
       for (final key in ['stop', 'discontinue']) {
