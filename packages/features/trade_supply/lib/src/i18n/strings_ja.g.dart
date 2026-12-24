@@ -145,6 +145,9 @@ class TradeSupplyStrings$entity$actordersupply$fields$ja {
 	/// ja: '起因の異常'
 	String get f_complaint => '起因の異常';
 
+	/// ja: '充てる資材計画'
+	String get f_resource_plan => '充てる資材計画';
+
 	/// ja: '数量'
 	String get f_quantity => '数量';
 
@@ -180,6 +183,9 @@ class TradeSupplyStrings$entity$actpursupply$fields$ja {
 
 	/// ja: '起因の異常'
 	String get f_complaint => '起因の異常';
+
+	/// ja: '充てる資材計画'
+	String get f_resource_plan => '充てる資材計画';
 
 	/// ja: '数量'
 	String get f_quantity => '数量';
@@ -298,6 +304,7 @@ extension on TradeSupplyStrings {
 			'entity.actordersupply.fields.f_scene' => '場面',
 			'entity.actordersupply.fields.f_lot' => 'ロット',
 			'entity.actordersupply.fields.f_complaint' => '起因の異常',
+			'entity.actordersupply.fields.f_resource_plan' => '充てる資材計画',
 			'entity.actordersupply.fields.f_quantity' => '数量',
 			'entity.actordersupply.fields.f_unit_price' => '単価',
 			'entity.actordersupply.fields.f_scheduled_at' => '予定日',
@@ -308,6 +315,7 @@ extension on TradeSupplyStrings {
 			'entity.actpursupply.fields.f_scene' => '場面',
 			'entity.actpursupply.fields.f_lot' => 'ロット',
 			'entity.actpursupply.fields.f_complaint' => '起因の異常',
+			'entity.actpursupply.fields.f_resource_plan' => '充てる資材計画',
 			'entity.actpursupply.fields.f_quantity' => '数量',
 			'entity.actpursupply.fields.f_unit_price' => '単価',
 			'entity.actpursupply.fields.f_scheduled_at' => '予定日',

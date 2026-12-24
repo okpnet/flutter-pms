@@ -122,6 +122,7 @@ class _TradeSupplyStrings$entity$actordersupply$fields$en extends TradeSupplyStr
 	@override String get f_scene => 'Scene';
 	@override String get f_lot => 'Lot';
 	@override String get f_complaint => 'Cause (complaint)';
+	@override String get f_resource_plan => 'Material plan to cover';
 	@override String get f_quantity => 'Quantity';
 	@override String get f_unit_price => 'Unit price';
 	@override String get f_scheduled_at => 'Scheduled date';
@@ -140,6 +141,7 @@ class _TradeSupplyStrings$entity$actpursupply$fields$en extends TradeSupplyStrin
 	@override String get f_scene => 'Scene';
 	@override String get f_lot => 'Lot';
 	@override String get f_complaint => 'Cause (complaint)';
+	@override String get f_resource_plan => 'Material plan to cover';
 	@override String get f_quantity => 'Quantity';
 	@override String get f_unit_price => 'Unit price';
 	@override String get f_scheduled_at => 'Scheduled date';
@@ -208,6 +210,7 @@ extension on TradeSupplyStringsEn {
 			'entity.actordersupply.fields.f_scene' => 'Scene',
 			'entity.actordersupply.fields.f_lot' => 'Lot',
 			'entity.actordersupply.fields.f_complaint' => 'Cause (complaint)',
+			'entity.actordersupply.fields.f_resource_plan' => 'Material plan to cover',
 			'entity.actordersupply.fields.f_quantity' => 'Quantity',
 			'entity.actordersupply.fields.f_unit_price' => 'Unit price',
 			'entity.actordersupply.fields.f_scheduled_at' => 'Scheduled date',
@@ -218,6 +221,7 @@ extension on TradeSupplyStringsEn {
 			'entity.actpursupply.fields.f_scene' => 'Scene',
 			'entity.actpursupply.fields.f_lot' => 'Lot',
 			'entity.actpursupply.fields.f_complaint' => 'Cause (complaint)',
+			'entity.actpursupply.fields.f_resource_plan' => 'Material plan to cover',
 			'entity.actpursupply.fields.f_quantity' => 'Quantity',
 			'entity.actpursupply.fields.f_unit_price' => 'Unit price',
 			'entity.actpursupply.fields.f_scheduled_at' => 'Scheduled date',

@@ -144,6 +144,7 @@ class SupplyRegisterRepository extends AppendOnlyOperationRepository {
     // ロットの選択・起因の異常が要る場面は、選んでいなければ項目のエラー(DB へは送らない)
     final lot = record.valueOf('lot');
     final complaint = record.valueOf('complaint');
+    final resourcePlan = record.valueOf('resource_plan');
     final missing = <String, EntityFieldError>{
       if (scene.needsLot && lot.isEmpty) 'lot': EntityFieldError.required,
       if (scene.needsComplaint && complaint.isEmpty)
@@ -161,6 +162,7 @@ class SupplyRegisterRepository extends AppendOnlyOperationRepository {
       if (price.isNotEmpty) 'unit_price': price,
       if (date.isNotEmpty) 'scheduled_at': '${date}T00:00:00',
       if (scene.needsLot) 'lot_id': lot,
+      if (resourcePlan.isNotEmpty) 'resource_plan_id': resourcePlan,
       switch (side) {
         TradeSide.order => 'order_detail_id',
         TradeSide.purchase => 'purchase_detail_id',

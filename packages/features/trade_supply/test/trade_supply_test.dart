@@ -191,6 +191,10 @@ void main() {
       expect(v['pOrderId'], 'o-1');
       expect(v.containsKey('pPurchaseId'), isFalse);
       expect(v['pDetails'], '[{"item_id":"item-1","quantity":"5","scheduled_at":"2026-12-31T00:00:00","order_detail_id":"od-1"}]');
+      // 充てる資材計画を選ぶと、resource_plan_id で送る(MRP が支給予定として数える)
+      link.calls.clear();
+      await _repo(TradeSide.order, link).save(const EntityRecord(id: '', values: {'target': 'od-1', 'scene': '顧客から支給を受ける(予定)', 'quantity': '5', 'resource_plan': 'rp-1'}));
+      expect(link.calls.singleWhere((c) => c.name == 'SupplyRegisterPageCall').variables['pDetails'], contains('"resource_plan_id":"rp-1"'));
     });
 
     test('発注側: 有償で渡す予定は、単価つき。相手先の所有が true。無償は false', () async {

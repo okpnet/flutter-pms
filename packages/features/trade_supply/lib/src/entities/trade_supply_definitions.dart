@@ -171,6 +171,15 @@ EntityDefinition supplyOperationDefinition(TradeSide side) => EntityDefinition(
       picker: true,
       pickFilter: {'item': 'item'},
     ),
+    // 充てる資材計画(任意)。指定すると、MRP が支給予定として数える(足りないぶんは支給依頼になる)。同じ品目の資材計画を選ぶ
+    const FieldDefinition(
+      key: 'resource_plan',
+      kind: FieldKind.reference,
+      required: false,
+      reference: 'resplan',
+      picker: true,
+      pickFilter: {'item_id': 'item'},
+    ),
     // 無償 → 有償の切り替えで選ぶ起因の異常(異常の機能が無いアプリでは選べない)
     const FieldDefinition(
       key: 'complaint',
