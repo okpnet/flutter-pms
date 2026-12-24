@@ -625,6 +625,7 @@
         +   SupplyDetail 情報[SupplyDetailPageEdit]
         +   SupplyVisiter 情報[SupplyVisiterPageEdit]
         +   SupplyRegister 登録[SupplyRegisterPageCall]
+        +   SupplyReceive 登録[SupplyReceivePageCall]
         +   SupplyOrderDetail 文脈[SupplyOrderDetailContextPage]
         +   SupplyOrder 文脈[SupplyOrderContextPage]
         +   SupplyPurchaseDetail 文脈[SupplyPurchaseDetailContextPage]

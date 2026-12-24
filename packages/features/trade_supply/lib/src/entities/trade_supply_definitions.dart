@@ -1,6 +1,8 @@
 import 'package:entity_operation/entity_operation.dart';
 import 'package:entity_screens/entity_screens.dart';
 
+import 'supply_receive_definitions.dart';
+
 /// 支給の「場面」。入力画面の選択肢にだけ使い、DB・ほかの機能には持ち込まない(DB へ送るのは 3 つの boolean)。
 ///
 /// 場面を選ぶと、支給の boolean(受け取り・相手先の所有・自社の所有)と、相手(受注・発注)が決まる。
@@ -236,4 +238,6 @@ const supplyLotDefinition = EntityDefinition(
 final List<EntityDefinition> tradeSupplyDefinitions = [
   for (final side in TradeSide.values) supplyOperationDefinition(side),
   supplyLotDefinition,
+  supplyReceiveDefinition,
+  supplyReceivableDefinition,
 ];

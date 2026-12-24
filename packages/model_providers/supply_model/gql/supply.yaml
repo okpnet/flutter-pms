@@ -164,6 +164,16 @@ SupplyRegisterPageCall:
     - trans_purchase_id
     - symbol
 
+# 顧客支給の受入・検品(合格は入庫、不合格は支給異常を登録して仮止めで入庫。入庫したロットは支給明細につなぐ)
+SupplyReceivePageCall:
+  kind: function
+  mutation: supplyReceive
+  returns: results
+  columns:
+    - pass_visiter_id
+    - fail_visiter_id
+    - complaint_id
+
 # ---- 操作の入力に使う、明細・伝票の読み込み(明細の id から、伝票・品目・相手先を引く) ----
 
 # 受注明細(明細の id から、受注・品目を引く)

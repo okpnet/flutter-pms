@@ -48,6 +48,8 @@ class TradeSupplyStrings$entity$ja {
 	late final TradeSupplyStrings$entity$actordersupply$ja actordersupply = TradeSupplyStrings$entity$actordersupply$ja.internal(_root);
 	late final TradeSupplyStrings$entity$actpursupply$ja actpursupply = TradeSupplyStrings$entity$actpursupply$ja.internal(_root);
 	late final TradeSupplyStrings$entity$supplylot$ja supplylot = TradeSupplyStrings$entity$supplylot$ja.internal(_root);
+	late final TradeSupplyStrings$entity$actordersupplyreceive$ja actordersupplyreceive = TradeSupplyStrings$entity$actordersupplyreceive$ja.internal(_root);
+	late final TradeSupplyStrings$entity$supplyreceivable$ja supplyreceivable = TradeSupplyStrings$entity$supplyreceivable$ja.internal(_root);
 }
 
 // Path: entity.actordersupply
@@ -90,6 +92,34 @@ class TradeSupplyStrings$entity$supplylot$ja {
 	String get title => '支給で選ぶロット';
 
 	late final TradeSupplyStrings$entity$supplylot$fields$ja fields = TradeSupplyStrings$entity$supplylot$fields$ja.internal(_root);
+}
+
+// Path: entity.actordersupplyreceive
+class TradeSupplyStrings$entity$actordersupplyreceive$ja {
+	TradeSupplyStrings$entity$actordersupplyreceive$ja.internal(this._root);
+
+	final TradeSupplyStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '支給の受入・検品(顧客から)'
+	String get title => '支給の受入・検品(顧客から)';
+
+	late final TradeSupplyStrings$entity$actordersupplyreceive$fields$ja fields = TradeSupplyStrings$entity$actordersupplyreceive$fields$ja.internal(_root);
+}
+
+// Path: entity.supplyreceivable
+class TradeSupplyStrings$entity$supplyreceivable$ja {
+	TradeSupplyStrings$entity$supplyreceivable$ja.internal(this._root);
+
+	final TradeSupplyStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '受け入れる支給明細'
+	String get title => '受け入れる支給明細';
+
+	late final TradeSupplyStrings$entity$supplyreceivable$fields$ja fields = TradeSupplyStrings$entity$supplyreceivable$fields$ja.internal(_root);
 }
 
 // Path: entity.actordersupply.fields
@@ -191,6 +221,69 @@ class TradeSupplyStrings$entity$supplylot$fields$ja {
 	String get f_transferred => '譲渡で自社の物';
 }
 
+// Path: entity.actordersupplyreceive.fields
+class TradeSupplyStrings$entity$actordersupplyreceive$fields$ja {
+	TradeSupplyStrings$entity$actordersupplyreceive$fields$ja.internal(this._root);
+
+	final TradeSupplyStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '対象'
+	String get f_target => '対象';
+
+	/// ja: '品目'
+	String get f_item => '品目';
+
+	/// ja: '支給明細'
+	String get f_supply_detail => '支給明細';
+
+	/// ja: '合格の数量'
+	String get f_pass_quantity => '合格の数量';
+
+	/// ja: '合格の入庫先のコンテナ'
+	String get f_container => '合格の入庫先のコンテナ';
+
+	/// ja: '不合格の数量'
+	String get f_fail_quantity => '不合格の数量';
+
+	/// ja: '不合格の入庫先のコンテナ(仮止め)'
+	String get f_fail_container => '不合格の入庫先のコンテナ(仮止め)';
+
+	/// ja: '不合格の理由'
+	String get f_reason => '不合格の理由';
+}
+
+// Path: entity.supplyreceivable.fields
+class TradeSupplyStrings$entity$supplyreceivable$fields$ja {
+	TradeSupplyStrings$entity$supplyreceivable$fields$ja.internal(this._root);
+
+	final TradeSupplyStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: 'シンボル'
+	String get f_symbol => 'シンボル';
+
+	/// ja: '品目'
+	String get f_item => '品目';
+
+	/// ja: '受注明細'
+	String get f_order_detail => '受注明細';
+
+	/// ja: '予定日'
+	String get f_scheduled_at => '予定日';
+
+	/// ja: '支給の数量'
+	String get f_quantity => '支給の数量';
+
+	/// ja: 'つないだ数量'
+	String get f_linked_lot_quantity => 'つないだ数量';
+
+	/// ja: '未受入'
+	String get f_remaining_quantity => '未受入';
+}
+
 /// The flat map containing all translations for locale <ja>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -226,6 +319,23 @@ extension on TradeSupplyStrings {
 			'entity.supplylot.fields.f_held' => '仮止め中',
 			'entity.supplylot.fields.f_external_owned' => '社外の所有物',
 			'entity.supplylot.fields.f_transferred' => '譲渡で自社の物',
+			'entity.actordersupplyreceive.title' => '支給の受入・検品(顧客から)',
+			'entity.actordersupplyreceive.fields.f_target' => '対象',
+			'entity.actordersupplyreceive.fields.f_item' => '品目',
+			'entity.actordersupplyreceive.fields.f_supply_detail' => '支給明細',
+			'entity.actordersupplyreceive.fields.f_pass_quantity' => '合格の数量',
+			'entity.actordersupplyreceive.fields.f_container' => '合格の入庫先のコンテナ',
+			'entity.actordersupplyreceive.fields.f_fail_quantity' => '不合格の数量',
+			'entity.actordersupplyreceive.fields.f_fail_container' => '不合格の入庫先のコンテナ(仮止め)',
+			'entity.actordersupplyreceive.fields.f_reason' => '不合格の理由',
+			'entity.supplyreceivable.title' => '受け入れる支給明細',
+			'entity.supplyreceivable.fields.f_symbol' => 'シンボル',
+			'entity.supplyreceivable.fields.f_item' => '品目',
+			'entity.supplyreceivable.fields.f_order_detail' => '受注明細',
+			'entity.supplyreceivable.fields.f_scheduled_at' => '予定日',
+			'entity.supplyreceivable.fields.f_quantity' => '支給の数量',
+			'entity.supplyreceivable.fields.f_linked_lot_quantity' => 'つないだ数量',
+			'entity.supplyreceivable.fields.f_remaining_quantity' => '未受入',
 			_ => null,
 		};
 	}

@@ -51,6 +51,8 @@ class _TradeSupplyStrings$entity$en extends TradeSupplyStrings$entity$ja {
 	@override late final _TradeSupplyStrings$entity$actordersupply$en actordersupply = _TradeSupplyStrings$entity$actordersupply$en._(_root);
 	@override late final _TradeSupplyStrings$entity$actpursupply$en actpursupply = _TradeSupplyStrings$entity$actpursupply$en._(_root);
 	@override late final _TradeSupplyStrings$entity$supplylot$en supplylot = _TradeSupplyStrings$entity$supplylot$en._(_root);
+	@override late final _TradeSupplyStrings$entity$actordersupplyreceive$en actordersupplyreceive = _TradeSupplyStrings$entity$actordersupplyreceive$en._(_root);
+	@override late final _TradeSupplyStrings$entity$supplyreceivable$en supplyreceivable = _TradeSupplyStrings$entity$supplyreceivable$en._(_root);
 }
 
 // Path: entity.actordersupply
@@ -84,6 +86,28 @@ class _TradeSupplyStrings$entity$supplylot$en extends TradeSupplyStrings$entity$
 	// Translations
 	@override String get title => 'Lot for supply';
 	@override late final _TradeSupplyStrings$entity$supplylot$fields$en fields = _TradeSupplyStrings$entity$supplylot$fields$en._(_root);
+}
+
+// Path: entity.actordersupplyreceive
+class _TradeSupplyStrings$entity$actordersupplyreceive$en extends TradeSupplyStrings$entity$actordersupplyreceive$ja {
+	_TradeSupplyStrings$entity$actordersupplyreceive$en._(TradeSupplyStringsEn root) : this._root = root, super.internal(root);
+
+	final TradeSupplyStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Receive and inspect supplied material (from customer)';
+	@override late final _TradeSupplyStrings$entity$actordersupplyreceive$fields$en fields = _TradeSupplyStrings$entity$actordersupplyreceive$fields$en._(_root);
+}
+
+// Path: entity.supplyreceivable
+class _TradeSupplyStrings$entity$supplyreceivable$en extends TradeSupplyStrings$entity$supplyreceivable$ja {
+	_TradeSupplyStrings$entity$supplyreceivable$en._(TradeSupplyStringsEn root) : this._root = root, super.internal(root);
+
+	final TradeSupplyStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Supply line to receive';
+	@override late final _TradeSupplyStrings$entity$supplyreceivable$fields$en fields = _TradeSupplyStrings$entity$supplyreceivable$fields$en._(_root);
 }
 
 // Path: entity.actordersupply.fields
@@ -137,6 +161,39 @@ class _TradeSupplyStrings$entity$supplylot$fields$en extends TradeSupplyStrings$
 	@override String get f_transferred => 'Transferred';
 }
 
+// Path: entity.actordersupplyreceive.fields
+class _TradeSupplyStrings$entity$actordersupplyreceive$fields$en extends TradeSupplyStrings$entity$actordersupplyreceive$fields$ja {
+	_TradeSupplyStrings$entity$actordersupplyreceive$fields$en._(TradeSupplyStringsEn root) : this._root = root, super.internal(root);
+
+	final TradeSupplyStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get f_target => 'Target';
+	@override String get f_item => 'Item';
+	@override String get f_supply_detail => 'Supply line';
+	@override String get f_pass_quantity => 'Passed quantity';
+	@override String get f_container => 'Container for passed';
+	@override String get f_fail_quantity => 'Failed quantity';
+	@override String get f_fail_container => 'Container for failed (held)';
+	@override String get f_reason => 'Reason for failure';
+}
+
+// Path: entity.supplyreceivable.fields
+class _TradeSupplyStrings$entity$supplyreceivable$fields$en extends TradeSupplyStrings$entity$supplyreceivable$fields$ja {
+	_TradeSupplyStrings$entity$supplyreceivable$fields$en._(TradeSupplyStringsEn root) : this._root = root, super.internal(root);
+
+	final TradeSupplyStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get f_symbol => 'Symbol';
+	@override String get f_item => 'Item';
+	@override String get f_order_detail => 'Order line';
+	@override String get f_scheduled_at => 'Scheduled date';
+	@override String get f_quantity => 'Supplied quantity';
+	@override String get f_linked_lot_quantity => 'Linked quantity';
+	@override String get f_remaining_quantity => 'Not yet received';
+}
+
 /// The flat map containing all translations for locale <en>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -172,6 +229,23 @@ extension on TradeSupplyStringsEn {
 			'entity.supplylot.fields.f_held' => 'Held',
 			'entity.supplylot.fields.f_external_owned' => 'Externally owned',
 			'entity.supplylot.fields.f_transferred' => 'Transferred',
+			'entity.actordersupplyreceive.title' => 'Receive and inspect supplied material (from customer)',
+			'entity.actordersupplyreceive.fields.f_target' => 'Target',
+			'entity.actordersupplyreceive.fields.f_item' => 'Item',
+			'entity.actordersupplyreceive.fields.f_supply_detail' => 'Supply line',
+			'entity.actordersupplyreceive.fields.f_pass_quantity' => 'Passed quantity',
+			'entity.actordersupplyreceive.fields.f_container' => 'Container for passed',
+			'entity.actordersupplyreceive.fields.f_fail_quantity' => 'Failed quantity',
+			'entity.actordersupplyreceive.fields.f_fail_container' => 'Container for failed (held)',
+			'entity.actordersupplyreceive.fields.f_reason' => 'Reason for failure',
+			'entity.supplyreceivable.title' => 'Supply line to receive',
+			'entity.supplyreceivable.fields.f_symbol' => 'Symbol',
+			'entity.supplyreceivable.fields.f_item' => 'Item',
+			'entity.supplyreceivable.fields.f_order_detail' => 'Order line',
+			'entity.supplyreceivable.fields.f_scheduled_at' => 'Scheduled date',
+			'entity.supplyreceivable.fields.f_quantity' => 'Supplied quantity',
+			'entity.supplyreceivable.fields.f_linked_lot_quantity' => 'Linked quantity',
+			'entity.supplyreceivable.fields.f_remaining_quantity' => 'Not yet received',
 			_ => null,
 		};
 	}

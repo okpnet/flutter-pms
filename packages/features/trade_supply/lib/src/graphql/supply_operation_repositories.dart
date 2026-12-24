@@ -5,6 +5,7 @@ import 'package:graphql/client.dart';
 import 'package:supply_model/supply_model.dart';
 
 import '../entities/trade_supply_definitions.dart';
+import 'supply_receive_repositories.dart';
 
 /// 支給の取得元(GraphQL 版)。支給の入力画面(受注側・発注側)。
 ///
@@ -20,6 +21,8 @@ List<IEntityRepository> tradeSupplyRepositories(GraphQLClient client) {
         context,
       ),
     SupplyLotRepository(client),
+    SupplyReceiveRepository(client),
+    SupplyReceivableRepository(client),
   ];
 }
 
@@ -231,21 +234,13 @@ class SupplyLotRepository implements IEntityRepository {
             values: {
               'symbol': n.symbol ?? '',
               'item': n.itemId ?? '',
-              'quantity': _number(n.quantity),
+              'quantity': numberText(n.quantity),
               'held': n.held == true ? flagOn : '',
               'external_owned': n.externalOwned == true ? flagOn : '',
               'transferred': n.transferred == true ? flagOn : '',
             },
           ),
     ];
-  }
-
-  /// DB の numeric(文字列)を、画面の数値の形にする(小数の 0 は省く)。
-  static String _number(String? v) {
-    if (v == null || v.isEmpty) return '';
-    final n = num.tryParse(v);
-    if (n == null) return v;
-    return n == n.roundToDouble() ? '${n.round()}' : '$n';
   }
 
   @override

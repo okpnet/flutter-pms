@@ -33,6 +33,17 @@ class TradeSupplyModule extends EntityFeatureModule {
           whenNone: const ['cancel_closed'],
           labels: _actionLabels(side),
         ),
+        // 顧客支給の受入・検品(受注側だけ)
+        if (side == TradeSide.order)
+          side.rowAction(
+            operation: 'supplyreceive',
+            actionKey: 'do_order_supplyreceive',
+            whenNone: const ['cancel_closed'],
+            labels: const {
+              'ja': '支給の受入・検品',
+              'en': 'Receive supplied material',
+            },
+          ),
       ],
   };
 

@@ -1,0 +1,36 @@
+# supply_receive_page画面 - Call(DBの関数の呼び出し)
+#
+# 画面仕様: gql/*.yaml #SupplyReceivePageCall
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+mutation SupplyReceivePageCall(
+  $pSupplyDetailId: UUID
+  $pPassQty: BigFloat
+  $pContainerId: UUID
+  $pFailQty: BigFloat
+  $pFailContainerId: UUID
+  $pReason: String
+  $pStaffId: UUID
+  $pLocationId: UUID
+  $pRemarks: String
+) {
+  supplyReceive(
+    input: {
+      pSupplyDetailId: $pSupplyDetailId
+      pPassQty: $pPassQty
+      pContainerId: $pContainerId
+      pFailQty: $pFailQty
+      pFailContainerId: $pFailContainerId
+      pReason: $pReason
+      pStaffId: $pStaffId
+      pLocationId: $pLocationId
+      pRemarks: $pRemarks
+    }
+  ) {
+    results {
+      passVisiterId
+      failVisiterId
+      complaintId
+    }
+  }
+}

@@ -32,3 +32,24 @@ entity:
       f_held: "Held"
       f_external_owned: "Externally owned"
       f_transferred: "Transferred"
+  actordersupplyreceive:
+    title: "Receive and inspect supplied material (from customer)"
+    fields:
+      f_target: "Target"
+      f_item: "Item"
+      f_supply_detail: "Supply line"
+      f_pass_quantity: "Passed quantity"
+      f_container: "Container for passed"
+      f_fail_quantity: "Failed quantity"
+      f_fail_container: "Container for failed (held)"
+      f_reason: "Reason for failure"
+  supplyreceivable:
+    title: "Supply line to receive"
+    fields:
+      f_symbol: "Symbol"
+      f_item: "Item"
+      f_order_detail: "Order line"
+      f_scheduled_at: "Scheduled date"
+      f_quantity: "Supplied quantity"
+      f_linked_lot_quantity: "Linked quantity"
+      f_remaining_quantity: "Not yet received"

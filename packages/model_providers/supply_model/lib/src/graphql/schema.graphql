@@ -403,6 +403,7 @@ type Mutation {
   updateTransSupplyByTransSupplyId(input: UpdateTransSupplyByTransSupplyIdInput!): UpdateTransSupplyPayload
   updateTransSupplyDetailByTransSupplyDetailId(input: UpdateTransSupplyDetailByTransSupplyDetailIdInput!): UpdateTransSupplyDetailPayload
   updateTransSupplyVisiterByTransSupplyVisiterId(input: UpdateTransSupplyVisiterByTransSupplyVisiterIdInput!): UpdateTransSupplyVisiterPayload
+  supplyReceive(input: SupplyReceiveInput!): SupplyReceivePayload
   supplyRegister(input: SupplyRegisterInput!): SupplyRegisterPayload
 }
 
@@ -421,6 +422,16 @@ type Query {
   allTransSupplyVisiters(first: Int, offset: Int, orderBy: [TransSupplyVisitersOrderBy!] = [PRIMARY_KEY_ASC], filter: TransSupplyVisiterFilter): TransSupplyVisitersConnection
   allVSupplyDetailBalances(first: Int, offset: Int, orderBy: [VSupplyDetailBalancesOrderBy!] = [PRIMARY_KEY_ASC], filter: VSupplyDetailBalanceFilter): VSupplyDetailBalancesConnection
   allVVisiterValuations(first: Int, offset: Int, orderBy: [VVisiterValuationsOrderBy!] = [PRIMARY_KEY_ASC], filter: VVisiterValuationFilter): VVisiterValuationsConnection
+}
+
+type SupplyReceivePayload {
+  results: [SupplyReceiveRecord]
+}
+
+type SupplyReceiveRecord {
+  passVisiterId: UUID
+  failVisiterId: UUID
+  complaintId: UUID
 }
 
 type SupplyRegisterPayload {
@@ -706,6 +717,18 @@ input StringFilter {
   lessThanOrEqualToInsensitive: String
   greaterThanInsensitive: String
   greaterThanOrEqualToInsensitive: String
+}
+
+input SupplyReceiveInput {
+  pSupplyDetailId: UUID
+  pPassQty: BigFloat
+  pContainerId: UUID
+  pFailQty: BigFloat
+  pFailContainerId: UUID
+  pReason: String
+  pStaffId: UUID
+  pLocationId: UUID
+  pRemarks: String
 }
 
 input SupplyRegisterInput {

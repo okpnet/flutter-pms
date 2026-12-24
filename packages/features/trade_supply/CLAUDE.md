@@ -8,14 +8,15 @@
 1.  入力画面(`actordersupply`・`actpursupply`。メニューには出さない・確認つき・追記のみ): 場面・ロット・起因の異常・数量・単価(有償のとき)・予定日・理由。「場面」(`SupplyScene`)は選択肢にだけ使い、DB へ送るのは 3 つの boolean(受け取り・相手先の所有・自社の所有。ルートの `CLAUDE.md` の表)。受注側は「顧客から支給を受ける(予定)」「顧客へ返す」「返却不要(譲渡)」、発注側は「発注先へ無償で渡す(予定)」「発注先へ有償で渡す(予定)」「発注先から戻る」「無償 → 有償の切り替え」。
 1.  ロットの選択: ロットを使う場面(`SupplyScene.needsLot`)は、「ロット」の選択ボタンで、ロットの台帳(`supplylot`。DB のビュー `v_visiter_valuation`。品目・数量・仮止め・社外の所有・譲渡)を開いて 1 件選ぶ。台帳は、画面の品目のロットだけに絞る(`FieldDefinition.pickFilter`)。選んでいないと項目のエラー(DB へ送らない)。DB へは `lot_id` で送る。在庫を動かすのは「顧客へ返す」だけ(ロットから払い出す)。「返却不要(譲渡)」「無償 → 有償の切り替え」は所有者だけが変わる(数量がロットより少ないときは、DB の関数が先にロットを分ける)。「発注先から戻る」は、自社の棚へ戻したロットをつなぐ。「無償 → 有償の切り替え」は、起因の異常(`complaint`。異常の機能の台帳で選ぶ)も必須(DB は異常を渡したときだけ切り替えと判定する)。
 1.  保存は DB の関数 `supply_register`(1 トランザクション)。「予定」の場面はロットを指定しないため在庫は動かさない(ロットがつながっていなければ「予定」)。相手先・受注(発注)・品目は明細の id から引く。
-1.  未実装: 発注先へ実際に渡す(ロットを選び、移すコンテナも選ぶ。`container_id`・`hold`)。顧客支給の受入(仮止めの + の行を作る)・検品。支給の台帳。ロットの台帳は、品目が決まっても全件を読み込む(件数が多いときの絞り込みは未実装)。
+1.  顧客支給の受入・検品(受注側。入力画面 `actordersupplyreceive`。受注明細の行の操作「支給の受入・検品」): 受け入れる支給明細(`supplyreceivable`。同じ受注明細の、受け取る支給で未受入が残るもの。選択画面専用の台帳。`v_supply_detail_balance`)を選び、合格の数量・入庫先のコンテナと、不合格の数量・仮止めで入庫するコンテナ・理由を入れる(どちらか一方だけでもよい)。保存は DB の関数 `supply_receive`(1 トランザクション): 合格は入庫、不合格は支給異常(`trans_complaint_supply`)を登録して仮止めで入庫し、入庫したロットを支給明細につなぐ(所有者はトリガーが決める。顧客の所有)。入れた数量に必要な項目(入庫先・不合格の理由)が空のときは項目のエラー(DB へ送らない)。未受入を超える数量は DB が OPR02 で止め、合格の数量のエラーにする。
+1.  未実装: 発注先へ実際に渡す(ロットを選び、移すコンテナも選ぶ。`container_id`・`hold`)。仮止めのまま受け入れて、あとで検品する 2 段階(いまは受入と検品を 1 回で行う)。支給の台帳。ロットの台帳は、品目が決まっても全件を読み込む(件数が多いときの絞り込みは未実装)。
 
 ## 入れる・外す(機能の追加・削除)
 アプリ(`pms_app`)の `featureModules` に 1 行(モジュール)と、`graphql_overrides.dart` に 1 行(取得元)を足すと有効になり、外すと無効になる(アプリの購入で、機能を足す・外す)。
 受注・発注の機能(`sales`・`purchasing`)は、この機能を知らない。操作は、この機能のモジュールが、登録簿(`EntityCatalog.contributeRowActions`。`EntityFeatureModule.rowActionContributions`)へ足す。外すと、操作は出ない。
 
 ## 参照するモデル
-`packages/model_providers/supply_model`(`SupplyRegisterPageCall`・明細・伝票の文脈の読み込み `Supply*ContextPage`)。
+`packages/model_providers/supply_model`(`SupplyRegisterPageCall`・`SupplyReceivePageCall`・ロット `SupplyLotPage`・支給明細の残 `SupplyDetailBalancePage`・明細・伝票の文脈の読み込み `Supply*ContextPage`)。
 
 ## 実装の指針
 1.  `TradeSupplyModule`(`lib/src/trade_supply_module.dart`)。公開は `lib/trade_supply.dart`・契約は `lib/trade_supply_api.dart`(実体のキー・場面)。
