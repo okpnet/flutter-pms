@@ -1,10 +1,10 @@
 # lot_picker
 
-ロットの選択の共通の機能。ロットの台帳(実体のキー `lotpick`。選択専用・メニューには出さない)と、その取得元だけを持つ。
+ロットの選択の共通の機能。ロットの台帳(実体のキー `lotvalpick`。選択専用・メニューには出さない)と、その取得元だけを持つ。
 `packages/features/CLAUDE.md` の[規則/仕様]を必ず適用する。
 
 ## 役割
-1.  他の機能(`trade_supply`・`trade_return` など)は、この機能に依存せず、実体のキー `'lotpick'` の文字列で選択画面を開く(`FieldDefinition(reference: 'lotpick', picker: true)`)。この機能が無いアプリでは、ロットの選択ボタンの先が無い(機能の有無はアプリの購入で決める)。
+1.  他の機能(`trade_supply`・`trade_return` など)は、この機能に依存せず、実体のキー `'lotvalpick'` の文字列で選択画面を開く(`FieldDefinition(reference: 'lotvalpick', picker: true)`)。この機能が無いアプリでは、ロットの選択ボタンの先が無い(機能の有無はアプリの購入で決める)。
 1.  台帳の列: 記号・品目・数量・仮止め・社外の所有・譲渡。DB のビュー `v_visiter_valuation` の列をそのまま写す(`cost_model` の `CostVisiterValuationPage`)。書き込みは無い。
 1.  使う側は `FieldDefinition.pickFilter`(例 `{'item': 'item'}`)で、画面の品目のロットだけに絞る。絞り込みは取得したあとのクライアント側(件数が多いときの DB 側の絞り込みは未実装)。
 
@@ -12,7 +12,7 @@
 `pms_app` の `featureModules` に `LotPickerModule()`、`graphql_overrides.dart` に `...lotPickerRepositories(client)` の各 1 行。
 
 ## 実装の指針
-1.  公開は `lib/lot_picker.dart`(モジュールと取得元の入口)と `lib/lot_picker_api.dart`(契約 = キー `lotPickKey` だけ)。
+1.  公開は `lib/lot_picker.dart`(モジュールと取得元の入口)と `lib/lot_picker_api.dart`(契約 = キー `lotValPickKey` だけ)。
 1.  ラベルは slang(`lib/src/i18n`)。
 
 ## テスト

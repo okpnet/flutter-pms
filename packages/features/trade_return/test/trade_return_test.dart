@@ -202,7 +202,7 @@ void main() {
       expect(link.calls.singleWhere((c) => c.name == 'ReturnRegisterPageCall').variables['pDetails'], isNot(contains('lot_id')));
       // 定義: 発注側だけにロットの項目があり、同じ品目で絞る
       final lot = returnOperationDefinition(TradeSide.purchase).field('lot')!;
-      expect([lot.reference, lot.picker, lot.pickFilter], ['lotpick', true, {'item': 'item'}]);
+      expect([lot.reference, lot.picker, lot.pickFilter], ['lotvalpick', true, {'item': 'item'}]);
       expect(returnOperationDefinition(TradeSide.order).field('lot'), isNull);
     });
 

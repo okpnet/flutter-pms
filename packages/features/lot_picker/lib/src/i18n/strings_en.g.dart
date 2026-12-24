@@ -48,23 +48,23 @@ class _LotPickerStrings$entity$en extends LotPickerStrings$entity$ja {
 	final LotPickerStringsEn _root; // ignore: unused_field
 
 	// Translations
-	@override late final _LotPickerStrings$entity$lotpick$en lotpick = _LotPickerStrings$entity$lotpick$en._(_root);
+	@override late final _LotPickerStrings$entity$lotvalpick$en lotvalpick = _LotPickerStrings$entity$lotvalpick$en._(_root);
 }
 
-// Path: entity.lotpick
-class _LotPickerStrings$entity$lotpick$en extends LotPickerStrings$entity$lotpick$ja {
-	_LotPickerStrings$entity$lotpick$en._(LotPickerStringsEn root) : this._root = root, super.internal(root);
+// Path: entity.lotvalpick
+class _LotPickerStrings$entity$lotvalpick$en extends LotPickerStrings$entity$lotvalpick$ja {
+	_LotPickerStrings$entity$lotvalpick$en._(LotPickerStringsEn root) : this._root = root, super.internal(root);
 
 	final LotPickerStringsEn _root; // ignore: unused_field
 
 	// Translations
 	@override String get title => 'Lot';
-	@override late final _LotPickerStrings$entity$lotpick$fields$en fields = _LotPickerStrings$entity$lotpick$fields$en._(_root);
+	@override late final _LotPickerStrings$entity$lotvalpick$fields$en fields = _LotPickerStrings$entity$lotvalpick$fields$en._(_root);
 }
 
-// Path: entity.lotpick.fields
-class _LotPickerStrings$entity$lotpick$fields$en extends LotPickerStrings$entity$lotpick$fields$ja {
-	_LotPickerStrings$entity$lotpick$fields$en._(LotPickerStringsEn root) : this._root = root, super.internal(root);
+// Path: entity.lotvalpick.fields
+class _LotPickerStrings$entity$lotvalpick$fields$en extends LotPickerStrings$entity$lotvalpick$fields$ja {
+	_LotPickerStrings$entity$lotvalpick$fields$en._(LotPickerStringsEn root) : this._root = root, super.internal(root);
 
 	final LotPickerStringsEn _root; // ignore: unused_field
 
@@ -85,13 +85,13 @@ class _LotPickerStrings$entity$lotpick$fields$en extends LotPickerStrings$entity
 extension on LotPickerStringsEn {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'entity.lotpick.title' => 'Lot',
-			'entity.lotpick.fields.f_symbol' => 'Symbol',
-			'entity.lotpick.fields.f_item' => 'Item',
-			'entity.lotpick.fields.f_quantity' => 'Quantity',
-			'entity.lotpick.fields.f_held' => 'Held',
-			'entity.lotpick.fields.f_external_owned' => 'Externally owned',
-			'entity.lotpick.fields.f_transferred' => 'Transferred',
+			'entity.lotvalpick.title' => 'Lot',
+			'entity.lotvalpick.fields.f_symbol' => 'Symbol',
+			'entity.lotvalpick.fields.f_item' => 'Item',
+			'entity.lotvalpick.fields.f_quantity' => 'Quantity',
+			'entity.lotvalpick.fields.f_held' => 'Held',
+			'entity.lotvalpick.fields.f_external_owned' => 'Externally owned',
+			'entity.lotvalpick.fields.f_transferred' => 'Transferred',
 			_ => null,
 		};
 	}

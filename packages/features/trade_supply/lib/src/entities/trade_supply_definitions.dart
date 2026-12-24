@@ -157,7 +157,7 @@ enum SupplyScene {
 String supplyOperationKeyOf(TradeSide side) => side.operationKey('supply');
 
 /// ロットの選択の実体のキー(`lot_picker` が持つ。機能同士はコンパイル時に依存せず、キーだけで選択画面を開く)。
-const _lotPickKey = 'lotpick';
+const _lotPickKey = 'lotvalpick';
 
 /// 支給の入力画面(追記のみの操作)。側(受注・発注)で同じ形。違いは、選べる場面だけ。
 ///

@@ -45,12 +45,12 @@ class LotPickerStrings$entity$ja {
 	final LotPickerStrings _root; // ignore: unused_field
 
 	// Translations
-	late final LotPickerStrings$entity$lotpick$ja lotpick = LotPickerStrings$entity$lotpick$ja.internal(_root);
+	late final LotPickerStrings$entity$lotvalpick$ja lotvalpick = LotPickerStrings$entity$lotvalpick$ja.internal(_root);
 }
 
-// Path: entity.lotpick
-class LotPickerStrings$entity$lotpick$ja {
-	LotPickerStrings$entity$lotpick$ja.internal(this._root);
+// Path: entity.lotvalpick
+class LotPickerStrings$entity$lotvalpick$ja {
+	LotPickerStrings$entity$lotvalpick$ja.internal(this._root);
 
 	final LotPickerStrings _root; // ignore: unused_field
 
@@ -59,12 +59,12 @@ class LotPickerStrings$entity$lotpick$ja {
 	/// ja: 'ロット'
 	String get title => 'ロット';
 
-	late final LotPickerStrings$entity$lotpick$fields$ja fields = LotPickerStrings$entity$lotpick$fields$ja.internal(_root);
+	late final LotPickerStrings$entity$lotvalpick$fields$ja fields = LotPickerStrings$entity$lotvalpick$fields$ja.internal(_root);
 }
 
-// Path: entity.lotpick.fields
-class LotPickerStrings$entity$lotpick$fields$ja {
-	LotPickerStrings$entity$lotpick$fields$ja.internal(this._root);
+// Path: entity.lotvalpick.fields
+class LotPickerStrings$entity$lotvalpick$fields$ja {
+	LotPickerStrings$entity$lotvalpick$fields$ja.internal(this._root);
 
 	final LotPickerStrings _root; // ignore: unused_field
 
@@ -97,13 +97,13 @@ class LotPickerStrings$entity$lotpick$fields$ja {
 extension on LotPickerStrings {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'entity.lotpick.title' => 'ロット',
-			'entity.lotpick.fields.f_symbol' => 'シンボル',
-			'entity.lotpick.fields.f_item' => '品目',
-			'entity.lotpick.fields.f_quantity' => '数量',
-			'entity.lotpick.fields.f_held' => '仮止め中',
-			'entity.lotpick.fields.f_external_owned' => '社外の所有物',
-			'entity.lotpick.fields.f_transferred' => '譲渡で自社の物',
+			'entity.lotvalpick.title' => 'ロット',
+			'entity.lotvalpick.fields.f_symbol' => 'シンボル',
+			'entity.lotvalpick.fields.f_item' => '品目',
+			'entity.lotvalpick.fields.f_quantity' => '数量',
+			'entity.lotvalpick.fields.f_held' => '仮止め中',
+			'entity.lotvalpick.fields.f_external_owned' => '社外の所有物',
+			'entity.lotvalpick.fields.f_transferred' => '譲渡で自社の物',
 			_ => null,
 		};
 	}

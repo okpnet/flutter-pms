@@ -1,5 +1,5 @@
 entity:
-  lotpick:
+  lotvalpick:
     title: "Lot"
     fields:
       f_symbol: "Symbol"

@@ -335,7 +335,7 @@ GraphQLから取得したデータのうち、イミュータブルな更新者�
 | メニュー | プロジェクト |
 |---|---|
 | 返品(受注明細の「返品」・発注明細の「仕入先へ返品」。DB の関数 `return_register`) | `trade_return`(`packages/features/trade_return/CLAUDE.md`) |
-| ロットの選択(他の機能が実体のキー `lotpick` で選ぶ共通の台帳。DB のビュー `v_visiter_valuation`) | `lot_picker`(`packages/features/lot_picker/CLAUDE.md`) |
+| ロットの選択(他の機能が実体のキー `lotvalpick` で選ぶ共通の台帳。DB のビュー `v_visiter_valuation`) | `lot_picker`(`packages/features/lot_picker/CLAUDE.md`) |
 | 支給(受注明細の「支給予定」・発注明細の「支給(発注先へ)」。DB の関数 `supply_register`) | `trade_supply`(`packages/features/trade_supply/CLAUDE.md`) |
 受注と発注の違いは、`packages/core/entity_operation` の `TradeSide` に閉じ込める(返品・支給のほか、受注と発注の両方に現れる追記のみの操作に使う)。操作は、アプリに入っているときだけ、`EntityFeatureModule.rowActionContributions` で受注明細・発注明細の台帳へ足される(`sales`・`purchasing` は、この機能を知らない。入れる・外すで機能の有効・無効を決める)。
 

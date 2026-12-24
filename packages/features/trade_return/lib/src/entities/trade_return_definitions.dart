@@ -17,7 +17,7 @@ String returnKindKeyOf(TradeSide side) => switch (side) {
 String returnOperationKeyOf(TradeSide side) => side.operationKey('return');
 
 /// ロットの選択の実体のキー(`lot_picker` が持つ。機能同士はコンパイル時に依存せず、キーだけで選択画面を開く)。
-const _lotPickKey = 'lotpick';
+const _lotPickKey = 'lotvalpick';
 
 /// 返品の入力画面(追記のみの操作)。側(受注・発注)で同じ形。違いは、選べる返品区分(顧客から / 仕入先へ)だけ。
 ///

@@ -156,7 +156,7 @@ void main() {
       expect(tradeSupplyDefinitions[1].field('scene')!.options, hasLength(6));
       // ロットは、同じ画面の品目で絞って選ぶ
       final lot = order.field('lot')!;
-      expect([lot.reference, lot.picker, lot.pickFilter], ['lotpick', true, {'item': 'item'}]);
+      expect([lot.reference, lot.picker, lot.pickFilter], ['lotvalpick', true, {'item': 'item'}]);
       // 受入・検品の入力画面は、同じ受注明細の、未受入が残っている支給明細だけを選ばせる
       final receive = tradeSupplyDefinitions[2].field('supply_detail')!;
       expect([receive.reference, receive.picker, receive.pickFilter], ['supplyreceivable', true, {'order_detail': 'target'}]);

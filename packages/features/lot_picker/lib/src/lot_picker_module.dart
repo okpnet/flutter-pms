@@ -8,7 +8,7 @@ import 'i18n/strings_provider.dart';
 
 /// ロットの選択をアプリへ組み込むための口。
 ///
-/// 支給・返品など、ロットを選ぶ機能は、この機能を知らず、実体のキー(`lotpick`)で選択画面を開く
+/// 支給・返品など、ロットを選ぶ機能は、この機能を知らず、実体のキー(`lotvalpick`)で選択画面を開く
 /// (`EntityPickerDestination`)。アプリに入っているときだけ、ロットを選べる(入っていなければ、選択画面が開かない)。
 /// 取得元はサンプル(メモリ上。空)で、GraphQL 版は `lotPickerRepositories` を差し替える。
 class LotPickerModule extends EntityFeatureModule {

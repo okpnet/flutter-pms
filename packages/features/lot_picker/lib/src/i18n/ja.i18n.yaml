@@ -1,6 +1,6 @@
 # ロットの選択の実体と項目の表示名(日本語。基準言語)。項目名は DB の列のコメント(schema.graphql)に合わせる。
 entity:
-  lotpick:
+  lotvalpick:
     title: "ロット"
     fields:
       f_symbol: "シンボル"

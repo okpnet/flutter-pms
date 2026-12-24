@@ -45,16 +45,16 @@ class _FakeLink extends Link {
 }
 
 void main() {
-  test('契約: 実体のキーは lotpick。選択画面専用(メニューに出さない・読み取り専用)', () {
-    expect(lotPickKey, 'lotpick');
-    expect(lotPickDefinition.key, lotPickKey);
+  test('契約: 実体のキーは lotvalpick。選択画面専用(メニューに出さない・読み取り専用)', () {
+    expect(lotValPickKey, 'lotvalpick');
+    expect(lotPickDefinition.key, lotValPickKey);
     expect(lotPickDefinition.inMenu, isFalse);
     expect(lotPickDefinition.viewOnly, isTrue);
     expect(lotPickDefinition.field('item')!.reference, 'item');
   });
 
   test('モジュールは、ロットの実体だけを持つ', () {
-    expect(const LotPickerModule().definitions.map((d) => d.key), ['lotpick']);
+    expect(const LotPickerModule().definitions.map((d) => d.key), ['lotvalpick']);
   });
 
   test('取得元: 品目・数量・仮止め・社外の所有を、ビューの列のまま写す。書き込みは無い', () async {
