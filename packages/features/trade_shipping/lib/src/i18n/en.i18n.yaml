@@ -1,0 +1,8 @@
+entity:
+  actshiprecord:
+    title: "Register shipment"
+    fields:
+      f_target: "Shipping order line"
+      f_quantity: "Shipped quantity"
+      f_date: "Shipping date"
+      f_remarks: "Remarks"

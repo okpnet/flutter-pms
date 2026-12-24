@@ -1,0 +1,10 @@
+# 出荷実績の入力画面の表示名(日本語。基準言語)。
+# 項目名は DB の列のコメントに合わせる。コメントの無いもの(対象)は仮(doc/log に記録)。
+entity:
+  actshiprecord:
+    title: "出荷実績の登録"
+    fields:
+      f_target: "出荷オーダー明細"
+      f_quantity: "出荷数量"
+      f_date: "出荷日"
+      f_remarks: "備考"

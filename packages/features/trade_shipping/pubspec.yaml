@@ -1,0 +1,35 @@
+name: trade_shipping
+description: 出荷実績 機能の実装(出荷オーダー明細の行の操作「出荷実績を登録」)。アプリだけがこのパッケージに依存する。入っていなければ、出荷オーダーの台帳に操作は出ない。
+version: 0.0.1
+publish_to: none
+
+resolution: workspace
+
+environment:
+  sdk: ^3.12.2 # Managed by Melos, change it in the bootstrap config of the root pubspec.yaml
+  flutter: ">=1.17.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  feature_shared:
+    path: ../../core/feature_shared
+  entity_operation:
+    path: ../../core/entity_operation
+  entity_screens:
+    path: ../../ui/entity_screens
+  data_strategist:
+    path: ../../foundation/data_strategist
+  flutter_riverpod: ^3.4.3 # Managed by Melos, change it in the bootstrap config of the root pubspec.yaml
+  slang: ^4.19.2 # Managed by Melos, change it in the bootstrap config of the root pubspec.yaml
+  graphql: ^5.2.3
+  sales_model:
+    path: ../../model_providers/sales_model
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0 # Managed by Melos, change it in the bootstrap config of the root pubspec.yaml
+
+flutter:
+  uses-material-design: true

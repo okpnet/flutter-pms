@@ -66,6 +66,8 @@ dependencies:
     path: ../../packages/features/purchasing
   plan_change:
     path: ../../packages/features/plan_change
+  trade_shipping:
+    path: ../../packages/features/trade_shipping
   trade_return:
     path: ../../packages/features/trade_return
   trade_supply:

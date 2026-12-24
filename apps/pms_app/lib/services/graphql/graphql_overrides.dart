@@ -13,6 +13,7 @@ import 'package:pms_graphql/pms_graphql.dart'
     show AuditUser, AuditUserSource, SessionUnavailableException;
 import 'package:plan_change/plan_change.dart' show planChangeRepositories;
 import 'package:trade_return/trade_return.dart' show tradeReturnRepositories;
+import 'package:trade_shipping/trade_shipping.dart' show tradeShippingRepositories;
 import 'package:trade_supply/trade_supply.dart' show tradeSupplyRepositories;
 import 'package:cost/cost.dart' show costRepositories;
 import 'package:production_plan/production_plan.dart'
@@ -250,6 +251,7 @@ List<Override> graphqlOverrides() => [
       ...planChangeRepositories(client),
       // 返品: 受注明細・発注明細の返品の入力(DB の関数 return_register)と、返品区分の選択肢
       ...tradeReturnRepositories(client),
+      ...tradeShippingRepositories(client),
       // 支給: 受注明細・発注明細の支給予定の入力(DB の関数 supply_register)
       ...tradeSupplyRepositories(client),
       // 原価: 標準原価・在庫評価額・ロットの評価額(読み取り専用。DB のビューの値のまま)
