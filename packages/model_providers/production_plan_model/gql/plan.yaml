@@ -281,6 +281,40 @@ PurchaseRezPageEdit:
     - update_user_history_id
     - remove
 
+# trans_product_rezの台帳(親を指定しない読み込み。照会の取得元用)
+ProductRezLedgerPage:
+  kind: read
+  from: trans_product_rez
+  filter: true
+  requiredWhere:
+    - languageCode
+  defaultWhere:
+    - column: remove
+      operator: =
+      value: false
+  columns:
+    - trans_product_rez_id
+    - trans_work_plan_id
+    - symbol
+    - remarks
+
+# trans_purchase_rezの台帳(親を指定しない読み込み。照会の取得元用)
+PurchaseRezLedgerPage:
+  kind: read
+  from: trans_purchase_rez
+  filter: true
+  requiredWhere:
+    - languageCode
+  defaultWhere:
+    - column: remove
+      operator: =
+      value: false
+  columns:
+    - trans_purchase_rez_id
+    - trans_purchase_detail_id
+    - symbol
+    - remarks
+
 # ---- DB の関数(kind: function)。1回の呼び出し = 1トランザクション。本体の更新と計画変更の記録をまとめる ----
 # PostGraphile v4 は複数の mutation を巻き戻さないため、操作はクライアントの複数の mutation ではなく、この関数で行う。
 # 担当者は p_staff_id、省略時は JWT の staff_id。エラーは errcode で判定する(OPR00 担当者・マスタ / OPR01 対象 / OPR02 数量・引数 / OPR03 今の状態では不可、ほか VIS*)。

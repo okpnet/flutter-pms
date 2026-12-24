@@ -46,11 +46,13 @@ export 'src/graphql/operations_plan_stop_page/operations_plan_stop_page_remove.g
 export 'src/graphql/operations_plan_unreserved_page/operations_plan_unreserved_page_read.graphql.dart';
 export 'src/graphql/order_detail_planning_page/order_detail_planning_page_read.graphql.dart';
 export 'src/graphql/product_rez_page/product_rez_page_edit.graphql.dart';
+export 'src/graphql/product_rez_ledger_page/product_rez_ledger_page_read.graphql.dart';
 export 'src/graphql/product_rez_page/product_rez_page_read.graphql.dart';
 export 'src/graphql/product_rez_page/product_rez_page_remove.graphql.dart';
 export 'src/graphql/product_rez_page/product_rez_page_rfe.graphql.dart';
 export 'src/graphql/production_order_register_page/production_order_register_page_call.graphql.dart';
 export 'src/graphql/purchase_rez_page/purchase_rez_page_edit.graphql.dart';
+export 'src/graphql/purchase_rez_ledger_page/purchase_rez_ledger_page_read.graphql.dart';
 export 'src/graphql/purchase_rez_page/purchase_rez_page_read.graphql.dart';
 export 'src/graphql/purchase_rez_page/purchase_rez_page_remove.graphql.dart';
 export 'src/graphql/purchase_rez_page/purchase_rez_page_rfe.graphql.dart';

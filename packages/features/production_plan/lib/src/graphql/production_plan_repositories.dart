@@ -67,6 +67,18 @@ List<IEntityRepository> productionPlanRepositories(
       language,
       auditUser: auditUser,
     ),
+    _ProductRezRepository(
+      productionPlanDefinitions.firstWhere((d) => d.key == 'prodrez'),
+      client,
+      language,
+      auditUser: auditUser,
+    ),
+    _PurchaseRezRepository(
+      productionPlanDefinitions.firstWhere((d) => d.key == 'purrez'),
+      client,
+      language,
+      auditUser: auditUser,
+    ),
     _PlanUnreservedRepository(
       productionPlanDefinitions.firstWhere((d) => d.key == 'planunreserved'),
       client,
@@ -1197,6 +1209,96 @@ class _ResourcePlanCoverageRepository extends _ViewRepository {
                 n.reservedProduction,
               ),
               'shortage': _ReadOnlyRepository.number(n.shortage),
+            },
+          ),
+    ];
+  }
+}
+
+/// 生産引当予約(`trans_product_rez`)の照会。親の指定なしで読む。読み取り専用。
+class _ProductRezRepository extends _ViewRepository {
+  _ProductRezRepository(
+    super.definition,
+    super.client,
+    super.language, {
+    super.auditUser,
+  });
+
+  @override
+  Future<List<EntityRecord>> read(int first, int offset, {String? id}) async {
+    final result = await client.query$ProductRezLedgerPageRead(
+      Options$Query$ProductRezLedgerPageRead(
+        variables: Variables$Query$ProductRezLedgerPageRead(
+          first: first,
+          offset: offset == 0 ? null : offset,
+          filter: id == null
+              ? null
+              : Input$TransProductRezFilter(
+                  transProductRezId: Input$UUIDFilter(equalTo: id),
+                ),
+          languageCodeId: await language.id,
+        ),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    return [
+      for (final n
+          in result.parsedData?.allTransProductRezs?.nodes ??
+              const <Query$ProductRezLedgerPageRead$allTransProductRezs$nodes?>[])
+        if (n != null)
+          EntityRecord(
+            id: _ReadOnlyRepository.text(n.transProductRezId),
+            values: {
+              'trans_work_plan_id': _ReadOnlyRepository.text(n.transWorkPlanId),
+              'remarks': _ReadOnlyRepository.text(n.remarks),
+            },
+          ),
+    ];
+  }
+}
+
+/// 購買引当予約(`trans_purchase_rez`)の照会。親の指定なしで読む。読み取り専用。
+class _PurchaseRezRepository extends _ViewRepository {
+  _PurchaseRezRepository(
+    super.definition,
+    super.client,
+    super.language, {
+    super.auditUser,
+  });
+
+  @override
+  Future<List<EntityRecord>> read(int first, int offset, {String? id}) async {
+    final result = await client.query$PurchaseRezLedgerPageRead(
+      Options$Query$PurchaseRezLedgerPageRead(
+        variables: Variables$Query$PurchaseRezLedgerPageRead(
+          first: first,
+          offset: offset == 0 ? null : offset,
+          filter: id == null
+              ? null
+              : Input$TransPurchaseRezFilter(
+                  transPurchaseRezId: Input$UUIDFilter(equalTo: id),
+                ),
+          languageCodeId: await language.id,
+        ),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    return [
+      for (final n
+          in result.parsedData?.allTransPurchaseRezs?.nodes ??
+              const <Query$PurchaseRezLedgerPageRead$allTransPurchaseRezs$nodes?>[])
+        if (n != null)
+          EntityRecord(
+            id: _ReadOnlyRepository.text(n.transPurchaseRezId),
+            values: {
+              'trans_purchase_detail_id': _ReadOnlyRepository.text(
+                n.transPurchaseDetailId,
+              ),
+              'remarks': _ReadOnlyRepository.text(n.remarks),
             },
           ),
     ];
