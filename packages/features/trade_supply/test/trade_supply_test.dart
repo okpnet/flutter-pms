@@ -99,16 +99,38 @@ SupplyRegisterRepository _repo(TradeSide side, _FakeLink link) {
   );
 }
 
-EntityRecord _input(String target, SupplyScene scene, {String price = '', String date = ''}) => EntityRecord(
+EntityRecord _input(String target, SupplyScene scene, {String price = '', String date = '', String lot = '', String complaint = ''}) => EntityRecord(
   id: '',
-  values: {'target': target, 'scene': scene.label, 'quantity': '5', 'unit_price': price, 'scheduled_at': date, 'reason': ''},
+  values: {'target': target, 'scene': scene.label, 'quantity': '5', 'unit_price': price, 'scheduled_at': date, 'reason': '', 'lot': lot, 'complaint': complaint},
 );
 
 void main() {
   group('場面', () {
     test('側ごとに選べる場面が決まり、boolean の組になる(両方の所有は無い)', () {
-      expect(SupplyScene.of(TradeSide.order), [SupplyScene.customerSupplyPlan]);
-      expect(SupplyScene.of(TradeSide.purchase), [SupplyScene.freeToSupplier, SupplyScene.paidToSupplier]);
+      expect(SupplyScene.of(TradeSide.order), [
+        SupplyScene.customerSupplyPlan,
+        SupplyScene.returnToCustomer,
+        SupplyScene.transferToCompany,
+      ]);
+      expect(SupplyScene.of(TradeSide.purchase), [
+        SupplyScene.freeToSupplier,
+        SupplyScene.paidToSupplier,
+        SupplyScene.returnFromSupplier,
+        SupplyScene.switchToPaid,
+      ]);
+      // ロットが要る場面と、予定だけの場面(ロットを指定しない)
+      expect(SupplyScene.values.where((s) => s.needsLot).map((s) => s.name), [
+        'returnToCustomer',
+        'transferToCompany',
+        'returnFromSupplier',
+        'switchToPaid',
+      ]);
+      expect(SupplyScene.values.where((s) => s.needsComplaint), [SupplyScene.switchToPaid]);
+      // ルートの CLAUDE.md の表
+      expect([SupplyScene.returnToCustomer.receive, SupplyScene.returnToCustomer.counterpartOwns, SupplyScene.returnToCustomer.companyOwns], [false, false, false]);
+      expect([SupplyScene.transferToCompany.receive, SupplyScene.transferToCompany.counterpartOwns, SupplyScene.transferToCompany.companyOwns], [false, false, true]);
+      expect([SupplyScene.returnFromSupplier.receive, SupplyScene.returnFromSupplier.counterpartOwns, SupplyScene.returnFromSupplier.companyOwns], [true, false, false]);
+      expect([SupplyScene.switchToPaid.receive, SupplyScene.switchToPaid.counterpartOwns, SupplyScene.switchToPaid.companyOwns], [false, true, false]);
       for (final s in SupplyScene.values) {
         expect(s.counterpartOwns && s.companyOwns, isFalse, reason: s.name);
         expect(SupplyScene.byLabel(s.label), s);
@@ -122,11 +144,15 @@ void main() {
 
   group('定義', () {
     test('操作の実体は側ごとに 1 つ。場面の選択肢は側ごと', () {
-      expect(tradeSupplyDefinitions.map((d) => d.key), ['actordersupply', 'actpursupply']);
+      expect(tradeSupplyDefinitions.map((d) => d.key), ['actordersupply', 'actpursupply', 'supplylot']);
       expect(supplyOperationKeyOf(TradeSide.purchase), 'actpursupply');
       final order = tradeSupplyDefinitions.first;
-      expect(order.field('scene')!.options, [SupplyScene.customerSupplyPlan.label]);
-      expect(tradeSupplyDefinitions.last.field('scene')!.options, hasLength(2));
+      expect(order.field('scene')!.options, hasLength(3));
+      expect(tradeSupplyDefinitions[1].field('scene')!.options, hasLength(4));
+      // ロットは、同じ画面の品目で絞って選ぶ
+      final lot = order.field('lot')!;
+      expect([lot.reference, lot.picker, lot.pickFilter], ['supplylot', true, {'item': 'item'}]);
+      expect(tradeSupplyDefinitions.last.viewOnly, isTrue);
       expect(order.inMenu, isFalse);
     });
 
@@ -170,6 +196,67 @@ void main() {
       expect(calls[0].variables['pDetails'], '[{"item_id":"item-2","quantity":"5","unit_price":"120","purchase_detail_id":"pd-1"}]');
       expect(calls[1].variables['pCounterpartOwns'], isFalse);
       expect(calls[1].variables['pDetails'], '[{"item_id":"item-2","quantity":"5","purchase_detail_id":"pd-1"}]');
+    });
+
+    test('ロットを選ぶ場面: 選んだロットを lot_id で送る(顧客へ返す)', () async {
+      final link = _link();
+      await _repo(TradeSide.order, link).save(_input('od-1', SupplyScene.returnToCustomer, lot: 'lot-1'));
+      final v = link.calls.singleWhere((c) => c.name == 'SupplyRegisterPageCall').variables;
+      expect([v['pReceive'], v['pCounterpartOwns'], v['pCompanyOwns']], [false, false, false]);
+      expect(v['pDetails'], '[{"item_id":"item-1","quantity":"5","lot_id":"lot-1","order_detail_id":"od-1"}]');
+      expect(v.containsKey('pComplaintId'), isFalse);
+    });
+
+    test('返却不要(譲渡)は company_owns、発注先から戻るは receive で、ロットをつなぐ', () async {
+      final link = _link();
+      await _repo(TradeSide.order, link).save(_input('od-1', SupplyScene.transferToCompany, lot: 'lot-2'));
+      await _repo(TradeSide.purchase, link).save(_input('pd-1', SupplyScene.returnFromSupplier, lot: 'lot-3'));
+      final calls = link.calls.where((c) => c.name == 'SupplyRegisterPageCall').toList();
+      expect([calls[0].variables['pReceive'], calls[0].variables['pCompanyOwns']], [false, true]);
+      expect(calls[0].variables['pDetails'], contains('"lot_id":"lot-2"'));
+      expect([calls[1].variables['pReceive'], calls[1].variables['pCompanyOwns']], [true, false]);
+      expect(calls[1].variables['pDetails'], contains('"lot_id":"lot-3"'));
+    });
+
+    test('無償 → 有償の切り替えは、起因の異常(pComplaintId)を送る', () async {
+      final link = _link();
+      await _repo(TradeSide.purchase, link).save(_input('pd-1', SupplyScene.switchToPaid, price: '90', lot: 'lot-4', complaint: 'cmp-1'));
+      final v = link.calls.singleWhere((c) => c.name == 'SupplyRegisterPageCall').variables;
+      expect(v['pComplaintId'], 'cmp-1');
+      expect([v['pReceive'], v['pCounterpartOwns'], v['pCompanyOwns']], [false, true, false]);
+      expect(v['pDetails'], contains('"unit_price":"90"'));
+    });
+
+    test('ロット・異常が要る場面で選んでいないと、その項目のエラー。DB は呼ばない', () async {
+      final link = _link();
+      await expectLater(
+        _repo(TradeSide.order, link).save(_input('od-1', SupplyScene.returnToCustomer)),
+        throwsA(isA<EntityValidationException>().having((e) => e.errors, 'errors', {'lot': EntityFieldError.required})),
+      );
+      await expectLater(
+        _repo(TradeSide.purchase, link).save(_input('pd-1', SupplyScene.switchToPaid, lot: 'lot-4')),
+        throwsA(isA<EntityValidationException>().having((e) => e.errors, 'errors', {'complaint': EntityFieldError.required})),
+      );
+      expect(link.calls, isEmpty);
+    });
+
+    test('ロットの取得元: 品目・数量・仮止め・社外の所有を、ビューの列のまま写す', () async {
+      final link = _FakeLink({
+        'SupplyLotPageRead': (_) => {
+          'allVVisiterValuations': {
+            'nodes': [
+              {'transVisiterId': 'lot-1', 'symbol': 'S-1', 'itemId': 'item-1', 'itemCode': 'MT-FLOUR', 'quantity': '300.00', 'held': true, 'externalOwned': true, 'transferred': false, 'evaluated': false},
+            ],
+          },
+        },
+      });
+      final repo = SupplyLotRepository(GraphQLClient(link: link, cache: GraphQLCache()));
+      final r = (await repo.find(take: 10)).single;
+      expect(r.id, 'lot-1');
+      expect(r.values, {'symbol': 'S-1', 'item': 'item-1', 'quantity': '300', 'held': flagOn, 'external_owned': flagOn, 'transferred': ''});
+      expect((await repo.findById('lot-1'))!.id, 'lot-1');
+      expect(link.calls.last.variables['filter'], isNotNull);
+      expect(() => repo.save(r), throwsUnsupportedError);
     });
 
     test('別の側の場面・知らない場面は、場面の項目のエラー。DB は呼ばない', () async {

@@ -354,6 +354,36 @@ enum VSupplyDetailBalancesOrderBy {
   PRIMARY_KEY_DESC
 }
 
+enum VVisiterValuationsOrderBy {
+  NATURAL
+  TRANS_VISITER_ID_ASC
+  TRANS_VISITER_ID_DESC
+  SYMBOL_ASC
+  SYMBOL_DESC
+  ITEM_ID_ASC
+  ITEM_ID_DESC
+  ITEM_CODE_ASC
+  ITEM_CODE_DESC
+  QUANTITY_ASC
+  QUANTITY_DESC
+  HELD_ASC
+  HELD_DESC
+  EXTERNAL_OWNED_ASC
+  EXTERNAL_OWNED_DESC
+  TRANSFERRED_ASC
+  TRANSFERRED_DESC
+  EVALUATED_ASC
+  EVALUATED_DESC
+  UNIT_COST_ASC
+  UNIT_COST_DESC
+  UNIT_VALUE_ASC
+  UNIT_VALUE_DESC
+  AMOUNT_ASC
+  AMOUNT_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
 type CreateTransSupplyDetailPayload {
   transSupplyDetail: TransSupplyDetail
 }
@@ -390,6 +420,7 @@ type Query {
   allTransSupplyDetails(first: Int, offset: Int, orderBy: [TransSupplyDetailsOrderBy!] = [PRIMARY_KEY_ASC], filter: TransSupplyDetailFilter): TransSupplyDetailsConnection
   allTransSupplyVisiters(first: Int, offset: Int, orderBy: [TransSupplyVisitersOrderBy!] = [PRIMARY_KEY_ASC], filter: TransSupplyVisiterFilter): TransSupplyVisitersConnection
   allVSupplyDetailBalances(first: Int, offset: Int, orderBy: [VSupplyDetailBalancesOrderBy!] = [PRIMARY_KEY_ASC], filter: VSupplyDetailBalanceFilter): VSupplyDetailBalancesConnection
+  allVVisiterValuations(first: Int, offset: Int, orderBy: [VVisiterValuationsOrderBy!] = [PRIMARY_KEY_ASC], filter: VVisiterValuationFilter): VVisiterValuationsConnection
 }
 
 type SupplyRegisterPayload {
@@ -547,6 +578,24 @@ type VSupplyDetailBalance {
 
 type VSupplyDetailBalancesConnection {
   nodes: [VSupplyDetailBalance]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type VVisiterValuation {
+  transVisiterId: UUID!
+  symbol: String
+  itemId: UUID
+  itemCode: String
+  quantity: BigFloat
+  held: Boolean
+  externalOwned: Boolean
+  transferred: Boolean
+  evaluated: Boolean
+}
+
+type VVisiterValuationsConnection {
+  nodes: [VVisiterValuation]!
   pageInfo: PageInfo!
   totalCount: Int!
 }
@@ -1062,4 +1111,24 @@ input VSupplyDetailBalanceFilter {
   and: [VSupplyDetailBalanceFilter!]
   or: [VSupplyDetailBalanceFilter!]
   not: VSupplyDetailBalanceFilter
+}
+
+input VVisiterValuationFilter {
+  transVisiterId: UUIDFilter
+  symbol: StringFilter
+  itemId: UUIDFilter
+  itemCode: StringFilter
+  quantity: BigFloatFilter
+  held: BooleanFilter
+  externalOwned: BooleanFilter
+  transferred: BooleanFilter
+  evaluated: BooleanFilter
+  unitCost: BigFloatFilter
+  unitValue: BigFloatFilter
+  amount: BigFloatFilter
+  transVisiterByTransVisiterIdExists: Boolean
+  mstrItemByItemIdExists: Boolean
+  and: [VVisiterValuationFilter!]
+  or: [VVisiterValuationFilter!]
+  not: VVisiterValuationFilter
 }

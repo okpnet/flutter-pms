@@ -42,12 +42,19 @@ final class EntityListDestination extends PageDestination<void> {
 /// 実体のキーだけで使う。選択の結果は CommandBus で受け取る。
 /// [entityKey] は、実体のキーのほか、別名(例: `supplier`。[EntityFeatureModule.pickAliases])も使える。
 final class EntityPickerDestination extends PageDestination<Selection?> {
-  const EntityPickerDestination(this.entityKey);
+  const EntityPickerDestination(this.entityKey, {this.filter = const {}});
 
   final String entityKey;
 
+  /// 選ぶ台帳の絞り込み(項目のキー → 値)。別名の絞り込みに加わる(例: 支給のロットを、品目で絞る)。
+  final Map<String, String> filter;
+
   @override
-  Map<String, Object?> toJson() => {...super.toJson(), 'entityKey': entityKey};
+  Map<String, Object?> toJson() => {
+    ...super.toJson(),
+    'entityKey': entityKey,
+    if (filter.isNotEmpty) 'filter': filter,
+  };
 }
 
 /// 選択の別名。別名のキー(例: `supplier`)で選ぶと、[entityKey] の台帳を [filter] で絞って開く。
@@ -367,16 +374,16 @@ abstract class EntityFeatureModule
             when entityKeys.contains(entityKey) ||
                 standaloneChildKeys.contains(entityKey) =>
           listPath(entityKey, filter: filter),
-        EntityPickerDestination(:final entityKey)
+        EntityPickerDestination(:final entityKey, :final filter)
             when pickAliases.containsKey(entityKey) =>
           pickPath(
             pickAliases[entityKey]!.entityKey,
-            filter: pickAliases[entityKey]!.filter,
+            filter: {...pickAliases[entityKey]!.filter, ...filter},
             alias: entityKey,
           ),
-        EntityPickerDestination(:final entityKey)
+        EntityPickerDestination(:final entityKey, :final filter)
             when definitions.any((d) => d.key == entityKey && (!d.isChild || !d.inlineInOwner)) =>
-          pickPath(entityKey),
+          pickPath(entityKey, filter: filter),
         EntityEditDestination(
           :final entityKey,
           :final id,
@@ -605,8 +612,9 @@ abstract class EntityFeatureModule
         id: id,
         parentId: parentId,
         initialValues: initial,
-        onPick: (entityKey) async =>
-            (await bus.execute(EntityPickerDestination(entityKey)))?.id,
+        onPick: (entityKey, filter) async => (await bus.execute(
+          EntityPickerDestination(entityKey, filter: filter),
+        ))?.id,
         scope: _scope(ref),
         onOpenChild: (childKey, childId, ownerId) => bus.execute(
           EntityEditDestination(childKey, id: childId, parentId: ownerId),

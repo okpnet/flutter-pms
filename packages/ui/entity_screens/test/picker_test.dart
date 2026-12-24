@@ -77,7 +77,7 @@ void main() {
           id: 'e1',
           scope: _scope(_catalog()),
           onOpenChild: (_, _, _) async {},
-          onPick: (key) async {
+          onPick: (key, filter) async {
             asked.add(key);
             return 'i2';
           },

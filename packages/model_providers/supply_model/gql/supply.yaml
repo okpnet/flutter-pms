@@ -95,6 +95,22 @@ SupplyDetailBalancePage:
     - remaining_quantity
     - current_quantity
 
+# 支給で選ぶロット(v_visiter_valuation。1 行 = 在庫のあるロット)。品目・数量・仮止め・社外の所有・譲渡の判定は boolean の列
+SupplyLotPage:
+  kind: read
+  from: v_visiter_valuation
+  filter: true
+  columns:
+    - trans_visiter_id
+    - symbol
+    - item_id
+    - item_code
+    - quantity
+    - held
+    - external_owned
+    - transferred
+    - evaluated
+
 # 支給の取り消し(remove だけを書く。~PageRemove を生成する)
 SupplyPageEdit:
   kind: edit

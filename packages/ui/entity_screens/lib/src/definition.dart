@@ -96,6 +96,7 @@ class FieldDefinition {
     this.options = const [],
     this.reference,
     this.picker = false,
+    this.pickFilter = const {},
     this.readOnly = false,
     this.hidden = false,
     this.inList = true,
@@ -141,6 +142,10 @@ class FieldDefinition {
   /// [FieldKind.reference] を、参照先の台帳の画面で選んで戻る方式にする(リストの代わりに選択ボタン)。
   /// 参照先が多い・検索して選びたいときに使う。選択は呼び出し側([EntityEditPage.onPick])が行う。
   final bool picker;
+
+  /// [picker] の選択画面を、この画面の別の項目の値で絞る。キーは選ぶ台帳の項目、値はこの画面の項目のキー。
+  /// 値が空の項目は絞らない(例: 支給のロットを、同じ画面で決めた品目のロットだけにする `{'item': 'item'}`)。
+  final Map<String, String> pickFilter;
 
   /// 読み取り専用(集計・計算された値。DB のビューの集計列など)。
   /// 編集画面では表示だけ、台帳では列(読み取り専用の列)にする。入力・検証・保存の対象にしない。
@@ -217,6 +222,7 @@ class FieldDefinition {
     'options': options,
     'reference': reference,
     'picker': picker,
+    if (pickFilter.isNotEmpty) 'pickFilter': pickFilter,
     'readOnly': readOnly,
     'toggle': toggle,
     'disables': disables,

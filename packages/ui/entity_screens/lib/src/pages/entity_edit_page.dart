@@ -45,7 +45,12 @@ class EntityEditPage extends StatefulWidget {
 
   /// 参照先の台帳の画面を開いて1件を選び、その id を返す(取り消しは null)。
   /// [FieldDefinition.picker] の項目で使う。null のときは選択ボタンを無効にする。
-  final Future<String?> Function(String entityKey)? onPick;
+  /// [filter] は、選ぶ台帳の項目の絞り込み([FieldDefinition.pickFilter] を、この画面の今の値で解いたもの)。
+  final Future<String?> Function(
+    String entityKey,
+    Map<String, String> filter,
+  )?
+  onPick;
 
   /// 子の編集を開く。[id] が null なら新規(親は [ownerId])。
   final Future<void> Function(String childKey, String? id, String ownerId)
@@ -899,6 +904,13 @@ class _EntityEditPageState extends State<EntityEditPage> {
   }
 
   /// 参照先の画面で選ぶ項目。選んだ 1 件の表示名と、選択・解除のボタン。
+  /// 選択画面の絞り込み。この画面の別の項目の今の値で解く(空の項目は絞らない)。
+  Map<String, String> _pickFilterOf(FieldDefinition f) => {
+    for (final e in f.pickFilter.entries)
+      if ((_chosen[e.value] ?? _text[e.value]?.text ?? '').isNotEmpty)
+        e.key: _chosen[e.value] ?? _text[e.value]!.text,
+  };
+
   Widget _pickerField(FieldDefinition f, EntityScreenStrings strings) {
     final value = _chosen[f.key] ?? '';
     final options = _options[f.key] ?? const <EntityOption>[];
@@ -914,7 +926,7 @@ class _EntityEditPageState extends State<EntityEditPage> {
             onPressed: widget.onPick == null
                 ? null
                 : () async {
-                    final id = await widget.onPick!(f.reference!);
+                    final id = await widget.onPick!(f.reference!, _pickFilterOf(f));
                     if (id == null || !mounted) return;
                     // 選んだ 1 件の表示名を引けるように、選択肢を読み直す
                     final fresh = await _scope.catalog.options(f.reference!);

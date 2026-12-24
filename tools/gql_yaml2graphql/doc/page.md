@@ -620,6 +620,7 @@
         +   SupplyDetail 台帳[SupplyDetailPage]
         +   SupplyVisiter 台帳[SupplyVisiterPage]
         +   SupplyDetailBalance 台帳[SupplyDetailBalancePage]
+        +   SupplyLot 台帳[SupplyLotPage]
         +   Supply 情報[SupplyPageEdit]
         +   SupplyDetail 情報[SupplyDetailPageEdit]
         +   SupplyVisiter 情報[SupplyVisiterPageEdit]

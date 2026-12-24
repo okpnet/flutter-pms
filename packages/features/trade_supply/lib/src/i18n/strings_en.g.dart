@@ -50,6 +50,7 @@ class _TradeSupplyStrings$entity$en extends TradeSupplyStrings$entity$ja {
 	// Translations
 	@override late final _TradeSupplyStrings$entity$actordersupply$en actordersupply = _TradeSupplyStrings$entity$actordersupply$en._(_root);
 	@override late final _TradeSupplyStrings$entity$actpursupply$en actpursupply = _TradeSupplyStrings$entity$actpursupply$en._(_root);
+	@override late final _TradeSupplyStrings$entity$supplylot$en supplylot = _TradeSupplyStrings$entity$supplylot$en._(_root);
 }
 
 // Path: entity.actordersupply
@@ -74,6 +75,17 @@ class _TradeSupplyStrings$entity$actpursupply$en extends TradeSupplyStrings$enti
 	@override late final _TradeSupplyStrings$entity$actpursupply$fields$en fields = _TradeSupplyStrings$entity$actpursupply$fields$en._(_root);
 }
 
+// Path: entity.supplylot
+class _TradeSupplyStrings$entity$supplylot$en extends TradeSupplyStrings$entity$supplylot$ja {
+	_TradeSupplyStrings$entity$supplylot$en._(TradeSupplyStringsEn root) : this._root = root, super.internal(root);
+
+	final TradeSupplyStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Lot for supply';
+	@override late final _TradeSupplyStrings$entity$supplylot$fields$en fields = _TradeSupplyStrings$entity$supplylot$fields$en._(_root);
+}
+
 // Path: entity.actordersupply.fields
 class _TradeSupplyStrings$entity$actordersupply$fields$en extends TradeSupplyStrings$entity$actordersupply$fields$ja {
 	_TradeSupplyStrings$entity$actordersupply$fields$en._(TradeSupplyStringsEn root) : this._root = root, super.internal(root);
@@ -84,6 +96,8 @@ class _TradeSupplyStrings$entity$actordersupply$fields$en extends TradeSupplyStr
 	@override String get f_target => 'Target';
 	@override String get f_item => 'Item';
 	@override String get f_scene => 'Scene';
+	@override String get f_lot => 'Lot';
+	@override String get f_complaint => 'Cause (complaint)';
 	@override String get f_quantity => 'Quantity';
 	@override String get f_unit_price => 'Unit price';
 	@override String get f_scheduled_at => 'Scheduled date';
@@ -100,10 +114,27 @@ class _TradeSupplyStrings$entity$actpursupply$fields$en extends TradeSupplyStrin
 	@override String get f_target => 'Target';
 	@override String get f_item => 'Item';
 	@override String get f_scene => 'Scene';
+	@override String get f_lot => 'Lot';
+	@override String get f_complaint => 'Cause (complaint)';
 	@override String get f_quantity => 'Quantity';
 	@override String get f_unit_price => 'Unit price';
 	@override String get f_scheduled_at => 'Scheduled date';
 	@override String get f_reason => 'Reason';
+}
+
+// Path: entity.supplylot.fields
+class _TradeSupplyStrings$entity$supplylot$fields$en extends TradeSupplyStrings$entity$supplylot$fields$ja {
+	_TradeSupplyStrings$entity$supplylot$fields$en._(TradeSupplyStringsEn root) : this._root = root, super.internal(root);
+
+	final TradeSupplyStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get f_symbol => 'Symbol';
+	@override String get f_item => 'Item';
+	@override String get f_quantity => 'Quantity';
+	@override String get f_held => 'Held';
+	@override String get f_external_owned => 'Externally owned';
+	@override String get f_transferred => 'Transferred';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -118,6 +149,8 @@ extension on TradeSupplyStringsEn {
 			'entity.actordersupply.fields.f_target' => 'Target',
 			'entity.actordersupply.fields.f_item' => 'Item',
 			'entity.actordersupply.fields.f_scene' => 'Scene',
+			'entity.actordersupply.fields.f_lot' => 'Lot',
+			'entity.actordersupply.fields.f_complaint' => 'Cause (complaint)',
 			'entity.actordersupply.fields.f_quantity' => 'Quantity',
 			'entity.actordersupply.fields.f_unit_price' => 'Unit price',
 			'entity.actordersupply.fields.f_scheduled_at' => 'Scheduled date',
@@ -126,10 +159,19 @@ extension on TradeSupplyStringsEn {
 			'entity.actpursupply.fields.f_target' => 'Target',
 			'entity.actpursupply.fields.f_item' => 'Item',
 			'entity.actpursupply.fields.f_scene' => 'Scene',
+			'entity.actpursupply.fields.f_lot' => 'Lot',
+			'entity.actpursupply.fields.f_complaint' => 'Cause (complaint)',
 			'entity.actpursupply.fields.f_quantity' => 'Quantity',
 			'entity.actpursupply.fields.f_unit_price' => 'Unit price',
 			'entity.actpursupply.fields.f_scheduled_at' => 'Scheduled date',
 			'entity.actpursupply.fields.f_reason' => 'Reason',
+			'entity.supplylot.title' => 'Lot for supply',
+			'entity.supplylot.fields.f_symbol' => 'Symbol',
+			'entity.supplylot.fields.f_item' => 'Item',
+			'entity.supplylot.fields.f_quantity' => 'Quantity',
+			'entity.supplylot.fields.f_held' => 'Held',
+			'entity.supplylot.fields.f_external_owned' => 'Externally owned',
+			'entity.supplylot.fields.f_transferred' => 'Transferred',
 			_ => null,
 		};
 	}
