@@ -44,6 +44,186 @@ enum MstrReturnKindsOrderBy {
   PRIMARY_KEY_DESC
 }
 
+enum TransOrderDetailsOrderBy {
+  NATURAL
+  TRANS_ORDER_DETAIL_ID_ASC
+  TRANS_ORDER_DETAIL_ID_DESC
+  TRANS_ORDER_ID_ASC
+  TRANS_ORDER_ID_DESC
+  ITEM_HISTORY_ID_ASC
+  ITEM_HISTORY_ID_DESC
+  ITEM_ID_ASC
+  ITEM_ID_DESC
+  QUANTITY_ASC
+  QUANTITY_DESC
+  UNIT_PRICE_ASC
+  UNIT_PRICE_DESC
+  PRICE_ADJUSTMENT_ASC
+  PRICE_ADJUSTMENT_DESC
+  FIXED_PRICE_ASC
+  FIXED_PRICE_DESC
+  DELIVERY_DATE_ASC
+  DELIVERY_DATE_DESC
+  DEADLINE_ASC
+  DEADLINE_DESC
+  CANCEL_QUANTITY_ASC
+  CANCEL_QUANTITY_DESC
+  STOP_ASC
+  STOP_DESC
+  CUSTOMER_PROPERTY_ASC
+  CUSTOMER_PROPERTY_DESC
+  SYMBOL_ASC
+  SYMBOL_DESC
+  REMARKS_ASC
+  REMARKS_DESC
+  UPDATE_AT_ASC
+  UPDATE_AT_DESC
+  UPDATE_USER_ID_ASC
+  UPDATE_USER_ID_DESC
+  UPDATE_USER_HISTORY_ID_ASC
+  UPDATE_USER_HISTORY_ID_DESC
+  REMOVE_ASC
+  REMOVE_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
+enum TransOrdersOrderBy {
+  NATURAL
+  TRANS_ORDER_ID_ASC
+  TRANS_ORDER_ID_DESC
+  ORDER_NUMBER_ASC
+  ORDER_NUMBER_DESC
+  CUSTOMER_ORDER_NUMBER_ASC
+  CUSTOMER_ORDER_NUMBER_DESC
+  STAKEHOLDER_HISTORY_ID_ASC
+  STAKEHOLDER_HISTORY_ID_DESC
+  STAKEHOLDER_ID_ASC
+  STAKEHOLDER_ID_DESC
+  STAKEHOLDER_CONTACT_HISTORY_ID_ASC
+  STAKEHOLDER_CONTACT_HISTORY_ID_DESC
+  STAKEHOLDER_CONTACT_ID_ASC
+  STAKEHOLDER_CONTACT_ID_DESC
+  CONTROL_CODE_1_ASC
+  CONTROL_CODE_1_DESC
+  CONTROL_CODE_2_ASC
+  CONTROL_CODE_2_DESC
+  CONTROL_CODE_3_ASC
+  CONTROL_CODE_3_DESC
+  ORDER_PROCESSING_DATE_ASC
+  ORDER_PROCESSING_DATE_DESC
+  DELIVERY_DATE_ASC
+  DELIVERY_DATE_DESC
+  DEADLINE_ASC
+  DEADLINE_DESC
+  TRANS_APPROVAL_PATTERN_ID_ASC
+  TRANS_APPROVAL_PATTERN_ID_DESC
+  SYMBOL_ASC
+  SYMBOL_DESC
+  REMARKS_ASC
+  REMARKS_DESC
+  UPDATE_AT_ASC
+  UPDATE_AT_DESC
+  UPDATE_USER_ID_ASC
+  UPDATE_USER_ID_DESC
+  UPDATE_USER_HISTORY_ID_ASC
+  UPDATE_USER_HISTORY_ID_DESC
+  REMOVE_ASC
+  REMOVE_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
+enum TransPurchaseDetailsOrderBy {
+  NATURAL
+  TRANS_PURCHASE_DETAIL_ID_ASC
+  TRANS_PURCHASE_DETAIL_ID_DESC
+  TRANS_PURCHASE_ID_ASC
+  TRANS_PURCHASE_ID_DESC
+  TRANS_RESOURCE_PLAN_ID_ASC
+  TRANS_RESOURCE_PLAN_ID_DESC
+  RESTOCKING_PURCHASE_ASC
+  RESTOCKING_PURCHASE_DESC
+  QUANTITY_ASC
+  QUANTITY_DESC
+  UNIT_PRICE_ASC
+  UNIT_PRICE_DESC
+  PRICE_ADJUSTMENT_ASC
+  PRICE_ADJUSTMENT_DESC
+  FIXED_PRICE_ASC
+  FIXED_PRICE_DESC
+  PERIOD_ASC
+  PERIOD_DESC
+  ITEM_HISTORY_ID_ASC
+  ITEM_HISTORY_ID_DESC
+  ITEM_ID_ASC
+  ITEM_ID_DESC
+  MATERIAL_SUPPLY_ASC
+  MATERIAL_SUPPLY_DESC
+  PAID_SUPPLY_ASC
+  PAID_SUPPLY_DESC
+  CANCEL_QUANTITY_ASC
+  CANCEL_QUANTITY_DESC
+  STOP_ASC
+  STOP_DESC
+  SYMBOL_ASC
+  SYMBOL_DESC
+  REMARKS_ASC
+  REMARKS_DESC
+  UPDATE_AT_ASC
+  UPDATE_AT_DESC
+  UPDATE_USER_ID_ASC
+  UPDATE_USER_ID_DESC
+  UPDATE_USER_HISTORY_ID_ASC
+  UPDATE_USER_HISTORY_ID_DESC
+  REMOVE_ASC
+  REMOVE_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
+enum TransPurchasesOrderBy {
+  NATURAL
+  TRANS_PURCHASE_ID_ASC
+  TRANS_PURCHASE_ID_DESC
+  STAKEHOLDER_HISTORY_ID_ASC
+  STAKEHOLDER_HISTORY_ID_DESC
+  STAKEHOLDER_ID_ASC
+  STAKEHOLDER_ID_DESC
+  STAKEHOLDER_CONTACT_HISTORY_ID_ASC
+  STAKEHOLDER_CONTACT_HISTORY_ID_DESC
+  STAKEHOLDER_CONTACT_ID_ASC
+  STAKEHOLDER_CONTACT_ID_DESC
+  PURCHASE_CTRL_1_ASC
+  PURCHASE_CTRL_1_DESC
+  PURCHASE_CTRL_2_ASC
+  PURCHASE_CTRL_2_DESC
+  PURCHASE_CTRL_3_ASC
+  PURCHASE_CTRL_3_DESC
+  REGISTER_AT_ASC
+  REGISTER_AT_DESC
+  PURCHASE_ORDER_DATE_ASC
+  PURCHASE_ORDER_DATE_DESC
+  DEADLINE_ASC
+  DEADLINE_DESC
+  TRANS_APPROVAL_PATTERN_ID_ASC
+  TRANS_APPROVAL_PATTERN_ID_DESC
+  SYMBOL_ASC
+  SYMBOL_DESC
+  REMARKS_ASC
+  REMARKS_DESC
+  UPDATE_AT_ASC
+  UPDATE_AT_DESC
+  UPDATE_USER_ID_ASC
+  UPDATE_USER_ID_DESC
+  UPDATE_USER_HISTORY_ID_ASC
+  UPDATE_USER_HISTORY_ID_DESC
+  REMOVE_ASC
+  REMOVE_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
 enum TransReturnDetailsOrderBy {
   NATURAL
   TRANS_RETURN_DETAIL_ID_ASC
@@ -200,6 +380,10 @@ type PageInfo {
 
 type Query {
   allMstrReturnKinds(first: Int, offset: Int, orderBy: [MstrReturnKindsOrderBy!] = [PRIMARY_KEY_ASC], filter: MstrReturnKindFilter): MstrReturnKindsConnection
+  allTransOrders(first: Int, offset: Int, orderBy: [TransOrdersOrderBy!] = [PRIMARY_KEY_ASC], filter: TransOrderFilter): TransOrdersConnection
+  allTransOrderDetails(first: Int, offset: Int, orderBy: [TransOrderDetailsOrderBy!] = [PRIMARY_KEY_ASC], filter: TransOrderDetailFilter): TransOrderDetailsConnection
+  allTransPurchases(first: Int, offset: Int, orderBy: [TransPurchasesOrderBy!] = [PRIMARY_KEY_ASC], filter: TransPurchaseFilter): TransPurchasesConnection
+  allTransPurchaseDetails(first: Int, offset: Int, orderBy: [TransPurchaseDetailsOrderBy!] = [PRIMARY_KEY_ASC], filter: TransPurchaseDetailFilter): TransPurchaseDetailsConnection
   allTransReturns(first: Int, offset: Int, orderBy: [TransReturnsOrderBy!] = [PRIMARY_KEY_ASC], filter: TransReturnFilter): TransReturnsConnection
   allTransReturnDetails(first: Int, offset: Int, orderBy: [TransReturnDetailsOrderBy!] = [PRIMARY_KEY_ASC], filter: TransReturnDetailFilter): TransReturnDetailsConnection
   allTransReturnVisiters(first: Int, offset: Int, orderBy: [TransReturnVisitersOrderBy!] = [PRIMARY_KEY_ASC], filter: TransReturnVisiterFilter): TransReturnVisitersConnection
@@ -227,6 +411,52 @@ type SharedDictionaryValue {
 
 type SharedDictionaryValuesConnection {
   nodes: [SharedDictionaryValue]!
+}
+
+type TransOrder {
+  transOrderId: UUID!
+  stakeholderId: UUID
+}
+
+type TransOrderDetail {
+  transOrderDetailId: UUID!
+  transOrderId: UUID!
+  itemId: UUID!
+}
+
+type TransOrderDetailsConnection {
+  nodes: [TransOrderDetail]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type TransOrdersConnection {
+  nodes: [TransOrder]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type TransPurchase {
+  transPurchaseId: UUID!
+  stakeholderId: UUID!
+}
+
+type TransPurchaseDetail {
+  transPurchaseDetailId: UUID!
+  transPurchaseId: UUID!
+  itemId: UUID!
+}
+
+type TransPurchaseDetailsConnection {
+  nodes: [TransPurchaseDetail]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type TransPurchasesConnection {
+  nodes: [TransPurchase]!
+  pageInfo: PageInfo!
+  totalCount: Int!
 }
 
 type TransReturn {
@@ -580,6 +810,190 @@ input StringFilter {
   lessThanOrEqualToInsensitive: String
   greaterThanInsensitive: String
   greaterThanOrEqualToInsensitive: String
+}
+
+input TransOrderDetailFilter {
+  transOrderDetailId: UUIDFilter
+  transOrderId: UUIDFilter
+  itemHistoryId: UUIDFilter
+  itemId: UUIDFilter
+  quantity: BigFloatFilter
+  unitPrice: BigFloatFilter
+  priceAdjustment: BigFloatFilter
+  fixedPrice: BigFloatFilter
+  deliveryDate: DatetimeFilter
+  deadline: DatetimeFilter
+  cancelQuantity: BigFloatFilter
+  stop: BooleanFilter
+  customerProperty: BooleanFilter
+  symbol: StringFilter
+  remarks: StringFilter
+  updateAt: DatetimeFilter
+  updateUserId: UUIDFilter
+  updateUserHistoryId: UUIDFilter
+  remove: BooleanFilter
+  masterErrorCount: IntFilter
+  transResourcePlansByTransOrderDetailIdExist: Boolean
+  transOrderDetailSettlementsByTransOrderDetailIdExist: Boolean
+  transShippingOrderDetailsByTransOrderDetailIdExist: Boolean
+  transMrpSuggestionsByTransOrderDetailIdExist: Boolean
+  transPlanChangesByTransOrderDetailIdExist: Boolean
+  transSupplyDetailsByTransOrderDetailIdExist: Boolean
+  transVisiterOwnersByTransOrderDetailIdExist: Boolean
+  transReturnDetailsByTransOrderDetailIdExist: Boolean
+  transOrderDetailRisksByTransOrderDetailIdExist: Boolean
+  vCancelOpenItemsByTransOrderDetailIdExist: Boolean
+  vExternalPropertiesByTransOrderDetailIdExist: Boolean
+  vMrpPendingSuggestionsByTransOrderDetailIdExist: Boolean
+  vMrpSuggestionsByTransOrderDetailIdExist: Boolean
+  vOrderDetailAmountByTransOrderDetailIdExists: Boolean
+  vOrderDetailBalanceByTransOrderDetailIdExists: Boolean
+  vOrderDetailOrderDetailRiskCountByTransOrderDetailIdExists: Boolean
+  vOrderDetailPlanByTransOrderDetailIdExists: Boolean
+  vOrderDetailPlanningByTransOrderDetailIdExists: Boolean
+  vOrderDetailShippingOrderDetailCountByTransOrderDetailIdExists: Boolean
+  vPlanChangesByTransOrderDetailIdExist: Boolean
+  vPlanChangesByRootTransOrderDetailIdExist: Boolean
+  vPlanChangeUnreflectedsByTransOrderDetailIdExist: Boolean
+  vResourcePlanCoveragesByTransOrderDetailIdExist: Boolean
+  vShippingRecordAmountsByTransOrderDetailIdExist: Boolean
+  vSimOpenOrderByTransOrderDetailIdExists: Boolean
+  vSupplyDetailBalancesByTransOrderDetailIdExist: Boolean
+  vWorkPlanRegistrablesByTransOrderDetailIdExist: Boolean
+  historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
+  and: [TransOrderDetailFilter!]
+  or: [TransOrderDetailFilter!]
+  not: TransOrderDetailFilter
+}
+
+input TransOrderFilter {
+  transOrderId: UUIDFilter
+  orderNumber: StringFilter
+  customerOrderNumber: StringFilter
+  stakeholderHistoryId: UUIDFilter
+  stakeholderId: UUIDFilter
+  stakeholderContactHistoryId: UUIDFilter
+  stakeholderContactId: UUIDFilter
+  controlCode1: StringFilter
+  controlCode2: StringFilter
+  controlCode3: StringFilter
+  orderProcessingDate: DatetimeFilter
+  deliveryDate: DatetimeFilter
+  deadline: DatetimeFilter
+  transApprovalPatternId: UUIDFilter
+  symbol: StringFilter
+  remarks: StringFilter
+  updateAt: DatetimeFilter
+  updateUserId: UUIDFilter
+  updateUserHistoryId: UUIDFilter
+  remove: BooleanFilter
+  transOrderDetailsByTransOrderIdExist: Boolean
+  transShippingOrdersByTransOrderIdExist: Boolean
+  transSuppliesByTransOrderIdExist: Boolean
+  transReturnsByTransOrderIdExist: Boolean
+  transQuotationsByTransOrderIdExist: Boolean
+  transOrderRisksByTransOrderIdExist: Boolean
+  transComplaintOrdersByTransOrderIdExist: Boolean
+  vApprovalPendingsByTransOrderIdExist: Boolean
+  vComplaintKindsByTransOrderIdExist: Boolean
+  vOrderComplaintOrderCountByTransOrderIdExists: Boolean
+  vOrderDetailBalancesByTransOrderIdExist: Boolean
+  vOrderDetailPlanningsByTransOrderIdExist: Boolean
+  vOrderOrderDetailCountByTransOrderIdExists: Boolean
+  vOrderOrderRiskCountByTransOrderIdExists: Boolean
+  vOrderShippingOrderCountByTransOrderIdExists: Boolean
+  vSimOpenOrdersByTransOrderIdExist: Boolean
+  historyMstrStakeholderByStakeholderHistoryIdAndStakeholderIdExists: Boolean
+  historyMstrStakeholderContactByStakeholderContactHistoryIdAndStakeholderContactIdExists: Boolean
+  transApprovalPatternByTransApprovalPatternIdExists: Boolean
+  historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
+  and: [TransOrderFilter!]
+  or: [TransOrderFilter!]
+  not: TransOrderFilter
+}
+
+input TransPurchaseDetailFilter {
+  transPurchaseDetailId: UUIDFilter
+  transPurchaseId: UUIDFilter
+  transResourcePlanId: UUIDFilter
+  restockingPurchase: BooleanFilter
+  quantity: BigFloatFilter
+  unitPrice: BigFloatFilter
+  priceAdjustment: BigFloatFilter
+  fixedPrice: BigFloatFilter
+  period: DatetimeFilter
+  itemHistoryId: UUIDFilter
+  itemId: UUIDFilter
+  materialSupply: BooleanFilter
+  paidSupply: BooleanFilter
+  cancelQuantity: BigFloatFilter
+  stop: BooleanFilter
+  symbol: StringFilter
+  remarks: StringFilter
+  updateAt: DatetimeFilter
+  updateUserId: UUIDFilter
+  updateUserHistoryId: UUIDFilter
+  remove: BooleanFilter
+  transWorkPlansByTransPurchaseDetailIdExist: Boolean
+  transPurchaseRezsByTransPurchaseDetailIdExist: Boolean
+  transMrpSuggestionsByTransPurchaseDetailIdExist: Boolean
+  transPlanChangesByTransPurchaseDetailIdExist: Boolean
+  transSupplyDetailsByTransPurchaseDetailIdExist: Boolean
+  transPurchaseRecsByTransPurchaseDetailIdExist: Boolean
+  transReturnDetailsByTransPurchaseDetailIdExist: Boolean
+  transInspectSchDetailsByTransPurchaseDetailIdExist: Boolean
+  transMrpPeggingsByTransPurchaseDetailIdExist: Boolean
+  vCancelOpenItemsByTransPurchaseDetailIdExist: Boolean
+  vMrpPendingSuggestionsByTransPurchaseDetailIdExist: Boolean
+  vMrpSuggestionsByTransPurchaseDetailIdExist: Boolean
+  vPlanChangesByTransPurchaseDetailIdExist: Boolean
+  vPlanChangeUnreflectedsByTransPurchaseDetailIdExist: Boolean
+  vPurchaseDetailAmountByTransPurchaseDetailIdExists: Boolean
+  vPurchaseDetailBalanceByTransPurchaseDetailIdExists: Boolean
+  vPurchaseDetailPurchaseRecCountByTransPurchaseDetailIdExists: Boolean
+  vPurchaseDetailPurchaseRezCountByTransPurchaseDetailIdExists: Boolean
+  vPurchaseDetailUnreservedByTransPurchaseDetailIdExists: Boolean
+  vPurchaseRecAmountsByTransPurchaseDetailIdExist: Boolean
+  vRegisterTargetsByTransPurchaseDetailIdExist: Boolean
+  vSupplyDetailBalancesByTransPurchaseDetailIdExist: Boolean
+  transResourcePlanByTransResourcePlanIdExists: Boolean
+  historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
+  and: [TransPurchaseDetailFilter!]
+  or: [TransPurchaseDetailFilter!]
+  not: TransPurchaseDetailFilter
+}
+
+input TransPurchaseFilter {
+  transPurchaseId: UUIDFilter
+  stakeholderHistoryId: UUIDFilter
+  stakeholderId: UUIDFilter
+  stakeholderContactHistoryId: UUIDFilter
+  stakeholderContactId: UUIDFilter
+  purchaseCtrl1: StringFilter
+  purchaseCtrl2: StringFilter
+  purchaseCtrl3: StringFilter
+  registerAt: DatetimeFilter
+  purchaseOrderDate: DatetimeFilter
+  deadline: DatetimeFilter
+  transApprovalPatternId: UUIDFilter
+  symbol: StringFilter
+  remarks: StringFilter
+  updateAt: DatetimeFilter
+  updateUserId: UUIDFilter
+  updateUserHistoryId: UUIDFilter
+  remove: BooleanFilter
+  transPurchaseDetailsByTransPurchaseIdExist: Boolean
+  transSuppliesByTransPurchaseIdExist: Boolean
+  transReturnsByTransPurchaseIdExist: Boolean
+  vApprovalPendingsByTransPurchaseIdExist: Boolean
+  vPurchaseDetailBalancesByTransPurchaseIdExist: Boolean
+  vPurchasePurchaseDetailCountByTransPurchaseIdExists: Boolean
+  historyMstrStakeholderContactByStakeholderContactHistoryIdAndStakeholderContactIdExists: Boolean
+  transApprovalPatternByTransApprovalPatternIdExists: Boolean
+  historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
+  and: [TransPurchaseFilter!]
+  or: [TransPurchaseFilter!]
+  not: TransPurchaseFilter
 }
 
 input TransReturnDetailFilter {

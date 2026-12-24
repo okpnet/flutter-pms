@@ -1,0 +1,136 @@
+///
+/// Generated file. Do not edit.
+///
+// coverage:ignore-file
+// ignore_for_file: type=lint, unused_import
+// dart format off
+
+import 'package:intl/intl.dart';
+import 'package:slang/generated.dart';
+import 'strings.g.dart';
+
+// Path: <root>
+class TradeSupplyStringsEn extends TradeSupplyStrings with BaseTranslations<TradeSupplyLocale, TradeSupplyStrings> {
+	/// You can call this constructor and build your own translation instance of this locale.
+	/// Constructing via the enum [TradeSupplyLocale.build] is preferred.
+	TradeSupplyStringsEn({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<TradeSupplyLocale, TradeSupplyStrings>? meta})
+		: assert(overrides == null, 'Set "translation_overrides: true" in order to enable this feature.'),
+		  _meta = meta ?? TranslationMetadata(
+		    locale: TradeSupplyLocale.en,
+		    overrides: overrides ?? {},
+		    cardinalResolver: cardinalResolver,
+		    ordinalResolver: ordinalResolver,
+		  ),
+		  super(cardinalResolver: cardinalResolver, ordinalResolver: ordinalResolver) {
+		_meta.setFlatMapFunction(_flatMapFunction);
+	}
+
+	/// Metadata for the translations of <en>.
+	final TranslationMetadata<TradeSupplyLocale, TradeSupplyStrings> _meta;
+	@override TranslationMetadata<TradeSupplyLocale, TradeSupplyStrings> get $meta => _meta;
+
+	/// Access flat map
+	@override dynamic operator[](String key) => _meta.getTranslation(key) ?? super[key];
+
+	late final TradeSupplyStringsEn _root = this; // ignore: unused_field
+
+	@override 
+	TradeSupplyStringsEn $copyWith({TranslationMetadata<TradeSupplyLocale, TradeSupplyStrings>? meta}) => TradeSupplyStringsEn(meta: meta ?? this.$meta);
+
+	// Translations
+	@override late final _TradeSupplyStrings$entity$en entity = _TradeSupplyStrings$entity$en._(_root);
+}
+
+// Path: entity
+class _TradeSupplyStrings$entity$en extends TradeSupplyStrings$entity$ja {
+	_TradeSupplyStrings$entity$en._(TradeSupplyStringsEn root) : this._root = root, super.internal(root);
+
+	final TradeSupplyStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override late final _TradeSupplyStrings$entity$actordersupply$en actordersupply = _TradeSupplyStrings$entity$actordersupply$en._(_root);
+	@override late final _TradeSupplyStrings$entity$actpursupply$en actpursupply = _TradeSupplyStrings$entity$actpursupply$en._(_root);
+}
+
+// Path: entity.actordersupply
+class _TradeSupplyStrings$entity$actordersupply$en extends TradeSupplyStrings$entity$actordersupply$ja {
+	_TradeSupplyStrings$entity$actordersupply$en._(TradeSupplyStringsEn root) : this._root = root, super.internal(root);
+
+	final TradeSupplyStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Supply plan of order line (from customer)';
+	@override late final _TradeSupplyStrings$entity$actordersupply$fields$en fields = _TradeSupplyStrings$entity$actordersupply$fields$en._(_root);
+}
+
+// Path: entity.actpursupply
+class _TradeSupplyStrings$entity$actpursupply$en extends TradeSupplyStrings$entity$actpursupply$ja {
+	_TradeSupplyStrings$entity$actpursupply$en._(TradeSupplyStringsEn root) : this._root = root, super.internal(root);
+
+	final TradeSupplyStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Supply of purchase line (to supplier)';
+	@override late final _TradeSupplyStrings$entity$actpursupply$fields$en fields = _TradeSupplyStrings$entity$actpursupply$fields$en._(_root);
+}
+
+// Path: entity.actordersupply.fields
+class _TradeSupplyStrings$entity$actordersupply$fields$en extends TradeSupplyStrings$entity$actordersupply$fields$ja {
+	_TradeSupplyStrings$entity$actordersupply$fields$en._(TradeSupplyStringsEn root) : this._root = root, super.internal(root);
+
+	final TradeSupplyStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get f_target => 'Target';
+	@override String get f_item => 'Item';
+	@override String get f_scene => 'Scene';
+	@override String get f_quantity => 'Quantity';
+	@override String get f_unit_price => 'Unit price';
+	@override String get f_scheduled_at => 'Scheduled date';
+	@override String get f_reason => 'Reason';
+}
+
+// Path: entity.actpursupply.fields
+class _TradeSupplyStrings$entity$actpursupply$fields$en extends TradeSupplyStrings$entity$actpursupply$fields$ja {
+	_TradeSupplyStrings$entity$actpursupply$fields$en._(TradeSupplyStringsEn root) : this._root = root, super.internal(root);
+
+	final TradeSupplyStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get f_target => 'Target';
+	@override String get f_item => 'Item';
+	@override String get f_scene => 'Scene';
+	@override String get f_quantity => 'Quantity';
+	@override String get f_unit_price => 'Unit price';
+	@override String get f_scheduled_at => 'Scheduled date';
+	@override String get f_reason => 'Reason';
+}
+
+/// The flat map containing all translations for locale <en>.
+/// Only for edge cases! For simple maps, use the map function of this library.
+///
+/// The Dart AOT compiler has issues with very large switch statements,
+/// so the map is split into smaller functions (512 entries each).
+extension on TradeSupplyStringsEn {
+	dynamic _flatMapFunction(String path) {
+		return switch (path) {
+			'entity.actordersupply.title' => 'Supply plan of order line (from customer)',
+			'entity.actordersupply.fields.f_target' => 'Target',
+			'entity.actordersupply.fields.f_item' => 'Item',
+			'entity.actordersupply.fields.f_scene' => 'Scene',
+			'entity.actordersupply.fields.f_quantity' => 'Quantity',
+			'entity.actordersupply.fields.f_unit_price' => 'Unit price',
+			'entity.actordersupply.fields.f_scheduled_at' => 'Scheduled date',
+			'entity.actordersupply.fields.f_reason' => 'Reason',
+			'entity.actpursupply.title' => 'Supply of purchase line (to supplier)',
+			'entity.actpursupply.fields.f_target' => 'Target',
+			'entity.actpursupply.fields.f_item' => 'Item',
+			'entity.actpursupply.fields.f_scene' => 'Scene',
+			'entity.actpursupply.fields.f_quantity' => 'Quantity',
+			'entity.actpursupply.fields.f_unit_price' => 'Unit price',
+			'entity.actpursupply.fields.f_scheduled_at' => 'Scheduled date',
+			'entity.actpursupply.fields.f_reason' => 'Reason',
+			_ => null,
+		};
+	}
+}

@@ -1,0 +1,29 @@
+# return_order_context_page画面 - Read(一覧取得クエリ)
+#
+# 画面仕様: gql/*.yaml #ReturnOrderContextPage
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+query ReturnOrderContextPageRead(
+  $first: Int!
+  $offset: Int
+  $filter: TransOrderFilter = {and: []}
+  $orderBy: [TransOrdersOrderBy!]
+  $removed: Boolean = false
+) {
+  allTransOrders(
+    first: $first
+    offset: $offset
+    orderBy: $orderBy
+    filter: { and: [{ remove: { equalTo: $removed } }, $filter] }
+  ) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      transOrderId
+      stakeholderId
+    }
+  }
+}

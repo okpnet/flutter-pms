@@ -591,6 +591,10 @@
         +   ReturnDetail 情報[ReturnDetailPageEdit]
         +   ReturnVisiter 情報[ReturnVisiterPageEdit]
         +   ReturnRegister 登録[ReturnRegisterPageCall]
+        +   ReturnOrderDetail 文脈[ReturnOrderDetailContextPage]
+        +   ReturnOrder 文脈[ReturnOrderContextPage]
+        +   ReturnPurchaseDetail 文脈[ReturnPurchaseDetailContextPage]
+        +   ReturnPurchase 文脈[ReturnPurchaseContextPage]
     1.  sales_model/balance.yaml
         +   OrderDetailBalance 台帳[OrderDetailBalancePage]
         +   OrderDetailSettlement 台帳[OrderDetailSettlementPage]
@@ -620,6 +624,10 @@
         +   SupplyDetail 情報[SupplyDetailPageEdit]
         +   SupplyVisiter 情報[SupplyVisiterPageEdit]
         +   SupplyRegister 登録[SupplyRegisterPageCall]
+        +   SupplyOrderDetail 文脈[SupplyOrderDetailContextPage]
+        +   SupplyOrder 文脈[SupplyOrderContextPage]
+        +   SupplyPurchaseDetail 文脈[SupplyPurchaseDetailContextPage]
+        +   SupplyPurchase 文脈[SupplyPurchaseContextPage]
     1.  system_model/unit.yaml
         +   Unit 台帳[UnitPage]
         +   Unit 情報[UnitPageEdit]

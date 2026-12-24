@@ -1,0 +1,25 @@
+name: entity_operation
+description: "追記のみの操作(DB の関数を呼ぶ操作)を、実体の入力画面として出す共通の部品。受注側・発注側(TradeSide)の違いと、操作の失敗の変換を持つ。"
+version: 0.0.1
+homepage:
+publish_to: "none"
+
+resolution: workspace
+
+environment:
+  sdk: ^3.12.2 # Managed by Melos, change it in the bootstrap config of the root pubspec.yaml
+  flutter: ">=1.17.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  entity_screens:
+    path: ../../ui/entity_screens
+  data_strategist:
+    path: ../../foundation/data_strategist
+  graphql: ^5.2.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0 # Managed by Melos, change it in the bootstrap config of the root pubspec.yaml

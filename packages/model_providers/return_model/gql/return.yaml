@@ -117,3 +117,59 @@ ReturnRegisterPageCall:
     - trans_order_id
     - trans_purchase_id
     - symbol
+
+# ---- 操作の入力に使う、明細・伝票の読み込み(明細の id から、伝票・品目・相手先を引く) ----
+
+# 受注明細(明細の id から、受注・品目を引く)
+ReturnOrderDetailContextPage:
+  kind: read
+  from: trans_order_detail
+  filter: true
+  defaultWhere:
+    - column: remove
+      operator: "="
+      value: false
+  columns:
+    - trans_order_detail_id
+    - trans_order_id
+    - item_id
+
+# 受注(受注の id から、顧客を引く)
+ReturnOrderContextPage:
+  kind: read
+  from: trans_order
+  filter: true
+  defaultWhere:
+    - column: remove
+      operator: "="
+      value: false
+  columns:
+    - trans_order_id
+    - stakeholder_id
+
+# 発注明細(明細の id から、発注・品目を引く)
+ReturnPurchaseDetailContextPage:
+  kind: read
+  from: trans_purchase_detail
+  filter: true
+  defaultWhere:
+    - column: remove
+      operator: "="
+      value: false
+  columns:
+    - trans_purchase_detail_id
+    - trans_purchase_id
+    - item_id
+
+# 発注(発注の id から、仕入先・外注先を引く)
+ReturnPurchaseContextPage:
+  kind: read
+  from: trans_purchase
+  filter: true
+  defaultWhere:
+    - column: remove
+      operator: "="
+      value: false
+  columns:
+    - trans_purchase_id
+    - stakeholder_id

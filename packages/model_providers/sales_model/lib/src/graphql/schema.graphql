@@ -607,10 +607,6 @@ type Mutation {
   shippingRecordRegister(input: ShippingRecordRegisterInput!): ShippingRecordRegisterPayload
 }
 
-type ShippingRecordRegisterPayload {
-  transShippingOrderDetailRecord: TransShippingOrderDetailRecord
-}
-
 type OrderDetailCancelPayload {
   transPlanChange: TransPlanChange
 }
@@ -672,6 +668,10 @@ type SharedDictionaryValue {
 
 type SharedDictionaryValuesConnection {
   nodes: [SharedDictionaryValue]!
+}
+
+type ShippingRecordRegisterPayload {
+  transShippingOrderDetailRecord: TransShippingOrderDetailRecord
 }
 
 type TransOrder {

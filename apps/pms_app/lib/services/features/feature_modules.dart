@@ -12,6 +12,8 @@ import 'package:manual/manual.dart';
 import 'package:maintenance/maintenance.dart';
 import 'package:organization/organization.dart';
 import 'package:plan_change/plan_change.dart';
+import 'package:trade_return/trade_return.dart';
+import 'package:trade_supply/trade_supply.dart';
 import 'package:production_plan/production_plan.dart';
 import 'package:production_process/production_process.dart';
 import 'package:purchasing/purchasing.dart';
@@ -50,6 +52,10 @@ const List<FeatureModule> featureModules = [
   PurchasingModule(),
   ProductionPlanModule(),
   PlanChangeModule(),
+  // 返品(受注明細・発注明細の行の操作「返品」。アプリから外すと、操作は出なくなる)
+  TradeReturnModule(),
+  // 支給(受注明細・発注明細の行の操作「支給」。アプリから外すと、操作は出なくなる)
+  TradeSupplyModule(),
   // 原価(読み取り専用。メニューは品目・作業実績のグループに並ぶ)
   CostModule(),
   ProductionProcessModule(),

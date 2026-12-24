@@ -1,0 +1,197 @@
+import 'dart:async';
+
+import 'package:entity_operation/entity_operation.dart';
+import 'package:entity_screens/entity_screens.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:graphql/client.dart';
+import 'package:trade_supply/src/entities/trade_supply_definitions.dart';
+import 'package:trade_supply/src/graphql/supply_operation_repositories.dart';
+import 'package:trade_supply/trade_supply.dart';
+
+/// 操作名ごとに、決まった応答を返す代役(通信しない)。呼ばれた操作と変数を残す。
+class _FakeLink extends Link {
+  _FakeLink(this.responses);
+
+  final Map<String, Object? Function(Map<String, dynamic> variables)> responses;
+  final List<({String name, Map<String, dynamic> variables})> calls = [];
+
+  @override
+  Stream<Response> request(Request request, [NextLink? forward]) {
+    final Object? first = request.operation.document.definitions.firstOrNull;
+    final name = first == null ? '' : ((first as dynamic).name?.value as String? ?? '');
+    final variables = Map<String, dynamic>.from(request.variables);
+    calls.add((name: name, variables: variables));
+    final r = responses[name];
+    if (r == null) return Stream.value(Response(data: {}, response: const {}));
+    final out = r(variables);
+    if (out is GraphQLError) return Stream.value(Response(errors: [out], response: const {}));
+    return Stream.value(Response(data: _typed(out as Map<String, dynamic>, 'Query'), response: const {}));
+  }
+}
+
+/// 生成された型の読み取りは `__typename` を必ず読むため、応答の各階層に補う。
+Object? _typedValue(Object? v) => v is Map<String, dynamic> ? _typed(v, 'T') : v is List ? [for (final e in v) _typedValue(e)] : v;
+
+Map<String, dynamic> _typed(Map<String, dynamic> m, String name) => {
+  for (final e in m.entries) e.key: _typedValue(e.value),
+  '__typename': m['__typename'] ?? name,
+  // 一覧(nodes)には、件数・ページ情報も要る
+  if (m['nodes'] is List && !m.containsKey('totalCount')) 'totalCount': (m['nodes'] as List).length,
+  if (m['nodes'] is List && !m.containsKey('pageInfo')) 'pageInfo': {'hasNextPage': false, 'hasPreviousPage': false, '__typename': 'PageInfo'},
+};
+
+_FakeLink _link({GraphQLError? registerError}) => _FakeLink({
+  'SupplyOrderDetailContextPageRead': (_) => {
+    'allTransOrderDetails': {
+      'nodes': [
+        {'transOrderDetailId': 'od-1', 'transOrderId': 'o-1', 'itemId': 'item-1'},
+      ],
+    },
+  },
+  'SupplyOrderContextPageRead': (_) => {
+    'allTransOrders': {
+      'nodes': [
+        {'transOrderId': 'o-1', 'stakeholderId': 'cust-1'},
+      ],
+    },
+  },
+  'SupplyPurchaseDetailContextPageRead': (_) => {
+    'allTransPurchaseDetails': {
+      'nodes': [
+        {'transPurchaseDetailId': 'pd-1', 'transPurchaseId': 'p-1', 'itemId': 'item-2'},
+      ],
+    },
+  },
+  'SupplyPurchaseContextPageRead': (_) => {
+    'allTransPurchases': {
+      'nodes': [
+        {'transPurchaseId': 'p-1', 'stakeholderId': 'sup-1'},
+      ],
+    },
+  },
+  'SupplyRegisterPageCall': (_) =>
+      registerError ??
+      {
+        'supplyRegister': {
+          'transSupply': {
+            'transSupplyId': 'sup-id-1',
+            'code': null,
+            'supplyAt': null,
+            'stakeholderId': 'cust-1',
+            'receive': true,
+            'counterpartOwns': true,
+            'companyOwns': false,
+            'transOrderId': null,
+            'transPurchaseId': null,
+            'symbol': null,
+          },
+        },
+      },
+});
+
+SupplyRegisterRepository _repo(TradeSide side, _FakeLink link) {
+  final client = GraphQLClient(link: link, cache: GraphQLCache());
+  return SupplyRegisterRepository(
+    supplyOperationDefinition(side),
+    side,
+    client,
+    SupplyContextReader(client),
+  );
+}
+
+EntityRecord _input(String target, SupplyScene scene, {String price = '', String date = ''}) => EntityRecord(
+  id: '',
+  values: {'target': target, 'scene': scene.label, 'quantity': '5', 'unit_price': price, 'scheduled_at': date, 'reason': ''},
+);
+
+void main() {
+  group('場面', () {
+    test('側ごとに選べる場面が決まり、boolean の組になる(両方の所有は無い)', () {
+      expect(SupplyScene.of(TradeSide.order), [SupplyScene.customerSupplyPlan]);
+      expect(SupplyScene.of(TradeSide.purchase), [SupplyScene.freeToSupplier, SupplyScene.paidToSupplier]);
+      for (final s in SupplyScene.values) {
+        expect(s.counterpartOwns && s.companyOwns, isFalse, reason: s.name);
+        expect(SupplyScene.byLabel(s.label), s);
+      }
+      expect(SupplyScene.customerSupplyPlan.receive, isTrue);
+      expect(SupplyScene.freeToSupplier.counterpartOwns, isFalse);
+      expect(SupplyScene.paidToSupplier.counterpartOwns, isTrue);
+      expect(SupplyScene.byLabel('無い場面'), isNull);
+    });
+  });
+
+  group('定義', () {
+    test('操作の実体は側ごとに 1 つ。場面の選択肢は側ごと', () {
+      expect(tradeSupplyDefinitions.map((d) => d.key), ['actordersupply', 'actpursupply']);
+      expect(supplyOperationKeyOf(TradeSide.purchase), 'actpursupply');
+      final order = tradeSupplyDefinitions.first;
+      expect(order.field('scene')!.options, [SupplyScene.customerSupplyPlan.label]);
+      expect(tradeSupplyDefinitions.last.field('scene')!.options, hasLength(2));
+      expect(order.inMenu, isFalse);
+    });
+
+    test('機能が登録簿へ足す行の操作: 受注明細・発注明細に、名称(日本語・英語)つきで出る', () {
+      const module = TradeSupplyModule();
+      final catalog = EntityCatalog()
+        ..register(InMemoryEntityRepository(const EntityDefinition(key: 'orderdetail', fields: [])))
+        ..register(InMemoryEntityRepository(const EntityDefinition(key: 'purdetail', fields: [])));
+      for (final e in module.rowActionContributions.entries) {
+        catalog.contributeRowActions(e.key, e.value);
+      }
+      final a = catalog.definition('orderdetail')!.rowActions.single;
+      expect(a.target, 'actordersupply');
+      expect(a.labelFor('ja'), '支給予定');
+      expect(a.labelFor('en'), 'Supply plan');
+      expect(a.visibleFor(const EntityRecord(id: 'x', values: {'cancel_closed': flagOn})), isFalse);
+      expect(catalog.definition('purdetail')!.rowActions.single.target, 'actpursupply');
+    });
+  });
+
+  group('支給の登録(通信は代役)', () {
+    test('受注側: 顧客から受ける予定。受け取り・相手先の所有の boolean と、受注側の明細で送る', () async {
+      final link = _link();
+      final saved = await _repo(TradeSide.order, link).save(_input('od-1', SupplyScene.customerSupplyPlan, date: '2026-12-31'));
+      expect(saved.id, 'sup-id-1');
+      final v = link.calls.singleWhere((c) => c.name == 'SupplyRegisterPageCall').variables;
+      expect(v['pStakeholderId'], 'cust-1');
+      expect([v['pReceive'], v['pCounterpartOwns'], v['pCompanyOwns']], [true, true, false]);
+      expect(v['pOrderId'], 'o-1');
+      expect(v.containsKey('pPurchaseId'), isFalse);
+      expect(v['pDetails'], '[{"item_id":"item-1","quantity":"5","scheduled_at":"2026-12-31T00:00:00","order_detail_id":"od-1"}]');
+    });
+
+    test('発注側: 有償で渡す予定は、単価つき。相手先の所有が true。無償は false', () async {
+      final link = _link();
+      await _repo(TradeSide.purchase, link).save(_input('pd-1', SupplyScene.paidToSupplier, price: '120'));
+      await _repo(TradeSide.purchase, link).save(_input('pd-1', SupplyScene.freeToSupplier));
+      final calls = link.calls.where((c) => c.name == 'SupplyRegisterPageCall').toList();
+      expect([calls[0].variables['pReceive'], calls[0].variables['pCounterpartOwns']], [false, true]);
+      expect(calls[0].variables['pPurchaseId'], 'p-1');
+      expect(calls[0].variables['pDetails'], '[{"item_id":"item-2","quantity":"5","unit_price":"120","purchase_detail_id":"pd-1"}]');
+      expect(calls[1].variables['pCounterpartOwns'], isFalse);
+      expect(calls[1].variables['pDetails'], '[{"item_id":"item-2","quantity":"5","purchase_detail_id":"pd-1"}]');
+    });
+
+    test('別の側の場面・知らない場面は、場面の項目のエラー。DB は呼ばない', () async {
+      final link = _link();
+      await expectLater(
+        _repo(TradeSide.order, link).save(_input('od-1', SupplyScene.freeToSupplier)),
+        throwsA(isA<EntityValidationException>()),
+      );
+      expect(link.calls, isEmpty);
+    });
+
+    test('DB の errcode: OPR03 は実行できない。明細が無いときは対象なし', () async {
+      GraphQLError err(String code) => GraphQLError(message: 'x', extensions: {'exception': {'errcode': code}});
+      await expectLater(
+        _repo(TradeSide.order, _link(registerError: err('OPR03'))).save(_input('od-1', SupplyScene.customerSupplyPlan)),
+        throwsA(isA<EntityFailureException>().having((e) => e.kind, 'kind', EntityFailureKind.notAllowed)),
+      );
+      final none = _FakeLink({'SupplyOrderDetailContextPageRead': (_) => {'allTransOrderDetails': {'nodes': []}}});
+      await expectLater(
+        _repo(TradeSide.order, none).save(_input('x', SupplyScene.customerSupplyPlan)),
+        throwsA(isA<EntityFailureException>().having((e) => e.kind, 'kind', EntityFailureKind.notFound)),
+      );
+    });
+  });
+}

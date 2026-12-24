@@ -303,6 +303,7 @@ class RowAction {
     this.initialValues = const {},
     this.whenAny = const [],
     this.whenNone = const [],
+    this.labels = const {},
   });
 
   /// ボタンの識別子(名称を引くキー。実体の項目のキーと重ならない名前にする)。
@@ -322,6 +323,15 @@ class RowAction {
   /// ボタンを出さない条件(この行の真偽の項目のキー)。どれもオンでない([flagOn] でない)行にだけボタンを出す。空のときは条件なし。
   /// 「停止中でないときだけ停止」のように、状態を真偽の列で判定して、使えない操作を出さないため([whenAny] と併用できる。両方を満たす行に出す)。
   final List<String> whenNone;
+
+  /// ボタンの名称(言語コード → 名称)。別の機能が足した操作([EntityCatalog.contributeRowActions])は、相手の機能の言語ファイルに名称が無いため、自分で持つ。
+  /// 空のときは、台帳の機能の名称([EntityLabels.field])を使う。
+  final Map<String, String> labels;
+
+  /// [languageCode] のボタンの名称。[labels] が空なら null。無い言語は日本語、それも無ければ最初の名称。
+  String? labelFor(String languageCode) => labels.isEmpty
+      ? null
+      : labels[languageCode] ?? labels['ja'] ?? labels.values.first;
 
   /// この行にボタンを出すか。
   bool visibleFor(EntityRecord record) =>
@@ -343,6 +353,7 @@ class RowAction {
     'initialValues': initialValues,
     if (whenAny.isNotEmpty) 'whenAny': whenAny,
     if (whenNone.isNotEmpty) 'whenNone': whenNone,
+    if (labels.isNotEmpty) 'labels': labels,
   };
 }
 
@@ -417,6 +428,33 @@ class EntityDefinition {
 
   /// 台帳の各行に出すボタン(別の実体の新規登録を開く)。
   final List<RowAction> rowActions;
+
+  /// 行の操作を足した定義を返す(同じキーの操作は足さない)。別の機能が、自分の操作を、他の機能の実体へ足すときに使う。
+  EntityDefinition withExtraRowActions(List<RowAction> extra) {
+    final known = {for (final a in rowActions) a.key};
+    return EntityDefinition(
+      key: key,
+      fields: fields,
+      owner: owner,
+      isTree: isTree,
+      treeTitle: treeTitle,
+      treeTags: treeTags,
+      inlineInOwner: inlineInOwner,
+      uniqueKeys: uniqueKeys,
+      reverseLists: reverseLists,
+      nest: nest,
+      viewOnly: viewOnly,
+      rowActions: [
+        ...rowActions,
+        for (final a in extra)
+          if (known.add(a.key)) a,
+      ],
+      inMenu: inMenu,
+      compactFlags: compactFlags,
+      confirmSave: confirmSave,
+      dimWhen: dimWhen,
+    );
+  }
 
   /// 親の編集画面の下に表示する子の台帳か。
   bool get isChild => owner != null;

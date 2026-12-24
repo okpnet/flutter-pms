@@ -12,6 +12,8 @@ import 'package:pbapi/pbapi.dart';
 import 'package:pms_graphql/pms_graphql.dart'
     show AuditUser, AuditUserSource, SessionUnavailableException;
 import 'package:plan_change/plan_change.dart' show planChangeRepositories;
+import 'package:trade_return/trade_return.dart' show tradeReturnRepositories;
+import 'package:trade_supply/trade_supply.dart' show tradeSupplyRepositories;
 import 'package:cost/cost.dart' show costRepositories;
 import 'package:production_plan/production_plan.dart'
     show productionPlanRepositories;
@@ -246,6 +248,10 @@ List<Override> graphqlOverrides() => [
       ...productionPlanRepositories(client, auditUser: auditUser),
       // 計画変更: 計画変更の履歴・未処置一覧(読み取り専用。boolean の列で種類・動き・処置を出す)
       ...planChangeRepositories(client),
+      // 返品: 受注明細・発注明細の返品の入力(DB の関数 return_register)と、返品区分の選択肢
+      ...tradeReturnRepositories(client),
+      // 支給: 受注明細・発注明細の支給予定の入力(DB の関数 supply_register)
+      ...tradeSupplyRepositories(client),
       // 原価: 標準原価・在庫評価額・ロットの評価額(読み取り専用。DB のビューの値のまま)
       ...costRepositories(client),
       // システム: 単位(書き込みは更新者つき。名称・読み・略称は言語コード ja の値)

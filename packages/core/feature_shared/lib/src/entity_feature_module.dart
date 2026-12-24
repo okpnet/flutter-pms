@@ -244,6 +244,10 @@ abstract class EntityFeatureModule
   /// 登録簿へ、この機能の実体を登録した後に行う追加の登録(参照先の選択肢など)。
   void registerLookups(EntityCatalog catalog, Ref ref) {}
 
+  /// 他の機能の実体の台帳に足す行の操作(実体のキー → 操作)。この機能がアプリに入っているときだけ、相手の台帳に操作が出る
+  /// (例: 返品の機能が、受注明細の「返品」を足す。相手の機能は、この機能を知らない)。
+  Map<String, List<RowAction>> get rowActionContributions => const {};
+
   static const _filterPrefix = 'f.';
   static const _initialPrefix = 'd.';
 
@@ -402,6 +406,9 @@ abstract class EntityFeatureModule
       if (keys.contains(override.definition.key)) catalog.register(override);
     }
     registerLookups(catalog, ref);
+    for (final e in rowActionContributions.entries) {
+      catalog.contributeRowActions(e.key, e.value);
+    }
     // 照会のタブ(閲覧のみの台帳を、メニューのグループごとにまとめた画面)の中身の元
     final sources = ref.read(inquiryTabSourcesProvider);
     for (final d in definitions) {

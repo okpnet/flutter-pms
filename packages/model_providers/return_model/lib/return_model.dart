@@ -20,3 +20,7 @@ export 'src/graphql/return_visiter_page/return_visiter_page_edit.graphql.dart';
 export 'src/graphql/return_visiter_page/return_visiter_page_read.graphql.dart';
 export 'src/graphql/return_visiter_page/return_visiter_page_remove.graphql.dart';
 export 'src/graphql/schema.graphql.dart';
+export 'src/graphql/return_order_detail_context_page/return_order_detail_context_page_read.graphql.dart';
+export 'src/graphql/return_order_context_page/return_order_context_page_read.graphql.dart';
+export 'src/graphql/return_purchase_detail_context_page/return_purchase_detail_context_page_read.graphql.dart';
+export 'src/graphql/return_purchase_context_page/return_purchase_context_page_read.graphql.dart';

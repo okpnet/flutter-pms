@@ -1,0 +1,23 @@
+# 支給の実体と項目の表示名(日本語。基準言語)。
+# 項目名は DB の列のコメント(schema.graphql)に合わせる。コメントの無いもの(対象・場面)は仮(doc/log に記録)。
+entity:
+  actordersupply:
+    title: "受注明細の支給予定(顧客から)"
+    fields:
+      f_target: "対象"
+      f_item: "品目"
+      f_scene: "場面"
+      f_quantity: "数量"
+      f_unit_price: "単価"
+      f_scheduled_at: "予定日"
+      f_reason: "理由"
+  actpursupply:
+    title: "発注明細の支給(発注先へ)"
+    fields:
+      f_target: "対象"
+      f_item: "品目"
+      f_scene: "場面"
+      f_quantity: "数量"
+      f_unit_price: "単価"
+      f_scheduled_at: "予定日"
+      f_reason: "理由"

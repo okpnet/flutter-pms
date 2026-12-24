@@ -1,0 +1,29 @@
+entity:
+  actorderreturn:
+    title: "Return of order line (from customer)"
+    fields:
+      f_target: "Target"
+      f_item: "Item"
+      f_return_kind: "Return kind"
+      f_quantity: "Quantity"
+      f_replacement: "With replacement"
+      f_reason: "Reason"
+  actpurreturn:
+    title: "Return of purchase line (to supplier)"
+    fields:
+      f_target: "Target"
+      f_item: "Item"
+      f_return_kind: "Return kind"
+      f_quantity: "Quantity"
+      f_replacement: "With replacement"
+      f_reason: "Reason"
+  returnkindreceive:
+    title: "Return kind (from customer)"
+    fields:
+      f_code: "Code"
+      f_name: "Name"
+  returnkindsend:
+    title: "Return kind (to supplier)"
+    fields:
+      f_code: "Code"
+      f_name: "Name"

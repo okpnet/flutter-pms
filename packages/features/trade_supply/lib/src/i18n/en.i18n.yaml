@@ -1,0 +1,21 @@
+entity:
+  actordersupply:
+    title: "Supply plan of order line (from customer)"
+    fields:
+      f_target: "Target"
+      f_item: "Item"
+      f_scene: "Scene"
+      f_quantity: "Quantity"
+      f_unit_price: "Unit price"
+      f_scheduled_at: "Scheduled date"
+      f_reason: "Reason"
+  actpursupply:
+    title: "Supply of purchase line (to supplier)"
+    fields:
+      f_target: "Target"
+      f_item: "Item"
+      f_scene: "Scene"
+      f_quantity: "Quantity"
+      f_unit_price: "Unit price"
+      f_scheduled_at: "Scheduled date"
+      f_reason: "Reason"

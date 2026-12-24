@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'definition.dart';
 import 'record.dart';
 import 'repository.dart';
+import 'row_action_contributed_repository.dart';
 
 /// 参照先の選択肢を返す処理。専用の画面を持つ実体(顧客・配送区分など)も、これで参照される側になれる。
 typedef EntityOptionsLoader = Future<List<EntityOption>> Function();
@@ -20,7 +21,29 @@ class EntityCatalog {
 
   /// 実体を登録する。同じキーは後から登録したもので置き換える(GraphQL 版への差し替え)。
   void register(IEntityRepository repository) {
-    _repositories[repository.definition.key] = repository;
+    final key = repository.definition.key;
+    final extra = _rowActionContributions[key];
+    _repositories[key] = extra == null || extra.isEmpty
+        ? repository
+        : RowActionContributedRepository(repository, extra);
+  }
+
+  final Map<String, List<RowAction>> _rowActionContributions = {};
+
+  /// 別の機能の実体([entityKey])の台帳に、行の操作を足す(例: 返品の機能が、受注明細の「返品」を足す)。
+  ///
+  /// 足す側の機能がアプリに入っていなければ、操作は出ない(機能の追加・削除で、相手の機能を変えない)。
+  /// 実体の登録の前後どちらで呼んでもよい。同じキーの操作は 1 つだけ。
+  void contributeRowActions(String entityKey, List<RowAction> actions) {
+    final known = _rowActionContributions.putIfAbsent(entityKey, () => []);
+    for (final a in actions) {
+      if (!known.any((k) => k.key == a.key)) known.add(a);
+    }
+    final current = _repositories[entityKey];
+    if (current != null) {
+      final inner = current is RowActionContributedRepository ? current.inner : current;
+      _repositories[entityKey] = RowActionContributedRepository(inner, known);
+    }
   }
 
   /// 専用の画面を持つ実体を、参照先として登録する(選択肢だけ返す)。

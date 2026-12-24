@@ -326,7 +326,8 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
                       if (mounted) _reload();
                     },
                     child: Text(
-                      widget.scope.labels.field(widget.entityKey, a.key),
+                      a.labelFor(Localizations.localeOf(context).languageCode) ??
+                          widget.scope.labels.field(widget.entityKey, a.key),
                     ),
                   ),
               ],

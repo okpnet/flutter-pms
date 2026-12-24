@@ -20,3 +20,7 @@ export 'src/graphql/supply_visiter_page/supply_visiter_page_create.graphql.dart'
 export 'src/graphql/supply_visiter_page/supply_visiter_page_edit.graphql.dart';
 export 'src/graphql/supply_visiter_page/supply_visiter_page_read.graphql.dart';
 export 'src/graphql/supply_visiter_page/supply_visiter_page_remove.graphql.dart';
+export 'src/graphql/supply_order_detail_context_page/supply_order_detail_context_page_read.graphql.dart';
+export 'src/graphql/supply_order_context_page/supply_order_context_page_read.graphql.dart';
+export 'src/graphql/supply_purchase_detail_context_page/supply_purchase_detail_context_page_read.graphql.dart';
+export 'src/graphql/supply_purchase_context_page/supply_purchase_context_page_read.graphql.dart';
