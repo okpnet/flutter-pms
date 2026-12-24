@@ -265,7 +265,7 @@
             +   生産計画明細[WorkPlanPage]
                 +   生産計画明細情報[WorkPlanPageEdit]
 1.  充当計画
-    +   引当予約台帳[ProductRezPage,PurchaseRezPage]
+    +   引当予約台帳[ProductRezPage,PurchaseRezPage,ProductRezLedgerPage,PurchaseRezLedgerPage]
         +   生産引当予約情報[ProductRezPageEdit]
         +   購買引当予約情報[PurchaseRezPageEdit]
 1.  工程計画
