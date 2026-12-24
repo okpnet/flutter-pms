@@ -20,7 +20,7 @@ CREATE OR REPLACE FUNCTION tests.supply_receive(
 DECLARE
     v_st record;
     v_pass numeric := COALESCE(p_pass_qty, 0); v_fail numeric := COALESCE(p_fail_qty, 0);
-    v_det tests.trans_supply_detail; v_sup tests.trans_supply; v_bal tests.v_supply_detail_balance;
+    v_det tests.trans_supply_detail; v_sup tests.trans_supply; v_bal record;
     v_lot tests.trans_visiter; v_title uuid; v_text uuid; v_complaint uuid;
 BEGIN
     SELECT * INTO v_st FROM tests.op_staff(p_staff_id);
