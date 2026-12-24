@@ -7,7 +7,7 @@ import 'repository.dart';
 /// 取得元に、別の機能が足した行の操作を、定義だけに加えて包む。読み書きは元の取得元に任せる。
 ///
 /// パターン: Decorator
-class RowActionContributedRepository implements IEntityRepository {
+class RowActionContributedRepository implements IFilterableEntityRepository {
   RowActionContributedRepository(this.inner, List<RowAction> extra)
     : definition = inner.definition.withExtraRowActions(extra);
 
@@ -24,6 +24,17 @@ class RowActionContributedRepository implements IEntityRepository {
     Expression? predicate,
     SortExpression? orders,
   }) => inner.find(take: take, skip: skip, predicate: predicate, orders: orders);
+
+  /// 元の取得元が絞り込みを渡せるときは渡し、渡せないときは全件を読んで絞る。
+  @override
+  Future<List<EntityRecord>> findFiltered(Map<String, String> filter, {required int take}) async {
+    final i = inner;
+    if (i is IFilterableEntityRepository) return i.findFiltered(filter, take: take);
+    return [
+      for (final r in await i.find(take: take))
+        if (filter.entries.every((e) => r.valueOf(e.key) == e.value)) r,
+    ];
+  }
 
   @override
   Future<EntityRecord?> findById(String id) => inner.findById(id);

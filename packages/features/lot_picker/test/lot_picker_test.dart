@@ -68,4 +68,13 @@ void main() {
     expect(() => repo.save(r), throwsUnsupportedError);
     expect(() => repo.remove('lot-1'), throwsUnsupportedError);
   });
+
+  test('品目の絞り込みは DB へ渡す(itemId)。ほかの項目の条件は取得後に絞る', () async {
+    final link = _FakeLink();
+    final repo = LotPickRepository(GraphQLClient(link: link, cache: GraphQLCache()));
+    expect((await repo.findFiltered({'item': 'item-1'}, take: 10)).single.id, 'lot-1');
+    expect(link.calls.last['filter'].toString(), contains('item-1'));
+    // 品目が合わない行は、取得後に外れる
+    expect(await repo.findFiltered({'item': 'item-1', 'held': ''}, take: 10), isEmpty);
+  });
 }

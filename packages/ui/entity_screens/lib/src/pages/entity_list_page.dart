@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../catalog.dart';
 import '../definition.dart';
 import '../record.dart';
+import '../repository.dart';
 import 'entity_scope.dart';
 
 /// 実体の台帳(テーブル構造。ツリーの実体はツリー構造)。
@@ -108,7 +109,9 @@ class _EntityListPageState extends State<EntityListPage> {
     final options = await loadReferenceOptions(catalog, repository.definition);
     _layout ??= await widget.scope.columnLayouts?.load(widget.entityKey);
     final records = [
-      for (final r in await repository.find(take: 100000))
+      for (final r in await (repository is IFilterableEntityRepository && widget.filter.isNotEmpty
+          ? repository.findFiltered(widget.filter, take: 100000)
+          : repository.find(take: 100000)))
         if (widget.filter.entries.every((e) => r.valueOf(e.key) == e.value)) r,
     ];
     return _Loaded(

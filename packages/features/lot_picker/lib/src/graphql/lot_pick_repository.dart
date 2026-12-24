@@ -17,7 +17,7 @@ List<IEntityRepository> lotPickerRepositories(GraphQLClient client) => [
 /// 抽出条件・並び順は無視する(絞り込み(品目など)と並べ替えは画面側)。
 ///
 /// パターン: Adapter(ビューの行 → 画面の [EntityRecord])
-class LotPickRepository implements IEntityRepository {
+class LotPickRepository implements IFilterableEntityRepository {
   LotPickRepository(this._client);
 
   final GraphQLClient _client;
@@ -25,16 +25,17 @@ class LotPickRepository implements IEntityRepository {
   @override
   EntityDefinition get definition => lotPickDefinition;
 
-  Future<List<EntityRecord>> _read(int first, int offset, {String? id}) async {
+  Future<List<EntityRecord>> _read(int first, int offset, {String? id, String? itemId}) async {
     final result = await _client.query$CostVisiterValuationPageRead(
       Options$Query$CostVisiterValuationPageRead(
         variables: Variables$Query$CostVisiterValuationPageRead(
           first: first,
           offset: offset,
-          filter: id == null
+          filter: id == null && itemId == null
               ? null
               : Input$VVisiterValuationFilter(
-                  transVisiterId: Input$UUIDFilter(equalTo: id),
+                  transVisiterId: id == null ? null : Input$UUIDFilter(equalTo: id),
+                  itemId: itemId == null ? null : Input$UUIDFilter(equalTo: itemId),
                 ),
           orderBy: [Enum$VVisiterValuationsOrderBy.SYMBOL_ASC],
         ),
@@ -76,6 +77,17 @@ class LotPickRepository implements IEntityRepository {
     Expression? predicate,
     SortExpression? orders,
   }) => _read(take, skip);
+
+  /// 品目(`item`)の絞り込みは DB へ渡す(`itemId`)。ほかの項目は取得後に画面が絞る。
+  @override
+  Future<List<EntityRecord>> findFiltered(Map<String, String> filter, {required int take}) async {
+    final item = filter['item'];
+    final rows = await _read(take, 0, itemId: item == null || item.isEmpty ? null : item);
+    return [
+      for (final r in rows)
+        if (filter.entries.every((e) => r.valueOf(e.key) == e.value)) r,
+    ];
+  }
 
   @override
   Future<EntityRecord?> findById(String id) async =>

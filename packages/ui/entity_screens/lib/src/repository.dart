@@ -7,6 +7,14 @@ import 'file_transfer.dart';
 import 'record.dart';
 import 'updater.dart';
 
+/// 絞り込み([filter]。項目のキー → 値。完全一致)を、取得元(DB)へ渡せる取得元。
+///
+/// 件数の多い台帳(ロットなど)が、全件を読まずに済むよう実装する。実装しない取得元は、
+/// 一覧の画面が全件を読んでから同じ条件で絞る。実装する場合も、画面は同じ条件で絞り直す(結果は同じ)。
+abstract interface class IFilterableEntityRepository implements IEntityRepository {
+  Future<List<EntityRecord>> findFiltered(Map<String, String> filter, {required int take});
+}
+
 /// 実体の取得元(Repository)。一覧は [IDataRepository] で取得し、1件の取得・保存・削除を足す。
 ///
 /// id は GraphQL の UUID を文字列として扱う。GraphQL 版は同じインターフェイスを実装し、
