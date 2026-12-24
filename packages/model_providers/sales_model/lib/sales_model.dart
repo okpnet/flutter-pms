@@ -32,6 +32,7 @@ export 'src/graphql/order_detail_page/order_detail_page_remove.graphql.dart';
 export 'src/graphql/order_detail_page/order_detail_page_rfe.graphql.dart';
 export 'src/graphql/order_detail_set_stop_page/order_detail_set_stop_page_call.graphql.dart';
 export 'src/graphql/order_detail_settle_page/order_detail_settle_page_call.graphql.dart';
+export 'src/graphql/shipping_record_register_page/shipping_record_register_page_call.graphql.dart';
 export 'src/graphql/order_detail_settlement_page/order_detail_settlement_page_create.graphql.dart';
 export 'src/graphql/order_detail_settlement_page/order_detail_settlement_page_edit.graphql.dart';
 export 'src/graphql/order_detail_settlement_page/order_detail_settlement_page_read.graphql.dart';

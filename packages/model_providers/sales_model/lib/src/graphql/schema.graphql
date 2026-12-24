@@ -604,6 +604,11 @@ type Mutation {
   orderDetailChange(input: OrderDetailChangeInput!): OrderDetailChangePayload
   orderDetailSetStop(input: OrderDetailSetStopInput!): OrderDetailSetStopPayload
   orderDetailSettle(input: OrderDetailSettleInput!): OrderDetailSettlePayload
+  shippingRecordRegister(input: ShippingRecordRegisterInput!): ShippingRecordRegisterPayload
+}
+
+type ShippingRecordRegisterPayload {
+  transShippingOrderDetailRecord: TransShippingOrderDetailRecord
 }
 
 type OrderDetailCancelPayload {
@@ -1940,6 +1945,14 @@ input SharedDictionaryValueFk1InverseInput {
 input SharedDictionaryValueFk1SharedDictionaryValueCreateInput {
   sharedLanguageCodeId: UUID
   dictionaryValue: String!
+}
+
+input ShippingRecordRegisterInput {
+  pShippingOrderDetailId: UUID
+  pShippingQuantity: BigFloat
+  pShippingDate: Datetime
+  pStaffId: UUID
+  pRemarks: String
 }
 
 input StringFilter {

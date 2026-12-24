@@ -2,7 +2,7 @@
   "formatVersion": 3,
   "appVersion": "0.1.0",
   "id": 538067658,
-  "nextId": 6421,
+  "nextId": 6422,
   "properties": {
     "outputFileName": "pms_test",
     "outputFolder": "",
@@ -10354,6 +10354,30 @@
         151,
         811,
         3097
+      ],
+      "schema": "tests"
+    },
+    {
+      "id": 6421,
+      "kind": "function",
+      "name": "shipping_record_register",
+      "external": false,
+      "call": {
+        "postgresql": "",
+        "mysql": "",
+        "sqlserver": "",
+        "sqlite": ""
+      },
+      "bodies": {
+        "postgresql": "CREATE OR REPLACE FUNCTION tests.shipping_record_register(\n    p_shipping_order_detail_id uuid,\n    p_shipping_quantity numeric,\n    p_shipping_date timestamp DEFAULT NULL,\n    p_staff_id uuid DEFAULT NULL,\n    p_remarks varchar DEFAULT NULL\n) RETURNS tests.trans_shipping_order_detail_record AS $$\nDECLARE\n    v_st record; v_sd tests.trans_shipping_order_detail; v_bal record;\n    v_row tests.trans_shipping_order_detail_record;\nBEGIN\n    SELECT * INTO v_st FROM tests.op_staff(p_staff_id);\n    SELECT * INTO v_sd FROM tests.trans_shipping_order_detail\n    WHERE trans_shipping_order_detail_id = p_shipping_order_detail_id FOR UPDATE;\n    IF NOT FOUND THEN\n        RAISE EXCEPTION '出荷オーダー明細が見つかりません (%)', p_shipping_order_detail_id USING ERRCODE = 'OPR01';\n    END IF;\n    IF v_sd.remove IS TRUE THEN\n        RAISE EXCEPTION '取り消し済みの出荷オーダー明細です' USING ERRCODE = 'OPR03';\n    END IF;\n    IF p_shipping_quantity IS NULL OR p_shipping_quantity <= 0 THEN\n        RAISE EXCEPTION '出荷数量は 0 より大きくしてください: %', p_shipping_quantity USING ERRCODE = 'OPR02';\n    END IF;\n    -- 同じ受注明細への同時の登録を直列にする(残の判定の競合を防ぐ)\n    PERFORM 1 FROM tests.trans_order_detail WHERE trans_order_detail_id = v_sd.trans_order_detail_id FOR UPDATE;\n    SELECT * INTO v_bal FROM tests.v_order_detail_balance WHERE trans_order_detail_id = v_sd.trans_order_detail_id;\n    IF NOT FOUND THEN\n        RAISE EXCEPTION '受注明細が見つかりません (%)', v_sd.trans_order_detail_id USING ERRCODE = 'OPR01';\n    END IF;\n    IF v_bal.stop IS TRUE THEN\n        RAISE EXCEPTION '停止中の受注明細には出荷実績を登録できません' USING ERRCODE = 'OPR03';\n    END IF;\n    IF v_bal.cancel_closed IS TRUE THEN\n        RAISE EXCEPTION '全部キャンセル済みの受注明細には出荷実績を登録できません' USING ERRCODE = 'OPR03';\n    END IF;\n    IF p_shipping_quantity > v_bal.remaining_quantity THEN\n        RAISE EXCEPTION '出荷数量が受注明細の残(%)を超えています: %', v_bal.remaining_quantity, p_shipping_quantity\n            USING ERRCODE = 'OPR02';\n    END IF;\n    INSERT INTO tests.trans_shipping_order_detail_record (\n        trans_shipping_order_detail_id, shipping_date, shipping_quantity, remarks, update_user_id, update_user_history_id)\n    VALUES (p_shipping_order_detail_id, COALESCE(p_shipping_date, now()), p_shipping_quantity, p_remarks,\n        v_st.staff_id, v_st.staff_history_id)\n    RETURNING * INTO v_row;\n    RETURN v_row;\nEND\n$$ LANGUAGE plpgsql VOLATILE;"
+      },
+      "comment": "出荷実績の登録(追記のみ)。出荷数量は 0 より大きく、受注明細の残(v_order_detail_balance.remaining_quantity)以下。停止中・全部キャンセル済み・取り消し済みの出荷オーダー明細は登録できない(1トランザクション)。戻り値は出荷明細実績",
+      "args": "uuid, numeric, timestamp, uuid, varchar",
+      "dependsOnTableIds": [
+        811,
+        3077,
+        3097,
+        3867
       ],
       "schema": "tests"
     },

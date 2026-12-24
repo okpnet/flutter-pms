@@ -213,3 +213,15 @@ ShippingOrderDetailPageCreate:
     - remarks
     - update_user_id
     - update_user_history_id
+
+# 出荷実績の登録(追記のみ。1 トランザクション)。数量は受注明細の残以下。停止中・全部キャンセル済みは登録できない(OPR03)。残の超過・0 以下は OPR02
+ShippingRecordRegisterPageCall:
+  kind: function
+  mutation: shippingRecordRegister
+  returns: transShippingOrderDetailRecord
+  columns:
+    - trans_shipping_order_detail_record_id
+    - trans_shipping_order_detail_id
+    - shipping_date
+    - shipping_quantity
+    - symbol

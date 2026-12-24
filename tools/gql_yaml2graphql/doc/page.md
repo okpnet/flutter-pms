@@ -605,6 +605,7 @@
     1.  sales_model/shipping_order.yaml
         +   ShippingOrder 登録[ShippingOrderPageCreate]
         +   ShippingOrderDetail 登録[ShippingOrderDetailPageCreate]
+        +   ShippingRecordRegister 登録[ShippingRecordRegisterPageCall]
     1.  shared_master_model/stakeholder_page.yaml
         +   Stakeholder 台帳[StakeholderPage]
         +   Stakeholder 情報[StakeholderPageEdit]
