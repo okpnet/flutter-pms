@@ -105,6 +105,7 @@ class FieldDefinition {
     this.gt,
     this.le,
     this.lt,
+    this.scale,
     this.notBefore,
     this.exclusiveWith,
     this.optionFilters = const [],
@@ -166,6 +167,10 @@ class FieldDefinition {
   final num? le;
   final num? lt;
 
+  /// 数値の小数の桁数の上限(DB の列の scale)。これを超える入力は、保存時に丸められるため拒否する
+  /// ([EntityFieldError.tooManyDecimals])。null は検査しない。
+  final int? scale;
+
   /// [FieldKind.date] が、同じ実体の別の日付の項目(キー)以降でなければならない
   /// (例: 到着予定日は予定日以降)。どちらかが空のときは検証しない。
   final String? notBefore;
@@ -219,6 +224,7 @@ class FieldDefinition {
     'gt': gt,
     'le': le,
     'lt': lt,
+    if (scale != null) 'scale': scale,
     'notBefore': notBefore,
     'exclusiveWith': exclusiveWith,
     'optionFilters': [for (final o in optionFilters) o.toJson()],

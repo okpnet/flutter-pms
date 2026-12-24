@@ -85,6 +85,7 @@ validation:
   notAboveMinimum: Enter a value greater than $min
   aboveMaximum: Enter $max or less
   notBelowMaximum: Enter a value less than $max
+  tooManyDecimals: Enter at most $max decimal places
   beforeOtherDate: Enter a date on or after $other
   bothSelected: Select only one of them
   lockedByChildren: Cannot be turned off while $child exists

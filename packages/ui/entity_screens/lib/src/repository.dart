@@ -204,7 +204,20 @@ class InMemoryEntityRepository implements IEntityRepository {
     if (f.gt != null && n <= f.gt!) return EntityFieldError.notAboveMinimum;
     if (f.le != null && n > f.le!) return EntityFieldError.aboveMaximum;
     if (f.lt != null && n >= f.lt!) return EntityFieldError.notBelowMaximum;
+    if (f.scale != null && _decimals(value) > f.scale!) {
+      return EntityFieldError.tooManyDecimals;
+    }
     return null;
+  }
+
+  /// 小数点以下の桁数(末尾の 0 は数えない。指数表記は展開した桁)。
+  static int _decimals(String value) {
+    final m = RegExp(r'^[+-]?(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$').firstMatch(value.trim());
+    if (m == null) return 0;
+    final frac = (m.group(2) ?? '').replaceFirst(RegExp(r'0+$'), '');
+    final exp = int.tryParse(m.group(3) ?? '0') ?? 0;
+    final d = frac.length - exp;
+    return d < 0 ? 0 : d;
   }
 
   /// 日付の形式と、[FieldDefinition.notBefore](別の日付の項目以降)を検証する。

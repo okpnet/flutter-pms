@@ -66,6 +66,9 @@ enum EntityFieldError {
   /// 上限([FieldDefinition.lt])より小さくない。
   notBelowMaximum,
 
+  /// 小数の桁が多すぎる([FieldDefinition.scale])。保存すると丸められるため拒否する。
+  tooManyDecimals,
+
   /// 別の日付の項目([FieldDefinition.notBefore])より前になっている。
   beforeOtherDate,
 

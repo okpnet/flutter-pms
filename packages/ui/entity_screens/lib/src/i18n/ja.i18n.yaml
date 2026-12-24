@@ -87,6 +87,7 @@ validation:
   notAboveMinimum: $min より大きい値を入力してください
   aboveMaximum: $max 以下で入力してください
   notBelowMaximum: $max より小さい値を入力してください
+  tooManyDecimals: 小数は $max 桁までで入力してください
   beforeOtherDate: $other 以降の日付を入力してください
   bothSelected: どちらか一方だけを選んでください
   lockedByChildren: $child がある間は外せません

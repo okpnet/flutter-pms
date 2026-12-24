@@ -352,6 +352,9 @@ class EntityScreenStrings$validation$ja {
 	/// ja: '$max より小さい値を入力してください'
 	String notBelowMaximum({required Object max}) => '${max} より小さい値を入力してください';
 
+	/// ja: '小数は $max 桁までで入力してください'
+	String tooManyDecimals({required Object max}) => '小数は ${max} 桁までで入力してください';
+
 	/// ja: '$other 以降の日付を入力してください'
 	String beforeOtherDate({required Object other}) => '${other} 以降の日付を入力してください';
 
@@ -469,6 +472,7 @@ extension on EntityScreenStrings {
 			'validation.notAboveMinimum' => ({required Object min}) => '${min} より大きい値を入力してください',
 			'validation.aboveMaximum' => ({required Object max}) => '${max} 以下で入力してください',
 			'validation.notBelowMaximum' => ({required Object max}) => '${max} より小さい値を入力してください',
+			'validation.tooManyDecimals' => ({required Object max}) => '小数は ${max} 桁までで入力してください',
 			'validation.beforeOtherDate' => ({required Object other}) => '${other} 以降の日付を入力してください',
 			'validation.bothSelected' => 'どちらか一方だけを選んでください',
 			'validation.lockedByChildren' => ({required Object child}) => '${child} がある間は外せません',

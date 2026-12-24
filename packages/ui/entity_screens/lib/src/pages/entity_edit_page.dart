@@ -437,6 +437,9 @@ class _EntityEditPageState extends State<EntityEditPage> {
     EntityFieldError.notBelowMaximum => s.validation.notBelowMaximum(
       max: f?.lt ?? '',
     ),
+    EntityFieldError.tooManyDecimals => s.validation.tooManyDecimals(
+      max: f?.scale ?? '',
+    ),
     EntityFieldError.beforeOtherDate => s.validation.beforeOtherDate(
       other: _scope.labels.field(widget.entityKey, f?.notBefore ?? ''),
     ),

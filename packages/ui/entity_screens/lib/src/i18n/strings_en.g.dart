@@ -188,6 +188,7 @@ class _EntityScreenStrings$validation$en extends EntityScreenStrings$validation$
 	@override String notAboveMinimum({required Object min}) => 'Enter a value greater than ${min}';
 	@override String aboveMaximum({required Object max}) => 'Enter ${max} or less';
 	@override String notBelowMaximum({required Object max}) => 'Enter a value less than ${max}';
+	@override String tooManyDecimals({required Object max}) => 'Enter at most ${max} decimal places';
 	@override String beforeOtherDate({required Object other}) => 'Enter a date on or after ${other}';
 	@override String get bothSelected => 'Select only one of them';
 	@override String lockedByChildren({required Object child}) => 'Cannot be turned off while ${child} exists';
@@ -288,6 +289,7 @@ extension on EntityScreenStringsEn {
 			'validation.notAboveMinimum' => ({required Object min}) => 'Enter a value greater than ${min}',
 			'validation.aboveMaximum' => ({required Object max}) => 'Enter ${max} or less',
 			'validation.notBelowMaximum' => ({required Object max}) => 'Enter a value less than ${max}',
+			'validation.tooManyDecimals' => ({required Object max}) => 'Enter at most ${max} decimal places',
 			'validation.beforeOtherDate' => ({required Object other}) => 'Enter a date on or after ${other}',
 			'validation.bothSelected' => 'Select only one of them',
 			'validation.lockedByChildren' => ({required Object child}) => 'Cannot be turned off while ${child} exists',
