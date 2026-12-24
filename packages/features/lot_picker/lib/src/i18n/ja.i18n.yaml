@@ -1,0 +1,11 @@
+# ロットの選択の実体と項目の表示名(日本語。基準言語)。項目名は DB の列のコメント(schema.graphql)に合わせる。
+entity:
+  lotpick:
+    title: "ロット"
+    fields:
+      f_symbol: "シンボル"
+      f_item: "品目"
+      f_quantity: "数量"
+      f_held: "仮止め中"
+      f_external_owned: "社外の所有物"
+      f_transferred: "譲渡で自社の物"

@@ -156,6 +156,9 @@ enum SupplyScene {
 /// 支給の入力画面の実体のキー(`actordersupply`・`actpursupply`)。
 String supplyOperationKeyOf(TradeSide side) => side.operationKey('supply');
 
+/// ロットの選択の実体のキー(`lot_picker` が持つ。機能同士はコンパイル時に依存せず、キーだけで選択画面を開く)。
+const _lotPickKey = 'lotpick';
+
 /// 支給の入力画面(追記のみの操作)。側(受注・発注)で同じ形。違いは、選べる場面だけ。
 ///
 /// 手書き(`tools/entity_gen/gen.js` は触らない)。
@@ -194,7 +197,7 @@ EntityDefinition supplyOperationDefinition(TradeSide side) => EntityDefinition(
       key: 'lot',
       kind: FieldKind.reference,
       required: false,
-      reference: supplyLotKey,
+      reference: _lotPickKey,
       picker: true,
       pickFilter: {'item': 'item'},
     ),
@@ -231,56 +234,9 @@ EntityDefinition supplyOperationDefinition(TradeSide side) => EntityDefinition(
   ],
 );
 
-/// 支給で選ぶロットの実体のキー(選択画面だけに使う。メニューには出さない)。
-const supplyLotKey = 'supplylot';
-
-/// 支給で選ぶロット(在庫のあるロットの台帳。読み取り専用)。DB のビュー `v_visiter_valuation` の列に合わせる。
-/// 品目・数量・仮止め・社外の所有・譲渡は DB の値をそのまま出す(Dart で判定しない)。
-const supplyLotDefinition = EntityDefinition(
-  key: supplyLotKey,
-  inMenu: false,
-  viewOnly: true,
-  compactFlags: true,
-  fields: [
-    FieldDefinition(key: 'symbol', required: false, readOnly: true),
-    FieldDefinition(
-      key: 'item',
-      kind: FieldKind.reference,
-      required: false,
-      reference: 'item',
-      readOnly: true,
-    ),
-    FieldDefinition(
-      key: 'quantity',
-      kind: FieldKind.number,
-      required: false,
-      readOnly: true,
-    ),
-    FieldDefinition(
-      key: 'held',
-      kind: FieldKind.flag,
-      required: false,
-      readOnly: true,
-    ),
-    FieldDefinition(
-      key: 'external_owned',
-      kind: FieldKind.flag,
-      required: false,
-      readOnly: true,
-    ),
-    FieldDefinition(
-      key: 'transferred',
-      kind: FieldKind.flag,
-      required: false,
-      readOnly: true,
-    ),
-  ],
-);
-
 /// この機能の実体の定義。
 final List<EntityDefinition> tradeSupplyDefinitions = [
   for (final side in TradeSide.values) supplyOperationDefinition(side),
-  supplyLotDefinition,
   supplyReceiveDefinition,
   supplyReceivableDefinition,
 ];

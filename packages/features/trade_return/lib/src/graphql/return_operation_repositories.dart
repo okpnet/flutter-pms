@@ -122,7 +122,7 @@ class ReturnContextReader extends TradeContextSource {
 ///
 /// 顧客からの返品(受注側)は、返品区分が受け取り(`receive` = true)の区分だけを選べる。
 /// 仕入先・外注先への返品(発注側)は、`receive` = false の区分だけ。向きの違反は DB が `OPR02` で止める。
-/// ロットの払い出し(仕入先への返品でロットを指定する)は、ロットの選択ができるようになってから(未実装)。
+/// 仕入先・外注先への返品は、ロット(同じ品目。任意)を選ぶと、そのロットから払い出す(`lot_id`)。
 ///
 /// パターン: Adapter(画面の入力と DB の関数の呼び出しを変換する)
 class ReturnRegisterRepository extends AppendOnlyOperationRepository {
@@ -142,10 +142,13 @@ class ReturnRegisterRepository extends AppendOnlyOperationRepository {
     final detailId = record.valueOf('target').split(':').last;
     final ctx = await _context.read(side, detailId);
     final reason = record.valueOf('reason');
+    final lot = record.valueOf('lot');
     final detail = <String, Object?>{
       'item_id': ctx.itemId,
       'quantity': record.valueOf('quantity'),
       'replacement': record.valueOf('replacement') == flagOn,
+      // 仕入先・外注先への返品は、選んだロットから払い出す(DB の関数が払い出し、返品につなぐ)
+      if (side == TradeSide.purchase && lot.isNotEmpty) 'lot_id': lot,
       switch (side) {
         TradeSide.order => 'order_detail_id',
         TradeSide.purchase => 'purchase_detail_id',

@@ -27,15 +27,6 @@ entity:
       f_unit_price: "Unit price"
       f_scheduled_at: "Scheduled date"
       f_reason: "Reason"
-  supplylot:
-    title: "Lot for supply"
-    fields:
-      f_symbol: "Symbol"
-      f_item: "Item"
-      f_quantity: "Quantity"
-      f_held: "Held"
-      f_external_owned: "Externally owned"
-      f_transferred: "Transferred"
   actordersupplyreceive:
     title: "Receive and inspect supplied material (from customer)"
     fields:

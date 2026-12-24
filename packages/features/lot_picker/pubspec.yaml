@@ -1,0 +1,33 @@
+name: lot_picker
+description: ロットの選択(在庫のあるロットを選ぶ選択画面専用の台帳)。支給・返品など、ロットを選ぶ機能が、実体のキー(lotpick)だけで使う。アプリだけがこのパッケージに依存する。
+version: 0.0.1
+publish_to: none
+
+resolution: workspace
+
+environment:
+  sdk: ^3.12.2 # Managed by Melos, change it in the bootstrap config of the root pubspec.yaml
+  flutter: ">=1.17.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  feature_shared:
+    path: ../../core/feature_shared
+  entity_screens:
+    path: ../../ui/entity_screens
+  data_strategist:
+    path: ../../foundation/data_strategist
+  flutter_riverpod: ^3.4.3 # Managed by Melos, change it in the bootstrap config of the root pubspec.yaml
+  slang: ^4.19.2 # Managed by Melos, change it in the bootstrap config of the root pubspec.yaml
+  graphql: ^5.2.3
+  cost_model:
+    path: ../../model_providers/cost_model
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0 # Managed by Melos, change it in the bootstrap config of the root pubspec.yaml
+
+flutter:
+  uses-material-design: true

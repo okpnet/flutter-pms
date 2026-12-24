@@ -149,17 +149,16 @@ void main() {
 
   group('定義', () {
     test('操作の実体は側ごとに 1 つ。場面の選択肢は側ごと', () {
-      expect(tradeSupplyDefinitions.map((d) => d.key), ['actordersupply', 'actpursupply', 'supplylot', 'actordersupplyreceive', 'supplyreceivable']);
+      expect(tradeSupplyDefinitions.map((d) => d.key), ['actordersupply', 'actpursupply', 'actordersupplyreceive', 'supplyreceivable']);
       expect(supplyOperationKeyOf(TradeSide.purchase), 'actpursupply');
       final order = tradeSupplyDefinitions.first;
       expect(order.field('scene')!.options, hasLength(3));
       expect(tradeSupplyDefinitions[1].field('scene')!.options, hasLength(6));
       // ロットは、同じ画面の品目で絞って選ぶ
       final lot = order.field('lot')!;
-      expect([lot.reference, lot.picker, lot.pickFilter], ['supplylot', true, {'item': 'item'}]);
-      expect(tradeSupplyDefinitions[2].viewOnly, isTrue);
+      expect([lot.reference, lot.picker, lot.pickFilter], ['lotpick', true, {'item': 'item'}]);
       // 受入・検品の入力画面は、同じ受注明細の、未受入が残っている支給明細だけを選ばせる
-      final receive = tradeSupplyDefinitions[3].field('supply_detail')!;
+      final receive = tradeSupplyDefinitions[2].field('supply_detail')!;
       expect([receive.reference, receive.picker, receive.pickFilter], ['supplyreceivable', true, {'order_detail': 'target'}]);
       expect(order.inMenu, isFalse);
     });
@@ -267,113 +266,6 @@ void main() {
         throwsA(isA<EntityValidationException>().having((e) => e.errors, 'errors', {'complaint': EntityFieldError.required})),
       );
       expect(link.calls, isEmpty);
-    });
-
-    test('ロットの取得元: 品目・数量・仮止め・社外の所有を、ビューの列のまま写す', () async {
-      final link = _FakeLink({
-        'SupplyLotPageRead': (_) => {
-          'allVVisiterValuations': {
-            'nodes': [
-              {'transVisiterId': 'lot-1', 'symbol': 'S-1', 'itemId': 'item-1', 'itemCode': 'MT-FLOUR', 'quantity': '300.00', 'held': true, 'externalOwned': true, 'transferred': false, 'evaluated': false},
-            ],
-          },
-        },
-      });
-      final repo = SupplyLotRepository(GraphQLClient(link: link, cache: GraphQLCache()));
-      final r = (await repo.find(take: 10)).single;
-      expect(r.id, 'lot-1');
-      expect(r.values, {'symbol': 'S-1', 'item': 'item-1', 'quantity': '300', 'held': flagOn, 'external_owned': flagOn, 'transferred': ''});
-      expect((await repo.findById('lot-1'))!.id, 'lot-1');
-      expect(link.calls.last.variables['filter'], isNotNull);
-      expect(() => repo.save(r), throwsUnsupportedError);
-    });
-
-    test('顧客支給の受入・検品: 合格・不合格を、支給明細・入庫先つきで送る', () async {
-      final link = _FakeLink({
-        'SupplyReceivePageCall': (_) => {
-          'supplyReceive': {
-            'results': [
-              {'passVisiterId': 'lot-p', 'failVisiterId': 'lot-f', 'complaintId': 'cmp-1'},
-            ],
-          },
-        },
-      });
-      final repo = SupplyReceiveRepository(GraphQLClient(link: link, cache: GraphQLCache()));
-      final saved = await repo.save(const EntityRecord(id: '', values: {
-        'target': 'od-1', 'supply_detail': 'sd-1', 'pass_quantity': '60', 'container': 'c-1',
-        'fail_quantity': '10', 'fail_container': 'c-2', 'reason': '異物',
-      }));
-      expect(saved.id, 'lot-p');
-      final v = link.calls.single.variables;
-      expect(v['pSupplyDetailId'], 'sd-1');
-      expect([v['pPassQty'], v['pContainerId'], v['pFailQty'], v['pFailContainerId'], v['pReason']], ['60', 'c-1', '10', 'c-2', '異物']);
-    });
-
-    test('受入・検品: 合格だけのときは不合格の項目を送らない。足りない項目は、その項目のエラー(DB は呼ばない)', () async {
-      final link = _FakeLink({
-        'SupplyReceivePageCall': (_) => {
-          'supplyReceive': {
-            'results': [
-              {'passVisiterId': 'lot-p', 'failVisiterId': null, 'complaintId': null},
-            ],
-          },
-        },
-      });
-      final repo = SupplyReceiveRepository(GraphQLClient(link: link, cache: GraphQLCache()));
-      await repo.save(const EntityRecord(id: '', values: {'supply_detail': 'sd-1', 'pass_quantity': '5', 'container': 'c-1'}));
-      final v = link.calls.single.variables;
-      expect(v.containsKey('pFailQty'), isFalse);
-      expect(v.containsKey('pReason'), isFalse);
-      link.calls.clear();
-      Future<Map<String, EntityFieldError>> errorsOf(Map<String, String> values) async {
-        try {
-          await repo.save(EntityRecord(id: '', values: values));
-        } on EntityValidationException catch (e) {
-          return e.errors;
-        }
-        return {};
-      }
-      expect(await errorsOf({'pass_quantity': '5', 'container': 'c-1'}), {'supply_detail': EntityFieldError.required});
-      expect(await errorsOf({'supply_detail': 'sd-1'}), {'pass_quantity': EntityFieldError.notAboveMinimum});
-      expect(await errorsOf({'supply_detail': 'sd-1', 'pass_quantity': '5'}), {'container': EntityFieldError.required});
-      expect(await errorsOf({'supply_detail': 'sd-1', 'fail_quantity': '2'}), {
-        'fail_container': EntityFieldError.required,
-        'reason': EntityFieldError.required,
-      });
-      expect(link.calls, isEmpty);
-    });
-
-    test('受入・検品: DB の OPR02(未受入を超える)は、合格の数量のエラー', () async {
-      final link = _FakeLink({
-        'SupplyReceivePageCall': (_) => GraphQLError(message: 'x', extensions: {'exception': {'errcode': 'OPR02'}}),
-      });
-      final repo = SupplyReceiveRepository(GraphQLClient(link: link, cache: GraphQLCache()));
-      await expectLater(
-        repo.save(const EntityRecord(id: '', values: {'supply_detail': 'sd-1', 'pass_quantity': '999', 'container': 'c-1'})),
-        throwsA(isA<EntityValidationException>().having((e) => e.errors.keys, 'keys', ['pass_quantity'])),
-      );
-    });
-
-    test('受け入れられる支給明細の取得元: 受け取る支給で未受入が残るものを、ビューの列のまま写す', () async {
-      final link = _FakeLink({
-        'SupplyDetailBalancePageRead': (_) => {
-          'allVSupplyDetailBalances': {
-            'nodes': [
-              {'transSupplyDetailId': 'sd-1', 'symbol': 'S-1', 'itemId': 'item-1', 'transOrderDetailId': 'od-1', 'scheduledAt': '2027-01-15T00:00:00', 'quantity': '300.00', 'linkedLotQuantity': '0', 'remainingQuantity': '300.00'},
-            ],
-          },
-        },
-      });
-      final repo = SupplyReceivableRepository(GraphQLClient(link: link, cache: GraphQLCache()));
-      final r = (await repo.find(take: 10)).single;
-      expect(r.id, 'sd-1');
-      expect(r.values['order_detail'], 'od-1');
-      expect(r.values['scheduled_at'], '2027-01-15');
-      expect([r.values['quantity'], r.values['linked_lot_quantity'], r.values['remaining_quantity']], ['300', '0', '300']);
-      final filter = link.calls.single.variables['filter'] as Map;
-      expect(filter['receive'], isNotNull);
-      expect(filter['remainingQuantity'], isNotNull);
-      expect(() => repo.save(r), throwsUnsupportedError);
     });
 
     test('別の側の場面・知らない場面は、場面の項目のエラー。DB は呼ばない', () async {

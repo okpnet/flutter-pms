@@ -16,6 +16,7 @@ entity:
       f_target: "対象"
       f_item: "品目"
       f_return_kind: "返品区分"
+      f_lot: "払い出すロット"
       f_quantity: "数量"
       f_replacement: "代品あり"
       f_reason: "理由"

@@ -47,7 +47,6 @@ class TradeSupplyStrings$entity$ja {
 	// Translations
 	late final TradeSupplyStrings$entity$actordersupply$ja actordersupply = TradeSupplyStrings$entity$actordersupply$ja.internal(_root);
 	late final TradeSupplyStrings$entity$actpursupply$ja actpursupply = TradeSupplyStrings$entity$actpursupply$ja.internal(_root);
-	late final TradeSupplyStrings$entity$supplylot$ja supplylot = TradeSupplyStrings$entity$supplylot$ja.internal(_root);
 	late final TradeSupplyStrings$entity$actordersupplyreceive$ja actordersupplyreceive = TradeSupplyStrings$entity$actordersupplyreceive$ja.internal(_root);
 	late final TradeSupplyStrings$entity$supplyreceivable$ja supplyreceivable = TradeSupplyStrings$entity$supplyreceivable$ja.internal(_root);
 }
@@ -78,20 +77,6 @@ class TradeSupplyStrings$entity$actpursupply$ja {
 	String get title => '発注明細の支給(発注先へ)';
 
 	late final TradeSupplyStrings$entity$actpursupply$fields$ja fields = TradeSupplyStrings$entity$actpursupply$fields$ja.internal(_root);
-}
-
-// Path: entity.supplylot
-class TradeSupplyStrings$entity$supplylot$ja {
-	TradeSupplyStrings$entity$supplylot$ja.internal(this._root);
-
-	final TradeSupplyStrings _root; // ignore: unused_field
-
-	// Translations
-
-	/// ja: '支給で選ぶロット'
-	String get title => '支給で選ぶロット';
-
-	late final TradeSupplyStrings$entity$supplylot$fields$ja fields = TradeSupplyStrings$entity$supplylot$fields$ja.internal(_root);
 }
 
 // Path: entity.actordersupplyreceive
@@ -206,33 +191,6 @@ class TradeSupplyStrings$entity$actpursupply$fields$ja {
 	String get f_reason => '理由';
 }
 
-// Path: entity.supplylot.fields
-class TradeSupplyStrings$entity$supplylot$fields$ja {
-	TradeSupplyStrings$entity$supplylot$fields$ja.internal(this._root);
-
-	final TradeSupplyStrings _root; // ignore: unused_field
-
-	// Translations
-
-	/// ja: 'シンボル'
-	String get f_symbol => 'シンボル';
-
-	/// ja: '品目'
-	String get f_item => '品目';
-
-	/// ja: '数量'
-	String get f_quantity => '数量';
-
-	/// ja: '仮止め中'
-	String get f_held => '仮止め中';
-
-	/// ja: '社外の所有物'
-	String get f_external_owned => '社外の所有物';
-
-	/// ja: '譲渡で自社の物'
-	String get f_transferred => '譲渡で自社の物';
-}
-
 // Path: entity.actordersupplyreceive.fields
 class TradeSupplyStrings$entity$actordersupplyreceive$fields$ja {
 	TradeSupplyStrings$entity$actordersupplyreceive$fields$ja.internal(this._root);
@@ -328,13 +286,6 @@ extension on TradeSupplyStrings {
 			'entity.actpursupply.fields.f_unit_price' => '単価',
 			'entity.actpursupply.fields.f_scheduled_at' => '予定日',
 			'entity.actpursupply.fields.f_reason' => '理由',
-			'entity.supplylot.title' => '支給で選ぶロット',
-			'entity.supplylot.fields.f_symbol' => 'シンボル',
-			'entity.supplylot.fields.f_item' => '品目',
-			'entity.supplylot.fields.f_quantity' => '数量',
-			'entity.supplylot.fields.f_held' => '仮止め中',
-			'entity.supplylot.fields.f_external_owned' => '社外の所有物',
-			'entity.supplylot.fields.f_transferred' => '譲渡で自社の物',
 			'entity.actordersupplyreceive.title' => '支給の受入・検品(顧客から)',
 			'entity.actordersupplyreceive.fields.f_target' => '対象',
 			'entity.actordersupplyreceive.fields.f_item' => '品目',

@@ -16,6 +16,9 @@ String returnKindKeyOf(TradeSide side) => switch (side) {
 /// 返品の入力画面の実体のキー(`actorderreturn`・`actpurreturn`)。
 String returnOperationKeyOf(TradeSide side) => side.operationKey('return');
 
+/// ロットの選択の実体のキー(`lot_picker` が持つ。機能同士はコンパイル時に依存せず、キーだけで選択画面を開く)。
+const _lotPickKey = 'lotpick';
+
 /// 返品の入力画面(追記のみの操作)。側(受注・発注)で同じ形。違いは、選べる返品区分(顧客から / 仕入先へ)だけ。
 ///
 /// 手書き(`tools/entity_gen/gen.js` は触らない)。
@@ -43,6 +46,16 @@ EntityDefinition returnOperationDefinition(TradeSide side) => EntityDefinition(
       reference: returnKindKeyOf(side),
     ),
     const FieldDefinition(key: 'quantity', kind: FieldKind.number, gt: 0),
+    // 仕入先・外注先への返品で、払い出すロット(任意)。同じ品目のロットを、ロットの選択(`lot_picker`)で選ぶ
+    if (side == TradeSide.purchase)
+      const FieldDefinition(
+        key: 'lot',
+        kind: FieldKind.reference,
+        required: false,
+        reference: _lotPickKey,
+        picker: true,
+        pickFilter: {'item': 'item'},
+      ),
     const FieldDefinition(
       key: 'replacement',
       kind: FieldKind.flag,

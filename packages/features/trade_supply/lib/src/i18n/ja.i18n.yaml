@@ -29,15 +29,6 @@ entity:
       f_unit_price: "単価"
       f_scheduled_at: "予定日"
       f_reason: "理由"
-  supplylot:
-    title: "支給で選ぶロット"
-    fields:
-      f_symbol: "シンボル"
-      f_item: "品目"
-      f_quantity: "数量"
-      f_held: "仮止め中"
-      f_external_owned: "社外の所有物"
-      f_transferred: "譲渡で自社の物"
   actordersupplyreceive:
     title: "支給の受入・検品(顧客から)"
     fields:

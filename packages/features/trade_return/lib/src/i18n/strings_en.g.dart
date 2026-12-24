@@ -123,6 +123,7 @@ class _TradeReturnStrings$entity$actpurreturn$fields$en extends TradeReturnStrin
 	@override String get f_target => 'Target';
 	@override String get f_item => 'Item';
 	@override String get f_return_kind => 'Return kind';
+	@override String get f_lot => 'Lot to issue';
 	@override String get f_quantity => 'Quantity';
 	@override String get f_replacement => 'With replacement';
 	@override String get f_reason => 'Reason';
@@ -169,6 +170,7 @@ extension on TradeReturnStringsEn {
 			'entity.actpurreturn.fields.f_target' => 'Target',
 			'entity.actpurreturn.fields.f_item' => 'Item',
 			'entity.actpurreturn.fields.f_return_kind' => 'Return kind',
+			'entity.actpurreturn.fields.f_lot' => 'Lot to issue',
 			'entity.actpurreturn.fields.f_quantity' => 'Quantity',
 			'entity.actpurreturn.fields.f_replacement' => 'With replacement',
 			'entity.actpurreturn.fields.f_reason' => 'Reason',

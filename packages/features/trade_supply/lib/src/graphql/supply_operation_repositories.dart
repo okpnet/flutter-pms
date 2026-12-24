@@ -1,4 +1,3 @@
-import 'package:data_strategist/lib.dart';
 import 'package:entity_operation/entity_operation.dart';
 import 'package:entity_screens/entity_screens.dart';
 import 'package:graphql/client.dart';
@@ -20,7 +19,6 @@ List<IEntityRepository> tradeSupplyRepositories(GraphQLClient client) {
         client,
         context,
       ),
-    SupplyLotRepository(client),
     SupplyReceiveRepository(client),
     SupplyReceivableRepository(client),
   ];
@@ -196,79 +194,3 @@ class SupplyRegisterRepository extends AppendOnlyOperationRepository {
   }
 }
 
-/// 支給で選ぶロットの取得元(読み取り専用。DB のビュー `v_visiter_valuation`)。
-///
-/// 選択画面(`EntityPickerDestination`)・参照の表示名に使う。品目・数量・仮止め・社外の所有・譲渡は DB の列(boolean)をそのまま写す。
-/// 抽出条件・並び順は無視する(絞り込み(品目)と並べ替えはテーブル側)。
-///
-/// パターン: Adapter(ビューの行 → 画面の [EntityRecord])
-class SupplyLotRepository implements IEntityRepository {
-  SupplyLotRepository(this._client);
-
-  final GraphQLClient _client;
-
-  @override
-  EntityDefinition get definition => supplyLotDefinition;
-
-  Future<List<EntityRecord>> _read(
-    int first,
-    int offset, {
-    String? id,
-  }) async {
-    final result = await _client.query$SupplyLotPageRead(
-      Options$Query$SupplyLotPageRead(
-        variables: Variables$Query$SupplyLotPageRead(
-          first: first,
-          offset: offset,
-          filter: id == null
-              ? null
-              : Input$VVisiterValuationFilter(
-                  transVisiterId: Input$UUIDFilter(equalTo: id),
-                ),
-          orderBy: [Enum$VVisiterValuationsOrderBy.SYMBOL_ASC],
-        ),
-        fetchPolicy: FetchPolicy.noCache,
-      ),
-    );
-    checkOperation(result.exception);
-    final nodes = result.parsedData?.allVVisiterValuations?.nodes ?? const [];
-    return [
-      for (final n in nodes)
-        if (n != null)
-          EntityRecord(
-            id: n.transVisiterId,
-            values: {
-              'symbol': n.symbol ?? '',
-              'item': n.itemId ?? '',
-              'quantity': numberText(n.quantity),
-              'held': n.held == true ? flagOn : '',
-              'external_owned': n.externalOwned == true ? flagOn : '',
-              'transferred': n.transferred == true ? flagOn : '',
-            },
-          ),
-    ];
-  }
-
-  @override
-  Future<List<EntityRecord>> find({
-    required int take,
-    int skip = 0,
-    Expression? predicate,
-    SortExpression? orders,
-  }) => _read(take, skip);
-
-  @override
-  Future<EntityRecord?> findById(String id) async =>
-      (await _read(1, 0, id: id)).firstOrNull;
-
-  @override
-  Future<List<EntityRecord>> findByParent(String? parentId) async => const [];
-
-  @override
-  Future<EntityRecord> save(EntityRecord record) =>
-      throw UnsupportedError('${definition.key}: 読み取り専用です');
-
-  @override
-  Future<void> remove(String id) =>
-      throw UnsupportedError('${definition.key}: 読み取り専用です');
-}

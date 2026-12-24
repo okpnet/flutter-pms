@@ -70,6 +70,8 @@ dependencies:
     path: ../../packages/features/trade_shipping
   trade_return:
     path: ../../packages/features/trade_return
+  lot_picker:
+    path: ../../packages/features/lot_picker
   trade_supply:
     path: ../../packages/features/trade_supply
   report:

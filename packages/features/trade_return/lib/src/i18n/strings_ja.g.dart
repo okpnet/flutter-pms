@@ -151,6 +151,9 @@ class TradeReturnStrings$entity$actpurreturn$fields$ja {
 	/// ja: '返品区分'
 	String get f_return_kind => '返品区分';
 
+	/// ja: '払い出すロット'
+	String get f_lot => '払い出すロット';
+
 	/// ja: '数量'
 	String get f_quantity => '数量';
 
@@ -210,6 +213,7 @@ extension on TradeReturnStrings {
 			'entity.actpurreturn.fields.f_target' => '対象',
 			'entity.actpurreturn.fields.f_item' => '品目',
 			'entity.actpurreturn.fields.f_return_kind' => '返品区分',
+			'entity.actpurreturn.fields.f_lot' => '払い出すロット',
 			'entity.actpurreturn.fields.f_quantity' => '数量',
 			'entity.actpurreturn.fields.f_replacement' => '代品あり',
 			'entity.actpurreturn.fields.f_reason' => '理由',

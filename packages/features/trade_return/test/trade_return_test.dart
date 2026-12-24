@@ -140,9 +140,9 @@ ReturnRegisterRepository _repo(TradeSide side, _FakeLink link) {
   );
 }
 
-EntityRecord _input(String target, {String quantity = '3', String replacement = flagOn}) => EntityRecord(
+EntityRecord _input(String target, {String quantity = '3', String replacement = flagOn, String lot = ''}) => EntityRecord(
   id: '',
-  values: {'target': target, 'return_kind': 'kind-1', 'quantity': quantity, 'replacement': replacement, 'reason': '不良'},
+  values: {'target': target, 'return_kind': 'kind-1', 'quantity': quantity, 'replacement': replacement, 'lot': lot, 'reason': '不良'},
 );
 
 void main() {
@@ -191,6 +191,19 @@ void main() {
       expect(v['pReason'], '不良');
       // JSON スカラーは、文字列(JSON)で送る
       expect(v['pDetails'], '[{"item_id":"item-1","quantity":"3","replacement":true,"order_detail_id":"od-1"}]');
+    });
+
+    test('発注側: ロットを選ぶと、そのロットから払い出す(lot_id)。受注側はロットを送らない', () async {
+      final link = _link();
+      await _repo(TradeSide.purchase, link).save(_input('pd-1', lot: 'lot-1'));
+      expect(link.calls.singleWhere((c) => c.name == 'ReturnRegisterPageCall').variables['pDetails'], contains('"lot_id":"lot-1"'));
+      link.calls.clear();
+      await _repo(TradeSide.order, link).save(_input('od-1', lot: 'lot-1'));
+      expect(link.calls.singleWhere((c) => c.name == 'ReturnRegisterPageCall').variables['pDetails'], isNot(contains('lot_id')));
+      // 定義: 発注側だけにロットの項目があり、同じ品目で絞る
+      final lot = returnOperationDefinition(TradeSide.purchase).field('lot')!;
+      expect([lot.reference, lot.picker, lot.pickFilter], ['lotpick', true, {'item': 'item'}]);
+      expect(returnOperationDefinition(TradeSide.order).field('lot'), isNull);
     });
 
     test('発注側: 仕入先・発注を引き、発注側の明細で呼ぶ。代品なしは false', () async {
