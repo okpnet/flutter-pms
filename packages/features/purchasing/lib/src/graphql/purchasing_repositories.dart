@@ -426,7 +426,7 @@ class _PurchaseRepository
         variables: Variables$Query$PurchasePageRead(
           first: first,
           offset: offset,
-          filter: filter,
+          filter: filter == null || filter.toJson().isEmpty ? null : filter,
           orderBy: orderBy ?? _defaultOrder,
           languageCodeId: await language.id,
         ),
@@ -674,7 +674,7 @@ class _PurchaseDetailRepository
         variables: Variables$Query$PurchaseDetailLedgerPageRead(
           first: first,
           offset: offset,
-          filter: filter,
+          filter: filter == null || filter.toJson().isEmpty ? null : filter,
           orderBy: orderBy ?? _defaultOrder,
           languageCodeId: await language.id,
         ),

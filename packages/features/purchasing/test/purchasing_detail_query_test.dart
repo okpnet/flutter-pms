@@ -98,4 +98,17 @@ void main() {
     await child.query(const EntityQuery(parentIds: {'p-1', 'p-2'}, take: 100000));
     expect((link.calls.last.variables['filter'] as Map)['transPurchaseId'], {'in': ['p-1', 'p-2']});
   });
+
+  test('条件が何も無い問い合わせは、空の filter({})を送らない(PostGraphile は空のオブジェクトを拒否する)', () async {
+    final link = _FakeLink({
+      '': (_) => {'allSharedLanguageCodes': {'nodes': [{'sharedLanguageCodeId': 'ja-1', 'code': 'ja'}]}},
+      'PurchasePageRead': (_) => {'allTransPurchases': {'nodes': []}},
+      'PurchaseDetailLedgerPageRead': (_) => {'allTransPurchaseDetails': {'nodes': []}},
+    });
+    final repos = purchasingRepositories(GraphQLClient(link: link, cache: GraphQLCache()));
+    await (repos.firstWhere((r) => r.definition.key == 'purchase') as IQueryableEntityRepository).query(const EntityQuery(take: 100));
+    expect(link.calls.last.variables.containsKey('filter'), isFalse);
+    await (repos.firstWhere((r) => r.definition.key == 'purdetail') as IQueryableEntityRepository).query(const EntityQuery(take: 100));
+    expect(link.calls.last.variables.containsKey('filter'), isFalse);
+  });
 }
