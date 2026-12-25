@@ -1,0 +1,36 @@
+name: trade_shipping_example
+description: "出荷実績 のビジュアルテスト(Windows 向けの単体確認アプリ)。"
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.4.3
+  feature_shared:
+    path: ../../../core/feature_shared
+  logger_provider:
+    path: ../../../infra/logger_provider
+  theme_lib:
+    path: ../../../ui/theme_lib
+  trade_shipping:
+    path: ..
+  sales:
+    path: ../../sales
+  item:
+    path: ../../item
+  shared_master:
+    path: ../../shared_master
+  lot_picker:
+    path: ../../lot_picker
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
