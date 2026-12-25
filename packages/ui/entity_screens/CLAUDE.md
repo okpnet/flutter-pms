@@ -12,5 +12,8 @@
 ## 検索窓・列の並べ替えを DB へ渡す(件数の多い台帳)
 `IQueryableEntityRepository`(`IFilterableEntityRepository` を含む)の `query(EntityQuery)` は、検索窓の文字(`keyword`)・列の並べ替え(`sortKey`・`ascending`)・絞り込み(`filter`)・読む行数の上限(`take`。標準 500)を受け取り、`EntityPage`(`records` と、条件に合う全件数 `total`)を返す。台帳の画面は、**最初の読み込み(検索・並べ替えなし)で `total` が行数より多いときだけ**、検索窓(入力が止まって 350 ms 後)・列の並べ替え(`AfterSortEvent`)のたびに問い合わせ直す。全件が読めているときは、これまでどおり画面が絞る・並べる(参照の名称も検索できる)。問い合わせ直すときの検索は、取得元が決めた列の部分一致になる(例: 返品の履歴は コード・理由・シンボル・品目コード・品目の名称と読み。名称は DB のビューの `item_search_text` 列 = 品目コードと全言語の名称・読みをつないだ文字。DB の関数 `item_search_text(品目の ID)`)。取得元が持たない列の並べ替えは既定のまま。件数の文は `total` を出す。行の操作を足した包み(`RowActionContributedRepository`)は、元が実装していなければ全件を読んで返す(動きは変わらない)。木の台帳は対象外。表の中の表(`EntityNestedPage`)も、親の取得元が問い合わせに対応し、親が最初の 100 件を超えるときだけ、親を 100 件ずつ読み(`nestedLoadMore`)、子は表示する親の分だけ `EntityQuery.parentIds` でまとめて読み、検索窓は親と子の両方の検索を DB へ渡して合わせる(子に合った親は `EntityQuery.ids` で引く)。最初の `take` 件を超える行は、台帳の上部の「さらに○件を読み込む」(`listLoadMore`。`EntityQuery.skip` で続きを足す。検索・並べ替えは保つ)で読む。最初の読み込みに戻る(検索・並べ替えの変更・編集後の再読み込み)と、先頭の `take` 件から読み直す。
 
+## 読み込み失敗のログ
+台帳(`EntityListPage`)・表の中の表(`EntityNestedPage`)・編集(`EntityEditPage`。子・関連の一覧を含む)が読み込みに失敗したとき、画面は「読み込めません」とだけ出し、原因は共通の部品 `logLoadFailure`(`lib/src/pages/load_failure_log.dart`)がログに残す。ロガーは Riverpod の `loggerProvider`(`ProviderScope` が無いときは何もしない)。メッセージの先頭は `[entity_screens]`、画面の実体のキーを含む。同じエラーのオブジェクトは再描画しても 1 度だけ。
+
 ## 小数の桁の検査
 数値の項目の `FieldDefinition.scale`(DB の列の小数の桁数)を超える入力は、保存すると DB に丸められて残る(エラーにならない)ため、取得元の検証で拒否する(`EntityFieldError.tooManyDecimals`。末尾の 0 は数えない)。小数が要る数量の項目(例: 部品表の所要量 `numeric(14,6)`)に付ける。

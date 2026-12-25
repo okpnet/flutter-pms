@@ -10,6 +10,7 @@ import '../i18n/strings.g.dart';
 import '../record.dart';
 import '../repository.dart';
 import 'entity_scope.dart';
+import 'load_failure_log.dart';
 
 /// 子の台帳を、親の表の各行に子の表を入れた「表の中の表」で出す画面([EntityDefinition.nest])。
 ///
@@ -332,6 +333,7 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
         future: _future,
         builder: (context, snapshot) {
           if (snapshot.hasError) {
+            logLoadFailure(context, widget.entityKey, snapshot.error, snapshot.stackTrace);
             return Center(child: Text(scope.strings.loadFailed));
           }
           final loaded = snapshot.data;

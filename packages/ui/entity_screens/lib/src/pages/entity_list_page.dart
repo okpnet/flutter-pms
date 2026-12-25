@@ -10,6 +10,7 @@ import '../definition.dart';
 import '../record.dart';
 import '../repository.dart';
 import 'entity_scope.dart';
+import 'load_failure_log.dart';
 
 /// 実体の台帳(テーブル構造。ツリーの実体はツリー構造)。
 ///
@@ -283,6 +284,7 @@ class _EntityListPageState extends State<EntityListPage> {
         future: _future,
         builder: (context, snapshot) {
           if (snapshot.hasError) {
+            logLoadFailure(context, widget.entityKey, snapshot.error, snapshot.stackTrace);
             return Center(child: Text(scope.strings.loadFailed));
           }
           final loaded = snapshot.data;

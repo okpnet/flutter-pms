@@ -11,6 +11,7 @@ import '../file_transfer.dart';
 import '../i18n/strings.g.dart';
 import '../record.dart';
 import 'entity_scope.dart';
+import 'load_failure_log.dart';
 
 /// 実体の編集(編集構造)。[id] が null のときは新規登録。
 ///
@@ -158,8 +159,9 @@ class _EntityEditPageState extends State<EntityEditPage> {
         _loading = false;
       });
       await _refilter();
-    } catch (e) {
+    } catch (e, st) {
       if (mounted) {
+        logLoadFailure(context, widget.entityKey, e, st);
         setState(() {
           _loadError = e;
           _loading = false;
@@ -1088,6 +1090,7 @@ class _ChildSectionState extends State<_ChildSection> {
               builder: (context, snapshot) {
                 final data = snapshot.data;
                 if (snapshot.hasError) {
+                  logLoadFailure(context, '子の台帳', snapshot.error, snapshot.stackTrace);
                   return Center(child: Text(scope.strings.loadFailed));
                 }
                 if (data == null) {
@@ -1278,6 +1281,7 @@ class _ReverseSectionState extends State<_ReverseSection> {
               builder: (context, snapshot) {
                 final data = snapshot.data;
                 if (snapshot.hasError) {
+                  logLoadFailure(context, '${widget.entityKey}(関連の一覧)', snapshot.error, snapshot.stackTrace);
                   return Center(child: Text(scope.strings.loadFailed));
                 }
                 if (data == null) {
