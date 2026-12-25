@@ -1,6 +1,13 @@
 # Row action name (hand-written)
 costAction:
   item: View cost
+# Bill of materials (hand-written)
+bom:
+  title: Bill of materials
+  parent: Parent item
+  item: Component
+  quantity: Quantity per parent
+  remarks: Remarks
 # Items strings (English). Keys missing here fall back to the base language (ja).
 menu:
   group: "Items"

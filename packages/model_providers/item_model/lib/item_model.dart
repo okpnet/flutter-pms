@@ -1,6 +1,7 @@
 // このファイルは gen_barrel が生成したバレルファイルです。直接編集しないでください。
 library;
 
+export 'src/contents/bom_page_filter_spec.dart';
 export 'src/contents/item_kind_page_filter_spec.dart';
 export 'src/contents/item_kind_page_keyname.dart';
 export 'src/contents/item_on_hand_page_filter_spec.dart';
@@ -20,6 +21,9 @@ export 'src/contents/task_group_page_filter_spec.dart';
 export 'src/contents/task_outsource_available_page_filter_spec.dart';
 export 'src/contents/task_page_filter_spec.dart';
 export 'src/contents/task_resource_page_filter_spec.dart';
+export 'src/graphql/bom_page/bom_page_edit.graphql.dart';
+export 'src/graphql/bom_page/bom_page_read.graphql.dart';
+export 'src/graphql/bom_page/bom_page_remove.graphql.dart';
 export 'src/graphql/item_kind_appellation_save_page/item_kind_appellation_save_page_call.graphql.dart';
 export 'src/graphql/item_kind_page/item_kind_page_create.graphql.dart';
 export 'src/graphql/item_kind_page/item_kind_page_edit.graphql.dart';

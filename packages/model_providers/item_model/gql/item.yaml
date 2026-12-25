@@ -479,3 +479,36 @@ ItemTreePageEdit:
     - update_user_id
     - update_user_history_id
     - remove
+
+# 部品表(mstr_item_tree。1 行 = 親の品目の下の部品 1 つ。quantity = 親 1 つあたりの所要量)
+BomPage:
+  kind: read
+  from: mstr_item_tree
+  filter: true
+  defaultWhere:
+    - column: remove
+      operator: "="
+      value: false
+  columns:
+    - mstr_item_tree_id
+    - mstr_item_id
+    - parent_mstr_item_id
+    - code
+    - quantity
+    - symbol
+    - remarks
+    - update_at
+
+# 部品表の所要量・備考の更新(渡した列だけが変わる。名称(names)・親子は変えない)
+BomPageEdit:
+  kind: edit
+  from: mstr_item_tree
+  requiredWhere:
+    - mstr_item_tree_id
+  withUpdater: true
+  columns:
+    - mstr_item_tree_id
+    - quantity
+    - remarks
+    - update_user_id
+    - update_user_history_id

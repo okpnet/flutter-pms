@@ -39,6 +39,7 @@ class ItemStringsEn extends ItemStrings with BaseTranslations<ItemLocale, ItemSt
 
 	// Translations
 	@override late final _ItemStrings$costAction$en costAction = _ItemStrings$costAction$en._(_root);
+	@override late final _ItemStrings$bom$en bom = _ItemStrings$bom$en._(_root);
 	@override late final _ItemStrings$menu$en menu = _ItemStrings$menu$en._(_root);
 	@override late final _ItemStrings$entity$en entity = _ItemStrings$entity$en._(_root);
 }
@@ -51,6 +52,20 @@ class _ItemStrings$costAction$en extends ItemStrings$costAction$ja {
 
 	// Translations
 	@override String get item => 'View cost';
+}
+
+// Path: bom
+class _ItemStrings$bom$en extends ItemStrings$bom$ja {
+	_ItemStrings$bom$en._(ItemStringsEn root) : this._root = root, super.internal(root);
+
+	final ItemStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Bill of materials';
+	@override String get parent => 'Parent item';
+	@override String get item => 'Component';
+	@override String get quantity => 'Quantity per parent';
+	@override String get remarks => 'Remarks';
 }
 
 // Path: menu
@@ -461,6 +476,11 @@ extension on ItemStringsEn {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'costAction.item' => 'View cost',
+			'bom.title' => 'Bill of materials',
+			'bom.parent' => 'Parent item',
+			'bom.item' => 'Component',
+			'bom.quantity' => 'Quantity per parent',
+			'bom.remarks' => 'Remarks',
 			'menu.group' => 'Items',
 			'menu.group_purchasing' => 'Purchasing',
 			'entity.itemkind.title' => 'Item kinds',

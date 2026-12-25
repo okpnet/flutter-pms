@@ -534,7 +534,7 @@ class _EntityEditPageState extends State<EntityEditPage> {
                         ActionButtons(
                           primaryLabel: strings.save,
                           onPrimary: _save,
-                          dangerLabel: _isNew ? null : strings.delete,
+                          dangerLabel: _isNew || definition.fixedRows ? null : strings.delete,
                           onDanger: _delete,
                         ),
                     ],

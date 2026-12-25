@@ -440,7 +440,7 @@ abstract class EntityFeatureModule
         filter: filter,
         title: listTitle(ref, key, filter),
         hiddenFields: listHiddenFields(ref, key, filter),
-        showCreate: !definitions.any((d) => d.key == key && d.viewOnly),
+        showCreate: !definitions.any((d) => d.key == key && (d.viewOnly || d.fixedRows)),
         twoModes: true,
         onReparent: reparentHandler(ref, key),
         headerActions: (context, reload) => [

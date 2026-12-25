@@ -1,0 +1,36 @@
+# bom_page画面 - Read(一覧取得クエリ)
+#
+# 画面仕様: gql/*.yaml #BomPage
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+query BomPageRead(
+  $first: Int!
+  $offset: Int
+  $filter: MstrItemTreeFilter = {and: []}
+  $orderBy: [MstrItemTreesOrderBy!]
+  $removed: Boolean = false
+) {
+  allMstrItemTrees(
+    first: $first
+    offset: $offset
+    orderBy: $orderBy
+    filter: { and: [{ remove: { equalTo: $removed } }, $filter] }
+  ) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      mstrItemTreeId
+      mstrItemId
+      parentMstrItemId
+      code
+      quantity
+      symbol
+      remarks
+      updateAt
+      remove
+    }
+  }
+}

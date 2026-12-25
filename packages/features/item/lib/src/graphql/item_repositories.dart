@@ -7,6 +7,7 @@ import 'package:item_model/item_model.dart';
 import 'package:pms_graphql/pms_graphql.dart' show AuditUserSource;
 
 import '../entities/item_definitions.dart';
+import 'bom_repository.dart';
 import 'item_kind_repository.dart';
 import 'item_supplier_repository.dart';
 
@@ -42,6 +43,8 @@ List<IEntityRepository> itemRepositories(
       client,
       auditUser,
     ),
+    // 部品表(所要量と備考だけ書き込める)
+    BomRepository(client, auditUser),
   ];
 }
 

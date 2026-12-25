@@ -35,7 +35,7 @@ void main() {
           cache: GraphQLCache(),
         ),
       );
-      expect(repos.map((r) => r.definition.key), ['itemkind', 'itemprovision', 'item', 'itemsupplier']);
+      expect(repos.map((r) => r.definition.key), ['itemkind', 'itemprovision', 'item', 'itemsupplier', 'bom']);
       // 書き込めるのは品目区分だけ(item_kind_test.dart)。品目は読み取り専用
       for (final r in repos.where((r) => r.definition.key == 'item' || r.definition.key == 'itemprovision')) {
         expect(r.definition.viewOnly, isTrue);

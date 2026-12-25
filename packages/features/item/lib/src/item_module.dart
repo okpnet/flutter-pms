@@ -3,6 +3,7 @@ import 'package:entity_screens/entity_screens.dart';
 import 'package:feature_shared/feature_shared.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'entities/bom_definition.dart';
 import 'entities/item_definitions.dart';
 import 'entities/item_labels.dart';
 import 'entities/item_seeds.dart';
@@ -26,6 +27,7 @@ class ItemModule extends EntityFeatureModule {
 
   List<EntityDefinition> get _baseDefinitions => [
     for (final d in itemDefinitions) d.key == 'item' ? withRecordReportAction(withRowAction(d, _costAction)) : d,
+    bomDefinition,
   ];
 
   @override
@@ -41,7 +43,17 @@ class ItemModule extends EntityFeatureModule {
   @override
   EntityLabels labelsOf(WidgetRef ref) {
     final t = ref.watch(itemStringsProvider);
-    return ExtraFieldLabels(ItemLabels(t), {'item.cost': t.costAction.item});
+    return ExtraFieldLabels(
+      ItemLabels(t),
+      {
+        'item.cost': t.costAction.item,
+        'bom.parent': t.bom.parent,
+        'bom.item': t.bom.item,
+        'bom.quantity': t.bom.quantity,
+        'bom.remarks': t.bom.remarks,
+      },
+      entities: {bomKey: t.bom.title},
+    );
   }
 
   @override

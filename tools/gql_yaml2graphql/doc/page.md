@@ -428,6 +428,8 @@
         +   品目仕入先情報[ItemSupplierPageEdit]
     +   品目工程外注単価台帳[ItemTaskCostPage]
         +   品目工程外注単価情報[ItemTaskCostPageEdit]
+    +   部品表台帳[BomPage]
+        +   部品表情報[BomPageEdit]
 1.  工程の利用可能設備・外注
     +   工程設備利用可能台帳[TaskEquipmentAvailablePage]
         +   工程設備利用可能情報[TaskEquipmentAvailablePageEdit]

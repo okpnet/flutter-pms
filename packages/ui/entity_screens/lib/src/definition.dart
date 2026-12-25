@@ -383,6 +383,7 @@ class EntityDefinition {
     this.reverseLists = const [],
     this.nest,
     this.viewOnly = false,
+    this.fixedRows = false,
     this.rowActions = const [],
     this.inMenu = true,
     this.compactFlags = false,
@@ -425,6 +426,9 @@ class EntityDefinition {
   /// 読み取り専用の実体(DB のビューなど)。台帳に「新規」を出さず、編集画面に保存・削除を出さない。
   final bool viewOnly;
 
+  /// 行の追加・削除をしない実体(既存の行の値だけを直す。例: 部品表の所要量)。台帳に「新規」を、編集画面に削除を出さない。
+  final bool fixedRows;
+
   /// メニューに出すか。行のボタンからだけ開く操作の実体(例: 未処置の処置)は false にする。
   final bool inMenu;
 
@@ -456,6 +460,7 @@ class EntityDefinition {
       reverseLists: reverseLists,
       nest: nest,
       viewOnly: viewOnly,
+      fixedRows: fixedRows,
       rowActions: [
         ...rowActions,
         for (final a in extra)
@@ -525,6 +530,7 @@ class EntityDefinition {
     'reverseLists': [for (final r in reverseLists) r.toJson()],
     'nest': nest?.toJson(),
     'viewOnly': viewOnly,
+    if (fixedRows) 'fixedRows': fixedRows,
     if (dimWhen.isNotEmpty) 'dimWhen': dimWhen,
     'rowActions': [for (final a in rowActions) a.toJson()],
     'fields': [for (final f in fields) f.toJson()],

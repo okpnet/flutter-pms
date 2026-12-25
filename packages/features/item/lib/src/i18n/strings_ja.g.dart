@@ -36,6 +36,7 @@ class ItemStrings with BaseTranslations<ItemLocale, ItemStrings> {
 
 	// Translations
 	late final ItemStrings$costAction$ja costAction = ItemStrings$costAction$ja.internal(_root);
+	late final ItemStrings$bom$ja bom = ItemStrings$bom$ja.internal(_root);
 	late final ItemStrings$menu$ja menu = ItemStrings$menu$ja.internal(_root);
 	late final ItemStrings$entity$ja entity = ItemStrings$entity$ja.internal(_root);
 }
@@ -50,6 +51,30 @@ class ItemStrings$costAction$ja {
 
 	/// ja: '原価を見る'
 	String get item => '原価を見る';
+}
+
+// Path: bom
+class ItemStrings$bom$ja {
+	ItemStrings$bom$ja.internal(this._root);
+
+	final ItemStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '部品表'
+	String get title => '部品表';
+
+	/// ja: '親の品目'
+	String get parent => '親の品目';
+
+	/// ja: '部品'
+	String get item => '部品';
+
+	/// ja: '所要量(親 1 つあたり)'
+	String get quantity => '所要量(親 1 つあたり)';
+
+	/// ja: '備考'
+	String get remarks => '備考';
 }
 
 // Path: menu
@@ -656,6 +681,11 @@ extension on ItemStrings {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'costAction.item' => '原価を見る',
+			'bom.title' => '部品表',
+			'bom.parent' => '親の品目',
+			'bom.item' => '部品',
+			'bom.quantity' => '所要量(親 1 つあたり)',
+			'bom.remarks' => '備考',
 			'menu.group' => '品目',
 			'menu.group_purchasing' => '購買',
 			'entity.itemkind.title' => '品目区分',
