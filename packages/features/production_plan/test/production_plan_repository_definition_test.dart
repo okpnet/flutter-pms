@@ -13,7 +13,8 @@ void main() {
     test('${repository.definition.key}: 行の操作を引き継ぐ', () {
       final d = repository.definition;
       final source = productionPlanDefinitions.firstWhere((s) => s.key == d.key);
-      expect(d.rowActions, source.rowActions);
+      // 手動の予約(reserve)だけは出さない(引当予約は MRP の確定が作る)
+      expect(d.rowActions, [for (final a in source.rowActions) if (a.key != 'reserve') a]);
       expect(d.owner, source.owner);
     });
   }

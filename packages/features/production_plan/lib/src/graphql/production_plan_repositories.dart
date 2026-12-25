@@ -101,8 +101,12 @@ EntityDefinition _writableDefinition(
   return EntityDefinition(
     key: d.key,
     owner: d.owner,
-    // 行の操作を落とすと、操作(停止・再開・打ち切りなど)が出ない
-    rowActions: d.rowActions,
+    // 行の操作を落とすと、操作(停止・再開・打ち切りなど)が出ない。
+    // 手動の予約(reserve)は出さない: 引当予約は MRP の確定が作る(DB に手動で作る関数が無い)
+    rowActions: [
+      for (final a in d.rowActions)
+        if (a.key != 'reserve') a,
+    ],
     fields: [
       for (final f in d.fields)
         if (supplied.contains(f.key))
