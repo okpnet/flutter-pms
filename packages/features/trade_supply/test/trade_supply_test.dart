@@ -5,6 +5,8 @@ import 'package:entity_screens/entity_screens.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:graphql/client.dart';
 import 'package:trade_supply/src/entities/trade_supply_definitions.dart';
+import 'package:trade_supply/src/entities/supply_history_definition.dart';
+import 'package:trade_supply/src/graphql/supply_history_repository.dart';
 import 'package:trade_supply/src/graphql/supply_operation_repositories.dart';
 import 'package:trade_supply/src/graphql/supply_receive_repositories.dart';
 import 'package:trade_supply/trade_supply.dart';
@@ -106,6 +108,48 @@ EntityRecord _input(String target, SupplyScene scene, {String price = '', String
 );
 
 void main() {
+  test('支給の履歴の台帳: ビューの列を写す(boolean・数量・請求額)。読み取り専用でメニューに出る', () async {
+    final link = _FakeLink({
+      'SupplyDetailBalancePageRead': (_) => {
+        'allVSupplyDetailBalances': {
+          'nodes': [
+            {
+              'transSupplyDetailId': 'sd-1',
+              'symbol': 'SP1',
+              'stakeholderId': 'sup-1',
+              'receive': false,
+              'counterpartOwns': true,
+              'companyOwns': false,
+              'paidSupply': true,
+              'paidBySwitch': false,
+              'unitPrice': '80.00',
+              'paidAmount': '8000.00',
+              'itemId': 'item-1',
+              'transPurchaseDetailId': 'pd-1',
+              'scheduledAt': '2026-12-20T00:00:00',
+              'quantity': '100.00',
+              'linkedLotQuantity': '100.00',
+              'remainingQuantity': '0.00',
+              'currentQuantity': '100.00',
+            },
+          ],
+        },
+      },
+    });
+    final repo = SupplyHistoryRepository(GraphQLClient(link: link, cache: GraphQLCache()));
+    final r = (await repo.find(take: 10)).single;
+    expect(r.id, 'sd-1');
+    expect(r.values['scheduled_at'], '2026-12-20');
+    expect(r.values['stakeholder'], 'sup-1');
+    expect([r.values['receive'], r.values['counterpart_owns'], r.values['paid_supply']], ['', flagOn, flagOn]);
+    expect([r.values['quantity'], r.values['remaining_quantity'], r.values['current_quantity']], ['100', '0', '100']);
+    expect([r.values['unit_price'], r.values['paid_amount'], r.values['purchase_detail']], ['80', '8000', 'pd-1']);
+    expect(supplyHistoryDefinition.viewOnly, isTrue);
+    expect(const TradeSupplyModule().menuGroupId, 'trade_supply');
+    expect(() => repo.save(r), throwsUnsupportedError);
+    expect(() => repo.remove('sd-1'), throwsUnsupportedError);
+  });
+
   group('場面', () {
     test('側ごとに選べる場面が決まり、boolean の組になる(両方の所有は無い)', () {
       expect(SupplyScene.of(TradeSide.order), [
@@ -149,7 +193,7 @@ void main() {
 
   group('定義', () {
     test('操作の実体は側ごとに 1 つ。場面の選択肢は側ごと', () {
-      expect(tradeSupplyDefinitions.map((d) => d.key), ['actordersupply', 'actpursupply', 'actordersupplyreceive', 'supplyreceivable']);
+      expect(tradeSupplyDefinitions.map((d) => d.key), ['actordersupply', 'actpursupply', 'actordersupplyreceive', 'supplyreceivable', 'supplyhistory']);
       expect(supplyOperationKeyOf(TradeSide.purchase), 'actpursupply');
       final order = tradeSupplyDefinitions.first;
       expect(order.field('scene')!.options, hasLength(3));

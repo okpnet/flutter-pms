@@ -20,6 +20,13 @@ class TradeSupplyModule extends EntityFeatureModule {
   List<EntityDefinition> get definitions => tradeSupplyDefinitions;
 
   @override
+  String get menuGroupId => 'trade_supply';
+
+  @override
+  String menuGroupLabel(WidgetRef ref) =>
+      TradeSupplyLabels(ref.watch(tradeSupplyStringsProvider)).menuGroup;
+
+  @override
   EntityLabels labelsOf(WidgetRef ref) =>
       TradeSupplyLabels(ref.watch(tradeSupplyStringsProvider));
 

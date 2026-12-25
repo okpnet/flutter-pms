@@ -1,3 +1,4 @@
+import 'supply_history_repository.dart';
 import 'package:entity_operation/entity_operation.dart';
 import 'package:entity_screens/entity_screens.dart';
 import 'package:graphql/client.dart';
@@ -21,6 +22,7 @@ List<IEntityRepository> tradeSupplyRepositories(GraphQLClient client) {
       ),
     SupplyReceiveRepository(client),
     SupplyReceivableRepository(client),
+    SupplyHistoryRepository(client),
   ];
 }
 

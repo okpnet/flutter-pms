@@ -1,4 +1,5 @@
 import 'package:entity_operation/entity_operation.dart';
+import 'shipping_history_repository.dart';
 import 'package:entity_screens/entity_screens.dart';
 import 'package:graphql/client.dart';
 import 'package:sales_model/sales_model.dart';
@@ -9,6 +10,7 @@ import '../entities/trade_shipping_definitions.dart';
 /// `entityRepositoryOverridesProvider` に渡すと、サンプルの代わりに使われる。
 List<IEntityRepository> tradeShippingRepositories(GraphQLClient client) => [
   ShippingRecordRepository(shipRecordDefinition, client),
+  ShippingHistoryRepository(client),
 ];
 
 /// 出荷実績の登録(DB の関数 `shipping_record_register`。1 回の呼び出し = 1 トランザクション)。

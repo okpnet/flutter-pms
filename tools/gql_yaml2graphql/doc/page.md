@@ -829,6 +829,7 @@
         +   OrderAmountGraph 台帳[OrderAmountGraphPage]
     1.  sales_model/shipping_amount.yaml
         +   ShippingAmountGraph 台帳[ShippingAmountGraphPage]
+        +   ShippingRecordLedger 台帳[ShippingRecordLedgerPage]
     1.  shared_master_model/stakeholder.yaml
         +   StakeholderContactSummary 項目[StakeholderContactSummaryFields]
     1.  shared_master_model/stakeholder_page.yaml

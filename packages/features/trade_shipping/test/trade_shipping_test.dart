@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:graphql/client.dart';
 import 'package:trade_shipping/src/graphql/shipping_operation_repositories.dart';
 import 'package:trade_shipping/trade_shipping.dart';
+import 'package:trade_shipping/src/graphql/shipping_history_repository.dart';
+import 'package:trade_shipping/src/entities/shipping_history_definition.dart';
 import 'package:trade_shipping/src/entities/trade_shipping_definitions.dart';
 
 /// 操作名ごとに、決まった応答を返す代役(通信しない)。呼ばれた操作と変数を残す。
@@ -66,6 +68,57 @@ EntityRecord _input({String qty = '3', String date = '', String remarks = ''}) =
 );
 
 void main() {
+  group('出荷実績の履歴の台帳', () {
+    test('読み取り専用・メニューに出る。金額は顧客の通貨の記号つき、基準通貨の金額は仮のレートの行に「(仮)」', () {
+      expect(shipHistoryDefinition.viewOnly, isTrue);
+      expect(shipHistoryDefinition.inMenu, isTrue);
+      expect(shipHistoryDefinition.field('amount')!.currencyKey, 'currency_symbol');
+      expect(shipHistoryDefinition.field('amount_base')!.provisionalKey, 'rate_provisional');
+      expect(const TradeShippingModule().menuGroupId, 'trade_shipping');
+    });
+
+    test('取得元: ビューの列をそのまま写す(日付は年月日、数量の小数の 0 は省く)。書き込みは無い', () async {
+      final link = _FakeLink({
+        'ShippingRecordLedgerPageRead': (_) => {
+          'allVShippingRecordAmounts': {
+            'nodes': [
+              {
+                'transShippingOrderDetailRecordId': 'r-1',
+                'symbol': 'S1',
+                'customerId': 'c-1',
+                'transOrderDetailId': 'od-1',
+                'itemId': 'i-1',
+                'shippingDate': '2026-12-20T09:00:00',
+                'shippingQuantity': '10.00',
+                'currencySymbol': 'USD',
+                'amount': '1000.50',
+                'amountBase': null,
+                'provisional': true,
+              },
+            ],
+          },
+        },
+      });
+      final repo = ShippingHistoryRepository(GraphQLClient(link: link, cache: GraphQLCache()));
+      final r = (await repo.find(take: 10)).single;
+      expect(r.id, 'r-1');
+      expect(r.values, {
+        'shipping_date': '2026-12-20',
+        'symbol': 'S1',
+        'customer': 'c-1',
+        'item': 'i-1',
+        'quantity': '10',
+        'amount': '1000.5',
+        'amount_base': '',
+        'currency_symbol': 'USD',
+        'rate_provisional': flagOn,
+        'order_detail': 'od-1',
+      });
+      expect(() => repo.save(r), throwsUnsupportedError);
+      expect(() => repo.remove('r-1'), throwsUnsupportedError);
+    });
+  });
+
   group('出荷実績の入力画面と行の操作', () {
     test('出荷オーダー明細の台帳に、名称(日本語・英語)つきの行の操作が足される', () {
       final catalog = EntityCatalog()

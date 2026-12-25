@@ -1,4 +1,17 @@
+menu:
+  group: "Shipments"
 entity:
+  shiphistory:
+    title: "Shipment history"
+    fields:
+      f_shipping_date: "Shipped on"
+      f_symbol: "Symbol"
+      f_customer: "Customer"
+      f_item: "Item"
+      f_quantity: "Quantity"
+      f_amount: "Amount"
+      f_amount_base: "Amount (base currency)"
+      f_rate_provisional: "Provisional rate"
   actshiprecord:
     title: "Register shipment"
     fields:

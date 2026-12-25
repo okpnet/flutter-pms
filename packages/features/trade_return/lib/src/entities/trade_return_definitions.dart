@@ -1,3 +1,4 @@
+import 'return_history_definition.dart';
 import 'package:entity_operation/entity_operation.dart';
 import 'package:entity_screens/entity_screens.dart';
 
@@ -81,4 +82,5 @@ final List<EntityDefinition> tradeReturnDefinitions = [
   for (final side in TradeSide.values) returnOperationDefinition(side),
   returnKindDefinition(returnKindReceiveKey),
   returnKindDefinition(returnKindSendKey),
+  returnHistoryDefinition,
 ];

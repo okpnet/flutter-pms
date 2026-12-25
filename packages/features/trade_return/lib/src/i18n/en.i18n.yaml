@@ -1,4 +1,18 @@
+menu:
+  group: "Returns"
 entity:
+  returnhistory:
+    title: "Return history"
+    fields:
+      f_return_at: "Returned on"
+      f_code: "Code"
+      f_receive: "From customer"
+      f_return_kind: "Return kind"
+      f_stakeholder: "Counterpart"
+      f_item: "Item"
+      f_quantity: "Quantity"
+      f_replacement: "Replacement"
+      f_reason: "Reason"
   actorderreturn:
     title: "Return of order line (from customer)"
     fields:

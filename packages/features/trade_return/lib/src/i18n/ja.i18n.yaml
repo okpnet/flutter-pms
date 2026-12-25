@@ -1,6 +1,20 @@
 # 返品の実体と項目の表示名(日本語。基準言語)。
 # 項目名は DB の列のコメント(schema.graphql)に合わせる。コメントの無いもの(対象・返品区分・代品あり)は仮(doc/log に記録)。
+menu:
+  group: "返品"
 entity:
+  returnhistory:
+    title: "返品の履歴"
+    fields:
+      f_return_at: "返品日"
+      f_code: "コード"
+      f_receive: "顧客から"
+      f_return_kind: "返品区分"
+      f_stakeholder: "相手先"
+      f_item: "品目"
+      f_quantity: "数量"
+      f_replacement: "代品あり"
+      f_reason: "理由"
   actorderreturn:
     title: "受注明細の返品(顧客から)"
     fields:

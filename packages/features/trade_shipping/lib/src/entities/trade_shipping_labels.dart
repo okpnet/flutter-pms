@@ -8,6 +8,9 @@ class TradeShippingLabels implements EntityLabels {
 
   final TradeShippingStrings _t;
 
+  /// トップメニューのグループの表示名。
+  String get menuGroup => (_t['menu.group'] as String?) ?? '';
+
   @override
   String entity(String entityKey) =>
       (_t['entity.$entityKey.title'] as String?) ?? entityKey;

@@ -1020,9 +1020,16 @@ type VShippingOrderStatusesConnection {
 
 type VShippingRecordAmount {
   transShippingOrderDetailRecordId: UUID!
+  customerId: UUID
+  transOrderDetailId: UUID
+  itemId: UUID
   shippingDate: Datetime
+  shippingQuantity: BigFloat
+  currencySymbol: String
+  amount: BigFloat
   provisional: Boolean
   amountBase: BigFloat
+  symbol: String
 }
 
 type VShippingRecordAmountsConnection {

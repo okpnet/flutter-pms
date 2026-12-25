@@ -12,3 +12,21 @@ ShippingAmountGraphPage:
     - shipping_date
     - amount_base
     - provisional
+
+# 出荷実績の履歴の台帳(同じビュー v_shipping_record_amount。1 行 = 出荷実績 1 件)。顧客・品目・受注明細・出荷日・数量・金額(顧客の通貨のまま・基準通貨)。
+ShippingRecordLedgerPage:
+  kind: read
+  from: v_shipping_record_amount
+  filter: true
+  columns:
+    - trans_shipping_order_detail_record_id
+    - symbol
+    - customer_id
+    - trans_order_detail_id
+    - item_id
+    - shipping_date
+    - shipping_quantity
+    - currency_symbol
+    - amount
+    - amount_base
+    - provisional

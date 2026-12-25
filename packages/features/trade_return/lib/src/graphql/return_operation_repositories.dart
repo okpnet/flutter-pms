@@ -5,6 +5,7 @@ import 'package:graphql/client.dart';
 import 'package:return_model/return_model.dart';
 
 import '../entities/trade_return_definitions.dart';
+import 'return_history_repository.dart';
 
 /// 返品の取得元(GraphQL 版)。返品の入力画面(受注側・発注側)と、返品区分の選択肢。
 ///
@@ -12,6 +13,18 @@ import '../entities/trade_return_definitions.dart';
 List<IEntityRepository> tradeReturnRepositories(GraphQLClient client) {
   final language = LanguageCodeResolver(client);
   final context = ReturnContextReader(client);
+  final receiveKinds = ReturnKindRepository(
+    returnKindDefinition(returnKindReceiveKey),
+    client,
+    language,
+    receive: true,
+  );
+  final sendKinds = ReturnKindRepository(
+    returnKindDefinition(returnKindSendKey),
+    client,
+    language,
+    receive: false,
+  );
   return [
     for (final side in TradeSide.values)
       ReturnRegisterRepository(
@@ -20,18 +33,9 @@ List<IEntityRepository> tradeReturnRepositories(GraphQLClient client) {
         client,
         context,
       ),
-    ReturnKindRepository(
-      returnKindDefinition(returnKindReceiveKey),
-      client,
-      language,
-      receive: true,
-    ),
-    ReturnKindRepository(
-      returnKindDefinition(returnKindSendKey),
-      client,
-      language,
-      receive: false,
-    ),
+    receiveKinds,
+    sendKinds,
+    ReturnHistoryRepository(client, [receiveKinds, sendKinds]),
   ];
 }
 

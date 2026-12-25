@@ -38,7 +38,18 @@ class TradeSupplyStringsEn extends TradeSupplyStrings with BaseTranslations<Trad
 	TradeSupplyStringsEn $copyWith({TranslationMetadata<TradeSupplyLocale, TradeSupplyStrings>? meta}) => TradeSupplyStringsEn(meta: meta ?? this.$meta);
 
 	// Translations
+	@override late final _TradeSupplyStrings$menu$en menu = _TradeSupplyStrings$menu$en._(_root);
 	@override late final _TradeSupplyStrings$entity$en entity = _TradeSupplyStrings$entity$en._(_root);
+}
+
+// Path: menu
+class _TradeSupplyStrings$menu$en extends TradeSupplyStrings$menu$ja {
+	_TradeSupplyStrings$menu$en._(TradeSupplyStringsEn root) : this._root = root, super.internal(root);
+
+	final TradeSupplyStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get group => 'Supply';
 }
 
 // Path: entity
@@ -48,10 +59,22 @@ class _TradeSupplyStrings$entity$en extends TradeSupplyStrings$entity$ja {
 	final TradeSupplyStringsEn _root; // ignore: unused_field
 
 	// Translations
+	@override late final _TradeSupplyStrings$entity$supplyhistory$en supplyhistory = _TradeSupplyStrings$entity$supplyhistory$en._(_root);
 	@override late final _TradeSupplyStrings$entity$actordersupply$en actordersupply = _TradeSupplyStrings$entity$actordersupply$en._(_root);
 	@override late final _TradeSupplyStrings$entity$actpursupply$en actpursupply = _TradeSupplyStrings$entity$actpursupply$en._(_root);
 	@override late final _TradeSupplyStrings$entity$actordersupplyreceive$en actordersupplyreceive = _TradeSupplyStrings$entity$actordersupplyreceive$en._(_root);
 	@override late final _TradeSupplyStrings$entity$supplyreceivable$en supplyreceivable = _TradeSupplyStrings$entity$supplyreceivable$en._(_root);
+}
+
+// Path: entity.supplyhistory
+class _TradeSupplyStrings$entity$supplyhistory$en extends TradeSupplyStrings$entity$supplyhistory$ja {
+	_TradeSupplyStrings$entity$supplyhistory$en._(TradeSupplyStringsEn root) : this._root = root, super.internal(root);
+
+	final TradeSupplyStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Supply history';
+	@override late final _TradeSupplyStrings$entity$supplyhistory$fields$en fields = _TradeSupplyStrings$entity$supplyhistory$fields$en._(_root);
 }
 
 // Path: entity.actordersupply
@@ -96,6 +119,30 @@ class _TradeSupplyStrings$entity$supplyreceivable$en extends TradeSupplyStrings$
 	// Translations
 	@override String get title => 'Supply line to receive';
 	@override late final _TradeSupplyStrings$entity$supplyreceivable$fields$en fields = _TradeSupplyStrings$entity$supplyreceivable$fields$en._(_root);
+}
+
+// Path: entity.supplyhistory.fields
+class _TradeSupplyStrings$entity$supplyhistory$fields$en extends TradeSupplyStrings$entity$supplyhistory$fields$ja {
+	_TradeSupplyStrings$entity$supplyhistory$fields$en._(TradeSupplyStringsEn root) : this._root = root, super.internal(root);
+
+	final TradeSupplyStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get f_scheduled_at => 'Scheduled on';
+	@override String get f_symbol => 'Symbol';
+	@override String get f_stakeholder => 'Counterpart';
+	@override String get f_item => 'Item';
+	@override String get f_receive => 'Receive';
+	@override String get f_counterpart_owns => 'Owned by counterpart';
+	@override String get f_company_owns => 'Owned by us';
+	@override String get f_quantity => 'Planned quantity';
+	@override String get f_linked_lot_quantity => 'Linked quantity';
+	@override String get f_remaining_quantity => 'Remaining';
+	@override String get f_current_quantity => 'Current quantity';
+	@override String get f_paid_supply => 'Paid';
+	@override String get f_paid_by_switch => 'Switched';
+	@override String get f_unit_price => 'Unit price';
+	@override String get f_paid_amount => 'Billed amount';
 }
 
 // Path: entity.actordersupply.fields
@@ -179,6 +226,23 @@ class _TradeSupplyStrings$entity$supplyreceivable$fields$en extends TradeSupplyS
 extension on TradeSupplyStringsEn {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'menu.group' => 'Supply',
+			'entity.supplyhistory.title' => 'Supply history',
+			'entity.supplyhistory.fields.f_scheduled_at' => 'Scheduled on',
+			'entity.supplyhistory.fields.f_symbol' => 'Symbol',
+			'entity.supplyhistory.fields.f_stakeholder' => 'Counterpart',
+			'entity.supplyhistory.fields.f_item' => 'Item',
+			'entity.supplyhistory.fields.f_receive' => 'Receive',
+			'entity.supplyhistory.fields.f_counterpart_owns' => 'Owned by counterpart',
+			'entity.supplyhistory.fields.f_company_owns' => 'Owned by us',
+			'entity.supplyhistory.fields.f_quantity' => 'Planned quantity',
+			'entity.supplyhistory.fields.f_linked_lot_quantity' => 'Linked quantity',
+			'entity.supplyhistory.fields.f_remaining_quantity' => 'Remaining',
+			'entity.supplyhistory.fields.f_current_quantity' => 'Current quantity',
+			'entity.supplyhistory.fields.f_paid_supply' => 'Paid',
+			'entity.supplyhistory.fields.f_paid_by_switch' => 'Switched',
+			'entity.supplyhistory.fields.f_unit_price' => 'Unit price',
+			'entity.supplyhistory.fields.f_paid_amount' => 'Billed amount',
 			'entity.actordersupply.title' => 'Supply plan of order line (from customer)',
 			'entity.actordersupply.fields.f_target' => 'Target',
 			'entity.actordersupply.fields.f_item' => 'Item',

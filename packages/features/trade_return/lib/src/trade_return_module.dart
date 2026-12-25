@@ -20,6 +20,13 @@ class TradeReturnModule extends EntityFeatureModule {
   List<EntityDefinition> get definitions => tradeReturnDefinitions;
 
   @override
+  String get menuGroupId => 'trade_return';
+
+  @override
+  String menuGroupLabel(WidgetRef ref) =>
+      TradeReturnLabels(ref.watch(tradeReturnStringsProvider)).menuGroup;
+
+  @override
   EntityLabels labelsOf(WidgetRef ref) =>
       TradeReturnLabels(ref.watch(tradeReturnStringsProvider));
 

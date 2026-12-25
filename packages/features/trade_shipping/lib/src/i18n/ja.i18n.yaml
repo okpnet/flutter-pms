@@ -1,6 +1,19 @@
 # 出荷実績の入力画面の表示名(日本語。基準言語)。
 # 項目名は DB の列のコメントに合わせる。コメントの無いもの(対象)は仮(doc/log に記録)。
+menu:
+  group: "出荷実績"
 entity:
+  shiphistory:
+    title: "出荷実績の履歴"
+    fields:
+      f_shipping_date: "出荷日"
+      f_symbol: "シンボル"
+      f_customer: "顧客"
+      f_item: "品目"
+      f_quantity: "出荷数量"
+      f_amount: "金額"
+      f_amount_base: "金額(基準通貨)"
+      f_rate_provisional: "仮のレート"
   actshiprecord:
     title: "出荷実績の登録"
     fields:

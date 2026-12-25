@@ -1,4 +1,24 @@
+menu:
+  group: "Supply"
 entity:
+  supplyhistory:
+    title: "Supply history"
+    fields:
+      f_scheduled_at: "Scheduled on"
+      f_symbol: "Symbol"
+      f_stakeholder: "Counterpart"
+      f_item: "Item"
+      f_receive: "Receive"
+      f_counterpart_owns: "Owned by counterpart"
+      f_company_owns: "Owned by us"
+      f_quantity: "Planned quantity"
+      f_linked_lot_quantity: "Linked quantity"
+      f_remaining_quantity: "Remaining"
+      f_current_quantity: "Current quantity"
+      f_paid_supply: "Paid"
+      f_paid_by_switch: "Switched"
+      f_unit_price: "Unit price"
+      f_paid_amount: "Billed amount"
   actordersupply:
     title: "Supply plan of order line (from customer)"
     fields:

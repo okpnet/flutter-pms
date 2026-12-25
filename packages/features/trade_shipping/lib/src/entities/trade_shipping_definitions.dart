@@ -1,5 +1,7 @@
 import 'package:entity_screens/entity_screens.dart';
 
+import 'shipping_history_definition.dart';
+
 /// 出荷実績の入力画面の実体のキー。
 const shipRecordKey = 'actshiprecord';
 
@@ -27,4 +29,4 @@ final EntityDefinition shipRecordDefinition = EntityDefinition(
 );
 
 /// この機能の実体の定義。
-final List<EntityDefinition> tradeShippingDefinitions = [shipRecordDefinition];
+final List<EntityDefinition> tradeShippingDefinitions = [shipRecordDefinition, shipHistoryDefinition];

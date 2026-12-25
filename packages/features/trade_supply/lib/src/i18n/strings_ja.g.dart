@@ -35,7 +35,20 @@ class TradeSupplyStrings with BaseTranslations<TradeSupplyLocale, TradeSupplyStr
 	TradeSupplyStrings $copyWith({TranslationMetadata<TradeSupplyLocale, TradeSupplyStrings>? meta}) => TradeSupplyStrings(meta: meta ?? this.$meta);
 
 	// Translations
+	late final TradeSupplyStrings$menu$ja menu = TradeSupplyStrings$menu$ja.internal(_root);
 	late final TradeSupplyStrings$entity$ja entity = TradeSupplyStrings$entity$ja.internal(_root);
+}
+
+// Path: menu
+class TradeSupplyStrings$menu$ja {
+	TradeSupplyStrings$menu$ja.internal(this._root);
+
+	final TradeSupplyStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '支給'
+	String get group => '支給';
 }
 
 // Path: entity
@@ -45,10 +58,25 @@ class TradeSupplyStrings$entity$ja {
 	final TradeSupplyStrings _root; // ignore: unused_field
 
 	// Translations
+	late final TradeSupplyStrings$entity$supplyhistory$ja supplyhistory = TradeSupplyStrings$entity$supplyhistory$ja.internal(_root);
 	late final TradeSupplyStrings$entity$actordersupply$ja actordersupply = TradeSupplyStrings$entity$actordersupply$ja.internal(_root);
 	late final TradeSupplyStrings$entity$actpursupply$ja actpursupply = TradeSupplyStrings$entity$actpursupply$ja.internal(_root);
 	late final TradeSupplyStrings$entity$actordersupplyreceive$ja actordersupplyreceive = TradeSupplyStrings$entity$actordersupplyreceive$ja.internal(_root);
 	late final TradeSupplyStrings$entity$supplyreceivable$ja supplyreceivable = TradeSupplyStrings$entity$supplyreceivable$ja.internal(_root);
+}
+
+// Path: entity.supplyhistory
+class TradeSupplyStrings$entity$supplyhistory$ja {
+	TradeSupplyStrings$entity$supplyhistory$ja.internal(this._root);
+
+	final TradeSupplyStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '支給の履歴'
+	String get title => '支給の履歴';
+
+	late final TradeSupplyStrings$entity$supplyhistory$fields$ja fields = TradeSupplyStrings$entity$supplyhistory$fields$ja.internal(_root);
 }
 
 // Path: entity.actordersupply
@@ -105,6 +133,60 @@ class TradeSupplyStrings$entity$supplyreceivable$ja {
 	String get title => '受け入れる支給明細';
 
 	late final TradeSupplyStrings$entity$supplyreceivable$fields$ja fields = TradeSupplyStrings$entity$supplyreceivable$fields$ja.internal(_root);
+}
+
+// Path: entity.supplyhistory.fields
+class TradeSupplyStrings$entity$supplyhistory$fields$ja {
+	TradeSupplyStrings$entity$supplyhistory$fields$ja.internal(this._root);
+
+	final TradeSupplyStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '予定日'
+	String get f_scheduled_at => '予定日';
+
+	/// ja: 'シンボル'
+	String get f_symbol => 'シンボル';
+
+	/// ja: '相手先'
+	String get f_stakeholder => '相手先';
+
+	/// ja: '品目'
+	String get f_item => '品目';
+
+	/// ja: '受け取り'
+	String get f_receive => '受け取り';
+
+	/// ja: '相手先の所有'
+	String get f_counterpart_owns => '相手先の所有';
+
+	/// ja: '自社の所有'
+	String get f_company_owns => '自社の所有';
+
+	/// ja: '予定数量'
+	String get f_quantity => '予定数量';
+
+	/// ja: 'つないだ数量'
+	String get f_linked_lot_quantity => 'つないだ数量';
+
+	/// ja: '未受入・未払出'
+	String get f_remaining_quantity => '未受入・未払出';
+
+	/// ja: '今の数量'
+	String get f_current_quantity => '今の数量';
+
+	/// ja: '有償'
+	String get f_paid_supply => '有償';
+
+	/// ja: '切り替え'
+	String get f_paid_by_switch => '切り替え';
+
+	/// ja: '単価'
+	String get f_unit_price => '単価';
+
+	/// ja: '請求額'
+	String get f_paid_amount => '請求額';
 }
 
 // Path: entity.actordersupply.fields
@@ -262,6 +344,23 @@ class TradeSupplyStrings$entity$supplyreceivable$fields$ja {
 extension on TradeSupplyStrings {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'menu.group' => '支給',
+			'entity.supplyhistory.title' => '支給の履歴',
+			'entity.supplyhistory.fields.f_scheduled_at' => '予定日',
+			'entity.supplyhistory.fields.f_symbol' => 'シンボル',
+			'entity.supplyhistory.fields.f_stakeholder' => '相手先',
+			'entity.supplyhistory.fields.f_item' => '品目',
+			'entity.supplyhistory.fields.f_receive' => '受け取り',
+			'entity.supplyhistory.fields.f_counterpart_owns' => '相手先の所有',
+			'entity.supplyhistory.fields.f_company_owns' => '自社の所有',
+			'entity.supplyhistory.fields.f_quantity' => '予定数量',
+			'entity.supplyhistory.fields.f_linked_lot_quantity' => 'つないだ数量',
+			'entity.supplyhistory.fields.f_remaining_quantity' => '未受入・未払出',
+			'entity.supplyhistory.fields.f_current_quantity' => '今の数量',
+			'entity.supplyhistory.fields.f_paid_supply' => '有償',
+			'entity.supplyhistory.fields.f_paid_by_switch' => '切り替え',
+			'entity.supplyhistory.fields.f_unit_price' => '単価',
+			'entity.supplyhistory.fields.f_paid_amount' => '請求額',
 			'entity.actordersupply.title' => '受注明細の支給予定(顧客から)',
 			'entity.actordersupply.fields.f_target' => '対象',
 			'entity.actordersupply.fields.f_item' => '品目',

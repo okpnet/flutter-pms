@@ -4,6 +4,8 @@ import 'package:entity_operation/entity_operation.dart';
 import 'package:entity_screens/entity_screens.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:graphql/client.dart';
+import 'package:trade_return/src/graphql/return_history_repository.dart';
+import 'package:trade_return/src/entities/return_history_definition.dart';
 import 'package:trade_return/src/entities/trade_return_definitions.dart';
 import 'package:trade_return/src/graphql/return_operation_repositories.dart';
 import 'package:trade_return/trade_return.dart';
@@ -236,6 +238,51 @@ void main() {
         _repo(TradeSide.order, _link(registerError: err('OPR03'))).save(_input('od-1')),
         throwsA(isA<EntityFailureException>().having((e) => e.kind, 'kind', EntityFailureKind.notAllowed)),
       );
+    });
+  });
+
+
+  group('返品の履歴の台帳', () {
+    test('明細に、伝票の返品日・相手先と、区分の名称・向き(boolean)をつなぐ。新しい返品日が先。書き込みは無い', () async {
+      final base = _link();
+      final link = _FakeLink({
+        ...base.responses,
+        'ReturnDetailPageRead': (_) => {
+          'allTransReturnDetails': {
+            'nodes': [
+              {'transReturnDetailId': 'd-1', 'transReturnId': 'h-1', 'itemId': 'i-1', 'quantity': '2.00', 'replacement': true},
+              {'transReturnDetailId': 'd-2', 'transReturnId': 'h-2', 'itemId': 'i-2', 'quantity': '5', 'replacement': false},
+              {'transReturnDetailId': 'd-3', 'transReturnId': 'none', 'itemId': 'i-3', 'quantity': '1'},
+            ],
+          },
+        },
+        'ReturnPageRead': (_) => {
+          'allTransReturns': {
+            'nodes': [
+              {'transReturnId': 'h-1', 'code': 'R-1', 'returnKindId': 'kind-1', 'returnAt': '2026-12-01T00:00:00', 'stakeholderId': 'c-1', 'reason': '不良', 'staffId': 's-1'},
+              {'transReturnId': 'h-2', 'code': 'R-2', 'returnKindId': 'kind-1', 'returnAt': '2026-12-10T00:00:00', 'stakeholderId': 'c-2', 'staffId': 's-1'},
+            ],
+          },
+        },
+      });
+      final client = _client(link);
+      final language = LanguageCodeResolver(client);
+      final kinds = [
+        ReturnKindRepository(returnKindDefinition(returnKindReceiveKey), client, language, receive: true),
+        ReturnKindRepository(returnKindDefinition(returnKindSendKey), client, language, receive: false),
+      ];
+      final repo = ReturnHistoryRepository(client, kinds);
+      final rows = await repo.find(take: 10);
+      expect(rows.map((r) => r.id), ['d-2', 'd-1']); // 伝票の無い明細は出さない
+      expect(rows.last.values['return_at'], '2026-12-01');
+      expect(rows.last.values['return_kind'], '不良返品');
+      expect(rows.last.values['quantity'], '2');
+      expect(rows.last.values['replacement'], flagOn);
+      expect(rows.last.values['stakeholder'], 'c-1');
+      expect(rows.last.values['reason'], '不良');
+      expect(returnHistoryDefinition.viewOnly, isTrue);
+      expect(const TradeReturnModule().menuGroupId, 'trade_return');
+      expect(() => repo.save(rows.first), throwsUnsupportedError);
     });
   });
 

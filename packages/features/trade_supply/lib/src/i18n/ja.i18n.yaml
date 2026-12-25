@@ -1,6 +1,26 @@
 # 支給の実体と項目の表示名(日本語。基準言語)。
 # 項目名は DB の列のコメント(schema.graphql)に合わせる。コメントの無いもの(対象・場面)は仮(doc/log に記録)。
+menu:
+  group: "支給"
 entity:
+  supplyhistory:
+    title: "支給の履歴"
+    fields:
+      f_scheduled_at: "予定日"
+      f_symbol: "シンボル"
+      f_stakeholder: "相手先"
+      f_item: "品目"
+      f_receive: "受け取り"
+      f_counterpart_owns: "相手先の所有"
+      f_company_owns: "自社の所有"
+      f_quantity: "予定数量"
+      f_linked_lot_quantity: "つないだ数量"
+      f_remaining_quantity: "未受入・未払出"
+      f_current_quantity: "今の数量"
+      f_paid_supply: "有償"
+      f_paid_by_switch: "切り替え"
+      f_unit_price: "単価"
+      f_paid_amount: "請求額"
   actordersupply:
     title: "受注明細の支給予定(顧客から)"
     fields:

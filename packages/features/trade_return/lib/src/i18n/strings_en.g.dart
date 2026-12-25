@@ -38,7 +38,18 @@ class TradeReturnStringsEn extends TradeReturnStrings with BaseTranslations<Trad
 	TradeReturnStringsEn $copyWith({TranslationMetadata<TradeReturnLocale, TradeReturnStrings>? meta}) => TradeReturnStringsEn(meta: meta ?? this.$meta);
 
 	// Translations
+	@override late final _TradeReturnStrings$menu$en menu = _TradeReturnStrings$menu$en._(_root);
 	@override late final _TradeReturnStrings$entity$en entity = _TradeReturnStrings$entity$en._(_root);
+}
+
+// Path: menu
+class _TradeReturnStrings$menu$en extends TradeReturnStrings$menu$ja {
+	_TradeReturnStrings$menu$en._(TradeReturnStringsEn root) : this._root = root, super.internal(root);
+
+	final TradeReturnStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get group => 'Returns';
 }
 
 // Path: entity
@@ -48,10 +59,22 @@ class _TradeReturnStrings$entity$en extends TradeReturnStrings$entity$ja {
 	final TradeReturnStringsEn _root; // ignore: unused_field
 
 	// Translations
+	@override late final _TradeReturnStrings$entity$returnhistory$en returnhistory = _TradeReturnStrings$entity$returnhistory$en._(_root);
 	@override late final _TradeReturnStrings$entity$actorderreturn$en actorderreturn = _TradeReturnStrings$entity$actorderreturn$en._(_root);
 	@override late final _TradeReturnStrings$entity$actpurreturn$en actpurreturn = _TradeReturnStrings$entity$actpurreturn$en._(_root);
 	@override late final _TradeReturnStrings$entity$returnkindreceive$en returnkindreceive = _TradeReturnStrings$entity$returnkindreceive$en._(_root);
 	@override late final _TradeReturnStrings$entity$returnkindsend$en returnkindsend = _TradeReturnStrings$entity$returnkindsend$en._(_root);
+}
+
+// Path: entity.returnhistory
+class _TradeReturnStrings$entity$returnhistory$en extends TradeReturnStrings$entity$returnhistory$ja {
+	_TradeReturnStrings$entity$returnhistory$en._(TradeReturnStringsEn root) : this._root = root, super.internal(root);
+
+	final TradeReturnStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Return history';
+	@override late final _TradeReturnStrings$entity$returnhistory$fields$en fields = _TradeReturnStrings$entity$returnhistory$fields$en._(_root);
 }
 
 // Path: entity.actorderreturn
@@ -96,6 +119,24 @@ class _TradeReturnStrings$entity$returnkindsend$en extends TradeReturnStrings$en
 	// Translations
 	@override String get title => 'Return kind (to supplier)';
 	@override late final _TradeReturnStrings$entity$returnkindsend$fields$en fields = _TradeReturnStrings$entity$returnkindsend$fields$en._(_root);
+}
+
+// Path: entity.returnhistory.fields
+class _TradeReturnStrings$entity$returnhistory$fields$en extends TradeReturnStrings$entity$returnhistory$fields$ja {
+	_TradeReturnStrings$entity$returnhistory$fields$en._(TradeReturnStringsEn root) : this._root = root, super.internal(root);
+
+	final TradeReturnStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get f_return_at => 'Returned on';
+	@override String get f_code => 'Code';
+	@override String get f_receive => 'From customer';
+	@override String get f_return_kind => 'Return kind';
+	@override String get f_stakeholder => 'Counterpart';
+	@override String get f_item => 'Item';
+	@override String get f_quantity => 'Quantity';
+	@override String get f_replacement => 'Replacement';
+	@override String get f_reason => 'Reason';
 }
 
 // Path: entity.actorderreturn.fields
@@ -159,6 +200,17 @@ class _TradeReturnStrings$entity$returnkindsend$fields$en extends TradeReturnStr
 extension on TradeReturnStringsEn {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'menu.group' => 'Returns',
+			'entity.returnhistory.title' => 'Return history',
+			'entity.returnhistory.fields.f_return_at' => 'Returned on',
+			'entity.returnhistory.fields.f_code' => 'Code',
+			'entity.returnhistory.fields.f_receive' => 'From customer',
+			'entity.returnhistory.fields.f_return_kind' => 'Return kind',
+			'entity.returnhistory.fields.f_stakeholder' => 'Counterpart',
+			'entity.returnhistory.fields.f_item' => 'Item',
+			'entity.returnhistory.fields.f_quantity' => 'Quantity',
+			'entity.returnhistory.fields.f_replacement' => 'Replacement',
+			'entity.returnhistory.fields.f_reason' => 'Reason',
 			'entity.actorderreturn.title' => 'Return of order line (from customer)',
 			'entity.actorderreturn.fields.f_target' => 'Target',
 			'entity.actorderreturn.fields.f_item' => 'Item',
