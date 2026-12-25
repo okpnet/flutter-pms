@@ -8,7 +8,7 @@
 1.  入力画面(`actorderreturn`・`actpurreturn`。メニューには出さない・確認つき・追記のみ): 返品区分・数量(0 より大きい)・代品あり・理由。受注側は顧客からの返品の区分(`receive` = true)、発注側は仕入先・外注先への返品の区分(`receive` = false)の選択肢だけ(`returnkindreceive`・`returnkindsend`。向きは boolean の列で絞り、コードで分岐しない)。
 1.  保存は DB の関数 `return_register`(1 トランザクション)。相手先・受注(発注)・品目は、明細の id から引く(`ReturnContextReader`)。向きの違反・数量の誤りは DB が `OPR02`、今の状態では不可は `OPR03` で止め、画面は数量の項目のエラー・種類つきの失敗にする(`entity_operation`)。
 1.  発注側だけ、任意の「払い出すロット」(`lot`。ロットの台帳 `lotvalpick`(共通の機能 `lot_picker`)から、同じ品目に絞って選ぶ)。選ぶと明細に `lot_id` を送り、そのロットから払い出す。受注側には無い。
-1.  返品の履歴の台帳(`returnhistory`。読み取り専用。メニューのグループ「返品」。1 行 = 返品明細。伝票の返品日・相手先・区分とつなぐ(`ReturnHistoryRepository`。向きは返品区分の `receive` の boolean)。返品日の新しい順)。
+1.  返品の履歴の台帳(`returnhistory`。読み取り専用。メニューのグループ「返品」。1 行 = 返品明細。伝票の返品日・相手先・区分とつなぐ(`ReturnHistoryRepository`。向きは返品区分の `receive` の boolean)。返品日の新しい順。伝票を DB で返品日の新しい順に 50 件ずつ読み、その伝票の明細だけを引いてページ分けする)。
 
 ## 入れる・外す(機能の追加・削除)
 アプリ(`pms_app`)の `featureModules` に 1 行(モジュール)と、`graphql_overrides.dart` に 1 行(取得元)を足すと有効になり、外すと無効になる(アプリの購入で、機能を足す・外す)。

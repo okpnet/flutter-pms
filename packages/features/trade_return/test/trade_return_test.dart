@@ -259,8 +259,9 @@ void main() {
         'ReturnPageRead': (_) => {
           'allTransReturns': {
             'nodes': [
-              {'transReturnId': 'h-1', 'code': 'R-1', 'returnKindId': 'kind-1', 'returnAt': '2026-12-01T00:00:00', 'stakeholderId': 'c-1', 'reason': '不良', 'staffId': 's-1'},
+              // DB が返品日の新しい順に並べて返す
               {'transReturnId': 'h-2', 'code': 'R-2', 'returnKindId': 'kind-1', 'returnAt': '2026-12-10T00:00:00', 'stakeholderId': 'c-2', 'staffId': 's-1'},
+              {'transReturnId': 'h-1', 'code': 'R-1', 'returnKindId': 'kind-1', 'returnAt': '2026-12-01T00:00:00', 'stakeholderId': 'c-1', 'reason': '不良', 'staffId': 's-1'},
             ],
           },
         },
@@ -274,6 +275,14 @@ void main() {
       final repo = ReturnHistoryRepository(client, kinds);
       final rows = await repo.find(take: 10);
       expect(rows.map((r) => r.id), ['d-2', 'd-1']); // 伝票の無い明細は出さない
+      // 並べ替えとページ分けは DB へ渡す
+      final headCall = link.calls.firstWhere((c) => c.name == 'ReturnPageRead');
+      expect(headCall.variables['orderBy'], ['RETURN_AT_DESC', 'PRIMARY_KEY_DESC']);
+      expect(headCall.variables['offset'], 0);
+      final skipped = await repo.find(take: 10, skip: 1);
+      expect(skipped.map((r) => r.id), ['d-1']);
+      final one = await repo.find(take: 1);
+      expect(one.map((r) => r.id), ['d-2']);
       expect(rows.last.values['return_at'], '2026-12-01');
       expect(rows.last.values['return_kind'], '不良返品');
       expect(rows.last.values['quantity'], '2');
