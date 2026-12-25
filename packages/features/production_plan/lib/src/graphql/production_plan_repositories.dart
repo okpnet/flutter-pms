@@ -68,13 +68,13 @@ List<IEntityRepository> productionPlanRepositories(
       auditUser: auditUser,
     ),
     _ProductRezRepository(
-      productionPlanDefinitions.firstWhere((d) => d.key == 'prodrez'),
+      _viewOnlyDefinition('prodrez'),
       client,
       language,
       auditUser: auditUser,
     ),
     _PurchaseRezRepository(
-      productionPlanDefinitions.firstWhere((d) => d.key == 'purrez'),
+      _viewOnlyDefinition('purrez'),
       client,
       language,
       auditUser: auditUser,
@@ -138,6 +138,18 @@ final EntityDefinition _workPlanDefinition = _writableDefinition(
   {'mstr_task_id', 'sequence', 'start_at', 'completion_at', 'remarks'},
   const {'mstr_task_id'},
 );
+
+/// 読み取り専用の定義(新規・保存・削除を出さない)。生産引当予約・購買引当予約は、MRP の確定が作る(DB の関数 mrp_commit)ため、画面からは書かない。
+EntityDefinition _viewOnlyDefinition(String key) {
+  final d = _definition(key);
+  return EntityDefinition(
+    key: d.key,
+    owner: d.owner,
+    rowActions: d.rowActions,
+    viewOnly: true,
+    fields: [for (final f in d.fields) _readOnly(f)],
+  );
+}
 
 FieldDefinition _readOnly(FieldDefinition f) => FieldDefinition(
   key: f.key,

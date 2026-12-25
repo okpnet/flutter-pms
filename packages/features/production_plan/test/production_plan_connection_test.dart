@@ -107,7 +107,7 @@ void main() {
       final repos = productionPlanRepositories(GraphQLClient(link: HttpLink('http://localhost:1'), cache: GraphQLCache()));
       expect(repos.map((r) => r.definition.key), ['resplan', 'opsplan', 'workplan', 'mrppending', 'mrppurchase', 'mrpissue', 'mrpcoverage', 'prodrez', 'purrez', 'planunreserved']);
       for (final r in repos) {
-        expect(r.definition.viewOnly, const {'planunreserved', 'mrppending', 'mrppurchase', 'mrpissue', 'mrpcoverage'}.contains(r.definition.key));
+        expect(r.definition.viewOnly, const {'planunreserved', 'mrppending', 'mrppurchase', 'mrpissue', 'mrpcoverage', 'prodrez', 'purrez'}.contains(r.definition.key));
       }
       final ops = repos[1].definition;
       for (final key in ['stop', 'discontinue']) {
