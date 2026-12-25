@@ -74,4 +74,28 @@ void main() {
       {'vOrderDetailBalanceByTransOrderDetailId': {'itemSearchText': {'includesInsensitive': 'yeast'}}},
     ]);
   });
+
+  test('受注(親)の台帳も、検索・並べ替え・id の絞り込みを DB へ渡す。子は親の id をまとめて渡す', () async {
+    final link = _FakeLink({
+      '': (_) => {'allSharedLanguageCodes': {'nodes': [{'sharedLanguageCodeId': 'ja-1', 'code': 'ja'}]}},
+      'OrderPageRead': (_) => {
+        'allTransOrders': {'totalCount': 900, 'nodes': [{'transOrderId': 'p-1', 'orderNumber': 'A1'}]},
+      },
+      'OrderDetailLedgerPageRead': (_) => {'allTransOrderDetails': {'nodes': []}},
+    });
+    final repos = salesRepositories(GraphQLClient(link: link, cache: GraphQLCache()));
+    final parent = repos.firstWhere((r) => r.definition.key == 'order') as IQueryableEntityRepository;
+    final page = await parent.query(const EntityQuery(keyword: 'A1', sortKey: 'deadline', ascending: false, take: 100, ids: {'p-1', 'p-2'}));
+    expect(page.total, 900);
+    final v = link.calls.last.variables;
+    expect(v['first'], 100);
+    expect(v['orderBy'], ['DEADLINE_DESC', 'TRANS_ORDER_ID_ASC']);
+    final f = v['filter'] as Map;
+    expect(f['transOrderId'], {'in': ['p-1', 'p-2']});
+    expect((f['or'] as List).first, {'orderNumber': {'includesInsensitive': 'A1'}});
+
+    final child = repos.firstWhere((r) => r.definition.key == 'orderdetail') as IQueryableEntityRepository;
+    await child.query(const EntityQuery(parentIds: {'p-1', 'p-2'}, take: 100000));
+    expect((link.calls.last.variables['filter'] as Map)['transOrderId'], {'in': ['p-1', 'p-2']});
+  });
 }

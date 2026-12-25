@@ -74,4 +74,28 @@ void main() {
       {'vPurchaseDetailBalanceByTransPurchaseDetailId': {'itemSearchText': {'includesInsensitive': 'yeast'}}},
     ]);
   });
+
+  test('発注(親)の台帳も、検索・並べ替え・id の絞り込みを DB へ渡す。子は親の id をまとめて渡す', () async {
+    final link = _FakeLink({
+      '': (_) => {'allSharedLanguageCodes': {'nodes': [{'sharedLanguageCodeId': 'ja-1', 'code': 'ja'}]}},
+      'PurchasePageRead': (_) => {
+        'allTransPurchases': {'totalCount': 900, 'nodes': [{'transPurchaseId': 'p-1', 'stakeholderHistoryId': 'h', 'stakeholderId': 's'}]},
+      },
+      'PurchaseDetailLedgerPageRead': (_) => {'allTransPurchaseDetails': {'nodes': []}},
+    });
+    final repos = purchasingRepositories(GraphQLClient(link: link, cache: GraphQLCache()));
+    final parent = repos.firstWhere((r) => r.definition.key == 'purchase') as IQueryableEntityRepository;
+    final page = await parent.query(const EntityQuery(keyword: 'A1', sortKey: 'deadline', ascending: false, take: 100, ids: {'p-1', 'p-2'}));
+    expect(page.total, 900);
+    final v = link.calls.last.variables;
+    expect(v['first'], 100);
+    expect(v['orderBy'], ['DEADLINE_DESC', 'TRANS_PURCHASE_ID_ASC']);
+    final f = v['filter'] as Map;
+    expect(f['transPurchaseId'], {'in': ['p-1', 'p-2']});
+    expect((f['or'] as List).first, {'symbol': {'includesInsensitive': 'A1'}});
+
+    final child = repos.firstWhere((r) => r.definition.key == 'purdetail') as IQueryableEntityRepository;
+    await child.query(const EntityQuery(parentIds: {'p-1', 'p-2'}, take: 100000));
+    expect((link.calls.last.variables['filter'] as Map)['transPurchaseId'], {'in': ['p-1', 'p-2']});
+  });
 }

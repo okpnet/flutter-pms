@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:loadux_lib/loadux_lib.dart';
 import 'package:app_shell/app_shell.dart';
 import 'package:flgtable_lib/flgtable_lib.dart';
@@ -6,6 +8,7 @@ import 'package:flutter/material.dart';
 import '../definition.dart';
 import '../i18n/strings.g.dart';
 import '../record.dart';
+import '../repository.dart';
 import 'entity_scope.dart';
 
 /// 子の台帳を、親の表の各行に子の表を入れた「表の中の表」で出す画面([EntityDefinition.nest])。
@@ -57,19 +60,28 @@ class EntityNestedPage extends StatefulWidget {
 }
 
 class _Loaded {
-  const _Loaded({
+  _Loaded({
     required this.parentDefinition,
     required this.childDefinition,
     required this.parents,
     required this.children,
     required this.parentNames,
     required this.childNames,
+    this.partial = false,
+    this.total = 0,
   });
 
   final EntityDefinition parentDefinition;
   final EntityDefinition childDefinition;
-  final List<EntityRecord> parents;
+  List<EntityRecord> parents;
   final Map<String, List<EntityRecord>> children;
+
+  /// 親が全件に満たない(親の取得元が [IQueryableEntityRepository] で、件数が最初の 1 ページを超える)。
+  /// このとき、検索は DB へ渡し、子は表示している親の分だけ読む。
+  final bool partial;
+
+  /// 検索条件に合う親の全件数([partial] のとき)。
+  int total;
   final ReferenceNames parentNames;
   final ReferenceNames childNames;
 }
@@ -94,6 +106,98 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
     widget.scope.columnLayouts?.save(_layoutKey, l);
   }
 
+  static const _parentPage = 100;
+  Timer? _searchTimer;
+  bool _loadingMore = false;
+
+  @override
+  void dispose() {
+    _searchTimer?.cancel();
+    super.dispose();
+  }
+
+  /// 表示する親の子を、まとめて読む(子の取得元が問い合わせに対応していれば 1 回。無ければ親ごと)。
+  Future<void> _loadChildren(
+    IEntityRepository childRepo,
+    List<EntityRecord> parents,
+    Map<String, List<EntityRecord>> into,
+  ) async {
+    if (parents.isEmpty) return;
+    if (childRepo is IQueryableEntityRepository) {
+      final page = await childRepo.query(
+        EntityQuery(parentIds: {for (final p in parents) p.id}, take: 100000),
+      );
+      for (final c in page.records) {
+        final p = c.parentId;
+        if (p != null) (into[p] ??= []).add(c);
+      }
+      return;
+    }
+    final perParent = await Future.wait([
+      for (final p in parents) childRepo.findByParent(p.id),
+    ]);
+    for (var i = 0; i < parents.length; i++) {
+      if (perParent[i].isNotEmpty) into[parents[i].id] = perParent[i];
+    }
+  }
+
+  /// 検索窓の文字を DB へ渡して、親を引き直す([_Loaded.partial] のとき)。親の値に合う親と、子の値に合う子の親を合わせる。
+  Future<void> _searchPartial(_Loaded loaded) async {
+    final parentRepo = widget.scope.catalog.repository(loaded.parentDefinition.key);
+    final childRepo = widget.scope.catalog.repository(widget.entityKey);
+    if (parentRepo is! IQueryableEntityRepository || childRepo == null) return;
+    final word = _query.trim();
+    final page = await parentRepo.query(EntityQuery(keyword: word, take: _parentPage,));
+    var parents = page.records;
+    var total = page.total;
+    if (word.isNotEmpty && childRepo is IQueryableEntityRepository) {
+      final hit = await childRepo.query(EntityQuery(keyword: word, take: 200));
+      final have = {for (final p in parents) p.id};
+      final extra = {
+        for (final c in hit.records)
+          if (c.parentId != null && !have.contains(c.parentId)) c.parentId!,
+      };
+      if (extra.isNotEmpty) {
+        final more = await parentRepo.query(EntityQuery(ids: extra, take: extra.length));
+        parents = [...parents, ...more.records];
+        total += more.records.length;
+      }
+    }
+    final children = <String, List<EntityRecord>>{};
+    await _loadChildren(childRepo, parents, children);
+    if (!mounted || word != _query.trim()) return;
+    setState(() {
+      loaded.parents = parents;
+      loaded.total = total;
+      loaded.children
+        ..clear()
+        ..addAll(children);
+      _selected = null;
+      _selectedChild = null;
+    });
+  }
+
+  /// 親の続きを読む(検索していないとき)。
+  Future<void> _loadMoreParents(_Loaded loaded) async {
+    final parentRepo = widget.scope.catalog.repository(loaded.parentDefinition.key);
+    final childRepo = widget.scope.catalog.repository(widget.entityKey);
+    if (parentRepo is! IQueryableEntityRepository || childRepo == null || _loadingMore) return;
+    setState(() => _loadingMore = true);
+    try {
+      final page = await parentRepo.query(EntityQuery(skip: loaded.parents.length, take: _parentPage));
+      final children = <String, List<EntityRecord>>{};
+      await _loadChildren(childRepo, page.records, children);
+      if (!mounted) return;
+      setState(() {
+        loaded.parents = [...loaded.parents, ...page.records];
+        loaded.total = page.total;
+        loaded.children.addAll(children);
+      });
+    } finally {
+      if (mounted) setState(() => _loadingMore = false);
+    }
+  }
+
   Future<_Loaded> _load() async {
     final catalog = widget.scope.catalog;
     final childRepo = catalog.repository(widget.entityKey);
@@ -104,6 +208,24 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
     _layout ??= await widget.scope.columnLayouts?.load(_layoutKey);
     final parentRepo = catalog.repository(nest.parent);
     if (parentRepo == null) throw StateError('未登録の実体: ${nest.parent}');
+    // 親が全件に満たないときは、親を 1 ページずつ読み、子は表示している親の分だけ読む(検索は DB へ)
+    if (parentRepo is IQueryableEntityRepository) {
+      final first = await parentRepo.query(const EntityQuery(take: _parentPage));
+      if (first.total > first.records.length) {
+        final children = <String, List<EntityRecord>>{};
+        await _loadChildren(childRepo, first.records, children);
+        return _Loaded(
+          parentDefinition: parentRepo.definition,
+          childDefinition: childRepo.definition,
+          parents: first.records,
+          children: children,
+          parentNames: namesOf(await loadReferenceOptions(catalog, parentRepo.definition)),
+          childNames: namesOf(await loadReferenceOptions(catalog, childRepo.definition)),
+          partial: true,
+          total: first.total,
+        );
+      }
+    }
     final parents = [
       for (final r in await parentRepo.find(take: 100000))
         if (nest.where.entries.every((e) => r.valueOf(e.key) == e.value)) r,
@@ -249,16 +371,22 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
     final keyword = _query.trim().toLowerCase();
     final parents = [
       for (final p in loaded.parents)
-        if (keyword.isEmpty || _text(loaded, p).contains(keyword)) p,
+        if (loaded.partial || keyword.isEmpty || _text(loaded, p).contains(keyword)) p,
     ];
     return LedgerFrame(
       searchHint: strings.searchHint,
       searchKey: const ValueKey('nestedSearch'),
-      onSearchChanged: (v) => setState(() {
-        _query = v;
-        _selected = null;
-        _selectedChild = null;
-      }),
+      onSearchChanged: (v) {
+        setState(() {
+          _query = v;
+          _selected = null;
+          _selectedChild = null;
+        });
+        if (loaded.partial) {
+          _searchTimer?.cancel();
+          _searchTimer = Timer(const Duration(milliseconds: 350), () => _searchPartial(loaded));
+        }
+      },
       actions: [
         OutlinedButton.icon(
           key: const ValueKey('nestedEdit'),
@@ -271,6 +399,13 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
             _generation++;
           }),
         ),
+        if (loaded.partial && _query.trim().isEmpty && loaded.parents.length < loaded.total)
+          OutlinedButton.icon(
+            key: const ValueKey('nestedLoadMore'),
+            icon: const Icon(Icons.expand_more, size: 18),
+            label: Text(strings.loadMore(count: (loaded.total - loaded.parents.length).clamp(0, _parentPage))),
+            onPressed: _loadingMore ? null : () => _loadMoreParents(loaded),
+          ),
         if (_editing && widget.onNewParent != null)
           FilledButton.icon(
             key: const ValueKey('nestedNewParent'),
@@ -280,7 +415,7 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
           ),
       ],
       countText:
-          '${strings.listCount(total: loaded.parents.length, shown: parents.length)}'
+          '${strings.listCount(total: loaded.partial ? loaded.total : loaded.parents.length, shown: parents.length)}'
           '${_editing ? ' ${strings.editHint}' : ''}',
       actionBar: _editing ? _childActionBar(loaded) : null,
       body: _table(loaded, parents),

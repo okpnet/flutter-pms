@@ -27,6 +27,8 @@ class EntityQuery {
     this.filter = const {},
     this.skip = 0,
     this.take = 500,
+    this.ids = const {},
+    this.parentIds = const {},
   });
 
   final String keyword;
@@ -37,6 +39,12 @@ class EntityQuery {
   /// 先頭から飛ばす行数(「さらに読み込む」の続き)。
   final int skip;
   final int take;
+
+  /// 行の id で絞る(空のときは絞らない。表の中の表が、検索で見つかった子の親を引くときに使う)。
+  final Set<String> ids;
+
+  /// 親の id で絞る(空のときは絞らない。表の中の表が、表示している親の子をまとめて読むときに使う)。
+  final Set<String> parentIds;
 }
 
 /// 台帳の問い合わせの結果。[total] は、条件に合う行の全件数([records] は[EntityQuery.skip] 行目から [EntityQuery.take] 件まで)。

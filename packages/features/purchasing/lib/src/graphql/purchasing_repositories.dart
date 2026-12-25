@@ -364,7 +364,9 @@ abstract class _ReadOnlyRepository implements IEntityRepository {
   static String yesNo(bool? v) => v == null ? '' : (v ? 'はい' : 'いいえ');
 }
 
-class _PurchaseRepository extends _ReadOnlyRepository {
+class _PurchaseRepository
+    extends _ReadOnlyRepository
+    implements IQueryableEntityRepository {
   _PurchaseRepository(
     super.definition,
     super.client,
@@ -410,6 +412,86 @@ class _PurchaseRepository extends _ReadOnlyRepository {
               const <Query$PurchasePageRead$allTransPurchases$nodes?>[])
         if (n != null) _record(n),
     ];
+  }
+
+  /// DB のページ分け・並べ替え・絞り込み(件数つき)。
+  Future<EntityPage> _page(
+    int first,
+    int offset, {
+    Input$TransPurchaseFilter? filter,
+    List<Enum$TransPurchasesOrderBy>? orderBy,
+  }) async {
+    final result = await client.query$PurchasePageRead(
+      Options$Query$PurchasePageRead(
+        variables: Variables$Query$PurchasePageRead(
+          first: first,
+          offset: offset,
+          filter: filter,
+          orderBy: orderBy ?? _defaultOrder,
+          languageCodeId: await language.id,
+        ),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    final connection = result.parsedData?.allTransPurchases;
+    final records = [
+      for (final n in connection?.nodes ?? const [])
+        if (n != null) _record(n),
+    ];
+    return EntityPage(records, total: connection?.totalCount ?? records.length);
+  }
+
+  static final _defaultOrder = [
+    Enum$TransPurchasesOrderBy.REGISTER_AT_DESC,
+    Enum$TransPurchasesOrderBy.TRANS_PURCHASE_ID_ASC,
+  ];
+
+  /// 列(項目のキー)の並べ替え。DB の列でないもの(顧客の名称など)は既定のまま。
+  static List<Enum$TransPurchasesOrderBy>? _orderFor(String? key, bool asc) {
+    final order = switch (key) {
+      'symbol' => asc ? Enum$TransPurchasesOrderBy.SYMBOL_ASC : Enum$TransPurchasesOrderBy.SYMBOL_DESC,
+      'register_at' => asc ? Enum$TransPurchasesOrderBy.REGISTER_AT_ASC : Enum$TransPurchasesOrderBy.REGISTER_AT_DESC,
+      'purchase_order_date' => asc ? Enum$TransPurchasesOrderBy.PURCHASE_ORDER_DATE_ASC : Enum$TransPurchasesOrderBy.PURCHASE_ORDER_DATE_DESC,
+      'deadline' => asc ? Enum$TransPurchasesOrderBy.DEADLINE_ASC : Enum$TransPurchasesOrderBy.DEADLINE_DESC,
+      _ => null,
+    };
+    if (order == null) return null;
+    return [order, Enum$TransPurchasesOrderBy.TRANS_PURCHASE_ID_ASC];
+  }
+
+  @override
+  Future<List<EntityRecord>> findFiltered(
+    Map<String, String> filter, {
+    required int take,
+  }) async => (await query(EntityQuery(filter: filter, take: take))).records;
+
+  /// 検索窓の文字(シンボルの部分一致)・列の並べ替え・id の絞り込み(`ids`。表の中の表が、子の検索で見つかった親を引く)を DB へ渡す。
+  /// 絞り込みの項目(`filter`)は取得後に絞る。
+  @override
+  Future<EntityPage> query(EntityQuery query) async {
+    final word = query.keyword.trim();
+    final page = await _page(
+      query.take,
+      query.skip,
+      filter: Input$TransPurchaseFilter(
+        transPurchaseId: query.ids.isEmpty
+            ? null
+            : Input$UUIDFilter($in: query.ids.toList()),
+        or: word.isEmpty
+            ? null
+            : [
+                Input$TransPurchaseFilter(symbol: Input$StringFilter(includesInsensitive: word)),
+              ],
+      ),
+      orderBy: _orderFor(query.sortKey, query.ascending),
+    );
+    if (query.filter.isEmpty) return page;
+    return EntityPage([
+      for (final r in page.records)
+        if (query.filter.entries.every((e) => r.valueOf(e.key) == e.value)) r,
+    ], total: page.total);
   }
 
   @override
@@ -652,7 +734,14 @@ class _PurchaseDetailRepository
       query.skip,
       filter: Input$TransPurchaseDetailFilter(
         itemId: item == null ? null : Input$UUIDFilter(equalTo: item),
-        transPurchaseId: parent == null ? null : Input$UUIDFilter(equalTo: parent),
+        transPurchaseId: query.parentIds.isNotEmpty
+            ? Input$UUIDFilter($in: query.parentIds.toList())
+            : parent == null
+            ? null
+            : Input$UUIDFilter(equalTo: parent),
+        transPurchaseDetailId: query.ids.isEmpty
+            ? null
+            : Input$UUIDFilter($in: query.ids.toList()),
         or: word.isEmpty
             ? null
             : [

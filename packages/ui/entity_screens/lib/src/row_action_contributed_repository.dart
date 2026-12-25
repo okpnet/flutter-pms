@@ -41,7 +41,12 @@ class RowActionContributedRepository implements IQueryableEntityRepository {
   Future<EntityPage> query(EntityQuery query) async {
     final i = inner;
     if (i is IQueryableEntityRepository) return i.query(query);
-    final rows = await findFiltered(query.filter, take: 100000);
+    final rows = [
+      for (final r in await findFiltered(query.filter, take: 100000))
+        if ((query.ids.isEmpty || query.ids.contains(r.id)) &&
+            (query.parentIds.isEmpty || query.parentIds.contains(r.parentId)))
+          r,
+    ];
     return EntityPage(rows, total: rows.length);
   }
 

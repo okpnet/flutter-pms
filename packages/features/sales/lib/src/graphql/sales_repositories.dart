@@ -303,7 +303,9 @@ abstract class _ReadOnlyRepository implements IEntityRepository {
   static String yesNo(bool? v) => v == null ? '' : (v ? 'はい' : 'いいえ');
 }
 
-class _OrderRepository extends _ReadOnlyRepository {
+class _OrderRepository
+    extends _ReadOnlyRepository
+    implements IQueryableEntityRepository {
   _OrderRepository(
     super.definition,
     super.client,
@@ -351,6 +353,89 @@ class _OrderRepository extends _ReadOnlyRepository {
               const <Query$OrderPageRead$allTransOrders$nodes?>[])
         if (n != null) _record(n),
     ];
+  }
+
+  /// DB のページ分け・並べ替え・絞り込み(件数つき)。
+  Future<EntityPage> _page(
+    int first,
+    int offset, {
+    Input$TransOrderFilter? filter,
+    List<Enum$TransOrdersOrderBy>? orderBy,
+  }) async {
+    final result = await client.query$OrderPageRead(
+      Options$Query$OrderPageRead(
+        variables: Variables$Query$OrderPageRead(
+          first: first,
+          offset: offset,
+          filter: filter,
+          orderBy: orderBy ?? _defaultOrder,
+          languageCodeId: await language.id,
+        ),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    final connection = result.parsedData?.allTransOrders;
+    final records = [
+      for (final n in connection?.nodes ?? const [])
+        if (n != null) _record(n),
+    ];
+    return EntityPage(records, total: connection?.totalCount ?? records.length);
+  }
+
+  static final _defaultOrder = [
+    Enum$TransOrdersOrderBy.ORDER_PROCESSING_DATE_DESC,
+    Enum$TransOrdersOrderBy.TRANS_ORDER_ID_ASC,
+  ];
+
+  /// 列(項目のキー)の並べ替え。DB の列でないもの(顧客の名称など)は既定のまま。
+  static List<Enum$TransOrdersOrderBy>? _orderFor(String? key, bool asc) {
+    final order = switch (key) {
+      'order_number' => asc ? Enum$TransOrdersOrderBy.ORDER_NUMBER_ASC : Enum$TransOrdersOrderBy.ORDER_NUMBER_DESC,
+      'customer_order_number' => asc ? Enum$TransOrdersOrderBy.CUSTOMER_ORDER_NUMBER_ASC : Enum$TransOrdersOrderBy.CUSTOMER_ORDER_NUMBER_DESC,
+      'order_processing_date' => asc ? Enum$TransOrdersOrderBy.ORDER_PROCESSING_DATE_ASC : Enum$TransOrdersOrderBy.ORDER_PROCESSING_DATE_DESC,
+      'delivery_date' => asc ? Enum$TransOrdersOrderBy.DELIVERY_DATE_ASC : Enum$TransOrdersOrderBy.DELIVERY_DATE_DESC,
+      'deadline' => asc ? Enum$TransOrdersOrderBy.DEADLINE_ASC : Enum$TransOrdersOrderBy.DEADLINE_DESC,
+      _ => null,
+    };
+    if (order == null) return null;
+    return [order, Enum$TransOrdersOrderBy.TRANS_ORDER_ID_ASC];
+  }
+
+  @override
+  Future<List<EntityRecord>> findFiltered(
+    Map<String, String> filter, {
+    required int take,
+  }) async => (await query(EntityQuery(filter: filter, take: take))).records;
+
+  /// 検索窓の文字(受注番号・客先の受注番号・シンボルの部分一致)・列の並べ替え・id の絞り込み(`ids`。表の中の表が、子の検索で見つかった親を引く)を DB へ渡す。
+  /// 絞り込みの項目(`filter`)は取得後に絞る。
+  @override
+  Future<EntityPage> query(EntityQuery query) async {
+    final word = query.keyword.trim();
+    final page = await _page(
+      query.take,
+      query.skip,
+      filter: Input$TransOrderFilter(
+        transOrderId: query.ids.isEmpty
+            ? null
+            : Input$UUIDFilter($in: query.ids.toList()),
+        or: word.isEmpty
+            ? null
+            : [
+                Input$TransOrderFilter(orderNumber: Input$StringFilter(includesInsensitive: word)),
+                Input$TransOrderFilter(customerOrderNumber: Input$StringFilter(includesInsensitive: word)),
+                Input$TransOrderFilter(symbol: Input$StringFilter(includesInsensitive: word)),
+              ],
+      ),
+      orderBy: _orderFor(query.sortKey, query.ascending),
+    );
+    if (query.filter.isEmpty) return page;
+    return EntityPage([
+      for (final r in page.records)
+        if (query.filter.entries.every((e) => r.valueOf(e.key) == e.value)) r,
+    ], total: page.total);
   }
 
   @override
@@ -590,7 +675,14 @@ class _OrderDetailRepository
       query.skip,
       filter: Input$TransOrderDetailFilter(
         itemId: item == null ? null : Input$UUIDFilter(equalTo: item),
-        transOrderId: parent == null ? null : Input$UUIDFilter(equalTo: parent),
+        transOrderId: query.parentIds.isNotEmpty
+            ? Input$UUIDFilter($in: query.parentIds.toList())
+            : parent == null
+            ? null
+            : Input$UUIDFilter(equalTo: parent),
+        transOrderDetailId: query.ids.isEmpty
+            ? null
+            : Input$UUIDFilter($in: query.ids.toList()),
         or: word.isEmpty
             ? null
             : [
