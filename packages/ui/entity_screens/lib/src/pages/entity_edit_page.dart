@@ -721,7 +721,8 @@ class _EntityEditPageState extends State<EntityEditPage> {
       case FieldKind.choice:
         if (f.isYesNoChoice) return _yesNoField(f);
         return _dropdown(f, [
-          for (final o in f.options) EntityOption(o, o),
+          for (final o in f.options)
+            EntityOption(o, f.optionLabel(o, _scope.languageCode)),
         ], strings);
       case FieldKind.reference:
         if (f.picker) return _pickerField(f, strings);
@@ -836,6 +837,7 @@ class _EntityEditPageState extends State<EntityEditPage> {
                 ?.label ??
             raw,
       FieldKind.condition => raw.isEmpty ? raw : ConditionValue.displayOf(raw),
+      FieldKind.choice => f.optionLabel(raw, _scope.languageCode),
       FieldKind.flag => raw == flagOn ? _scope.strings.yes : _scope.strings.no,
       FieldKind.file => EntityFile.tryParse(raw)?.label ?? '',
       FieldKind.number when f.money => _scope.money.format(

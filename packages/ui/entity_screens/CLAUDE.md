@@ -15,5 +15,8 @@
 ## 読み込み失敗のログ
 台帳(`EntityListPage`)・表の中の表(`EntityNestedPage`)・編集(`EntityEditPage`。子・関連の一覧を含む)が読み込みに失敗したとき、画面は「読み込めません」とだけ出し、原因は共通の部品 `logLoadFailure`(`lib/src/pages/load_failure_log.dart`)がログに残す。ロガーは Riverpod の `loggerProvider`(`ProviderScope` が無いときは何もしない)。メッセージの先頭は `[entity_screens]`、画面の実体のキーを含む。同じエラーのオブジェクトは再描画しても 1 度だけ。
 
+## 選択肢の多言語化
+`FieldDefinition.optionLabels`(値 → (言語コード → 文))は、選択方式(`FieldKind.choice`)の選択肢の表示の文を言語ごとに持つ。保存する値・検証(`options`)は変えず、画面に出す文だけを `FieldDefinition.optionLabel(値, 言語コード)` で引く(その言語が無ければ日本語、それも無ければ値そのまま)。編集の入力・読み取り専用の表示・台帳の種別のチップに使う。台帳の表のセルは未対応(値のまま)。
+
 ## 小数の桁の検査
 数値の項目の `FieldDefinition.scale`(DB の列の小数の桁数)を超える入力は、保存すると DB に丸められて残る(エラーにならない)ため、取得元の検証で拒否する(`EntityFieldError.tooManyDecimals`。末尾の 0 は数えない)。小数が要る数量の項目(例: 部品表の所要量 `numeric(14,6)`)に付ける。

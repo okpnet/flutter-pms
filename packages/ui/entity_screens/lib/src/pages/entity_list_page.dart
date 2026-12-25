@@ -456,7 +456,7 @@ class _EntityListPageState extends State<EntityListPage> {
             for (final o in chip.options)
               ChoiceChip(
                 key: ValueKey('chip:$o'),
-                label: Text(o),
+                label: Text(chip.optionLabel(o, widget.scope.languageCode)),
                 selected: _chip == o,
                 onSelected: (_) => setState(() => _chip = o),
               ),

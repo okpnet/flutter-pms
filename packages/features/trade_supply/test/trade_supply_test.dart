@@ -445,4 +445,15 @@ void main() {
       );
     });
   });
+
+  test('場面の選択肢は、言語ごとの表示の文(日本語・英語)を持つ。値は日本語のまま', () {
+    for (final s in SupplyScene.values) {
+      expect(s.labelEn, isNotEmpty);
+      expect(s.labelEn, isNot(s.label));
+    }
+    final scene = supplyOperationDefinition(TradeSide.order).fields.firstWhere((f) => f.key == 'scene');
+    final first = scene.options.first;
+    expect(scene.optionLabel(first, 'ja'), first);
+    expect(scene.optionLabel(first, 'en'), SupplyScene.byLabel(first)!.labelEn);
+  });
 }

@@ -94,6 +94,7 @@ class FieldDefinition {
     this.kind = FieldKind.text,
     this.required = true,
     this.options = const [],
+    this.optionLabels = const {},
     this.reference,
     this.picker = false,
     this.pickFilter = const {},
@@ -128,6 +129,17 @@ class FieldDefinition {
 
   /// [FieldKind.choice] の選択肢。
   final List<String> options;
+
+  /// [options] の表示の文(言語ごと)。値 → (言語コード → 文)。値(保存する文字)は変えず、画面に出す文だけを言語に合わせる。
+  /// 無い値・言語は、日本語の文、それも無ければ値そのまま([optionLabel])。
+  final Map<String, Map<String, String>> optionLabels;
+
+  /// [value] の選択肢を [languageCode] で表示する文。
+  String optionLabel(String value, String languageCode) {
+    final labels = optionLabels[value];
+    if (labels == null || labels.isEmpty) return value;
+    return labels[languageCode] ?? labels['ja'] ?? value;
+  }
 
   /// 選択肢が「はい」「いいえ」の 2 つだけの選択(真偽を文字で持つ取得元)。台帳は中央の印(✓)、編集はチェックボックスで出す。値は取得元との約束のまま「はい」「いいえ」。
   bool get isYesNoChoice =>
@@ -220,6 +232,7 @@ class FieldDefinition {
     'kind': kind.name,
     'required': required,
     'options': options,
+    if (optionLabels.isNotEmpty) 'optionLabels': optionLabels,
     'reference': reference,
     'picker': picker,
     if (pickFilter.isNotEmpty) 'pickFilter': pickFilter,

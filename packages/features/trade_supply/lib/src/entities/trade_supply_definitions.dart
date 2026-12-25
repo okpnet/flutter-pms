@@ -120,6 +120,19 @@ enum SupplyScene {
   /// 選択肢に出す文(値としても使う)。
   final String label;
 
+  /// 選択肢に出す文の英語(値は日本語の [label] のまま。画面に出す文だけを言語に合わせる)。
+  String get labelEn => switch (this) {
+    customerSupplyPlan => 'Receive supply from the customer (planned)',
+    returnToCustomer => 'Return to the customer',
+    transferToCompany => 'No return needed (transfer to us)',
+    freeToSupplier => 'Provide free of charge to the supplier (planned)',
+    paidToSupplier => 'Provide for a fee to the supplier (planned)',
+    handoverFree => 'Provide free of charge to the supplier',
+    handoverPaid => 'Provide for a fee to the supplier',
+    returnFromSupplier => 'Return from the supplier',
+    switchToPaid => 'Switch from free to paid',
+  };
+
   final bool receive;
   final bool counterpartOwns;
   final bool companyOwns;
@@ -186,6 +199,9 @@ EntityDefinition supplyOperationDefinition(TradeSide side) => EntityDefinition(
       key: 'scene',
       kind: FieldKind.choice,
       options: [for (final s in SupplyScene.of(side)) s.label],
+      optionLabels: {
+        for (final s in SupplyScene.of(side)) s.label: {'ja': s.label, 'en': s.labelEn},
+      },
     ),
     const FieldDefinition(key: 'quantity', kind: FieldKind.number, gt: 0),
     const FieldDefinition(

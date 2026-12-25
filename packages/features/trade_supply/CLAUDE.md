@@ -23,7 +23,7 @@
 ## 実装の指針
 1.  `TradeSupplyModule`(`lib/src/trade_supply_module.dart`)。公開は `lib/trade_supply.dart`・契約は `lib/trade_supply_api.dart`(実体のキー・場面)。
 1.  共通の部品は `packages/core/entity_operation`(返品と同じ)。
-1.  場面の選択肢の文は、いまは日本語だけ(選択肢の文を言語ファイルから引く仕組みが `entity_screens` に無い。`issue/20261224_0001.md` の項目)。
+1.  場面の選択肢の文は、`FieldDefinition.optionLabels`(値 → 言語 → 文。値は日本語の文のまま保存・判定し、画面に出す文だけを言語に合わせる)で、日本語・英語を持つ(`SupplyScene.labelEn`)。
 
 ## テスト
 `test/trade_supply_test.dart`: 場面の boolean・定義・行の操作・保存の変数・errcode。通信は代役の Link。
