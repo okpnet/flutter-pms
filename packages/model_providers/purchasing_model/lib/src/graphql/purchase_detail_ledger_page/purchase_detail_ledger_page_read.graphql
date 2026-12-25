@@ -1,0 +1,122 @@
+# purchase_detail_ledger_page画面 - Read(一覧取得クエリ)
+#
+# 画面仕様: gql/*.yaml #PurchaseDetailLedgerPage
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+query PurchaseDetailLedgerPageRead(
+  $first: Int!
+  $offset: Int
+  $filter: TransPurchaseDetailFilter = {and: []}
+  $orderBy: [TransPurchaseDetailsOrderBy!]
+  $languageCodeId: UUID!
+  $removed: Boolean = false
+) {
+  allTransPurchaseDetails(
+    first: $first
+    offset: $offset
+    orderBy: $orderBy
+    filter: { and: [{ remove: { equalTo: $removed } }, $filter] }
+  ) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      transPurchaseDetailId
+      transPurchaseId
+      transResourcePlanId
+      restockingPurchase
+      quantity
+      unitPrice
+      priceAdjustment
+      fixedPrice
+      materialSupply
+      paidSupply
+      period
+      itemHistoryId
+      itemId
+      symbol
+      remarks
+      cancelQuantity
+      stop
+
+      balance: vPurchaseDetailBalanceByTransPurchaseDetailId {
+        transPurchaseDetailId
+        remainingQuantity
+        openQuantity
+        cancelClosed
+        itemSearchText
+        receivedQuantity
+        returnedQuantity
+        replacementQuantity
+      }
+
+      amount: vPurchaseDetailAmountByTransPurchaseDetailId {
+        transPurchaseDetailId
+        currencySymbol
+        amountBase
+        provisional
+      }
+
+      purchase_rez_count: vPurchaseDetailPurchaseRezCountByTransPurchaseDetailId {
+        transPurchaseDetailId
+      }
+
+      purchase_rec_count: vPurchaseDetailPurchaseRecCountByTransPurchaseDetailId {
+        transPurchaseDetailId
+      }
+
+      updateAt
+      remove
+
+      update_user: historyInfoStaffByUpdateUserHistoryIdAndUpdateUserId {
+        historyId
+        infoStaffId
+        infoCompanyId
+        code
+
+        name: sharedAppellationByNames {
+          sharedAppellationsId
+          sharedDictionaryBySharedDictionaryNameId {
+            sharedDictionaryId
+            value: sharedDictionaryValuesBySharedDictionaryId(
+              condition: { sharedLanguageCodeId: $languageCodeId }
+            ) {
+              nodes {
+                dictionaryValue
+              }
+            }
+          }
+
+          sharedDictionaryBySharedDictionaryPronunciationId {
+            sharedDictionaryId
+            value: sharedDictionaryValuesBySharedDictionaryId(
+              condition: { sharedLanguageCodeId: $languageCodeId }
+            ) {
+              nodes {
+                dictionaryValue
+              }
+            }
+          }
+
+          sharedDictionaryBySharedDictionaryNicknameId {
+            sharedDictionaryId
+            value: sharedDictionaryValuesBySharedDictionaryId(
+              condition: { sharedLanguageCodeId: $languageCodeId }
+            ) {
+              nodes {
+                dictionaryValue
+              }
+            }
+          }
+        }
+
+        sex
+        phone
+        symbol
+        privatePhone
+      }
+    }
+  }
+}

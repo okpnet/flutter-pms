@@ -444,7 +444,9 @@ class _OrderRepository extends _ReadOnlyRepository {
   }
 }
 
-class _OrderDetailRepository extends _ReadOnlyRepository {
+class _OrderDetailRepository
+    extends _ReadOnlyRepository
+    implements IQueryableEntityRepository {
   _OrderDetailRepository(
     super.definition,
     super.client,
@@ -452,7 +454,7 @@ class _OrderDetailRepository extends _ReadOnlyRepository {
     super.auditUser,
   });
 
-  EntityRecord _record(Query$OrderDetailPageRead$allTransOrderDetails$nodes n) {
+  EntityRecord _record(dynamic n) {
     final b = n.balance;
     final a = n.amount;
     return EntityRecord(
@@ -515,43 +517,112 @@ class _OrderDetailRepository extends _ReadOnlyRepository {
     ];
   }
 
-  /// 親(受注)が決まらない一覧(参照の選択肢)は、受注ごとに読んでまとめる(読み込みが受注を必須にしているため)。
-  /// 受注を 10 件ずつ読む。台帳の「表の中の表」も、先にこれを使う。
-  @override
-  Future<List<EntityRecord>> find({
-    required int take,
-    int skip = 0,
-    Expression? predicate,
-    SortExpression? orders,
+  /// 親を問わない台帳の読み込み(DB のページ分け・並べ替え・絞り込み。親ごとに読まない)。
+  Future<EntityPage> _ledger(
+    int first,
+    int offset, {
+    Input$TransOrderDetailFilter? filter,
+    List<Enum$TransOrderDetailsOrderBy>? orderBy,
   }) async {
-    final result = await client.query(
-      QueryOptions(
-        document: gql(
-          'query { allTransOrders(filter: {remove: {equalTo: false}}) { nodes { transOrderId } } }',
+    final result = await client.query$OrderDetailLedgerPageRead(
+      Options$Query$OrderDetailLedgerPageRead(
+        variables: Variables$Query$OrderDetailLedgerPageRead(
+          first: first,
+          offset: offset,
+          filter: filter,
+          orderBy: orderBy ?? _defaultOrder,
+          languageCodeId: await language.id,
         ),
         fetchPolicy: FetchPolicy.noCache,
       ),
     );
     final e = result.exception;
     if (e != null) throw e;
-    final ids = [
-      for (final n
-          in ((result.data?['allTransOrders'] as Map?)?['nodes'] as List? ??
-                  const [])
-              .cast<Map>())
-        n['transOrderId'] as String,
+    final connection = result.parsedData?.allTransOrderDetails;
+    final records = [
+      for (final n in connection?.nodes ?? const [])
+        if (n != null) _record(n),
     ];
-    final rows = <EntityRecord>[];
-    for (var i = 0; i < ids.length; i += 10) {
-      final part = await Future.wait([
-        for (final id in ids.skip(i).take(10)) _read(id, 200, 0, const {}),
-      ]);
-      for (final r in part) {
-        rows.addAll(r);
-      }
-    }
-    return skip >= rows.length ? const [] : rows.skip(skip).take(take).toList();
+    return EntityPage(records, total: connection?.totalCount ?? records.length);
   }
+
+  static final _defaultOrder = [
+    Enum$TransOrderDetailsOrderBy.SYMBOL_ASC,
+    Enum$TransOrderDetailsOrderBy.TRANS_ORDER_DETAIL_ID_ASC,
+  ];
+
+  /// 列(項目のキー)の並べ替え。DB の列でないもの(残・通貨など)は既定のまま。
+  static List<Enum$TransOrderDetailsOrderBy>? _orderFor(String? key, bool asc) {
+    final order = switch (key) {
+      'symbol' => asc ? Enum$TransOrderDetailsOrderBy.SYMBOL_ASC : Enum$TransOrderDetailsOrderBy.SYMBOL_DESC,
+      'quantity' => asc ? Enum$TransOrderDetailsOrderBy.QUANTITY_ASC : Enum$TransOrderDetailsOrderBy.QUANTITY_DESC,
+      'unit_price' => asc ? Enum$TransOrderDetailsOrderBy.UNIT_PRICE_ASC : Enum$TransOrderDetailsOrderBy.UNIT_PRICE_DESC,
+      'delivery_date' => asc ? Enum$TransOrderDetailsOrderBy.DELIVERY_DATE_ASC : Enum$TransOrderDetailsOrderBy.DELIVERY_DATE_DESC,
+      'deadline' => asc ? Enum$TransOrderDetailsOrderBy.DEADLINE_ASC : Enum$TransOrderDetailsOrderBy.DEADLINE_DESC,
+      'cancel_quantity' => asc ? Enum$TransOrderDetailsOrderBy.CANCEL_QUANTITY_ASC : Enum$TransOrderDetailsOrderBy.CANCEL_QUANTITY_DESC,
+      'stop' => asc ? Enum$TransOrderDetailsOrderBy.STOP_ASC : Enum$TransOrderDetailsOrderBy.STOP_DESC,
+      _ => null,
+    };
+    if (order == null) return null;
+    return [order, Enum$TransOrderDetailsOrderBy.TRANS_ORDER_DETAIL_ID_ASC];
+  }
+
+  @override
+  Future<List<EntityRecord>> findFiltered(
+    Map<String, String> filter, {
+    required int take,
+  }) async => (await query(EntityQuery(filter: filter, take: take))).records;
+
+  /// 品目(`item_id`)・親(`order`)の絞り込みと、検索窓の文字(シンボル・品目コード・品目の名称と読み)・列の並べ替えを DB へ渡す。
+  /// ほかの絞り込みの項目は取得後に絞る。
+  @override
+  Future<EntityPage> query(EntityQuery query) async {
+    String? id(String key) {
+      final v = query.filter[key];
+      return v == null || v.isEmpty ? null : v;
+    }
+
+    final item = id('item_id');
+    final parent = id('order');
+    final word = query.keyword.trim();
+    final page = await _ledger(
+      query.take,
+      query.skip,
+      filter: Input$TransOrderDetailFilter(
+        itemId: item == null ? null : Input$UUIDFilter(equalTo: item),
+        transOrderId: parent == null ? null : Input$UUIDFilter(equalTo: parent),
+        or: word.isEmpty
+            ? null
+            : [
+                Input$TransOrderDetailFilter(
+                  symbol: Input$StringFilter(includesInsensitive: word),
+                ),
+                Input$TransOrderDetailFilter(
+                  vOrderDetailBalanceByTransOrderDetailId: Input$VOrderDetailBalanceFilter(
+                    itemSearchText: Input$StringFilter(includesInsensitive: word),
+                  ),
+                ),
+              ],
+      ),
+      orderBy: _orderFor(query.sortKey, query.ascending),
+    );
+    final rest = query.filter.entries.where(
+      (e) => e.key != 'item_id' && e.key != 'order',
+    );
+    return EntityPage([
+      for (final r in page.records)
+        if (rest.every((e) => r.valueOf(e.key) == e.value)) r,
+    ], total: page.total);
+  }
+
+  /// 親を決めない一覧(参照の選択肢・表の中の表)。親ごとに読まず、DB の台帳のビューから 1 回で読む(明細の件数が親ごとの上限に切られない)。
+  @override
+  Future<List<EntityRecord>> find({
+    required int take,
+    int skip = 0,
+    Expression? predicate,
+    SortExpression? orders,
+  }) async => (await _ledger(take, skip)).records;
 
   @override
   Future<EntityRecord?> findById(String id) async {

@@ -56,7 +56,7 @@
 1.  受注明細は、キャンセル数量・停止・顧客所有・残・受注残・全部キャンセル済み・精算額(DB のビュー `v_order_detail_balance` の列。画面で計算しない)を読み取り専用の項目で持つ。出荷予定の運送業者は、利害関係者のうち運送業者のフラグ(`is_logistics`)がオンの行(別名 `carrier`。`shared_master` が選択肢を登録する)。梱包サイズ・品目は、受注明細(出荷指示の `orderdetail`)の品目から分かるため持たない。出荷の完了・進捗は出荷実績(`trans_shipping_order_detail_record`)から求める値で、定義に無い。出荷オーダーは、1 つの受注を複数回に分けて出荷できる(受注 1 件に複数件。DB の一意制約は外した。`tools/docker/postgresql/issue/20261114_0002.md`)。日付は、時刻の変換(UTC)をせず、そのまま送る。
 1.  受注明細の台帳は、行の操作として「キャンセル」「停止」「再開」を持つ(上部の「操作」メニュー。開く先の実体は `plan_change` が持つ。`plan_change/CLAUDE.md` の「受注明細の操作」)。キャンセルのあとの生産計画・品物の処置は、未処置一覧から別に行う。
 1.  実体の定義(項目・表示名)は、DB に合わせて生成する(`tools/open-design/tools/gen-schema.js` が、`packages/model_providers` の YAML と `06_cteate_test.sql` から画面案を生成し、`tools/entity_gen/gen.js` が各機能の定義にする)。顧客・発注先・品目などの履歴ID+IDの参照は、IDの項目(`stakeholder_id`・`item_id`)として定義に入る。キャンセル数量・停止・打ち切り・残など、操作の DB 関数や DB のビューで決まる項目は、`gen.js` の `FIELD_ADDITIONS` が読み取り専用の項目として足す。生成物は直接編集しない。
-1.  生成された型は、この中だけで使い、外へ出さない。抽出条件・並び順は無視する(絞り込みと並べ替えはテーブル側)。言語コード `ja` の ID は、最初の1回だけ引く。
+1.  生成された型は、この中だけで使い、外へ出さない。抽出条件・並び順は無視する(絞り込みと並べ替えはテーブル側)。受注明細・発注明細の取得元は `IQueryableEntityRepository`(親を問わない台帳の読み込み `OrderDetailLedgerPage`。検索窓の文字はシンボル・品目コード・品目の名称と読み=ビューの `item_search_text`、列の並べ替え、品目の絞り込み、続きの読み込み)。親を決めない `find` は 1 回の読み込みで、親ごとの 200 件の上限は無い。ただし台帳は表の中の表のため、検索・並べ替えは親を持たない一覧(参照の選択肢)でだけ使われる。言語コード `ja` の ID は、最初の1回だけ引く。
 ## example と多言語
 1.  ビジュアルテスト用に`example`(Windows 向け)を持つ。`flutter run -d windows`で起動し、顧客台帳・顧客の選択を開く。画面を足したら`example/lib/main.dart`の`entries`に1行足す。
 2.  文字列は`lib/src/i18n`の言語ファイル(`ja.i18n.yaml`が基準、`en.i18n.yaml`)に置き、`slang.yaml`の`class_name: SalesStrings`で生成する(`dart run slang`)。`salesStringsProvider`が`feature_shared`の`localeProvider`に従って返す。

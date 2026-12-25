@@ -422,6 +422,8 @@ enum VPurchaseDetailBalancesOrderBy {
   OPEN_QUANTITY_DESC
   CANCEL_CLOSED_ASC
   CANCEL_CLOSED_DESC
+  ITEM_SEARCH_TEXT_ASC
+  ITEM_SEARCH_TEXT_DESC
   PRIMARY_KEY_ASC
   PRIMARY_KEY_DESC
 }
@@ -973,6 +975,7 @@ type VPurchaseDetailBalance {
   remainingQuantity: BigFloat
   openQuantity: BigFloat
   cancelClosed: Boolean
+  itemSearchText: String
 }
 
 type VPurchaseDetailBalancesConnection {
@@ -2540,6 +2543,7 @@ input VPurchaseDetailBalanceFilter {
   remainingQuantity: BigFloatFilter
   openQuantity: BigFloatFilter
   cancelClosed: BooleanFilter
+  itemSearchText: StringFilter
   transPurchaseDetailByTransPurchaseDetailIdExists: Boolean
   transPurchaseByTransPurchaseIdExists: Boolean
   mstrItemByItemIdExists: Boolean

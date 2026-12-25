@@ -344,6 +344,8 @@ enum VOrderDetailBalancesOrderBy {
   CANCEL_CLOSED_DESC
   SETTLEMENT_AMOUNT_ASC
   SETTLEMENT_AMOUNT_DESC
+  ITEM_SEARCH_TEXT_ASC
+  ITEM_SEARCH_TEXT_DESC
   PRIMARY_KEY_ASC
   PRIMARY_KEY_DESC
 }
@@ -914,6 +916,7 @@ type VOrderDetailBalance {
   openQuantity: BigFloat
   cancelClosed: Boolean
   settlementAmount: BigFloat
+  itemSearchText: String
 }
 
 type VOrderDetailBalancesConnection {
@@ -2479,6 +2482,7 @@ input VOrderDetailBalanceFilter {
   openQuantity: BigFloatFilter
   cancelClosed: BooleanFilter
   settlementAmount: BigFloatFilter
+  itemSearchText: StringFilter
   transOrderDetailByTransOrderDetailIdExists: Boolean
   transOrderByTransOrderIdExists: Boolean
   mstrItemByItemIdExists: Boolean

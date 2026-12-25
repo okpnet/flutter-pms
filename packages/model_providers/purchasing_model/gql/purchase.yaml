@@ -149,6 +149,87 @@ PurchaseDetailPage: &PurchaseDetailPage
       arrayType: toFirstOne
       <<: *UpdateStaffReadFields
 
+# 台帳(検索窓・並べ替え・続きの読み込みを DB へ渡す。親を問わず全件。item_search_text は品目コード・名称・読みの検索用)
+PurchaseDetailLedgerPage:
+  kind: read
+  from: trans_purchase_detail
+  filter: true
+  defaultWhere:
+    - column: remove
+      operator: =
+      value: false
+  columns:
+    - trans_purchase_detail_id
+    - trans_purchase_id
+    - trans_resource_plan_id
+    - restocking_purchase
+    - quantity
+    - unit_price
+    - price_adjustment
+    - fixed_price
+    - material_supply
+    - paid_supply
+    - period
+    - item_history_id
+    - item_id
+    - symbol
+    - remarks
+    # キャンセル・停止(残は PurchaseDetailBalancePage を使う)
+    - cancel_quantity
+    - stop
+    # 残・状態(DBのビュー v_purchase_detail_balance。停止中は open_quantity が 0、全部キャンセルは cancel_closed)
+    - name: balance
+      arrayType: toFirstOne
+      as: balance
+      using: trans_purchase_detail_id
+      from: v_purchase_detail_balance
+      columns:
+        - trans_purchase_detail_id
+        - remaining_quantity
+        - open_quantity
+        - cancel_closed
+        - item_search_text
+        - received_quantity
+        - returned_quantity
+        - replacement_quantity
+    # 取引の通貨と基準通貨の金額(DBのビュー v_purchase_detail_amount。仕入先の履歴の通貨・最新のレートでの目安。換算は DB)
+    - name: amount
+      arrayType: toFirstOne
+      as: amount
+      using: trans_purchase_detail_id
+      from: v_purchase_detail_amount
+      columns:
+        - trans_purchase_detail_id
+        - currency_symbol
+        - amount_base
+        - provisional
+    # 子のレコード数(要件0056。DBのビュー 2本)
+    - name: purchase_rez_count
+      arrayType: toFirstOne
+      as: purchase_rez_count
+      using: trans_purchase_detail_id
+      from: v_purchase_detail_purchase_rez_count
+      pick:
+        - all_count
+        - enable_count
+        - disable_count
+    - name: purchase_rec_count
+      arrayType: toFirstOne
+      as: purchase_rec_count
+      using: trans_purchase_detail_id
+      from: v_purchase_detail_purchase_rec_count
+      pick:
+        - all_count
+        - enable_count
+        - disable_count
+    - update_at
+    - name: update_user
+      as: update_user
+      using: [update_user_history_id,update_user_id]
+      arrayType: toFirstOne
+      <<: *UpdateStaffReadFields
+
+
 # trans_purchase_detailの書き込み
 PurchaseDetailPageEdit:
   kind: edit

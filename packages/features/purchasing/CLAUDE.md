@@ -56,7 +56,7 @@
 1.  発注明細は、キャンセル数量・停止・受入済み・残・発注残・全部キャンセル済み(DB のビュー `v_purchase_detail_balance` の列。画面で計算しない)を読み取り専用の項目で持つ。発注の金額(`purchase_amount`・`received_amount`)は別のビュー(`v_purchase_amount`)の集計のため、項目から外した。
 1.  発注明細は、読み込みが発注を必須にしているため、発注を指定しない一覧(`find`)は、発注ごとに完全な値を読んでまとめる(表の中の表は、先に `find` を呼ぶ。軽い値を返すと、停止・単価などの列が空になり、行の操作の出し分けも効かない)。行の操作(キャンセル・停止・再開)の開く先の実体は `plan_change` が持つ(`plan_change/CLAUDE.md` の「発注明細・生産計画の操作」)。
 1.  実体の定義(項目・表示名)は、DB に合わせて生成する(`tools/open-design/tools/gen-schema.js` が、`packages/model_providers` の YAML と `06_cteate_test.sql` から画面案を生成し、`tools/entity_gen/gen.js` が各機能の定義にする)。顧客・発注先・品目などの履歴ID+IDの参照は、IDの項目(`stakeholder_id`・`item_id`)として定義に入る。キャンセル数量・停止・打ち切り・残など、操作の DB 関数や DB のビューで決まる項目は、`gen.js` の `FIELD_ADDITIONS` が読み取り専用の項目として足す。生成物は直接編集しない。
-1.  生成された型は、この中だけで使い、外へ出さない。抽出条件・並び順は無視する(絞り込みと並べ替えはテーブル側)。言語コード `ja` の ID は、最初の1回だけ引く。
+1.  生成された型は、この中だけで使い、外へ出さない。抽出条件・並び順は無視する(絞り込みと並べ替えはテーブル側)。発注明細の取得元は `IQueryableEntityRepository`(親を問わない台帳の読み込み `PurchaseDetailLedgerPage`。検索窓の文字はシンボル・品目コード・品目の名称と読み=ビューの `item_search_text`、列の並べ替え、品目の絞り込み、続きの読み込み)。親を決めない `find` は 1 回の読み込みで、親ごとの 200 件の上限は無い。ただし台帳は表の中の表のため、検索・並べ替えは親を持たない一覧(参照の選択肢)でだけ使われる。言語コード `ja` の ID は、最初の1回だけ引く。
 ## example と多言語
 1.  ビジュアルテスト用に`example`(Windows 向け)を持つ。`flutter run -d windows`で起動し、`lib/main.dart`の`entries`に遷移先を足す(`packages/features/CLAUDE.md`の「機能プロジェクト共通」)。
 2.  表示する文字列は`lib/src/i18n`の言語ファイル(Yaml)に置く。画面を作るときに`slang.yaml`と言語ファイルを追加する(`sales`・`shared_master`を参考にする)。idは`String`(UUID)で扱う。

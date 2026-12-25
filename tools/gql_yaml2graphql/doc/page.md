@@ -580,6 +580,7 @@
         +   PurchaseDetailChange 登録[PurchaseDetailChangePageCall]
     1.  purchasing_model/purchase.yaml
         +   Purchase 登録[PurchasePageCreate]
+        +   PurchaseDetailLedger 台帳[PurchaseDetailLedgerPage]
         +   PurchaseDetail 登録[PurchaseDetailPageCreate]
     1.  quality_model/complaint_target.yaml
         +   ComplaintSupply 台帳[ComplaintSupplyPage]
@@ -608,6 +609,7 @@
         +   OrderDetailSettle 登録[OrderDetailSettlePageCall]
     1.  sales_model/order.yaml
         +   Order 登録[OrderPageCreate]
+        +   OrderDetailLedger 台帳[OrderDetailLedgerPage]
         +   OrderDetail 登録[OrderDetailPageCreate]
     1.  sales_model/shipping_order.yaml
         +   ShippingOrder 登録[ShippingOrderPageCreate]

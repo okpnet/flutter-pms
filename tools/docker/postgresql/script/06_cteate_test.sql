@@ -17378,6 +17378,7 @@ SELECT
            ELSE GREATEST(COALESCE(pd.quantity, 0) - pd.cancel_quantity - COALESCE(rc.q, 0) + COALESCE(rt.q_rep, 0), 0) END AS open_quantity
     , (pd.cancel_quantity > 0
        AND COALESCE(pd.quantity, 0) - pd.cancel_quantity - COALESCE(rc.q, 0) + COALESCE(rt.q_rep, 0) <= 0) AS cancel_closed
+    , tests.item_search_text(pd.item_id) AS item_search_text
 FROM tests.trans_purchase_detail AS pd
 LEFT JOIN LATERAL (
     SELECT SUM(r.quantity) AS q FROM tests.trans_purchase_rec AS r
@@ -17398,6 +17399,7 @@ COMMENT ON VIEW tests.v_purchase_detail_balance IS '@primaryKey trans_purchase_d
 @foreignKey (trans_purchase_id) references trans_purchase (trans_purchase_id)
 @foreignKey (item_id) references mstr_item (mstr_item_id)
 発注明細の残';
+COMMENT ON COLUMN tests.v_purchase_detail_balance.item_search_text IS '品目の検索用の文字(品目コード・全言語の名称・読み。部分一致の検索だけに使う)';
 
 CREATE OR REPLACE FUNCTION tests.mrp_cancel_purchase_detail(p_pd uuid, p_suggestion uuid, p_run uuid,
                                                             p_staff uuid, p_staff_hist uuid, p_reason varchar)
@@ -18044,6 +18046,7 @@ SELECT
     , (od.cancel_quantity > 0
        AND od.quantity - od.cancel_quantity - COALESCE(sh.q, 0) + COALESCE(rt.q_rep, 0) <= 0) AS cancel_closed
     , COALESCE(st.amount, 0) AS settlement_amount
+    , tests.item_search_text(od.item_id) AS item_search_text
 FROM tests.trans_order_detail AS od
 LEFT JOIN LATERAL (
     SELECT SUM(r.shipping_quantity) AS q
@@ -18071,6 +18074,7 @@ COMMENT ON VIEW tests.v_order_detail_balance IS '@primaryKey trans_order_detail_
 @foreignKey (trans_order_id) references trans_order (trans_order_id)
 @foreignKey (item_id) references mstr_item (mstr_item_id)
 受注明細の残';
+COMMENT ON COLUMN tests.v_order_detail_balance.item_search_text IS '品目の検索用の文字(品目コード・全言語の名称・読み。部分一致の検索だけに使う)';
 
 CREATE OR REPLACE FUNCTION tests.order_detail_cancel(
     p_order_detail_id uuid,

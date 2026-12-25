@@ -181,6 +181,88 @@ OrderDetailPage: &OrderDetailPage
       arrayType: toFirstOne
       <<: *UpdateStaffReadFields
 
+# 台帳(検索窓・並べ替え・続きの読み込みを DB へ渡す。親を問わず全件。item_search_text は品目コード・名称・読みの検索用)
+OrderDetailLedgerPage:
+  kind: read
+  from: trans_order_detail
+  filter: true
+  defaultWhere:
+    - column: remove
+      operator: =
+      value: false
+  columns:
+    - trans_order_detail_id
+    - trans_order_id
+    - item_history_id
+    - item_id
+    - quantity
+    - unit_price
+    - price_adjustment
+    - fixed_price
+    - delivery_date
+    - deadline
+    - symbol
+    - remarks
+    # キャンセル・停止・顧客所有(受注・発注まわりの仕様。残は OrderDetailBalancePage を使う)
+    - cancel_quantity
+    - stop
+    - customer_property
+    # 残・状態(DBのビュー v_order_detail_balance。停止中は open_quantity が 0、全部キャンセルは cancel_closed)
+    - name: balance
+      arrayType: toFirstOne
+      as: balance
+      using: trans_order_detail_id
+      from: v_order_detail_balance
+      columns:
+        - trans_order_detail_id
+        - remaining_quantity
+        - open_quantity
+        - cancel_closed
+        - item_search_text
+        - shipped_quantity
+        - returned_quantity
+        - replacement_quantity
+        - settlement_amount
+    # 取引の通貨と基準通貨の金額(DBのビュー v_order_detail_amount。顧客の履歴の通貨・最新のレートでの目安。換算は DB)
+    - name: amount
+      arrayType: toFirstOne
+      as: amount
+      using: trans_order_detail_id
+      from: v_order_detail_amount
+      columns:
+        - trans_order_detail_id
+        - currency_symbol
+        - amount_base
+        - provisional
+    # MRP用のマスタ不備の件数(計算列)
+    - master_error_count
+    # 子のレコード数(要件0056。DBのビュー 2本)
+    - name: shipping_order_detail_count
+      arrayType: toFirstOne
+      as: shipping_order_detail_count
+      using: trans_order_detail_id
+      from: v_order_detail_shipping_order_detail_count
+      pick:
+        - all_count
+        - enable_count
+        - disable_count
+    - name: order_detail_risk_count
+      arrayType: toFirstOne
+      as: order_detail_risk_count
+      using: trans_order_detail_id
+      from: v_order_detail_order_detail_risk_count
+      pick:
+        - all_count
+        - enable_count
+        - disable_count
+    - update_at
+    - name: update_user
+      as: update_user
+      using: [update_user_history_id,update_user_id]
+      arrayType: toFirstOne
+      <<: *UpdateStaffReadFields
+
+
 # trans_order_detailの書き込み
 OrderDetailPageEdit:
   kind: edit

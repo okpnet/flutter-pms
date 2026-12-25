@@ -500,7 +500,9 @@ class _PurchaseRepository extends _ReadOnlyRepository {
   }
 }
 
-class _PurchaseDetailRepository extends _ReadOnlyRepository {
+class _PurchaseDetailRepository
+    extends _ReadOnlyRepository
+    implements IQueryableEntityRepository {
   _PurchaseDetailRepository(
     super.definition,
     super.client,
@@ -508,9 +510,7 @@ class _PurchaseDetailRepository extends _ReadOnlyRepository {
     super.auditUser,
   });
 
-  EntityRecord _record(
-    Query$PurchaseDetailPageRead$allTransPurchaseDetails$nodes n,
-  ) {
+  EntityRecord _record(dynamic n) {
     final b = n.balance;
     final a = n.amount;
     final restocking = n.restockingPurchase;
@@ -580,45 +580,111 @@ class _PurchaseDetailRepository extends _ReadOnlyRepository {
     ];
   }
 
-  /// 親(発注)が決まらない一覧(参照の選択肢・表の中の表)は、発注ごとに読んでまとめる(読み込みが発注を必須にしているため)。
-  /// 表の中の表は、先にこの [find] を呼ぶ。番号・数量だけの軽い値を返すと、停止・単価・品目などの列が空になり、
-  /// 行の操作の出し分け(停止中か)も効かないため、完全な値を返す。
-  @override
-  Future<List<EntityRecord>> find({
-    required int take,
-    int skip = 0,
-    Expression? predicate,
-    SortExpression? orders,
+  /// 親を問わない台帳の読み込み(DB のページ分け・並べ替え・絞り込み。親ごとに読まない)。
+  Future<EntityPage> _ledger(
+    int first,
+    int offset, {
+    Input$TransPurchaseDetailFilter? filter,
+    List<Enum$TransPurchaseDetailsOrderBy>? orderBy,
   }) async {
-    final result = await client.query(
-      QueryOptions(
-        document: gql(
-          'query { allTransPurchases(filter: {remove: {equalTo: false}}) { nodes { transPurchaseId } } }',
+    final result = await client.query$PurchaseDetailLedgerPageRead(
+      Options$Query$PurchaseDetailLedgerPageRead(
+        variables: Variables$Query$PurchaseDetailLedgerPageRead(
+          first: first,
+          offset: offset,
+          filter: filter,
+          orderBy: orderBy ?? _defaultOrder,
+          languageCodeId: await language.id,
         ),
         fetchPolicy: FetchPolicy.noCache,
       ),
     );
     final e = result.exception;
     if (e != null) throw e;
-    final ids = [
-      for (final n
-          in ((result.data?['allTransPurchases'] as Map?)?['nodes'] as List? ??
-                  const [])
-              .cast<Map>())
-        n['transPurchaseId'] as String,
+    final connection = result.parsedData?.allTransPurchaseDetails;
+    final records = [
+      for (final n in connection?.nodes ?? const [])
+        if (n != null) _record(n),
     ];
-    final rows = <EntityRecord>[];
-    // 通信が集中しないよう、発注を 10 件ずつ読む
-    for (var i = 0; i < ids.length; i += 10) {
-      final part = await Future.wait([
-        for (final id in ids.skip(i).take(10)) _read(id, 200, 0, const {}),
-      ]);
-      for (final r in part) {
-        rows.addAll(r);
-      }
-    }
-    return skip >= rows.length ? const [] : rows.skip(skip).take(take).toList();
+    return EntityPage(records, total: connection?.totalCount ?? records.length);
   }
+
+  static final _defaultOrder = [
+    Enum$TransPurchaseDetailsOrderBy.SYMBOL_ASC,
+    Enum$TransPurchaseDetailsOrderBy.TRANS_PURCHASE_DETAIL_ID_ASC,
+  ];
+
+  /// 列(項目のキー)の並べ替え。DB の列でないもの(残・通貨など)は既定のまま。
+  static List<Enum$TransPurchaseDetailsOrderBy>? _orderFor(String? key, bool asc) {
+    final order = switch (key) {
+      'symbol' => asc ? Enum$TransPurchaseDetailsOrderBy.SYMBOL_ASC : Enum$TransPurchaseDetailsOrderBy.SYMBOL_DESC,
+      'quantity' => asc ? Enum$TransPurchaseDetailsOrderBy.QUANTITY_ASC : Enum$TransPurchaseDetailsOrderBy.QUANTITY_DESC,
+      'unit_price' => asc ? Enum$TransPurchaseDetailsOrderBy.UNIT_PRICE_ASC : Enum$TransPurchaseDetailsOrderBy.UNIT_PRICE_DESC,
+      'period' => asc ? Enum$TransPurchaseDetailsOrderBy.PERIOD_ASC : Enum$TransPurchaseDetailsOrderBy.PERIOD_DESC,
+      'cancel_quantity' => asc ? Enum$TransPurchaseDetailsOrderBy.CANCEL_QUANTITY_ASC : Enum$TransPurchaseDetailsOrderBy.CANCEL_QUANTITY_DESC,
+      'stop' => asc ? Enum$TransPurchaseDetailsOrderBy.STOP_ASC : Enum$TransPurchaseDetailsOrderBy.STOP_DESC,
+      _ => null,
+    };
+    if (order == null) return null;
+    return [order, Enum$TransPurchaseDetailsOrderBy.TRANS_PURCHASE_DETAIL_ID_ASC];
+  }
+
+  @override
+  Future<List<EntityRecord>> findFiltered(
+    Map<String, String> filter, {
+    required int take,
+  }) async => (await query(EntityQuery(filter: filter, take: take))).records;
+
+  /// 品目(`item_id`)・親(`purchase`)の絞り込みと、検索窓の文字(シンボル・品目コード・品目の名称と読み)・列の並べ替えを DB へ渡す。
+  /// ほかの絞り込みの項目は取得後に絞る。
+  @override
+  Future<EntityPage> query(EntityQuery query) async {
+    String? id(String key) {
+      final v = query.filter[key];
+      return v == null || v.isEmpty ? null : v;
+    }
+
+    final item = id('item_id');
+    final parent = id('purchase');
+    final word = query.keyword.trim();
+    final page = await _ledger(
+      query.take,
+      query.skip,
+      filter: Input$TransPurchaseDetailFilter(
+        itemId: item == null ? null : Input$UUIDFilter(equalTo: item),
+        transPurchaseId: parent == null ? null : Input$UUIDFilter(equalTo: parent),
+        or: word.isEmpty
+            ? null
+            : [
+                Input$TransPurchaseDetailFilter(
+                  symbol: Input$StringFilter(includesInsensitive: word),
+                ),
+                Input$TransPurchaseDetailFilter(
+                  vPurchaseDetailBalanceByTransPurchaseDetailId: Input$VPurchaseDetailBalanceFilter(
+                    itemSearchText: Input$StringFilter(includesInsensitive: word),
+                  ),
+                ),
+              ],
+      ),
+      orderBy: _orderFor(query.sortKey, query.ascending),
+    );
+    final rest = query.filter.entries.where(
+      (e) => e.key != 'item_id' && e.key != 'purchase',
+    );
+    return EntityPage([
+      for (final r in page.records)
+        if (rest.every((e) => r.valueOf(e.key) == e.value)) r,
+    ], total: page.total);
+  }
+
+  /// 親を決めない一覧(参照の選択肢・表の中の表)。親ごとに読まず、DB の台帳のビューから 1 回で読む(明細の件数が親ごとの上限に切られない)。
+  @override
+  Future<List<EntityRecord>> find({
+    required int take,
+    int skip = 0,
+    Expression? predicate,
+    SortExpression? orders,
+  }) async => (await _ledger(take, skip)).records;
 
   @override
   Future<EntityRecord?> findById(String id) async {

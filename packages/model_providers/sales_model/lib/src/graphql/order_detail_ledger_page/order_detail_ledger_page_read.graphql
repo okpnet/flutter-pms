@@ -1,0 +1,123 @@
+# order_detail_ledger_page画面 - Read(一覧取得クエリ)
+#
+# 画面仕様: gql/*.yaml #OrderDetailLedgerPage
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+query OrderDetailLedgerPageRead(
+  $first: Int!
+  $offset: Int
+  $filter: TransOrderDetailFilter = {and: []}
+  $orderBy: [TransOrderDetailsOrderBy!]
+  $languageCodeId: UUID!
+  $removed: Boolean = false
+) {
+  allTransOrderDetails(
+    first: $first
+    offset: $offset
+    orderBy: $orderBy
+    filter: { and: [{ remove: { equalTo: $removed } }, $filter] }
+  ) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      transOrderDetailId
+      transOrderId
+      itemHistoryId
+      itemId
+      quantity
+      unitPrice
+      priceAdjustment
+      fixedPrice
+      deliveryDate
+      deadline
+      symbol
+      remarks
+      cancelQuantity
+      stop
+      customerProperty
+
+      balance: vOrderDetailBalanceByTransOrderDetailId {
+        transOrderDetailId
+        remainingQuantity
+        openQuantity
+        cancelClosed
+        itemSearchText
+        shippedQuantity
+        returnedQuantity
+        replacementQuantity
+        settlementAmount
+      }
+
+      amount: vOrderDetailAmountByTransOrderDetailId {
+        transOrderDetailId
+        currencySymbol
+        amountBase
+        provisional
+      }
+
+      masterErrorCount
+
+      shipping_order_detail_count: vOrderDetailShippingOrderDetailCountByTransOrderDetailId {
+        transOrderDetailId
+      }
+
+      order_detail_risk_count: vOrderDetailOrderDetailRiskCountByTransOrderDetailId {
+        transOrderDetailId
+      }
+
+      updateAt
+      remove
+
+      update_user: historyInfoStaffByUpdateUserHistoryIdAndUpdateUserId {
+        historyId
+        infoStaffId
+        infoCompanyId
+        code
+
+        name: sharedAppellationByNames {
+          sharedAppellationsId
+          sharedDictionaryBySharedDictionaryNameId {
+            sharedDictionaryId
+            value: sharedDictionaryValuesBySharedDictionaryId(
+              condition: { sharedLanguageCodeId: $languageCodeId }
+            ) {
+              nodes {
+                dictionaryValue
+              }
+            }
+          }
+
+          sharedDictionaryBySharedDictionaryPronunciationId {
+            sharedDictionaryId
+            value: sharedDictionaryValuesBySharedDictionaryId(
+              condition: { sharedLanguageCodeId: $languageCodeId }
+            ) {
+              nodes {
+                dictionaryValue
+              }
+            }
+          }
+
+          sharedDictionaryBySharedDictionaryNicknameId {
+            sharedDictionaryId
+            value: sharedDictionaryValuesBySharedDictionaryId(
+              condition: { sharedLanguageCodeId: $languageCodeId }
+            ) {
+              nodes {
+                dictionaryValue
+              }
+            }
+          }
+        }
+
+        sex
+        phone
+        symbol
+        privatePhone
+      }
+    }
+  }
+}
