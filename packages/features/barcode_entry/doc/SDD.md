@@ -47,6 +47,7 @@ barcode_entry: バーコード実績登録。バーコードリーダー・ス�
 | `ScanMode` | 列挙型 | 読み込みの入口で選ぶ種類(モード)。選ぶとその種類の symbol だけを受け付ける。 | `lib/src/logic/scan_models.dart` |
 | `ScanTarget` | クラス | symbol から引いた対象。 | `lib/src/logic/scan_models.dart` |
 | `WorkState` | 列挙型 | 作業指示の状態。 | `lib/src/logic/scan_models.dart` |
+| `ReplacedWork` | クラス | 変更・取消で無くなった作業指示(論理削除された作業指示)。作業指示書を印刷したあとに、作業指示が変わったことを警告する。 | `lib/src/logic/scan_models.dart` |
 | `WorkOrderTarget` | クラス | 製造/委託品の作業指示(工程)。 | `lib/src/logic/scan_models.dart` |
 | `OperatorTarget` | クラス | 担当者(読み取り対象。作業の担当として記録する人。画面案 6.4)。 | `lib/src/logic/scan_models.dart` |
 | `ShelfTarget` | クラス | 棚。 | `lib/src/logic/scan_models.dart` |
@@ -98,6 +99,7 @@ barcode_entry: バーコード実績登録。バーコードリーダー・ス�
 - **コード体系(バーコードの文字列)**: バーコードの文字列は `<コード 2 文字><symbol>`。コード = メニューの種類、symbol = DB の対象(`リニアシンボル`。0-9 と A-Z の 33進数で、O・L・I は含まない。`tools/database/仕様/バーコードNo仕様.md`)。ルートの `CLAUDE.md` の「バーコードの体系」の実装。
 - **構成(画面とビジネスロジックの分離)**: ビジネスロジックは新しいパッケージにせず、このプロジェクトの `lib/src/logic` に分ける(画面は `lib/src/page`)。登録・照会の実体は取得元の窓口に閉じるので、別のプロジェクトへ切り出すときはここをそのまま移せる。
 - **支給の受け入れ・検品(`SP`)**: 1つの画面(`supplyChoice`)で、ラジオボタンから「受け入れ(仮止めにする)」「検品に合格(仮止めを外す)」「検品で不合格(異常を登録。仮止めのまま)」を選び、数量を入れて登録する。選択肢は画面だけの値で、`ScanFlow.registerSupply` へは boolean(`receive`・`hold`)で渡す(受け入れ = `recei…
+- **作業指示の変更の警告(変更で無くなった工程)**: 作業指示書を印刷したあとに作業指示が差し替わると、印刷した工程のバーコード(`WR` + 作業指示の symbol)は、論理削除された行を指す。読み込んで見つからないとき、取得元の `findReplacedWork`(論理削除された作業指示を symbol で引く)で調べ、見つかれば、通知 `NoticeKind.workReplaced` で警告する(間…
 - **実績登録の画面へのリンク**: 作業指示を読み込むと、概要の下に「実績登録の画面を開く」(キー `openWorkRegister`)を出す。押すと、その生産計画を先頭にして実績登録(`work_record` の `WorkRegisterDestination(planId:)`。契約 `work_record_api.dart` だけに依存)を CommandBus で開く。生産計画…
 - **処理待ち(キュー)**: 入出庫(作業の開始の棚出庫・入庫。`QueuedIssue`・`QueuedPut`)をその場で登録せず、処理待ちにためて「まとめて登録(N件)」できる(画面案 6.4)。`batchQueueProvider`(既定 false)が true のときだけ。目的は、ハンディ端末で 1 件ごとに通信せず連続して読み取ること。有効にするのは、担当者を引ける取得元…
 - **開始と終了・受入(1 回の登録)**: **開始**: 作業指示を読み、「はい」→ 材料を出す棚を読む → 開始数量を入れる(`issueQty`。上限は計画の残り)→ `startWork(order, shelf, quantity)`。取得元(GraphQL 版)は、DB 関数 `work_record_start` を、**コンテナを渡して** 1 回呼ぶ(実績の登録と払出は 1 つの処理…
@@ -111,7 +113,7 @@ barcode_entry: バーコード実績登録。バーコードリーダー・ス�
 
 ## 8. テスト方針
 
-テストファイル: `test/barcode_entry_test.dart`(22)、`test/blocked_target_test.dart`(4)、`test/graphql_scan_gateway_connection_test.dart`(3)、`test/graphql_scan_gateway_test.dart`(5)、`test/open_register_link_test.dart`(3)、`test/queue_extras_test.dart`(18)、`test/queue_test.dart`(7)、`test/register_flow_page_test.dart`(3)、`test/supply_flow_test.dart`(4)
+テストファイル: `test/barcode_entry_test.dart`(22)、`test/blocked_target_test.dart`(4)、`test/graphql_scan_gateway_connection_test.dart`(4)、`test/graphql_scan_gateway_kind_test.dart`(1)、`test/graphql_scan_gateway_test.dart`(5)、`test/open_register_link_test.dart`(3)、`test/queue_extras_test.dart`(18)、`test/queue_test.dart`(7)、`test/register_flow_page_test.dart`(3)、`test/replaced_work_test.dart`(3)、`test/supply_flow_test.dart`(4)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 

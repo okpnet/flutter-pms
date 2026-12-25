@@ -20,7 +20,7 @@ report_template: 帳票の定義(用紙・要素・固定ラベルの多言語�
 
 ### 2.1 利用元(このライブラリを使うもの)
 
-`report_designer`(ツール)、`report`(パッケージ)、`report_view`(パッケージ)
+`report_designer_app`(ツール)、`report`(パッケージ)、`report_designer`(パッケージ)、`report_view`(パッケージ)
 
 ### 2.2 依存先(ワークスペース内)
 
@@ -80,13 +80,13 @@ report_template: 帳票の定義(用紙・要素・固定ラベルの多言語�
 | NFR-02 | 多言語: 表示する文字列は言語ファイル(slang)に置き、`localeProvider` で選ぶ | 画面の文字列を持たない、または対象外 |
 | NFR-03 | バレルファイル: 使う側は 1 行の import で解決できる | `lib/report_template.dart` ほか |
 | NFR-04 | JSON 化: 公開するクラスのインスタンスを、エラー追跡のために JSON にできる(復元の目的では使わない) | 必要な型だけ(各型の `toJson`) |
-| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 35 件(5 節) |
+| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 36 件(5 節) |
 | NFR-06 | 依存の向き: 上から下への一方向だけ | 2.2 のとおり |
 | NFR-07 | 生成物は手で編集しない | 生成の入口(`gql/*.yaml`・`tools/entity_gen`・`dart run slang`)から再生成する |
 
 ## 5. 検証(テストが確かめている要求)
 
-テストファイル 4 件、テストケース 35 件。
+テストファイル 4 件、テストケース 36 件。
 
 - `test/barcode_test.dart`
   - 1 次元は、最大文字数が増えると幅が増え、高さは変わらない
@@ -116,6 +116,7 @@ report_template: 帳票の定義(用紙・要素・固定ラベルの多言語�
   - バイト列のストリーム(UTF-8。日本語・チャンクの切れ目が文字の途中でも読める)
   - メモリ上の rows と、共通値の中の配列でも同じ
   - 大容量: 20,000 行のストリームから PDF を作る(ページ数・開始番号・読み飛ばし)
+  - 即時印刷(directPrint)は JSON で往復し、無いときは false
 - `test/report_template_test.dart`
   - . と [番号] で引く。無ければ null
   - number・date の書式。読めない値はそのまま

@@ -76,7 +76,7 @@ manual: マニュアル(Wiki)。品質管理文書のページを、Markdown を
 
 ## 5. 依存関係
 
-- 依存先(ワークスペース内): `feature_shared`、`baton_lib`、`app_shell`、`markdown_pdf`、`markdown_ast`、`markdown_view`、`wysiwyg_editor`、`approval_stamp`、`approval_stamp_view`、`manual_model`、`pms_graphql`
+- 依存先(ワークスペース内): `feature_shared`、`baton_lib`、`flgtable_lib`、`app_shell`、`markdown_pdf`、`markdown_ast`、`markdown_view`、`wysiwyg_editor`、`approval_stamp`、`approval_stamp_view`、`manual_model`、`pms_graphql`
 - テスト用: `data_test_harness`、`theme_lib`
 - 利用元: `pms_app`(アプリ)、`pms_app_example`(アプリ)
 - 外部パッケージ: `graphql`、`gql`、`file_picker`、`flutter_riverpod`、`go_router`、`slang`
@@ -97,7 +97,7 @@ manual: マニュアル(Wiki)。品質管理文書のページを、Markdown を
 
 ## 8. テスト方針
 
-テストファイル: `test/graphql_manual_approval_test.dart`(8)、`test/graphql_manual_server_test.dart`(1)、`test/graphql_manual_test.dart`(12)、`test/manual_approval_test.dart`(7)、`test/manual_ledger_test.dart`(5)、`test/manual_logic_test.dart`(14)、`test/manual_page_test.dart`(15)、`test/manual_request_approval_test.dart`(4)
+テストファイル: `test/graphql_manual_approval_test.dart`(8)、`test/graphql_manual_server_test.dart`(1)、`test/graphql_manual_test.dart`(12)、`test/manual_approval_test.dart`(7)、`test/manual_ledger_test.dart`(8)、`test/manual_logic_test.dart`(14)、`test/manual_page_test.dart`(15)、`test/manual_request_approval_test.dart`(4)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 

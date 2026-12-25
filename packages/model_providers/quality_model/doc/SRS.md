@@ -96,22 +96,25 @@ quality_model: quality 機能の GraphQL モデル(gql/*.yaml から生成。手
 | FR-54 | `ComplaintListPage` | 読み込み | `v_complaint` | 異常の台帳(DB のビュー v_complaint。1 行 = 1 異常。種類は has_* の boolean と kind_names。外部か・クレームかもビューの値) |
 | FR-55 | `ComplaintWorkRecordLookupPage` | 読み込み | `trans_work_record` | 異常の登録で、作業実績・ロットを、シンボル(バーコード)から ID に解決する |
 | FR-56 | `ComplaintVisiterLookupPage` | 読み込み | `trans_visiter` |  |
-| FR-57 | `ComplaintTargetVisiterPage` | 読み込み | `v_complaint_target_visiter` | 異常の対象 × ロット(v_complaint_target_visiter)。linked: false が登録漏れ |
-| FR-58 | `ComplaintTargetPage` | 読み込み | `v_complaint_target` | 異常の対象ごとの漏れの件数(v_complaint_target) |
-| FR-59 | `ComplaintSupplyPage` | 読み込み | `trans_complaint_supply` | 支給異常(trans_complaint_supply。異常の対象に支給が加わった) |
-| FR-60 | `ComplaintSupplyPageCreate` | 登録 | `trans_complaint_supply` | 支給異常の登録(取り消しは remove) |
-| FR-61 | `ComplaintSupplyPageEdit` | 更新 | `trans_complaint_supply` | 支給異常の取り消し(remove だけを書く。~PageRemove を生成する) |
-| FR-62 | `DisposalPageEdit` | 更新 | `trans_disposal` | trans_disposalの書き込み |
-| FR-63 | `RecurrencePreventionPageEdit` | 更新 | `trans_recurrence_prevention` | trans_recurrence_preventionの書き込み |
-| FR-64 | `ObserverDisposalPageEdit` | 更新 | `trans_observer_disposal` | trans_observer_disposalの書き込み |
-| FR-65 | `ObserverPreventivePageEdit` | 更新 | `trans_observer_preventive` | trans_observer_preventiveの書き込み |
-| FR-66 | `ReportPageEdit` | 更新 | `mstr_report` | mstr_reportの書き込み |
-| FR-67 | `RiskPageEdit` | 更新 | `trans_risk` | trans_riskの書き込み |
-| FR-68 | `PreventionPageEdit` | 更新 | `trans_prevention` | trans_preventionの書き込み |
-| FR-69 | `PreventionDetailPageEdit` | 更新 | `trans_prevention_detail` | trans_prevention_detailの書き込み |
-| FR-70 | `OrderRiskPageEdit` | 更新 | `trans_order_risk` | trans_order_riskの書き込み |
-| FR-71 | `OrderDetailRiskPageEdit` | 更新 | `trans_order_detail_risk` | trans_order_detail_riskの書き込み |
-| FR-72 | `TaskRiskPageEdit` | 更新 | `trans_task_risk` | trans_task_riskの書き込み |
+| FR-57 | `ComplaintKindCostPage` | 読み込み | `v_complaint_kind_cost` | 異常の種類別のコスト(DB のビュー v_complaint_kind_cost。1 行 = 異常 × 種類)。パレート図の元 |
+| FR-58 | `ComplaintRateItemPage` | 読み込み | `v_complaint_rate_item` | 異常率の分母と分子(DB のビュー v_complaint_rate_item。1 行 = 納期のある品目 1 件)。異常率ラインの元 |
+| FR-59 | `ComplaintTargetVisiterPage` | 読み込み | `v_complaint_target_visiter` | 異常の対象 × ロット(v_complaint_target_visiter)。linked: false が登録漏れ |
+| FR-60 | `ComplaintTargetPage` | 読み込み | `v_complaint_target` | 異常の対象ごとの漏れの件数(v_complaint_target) |
+| FR-61 | `ComplaintSupplyPage` | 読み込み | `trans_complaint_supply` | 支給異常(trans_complaint_supply。異常の対象に支給が加わった) |
+| FR-62 | `ComplaintSupplyPageCreate` | 登録 | `trans_complaint_supply` | 支給異常の登録(取り消しは remove) |
+| FR-63 | `ComplaintSupplyPageEdit` | 更新 | `trans_complaint_supply` | 支給異常の取り消し(remove だけを書く。~PageRemove を生成する) |
+| FR-64 | `DisposalPageEdit` | 更新 | `trans_disposal` | trans_disposalの書き込み |
+| FR-65 | `RecurrencePreventionPageEdit` | 更新 | `trans_recurrence_prevention` | trans_recurrence_preventionの書き込み |
+| FR-66 | `ObserverDisposalPageEdit` | 更新 | `trans_observer_disposal` | trans_observer_disposalの書き込み |
+| FR-67 | `ObserverPreventivePageEdit` | 更新 | `trans_observer_preventive` | trans_observer_preventiveの書き込み |
+| FR-68 | `WorkPlanEfficiencyPage` | 読み込み | `v_work_plan_efficiency` | 手直しの時間は、注文数を超えた数量にかかった時間の推計 |
+| FR-69 | `ComplaintRateSeriesPage` | 読み込み | `v_complaint_rate_series` | 異常区分ごとの異常率の元(DB のビュー v_complaint_rate_series。分母の行と分子(異常)の行。区分は boolean) |
+| FR-70 | `RiskPageEdit` | 更新 | `trans_risk` | trans_riskの書き込み |
+| FR-71 | `PreventionPageEdit` | 更新 | `trans_prevention` | trans_preventionの書き込み |
+| FR-72 | `PreventionDetailPageEdit` | 更新 | `trans_prevention_detail` | trans_prevention_detailの書き込み |
+| FR-73 | `OrderRiskPageEdit` | 更新 | `trans_order_risk` | trans_order_riskの書き込み |
+| FR-74 | `OrderDetailRiskPageEdit` | 更新 | `trans_order_detail_risk` | trans_order_detail_riskの書き込み |
+| FR-75 | `TaskRiskPageEdit` | 更新 | `trans_task_risk` | trans_task_riskの書き込み |
 
 手書きの公開面は次のとおり。
 
@@ -131,30 +134,33 @@ quality_model: quality 機能の GraphQL モデル(gql/*.yaml から生成。手
 | FA-12 | `AuditorPageFilterSpec` | 抽象クラス |  |
 | FA-13 | `ComplaintEquipmentPageFilterSpec` | 抽象クラス |  |
 | FA-14 | `ComplaintFilePageFilterSpec` | 抽象クラス |  |
-| FA-15 | `ComplaintKindPageFilterSpec` | 抽象クラス |  |
-| FA-16 | `ComplaintListPageFilterSpec` | 抽象クラス |  |
-| FA-17 | `ComplaintOrderPageFilterSpec` | 抽象クラス |  |
-| FA-18 | `ComplaintPageFilterSpec` | 抽象クラス |  |
-| FA-19 | `ComplaintProcessPageFilterSpec` | 抽象クラス |  |
-| FA-20 | `ComplaintReceivePageFilterSpec` | 抽象クラス |  |
-| FA-21 | `ComplaintStakeholderPageFilterSpec` | 抽象クラス |  |
-| FA-22 | `ComplaintSupplyPageFilterSpec` | 抽象クラス |  |
-| FA-23 | `ComplaintTargetPageFilterSpec` | 抽象クラス |  |
-| FA-24 | `ComplaintTargetVisiterPageFilterSpec` | 抽象クラス |  |
-| FA-25 | `ComplaintVisiterLookupPageFilterSpec` | 抽象クラス |  |
-| FA-26 | `ComplaintVisiterPageFilterSpec` | 抽象クラス |  |
-| FA-27 | `ComplaintWorkRecordLookupPageFilterSpec` | 抽象クラス |  |
-| FA-28 | `DisposalPageFilterSpec` | 抽象クラス |  |
-| FA-29 | `ObserverDisposalPageFilterSpec` | 抽象クラス |  |
-| FA-30 | `ObserverPreventivePageFilterSpec` | 抽象クラス |  |
-| FA-31 | `OrderDetailRiskPageFilterSpec` | 抽象クラス |  |
-| FA-32 | `OrderRiskPageFilterSpec` | 抽象クラス |  |
-| FA-33 | `PreventionDetailPageFilterSpec` | 抽象クラス |  |
-| FA-34 | `PreventionPageFilterSpec` | 抽象クラス |  |
-| FA-35 | `RecurrencePreventionPageFilterSpec` | 抽象クラス |  |
-| FA-36 | `ReportPageFilterSpec` | 抽象クラス |  |
-| FA-37 | `RiskPageFilterSpec` | 抽象クラス |  |
-| FA-38 | `TaskRiskPageFilterSpec` | 抽象クラス |  |
+| FA-15 | `ComplaintKindCostPageFilterSpec` | 抽象クラス |  |
+| FA-16 | `ComplaintKindPageFilterSpec` | 抽象クラス |  |
+| FA-17 | `ComplaintListPageFilterSpec` | 抽象クラス |  |
+| FA-18 | `ComplaintOrderPageFilterSpec` | 抽象クラス |  |
+| FA-19 | `ComplaintPageFilterSpec` | 抽象クラス |  |
+| FA-20 | `ComplaintProcessPageFilterSpec` | 抽象クラス |  |
+| FA-21 | `ComplaintRateItemPageFilterSpec` | 抽象クラス |  |
+| FA-22 | `ComplaintRateSeriesPageFilterSpec` | 抽象クラス |  |
+| FA-23 | `ComplaintReceivePageFilterSpec` | 抽象クラス |  |
+| FA-24 | `ComplaintStakeholderPageFilterSpec` | 抽象クラス |  |
+| FA-25 | `ComplaintSupplyPageFilterSpec` | 抽象クラス |  |
+| FA-26 | `ComplaintTargetPageFilterSpec` | 抽象クラス |  |
+| FA-27 | `ComplaintTargetVisiterPageFilterSpec` | 抽象クラス |  |
+| FA-28 | `ComplaintVisiterLookupPageFilterSpec` | 抽象クラス |  |
+| FA-29 | `ComplaintVisiterPageFilterSpec` | 抽象クラス |  |
+| FA-30 | `ComplaintWorkRecordLookupPageFilterSpec` | 抽象クラス |  |
+| FA-31 | `DisposalPageFilterSpec` | 抽象クラス |  |
+| FA-32 | `ObserverDisposalPageFilterSpec` | 抽象クラス |  |
+| FA-33 | `ObserverPreventivePageFilterSpec` | 抽象クラス |  |
+| FA-34 | `OrderDetailRiskPageFilterSpec` | 抽象クラス |  |
+| FA-35 | `OrderRiskPageFilterSpec` | 抽象クラス |  |
+| FA-36 | `PreventionDetailPageFilterSpec` | 抽象クラス |  |
+| FA-37 | `PreventionPageFilterSpec` | 抽象クラス |  |
+| FA-38 | `RecurrencePreventionPageFilterSpec` | 抽象クラス |  |
+| FA-39 | `RiskPageFilterSpec` | 抽象クラス |  |
+| FA-40 | `TaskRiskPageFilterSpec` | 抽象クラス |  |
+| FA-41 | `WorkPlanEfficiencyPageFilterSpec` | 抽象クラス |  |
 
 ## 4. 非機能要件
 
@@ -164,14 +170,19 @@ quality_model: quality 機能の GraphQL モデル(gql/*.yaml から生成。手
 | NFR-02 | 多言語: 表示する文字列は言語ファイル(slang)に置き、`localeProvider` で選ぶ | 画面の文字列を持たない、または対象外 |
 | NFR-03 | バレルファイル: 使う側は 1 行の import で解決できる | `lib/quality_model.dart` ほか |
 | NFR-04 | JSON 化: 公開するクラスのインスタンスを、エラー追跡のために JSON にできる(復元の目的では使わない) | 必要な型だけ(各型の `toJson`) |
-| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 43 件(5 節) |
+| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 50 件(5 節) |
 | NFR-06 | 依存の向き: 上から下への一方向だけ | 2.2 のとおり |
 | NFR-07 | 生成物は手で編集しない | 生成の入口(`gql/*.yaml`・`tools/entity_gen`・`dart run slang`)から再生成する |
 
 ## 5. 検証(テストが確かめている要求)
 
-テストファイル 2 件、テストケース 43 件。
+テストファイル 3 件、テストケース 50 件。
 
+- `test/graph_filter_server_test.dart`
+  - complaintKindCost: 範囲の絞り込み
+  - complaintRateItem: 範囲の絞り込み
+  - workPlanEfficiency: 範囲の絞り込み
+  - complaintRateSeries: 範囲の絞り込み
 - `test/server_read_test.dart`
   - AuditAssignmentPageRead
   - AuditCheckitemLedgerPageRead
@@ -187,11 +198,14 @@ quality_model: quality 機能の GraphQL モデル(gql/*.yaml から生成。手
   - AuditorPageRead
   - ComplaintEquipmentPageRead
   - ComplaintFilePageRead
+  - ComplaintKindCostPageRead
   - ComplaintKindPageRead
   - ComplaintListPageRead
   - ComplaintOrderPageRead
   - ComplaintPageRead
   - ComplaintProcessPageRead
+  - ComplaintRateItemPageRead
+  - ComplaintRateSeriesPageRead
   - ComplaintReceivePageRead
   - ComplaintStakeholderPageRead
   - ComplaintSupplyPageRead
@@ -208,9 +222,9 @@ quality_model: quality 機能の GraphQL モデル(gql/*.yaml から生成。手
   - PreventionDetailPageRead
   - PreventionPageRead
   - RecurrencePreventionPageRead
-  - ReportPageRead
   - RiskPageRead
   - TaskRiskPageRead
+  - WorkPlanEfficiencyPageRead
   - 遅延が制限時間を超えるとタイムアウトで終わる
   - 応答の途中・前の切断は Err(NetworkError)
   - 認証エラー(401/403)は Err(ServerError) でステータスを持つ

@@ -18,7 +18,7 @@ flgtable_lib: `table_lib`ライブラリは、データを列と行のテーブ�
 
 ### 2.1 利用元(このライブラリを使うもの)
 
-`organization`(パッケージ)、`production_plan`(パッケージ)、`sales`(パッケージ)、`shared_master`(パッケージ)、`work_record`(パッケージ)、`entity_screens`(パッケージ)
+`access_control`(パッケージ)、`approval`(パッケージ)、`auth_files`(パッケージ)、`manual`(パッケージ)、`organization`(パッケージ)、`production_plan`(パッケージ)、`sales`(パッケージ)、`shared_master`(パッケージ)、`work_record`(パッケージ)、`entity_screens`(パッケージ)
 
 ### 2.2 依存先(ワークスペース内)
 
@@ -45,6 +45,8 @@ flgtable_lib: `table_lib`ライブラリは、データを列と行のテーブ�
 - **設定のシリアライズ**: テーブルの設定(`TableConfig`)、ツリーの設定(`TreeConfig`)はJSONにシリアライズ(`toJson`)、デシリアライズ(`fromJson`)できる。欠けた値、不正な値は標準値にする。
 - **example**: `example/`に確認用アプリを置き、実装済みの機能の外観と動作を確認する。機能を追加したら、exampleとそのテスト(`example/test`)にも追加する。
 - **query_builderとの連携**: 読み込みデリゲートへ渡す`LoadQuery`のフィルタ・ソートは、`query_builder`の式にできる(`LoadQuery.predicate`・`LoadQuery.orders`)。データ取得元は`data_strategist`の`IDataRepository.find`に渡す。
+- **列の幅・表示の変更(利用者)**: `columnLayout`(`ColumnLayout`。初期値)と `onColumnLayoutChanged` を渡すと、利用者が列を変えられる(`FlgTable`・`TreeTable`)。通知先が無いときは、これまでどおり。
+- **行の書式の規則**: `rowStyles`(`RowStyleRule<T>`のリスト。`FlgTable`・`TreeTable`)で、行のオブジェクトが条件(`when`)を満たす行に書式を当てる。書式は不透明度(`opacity`、標準 0.45 = グレーアウト)と背景色(`background`)。規則は先に書いたものから調べ、最初に合ったものを使う(選択・フラグの背…
 
 ## 4. 非機能要件
 
@@ -54,14 +56,19 @@ flgtable_lib: `table_lib`ライブラリは、データを列と行のテーブ�
 | NFR-02 | 多言語: 表示する文字列は言語ファイル(slang)に置き、`localeProvider` で選ぶ | 画面の文字列を持たない、または対象外 |
 | NFR-03 | バレルファイル: 使う側は 1 行の import で解決できる | 対象外 |
 | NFR-04 | JSON 化: 公開するクラスのインスタンスを、エラー追跡のために JSON にできる(復元の目的では使わない) | 必要な型だけ(各型の `toJson`) |
-| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 119 件(5 節) |
+| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 124 件(5 節) |
 | NFR-06 | 依存の向き: 上から下への一方向だけ | 2.2 のとおり |
 | NFR-07 | 生成物は手で編集しない | 生成の入口(`gql/*.yaml`・`tools/entity_gen`・`dart run slang`)から再生成する |
 
 ## 5. 検証(テストが確かめている要求)
 
-テストファイル 7 件、テストケース 119 件。
+テストファイル 9 件、テストケース 124 件。
 
+- `test/column_layout_test.dart`
+  - ColumnLayout は JSON で往復でき、不正な値は無視する
+  - 通知先が無いと、列の選択も幅のつまみも出ない
+  - 保存してあった非表示が反映され、列の選択で切り替えて通知する
+  - 境界のドラッグで列幅が変わり、通知される。標準に戻すで消える
 - `test/condition_expressions_test.dart`
   - 各演算子
   - LIKE は前方・後方・部分・完全一致に直し、それ以外は UnsupportedError
@@ -94,6 +101,8 @@ flgtable_lib: `table_lib`ライブラリは、データを列と行のテーブ�
   - 左スライド・行のタップでタイルを閉じる
   - PC幅: 右スライドは使わない(コンテキストメニューのみ)
   - モバイルのタイルも右スライドで操作タイルを表示
+- `test/row_style_test.dart`
+  - 行の書式の規則: 当てはまる行だけグレーアウトする
 - `test/table_features_test.dart`
   - ソート: ヘッダのタップで昇順→降順(2状態)、前後イベント、キャンセル
   - ソート無効のテーブルではタップしても並ばない
@@ -143,14 +152,9 @@ flgtable_lib: `table_lib`ライブラリは、データを列と行のテーブ�
   - 子のレベルに応じてインデント(1レベル=2文字、設定で変更)
   - 子が0のとき▷。展開した結果0件でも▷になり、再度は読み込まない
   - 子の数の列を指定すると、0なら読み込まず▷
-  - 展開中は「サークル+読み込み中」を表示する
-  - 最大行数を超える子は「もっと読み込む」(同じレベルの末尾)
-  - 再読み込みで全て縮小する
-  - 読み込みに失敗しても例外にならず、縮小したまま
-  - 表示/非表示、線種と太さを設定できる
 - `test/undo_test.dart`
 
-(ほか 39 件は、各テストファイルを参照)
+(ほか 44 件は、各テストファイルを参照)
 
 ## 補足(手書き)
 

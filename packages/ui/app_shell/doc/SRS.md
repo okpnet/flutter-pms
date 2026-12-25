@@ -20,7 +20,7 @@ app_shell: アプリ全体の枠(タイトルバー・サイドバー・ハン�
 
 ### 2.1 利用元(このライブラリを使うもの)
 
-`pms_app`(アプリ)、`pms_app_example`(アプリ)、`feature_shared`(パッケージ)、`access_control`(パッケージ)、`announcement`(パッケージ)、`approval`(パッケージ)、`app_core`(パッケージ)、`auth_files`(パッケージ)、`backstage`(パッケージ)、`barcode_entry`(パッケージ)、`document_settings`(パッケージ)、`manual`(パッケージ)、`organization`(パッケージ)、`production_plan`(パッケージ)、`quality`(パッケージ)、`quality_document`(パッケージ)、`resource`(パッケージ)、`sales`(パッケージ)、`shared_master`(パッケージ)、`user_profile`(パッケージ)、`user_profile/example`(example)、`work_record`(パッケージ)、`entity_screens`(パッケージ)
+`pms_app`(アプリ)、`pms_app_example`(アプリ)、`feature_shared`(パッケージ)、`access_control`(パッケージ)、`announcement`(パッケージ)、`approval`(パッケージ)、`app_core`(パッケージ)、`auth_files`(パッケージ)、`backstage`(パッケージ)、`barcode_entry`(パッケージ)、`document_settings`(パッケージ)、`manual`(パッケージ)、`organization`(パッケージ)、`production_plan`(パッケージ)、`quality`(パッケージ)、`quality_document`(パッケージ)、`report`(パッケージ)、`resource`(パッケージ)、`sales`(パッケージ)、`shared_master`(パッケージ)、`simulation`(パッケージ)、`user_profile`(パッケージ)、`user_profile/example`(example)、`work_record`(パッケージ)、`entity_screens`(パッケージ)
 
 ### 2.2 依存先(ワークスペース内)
 
@@ -48,23 +48,26 @@ app_shell: アプリ全体の枠(タイトルバー・サイドバー・ハン�
 | FR-06 | `BusyOverlay` | クラス | 長時間の処理中に、画面全体の操作を無効にして「計算中」を示す覆い。 |
 | FR-07 | `showConfirmDialog` | 関数 | 確認のダイアログ(取り消し / 実行)。実行を選んだときだけ true を返す(閉じる・取り消しは false)。 |
 | FR-08 | `HamburgerMenu` | クラス | ハンバーガーメニュー(モバイルの Drawer)。サイドバーと同じメニューを共有する。 |
-| FR-09 | `MultiMainFrame` | クラス | マルチメインフレーム: タイトルバー + サイドバー + メインの3つの子を持つ。 |
-| FR-10 | `SingleMainFrame` | クラス | シングルメインフレーム: タイトルバーとメインの子を1つ持つ(ログイン・ログアウトなど)。 |
-| FR-11 | `SelectionFrame` | クラス | 選択フレーム: タイトルバー・サイドバーを持たず、ほかのフレームと併用する(選択画面の枠)。 |
-| FR-12 | `AppMenuItem` | クラス | メニューの1項目。 |
-| FR-13 | `AppMenuGroup` | クラス | メニューのグループ(開閉する見出しと項目)。 |
-| FR-14 | `AppMenu` | クラス | サイドバーとハンバーガーメニューが共有するメニュー。 |
-| FR-15 | `AppUser` | クラス | ログインユーザーの表示用の情報。 |
-| FR-16 | `UserMenuAction` | クラス | ユーザーメニュー(設定・ログアウトなど)の1項目。 |
-| FR-17 | `ScreenScaffold` | クラス | 機能の画面の骨組み(画面案 `tools/open-design` の画面の枠)。AppBar を使わず、画面の見出しと本体を縦に並べる。 |
-| FR-18 | `ScreenTitle` | クラス | 画面の見出し。上の文字・見出し・(戻れるとき)戻るボタン・右側の「時点」と操作ボタン。 |
-| FR-19 | `SideBar` | クラス | サイドバー。通常は項目名つき、[iconOnly] のときはアイコンだけ(グループは押すと項目を選ぶ)。 |
-| FR-20 | `StatusCard` | クラス | 状態を知らせる画面の部品。画面案(`tools/open-design`)のブート・ログアウト・エラーの構成。 |
-| FR-21 | `StatusIcon` | クラス | 状態を表す丸いアイコン(直径 64)。[isError] が true のときは danger-soft の地に danger、 |
-| FR-22 | `AppTitleBar` | クラス | タイトルバー。アプリのタイトル(または画像)、モバイルのときのハンバーガーボタン、ログインユーザー。 |
-| FR-23 | `UserContainerSize` | 列挙型 | [UserContainer] の表示パターン。 |
-| FR-24 | `UserDetailBuilder` | 型の別名 | 呼び出し元が渡す詳細情報を、表示のたびに作るデリゲート(large)。 |
-| FR-25 | `UserContainer` | クラス | ログインユーザーの表示(顔写真 + 見出し・タイトル・サブタイトル)と、ユーザーメニュー(設定・ログアウトなど)。 |
+| FR-09 | `LedgerFrame` | クラス | 台帳の定型の外枠(Template Method のように、中身の表と見出し行の部品だけを差し込む)。 |
+| FR-10 | `MultiMainFrame` | クラス | マルチメインフレーム: タイトルバー + サイドバー + メインの3つの子を持つ。 |
+| FR-11 | `SingleMainFrame` | クラス | シングルメインフレーム: タイトルバーとメインの子を1つ持つ(ログイン・ログアウトなど)。 |
+| FR-12 | `SelectionFrame` | クラス | 選択フレーム: タイトルバー・サイドバーを持たず、ほかのフレームと併用する(選択画面の枠)。 |
+| FR-13 | `AppMenuItem` | クラス | メニューの1項目。 |
+| FR-14 | `AppMenuGroup` | クラス | メニューのグループ(開閉する見出しと項目)。 |
+| FR-15 | `AppMenu` | クラス | サイドバーとハンバーガーメニューが共有するメニュー。 |
+| FR-16 | `AppUser` | クラス | ログインユーザーの表示用の情報。 |
+| FR-17 | `UserMenuAction` | クラス | ユーザーメニュー(設定・ログアウトなど)の1項目。 |
+| FR-18 | `ScreenScaffold` | クラス | 機能の画面の骨組み(画面案 `tools/open-design` の画面の枠)。AppBar を使わず、画面の見出しと本体を縦に並べる。 |
+| FR-19 | `ScreenTitle` | クラス | 画面の見出し。上の文字・見出し・(戻れるとき)戻るボタン・右側の「時点」と操作ボタン。 |
+| FR-20 | `ScreenTrail` | クラス | いまの画面が、メニューのどこにあるか(グループ・項目)。アプリの枠が、メニューの構造と開いているパスから決めて、 |
+| FR-21 | `composeBreadcrumbs` | 関数 | 見出しのパンくずを決める。 |
+| FR-22 | `SideBar` | クラス | サイドバー。通常は項目名つき、[iconOnly] のときはアイコンだけ(グループは押すと項目を選ぶ)。 |
+| FR-23 | `StatusCard` | クラス | 状態を知らせる画面の部品。画面案(`tools/open-design`)のブート・ログアウト・エラーの構成。 |
+| FR-24 | `StatusIcon` | クラス | 状態を表す丸いアイコン(直径 64)。[isError] が true のときは danger-soft の地に danger、 |
+| FR-25 | `AppTitleBar` | クラス | タイトルバー。アプリのタイトル(または画像)、モバイルのときのハンバーガーボタン、ログインユーザー。 |
+| FR-26 | `UserContainerSize` | 列挙型 | [UserContainer] の表示パターン。 |
+| FR-27 | `UserDetailBuilder` | 型の別名 | 呼び出し元が渡す詳細情報を、表示のたびに作るデリゲート(large)。 |
+| FR-28 | `UserContainer` | クラス | ログインユーザーの表示(顔写真 + 見出し・タイトル・サブタイトル)と、ユーザーメニュー(設定・ログアウトなど)。 |
 
 ### 3.1 仕様の要点(`CLAUDE.md` より)
 
@@ -80,13 +83,13 @@ app_shell: アプリ全体の枠(タイトルバー・サイドバー・ハン�
 | NFR-02 | 多言語: 表示する文字列は言語ファイル(slang)に置き、`localeProvider` で選ぶ | 画面の文字列を持たない、または対象外 |
 | NFR-03 | バレルファイル: 使う側は 1 行の import で解決できる | `lib/app_shell.dart` ほか |
 | NFR-04 | JSON 化: 公開するクラスのインスタンスを、エラー追跡のために JSON にできる(復元の目的では使わない) | 必要な型だけ(各型の `toJson`) |
-| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 29 件(5 節) |
+| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 34 件(5 節) |
 | NFR-06 | 依存の向き: 上から下への一方向だけ | 2.2 のとおり |
 | NFR-07 | 生成物は手で編集しない | 生成の入口(`gql/*.yaml`・`tools/entity_gen`・`dart run slang`)から再生成する |
 
 ## 5. 検証(テストが確かめている要求)
 
-テストファイル 5 件、テストケース 29 件。
+テストファイル 6 件、テストケース 34 件。
 
 - `test/action_buttons_test.dart`
   - 主・副のボタンは同じ幅で、中央に横並びになる
@@ -99,6 +102,7 @@ app_shell: アプリ全体の枠(タイトルバー・サイドバー・ハン�
   - モバイル: サイドバーを隠し、ハンバーガーで同じメニューを開く
   - ログインしていない(ユーザーが無い)ときは、メニューもユーザーも出さない
   - ユーザーメニューから設定などを選べる
+  - ユーザーメニューのアイコンは、タイトルバーの白ではなく、テーマの色になる
   - シングルメインフレームはサイドバーを持たない
   - small: 顔写真のみ。▼を出さず、タップでメニュー
   - medium: 見出し・タイトル・サブタイトル。空は出さない。メニューがあるときだけ▼
@@ -114,6 +118,11 @@ app_shell: アプリ全体の枠(タイトルバー・サイドバー・ハン�
   - スマートフォン: 見出しだけ。押すと、下に「ルート ▶ 子 ▶」が開閉する
   - 内容の幅: スマートフォンは 95%、それ以外は 95%(1100 以下)から 85%(1800 以上)、上限 1600
   - ScreenScaffold: 見出しと本体が、内容の幅で中央に置かれる
+- `test/screen_trail_test.dart`
+  - 枠のグループと項目が先頭になり、見出しと同じ名前は出さない
+  - 画面の指定は、枠のグループの続きになる。機能のグループ名は、枠があれば使わない
+  - 同じ名前が続くときは 1 つにする(グループと項目が同じ会社情報)
+  - パンくずを指定しない画面にも、枠のグループが出る
 - `test/status_card_test.dart`
   - 見出し・説明・注記・ボタンを、中央のカードに縦に並べる
   - 説明・注記・ボタンは省略でき、進行バーを出せる

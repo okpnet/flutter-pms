@@ -24,7 +24,7 @@ auth_files: 認証(PocketBase のログイン・登録申請・コード入力�
 
 ### 2.2 依存先(ワークスペース内)
 
-`loadux_lib`、`app_shell`、`feature_shared`、`baton_lib`、`app_core`、`backstage`、`page_mediator_extension`、`pbapi`、`logger_provider`
+`loadux_lib`、`flgtable_lib`、`app_shell`、`feature_shared`、`baton_lib`、`app_core`、`backstage`、`page_mediator_extension`、`pbapi`、`logger_provider`
 
 テスト用: `theme_lib`
 

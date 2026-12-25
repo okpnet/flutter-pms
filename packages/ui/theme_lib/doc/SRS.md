@@ -20,11 +20,11 @@ theme_lib: 機能共通のテーマ管理(システム/ライト/ダーク切替
 
 ### 2.1 利用元(このライブラリを使うもの)
 
-`entry_app`(アプリ)、`pms_app`(アプリ)、`pms_app_example`(アプリ)、`report_designer`(ツール)、`access_control/example`(example)、`announcement`(パッケージ・テスト用)、`announcement/example`(example)、`approval`(パッケージ・テスト用)、`approval/example`(example)、`app_core`(パッケージ)、`app_core/example`(example)、`auth_files`(パッケージ・テスト用)、`auth_files/example`(example)、`backstage`(パッケージ・テスト用)、`backstage/example`(example)、`barcode_entry/example`(example)、`cost/example`(example)、`dashboard_container`(パッケージ・テスト用)、`dashboard_container/example`(example)、`document_settings`(パッケージ・テスト用)、`document_settings/example`(example)、`item/example`(example)、`maintenance`(パッケージ・テスト用)、`maintenance/example`(example)、`manual`(パッケージ・テスト用)、`manual/example`(example)、`organization`(パッケージ・テスト用)、`organization/example`(example)、`plan_change/example`(example)、`production_plan`(パッケージ・テスト用)、`production_plan/example`(example)、`production_process/example`(example)、`purchasing/example`(example)、`quality/example`(example)、`quality_common/example`(example)、`quality_document/example`(example)、`report/example`(example)、`resource/example`(example)、`sales`(パッケージ・テスト用)、`sales/example`(example)、`shared_master`(パッケージ・テスト用)、`shared_master/example`(example)、`system/example`(example)、`user_profile/example`(example)、`work_record`(パッケージ・テスト用)、`work_record/example`(example)、`entity_screens`(パッケージ・テスト用)、`flgtable_lib`(パッケージ)、`flgtable_lib/example`(example)、`screen_mvvm`(パッケージ)
+`entry_app`(アプリ)、`pms_app`(アプリ)、`pms_app_example`(アプリ)、`access_control/example`(example)、`announcement`(パッケージ・テスト用)、`announcement/example`(example)、`approval`(パッケージ・テスト用)、`approval/example`(example)、`app_core`(パッケージ)、`app_core/example`(example)、`auth_files`(パッケージ・テスト用)、`auth_files/example`(example)、`backstage`(パッケージ・テスト用)、`backstage/example`(example)、`barcode_entry/example`(example)、`cost/example`(example)、`dashboard_container`(パッケージ・テスト用)、`dashboard_container/example`(example)、`document_settings`(パッケージ・テスト用)、`document_settings/example`(example)、`item/example`(example)、`maintenance`(パッケージ・テスト用)、`maintenance/example`(example)、`manual`(パッケージ・テスト用)、`manual/example`(example)、`organization`(パッケージ・テスト用)、`organization/example`(example)、`plan_change/example`(example)、`production_plan`(パッケージ・テスト用)、`production_plan/example`(example)、`production_process/example`(example)、`purchasing/example`(example)、`quality/example`(example)、`quality_common/example`(example)、`quality_document/example`(example)、`report/example`(example)、`resource/example`(example)、`sales`(パッケージ・テスト用)、`sales/example`(example)、`shared_master`(パッケージ・テスト用)、`shared_master/example`(example)、`simulation/example`(example)、`system/example`(example)、`user_profile/example`(example)、`work_record`(パッケージ・テスト用)、`work_record/example`(example)、`entity_screens`(パッケージ・テスト用)、`flgtable_lib`(パッケージ)、`flgtable_lib/example`(example)、`graph_provider/example`(example)、`report_designer`(パッケージ)、`screen_mvvm`(パッケージ)
 
 ### 2.2 依存先(ワークスペース内)
 
-`loadux_lib`、`logger_provider`
+`loadux_lib`、`graph_provider`、`logger_provider`
 
 依存は上から下への一方向だけ(`apps → features → core → ui / model_providers / infra → foundation`)。逆向き・同じ層どうし(features どうしなど)の依存を持たない。
 
@@ -86,13 +86,13 @@ theme_lib: 機能共通のテーマ管理(システム/ライト/ダーク切替
 | NFR-02 | 多言語: 表示する文字列は言語ファイル(slang)に置き、`localeProvider` で選ぶ | 画面の文字列を持たない、または対象外 |
 | NFR-03 | バレルファイル: 使う側は 1 行の import で解決できる | `lib/theme_lib.dart` ほか |
 | NFR-04 | JSON 化: 公開するクラスのインスタンスを、エラー追跡のために JSON にできる(復元の目的では使わない) | 必要な型だけ(各型の `toJson`) |
-| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 46 件(5 節) |
+| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 47 件(5 節) |
 | NFR-06 | 依存の向き: 上から下への一方向だけ | 2.2 のとおり |
 | NFR-07 | 生成物は手で編集しない | 生成の入口(`gql/*.yaml`・`tools/entity_gen`・`dart run slang`)から再生成する |
 
 ## 5. 検証(テストが確かめている要求)
 
-テストファイル 5 件、テストケース 46 件。
+テストファイル 6 件、テストケース 47 件。
 
 - `test/external_themes_test.dart`
   - $id: 取り込め、ライトとダークの両方が揃い、全項目が指定されている
@@ -106,6 +106,8 @@ theme_lib: 機能共通のテーマ管理(システム/ライト/ダーク切替
   - 読めないファイル・不正なJSONがあっても残りを取り込み、失敗を返す
   - 同じテーマを何度取り込んでも1つ(置き換え)
   - 組み込みテーマは既定の1つ。削除できない
+- `test/graph_theme_test.dart`
+  - 組み込みのテーマ(ライト・ダーク)に GraphTheme が入り、色は配色に従う
 - `test/open_design_theme_test.dart`
   - 既定のテーマは画面案の配色(ライト)
   - 既定のテーマは画面案の配色(ダーク。ライトの自動変換ではなく独立した値)

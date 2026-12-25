@@ -20,7 +20,7 @@ screen_mvvm: 画面(View)と機能(ViewModel)を分け、テーマからデザ�
 
 ### 2.1 利用元(このライブラリを使うもの)
 
-`report_designer`(ツール)、`feature_shared`(パッケージ)、`report`(パッケージ)
+`feature_shared`(パッケージ)、`report`(パッケージ)、`simulation`(パッケージ)、`report_designer`(パッケージ)
 
 ### 2.2 依存先(ワークスペース内)
 

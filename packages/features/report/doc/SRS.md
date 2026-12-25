@@ -24,7 +24,7 @@ report: 帳票の出力(帳票の定義を選び、データを差し込んで�
 
 ### 2.2 依存先(ワークスペース内)
 
-`report_model`、`feature_shared`、`screen_mvvm`、`report_view`、`report_print`、`settings_keeper`、`report_template`、`localized_values`、`markdown_pdf`
+`report_model`、`feature_shared`、`app_shell`、`screen_mvvm`、`report_view`、`report_print`、`settings_keeper`、`report_template`、`localized_values`、`markdown_pdf`
 
 依存は上から下への一方向だけ(`apps → features → core → ui / model_providers / infra → foundation`)。逆向き・同じ層どうし(features どうしなど)の依存を持たない。
 
@@ -93,13 +93,13 @@ report: 帳票の出力(帳票の定義を選び、データを差し込んで�
 | NFR-02 | 多言語: 表示する文字列は言語ファイル(slang)に置き、`localeProvider` で選ぶ | 画面の文字列を持たない、または対象外 |
 | NFR-03 | バレルファイル: 使う側は 1 行の import で解決できる | `lib/report.dart` ほか |
 | NFR-04 | JSON 化: 公開するクラスのインスタンスを、エラー追跡のために JSON にできる(復元の目的では使わない) | 必要な型だけ(各型の `toJson`) |
-| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 36 件(5 節) |
+| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 41 件(5 節) |
 | NFR-06 | 依存の向き: 上から下への一方向だけ | 2.2 のとおり |
 | NFR-07 | 生成物は手で編集しない | 生成の入口(`gql/*.yaml`・`tools/entity_gen`・`dart run slang`)から再生成する |
 
 ## 5. 検証(テストが確かめている要求)
 
-テストファイル 3 件、テストケース 36 件。
+テストファイル 3 件、テストケース 41 件。
 
 - `test/entity_report_test.dart`
   - 同梱の標準は、A4 横・列の数だけの表・見出し・ページ番号で、検査に通る
@@ -129,6 +129,11 @@ report: 帳票の出力(帳票の定義を選び、データを差し込んで�
   - 大容量: 明細 5,000 行のストリームを読み、ページ割りとページ番号(開始番号だけを指定)
   - PDF を書き出す(帳票の名前・言語・開始番号を反映)。取り消しは何も通知しない
   - 印刷プレビュー(PDF を作って表示)と、印刷ダイアログでの印刷
+  - 台帳の「印刷」ボタンから開いたとき(printAfterLoad)は、読み込みのあと、すぐ印刷ダイアログを出す
+  - 台帳の「印刷」ボタン: 帳票の即時印刷が true なら、ダイアログなしでダイレクト印刷する(アプリの指定が優先)
+  - 即時印刷が true で、プリンタの指定が無ければ、既定のプリンタへ送る
+  - 即時印刷が false なら、印刷ダイアログを出す
+  - 拡大は、用紙の幅を表示の幅に合わせた大きさに対する割合(既定 100%。範囲に収まる)
   - 失敗は通知にする(取得元・フォント・保存)
   - 指定が無ければ、既定のプリンタへ
   - 帳票の共通部の指定が、既定のプリンタより優先

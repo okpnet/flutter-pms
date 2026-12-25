@@ -14,8 +14,8 @@ work_record_model: work_record 機能の GraphQL モデル(gql/*.yaml から生�
 | 項目 | 内容 |
 |---|---|
 | 場所 | `packages/model_providers/work_record_model` |
-| Dart ファイル(生成物を除く) | 31 |
-| `lib/src` の分け方 | `contents(30)`、`graphql(0)` |
+| Dart ファイル(生成物を除く) | 32 |
+| `lib/src` の分け方 | `contents(31)`、`graphql(0)` |
 | 多言語(slang) | なし |
 | example(単体で画面を確認するアプリ) | なし |
 | 使い方・画面イメージ(`doc/contents`) | なし |
@@ -44,6 +44,7 @@ work_record_model: work_record 機能の GraphQL モデル(gql/*.yaml から生�
 | `RegisterItemPage` | 読み込み | `mstr_item` | `gql/register.yaml` |
 | `RegisterStakeholderPage` | 読み込み | `mstr_stakeholder` | `gql/register.yaml` |
 | `ShelfInventoryStatusPage` | 読み込み | `v_shelf_inventory_status` | `gql/shelf_inventory_status.yaml` |
+| `StockStatusPage` | 読み込み | `v_stock_status` | `gql/stock_status.yaml` |
 | `VisiterPageEdit` | 更新 | `trans_visiter` | `gql/visiter.yaml` |
 | `ConveyPageEdit` | 更新 | `trans_convey` | `gql/visiter.yaml` |
 | `WorkRecordPickPage` | 読み込み | `trans_work_record` | `gql/visiter.yaml` |
@@ -96,6 +97,7 @@ work_record_model: work_record 機能の GraphQL モデル(gql/*.yaml から生�
 | `RegisterWorkPlanPageFilterSpec` | 抽象クラス |  | `lib/src/contents/register_work_plan_page_filter_spec.dart` |
 | `RegisterWorkRecordPageFilterSpec` | 抽象クラス |  | `lib/src/contents/register_work_record_page_filter_spec.dart` |
 | `ShelfInventoryStatusPageFilterSpec` | 抽象クラス |  | `lib/src/contents/shelf_inventory_status_page_filter_spec.dart` |
+| `StockStatusPageFilterSpec` | 抽象クラス |  | `lib/src/contents/stock_status_page_filter_spec.dart` |
 | `VisiterHoldWithoutComplaintPageFilterSpec` | 抽象クラス |  | `lib/src/contents/visiter_hold_without_complaint_page_filter_spec.dart` |
 | `VisiterIssuablePageFilterSpec` | 抽象クラス |  | `lib/src/contents/visiter_issuable_page_filter_spec.dart` |
 | `VisiterLedgerIssuePageFilterSpec` | 抽象クラス |  | `lib/src/contents/visiter_ledger_issue_page_filter_spec.dart` |
@@ -128,7 +130,7 @@ work_record_model: work_record 機能の GraphQL モデル(gql/*.yaml から生�
 
 ## 8. テスト方針
 
-テストファイル: `test/filter_spec_roundtrip_test.dart`(0)、`test/server_read_test.dart`(33)
+テストファイル: `test/filter_spec_roundtrip_test.dart`(0)、`test/server_read_test.dart`(36)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 

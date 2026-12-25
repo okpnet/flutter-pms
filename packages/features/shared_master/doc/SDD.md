@@ -14,8 +14,8 @@ shared_master: 共有マスタ(配送区分など複数のメニューにまた�
 | 項目 | 内容 |
 |---|---|
 | 場所 | `packages/features/shared_master` |
-| Dart ファイル(生成物を除く) | 22 |
-| `lib/src` の分け方 | `entities(3)`、`graphql(1)`、`i18n(1)`、`shipping_kind(11)`、`stakeholder(2)` |
+| Dart ファイル(生成物を除く) | 13 |
+| `lib/src` の分け方 | `entities(4)`、`graphql(1)`、`i18n(1)`、`shipping_kind(1)`、`stakeholder(2)` |
 | 多言語(slang) | あり |
 | example(単体で画面を確認するアプリ) | あり |
 | 使い方・画面イメージ(`doc/contents`) | 1 件 |
@@ -28,10 +28,6 @@ shared_master: 共有マスタ(配送区分など複数のメニューにまた�
 |---|---|---|---|
 | `sharedMasterRepositories` | 関数 | 共有マスタの実体の取得元(GraphQL 版)。アプリが [GraphQLClient] を渡して組み立て、 | `lib/src/graphql/shared_master_repositories.dart` |
 | `SharedMasterModule` | クラス | 共有マスタをアプリへ組み込むための口。区分(配送区分・利害関係者など)のモジュールを束ねる。 | `lib/src/shared_master_module.dart` |
-| `FindShippingKindNameCommand` | クラス | 配送区分の名称を id から取得する。見つからなければ null。 | `lib/src/shipping_kind/shipping_kind_commands.dart` |
-| `ShippingKindListDestination` | クラス | 配送区分台帳へ。 | `lib/src/shipping_kind/shipping_kind_destinations.dart` |
-| `ShippingKindEditDestination` | クラス | 配送区分の編集へ。[id] が null のときは新規登録。 | `lib/src/shipping_kind/shipping_kind_destinations.dart` |
-| `ShippingKindPickerDestination` | クラス | 配送区分を1件選んで、その id を返す(キャンセル時は null)。 | `lib/src/shipping_kind/shipping_kind_destinations.dart` |
 | `stakeholderEditDestination` | 関数 | 利害関係者の編集へ。[id] が null なら新規。[role] の台帳から開くときは、その役割の | `lib/src/stakeholder/stakeholder_destinations.dart` |
 
 ## 4. デザインパターン
@@ -50,7 +46,7 @@ shared_master: 共有マスタ(配送区分など複数のメニューにまた�
 
 ## 6. 設計上の決定(`CLAUDE.md` より)
 
-- **画面(Html のメニュー)**: 配送区分 [テーブル構造] / [編集構造]。営業と購買の両方のメニューから開く(同じ画面を共有し、重複実装しない)。`lib/src/shipping_kind/` に実装済み
+- **画面(Html のメニュー)**: 配送区分 [テーブル構造] / [編集構造]。営業と購買の両方のメニューから開く(同じ台帳を共有し、重複実装しない)。台帳(実体 `shipkind`。`/e/shipkind`)として実装済み(検索・印刷・帳票・権限は他の台帳と同じ。定義は `tools/entity_gen/handwritten.js` から生成)。`lib/src/shipping_…
 - **構成**: | 種別 | ファイル | 内容 |
 - **参照するモデル**: `packages/model_providers/*_model/gql/` の `sales/shipping_kind.yaml` を列・フィールドの参照元とし、モデルは `lib/src/graphql` のクラスを使う。
 - **実装の指針**: `SharedMasterModule implements FeatureModule` を `lib/src/shared_master_module.dart` に置き、実装の入口 `lib/shared_master.dart`(アプリだけが読み込む)から `SharedMasterModule` だけを公開する。
@@ -60,12 +56,12 @@ shared_master: 共有マスタ(配送区分など複数のメニューにまた�
 
 ## 7. エラー処理・ログ
 
-- ログは `loggerProvider`(Riverpod)から受け、このライブラリが発生元のエラーだけを残す。
+- このライブラリは、ログを直接出さない(エラーは例外・結果の型で呼び出し側へ返す)。
 - エラーは、文字列ではなく種類(列挙型・例外の型)で持ち、画面が表示するときに文字にする。
 
 ## 8. テスト方針
 
-テストファイル: `test/complaint_action_test.dart`(2)、`test/shared_master_connection_test.dart`(3)、`test/shared_master_entities_test.dart`(4)、`test/shipping_kind_test.dart`(14)、`test/stakeholder_new_defaults_test.dart`(3)、`test/stakeholder_picker_test.dart`(2)、`test/stakeholder_test.dart`(4)
+テストファイル: `test/complaint_action_test.dart`(2)、`test/contact_ledger_test.dart`(2)、`test/shared_master_connection_test.dart`(3)、`test/shared_master_entities_test.dart`(4)、`test/shipping_kind_menu_test.dart`(1)、`test/stakeholder_new_defaults_test.dart`(3)、`test/stakeholder_picker_test.dart`(2)、`test/stakeholder_test.dart`(4)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 

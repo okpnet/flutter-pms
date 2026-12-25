@@ -14,8 +14,8 @@ sales: 営業 機能の実装(画面・ルート・ハンドラ)。アプリだ�
 | 項目 | 内容 |
 |---|---|
 | 場所 | `packages/features/sales` |
-| Dart ファイル(生成物を除く) | 9 |
-| `lib/src` の分け方 | `dashboard(1)`、`entities(3)`、`graphql(1)`、`i18n(1)` |
+| Dart ファイル(生成物を除く) | 10 |
+| `lib/src` の分け方 | `dashboard(2)`、`entities(3)`、`graphql(1)`、`i18n(1)` |
 | 多言語(slang) | あり |
 | example(単体で画面を確認するアプリ) | あり |
 | 使い方・画面イメージ(`doc/contents`) | 1 件 |
@@ -32,6 +32,11 @@ sales: 営業 機能の実装(画面・ルート・ハンドラ)。アプリだ�
 | `ShippingOrderStatusMetricSource` | クラス | 出荷予定受注実績状況。主値は出荷残の数量の合計、内訳は予定・出荷済みの数量と金額。 | `lib/src/dashboard/sales_metric_sources.dart` |
 | `ShippingComplianceMetricSource` | クラス | 出荷納期遵守状況。主値は遵守率(%。完了した分のうちの遵守)、内訳は遵守・遅延・期限超過・未完了の件数。 | `lib/src/dashboard/sales_metric_sources.dart` |
 | `salesMetricSources` | 関数 | アプリが`metricSourcesProvider`へ差し込む、営業の集計値の元。 | `lib/src/dashboard/sales_metric_sources.dart` |
+| `SalesAmountGraphRow` | クラス | 売り上げ実績の 1 行(納期の日 × 顧客 × 品目 × 出荷済み)。グラフ用(日付つき)。 | `lib/src/dashboard/sales_graph_sources.dart` |
+| `ShippingComplianceGraphRow` | クラス | 出荷納期遵守状況の 1 行。グラフ用(日付つき)。 | `lib/src/dashboard/sales_graph_sources.dart` |
+| `salesAmountContent` | 関数 | 売上のグラフ(バー+ライン)。棒は納期の日ごとの金額(出荷済み・未出荷の積み上げ)、折れ線は受注明細の件数(右の軸)。 | `lib/src/dashboard/sales_graph_sources.dart` |
+| `shippingComplianceContent` | 関数 | 出荷納期遵守率のグラフ(箱ひげ+ライン)。箱ひげは行ごとの遵守率(遵守 ÷ (遵守 + 遅延))の分布、折れ線は全体の遵守率。 | `lib/src/dashboard/sales_graph_sources.dart` |
+| `salesGraphSources` | 関数 | アプリが `graphSourcesProvider` へ差し込む、営業のグラフの元(売上・出荷納期遵守率・出荷金額(基準通貨))。 | `lib/src/dashboard/sales_graph_sources.dart` |
 
 ## 4. デザインパターン
 
@@ -41,7 +46,7 @@ sales: 営業 機能の実装(画面・ルート・ハンドラ)。アプリだ�
 
 ## 5. 依存関係
 
-- 依存先(ワークスペース内): `quality`、`app_shell`、`feature_shared`、`entity_screens`、`baton_lib`、`data_strategist`、`flgtable_lib`、`logger_provider`、`dashboard_container`、`pms_graphql`、`sales_model`
+- 依存先(ワークスペース内): `quality`、`app_shell`、`feature_shared`、`entity_screens`、`baton_lib`、`data_strategist`、`flgtable_lib`、`logger_provider`、`dashboard_container`、`graph_provider`、`pms_graphql`、`sales_model`
 - テスト用: `theme_lib`、`data_test_harness`
 - 利用元: `pms_app`(アプリ)、`production_plan/example`(example)、`production_process/example`(example)、`quality/example`(example)
 - 外部パッケージ: `flutter_riverpod`、`go_router`、`slang`、`graphql`
@@ -63,7 +68,7 @@ sales: 営業 機能の実装(画面・ルート・ハンドラ)。アプリだ�
 
 ## 8. テスト方針
 
-テストファイル: `test/complaint_action_test.dart`(2)、`test/order_detail_currency_test.dart`(3)、`test/sales_connection_test.dart`(6)、`test/sales_entities_test.dart`(4)、`test/sales_metric_sources_test.dart`(4)
+テストファイル: `test/complaint_action_test.dart`(2)、`test/order_detail_actions_test.dart`(2)、`test/order_detail_currency_test.dart`(3)、`test/record_report_action_test.dart`(1)、`test/sales_connection_test.dart`(6)、`test/sales_detail_query_test.dart`(3)、`test/sales_entities_test.dart`(4)、`test/sales_graph_sources_test.dart`(2)、`test/sales_metric_sources_test.dart`(4)、`test/sales_repository_definition_test.dart`(1)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 

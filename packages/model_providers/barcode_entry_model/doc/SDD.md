@@ -14,8 +14,8 @@ barcode_entry_model: barcode_entry 機能の GraphQL モデル(gql/*.yaml から
 | 項目 | 内容 |
 |---|---|
 | 場所 | `packages/model_providers/barcode_entry_model` |
-| Dart ファイル(生成物を除く) | 21 |
-| `lib/src` の分け方 | `contents(19)`、`graphql(0)` |
+| Dart ファイル(生成物を除く) | 22 |
+| `lib/src` の分け方 | `contents(20)`、`graphql(0)` |
 | 多言語(slang) | なし |
 | example(単体で画面を確認するアプリ) | なし |
 | 使い方・画面イメージ(`doc/contents`) | なし |
@@ -27,6 +27,7 @@ barcode_entry_model: barcode_entry 機能の GraphQL モデル(gql/*.yaml から
 | 名前 | 種類 | 対象(テーブル・ビュー・関数) | 定義 |
 |---|---|---|---|
 | `ScanWorkPlanPage` | 読み込み | `trans_work_plan` | `gql/scan.yaml` |
+| `ScanReplacedWorkPlanPage` | 読み込み | `trans_work_plan` | `gql/scan.yaml` |
 | `ScanWorkRecordPage` | 読み込み | `trans_work_record` | `gql/scan.yaml` |
 | `ScanContainerPage` | 読み込み | `trans_container` | `gql/scan.yaml` |
 | `ScanVisiterPage` | 読み込み | `trans_visiter` | `gql/scan.yaml` |
@@ -66,6 +67,7 @@ barcode_entry_model: barcode_entry 機能の GraphQL モデル(gql/*.yaml から
 | `ScanLotItemPageFilterSpec` | 抽象クラス |  | `lib/src/contents/scan_lot_item_page_filter_spec.dart` |
 | `ScanPurchaseDetailPageFilterSpec` | 抽象クラス |  | `lib/src/contents/scan_purchase_detail_page_filter_spec.dart` |
 | `ScanPurchaseRecPageFilterSpec` | 抽象クラス |  | `lib/src/contents/scan_purchase_rec_page_filter_spec.dart` |
+| `ScanReplacedWorkPlanPageFilterSpec` | 抽象クラス |  | `lib/src/contents/scan_replaced_work_plan_page_filter_spec.dart` |
 | `ScanStaffHistoryPageFilterSpec` | 抽象クラス |  | `lib/src/contents/scan_staff_history_page_filter_spec.dart` |
 | `ScanStaffPageFilterSpec` | 抽象クラス |  | `lib/src/contents/scan_staff_page_filter_spec.dart` |
 | `ScanVisiterPageFilterSpec` | 抽象クラス |  | `lib/src/contents/scan_visiter_page_filter_spec.dart` |
@@ -73,6 +75,7 @@ barcode_entry_model: barcode_entry 機能の GraphQL モデル(gql/*.yaml から
 | `ScanWorkRecordPageFilterSpec` | 抽象クラス |  | `lib/src/contents/scan_work_record_page_filter_spec.dart` |
 | `ScanClientException` | クラス | 通信・サーバーの異常。 | `lib/scan_client.dart` |
 | `ScanFoundKind` | 列挙型 | symbol で引いた対象の種類。 | `lib/scan_client.dart` |
+| `ScanReplaced` | クラス | 変更・取消で無くなった作業指示(論理削除された作業指示)の照会結果。 | `lib/scan_client.dart` |
 | `ScanFound` | クラス | symbol で引いた対象(平らな型)。使わない項目は null。 | `lib/scan_client.dart` |
 | `ScanStaff` | クラス | 担当者(symbol で引いた結果)。 | `lib/scan_client.dart` |
 | `ScanHeld` | クラス | 棚の保持アイテム(品目ごとの数量)。 | `lib/scan_client.dart` |
@@ -89,7 +92,7 @@ barcode_entry_model: barcode_entry 機能の GraphQL モデル(gql/*.yaml から
 
 - 依存先(ワークスペース内): `work_record_model`、`purchasing_model`、`resource_model`、`quality_model`、`pms_graphql`
 - テスト用: `data_test_harness`
-- 利用元: `entry_app`(アプリ)、`barcode_entry`(パッケージ)、`jwt_verification_test`(パッケージ・テスト用)
+- 利用元: `entry_app`(アプリ)、`pms_app`(アプリ)、`barcode_entry`(パッケージ)、`jwt_verification_test`(パッケージ・テスト用)
 - 外部パッケージ: `graphql`、`gql`
 
 ## 6. 設計上の決定(`CLAUDE.md` より)
@@ -103,7 +106,7 @@ barcode_entry_model: barcode_entry 機能の GraphQL モデル(gql/*.yaml から
 
 ## 8. テスト方針
 
-テストファイル: `test/scan_client_test.dart`(16)、`test/server_read_test.dart`(24)
+テストファイル: `test/scan_client_test.dart`(16)、`test/scan_query_alias_test.dart`(1)、`test/server_read_test.dart`(25)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 

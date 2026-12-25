@@ -18,7 +18,7 @@ sales_model: sales 機能の GraphQL モデル(gql/*.yaml から生成。手で�
 
 ### 2.1 利用元(このライブラリを使うもの)
 
-`sales`(パッケージ)、`jwt_verification_test`(パッケージ・テスト用)
+`sales`(パッケージ)、`trade_shipping`(パッケージ)、`jwt_verification_test`(パッケージ・テスト用)
 
 ### 2.2 依存先(ワークスペース内)
 
@@ -50,34 +50,43 @@ sales_model: sales 機能の GraphQL モデル(gql/*.yaml から生成。手で�
 | FR-08 | `CustomerPage` | 読み込み |  | 顧客 |
 | FR-09 | `CustomerPageEdit` | 更新 |  | 顧客の書き込み(0055追加: page.mdの顧客情報) |
 | FR-10 | `OrderPageEdit` | 更新 | `trans_order` | trans_orderの書き込み |
-| FR-11 | `OrderDetailPageEdit` | 更新 | `trans_order_detail` | trans_order_detailの書き込み |
-| FR-12 | `OrderPageCreate` | 登録 | `trans_order` | trans_orderの登録(ID・symbol はトリガーが採番する) |
-| FR-13 | `OrderDetailPageCreate` | 登録 | `trans_order_detail` | trans_order_detailの登録(キャンセル数量・停止は既定値。操作の DB 関数で変える) |
-| FR-14 | `SalesRecordPage` | 読み込み | `v_sales_record` | 売り上げ実績(customer × item × 納期 × 出荷済み)(ダッシュボード用。要件20261027_0001) |
-| FR-15 | `ShippingDeliveryCompliancePage` | 読み込み | `v_shipping_delivery_compliance` | 出荷納期遵守状況(ダッシュボード用。要件20261027_0001) |
-| FR-16 | `ShippingOrderPageEdit` | 更新 | `trans_shipping_order` | trans_shipping_orderの書き込み |
-| FR-17 | `ShippingOrderDetailPageEdit` | 更新 | `trans_shipping_order_detail` | trans_shipping_order_detailの書き込み |
-| FR-18 | `ShippingOrderDetailRecordPageEdit` | 更新 | `trans_shipping_order_detail_record` | trans_shipping_order_detail_recordの書き込み |
-| FR-19 | `ShippingOrderPageCreate` | 登録 | `trans_shipping_order` | trans_shipping_orderの登録(ID・symbol はトリガーが採番する) |
-| FR-20 | `ShippingOrderDetailPageCreate` | 登録 | `trans_shipping_order_detail` | trans_shipping_order_detailの登録 |
-| FR-21 | `ShippingOrderStatusPage` | 読み込み | `v_shipping_order_status` | 出荷予定受注実績状況(ダッシュボード用。要件20261027_0001) |
+| FR-11 | `OrderDetailLedgerPage` | 読み込み | `trans_order_detail` | 台帳(検索窓・並べ替え・続きの読み込みを DB へ渡す。親を問わず全件。item_search_text は品目コード・名称・読みの検索用) |
+| FR-12 | `OrderDetailPageEdit` | 更新 | `trans_order_detail` | trans_order_detailの書き込み |
+| FR-13 | `OrderPageCreate` | 登録 | `trans_order` | trans_orderの登録(ID・symbol はトリガーが採番する) |
+| FR-14 | `OrderDetailPageCreate` | 登録 | `trans_order_detail` | trans_order_detailの登録(キャンセル数量・停止は既定値。操作の DB 関数で変える) |
+| FR-15 | `OrderAmountGraphPage` | 読み込み | `v_order_detail_amount` | 換算は DB のビューで行い、画面・Dart では換算しない。delivery_date は納期の日(明細の納期。無ければ受注の納期)。 |
+| FR-16 | `SalesRecordPage` | 読み込み | `v_sales_record` | 売り上げ実績(customer × item × 納期 × 出荷済み)(ダッシュボード用。要件20261027_0001) |
+| FR-17 | `ShippingAmountGraphPage` | 読み込み | `v_shipping_record_amount` | provisional は、その月のレートが無く前の月以前で代用している(仮)。換算は DB のビューで行い、画面・Dart では換算しない。 |
+| FR-18 | `ShippingRecordLedgerPage` | 読み込み | `v_shipping_record_amount` | 出荷実績の履歴の台帳(同じビュー v_shipping_record_amount。1 行 = 出荷実績 1 件)。顧客・品目・受注明細・出荷日・数量・金額(顧客の通貨のまま・基準通貨)。 |
+| FR-19 | `ShippingDeliveryCompliancePage` | 読み込み | `v_shipping_delivery_compliance` | 出荷納期遵守状況(ダッシュボード用。要件20261027_0001) |
+| FR-20 | `ShippingOrderPageEdit` | 更新 | `trans_shipping_order` | trans_shipping_orderの書き込み |
+| FR-21 | `ShippingOrderDetailPageEdit` | 更新 | `trans_shipping_order_detail` | trans_shipping_order_detailの書き込み |
+| FR-22 | `ShippingOrderDetailRecordPageEdit` | 更新 | `trans_shipping_order_detail_record` | trans_shipping_order_detail_recordの書き込み |
+| FR-23 | `ShippingOrderPageCreate` | 登録 | `trans_shipping_order` | trans_shipping_orderの登録(ID・symbol はトリガーが採番する) |
+| FR-24 | `ShippingOrderDetailPageCreate` | 登録 | `trans_shipping_order_detail` | trans_shipping_order_detailの登録 |
+| FR-25 | `ShippingRecordRegisterPageCall` | DB 関数の呼び出し | `shippingRecordRegister` | 出荷実績の登録(追記のみ。1 トランザクション)。数量は受注明細の残以下。停止中・全部キャンセル済みは登録できない(OPR03)。残の超過・0 以下は OPR02 |
+| FR-26 | `ShippingOrderStatusPage` | 読み込み | `v_shipping_order_status` | 出荷予定受注実績状況(ダッシュボード用。要件20261027_0001) |
 
 手書きの公開面は次のとおり。
 
 | ID | 名前 | 種類 | 要求(ドキュメントコメントより) |
 |---|---|---|---|
 | FA-01 | `CustomerPageFilterSpec` | 抽象クラス |  |
-| FA-02 | `OrderDetailBalancePageFilterSpec` | 抽象クラス |  |
-| FA-03 | `OrderDetailPageFilterSpec` | 抽象クラス |  |
-| FA-04 | `OrderDetailSettlementPageFilterSpec` | 抽象クラス |  |
-| FA-05 | `OrderPageFilterSpec` | 抽象クラス |  |
-| FA-06 | `SalesRecordPageFilterSpec` | 抽象クラス |  |
-| FA-07 | `ShippingDeliveryCompliancePageFilterSpec` | 抽象クラス |  |
-| FA-08 | `ShippingOrderDetailPageFilterSpec` | 抽象クラス |  |
-| FA-09 | `ShippingOrderDetailRecordPageFilterSpec` | 抽象クラス |  |
-| FA-10 | `ShippingOrderPageFilterSpec` | 抽象クラス |  |
-| FA-11 | `ShippingOrderStatusPageFilterSpec` | 抽象クラス |  |
-| FA-12 | `ShippingTodayPageFilterSpec` | 抽象クラス |  |
+| FA-02 | `OrderAmountGraphPageFilterSpec` | 抽象クラス |  |
+| FA-03 | `OrderDetailBalancePageFilterSpec` | 抽象クラス |  |
+| FA-04 | `OrderDetailLedgerPageFilterSpec` | 抽象クラス |  |
+| FA-05 | `OrderDetailPageFilterSpec` | 抽象クラス |  |
+| FA-06 | `OrderDetailSettlementPageFilterSpec` | 抽象クラス |  |
+| FA-07 | `OrderPageFilterSpec` | 抽象クラス |  |
+| FA-08 | `SalesRecordPageFilterSpec` | 抽象クラス |  |
+| FA-09 | `ShippingAmountGraphPageFilterSpec` | 抽象クラス |  |
+| FA-10 | `ShippingDeliveryCompliancePageFilterSpec` | 抽象クラス |  |
+| FA-11 | `ShippingOrderDetailPageFilterSpec` | 抽象クラス |  |
+| FA-12 | `ShippingOrderDetailRecordPageFilterSpec` | 抽象クラス |  |
+| FA-13 | `ShippingOrderPageFilterSpec` | 抽象クラス |  |
+| FA-14 | `ShippingOrderStatusPageFilterSpec` | 抽象クラス |  |
+| FA-15 | `ShippingRecordLedgerPageFilterSpec` | 抽象クラス |  |
+| FA-16 | `ShippingTodayPageFilterSpec` | 抽象クラス |  |
 
 ## 4. 非機能要件
 
@@ -87,17 +96,22 @@ sales_model: sales 機能の GraphQL モデル(gql/*.yaml から生成。手で�
 | NFR-02 | 多言語: 表示する文字列は言語ファイル(slang)に置き、`localeProvider` で選ぶ | 画面の文字列を持たない、または対象外 |
 | NFR-03 | バレルファイル: 使う側は 1 行の import で解決できる | `lib/sales_model.dart` ほか |
 | NFR-04 | JSON 化: 公開するクラスのインスタンスを、エラー追跡のために JSON にできる(復元の目的では使わない) | 必要な型だけ(各型の `toJson`) |
-| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 24 件(5 節) |
+| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 30 件(5 節) |
 | NFR-06 | 依存の向き: 上から下への一方向だけ | 2.2 のとおり |
 | NFR-07 | 生成物は手で編集しない | 生成の入口(`gql/*.yaml`・`tools/entity_gen`・`dart run slang`)から再生成する |
 
 ## 5. 検証(テストが確かめている要求)
 
-テストファイル 4 件、テストケース 24 件。
+テストファイル 5 件、テストケース 30 件。
 
 - `test/customer_model_test.dart`
   - 顧客の読み取りモデルは空の応答を読み、JSON に戻せる
   - 検索条件の対応表で平坦なMapを顧客のFilterに展開できる
+- `test/graph_filter_server_test.dart`
+  - salesRecord: 範囲の絞り込み
+  - shippingCompliance: 範囲の絞り込み
+  - shippingAmount: 範囲の絞り込み
+  - orderAmount: 範囲の絞り込み
 - `test/operation_call_test.dart`
   - 存在しない受注明細のキャンセルは OPR01
   - 存在しない受注明細の停止は OPR01
@@ -106,11 +120,13 @@ sales_model: sales 機能の GraphQL モデル(gql/*.yaml から生成。手で�
   - 存在しない受注明細の精算は OPR01
 - `test/server_read_test.dart`
   - CustomerPageRead
+  - OrderAmountGraphPageRead
   - OrderDetailBalancePageRead
   - OrderDetailPageRead
   - OrderDetailSettlementPageRead
   - OrderPageRead
   - SalesRecordPageRead
+  - ShippingAmountGraphPageRead
   - ShippingDeliveryCompliancePageRead
   - ShippingOrderDetailPageRead
   - ShippingOrderDetailRecordPageRead

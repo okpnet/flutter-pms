@@ -24,7 +24,7 @@ access_control: アクセス管理(ページのアクセスパス・部署の権
 
 ### 2.2 依存先(ワークスペース内)
 
-`feature_shared`、`access_control_model`、`data_strategist`、`entity_screens`、`app_shell`、`loadux_lib`、`baton_lib`
+`feature_shared`、`access_control_model`、`data_strategist`、`entity_screens`、`flgtable_lib`、`app_shell`、`loadux_lib`、`baton_lib`
 
 依存は上から下への一方向だけ(`apps → features → core → ui / model_providers / infra → foundation`)。逆向き・同じ層どうし(features どうしなど)の依存を持たない。
 

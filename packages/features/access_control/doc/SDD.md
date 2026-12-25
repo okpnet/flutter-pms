@@ -39,7 +39,7 @@ access_control: アクセス管理(ページのアクセスパス・部署の権
 
 ## 5. 依存関係
 
-- 依存先(ワークスペース内): `feature_shared`、`access_control_model`、`data_strategist`、`entity_screens`、`app_shell`、`loadux_lib`、`baton_lib`
+- 依存先(ワークスペース内): `feature_shared`、`access_control_model`、`data_strategist`、`entity_screens`、`flgtable_lib`、`app_shell`、`loadux_lib`、`baton_lib`
 - 利用元: `pms_app`(アプリ)、`organization`(パッケージ)、`organization/example`(example)
 - 外部パッケージ: `flutter_riverpod`、`go_router`、`slang`、`graphql`
 

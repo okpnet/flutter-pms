@@ -22,7 +22,7 @@ organization: `packages/features/CLAUDE.md` の「organization」(単位・会�
 
 ### 2.2 依存先(ワークスペース内)
 
-`localized_values`、`view_responsiveness`、`feature_shared`、`access_control`、`baton_lib`、`dashboard_container`、`data_strategist`、`organization_model`、`pms_graphql`、`entity_screens`、`app_shell`、`loadux_lib`、`flgtable_lib`、`auth_files`
+`localized_values`、`view_responsiveness`、`feature_shared`、`access_control`、`baton_lib`、`dashboard_container`、`graph_provider`、`data_strategist`、`organization_model`、`pms_graphql`、`entity_screens`、`app_shell`、`loadux_lib`、`flgtable_lib`、`auth_files`
 
 テスト用: `data_test_harness`、`logger_provider`、`theme_lib`
 
@@ -63,7 +63,10 @@ organization: `packages/features/CLAUDE.md` の「organization」(単位・会�
 | FR-21 | `staffCountMetricSource` | 関数 | アプリが`metricSourcesProvider`へ差し込む、従業員数の元。 |
 | FR-22 | `ApprovalDefaultsDestination` | クラス | 標準の承認パターンの画面へ(会社情報の「承認」から開く。対象ごとに、登録が申請になる承認パターンを選ぶ)。 |
 | FR-23 | `ApprovalStepsDestination` | クラス | 承認の段の画面へ(承認パターンの台帳の行の操作「承認の段」から開く)。 |
-| FR-24 | `OrganizationPaths` | 抽象クラス |  |
+| FR-24 | `staffCapabilityPanels` | 関数 | 担当者の力量のレーダーを作る(純粋な関数)。 |
+| FR-25 | `StaffCapabilityGraphSource` | クラス | 担当者の力量のレーダー(元)。日付で絞らない(範囲は使わない)。名称は使用言語 [locale] で引く。 |
+| FR-26 | `organizationGraphSources` | 関数 | アプリが `graphSourcesProvider` へ差し込む、組織のグラフの元(担当者の力量)。 |
+| FR-27 | `OrganizationPaths` | 抽象クラス |  |
 
 ### 3.1 仕様の要点(`CLAUDE.md` より)
 
@@ -91,13 +94,13 @@ organization: `packages/features/CLAUDE.md` の「organization」(単位・会�
 | NFR-02 | 多言語: 表示する文字列は言語ファイル(slang)に置き、`localeProvider` で選ぶ | `slang.yaml` あり(`lib/src/i18n`) |
 | NFR-03 | バレルファイル: 使う側は 1 行の import で解決できる | `lib/organization.dart` ほか |
 | NFR-04 | JSON 化: 公開するクラスのインスタンスを、エラー追跡のために JSON にできる(復元の目的では使わない) | 必要な型だけ(各型の `toJson`) |
-| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 77 件(5 節) |
+| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 78 件(5 節) |
 | NFR-06 | 依存の向き: 上から下への一方向だけ | 2.2 のとおり |
 | NFR-07 | 生成物は手で編集しない | 生成の入口(`gql/*.yaml`・`tools/entity_gen`・`dart run slang`)から再生成する |
 
 ## 5. 検証(テストが確かめている要求)
 
-テストファイル 17 件、テストケース 77 件。
+テストファイル 18 件、テストケース 78 件。
 
 - `test/approval_defaults_server_test.dart`
   - 検証用サーバー(読み取りだけ): 標準の承認パターンと選択肢を取得できる
@@ -158,6 +161,8 @@ organization: `packages/features/CLAUDE.md` の「organization」(単位・会�
   - すべての実体に、台帳・編集のパスが対応する
   - サンプルが定義に合っている(必須・形式・選択肢・親子)
   - 同じプロジェクト内の参照と親子が、サンプルの id に解決する
+- `test/organization_graph_sources_test.dart`
+  - 担当者の力量: 軸が 3 未満の担当者は除く・名称が無ければコード
 - `test/site_test.dart`
   - 事業所の登録(住所つき) → 取得 → 更新 → コードの重複 → 取り消し
   - 名称・コードが無いと、検証エラー(必須)

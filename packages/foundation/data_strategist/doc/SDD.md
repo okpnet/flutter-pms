@@ -41,7 +41,7 @@ data_strategist: この`data_strategistライブラリ`は、データを要求�
 ## 5. 依存関係
 
 - 依存先(ワークスペース内): `query_builder`
-- 利用元: `pms_app`(アプリ)、`page_mediator_extension`(パッケージ)、`page_mediator_extension/example`(example)、`access_control`(パッケージ)、`cost`(パッケージ)、`dashboard_container`(パッケージ)、`item`(パッケージ)、`organization`(パッケージ)、`plan_change`(パッケージ)、`production_plan`(パッケージ)、`production_process`(パッケージ)、`purchasing`(パッケージ)、`quality`(パッケージ)、`quality_common`(パッケージ)、`quality_document`(パッケージ)、`resource`(パッケージ)、`sales`(パッケージ)、`shared_master`(パッケージ)、`system`(パッケージ)、`work_record`(パッケージ)、`data_test_harness`(パッケージ)、`pms_graphql`(パッケージ)、`entity_screens`(パッケージ)
+- 利用元: `pms_app`(アプリ)、`entity_operation`(パッケージ)、`page_mediator_extension`(パッケージ)、`page_mediator_extension/example`(example)、`access_control`(パッケージ)、`cost`(パッケージ)、`dashboard_container`(パッケージ)、`item`(パッケージ)、`lot_picker`(パッケージ)、`organization`(パッケージ)、`plan_change`(パッケージ)、`production_plan`(パッケージ)、`production_process`(パッケージ)、`purchasing`(パッケージ)、`quality`(パッケージ)、`quality_common`(パッケージ)、`quality_document`(パッケージ)、`resource`(パッケージ)、`sales`(パッケージ)、`shared_master`(パッケージ)、`system`(パッケージ)、`trade_return`(パッケージ)、`trade_shipping`(パッケージ)、`trade_supply`(パッケージ)、`work_record`(パッケージ)、`data_test_harness`(パッケージ)、`pms_graphql`(パッケージ)、`entity_screens`(パッケージ)
 - 外部パッケージ: なし
 
 ## 6. 設計上の決定(`CLAUDE.md` より)

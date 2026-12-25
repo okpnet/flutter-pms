@@ -20,7 +20,7 @@ barcode_entry_model: barcode_entry 機能の GraphQL モデル(gql/*.yaml から
 
 ### 2.1 利用元(このライブラリを使うもの)
 
-`entry_app`(アプリ)、`barcode_entry`(パッケージ)、`jwt_verification_test`(パッケージ・テスト用)
+`entry_app`(アプリ)、`pms_app`(アプリ)、`barcode_entry`(パッケージ)、`jwt_verification_test`(パッケージ・テスト用)
 
 ### 2.2 依存先(ワークスペース内)
 
@@ -43,24 +43,25 @@ barcode_entry_model: barcode_entry 機能の GraphQL モデル(gql/*.yaml から
 | ID | 名前 | 種類 | 対象 | 要求 |
 |---|---|---|---|---|
 | FR-01 | `ScanWorkPlanPage` | 読み込み | `trans_work_plan` | 作業指示(工程。trans_work_plan)を symbol で引く。指示数量は作業計画(trans_operations_plan)、品目は資源計画(trans_resource_plan) |
-| FR-02 | `ScanWorkRecordPage` | 読み込み | `trans_work_record` | 作業指示ごとの作業実績(完了数量・開始の判定) |
-| FR-03 | `ScanContainerPage` | 読み込み | `trans_container` | 棚(trans_container)を symbol で引く |
-| FR-04 | `ScanVisiterPage` | 読み込み | `trans_visiter` | 棚にあるビジター(在庫) |
-| FR-05 | `ScanPurchaseDetailPage` | 読み込み | `trans_purchase_detail` | 発注明細(購入品)を symbol で引く |
-| FR-06 | `ScanPurchaseRecPage` | 読み込み | `trans_purchase_rec` | 発注明細ごとの受入実績(受入済み数量) |
-| FR-07 | `ScanItemPage` | 読み込み | `mstr_item` | 品目を symbol または id で引く(名称つき) |
-| FR-08 | `ScanEquipmentPage` | 読み込み | `mstr_equipment` | 設備を symbol で引く(名称は品目の名称) |
-| FR-09 | `ScanInspectSchPage` | 読み込み | `trans_inspect_sch` | 設備に結び付く点検予定(trans_inspect_sch)。設備の id で引く |
-| FR-10 | `ScanInspectSchDetailPage` | 読み込み | `trans_inspect_sch_detail` | 点検予定の明細(trans_inspect_sch_detail)。点検・式・種別の ID を持つ |
-| FR-11 | `ScanInspectRecordPage` | 読み込み | `trans_inspect_record` | 点検結果(trans_inspect_record)が既にあるかの確認用。点検予定の明細の id で引く |
-| FR-12 | `ScanInspectionPage` | 読み込み | `mstr_inspection` | 点検項目(mstr_inspection)。点検予定の明細の inspection_id で引く(名称つき) |
-| FR-13 | `ScanInspectionFormulaPage` | 読み込み | `mstr_inspection_formula` | 点検の式(mstr_inspection_formula)。点検予定の明細の inspection_formula_id で引く |
-| FR-14 | `ScanStaffHistoryPage` | 読み込み | `history_info_staff` | 担当者の最新の履歴ID(登録前に読んで送る。revision の最大を選ぶ) |
-| FR-15 | `ScanLocationHistoryPage` | 読み込み | `history_mstr_location` | 場所の最新の履歴ID(登録前に読んで送る。revision の最大を選ぶ) |
-| FR-16 | `ScanStaffPage` | 読み込み | `info_staff` | 担当者を symbol で引く(担当者のバーコードの読み取り) |
-| FR-17 | `ScanContentsPage` | 読み込み | `v_visiter_issuable` | 棚の中身(ロットと品目。棚の保持アイテム・おすすめの根拠に使う)。取り出せるロットのビュー(v_visiter_issuable)から読む |
-| FR-18 | `ScanLotItemPage` | 読み込み | `v_visiter_item` | ロットの品目(DB のビュー v_visiter_item)。ロットの ID で絞る(棚の中身・おすすめの品目) |
-| FR-19 | `ScanContainerChildPage` | 読み込み | `trans_container_tree` | 棚の入れ子(コンテナ体系 trans_container_tree。親の棚の ID で子の棚を引く。祖先・子孫のすべての組は hrchy_trans_container) |
+| FR-02 | `ScanReplacedWorkPlanPage` | 読み込み | `trans_work_plan` | 生産計画の論理削除(remove)で、「変更で無くなった」か「生産ごと取り消された」かを区別する。 |
+| FR-03 | `ScanWorkRecordPage` | 読み込み | `trans_work_record` | 作業指示ごとの作業実績(完了数量・開始の判定) |
+| FR-04 | `ScanContainerPage` | 読み込み | `trans_container` | 棚(trans_container)を symbol で引く |
+| FR-05 | `ScanVisiterPage` | 読み込み | `trans_visiter` | 棚にあるビジター(在庫) |
+| FR-06 | `ScanPurchaseDetailPage` | 読み込み | `trans_purchase_detail` | 発注明細(購入品)を symbol で引く |
+| FR-07 | `ScanPurchaseRecPage` | 読み込み | `trans_purchase_rec` | 発注明細ごとの受入実績(受入済み数量) |
+| FR-08 | `ScanItemPage` | 読み込み | `mstr_item` | 品目を symbol または id で引く(名称つき) |
+| FR-09 | `ScanEquipmentPage` | 読み込み | `mstr_equipment` | 設備を symbol で引く(名称は品目の名称) |
+| FR-10 | `ScanInspectSchPage` | 読み込み | `trans_inspect_sch` | 設備に結び付く点検予定(trans_inspect_sch)。設備の id で引く |
+| FR-11 | `ScanInspectSchDetailPage` | 読み込み | `trans_inspect_sch_detail` | 点検予定の明細(trans_inspect_sch_detail)。点検・式・種別の ID を持つ |
+| FR-12 | `ScanInspectRecordPage` | 読み込み | `trans_inspect_record` | 点検結果(trans_inspect_record)が既にあるかの確認用。点検予定の明細の id で引く |
+| FR-13 | `ScanInspectionPage` | 読み込み | `mstr_inspection` | 点検項目(mstr_inspection)。点検予定の明細の inspection_id で引く(名称つき) |
+| FR-14 | `ScanInspectionFormulaPage` | 読み込み | `mstr_inspection_formula` | 点検の式(mstr_inspection_formula)。点検予定の明細の inspection_formula_id で引く |
+| FR-15 | `ScanStaffHistoryPage` | 読み込み | `history_info_staff` | 担当者の最新の履歴ID(登録前に読んで送る。revision の最大を選ぶ) |
+| FR-16 | `ScanLocationHistoryPage` | 読み込み | `history_mstr_location` | 場所の最新の履歴ID(登録前に読んで送る。revision の最大を選ぶ) |
+| FR-17 | `ScanStaffPage` | 読み込み | `info_staff` | 担当者を symbol で引く(担当者のバーコードの読み取り) |
+| FR-18 | `ScanContentsPage` | 読み込み | `v_visiter_issuable` | 棚の中身(ロットと品目。棚の保持アイテム・おすすめの根拠に使う)。取り出せるロットのビュー(v_visiter_issuable)から読む |
+| FR-19 | `ScanLotItemPage` | 読み込み | `v_visiter_item` | ロットの品目(DB のビュー v_visiter_item)。ロットの ID で絞る(棚の中身・おすすめの品目) |
+| FR-20 | `ScanContainerChildPage` | 読み込み | `trans_container_tree` | 棚の入れ子(コンテナ体系 trans_container_tree。親の棚の ID で子の棚を引く。祖先・子孫のすべての組は hrchy_trans_container) |
 
 手書きの公開面は次のとおり。
 
@@ -80,20 +81,22 @@ barcode_entry_model: barcode_entry 機能の GraphQL モデル(gql/*.yaml から
 | FA-12 | `ScanLotItemPageFilterSpec` | 抽象クラス |  |
 | FA-13 | `ScanPurchaseDetailPageFilterSpec` | 抽象クラス |  |
 | FA-14 | `ScanPurchaseRecPageFilterSpec` | 抽象クラス |  |
-| FA-15 | `ScanStaffHistoryPageFilterSpec` | 抽象クラス |  |
-| FA-16 | `ScanStaffPageFilterSpec` | 抽象クラス |  |
-| FA-17 | `ScanVisiterPageFilterSpec` | 抽象クラス |  |
-| FA-18 | `ScanWorkPlanPageFilterSpec` | 抽象クラス |  |
-| FA-19 | `ScanWorkRecordPageFilterSpec` | 抽象クラス |  |
-| FA-20 | `ScanClientException` | クラス | 通信・サーバーの異常。 |
-| FA-21 | `ScanFoundKind` | 列挙型 | symbol で引いた対象の種類。 |
-| FA-22 | `ScanFound` | クラス | symbol で引いた対象(平らな型)。使わない項目は null。 |
-| FA-23 | `ScanStaff` | クラス | 担当者(symbol で引いた結果)。 |
-| FA-24 | `ScanHeld` | クラス | 棚の保持アイテム(品目ごとの数量)。 |
-| FA-25 | `ScanShelfHolding` | クラス | 同じ品目を持つ棚と、その数量(入庫先のおすすめ)。 |
-| FA-26 | `ScanClient` | クラス |  |
-| FA-27 | `ScanInspection` | クラス | 点検予定の明細(平らな型)。式の引数は JSON のまま持つ。 |
-| FA-28 | `ScanVisiter` | クラス | 棚のロット(平らな型)。数量は今の数量(入庫 + 出庫 + 棚卸し)。 |
+| FA-15 | `ScanReplacedWorkPlanPageFilterSpec` | 抽象クラス |  |
+| FA-16 | `ScanStaffHistoryPageFilterSpec` | 抽象クラス |  |
+| FA-17 | `ScanStaffPageFilterSpec` | 抽象クラス |  |
+| FA-18 | `ScanVisiterPageFilterSpec` | 抽象クラス |  |
+| FA-19 | `ScanWorkPlanPageFilterSpec` | 抽象クラス |  |
+| FA-20 | `ScanWorkRecordPageFilterSpec` | 抽象クラス |  |
+| FA-21 | `ScanClientException` | クラス | 通信・サーバーの異常。 |
+| FA-22 | `ScanFoundKind` | 列挙型 | symbol で引いた対象の種類。 |
+| FA-23 | `ScanReplaced` | クラス | 変更・取消で無くなった作業指示(論理削除された作業指示)の照会結果。 |
+| FA-24 | `ScanFound` | クラス | symbol で引いた対象(平らな型)。使わない項目は null。 |
+| FA-25 | `ScanStaff` | クラス | 担当者(symbol で引いた結果)。 |
+| FA-26 | `ScanHeld` | クラス | 棚の保持アイテム(品目ごとの数量)。 |
+| FA-27 | `ScanShelfHolding` | クラス | 同じ品目を持つ棚と、その数量(入庫先のおすすめ)。 |
+| FA-28 | `ScanClient` | クラス |  |
+| FA-29 | `ScanInspection` | クラス | 点検予定の明細(平らな型)。式の引数は JSON のまま持つ。 |
+| FA-30 | `ScanVisiter` | クラス | 棚のロット(平らな型)。数量は今の数量(入庫 + 出庫 + 棚卸し)。 |
 
 ## 4. 非機能要件
 
@@ -103,13 +106,13 @@ barcode_entry_model: barcode_entry 機能の GraphQL モデル(gql/*.yaml から
 | NFR-02 | 多言語: 表示する文字列は言語ファイル(slang)に置き、`localeProvider` で選ぶ | 画面の文字列を持たない、または対象外 |
 | NFR-03 | バレルファイル: 使う側は 1 行の import で解決できる | `lib/barcode_entry_model.dart` ほか |
 | NFR-04 | JSON 化: 公開するクラスのインスタンスを、エラー追跡のために JSON にできる(復元の目的では使わない) | 必要な型だけ(各型の `toJson`) |
-| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 40 件(5 節) |
+| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 42 件(5 節) |
 | NFR-06 | 依存の向き: 上から下への一方向だけ | 2.2 のとおり |
 | NFR-07 | 生成物は手で編集しない | 生成の入口(`gql/*.yaml`・`tools/entity_gen`・`dart run slang`)から再生成する |
 
 ## 5. 検証(テストが確かめている要求)
 
-テストファイル 2 件、テストケース 40 件。
+テストファイル 3 件、テストケース 42 件。
 
 - `test/scan_client_test.dart`
   - 作業指示を symbol で引ける
@@ -128,6 +131,8 @@ barcode_entry_model: barcode_entry 機能の GraphQL モデル(gql/*.yaml から
   - 隔離は、移動先の棚と仮止めを渡して関数を1回だけ呼ぶ
   - 棚卸しは、数えた数を渡す。差が無ければ null
   - 関数のエラーは、errcode を持つ例外にする
+- `test/scan_query_alias_test.dart`
+  - $name の別名が ScanClient の読み取りと合う
 - `test/server_read_test.dart`
   - ScanContainerChildPageRead
   - ScanContainerPageRead
@@ -143,6 +148,7 @@ barcode_entry_model: barcode_entry 機能の GraphQL モデル(gql/*.yaml から
   - ScanLotItemPageRead
   - ScanPurchaseDetailPageRead
   - ScanPurchaseRecPageRead
+  - ScanReplacedWorkPlanPageRead
   - ScanStaffHistoryPageRead
   - ScanStaffPageRead
   - ScanVisiterPageRead

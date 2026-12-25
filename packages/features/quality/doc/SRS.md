@@ -24,7 +24,7 @@ quality: 品質管理 機能の実装(画面・ルート・ハンドラ)。ア�
 
 ### 2.2 依存先(ワークスペース内)
 
-`localized_values`、`feature_shared`、`entity_screens`、`data_strategist`、`pms_graphql`、`quality_model`、`baton_lib`、`app_shell`、`loadux_lib`
+`localized_values`、`feature_shared`、`entity_screens`、`data_strategist`、`pms_graphql`、`quality_model`、`baton_lib`、`app_shell`、`loadux_lib`、`dashboard_container`、`graph_provider`
 
 テスト用: `selection_result`、`data_test_harness`
 
@@ -83,6 +83,17 @@ quality: 品質管理 機能の実装(画面・ルート・ハンドラ)。ア�
 | FR-39 | `AuditRunDestination` | クラス | 監査の実施(項目と異常の 2 画面)へ。[detailId] は監査実施詳細の ID。 |
 | FR-40 | `AuditPlanDestination` | クラス | 監査計画の登録の画面へ。 |
 | FR-41 | `ComplaintRegisterDestination` | クラス | 異常の登録の画面へ。受注・受入・顧客などの行の操作から、対象を決めて開ける。 |
+| FR-42 | `ComplaintKindGraphRow` | クラス | 異常の種類別の 1 行。パレート図用(DB のビュー `v_complaint_kind_cost`。1 行 = 異常 × 種類)。 |
+| FR-43 | `ComplaintRateGraphRow` | クラス | 異常の率の 1 行(DB のビュー `v_complaint_rate_item`。1 行 = 納期のある品目 1 件)。 |
+| FR-44 | `complaintParetoContent` | 関数 | パレート図(バー+ライン)。棒は種類ごとの件数またはコストを大きい順に、折れ線は累積率(%。右の軸)。 |
+| FR-45 | `complaintRateContent` | 関数 | 異常率の折れ線(納期の区切りごと)。[byCost] が false のときは「異常のあった品目 ÷ 品目件数」、 |
+| FR-46 | `complaintGraphSources` | 関数 | アプリが `graphSourcesProvider` へ差し込む、異常のグラフの元(パレート図 2 件・異常率 2 件)。 |
+| FR-47 | `WorkEfficiencyGraphRow` | クラス | 作業指示 1 件の良品率・稼働率の元(DB のビュー `v_work_plan_efficiency`)。 |
+| FR-48 | `ComplaintSeriesGraphRow` | クラス | 異常区分ごとの異常率の行(DB のビュー `v_complaint_rate_series`)。分母の行と、分子(異常)の行。 |
+| FR-49 | `goodRateContent` | 関数 | 良品率(箱ひげ+ライン)。折れ線は区切りごとの全体の率(良品数量の合計 ÷ 作業数量の合計)、箱は作業指示ごとの率の分布。 |
+| FR-50 | `operatingRateContent` | 関数 | 稼働率(箱ひげ+ライン)。稼働の時間 = 作業時間 − 手直しの時間。手直しの時間は、注文数を超えた数量にかかった時間の推計 |
+| FR-51 | `complaintSeriesContent` | 関数 | 異常区分ごとの異常率(バー+ライン)。棒は区切りごとの異常の件数(数量)、折れ線は異常率(%。右の軸)= |
+| FR-52 | `rateGraphSources` | 関数 | アプリが `graphSourcesProvider` へ差し込む、良品率・稼働率と、異常区分ごとの異常率の元。 |
 
 ### 3.1 仕様の要点(`CLAUDE.md` より)
 
@@ -103,13 +114,13 @@ quality: 品質管理 機能の実装(画面・ルート・ハンドラ)。ア�
 | NFR-02 | 多言語: 表示する文字列は言語ファイル(slang)に置き、`localeProvider` で選ぶ | `slang.yaml` あり(`lib/src/i18n`) |
 | NFR-03 | バレルファイル: 使う側は 1 行の import で解決できる | `lib/quality.dart` ほか |
 | NFR-04 | JSON 化: 公開するクラスのインスタンスを、エラー追跡のために JSON にできる(復元の目的では使わない) | 必要な型だけ(各型の `toJson`) |
-| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 66 件(5 節) |
+| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 77 件(5 節) |
 | NFR-06 | 依存の向き: 上から下への一方向だけ | 2.2 のとおり |
 | NFR-07 | 生成物は手で編集しない | 生成の入口(`gql/*.yaml`・`tools/entity_gen`・`dart run slang`)から再生成する |
 
 ## 5. 検証(テストが確かめている要求)
 
-テストファイル 15 件、テストケース 66 件。
+テストファイル 17 件、テストケース 77 件。
 
 - `test/audit_judgement_test.dart`
   - DB の arg_class は、オブジェクト・文字列・値が数のものを読める。式が無い・読めないときは null
@@ -165,6 +176,13 @@ quality: 品質管理 機能の実装(画面・ルート・ハンドラ)。ア�
   - 保存先へ上げるのに失敗したら、DB には何も作らない
   - DB の登録に失敗したら(親が無い)、全部ロールバックされ、trans_file の行は残らない
   - ファイルが無いと、検証エラー(必須)になる
+- `test/complaint_graph_sources_test.dart`
+  - パレート図(件数): 多い順に並び、累積率は 100 で終わる
+  - パレート図(コスト): コストの合計の多い順。コストの無い種類は 0
+  - パレート図(コスト): 推計は別の区分で積む。推計が無いときは区分を作らない
+  - パレート図: 行が無くても描ける
+  - 種類別の元: 全体の 2 件に加え、発注明細・作業指示の 4 件(キーが重ならない)
+  - 異常率: 件数の率とコストの率
 - `test/complaint_ledger_test.dart`
   - 異常の台帳は、ビュー v_complaint から読む(種類の名称・外部か・クレームかは、ビューの値)
   - 異常の台帳は読み取り専用(新規・保存・削除を出さない)
@@ -192,6 +210,12 @@ quality: 品質管理 機能の実装(画面・ルート・ハンドラ)。ア�
   - すべての実体に、台帳・編集のパスが対応する
   - サンプルが定義に合っている(必須・形式・選択肢・親子)
   - 同じプロジェクト内の参照と親子が、サンプルの id に解決する
+- `test/rate_graph_sources_test.dart`
+  - 良品率: 良品数量の合計 ÷ 作業数量の合計
+  - 稼働率: 手直しを除いた時間の割合
+  - 異常区分の異常率: 棒は異常の数量、折れ線は分子 ÷ 分母
+  - 異常区分の異常率: 分母が無い区切りは 0
+  - 元は 2 + 5 件でキーが重ならない
 
 ## 補足(手書き)
 

@@ -24,7 +24,7 @@ manual: マニュアル(Wiki)。品質管理文書のページを、Markdown を
 
 ### 2.2 依存先(ワークスペース内)
 
-`feature_shared`、`baton_lib`、`app_shell`、`markdown_pdf`、`markdown_ast`、`markdown_view`、`wysiwyg_editor`、`approval_stamp`、`approval_stamp_view`、`manual_model`、`pms_graphql`
+`feature_shared`、`baton_lib`、`flgtable_lib`、`app_shell`、`markdown_pdf`、`markdown_ast`、`markdown_view`、`wysiwyg_editor`、`approval_stamp`、`approval_stamp_view`、`manual_model`、`pms_graphql`
 
 テスト用: `data_test_harness`、`theme_lib`
 
@@ -99,13 +99,13 @@ manual: マニュアル(Wiki)。品質管理文書のページを、Markdown を
 | NFR-02 | 多言語: 表示する文字列は言語ファイル(slang)に置き、`localeProvider` で選ぶ | `slang.yaml` あり(`lib/src/i18n`) |
 | NFR-03 | バレルファイル: 使う側は 1 行の import で解決できる | `lib/manual.dart` ほか |
 | NFR-04 | JSON 化: 公開するクラスのインスタンスを、エラー追跡のために JSON にできる(復元の目的では使わない) | 必要な型だけ(各型の `toJson`) |
-| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 66 件(5 節) |
+| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 69 件(5 節) |
 | NFR-06 | 依存の向き: 上から下への一方向だけ | 2.2 のとおり |
 | NFR-07 | 生成物は手で編集しない | 生成の入口(`gql/*.yaml`・`tools/entity_gen`・`dart run slang`)から再生成する |
 
 ## 5. 検証(テストが確かめている要求)
 
-テストファイル 8 件、テストケース 66 件。
+テストファイル 8 件、テストケース 69 件。
 
 - `test/graphql_manual_approval_test.dart`
   - 承認の状態: ビューの値をそのまま詰める(公開の判定を持たない)。段は順位順
@@ -143,8 +143,11 @@ manual: マニュアル(Wiki)。品質管理文書のページを、Markdown を
   - 台帳に、ルートの文書の管理番号・名称・状態を出す(状態の文字はビューの値)
   - 読めない文書は、編集の権限が無い人には出さない
   - 「新規」は編集の権限がある人だけ
-  - 編集の権限がある人には「新規」が出る
+  - 編集の権限がある人は、「編集」を押すと「新規」が出る(他の台帳と同じ)
   - 行を押すと閲覧へ。編集者が承認待ちを開くときは編集の状態で開く
+  - 検索: 管理番号・名称などの部分一致で行を絞る。当てはまらなければ案内を出す
+  - 帳票の出力を組み込まないアプリでは「プレビュー」「印刷」は出ない
+  - 帳票の出力を組み込むアプリでは「プレビュー」「印刷」が出る
 - `test/manual_logic_test.dart`
   - ルートは複数。子は order 順
   - 番号はルートごとに 1 から

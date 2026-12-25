@@ -60,7 +60,7 @@ report_template: 帳票の定義(用紙・要素・固定ラベルの多言語�
 ## 5. 依存関係
 
 - 依存先(ワークスペース内): `approval_stamp`、`localized_values`
-- 利用元: `report_designer`(ツール)、`report`(パッケージ)、`report_view`(パッケージ)
+- 利用元: `report_designer_app`(ツール)、`report`(パッケージ)、`report_designer`(パッケージ)、`report_view`(パッケージ)
 - 外部パッケージ: `pdf`、`barcode`
 
 ## 6. 設計上の決定(`CLAUDE.md` より)
@@ -75,7 +75,7 @@ report_template: 帳票の定義(用紙・要素・固定ラベルの多言語�
 
 ## 8. テスト方針
 
-テストファイル: `test/barcode_test.dart`(10)、`test/data_key_test.dart`(4)、`test/report_flow_test.dart`(11)、`test/report_template_test.dart`(10)
+テストファイル: `test/barcode_test.dart`(10)、`test/data_key_test.dart`(4)、`test/report_flow_test.dart`(12)、`test/report_template_test.dart`(10)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 

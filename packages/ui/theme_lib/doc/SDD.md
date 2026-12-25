@@ -61,8 +61,8 @@ theme_lib: 機能共通のテーマ管理(システム/ライト/ダーク切替
 
 ## 5. 依存関係
 
-- 依存先(ワークスペース内): `loadux_lib`、`logger_provider`
-- 利用元: `entry_app`(アプリ)、`pms_app`(アプリ)、`pms_app_example`(アプリ)、`report_designer`(ツール)、`access_control/example`(example)、`announcement`(パッケージ・テスト用)、`announcement/example`(example)、`approval`(パッケージ・テスト用)、`approval/example`(example)、`app_core`(パッケージ)、`app_core/example`(example)、`auth_files`(パッケージ・テスト用)、`auth_files/example`(example)、`backstage`(パッケージ・テスト用)、`backstage/example`(example)、`barcode_entry/example`(example)、`cost/example`(example)、`dashboard_container`(パッケージ・テスト用)、`dashboard_container/example`(example)、`document_settings`(パッケージ・テスト用)、`document_settings/example`(example)、`item/example`(example)、`maintenance`(パッケージ・テスト用)、`maintenance/example`(example)、`manual`(パッケージ・テスト用)、`manual/example`(example)、`organization`(パッケージ・テスト用)、`organization/example`(example)、`plan_change/example`(example)、`production_plan`(パッケージ・テスト用)、`production_plan/example`(example)、`production_process/example`(example)、`purchasing/example`(example)、`quality/example`(example)、`quality_common/example`(example)、`quality_document/example`(example)、`report/example`(example)、`resource/example`(example)、`sales`(パッケージ・テスト用)、`sales/example`(example)、`shared_master`(パッケージ・テスト用)、`shared_master/example`(example)、`system/example`(example)、`user_profile/example`(example)、`work_record`(パッケージ・テスト用)、`work_record/example`(example)、`entity_screens`(パッケージ・テスト用)、`flgtable_lib`(パッケージ)、`flgtable_lib/example`(example)、`screen_mvvm`(パッケージ)
+- 依存先(ワークスペース内): `loadux_lib`、`graph_provider`、`logger_provider`
+- 利用元: `entry_app`(アプリ)、`pms_app`(アプリ)、`pms_app_example`(アプリ)、`access_control/example`(example)、`announcement`(パッケージ・テスト用)、`announcement/example`(example)、`approval`(パッケージ・テスト用)、`approval/example`(example)、`app_core`(パッケージ)、`app_core/example`(example)、`auth_files`(パッケージ・テスト用)、`auth_files/example`(example)、`backstage`(パッケージ・テスト用)、`backstage/example`(example)、`barcode_entry/example`(example)、`cost/example`(example)、`dashboard_container`(パッケージ・テスト用)、`dashboard_container/example`(example)、`document_settings`(パッケージ・テスト用)、`document_settings/example`(example)、`item/example`(example)、`maintenance`(パッケージ・テスト用)、`maintenance/example`(example)、`manual`(パッケージ・テスト用)、`manual/example`(example)、`organization`(パッケージ・テスト用)、`organization/example`(example)、`plan_change/example`(example)、`production_plan`(パッケージ・テスト用)、`production_plan/example`(example)、`production_process/example`(example)、`purchasing/example`(example)、`quality/example`(example)、`quality_common/example`(example)、`quality_document/example`(example)、`report/example`(example)、`resource/example`(example)、`sales`(パッケージ・テスト用)、`sales/example`(example)、`shared_master`(パッケージ・テスト用)、`shared_master/example`(example)、`simulation/example`(example)、`system/example`(example)、`user_profile/example`(example)、`work_record`(パッケージ・テスト用)、`work_record/example`(example)、`entity_screens`(パッケージ・テスト用)、`flgtable_lib`(パッケージ)、`flgtable_lib/example`(example)、`graph_provider/example`(example)、`report_designer`(パッケージ)、`screen_mvvm`(パッケージ)
 - 外部パッケージ: `flutter_riverpod`
 
 ## 6. 設計上の決定(`CLAUDE.md` より)
@@ -81,7 +81,7 @@ theme_lib: 機能共通のテーマ管理(システム/ライト/ダーク切替
 
 ## 8. テスト方針
 
-テストファイル: `test/external_themes_test.dart`(11)、`test/open_design_theme_test.dart`(8)、`test/theme_definition_test.dart`(5)、`test/theme_manager_test.dart`(15)、`test/theme_widgets_test.dart`(7)
+テストファイル: `test/external_themes_test.dart`(11)、`test/graph_theme_test.dart`(1)、`test/open_design_theme_test.dart`(8)、`test/theme_definition_test.dart`(5)、`test/theme_manager_test.dart`(15)、`test/theme_widgets_test.dart`(7)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 

@@ -52,7 +52,8 @@ app_core: アプリの基盤の画面(ブート・エラー・設定)の実装�
 | FR-10 | `SettingsDestination` | クラス | 設定へ。 |
 | FR-11 | `AccessDeniedDestination` | クラス | 権限の無いページを開こうとしたときの画面へ(アクセス拒否の画像と、トップへ戻るボタンだけを持つ)。 |
 | FR-12 | `ErrorDestination` | クラス | エラー画面へ。[message] はアプリケーションエラーの内容(省略可)。 |
-| FR-13 | `signInDestinationProvider` | Riverpod プロバイダ | ログイン画面の遷移先。他の機能が「ログイン画面へ戻る」ときに使う(例: 裏設定を終えるとき)。 |
+| FR-13 | `UnavailableDestination` | クラス | 開き先がまだ無い画面の案内へ(廃止予定・検討中・提案中の内容を表示するだけ。例外にしない)。 |
+| FR-14 | `signInDestinationProvider` | Riverpod プロバイダ | ログイン画面の遷移先。他の機能が「ログイン画面へ戻る」ときに使う(例: 裏設定を終えるとき)。 |
 
 ### 3.1 仕様の要点(`CLAUDE.md` より)
 

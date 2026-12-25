@@ -14,8 +14,8 @@ quality: 品質管理 機能の実装(画面・ルート・ハンドラ)。ア�
 | 項目 | 内容 |
 |---|---|
 | 場所 | `packages/features/quality` |
-| Dart ファイル(生成物を除く) | 29 |
-| `lib/src` の分け方 | `audit_notice(1)`、`audit_plan(1)`、`audit_run(2)`、`complaint_register(1)`、`entities(3)`、`graphql(8)`、`i18n(1)`、`page(9)` |
+| Dart ファイル(生成物を除く) | 31 |
+| `lib/src` の分け方 | `audit_notice(1)`、`audit_plan(1)`、`audit_run(2)`、`complaint_register(1)`、`dashboard(2)`、`entities(3)`、`graphql(8)`、`i18n(1)`、`page(9)` |
 | 多言語(slang) | あり |
 | example(単体で画面を確認するアプリ) | あり |
 | 使い方・画面イメージ(`doc/contents`) | 1 件 |
@@ -67,6 +67,17 @@ quality: 品質管理 機能の実装(画面・ルート・ハンドラ)。ア�
 | `AuditRunDestination` | クラス | 監査の実施(項目と異常の 2 画面)へ。[detailId] は監査実施詳細の ID。 | `lib/src/page/audit_run_destination.dart` |
 | `AuditPlanDestination` | クラス | 監査計画の登録の画面へ。 | `lib/src/page/audit_plan_destination.dart` |
 | `ComplaintRegisterDestination` | クラス | 異常の登録の画面へ。受注・受入・顧客などの行の操作から、対象を決めて開ける。 | `lib/src/page/complaint_register_destination.dart` |
+| `ComplaintKindGraphRow` | クラス | 異常の種類別の 1 行。パレート図用(DB のビュー `v_complaint_kind_cost`。1 行 = 異常 × 種類)。 | `lib/src/dashboard/complaint_graph_sources.dart` |
+| `ComplaintRateGraphRow` | クラス | 異常の率の 1 行(DB のビュー `v_complaint_rate_item`。1 行 = 納期のある品目 1 件)。 | `lib/src/dashboard/complaint_graph_sources.dart` |
+| `complaintParetoContent` | 関数 | パレート図(バー+ライン)。棒は種類ごとの件数またはコストを大きい順に、折れ線は累積率(%。右の軸)。 | `lib/src/dashboard/complaint_graph_sources.dart` |
+| `complaintRateContent` | 関数 | 異常率の折れ線(納期の区切りごと)。[byCost] が false のときは「異常のあった品目 ÷ 品目件数」、 | `lib/src/dashboard/complaint_graph_sources.dart` |
+| `complaintGraphSources` | 関数 | アプリが `graphSourcesProvider` へ差し込む、異常のグラフの元(パレート図 2 件・異常率 2 件)。 | `lib/src/dashboard/complaint_graph_sources.dart` |
+| `WorkEfficiencyGraphRow` | クラス | 作業指示 1 件の良品率・稼働率の元(DB のビュー `v_work_plan_efficiency`)。 | `lib/src/dashboard/rate_graph_sources.dart` |
+| `ComplaintSeriesGraphRow` | クラス | 異常区分ごとの異常率の行(DB のビュー `v_complaint_rate_series`)。分母の行と、分子(異常)の行。 | `lib/src/dashboard/rate_graph_sources.dart` |
+| `goodRateContent` | 関数 | 良品率(箱ひげ+ライン)。折れ線は区切りごとの全体の率(良品数量の合計 ÷ 作業数量の合計)、箱は作業指示ごとの率の分布。 | `lib/src/dashboard/rate_graph_sources.dart` |
+| `operatingRateContent` | 関数 | 稼働率(箱ひげ+ライン)。稼働の時間 = 作業時間 − 手直しの時間。手直しの時間は、注文数を超えた数量にかかった時間の推計 | `lib/src/dashboard/rate_graph_sources.dart` |
+| `complaintSeriesContent` | 関数 | 異常区分ごとの異常率(バー+ライン)。棒は区切りごとの異常の件数(数量)、折れ線は異常率(%。右の軸)= | `lib/src/dashboard/rate_graph_sources.dart` |
+| `rateGraphSources` | 関数 | アプリが `graphSourcesProvider` へ差し込む、良品率・稼働率と、異常区分ごとの異常率の元。 | `lib/src/dashboard/rate_graph_sources.dart` |
 
 ## 4. デザインパターン
 
@@ -82,7 +93,7 @@ quality: 品質管理 機能の実装(画面・ルート・ハンドラ)。ア�
 
 ## 5. 依存関係
 
-- 依存先(ワークスペース内): `localized_values`、`feature_shared`、`entity_screens`、`data_strategist`、`pms_graphql`、`quality_model`、`baton_lib`、`app_shell`、`loadux_lib`
+- 依存先(ワークスペース内): `localized_values`、`feature_shared`、`entity_screens`、`data_strategist`、`pms_graphql`、`quality_model`、`baton_lib`、`app_shell`、`loadux_lib`、`dashboard_container`、`graph_provider`
 - テスト用: `selection_result`、`data_test_harness`
 - 利用元: `pms_app`(アプリ)、`purchasing`(パッケージ)、`quality_common/example`(example)、`sales`(パッケージ)、`shared_master`(パッケージ)
 - 外部パッケージ: `flutter_riverpod`、`go_router`、`slang`、`graphql`、`gql`
@@ -105,7 +116,7 @@ quality: 品質管理 機能の実装(画面・ルート・ハンドラ)。ア�
 
 ## 8. テスト方針
 
-テストファイル: `test/audit_judgement_test.dart`(4)、`test/audit_notice_test.dart`(5)、`test/audit_plan_server_test.dart`(2)、`test/audit_plan_test.dart`(10)、`test/audit_run_graphql_test.dart`(6)、`test/audit_run_server_test.dart`(1)、`test/audit_run_test.dart`(8)、`test/audit_std_repository_test.dart`(5)、`test/complaint_file_test.dart`(4)、`test/complaint_ledger_test.dart`(2)、`test/complaint_register_graphql_test.dart`(4)、`test/complaint_register_test.dart`(8)、`test/menu_test.dart`(1)、`test/quality_connection_test.dart`(2)、`test/quality_entities_test.dart`(4)
+テストファイル: `test/audit_judgement_test.dart`(4)、`test/audit_notice_test.dart`(5)、`test/audit_plan_server_test.dart`(2)、`test/audit_plan_test.dart`(10)、`test/audit_run_graphql_test.dart`(6)、`test/audit_run_server_test.dart`(1)、`test/audit_run_test.dart`(8)、`test/audit_std_repository_test.dart`(5)、`test/complaint_file_test.dart`(4)、`test/complaint_graph_sources_test.dart`(6)、`test/complaint_ledger_test.dart`(2)、`test/complaint_register_graphql_test.dart`(4)、`test/complaint_register_test.dart`(8)、`test/menu_test.dart`(1)、`test/quality_connection_test.dart`(2)、`test/quality_entities_test.dart`(4)、`test/rate_graph_sources_test.dart`(5)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 

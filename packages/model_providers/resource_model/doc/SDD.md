@@ -14,8 +14,8 @@ resource_model: resource 機能の GraphQL モデル(gql/*.yaml から生成。�
 | 項目 | 内容 |
 |---|---|
 | 場所 | `packages/model_providers/resource_model` |
-| Dart ファイル(生成物を除く) | 25 |
-| `lib/src` の分け方 | `contents(24)`、`graphql(0)` |
+| Dart ファイル(生成物を除く) | 28 |
+| `lib/src` の分け方 | `contents(27)`、`graphql(0)` |
 | 多言語(slang) | なし |
 | example(単体で画面を確認するアプリ) | なし |
 | 使い方・画面イメージ(`doc/contents`) | なし |
@@ -34,8 +34,17 @@ resource_model: resource 機能の GraphQL モデル(gql/*.yaml から生成。�
 | `CapableStaffPageEdit` | 読み込み |  | `gql/capability.yaml` |
 | `EquipmentCategoryPageEdit` | 更新 | `mstr_equipment_kind` | `gql/equipment.yaml` |
 | `EquipmentPageEdit` | 更新 | `mstr_equipment` | `gql/equipment.yaml` |
+| `EquipmentLentPage` | 読み込み | `trans_equipment_lent` | `gql/equipment_lent.yaml` |
+| `EquipmentLentPageEdit` | 更新 | `trans_equipment_lent` | `gql/equipment_lent.yaml` |
+| `EquipmentLentPageCreate` | 登録 | `trans_equipment_lent` | `gql/equipment_lent.yaml` |
+| `EquipmentProvisionPage` | 読み込み | `mstr_equipment_provision` | `gql/equipment_provision.yaml` |
+| `EquipmentProvisionPageEdit` | 更新 | `mstr_equipment_provision` | `gql/equipment_provision.yaml` |
+| `EquipmentProvisionPageCreate` | 登録 | `mstr_equipment_provision` | `gql/equipment_provision.yaml` |
 | `EquipmentTagPageEdit` | 更新 | `mstr_equipment_tag` | `gql/equipment_tag.yaml` |
 | `EquipmentTagAppellationSavePageCall` | DB 関数の呼び出し | `sharedAppellationSave` | `gql/equipment_tag.yaml` |
+| `InspectionReportPage` | 読み込み | `trans_inspection_report` | `gql/inspection_report.yaml` |
+| `InspectionReportPageEdit` | 更新 | `trans_inspection_report` | `gql/inspection_report.yaml` |
+| `InspectionReportPageCreate` | 登録 | `trans_inspection_report` | `gql/inspection_report.yaml` |
 | `InspectionStatusPage` | 読み込み | `v_inspection_status` | `gql/inspection_status.yaml` |
 | `ItemTaskCostPage` | 読み込み | `mstr_item_task_cost` | `gql/item_task_cost.yaml` |
 | `ItemTaskCostPageEdit` | 更新 | `mstr_item_task_cost` | `gql/item_task_cost.yaml` |
@@ -76,7 +85,9 @@ resource_model: resource 機能の GraphQL モデル(gql/*.yaml から生成。�
 | `CapableStaffPageFilterSpec` | 抽象クラス |  | `lib/src/contents/capable_staff_page_filter_spec.dart` |
 | `CapableStaffPageKeyName` | 抽象クラス |  | `lib/src/contents/capable_staff_page_keyname.dart` |
 | `EquipmentCategoryPageFilterSpec` | 抽象クラス |  | `lib/src/contents/equipment_category_page_filter_spec.dart` |
+| `EquipmentLentPageFilterSpec` | 抽象クラス |  | `lib/src/contents/equipment_lent_page_filter_spec.dart` |
 | `EquipmentPageFilterSpec` | 抽象クラス |  | `lib/src/contents/equipment_page_filter_spec.dart` |
+| `EquipmentProvisionPageFilterSpec` | 抽象クラス |  | `lib/src/contents/equipment_provision_page_filter_spec.dart` |
 | `EquipmentTagPageFilterSpec` | 抽象クラス |  | `lib/src/contents/equipment_tag_page_filter_spec.dart` |
 | `FilePageFilterSpec` | 抽象クラス |  | `lib/src/contents/file_page_filter_spec.dart` |
 | `InspectImpFilePageFilterSpec` | 抽象クラス |  | `lib/src/contents/inspect_imp_file_page_filter_spec.dart` |
@@ -87,6 +98,7 @@ resource_model: resource 機能の GraphQL モデル(gql/*.yaml から生成。�
 | `InspectionItemPageFilterSpec` | 抽象クラス |  | `lib/src/contents/inspection_item_page_filter_spec.dart` |
 | `InspectionKindPageFilterSpec` | 抽象クラス |  | `lib/src/contents/inspection_kind_page_filter_spec.dart` |
 | `InspectionOperationPageFilterSpec` | 抽象クラス |  | `lib/src/contents/inspection_operation_page_filter_spec.dart` |
+| `InspectionReportPageFilterSpec` | 抽象クラス |  | `lib/src/contents/inspection_report_page_filter_spec.dart` |
 | `InspectionStatusPageFilterSpec` | 抽象クラス |  | `lib/src/contents/inspection_status_page_filter_spec.dart` |
 | `ItemTaskCostPageFilterSpec` | 抽象クラス |  | `lib/src/contents/item_task_cost_page_filter_spec.dart` |
 | `LicenseHoldersPageFilterSpec` | 抽象クラス |  | `lib/src/contents/license_holders_page_filter_spec.dart` |
@@ -118,7 +130,7 @@ resource_model: resource 機能の GraphQL モデル(gql/*.yaml から生成。�
 
 ## 8. テスト方針
 
-テストファイル: `test/capability_page_flatten_roundtrip_test.dart`(3)、`test/capable_staff_page_edit_flatten_roundtrip_test.dart`(2)、`test/capable_staff_page_flatten_roundtrip_test.dart`(1)、`test/filter_spec_roundtrip_test.dart`(0)、`test/license_holders_page_flatten_roundtrip_test.dart`(3)、`test/license_page_flatten_roundtrip_test.dart`(3)、`test/location_tree_page_flatten_roundtrip_test.dart`(3)、`test/rfe_edit_interconversion_test.dart`(1)、`test/server_read_test.dart`(25)
+テストファイル: `test/capability_page_flatten_roundtrip_test.dart`(3)、`test/capable_staff_page_edit_flatten_roundtrip_test.dart`(2)、`test/capable_staff_page_flatten_roundtrip_test.dart`(1)、`test/filter_spec_roundtrip_test.dart`(0)、`test/license_holders_page_flatten_roundtrip_test.dart`(3)、`test/license_page_flatten_roundtrip_test.dart`(3)、`test/location_tree_page_flatten_roundtrip_test.dart`(3)、`test/rfe_edit_interconversion_test.dart`(1)、`test/server_read_test.dart`(28)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 

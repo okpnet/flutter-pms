@@ -14,8 +14,8 @@ plan_change_model: 「計画変更」機能の GraphQL モデル(gql/*.yaml か�
 | 項目 | 内容 |
 |---|---|
 | 場所 | `packages/model_providers/plan_change_model` |
-| Dart ファイル(生成物を除く) | 4 |
-| `lib/src` の分け方 | `contents(3)`、`graphql(0)` |
+| Dart ファイル(生成物を除く) | 5 |
+| `lib/src` の分け方 | `contents(4)`、`graphql(0)` |
 | 多言語(slang) | なし |
 | example(単体で画面を確認するアプリ) | なし |
 | 使い方・画面イメージ(`doc/contents`) | なし |
@@ -26,6 +26,7 @@ plan_change_model: 「計画変更」機能の GraphQL モデル(gql/*.yaml か�
 
 | 名前 | 種類 | 対象(テーブル・ビュー・関数) | 定義 |
 |---|---|---|---|
+| `ChangeReasonPage` | 読み込み | `mstr_change_reason` | `gql/change_reason.yaml` |
 | `PlanChangeSettlementKindPage` | 読み込み | `mstr_settlement_kind` | `gql/plan_change.yaml` |
 | `PlanChangePage` | 読み込み | `v_plan_change` | `gql/plan_change.yaml` |
 | `CancelOpenItemPage` | 読み込み | `v_cancel_open_item` | `gql/plan_change.yaml` |
@@ -39,6 +40,13 @@ plan_change_model: 「計画変更」機能の GraphQL モデル(gql/*.yaml か�
 | `PlanChangeLotDeliverPageCall` | DB 関数の呼び出し | `lotDeliver` | `gql/plan_change.yaml` |
 | `PlanChangeShippingOrderDetailCancelPageCall` | DB 関数の呼び出し | `shippingOrderDetailCancel` | `gql/plan_change.yaml` |
 | `PlanChangePurchaseDetailCancelPageCall` | DB 関数の呼び出し | `purchaseDetailCancel` | `gql/plan_change.yaml` |
+| `PlanChangeOrderDetailCancelPageCall` | DB 関数の呼び出し | `orderDetailCancel` | `gql/plan_change.yaml` |
+| `PlanChangeOrderDetailSetStopPageCall` | DB 関数の呼び出し | `orderDetailSetStop` | `gql/plan_change.yaml` |
+| `PlanChangePurchaseDetailSetStopPageCall` | DB 関数の呼び出し | `purchaseDetailSetStop` | `gql/plan_change.yaml` |
+| `PlanChangeOperationsPlanSetStopPageCall` | DB 関数の呼び出し | `operationsPlanSetStop` | `gql/plan_change.yaml` |
+| `PlanChangeOperationsPlanDiscontinuePageCall` | DB 関数の呼び出し | `operationsPlanDiscontinue` | `gql/plan_change.yaml` |
+| `PlanChangePurchaseDetailChangePageCall` | DB 関数の呼び出し | `purchaseDetailChange` | `gql/plan_change.yaml` |
+| `PlanChangeOrderDetailChangePageCall` | DB 関数の呼び出し | `orderDetailChange` | `gql/plan_change.yaml` |
 
 生成の流れ: `gql/*.yaml` → `.graphql`(`tools/gql_yaml2graphql`)→ 画面用 `schema.graphql`(`tools/gql_schema_pruner`)→ `*.graphql.dart`(build_runner)。生成物の型は、対応する機能の外へ出さない。
 
@@ -47,6 +55,7 @@ plan_change_model: 「計画変更」機能の GraphQL モデル(gql/*.yaml か�
 | 名前 | 種類 | 責務 | 定義 |
 |---|---|---|---|
 | `CancelOpenItemPageFilterSpec` | 抽象クラス |  | `lib/src/contents/cancel_open_item_page_filter_spec.dart` |
+| `ChangeReasonPageFilterSpec` | 抽象クラス |  | `lib/src/contents/change_reason_page_filter_spec.dart` |
 | `PlanChangePageFilterSpec` | 抽象クラス |  | `lib/src/contents/plan_change_page_filter_spec.dart` |
 | `PlanChangeUnreflectedPageFilterSpec` | 抽象クラス |  | `lib/src/contents/plan_change_unreflected_page_filter_spec.dart` |
 
@@ -72,7 +81,7 @@ plan_change_model: 「計画変更」機能の GraphQL モデル(gql/*.yaml か�
 
 ## 8. テスト方針
 
-テストファイル: `test/operation_call_test.dart`(4)、`test/server_read_test.dart`(9)
+テストファイル: `test/graph_filter_server_test.dart`(1)、`test/operation_call_test.dart`(4)、`test/server_read_test.dart`(10)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 

@@ -14,8 +14,8 @@ quality_document_model: quality_document 機能の GraphQL モデル(gql/*.yaml 
 | 項目 | 内容 |
 |---|---|
 | 場所 | `packages/model_providers/quality_document_model` |
-| Dart ファイル(生成物を除く) | 6 |
-| `lib/src` の分け方 | `contents(5)`、`graphql(0)` |
+| Dart ファイル(生成物を除く) | 5 |
+| `lib/src` の分け方 | `contents(4)`、`graphql(0)` |
 | 多言語(slang) | なし |
 | example(単体で画面を確認するアプリ) | なし |
 | 使い方・画面イメージ(`doc/contents`) | なし |
@@ -43,7 +43,6 @@ quality_document_model: quality_document 機能の GraphQL モデル(gql/*.yaml 
 | `DocumentContentBodyPageFilterSpec` | 抽象クラス |  | `lib/src/contents/document_content_body_page_filter_spec.dart` |
 | `DocumentContentPageFilterSpec` | 抽象クラス |  | `lib/src/contents/document_content_page_filter_spec.dart` |
 | `DocumentPageFilterSpec` | 抽象クラス |  | `lib/src/contents/document_page_filter_spec.dart` |
-| `DocumentReportPageFilterSpec` | 抽象クラス |  | `lib/src/contents/document_report_page_filter_spec.dart` |
 | `DocumentTierPageFilterSpec` | 抽象クラス |  | `lib/src/contents/document_tier_page_filter_spec.dart` |
 
 ## 4. デザインパターン
@@ -68,7 +67,7 @@ quality_document_model: quality_document 機能の GraphQL モデル(gql/*.yaml 
 
 ## 8. テスト方針
 
-テストファイル: `test/filter_spec_roundtrip_test.dart`(0)、`test/server_read_test.dart`(10)
+テストファイル: `test/filter_spec_roundtrip_test.dart`(0)、`test/server_read_test.dart`(9)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 

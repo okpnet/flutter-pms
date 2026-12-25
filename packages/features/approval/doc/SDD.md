@@ -56,7 +56,7 @@ approval: 承認一覧(承認待ちの一覧・複数選択の一括承認・パ
 
 ## 5. 依存関係
 
-- 依存先(ワークスペース内): `feature_shared`、`baton_lib`、`app_shell`、`document_approval_model`
+- 依存先(ワークスペース内): `feature_shared`、`baton_lib`、`flgtable_lib`、`app_shell`、`document_approval_model`
 - テスト用: `theme_lib`
 - 利用元: `pms_app`(アプリ)
 - 外部パッケージ: `graphql`、`gql`、`flutter_riverpod`、`go_router`、`slang`

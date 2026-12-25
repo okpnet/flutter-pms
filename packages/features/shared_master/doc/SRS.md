@@ -44,15 +44,11 @@ shared_master: 共有マスタ(配送区分など複数のメニューにまた�
 |---|---|---|---|
 | FR-01 | `sharedMasterRepositories` | 関数 | 共有マスタの実体の取得元(GraphQL 版)。アプリが [GraphQLClient] を渡して組み立て、 |
 | FR-02 | `SharedMasterModule` | クラス | 共有マスタをアプリへ組み込むための口。区分(配送区分・利害関係者など)のモジュールを束ねる。 |
-| FR-03 | `FindShippingKindNameCommand` | クラス | 配送区分の名称を id から取得する。見つからなければ null。 |
-| FR-04 | `ShippingKindListDestination` | クラス | 配送区分台帳へ。 |
-| FR-05 | `ShippingKindEditDestination` | クラス | 配送区分の編集へ。[id] が null のときは新規登録。 |
-| FR-06 | `ShippingKindPickerDestination` | クラス | 配送区分を1件選んで、その id を返す(キャンセル時は null)。 |
-| FR-07 | `stakeholderEditDestination` | 関数 | 利害関係者の編集へ。[id] が null なら新規。[role] の台帳から開くときは、その役割の |
+| FR-03 | `stakeholderEditDestination` | 関数 | 利害関係者の編集へ。[id] が null なら新規。[role] の台帳から開くときは、その役割の |
 
 ### 3.1 仕様の要点(`CLAUDE.md` より)
 
-- **画面(Html のメニュー)**: 配送区分 [テーブル構造] / [編集構造]。営業と購買の両方のメニューから開く(同じ画面を共有し、重複実装しない)。`lib/src/shipping_kind/` に実装済み
+- **画面(Html のメニュー)**: 配送区分 [テーブル構造] / [編集構造]。営業と購買の両方のメニューから開く(同じ台帳を共有し、重複実装しない)。台帳(実体 `shipkind`。`/e/shipkind`)として実装済み(検索・印刷・帳票・権限は他の台帳と同じ。定義は `tools/entity_gen/handwritten.js` から生成)。`lib/src/shipping_…
 - **構成**: | 種別 | ファイル | 内容 |
 - **参照するモデル**: `packages/model_providers/*_model/gql/` の `sales/shipping_kind.yaml` を列・フィールドの参照元とし、モデルは `lib/src/graphql` のクラスを使う。
 - **実装の指針**: `SharedMasterModule implements FeatureModule` を `lib/src/shared_master_module.dart` に置き、実装の入口 `lib/shared_master.dart`(アプリだけが読み込む)から `SharedMasterModule` だけを公開する。
@@ -64,21 +60,24 @@ shared_master: 共有マスタ(配送区分など複数のメニューにまた�
 
 | ID | 要求 | このライブラリでの状態 |
 |---|---|---|
-| NFR-01 | ログ: 実行したときの、このライブラリが発生元のエラーだけを残す。ロガーは Riverpod(`loggerProvider`)から受ける | `loggerProvider` を使う |
+| NFR-01 | ログ: 実行したときの、このライブラリが発生元のエラーだけを残す。ロガーは Riverpod(`loggerProvider`)から受ける | 該当の処理が無い、または呼び出し側が受け持つ |
 | NFR-02 | 多言語: 表示する文字列は言語ファイル(slang)に置き、`localeProvider` で選ぶ | `slang.yaml` あり(`lib/src/i18n`) |
 | NFR-03 | バレルファイル: 使う側は 1 行の import で解決できる | `lib/shared_master.dart` ほか |
 | NFR-04 | JSON 化: 公開するクラスのインスタンスを、エラー追跡のために JSON にできる(復元の目的では使わない) | 必要な型だけ(各型の `toJson`) |
-| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 32 件(5 節) |
+| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 21 件(5 節) |
 | NFR-06 | 依存の向き: 上から下への一方向だけ | 2.2 のとおり |
 | NFR-07 | 生成物は手で編集しない | 生成の入口(`gql/*.yaml`・`tools/entity_gen`・`dart run slang`)から再生成する |
 
 ## 5. 検証(テストが確かめている要求)
 
-テストファイル 7 件、テストケース 32 件。
+テストファイル 8 件、テストケース 21 件。
 
 - `test/complaint_action_test.dart`
   - stakeholder の台帳に、行の操作「complaint」がある(生成物ではなく、モジュールが足す)
   - 行の操作で、異常の登録の画面へ、種類(stakeholder)と対象の ID・表示名を渡して進む。ほかの操作は処理しない
+- `test/contact_ledger_test.dart`
+  - 顧客台帳は、担当者を入れた表の中の表で開く(親は顧客だけ)
+  - 外部供給者台帳は、外部供給者だけの表の中の表
 - `test/shared_master_connection_test.dart`
   - 利害関係者の一覧を、画面の値(名称は言語コード ja、役割は はい/いいえ)で取得できる
   - 定義: 利害関係者は書き込める。配送区分は読み取り専用。必須の検証は通信しない
@@ -88,21 +87,8 @@ shared_master: 共有マスタ(配送区分など複数のメニューにまた�
   - すべての実体に、台帳・編集のパスが対応する
   - サンプルが定義に合っている(必須・形式・選択肢・親子)
   - 同じプロジェクト内の参照と親子が、サンプルの id に解決する
-- `test/shipping_kind_test.dart`
-  - 見本の遷移先はすべてパスに変換できる(登録漏れ検出)
-  - パスの対応(id は UUID の文字列)
-  - 取得・skip/take
-  - 新規登録で UUID が採番される
-  - 更新できる
-  - 必須とコード重複は検証エラー
-  - 削除できる
-  - 使用中は削除できない
-  - provider 経由(data_strategist)で一覧を取得できる
-  - 台帳に列と行が表示される
-  - 言語を英語にすると見出しと列が英語になる
-  - 編集画面は既存値を表示し、必須未入力はエラーを出す
-  - 使用中の配送区分は削除確認のあとエラーを表示する
-  - 存在しない id は見つからない表示
+- `test/shipping_kind_menu_test.dart`
+  - 配送区分は台帳(実体 shipkind)で、営業と購買の両方のメニューから同じ台帳を開く
 - `test/stakeholder_new_defaults_test.dart`
   - 新規は、アプリが決めた標準の通貨を初期値にする
   - 遷移先が渡した値と合わせる。同じ項目は遷移先が優先される

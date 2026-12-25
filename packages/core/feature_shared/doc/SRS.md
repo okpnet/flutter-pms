@@ -18,7 +18,7 @@ feature_shared: 機能パッケージとアプリの共通の口(CommandBus の 
 
 ### 2.1 利用元(このライブラリを使うもの)
 
-`entry_app`(アプリ)、`pms_app`(アプリ)、`pms_app_example`(アプリ)、`access_control`(パッケージ)、`access_control/example`(example)、`announcement`(パッケージ)、`announcement/example`(example)、`approval`(パッケージ)、`approval/example`(example)、`app_core`(パッケージ)、`app_core/example`(example)、`auth_files`(パッケージ)、`auth_files/example`(example)、`backstage`(パッケージ)、`backstage/example`(example)、`barcode_entry`(パッケージ)、`barcode_entry/example`(example)、`cost`(パッケージ)、`cost/example`(example)、`dashboard_container`(パッケージ)、`document_settings`(パッケージ)、`document_settings/example`(example)、`item`(パッケージ)、`item/example`(example)、`maintenance`(パッケージ)、`maintenance/example`(example)、`manual`(パッケージ)、`manual/example`(example)、`organization`(パッケージ)、`organization/example`(example)、`plan_change`(パッケージ)、`plan_change/example`(example)、`production_plan`(パッケージ)、`production_plan/example`(example)、`production_process`(パッケージ)、`production_process/example`(example)、`purchasing`(パッケージ)、`purchasing/example`(example)、`quality`(パッケージ)、`quality/example`(example)、`quality_common`(パッケージ)、`quality_common/example`(example)、`quality_document`(パッケージ)、`quality_document/example`(example)、`report`(パッケージ)、`report/example`(example)、`resource`(パッケージ)、`resource/example`(example)、`sales`(パッケージ)、`sales/example`(example)、`shared_master`(パッケージ)、`shared_master/example`(example)、`system`(パッケージ)、`system/example`(example)、`user_profile`(パッケージ)、`user_profile/example`(example)、`work_record`(パッケージ)、`work_record/example`(example)
+`entry_app`(アプリ)、`pms_app`(アプリ)、`pms_app_example`(アプリ)、`access_control`(パッケージ)、`access_control/example`(example)、`announcement`(パッケージ)、`announcement/example`(example)、`approval`(パッケージ)、`approval/example`(example)、`app_core`(パッケージ)、`app_core/example`(example)、`auth_files`(パッケージ)、`auth_files/example`(example)、`backstage`(パッケージ)、`backstage/example`(example)、`barcode_entry`(パッケージ)、`barcode_entry/example`(example)、`cost`(パッケージ)、`cost/example`(example)、`dashboard_container`(パッケージ)、`document_settings`(パッケージ)、`document_settings/example`(example)、`item`(パッケージ)、`item/example`(example)、`lot_picker`(パッケージ)、`maintenance`(パッケージ)、`maintenance/example`(example)、`manual`(パッケージ)、`manual/example`(example)、`organization`(パッケージ)、`organization/example`(example)、`plan_change`(パッケージ)、`plan_change/example`(example)、`production_plan`(パッケージ)、`production_plan/example`(example)、`production_process`(パッケージ)、`production_process/example`(example)、`purchasing`(パッケージ)、`purchasing/example`(example)、`quality`(パッケージ)、`quality/example`(example)、`quality_common`(パッケージ)、`quality_common/example`(example)、`quality_document`(パッケージ)、`quality_document/example`(example)、`report`(パッケージ)、`report/example`(example)、`resource`(パッケージ)、`resource/example`(example)、`sales`(パッケージ)、`sales/example`(example)、`shared_master`(パッケージ)、`shared_master/example`(example)、`simulation`(パッケージ)、`simulation/example`(example)、`system`(パッケージ)、`system/example`(example)、`trade_return`(パッケージ)、`trade_shipping`(パッケージ)、`trade_supply`(パッケージ)、`user_profile`(パッケージ)、`user_profile/example`(example)、`work_record`(パッケージ)、`work_record/example`(example)
 
 ### 2.2 依存先(ワークスペース内)
 
@@ -57,46 +57,58 @@ feature_shared: 機能パッケージとアプリの共通の口(CommandBus の 
 | FR-17 | `EntityEditDestination` | クラス | 実体の編集へ。[id] が null なら新規。子の台帳の新規は [parentId] に所有する親の id。 |
 | FR-18 | `entityFileTransferProvider` | Riverpod プロバイダ | ファイルの項目(`FieldKind.file`)の出し入れ。実体はアプリが差し込む(PocketBase のファイル保存・OS のダイアログ)。 |
 | FR-19 | `EntityScreenStringsNotifier` | クラス |  |
-| FR-20 | `EntityFeatureModule` | 抽象クラス | 実体の定義から台帳・編集の画面を提供する機能の土台。 |
-| FR-21 | `entityNewDefaultsProvider` | Riverpod プロバイダ | 実体の新規登録の画面で、項目の初期値にする値(実体のキー → {項目のキー: 値})。既定は何も入れない。 |
-| FR-22 | `EntityReportColumn` | クラス | 台帳の帳票の列(画面に出している項目)。 |
-| FR-23 | `EntityReportChild` | クラス | レコードレポート(1 件を出す帳票)の子の表(所有する子の台帳・明細)。 |
-| FR-24 | `EntityReportRequest` | クラス | 台帳(実体の一覧 = リストレポート)・1 件(= レコードレポート。子を含む)を帳票にするための要求。台帳の画面が作り、 |
-| FR-25 | `entityReportStoreKey` | 関数 | 要求・利用者の選択の記憶のキー(画面と種類ごと。レコードレポートは `#record` を付ける)。 |
-| FR-26 | `EntityReportRequestsNotifier` | クラス |  |
-| FR-27 | `entityReportEnabledProvider` | Riverpod プロバイダ | 台帳に「帳票」ボタンを出すか。既定は false。帳票の出力の機能を組み込むアプリが true にする。 |
-| FR-28 | `FeatureHostEntry` | クラス | 例題(example)の1行。押すと [destination] へ CommandBus 経由で遷移する。 |
-| FR-29 | `FeatureHost` | クラス | 機能パッケージを単体で確認するための最小のアプリ(Windows 向けの example 用)。 |
-| FR-30 | `FeatureModule` | インターフェイス | 機能パッケージがアプリへ提供する組み込み口。 |
-| FR-31 | `GoRouterDestinationNavigator` | クラス | baton_lib の [DestinationNavigator] を GoRouter で実装する(Adapter)。 |
-| FR-32 | `localeProvider` | Riverpod プロバイダ | アプリが使う言語。各機能は多言語(slang)の文字列を選ぶために `ref.watch` する。 |
-| FR-33 | `LocaleNotifier` | クラス |  |
-| FR-34 | `LocaleFollowsSystemNotifier` | クラス |  |
-| FR-35 | `SystemLocaleNotifier` | クラス | 初期値を OS(実行環境)の言語にする [LocaleNotifier]。アプリが `localeProvider` へ override する。 |
-| FR-36 | `MenuEntry` | クラス | トップメニューの1項目。機能が提供し、アプリが集めてサイドバー・ハンバーガーメニューにする。 |
-| FR-37 | `TopLevelDestination` | クラス | [inner] を、積み重ねずに枠の中の画面として開く遷移先(メニューの項目用)。 |
-| FR-38 | `MenuContributor` | インターフェイス | トップメニューの項目を提供する機能。[FeatureModule] と合わせて実装する(任意)。 |
-| FR-39 | `UserSummary` | クラス | ログインユーザーの表示用の情報。実体は AppCore(ログイン・設定)が提供し、 |
-| FR-40 | `UserSummaryRequest` | クラス | ログインの直後に、表示用のユーザー情報を作るための入力。 |
-| FR-41 | `UserSummaryResolver` | 型の別名 | 表示用のユーザー情報(名前と所属など)を作る関数。ログインの直後に呼ばれる。 |
-| FR-42 | `userSummaryResolverProvider` | Riverpod プロバイダ |  |
-| FR-43 | `userPhotoProvider` | Riverpod プロバイダ | ログインユーザーの顔写真。設定画面の大きなユーザーパネルが使う。既定は写真なし(名前の頭文字)。 |
-| FR-44 | `userSummaryProvider` | Riverpod プロバイダ | ログインユーザーの表示用の情報。標準値([standard])から始まり、設定画面で変更できる。 |
-| FR-45 | `UserSummaryNotifier` | クラス |  |
-| FR-46 | `operationsMenuGroupLabel` | 関数 | [operationsMenuGroupId] の表示名(言語ごと。基準言語は日本語)。 |
-| FR-47 | `systemMenuGroupLabel` | 関数 | [systemMenuGroupId] の表示名(言語ごと。基準言語は日本語)。 |
-| FR-48 | `ScreenFeatureDestination` | クラス | [ScreenFeature](MVVM で作った機能の宣言)を開く遷移先。 |
-| FR-49 | `ScreenFeatureModule` | 抽象クラス | [ScreenFeature] を、アプリの枠(ルート・メニュー・使用言語)につなぐ土台。 |
-| FR-50 | `moneyFormatProvider` | Riverpod プロバイダ | 金額(`FieldDefinition.money`)の通貨の表示(記号と位置。言語ごと)。既定は日本円(日本語は「1,200 円」、英語は「¥1,200」)。 |
-| FR-51 | `sidebarIconOnlyProvider` | Riverpod プロバイダ | サイドバーをアイコンだけにする設定(使用ユーザーにだけ影響する設定)。 |
-| FR-52 | `SidebarIconOnlyNotifier` | クラス |  |
-| FR-53 | `CalendarFirstWeekdayNotifier` | クラス |  |
-| FR-54 | `CalendarVisibleWeekdaysNotifier` | クラス |  |
-| FR-55 | `ExtraFieldLabels` | クラス | 生成された表示名([base])に、手書きの行の操作などの項目名([extra])を足す(Decorator)。 |
-| FR-56 | `withRecordReportAction` | 関数 | 実体の定義に、行の操作「レコード帳票」を足した定義を返す(選んだ 1 件の項目と、所有する子の台帳・明細を帳票にする)。 |
-| FR-57 | `withRowAction` | 関数 | 実体の定義に、行の操作を 1 つ足した定義を返す(生成された定義は直接編集しない)。 |
-| FR-58 | `withReverseList` | 関数 | 実体の定義に、関連する実体の一覧を 1 つ足した定義を返す(編集画面の下に出す。[ReverseList.editable] なら追加・編集もできる)。 |
-| FR-59 | `withFields` | 関数 | 実体の定義の項目(または関連する実体の一覧)だけを入れ替えた定義を返す(例: 台帳の列から項目を外す)。 |
+| FR-20 | `EntityDefinitionSource` | インターフェイス | 実体の定義から台帳・編集の画面を提供する機能の土台。 |
+| FR-21 | `EntityFeatureModule` | 抽象クラス |  |
+| FR-22 | `entityNewDefaultsProvider` | Riverpod プロバイダ | 実体の新規登録の画面で、項目の初期値にする値(実体のキー → {項目のキー: 値})。既定は何も入れない。 |
+| FR-23 | `EntityReportColumn` | クラス | 台帳の帳票の列(画面に出している項目)。 |
+| FR-24 | `EntityReportChild` | クラス | レコードレポート(1 件を出す帳票)の子の表(所有する子の台帳・明細)。 |
+| FR-25 | `EntityReportRequest` | クラス | 台帳(実体の一覧 = リストレポート)・1 件(= レコードレポート。子を含む)を帳票にするための要求。台帳の画面が作り、 |
+| FR-26 | `entityReportStoreKey` | 関数 | 要求・利用者の選択の記憶のキー(画面と種類ごと。レコードレポートは `#record` を付ける)。 |
+| FR-27 | `EntityReportRequestsNotifier` | クラス |  |
+| FR-28 | `entityReportEnabledProvider` | Riverpod プロバイダ | 台帳に「帳票」ボタンを出すか。既定は false。帳票の出力の機能を組み込むアプリが true にする。 |
+| FR-29 | `FeatureHostEntry` | クラス | 例題(example)の1行。押すと [destination] へ CommandBus 経由で遷移する。 |
+| FR-30 | `FeatureHost` | クラス | 機能パッケージを単体で確認するための最小のアプリ(Windows 向けの example 用)。 |
+| FR-31 | `FeatureModule` | インターフェイス | 機能パッケージがアプリへ提供する組み込み口。 |
+| FR-32 | `GoRouterDestinationNavigator` | クラス | baton_lib の [DestinationNavigator] を GoRouter で実装する(Adapter)。 |
+| FR-33 | `InquiryDestination` | クラス | 閲覧のみの台帳(照会)を、メニューのグループごとにタブで 1 画面にまとめた画面へ。 |
+| FR-34 | `InquiryTabSource` | クラス | 照会のタブの中身の元。機能が、台帳の画面の作り方と表示名を登録する(機能同士はコンパイル時に依存しない)。 |
+| FR-35 | `inquiryTabSourcesProvider` | Riverpod プロバイダ | 実体のキー → 照会のタブの中身の元。[EntityFeatureModule] が、登録時に全実体を書き込む。 |
+| FR-36 | `InquiryPaths` | クラス | 照会のパス: `/inquiry/<グループ>?tabs=a,b,c&tab=a&title=…`。 |
+| FR-37 | `InquiryFeatureModule` | クラス | 照会の画面をアプリへ組み込む口。ルートと遷移先だけを持つ。 |
+| FR-38 | `InquiryTabsPage` | クラス | 照会のタブの画面。タブは、開いたときに作り、切り替えても状態(検索・並べ替え)を保つ。 |
+| FR-39 | `localeProvider` | Riverpod プロバイダ | アプリが使う言語。各機能は多言語(slang)の文字列を選ぶために `ref.watch` する。 |
+| FR-40 | `LocaleNotifier` | クラス |  |
+| FR-41 | `LocaleFollowsSystemNotifier` | クラス |  |
+| FR-42 | `SystemLocaleNotifier` | クラス | 初期値を OS(実行環境)の言語にする [LocaleNotifier]。アプリが `localeProvider` へ override する。 |
+| FR-43 | `MenuEntry` | クラス | トップメニューの1項目。機能が提供し、アプリが集めてサイドバー・ハンバーガーメニューにする。 |
+| FR-44 | `TopLevelDestination` | クラス | [inner] を、積み重ねずに枠の中の画面として開く遷移先(メニューの項目用)。 |
+| FR-45 | `unwrapTopLevel` | 関数 | [destination] の [TopLevelDestination] の包みを(二重でも)すべて外す。 |
+| FR-46 | `asTopLevel` | 関数 | 包まれていなければ [TopLevelDestination] で包む(すでに包まれていれば、そのまま返す)。 |
+| FR-47 | `MenuContributor` | インターフェイス | トップメニューの項目を提供する機能。[FeatureModule] と合わせて実装する(任意)。 |
+| FR-48 | `UserSummary` | クラス | ログインユーザーの表示用の情報。実体は AppCore(ログイン・設定)が提供し、 |
+| FR-49 | `UserSummaryRequest` | クラス | ログインの直後に、表示用のユーザー情報を作るための入力。 |
+| FR-50 | `UserSummaryResolver` | 型の別名 | 表示用のユーザー情報(名前と所属など)を作る関数。ログインの直後に呼ばれる。 |
+| FR-51 | `userSummaryResolverProvider` | Riverpod プロバイダ |  |
+| FR-52 | `userPhotoProvider` | Riverpod プロバイダ | ログインユーザーの顔写真。設定画面の大きなユーザーパネルが使う。既定は写真なし(名前の頭文字)。 |
+| FR-53 | `userSummaryProvider` | Riverpod プロバイダ | ログインユーザーの表示用の情報。標準値([standard])から始まり、設定画面で変更できる。 |
+| FR-54 | `UserSummaryNotifier` | クラス |  |
+| FR-55 | `operationsMenuGroupLabel` | 関数 | [operationsMenuGroupId] の表示名(言語ごと。基準言語は日本語)。 |
+| FR-56 | `systemMenuGroupLabel` | 関数 | [systemMenuGroupId] の表示名(言語ごと。基準言語は日本語)。 |
+| FR-57 | `ScreenFeatureDestination` | クラス | [ScreenFeature](MVVM で作った機能の宣言)を開く遷移先。 |
+| FR-58 | `ScreenFeatureModule` | 抽象クラス | [ScreenFeature] を、アプリの枠(ルート・メニュー・使用言語)につなぐ土台。 |
+| FR-59 | `columnLayoutStoreProvider` | Riverpod プロバイダ | 台帳の列の幅・非表示の保存先。アプリの設定の保存先(`settingsStorageProvider`)を使う。 |
+| FR-60 | `SettingsColumnLayoutStore` | クラス | [IColumnLayoutStore] を [SettingsKeeper](Memento)で実装する(Adapter)。 |
+| FR-61 | `moneyFormatProvider` | Riverpod プロバイダ | 金額(`FieldDefinition.money`)の通貨の表示(記号と位置。言語ごと)。既定は日本円(日本語は「1,200 円」、英語は「¥1,200」)。 |
+| FR-62 | `sidebarIconOnlyProvider` | Riverpod プロバイダ | サイドバーをアイコンだけにする設定(使用ユーザーにだけ影響する設定)。 |
+| FR-63 | `SidebarIconOnlyNotifier` | クラス |  |
+| FR-64 | `CalendarFirstWeekdayNotifier` | クラス |  |
+| FR-65 | `CalendarVisibleWeekdaysNotifier` | クラス |  |
+| FR-66 | `ExtraFieldLabels` | クラス | 生成された表示名([base])に、手書きの行の操作などの項目名([extra])を足す(Decorator)。 |
+| FR-67 | `withRecordReportAction` | 関数 | 実体の定義に、行の操作「レコード帳票」を足した定義を返す(選んだ 1 件の項目と、所有する子の台帳・明細を帳票にする)。 |
+| FR-68 | `withRecordReportActions` | 関数 | [keys] の実体の定義だけに、行の操作「レコード帳票」を足した一覧を返す(機能のモジュールの `definitions` で使う)。 |
+| FR-69 | `withRowAction` | 関数 | 実体の定義に、行の操作を 1 つ足した定義を返す(生成された定義は直接編集しない)。 |
+| FR-70 | `withReverseList` | 関数 | 実体の定義に、関連する実体の一覧を 1 つ足した定義を返す(編集画面の下に出す。[ReverseList.editable] なら追加・編集もできる)。 |
+| FR-71 | `withFields` | 関数 | 実体の定義の項目(または関連する実体の一覧)だけを入れ替えた定義を返す(例: 台帳の列から項目を外す)。 |
 
 ほかのパッケージの公開面を再公開する: `baton_lib`、`selection_result`。
 
@@ -108,17 +120,21 @@ feature_shared: 機能パッケージとアプリの共通の口(CommandBus の 
 | NFR-02 | 多言語: 表示する文字列は言語ファイル(slang)に置き、`localeProvider` で選ぶ | 画面の文字列を持たない、または対象外 |
 | NFR-03 | バレルファイル: 使う側は 1 行の import で解決できる | `lib/feature_shared.dart` ほか |
 | NFR-04 | JSON 化: 公開するクラスのインスタンスを、エラー追跡のために JSON にできる(復元の目的では使わない) | 必要な型だけ(各型の `toJson`) |
-| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 6 件(5 節) |
+| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 9 件(5 節) |
 | NFR-06 | 依存の向き: 上から下への一方向だけ | 2.2 のとおり |
 | NFR-07 | 生成物は手で編集しない | 生成の入口(`gql/*.yaml`・`tools/entity_gen`・`dart run slang`)から再生成する |
 
 ## 5. 検証(テストが確かめている要求)
 
-テストファイル 2 件、テストケース 6 件。
+テストファイル 3 件、テストケース 9 件。
 
 - `test/busy_test.dart`
   - run: 実行中だけ処理中になり、終わると(失敗しても)戻る。二重には実行しない
   - 処理中は、画面全体の操作と戻る操作が無効になり、経過時間が進む
+- `test/inquiry_test.dart`
+  - 照会のパスに、グループ・タブ・見出しが入り、タブの実体のキーを取り出せる
+  - タブは開いたときに作り、切り替えても状態を保つ
+  - タブの数が違うグループへ移っても例外にならない(状態を使い回さない)
 - `test/screen_feature_module_test.dart`
   - 遷移先をパスに変える(自分の機能だけ)。ルートは 1 つ
   - メニュー: グループと項目の名前を、使用言語で引く。言語を変えると変わる

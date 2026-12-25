@@ -14,8 +14,8 @@ item_model: item 機能の GraphQL モデル(gql/*.yaml から生成。手で編
 | 項目 | 内容 |
 |---|---|
 | 場所 | `packages/model_providers/item_model` |
-| Dart ファイル(生成物を除く) | 17 |
-| `lib/src` の分け方 | `contents(16)`、`graphql(0)` |
+| Dart ファイル(生成物を除く) | 21 |
+| `lib/src` の分け方 | `contents(20)`、`graphql(0)` |
 | 多言語(slang) | なし |
 | example(単体で画面を確認するアプリ) | なし |
 | 使い方・画面イメージ(`doc/contents`) | なし |
@@ -33,10 +33,19 @@ item_model: item 機能の GraphQL モデル(gql/*.yaml から生成。手で編
 | `ItemPage` | 読み込み | `mstr_item` | `gql/item.yaml` |
 | `ItemPageEdit` | 更新 | `mstr_item` | `gql/item.yaml` |
 | `ItemTreePageEdit` | 更新 | `mstr_item_tree` | `gql/item.yaml` |
+| `BomPage` | 読み込み | `mstr_item_tree` | `gql/item.yaml` |
+| `BomPageEdit` | 更新 | `mstr_item_tree` | `gql/item.yaml` |
 | `ItemOnHandPage` | 読み込み | `v_item_on_hand` | `gql/item_on_hand.yaml` |
 | `ItemOperationPageEdit` | 更新 | `mstr_item_operation` | `gql/item_operation.yaml` |
 | `ItemOperationTaskPageEdit` | 更新 | `mstr_item_operation_task` | `gql/item_operation.yaml` |
+| `ItemProvisionPage` | 読み込み | `mstr_item_provision` | `gql/item_provision.yaml` |
+| `ItemProvisionPageEdit` | 更新 | `mstr_item_provision` | `gql/item_provision.yaml` |
+| `ItemProvisionPageCreate` | 登録 | `mstr_item_provision` | `gql/item_provision.yaml` |
 | `ItemSizeKindPageEdit` | 更新 | `mstr_item_size_kind` | `gql/item_size.yaml` |
+| `ItemSupplierPage` | 読み込み | `mstr_item_supplier` | `gql/item_supplier.yaml` |
+| `ItemSupplierPageEdit` | 更新 | `mstr_item_supplier` | `gql/item_supplier.yaml` |
+| `ItemSupplierPageCreate` | 登録 | `mstr_item_supplier` | `gql/item_supplier.yaml` |
+| `ItemSupplierCostPage` | 読み込み | `v_item_supplier_cost` | `gql/item_supplier_cost.yaml` |
 | `TaskPage` | 読み込み | `mstr_task` | `gql/task.yaml` |
 | `TaskPageEdit` | 更新 | `mstr_task` | `gql/task.yaml` |
 | `TaskResourcePage` | 読み込み | `mstr_task_location` | `gql/task.yaml` |
@@ -55,13 +64,17 @@ item_model: item 機能の GraphQL モデル(gql/*.yaml から生成。手で編
 
 | 名前 | 種類 | 責務 | 定義 |
 |---|---|---|---|
+| `BomPageFilterSpec` | 抽象クラス |  | `lib/src/contents/bom_page_filter_spec.dart` |
 | `ItemKindPageFilterSpec` | 抽象クラス |  | `lib/src/contents/item_kind_page_filter_spec.dart` |
 | `ItemKindPageKeyName` | 抽象クラス |  | `lib/src/contents/item_kind_page_keyname.dart` |
 | `ItemOnHandPageFilterSpec` | 抽象クラス |  | `lib/src/contents/item_on_hand_page_filter_spec.dart` |
 | `ItemOperationPageFilterSpec` | 抽象クラス |  | `lib/src/contents/item_operation_page_filter_spec.dart` |
 | `ItemOperationTaskPageFilterSpec` | 抽象クラス |  | `lib/src/contents/item_operation_task_page_filter_spec.dart` |
 | `ItemPageFilterSpec` | 抽象クラス |  | `lib/src/contents/item_page_filter_spec.dart` |
+| `ItemProvisionPageFilterSpec` | 抽象クラス |  | `lib/src/contents/item_provision_page_filter_spec.dart` |
 | `ItemSizePageFilterSpec` | 抽象クラス |  | `lib/src/contents/item_size_page_filter_spec.dart` |
+| `ItemSupplierCostPageFilterSpec` | 抽象クラス |  | `lib/src/contents/item_supplier_cost_page_filter_spec.dart` |
+| `ItemSupplierPageFilterSpec` | 抽象クラス |  | `lib/src/contents/item_supplier_page_filter_spec.dart` |
 | `ManufacturePageFilterSpec` | 抽象クラス |  | `lib/src/contents/manufacture_page_filter_spec.dart` |
 | `OperationPageFilterSpec` | 抽象クラス |  | `lib/src/contents/operation_page_filter_spec.dart` |
 | `SpecMeasurementPageFilterSpec` | 抽象クラス |  | `lib/src/contents/spec_measurement_page_filter_spec.dart` |
@@ -94,7 +107,7 @@ item_model: item 機能の GraphQL モデル(gql/*.yaml から生成。手で編
 
 ## 8. テスト方針
 
-テストファイル: `test/filter_spec_roundtrip_test.dart`(0)、`test/item_kind_page_flatten_roundtrip_test.dart`(3)、`test/operation_page_flatten_roundtrip_test.dart`(3)、`test/rfe_edit_interconversion_test.dart`(1)、`test/server_read_test.dart`(20)、`test/spec_measurement_page_flatten_roundtrip_test.dart`(3)、`test/task_tree_page_flatten_roundtrip_test.dart`(3)
+テストファイル: `test/filter_spec_roundtrip_test.dart`(0)、`test/item_kind_page_flatten_roundtrip_test.dart`(3)、`test/operation_page_flatten_roundtrip_test.dart`(3)、`test/rfe_edit_interconversion_test.dart`(1)、`test/server_read_test.dart`(23)、`test/spec_measurement_page_flatten_roundtrip_test.dart`(3)、`test/task_tree_page_flatten_roundtrip_test.dart`(3)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 

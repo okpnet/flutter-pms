@@ -14,8 +14,8 @@ purchasing_model: purchasing 機能の GraphQL モデル(gql/*.yaml から生成
 | 項目 | 内容 |
 |---|---|
 | 場所 | `packages/model_providers/purchasing_model` |
-| Dart ファイル(生成物を除く) | 11 |
-| `lib/src` の分け方 | `contents(10)`、`graphql(0)` |
+| Dart ファイル(生成物を除く) | 17 |
+| `lib/src` の分け方 | `contents(16)`、`graphql(0)` |
 | 多言語(slang) | なし |
 | example(単体で画面を確認するアプリ) | なし |
 | 使い方・画面イメージ(`doc/contents`) | なし |
@@ -30,22 +30,31 @@ purchasing_model: purchasing 機能の GraphQL モデル(gql/*.yaml から生成
 | `PurchaseDetailCancelPageCall` | DB 関数の呼び出し | `purchaseDetailCancel` | `gql/balance.yaml` |
 | `PurchaseDetailSetStopPageCall` | DB 関数の呼び出し | `purchaseDetailSetStop` | `gql/balance.yaml` |
 | `PurchaseDetailChangePageCall` | DB 関数の呼び出し | `purchaseDetailChange` | `gql/balance.yaml` |
-| `ItemSupplierPage` | 読み込み | `mstr_item_supplier` | `gql/item_supplier.yaml` |
-| `ItemSupplierPageEdit` | 更新 | `mstr_item_supplier` | `gql/item_supplier.yaml` |
 | `PurchasePageEdit` | 更新 | `trans_purchase` | `gql/purchase.yaml` |
+| `PurchaseDetailLedgerPage` | 読み込み | `trans_purchase_detail` | `gql/purchase.yaml` |
 | `PurchaseDetailPageEdit` | 更新 | `trans_purchase_detail` | `gql/purchase.yaml` |
+| `PurchaseRecLedgerPage` | 読み込み | `trans_purchase_rec` | `gql/purchase.yaml` |
 | `PurchaseRecPageEdit` | 更新 | `trans_purchase_rec` | `gql/purchase.yaml` |
 | `PurchaseRecPageCreate` | 登録 | `trans_purchase_rec` | `gql/purchase.yaml` |
 | `PurchaseRecVisiterPageCreate` | 登録 | `trans_purchase_rec_visiter` | `gql/purchase.yaml` |
 | `ComplaintPurchaseRecPageCreate` | 登録 | `trans_complaint_purchase_rec` | `gql/purchase.yaml` |
 | `PurchasePageCreate` | 登録 | `trans_purchase` | `gql/purchase.yaml` |
 | `PurchaseDetailPageCreate` | 登録 | `trans_purchase_detail` | `gql/purchase.yaml` |
+| `PurchaseRecVisiterLedgerPage` | 読み込み | `trans_purchase_rec_visiter` | `gql/purchase.yaml` |
+| `PurchaseRecCertificationPage` | 読み込み | `trans_purchase_certification` | `gql/purchase.yaml` |
+| `PurchaseRecCertificationPageEdit` | 更新 | `trans_purchase_certification` | `gql/purchase.yaml` |
+| `PurchaseRecCertificationPageCreate` | 登録 | `trans_purchase_certification` | `gql/purchase.yaml` |
 | `PurchaseAmountPage` | 読み込み | `v_purchase_amount` | `gql/purchase_amount.yaml` |
+| `PurchaseDetailAmountGraphPage` | 読み込み | `v_purchase_detail_amount` | `gql/purchase_amount_series.yaml` |
 | `PurchaseDeliveryCompliancePage` | 読み込み | `v_purchase_delivery_compliance` | `gql/purchase_delivery_compliance.yaml` |
+| `PurchaseDetailUnreservedPage` | 読み込み | `v_purchase_detail_unreserved` | `gql/purchase_detail_unreserved.yaml` |
+| `PurchaseRecAmountGraphPage` | 読み込み | `v_purchase_rec_amount` | `gql/purchase_rec_amount.yaml` |
 | `SupplierPage` | 読み込み |  | `gql/supplier.yaml` |
 | `SupplierPageEdit` | 更新 |  | `gql/supplier.yaml` |
 | `UnrecognizedPageEdit` | 更新 | `trans_unrecognized` | `gql/unrecognized.yaml` |
 | `UnrecognizedDetailPageEdit` | 更新 | `trans_unrecognized_detail` | `gql/unrecognized.yaml` |
+| `UnrecognizedPageCreate` | 登録 | `trans_unrecognized` | `gql/unrecognized.yaml` |
+| `UnrecognizedDetailPageCreate` | 登録 | `trans_unrecognized_detail` | `gql/unrecognized.yaml` |
 
 生成の流れ: `gql/*.yaml` → `.graphql`(`tools/gql_yaml2graphql`)→ 画面用 `schema.graphql`(`tools/gql_schema_pruner`)→ `*.graphql.dart`(build_runner)。生成物の型は、対応する機能の外へ出さない。
 
@@ -53,13 +62,19 @@ purchasing_model: purchasing 機能の GraphQL モデル(gql/*.yaml から生成
 
 | 名前 | 種類 | 責務 | 定義 |
 |---|---|---|---|
-| `ItemSupplierPageFilterSpec` | 抽象クラス |  | `lib/src/contents/item_supplier_page_filter_spec.dart` |
 | `PurchaseAmountPageFilterSpec` | 抽象クラス |  | `lib/src/contents/purchase_amount_page_filter_spec.dart` |
 | `PurchaseDeliveryCompliancePageFilterSpec` | 抽象クラス |  | `lib/src/contents/purchase_delivery_compliance_page_filter_spec.dart` |
+| `PurchaseDetailAmountGraphPageFilterSpec` | 抽象クラス |  | `lib/src/contents/purchase_detail_amount_graph_page_filter_spec.dart` |
 | `PurchaseDetailBalancePageFilterSpec` | 抽象クラス |  | `lib/src/contents/purchase_detail_balance_page_filter_spec.dart` |
+| `PurchaseDetailLedgerPageFilterSpec` | 抽象クラス |  | `lib/src/contents/purchase_detail_ledger_page_filter_spec.dart` |
 | `PurchaseDetailPageFilterSpec` | 抽象クラス |  | `lib/src/contents/purchase_detail_page_filter_spec.dart` |
+| `PurchaseDetailUnreservedPageFilterSpec` | 抽象クラス |  | `lib/src/contents/purchase_detail_unreserved_page_filter_spec.dart` |
 | `PurchasePageFilterSpec` | 抽象クラス |  | `lib/src/contents/purchase_page_filter_spec.dart` |
+| `PurchaseRecAmountGraphPageFilterSpec` | 抽象クラス |  | `lib/src/contents/purchase_rec_amount_graph_page_filter_spec.dart` |
+| `PurchaseRecCertificationPageFilterSpec` | 抽象クラス |  | `lib/src/contents/purchase_rec_certification_page_filter_spec.dart` |
+| `PurchaseRecLedgerPageFilterSpec` | 抽象クラス |  | `lib/src/contents/purchase_rec_ledger_page_filter_spec.dart` |
 | `PurchaseRecPageFilterSpec` | 抽象クラス |  | `lib/src/contents/purchase_rec_page_filter_spec.dart` |
+| `PurchaseRecVisiterLedgerPageFilterSpec` | 抽象クラス |  | `lib/src/contents/purchase_rec_visiter_ledger_page_filter_spec.dart` |
 | `SupplierPageFilterSpec` | 抽象クラス |  | `lib/src/contents/supplier_page_filter_spec.dart` |
 | `UnrecognizedDetailPageFilterSpec` | 抽象クラス |  | `lib/src/contents/unrecognized_detail_page_filter_spec.dart` |
 | `UnrecognizedPageFilterSpec` | 抽象クラス |  | `lib/src/contents/unrecognized_page_filter_spec.dart` |
@@ -86,7 +101,7 @@ purchasing_model: purchasing 機能の GraphQL モデル(gql/*.yaml から生成
 
 ## 8. テスト方針
 
-テストファイル: `test/filter_spec_roundtrip_test.dart`(0)、`test/operation_call_test.dart`(3)、`test/server_read_test.dart`(15)
+テストファイル: `test/filter_spec_roundtrip_test.dart`(0)、`test/graph_filter_server_test.dart`(4)、`test/operation_call_test.dart`(3)、`test/server_read_test.dart`(20)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 

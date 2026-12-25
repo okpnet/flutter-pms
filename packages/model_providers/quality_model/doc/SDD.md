@@ -14,8 +14,8 @@ quality_model: quality 機能の GraphQL モデル(gql/*.yaml から生成。手
 | 項目 | 内容 |
 |---|---|
 | 場所 | `packages/model_providers/quality_model` |
-| Dart ファイル(生成物を除く) | 39 |
-| `lib/src` の分け方 | `contents(38)`、`graphql(0)` |
+| Dart ファイル(生成物を除く) | 42 |
+| `lib/src` の分け方 | `contents(41)`、`graphql(0)` |
 | 多言語(slang) | なし |
 | example(単体で画面を確認するアプリ) | なし |
 | 使い方・画面イメージ(`doc/contents`) | なし |
@@ -82,6 +82,8 @@ quality_model: quality 機能の GraphQL モデル(gql/*.yaml から生成。手
 | `ComplaintListPage` | 読み込み | `v_complaint` | `gql/complaint.yaml` |
 | `ComplaintWorkRecordLookupPage` | 読み込み | `trans_work_record` | `gql/complaint.yaml` |
 | `ComplaintVisiterLookupPage` | 読み込み | `trans_visiter` | `gql/complaint.yaml` |
+| `ComplaintKindCostPage` | 読み込み | `v_complaint_kind_cost` | `gql/complaint_graph.yaml` |
+| `ComplaintRateItemPage` | 読み込み | `v_complaint_rate_item` | `gql/complaint_graph.yaml` |
 | `ComplaintTargetVisiterPage` | 読み込み | `v_complaint_target_visiter` | `gql/complaint_target.yaml` |
 | `ComplaintTargetPage` | 読み込み | `v_complaint_target` | `gql/complaint_target.yaml` |
 | `ComplaintSupplyPage` | 読み込み | `trans_complaint_supply` | `gql/complaint_target.yaml` |
@@ -91,7 +93,8 @@ quality_model: quality 機能の GraphQL モデル(gql/*.yaml から生成。手
 | `RecurrencePreventionPageEdit` | 更新 | `trans_recurrence_prevention` | `gql/corrective.yaml` |
 | `ObserverDisposalPageEdit` | 更新 | `trans_observer_disposal` | `gql/corrective.yaml` |
 | `ObserverPreventivePageEdit` | 更新 | `trans_observer_preventive` | `gql/corrective.yaml` |
-| `ReportPageEdit` | 更新 | `mstr_report` | `gql/report.yaml` |
+| `WorkPlanEfficiencyPage` | 読み込み | `v_work_plan_efficiency` | `gql/rate_series.yaml` |
+| `ComplaintRateSeriesPage` | 読み込み | `v_complaint_rate_series` | `gql/rate_series.yaml` |
 | `RiskPageEdit` | 更新 | `trans_risk` | `gql/risk.yaml` |
 | `PreventionPageEdit` | 更新 | `trans_prevention` | `gql/risk.yaml` |
 | `PreventionDetailPageEdit` | 更新 | `trans_prevention_detail` | `gql/risk.yaml` |
@@ -119,11 +122,14 @@ quality_model: quality 機能の GraphQL モデル(gql/*.yaml から生成。手
 | `AuditorPageFilterSpec` | 抽象クラス |  | `lib/src/contents/auditor_page_filter_spec.dart` |
 | `ComplaintEquipmentPageFilterSpec` | 抽象クラス |  | `lib/src/contents/complaint_equipment_page_filter_spec.dart` |
 | `ComplaintFilePageFilterSpec` | 抽象クラス |  | `lib/src/contents/complaint_file_page_filter_spec.dart` |
+| `ComplaintKindCostPageFilterSpec` | 抽象クラス |  | `lib/src/contents/complaint_kind_cost_page_filter_spec.dart` |
 | `ComplaintKindPageFilterSpec` | 抽象クラス |  | `lib/src/contents/complaint_kind_page_filter_spec.dart` |
 | `ComplaintListPageFilterSpec` | 抽象クラス |  | `lib/src/contents/complaint_list_page_filter_spec.dart` |
 | `ComplaintOrderPageFilterSpec` | 抽象クラス |  | `lib/src/contents/complaint_order_page_filter_spec.dart` |
 | `ComplaintPageFilterSpec` | 抽象クラス |  | `lib/src/contents/complaint_page_filter_spec.dart` |
 | `ComplaintProcessPageFilterSpec` | 抽象クラス |  | `lib/src/contents/complaint_process_page_filter_spec.dart` |
+| `ComplaintRateItemPageFilterSpec` | 抽象クラス |  | `lib/src/contents/complaint_rate_item_page_filter_spec.dart` |
+| `ComplaintRateSeriesPageFilterSpec` | 抽象クラス |  | `lib/src/contents/complaint_rate_series_page_filter_spec.dart` |
 | `ComplaintReceivePageFilterSpec` | 抽象クラス |  | `lib/src/contents/complaint_receive_page_filter_spec.dart` |
 | `ComplaintStakeholderPageFilterSpec` | 抽象クラス |  | `lib/src/contents/complaint_stakeholder_page_filter_spec.dart` |
 | `ComplaintSupplyPageFilterSpec` | 抽象クラス |  | `lib/src/contents/complaint_supply_page_filter_spec.dart` |
@@ -140,9 +146,9 @@ quality_model: quality 機能の GraphQL モデル(gql/*.yaml から生成。手
 | `PreventionDetailPageFilterSpec` | 抽象クラス |  | `lib/src/contents/prevention_detail_page_filter_spec.dart` |
 | `PreventionPageFilterSpec` | 抽象クラス |  | `lib/src/contents/prevention_page_filter_spec.dart` |
 | `RecurrencePreventionPageFilterSpec` | 抽象クラス |  | `lib/src/contents/recurrence_prevention_page_filter_spec.dart` |
-| `ReportPageFilterSpec` | 抽象クラス |  | `lib/src/contents/report_page_filter_spec.dart` |
 | `RiskPageFilterSpec` | 抽象クラス |  | `lib/src/contents/risk_page_filter_spec.dart` |
 | `TaskRiskPageFilterSpec` | 抽象クラス |  | `lib/src/contents/task_risk_page_filter_spec.dart` |
+| `WorkPlanEfficiencyPageFilterSpec` | 抽象クラス |  | `lib/src/contents/work_plan_efficiency_page_filter_spec.dart` |
 
 ## 4. デザインパターン
 
@@ -166,7 +172,7 @@ quality_model: quality 機能の GraphQL モデル(gql/*.yaml から生成。手
 
 ## 8. テスト方針
 
-テストファイル: `test/filter_spec_roundtrip_test.dart`(0)、`test/server_read_test.dart`(43)
+テストファイル: `test/filter_spec_roundtrip_test.dart`(0)、`test/graph_filter_server_test.dart`(4)、`test/server_read_test.dart`(46)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 

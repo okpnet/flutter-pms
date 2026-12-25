@@ -47,42 +47,55 @@ item_model: item 機能の GraphQL モデル(gql/*.yaml から生成。手で編
 | FR-05 | `ItemPage` | 読み込み | `mstr_item` | 品目ツリーの読込 |
 | FR-06 | `ItemPageEdit` | 更新 | `mstr_item` | ツリーから選択したもの、設備など参照から選択されたものが編集として該当する |
 | FR-07 | `ItemTreePageEdit` | 更新 | `mstr_item_tree` | 旧ItemPageEdit.parent(品目の編集に入れ子で持たせていた)の列を引き継いだ。 |
-| FR-08 | `ItemOnHandPage` | 読み込み | `v_item_on_hand` | 品目別の現在庫(v_item_on_hand。1行は品目) |
-| FR-09 | `ItemOperationPageEdit` | 更新 | `mstr_item_operation` | mstr_item_operationの書き込み |
-| FR-10 | `ItemOperationTaskPageEdit` | 更新 | `mstr_item_operation_task` | mstr_item_operation_taskの書き込み |
-| FR-11 | `ItemSizeKindPageEdit` | 更新 | `mstr_item_size_kind` | 品目サイズ区分の書き込み委 |
-| FR-12 | `TaskPage` | 読み込み | `mstr_task` | 工程の読み込み |
-| FR-13 | `TaskPageEdit` | 更新 | `mstr_task` | 工程の書き込み |
-| FR-14 | `TaskResourcePage` | 読み込み | `mstr_task_location` | 工程が必要 |
-| FR-15 | `TaskResourcePageEdit` | 更新 | `mstr_task_location` | 工程が必要 |
-| FR-16 | `OperationPage` | 読み込み | `mstr_operation` | 工程運用の読込 |
-| FR-17 | `OperationPageEdit` | 更新 | `mstr_operation` | 工程運用の書込 |
-| FR-18 | `TaskTreePageEdit` | 更新 | `mstr_task_tree` | ツリー行(mstr_task_tree)を直接更新する。parent_mstr_task_idがnullのときはトップノード。 |
-| FR-19 | `TaskEquipmentAvailablePage` | 読み込み | `mstr_equipment_available` | 工程の場所が必要。名称が必要な画面は、ID で既存の読み込みを引く。 |
-| FR-20 | `TaskEquipmentAvailablePageEdit` | 更新 | `mstr_equipment_available` | 工程の場所で使える設備の書き込み |
-| FR-21 | `TaskOutsourceAvailablePage` | 読み込み | `mstr_outsource_available` | 工程の場所が必要 |
-| FR-22 | `TaskOutsourceAvailablePageEdit` | 更新 | `mstr_outsource_available` | 工程の場所で使える外部委託の書き込み |
+| FR-08 | `BomPage` | 読み込み | `mstr_item_tree` | 部品表(mstr_item_tree。1 行 = 親の品目の下の部品 1 つ。quantity = 親 1 つあたりの所要量) |
+| FR-09 | `BomPageEdit` | 更新 | `mstr_item_tree` | 部品表の所要量・備考の更新(渡した列だけが変わる。名称(names)・親子は変えない) |
+| FR-10 | `ItemOnHandPage` | 読み込み | `v_item_on_hand` | 品目別の現在庫(v_item_on_hand。1行は品目) |
+| FR-11 | `ItemOperationPageEdit` | 更新 | `mstr_item_operation` | mstr_item_operationの書き込み |
+| FR-12 | `ItemOperationTaskPageEdit` | 更新 | `mstr_item_operation_task` | mstr_item_operation_taskの書き込み |
+| FR-13 | `ItemProvisionPage` | 読み込み | `mstr_item_provision` | 品目の提供項目(ISO 9001 4項。会社が何を提供するか)。提供(info_provision)を、品目に結び付ける |
+| FR-14 | `ItemProvisionPageEdit` | 更新 | `mstr_item_provision` |  |
+| FR-15 | `ItemProvisionPageCreate` | 登録 | `mstr_item_provision` |  |
+| FR-16 | `ItemSizeKindPageEdit` | 更新 | `mstr_item_size_kind` | 品目サイズ区分の書き込み委 |
+| FR-17 | `ItemSupplierPage` | 読み込み | `mstr_item_supplier` | 名称が必要な画面は、ID で既存の読み込みを引く。 |
+| FR-18 | `ItemSupplierPageEdit` | 更新 | `mstr_item_supplier` | 品目の仕入先の書き込み |
+| FR-19 | `ItemSupplierPageCreate` | 登録 | `mstr_item_supplier` | 品目の仕入先の登録(記号 symbol は DB が採番する) |
+| FR-20 | `ItemSupplierCostPage` | 読み込み | `v_item_supplier_cost` | 品目仕入先の単価(相手先の通貨のまま + 最新のレートで基準通貨へ換算した値。provisional は仮のレート) |
+| FR-21 | `TaskPage` | 読み込み | `mstr_task` | 工程の読み込み |
+| FR-22 | `TaskPageEdit` | 更新 | `mstr_task` | 工程の書き込み |
+| FR-23 | `TaskResourcePage` | 読み込み | `mstr_task_location` | 工程が必要 |
+| FR-24 | `TaskResourcePageEdit` | 更新 | `mstr_task_location` | 工程が必要 |
+| FR-25 | `OperationPage` | 読み込み | `mstr_operation` | 工程運用の読込 |
+| FR-26 | `OperationPageEdit` | 更新 | `mstr_operation` | 工程運用の書込 |
+| FR-27 | `TaskTreePageEdit` | 更新 | `mstr_task_tree` | ツリー行(mstr_task_tree)を直接更新する。parent_mstr_task_idがnullのときはトップノード。 |
+| FR-28 | `TaskEquipmentAvailablePage` | 読み込み | `mstr_equipment_available` | 工程の場所が必要。名称が必要な画面は、ID で既存の読み込みを引く。 |
+| FR-29 | `TaskEquipmentAvailablePageEdit` | 更新 | `mstr_equipment_available` | 工程の場所で使える設備の書き込み |
+| FR-30 | `TaskOutsourceAvailablePage` | 読み込み | `mstr_outsource_available` | 工程の場所が必要 |
+| FR-31 | `TaskOutsourceAvailablePageEdit` | 更新 | `mstr_outsource_available` | 工程の場所で使える外部委託の書き込み |
 
 手書きの公開面は次のとおり。
 
 | ID | 名前 | 種類 | 要求(ドキュメントコメントより) |
 |---|---|---|---|
-| FA-01 | `ItemKindPageFilterSpec` | 抽象クラス |  |
-| FA-02 | `ItemKindPageKeyName` | 抽象クラス |  |
-| FA-03 | `ItemOnHandPageFilterSpec` | 抽象クラス |  |
-| FA-04 | `ItemOperationPageFilterSpec` | 抽象クラス |  |
-| FA-05 | `ItemOperationTaskPageFilterSpec` | 抽象クラス |  |
-| FA-06 | `ItemPageFilterSpec` | 抽象クラス |  |
-| FA-07 | `ItemSizePageFilterSpec` | 抽象クラス |  |
-| FA-08 | `ManufacturePageFilterSpec` | 抽象クラス |  |
-| FA-09 | `OperationPageFilterSpec` | 抽象クラス |  |
-| FA-10 | `SpecMeasurementPageFilterSpec` | 抽象クラス |  |
-| FA-11 | `SpecMeasurementPageKeyName` | 抽象クラス |  |
-| FA-12 | `TaskEquipmentAvailablePageFilterSpec` | 抽象クラス |  |
-| FA-13 | `TaskGroupPageFilterSpec` | 抽象クラス |  |
-| FA-14 | `TaskOutsourceAvailablePageFilterSpec` | 抽象クラス |  |
-| FA-15 | `TaskPageFilterSpec` | 抽象クラス |  |
-| FA-16 | `TaskResourcePageFilterSpec` | 抽象クラス |  |
+| FA-01 | `BomPageFilterSpec` | 抽象クラス |  |
+| FA-02 | `ItemKindPageFilterSpec` | 抽象クラス |  |
+| FA-03 | `ItemKindPageKeyName` | 抽象クラス |  |
+| FA-04 | `ItemOnHandPageFilterSpec` | 抽象クラス |  |
+| FA-05 | `ItemOperationPageFilterSpec` | 抽象クラス |  |
+| FA-06 | `ItemOperationTaskPageFilterSpec` | 抽象クラス |  |
+| FA-07 | `ItemPageFilterSpec` | 抽象クラス |  |
+| FA-08 | `ItemProvisionPageFilterSpec` | 抽象クラス |  |
+| FA-09 | `ItemSizePageFilterSpec` | 抽象クラス |  |
+| FA-10 | `ItemSupplierCostPageFilterSpec` | 抽象クラス |  |
+| FA-11 | `ItemSupplierPageFilterSpec` | 抽象クラス |  |
+| FA-12 | `ManufacturePageFilterSpec` | 抽象クラス |  |
+| FA-13 | `OperationPageFilterSpec` | 抽象クラス |  |
+| FA-14 | `SpecMeasurementPageFilterSpec` | 抽象クラス |  |
+| FA-15 | `SpecMeasurementPageKeyName` | 抽象クラス |  |
+| FA-16 | `TaskEquipmentAvailablePageFilterSpec` | 抽象クラス |  |
+| FA-17 | `TaskGroupPageFilterSpec` | 抽象クラス |  |
+| FA-18 | `TaskOutsourceAvailablePageFilterSpec` | 抽象クラス |  |
+| FA-19 | `TaskPageFilterSpec` | 抽象クラス |  |
+| FA-20 | `TaskResourcePageFilterSpec` | 抽象クラス |  |
 
 ## 4. 非機能要件
 
@@ -92,13 +105,13 @@ item_model: item 機能の GraphQL モデル(gql/*.yaml から生成。手で編
 | NFR-02 | 多言語: 表示する文字列は言語ファイル(slang)に置き、`localeProvider` で選ぶ | 画面の文字列を持たない、または対象外 |
 | NFR-03 | バレルファイル: 使う側は 1 行の import で解決できる | `lib/item_model.dart` ほか |
 | NFR-04 | JSON 化: 公開するクラスのインスタンスを、エラー追跡のために JSON にできる(復元の目的では使わない) | 必要な型だけ(各型の `toJson`) |
-| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 33 件(5 節) |
+| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 36 件(5 節) |
 | NFR-06 | 依存の向き: 上から下への一方向だけ | 2.2 のとおり |
 | NFR-07 | 生成物は手で編集しない | 生成の入口(`gql/*.yaml`・`tools/entity_gen`・`dart run slang`)から再生成する |
 
 ## 5. 検証(テストが確かめている要求)
 
-テストファイル 7 件、テストケース 33 件。
+テストファイル 7 件、テストケース 36 件。
 
 - `test/item_kind_page_flatten_roundtrip_test.dart`
   - 要件0044: Query$ItemKindPageRead <-> Map 往復変換が元と一致する
@@ -116,8 +129,11 @@ item_model: item 機能の GraphQL モデル(gql/*.yaml から生成。手で編
   - ItemOperationPageRead
   - ItemOperationTaskPageRead
   - ItemPageRead
+  - ItemProvisionPageRead
   - ItemSizeKindPageRead
   - ItemSizePageRead
+  - ItemSupplierCostPageRead
+  - ItemSupplierPageRead
   - ManufacturePageRead
   - OperationPageRead
   - SpecMeasurementPageRead

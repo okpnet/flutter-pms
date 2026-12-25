@@ -63,36 +63,37 @@ barcode_entry: バーコード実績登録。バーコードリーダー・ス�
 | FR-19 | `ScanMode` | 列挙型 | 読み込みの入口で選ぶ種類(モード)。選ぶとその種類の symbol だけを受け付ける。 |
 | FR-20 | `ScanTarget` | クラス | symbol から引いた対象。 |
 | FR-21 | `WorkState` | 列挙型 | 作業指示の状態。 |
-| FR-22 | `WorkOrderTarget` | クラス | 製造/委託品の作業指示(工程)。 |
-| FR-23 | `OperatorTarget` | クラス | 担当者(読み取り対象。作業の担当として記録する人。画面案 6.4)。 |
-| FR-24 | `ShelfTarget` | クラス | 棚。 |
-| FR-25 | `HeldItem` | クラス | 棚が持っているアイテム 1 件(品目・数量)。 |
-| FR-26 | `ShelfRecommendation` | クラス | 入庫先のおすすめ 1 件と、その根拠。根拠は状態の enum ではなく、値で持つ |
-| FR-27 | `ShelfContents` | クラス | 棚(コンテナ)の中身。持っているアイテムと、入れ子の子の棚(再帰)。 |
-| FR-28 | `PurchaseTarget` | クラス | 購入品(発注明細)。 |
-| FR-29 | `ItemTarget` | クラス | 製品/購入品(棚移動で棚へ入れるもの)。 |
-| FR-30 | `EquipmentTarget` | クラス | 設備。点検項目ごとに結果を記録する。 |
-| FR-31 | `SupplyTarget` | クラス | 支給(顧客支給の受け入れ・検品の対象)。支給明細の symbol。 |
-| FR-32 | `InspectionResult` | 列挙型 | 点検の結果。 |
-| FR-33 | `RejectReason` | 列挙型 | 不合格の理由。 |
-| FR-34 | `ReturnReason` | 列挙型 | 作業の終了で、完了が取り出しより少ない差(コンテナへ返す)の理由。選ぶ値(DB の状態ではない)。 |
-| FR-35 | `StockSource` | クラス | 数量を入れる元(入庫の元)。 |
-| FR-36 | `WorkSource` | クラス | 作業指示の完了数量。 |
-| FR-37 | `PurchaseSource` | クラス | 購入品の受入数量。 |
-| FR-38 | `ItemSource` | クラス | 棚へ入れる製品/購入品。 |
-| FR-39 | `scanGatewayProvider` | Riverpod プロバイダ | 読み込んだ symbol の照会と登録の取得元。既定はメモリ上のサンプル(暫定)。 |
-| FR-40 | `scanFlowProvider` | Riverpod プロバイダ | 読み込みの流れ(状態と操作)。 |
-| FR-41 | `openWorkRegisterLinkProvider` | Riverpod プロバイダ | 作業指示から、実績登録の画面(作業実績 › 実績登録)を開くリンクを出すか。既定は出す。 |
-| FR-42 | `batchQueueProvider` | Riverpod プロバイダ | 入出庫をその場で登録せず、処理待ち(キュー)にためて「まとめて登録」するか(画面案 6.4)。既定はその場で登録する(false)。 |
-| FR-43 | `requireOperatorProvider` | Riverpod プロバイダ | 最初に担当者のバーコードを読み取らせるか(画面案 6.4)。既定は不要。 |
-| FR-44 | `idleTimeoutProvider` | Riverpod プロバイダ | 操作なしが続いたとき、処理待ちを消してリーディングトップへ戻るまでの時間(画面案 6.4。既定 30 秒)。 |
-| FR-45 | `idleWarningProvider` | Riverpod プロバイダ | 操作なしで戻る前に、残りの秒数を案内し始める時間(既定 10 秒前)。 |
-| FR-46 | `BarcodeEntryModule` | クラス | バーコード実績登録をアプリへ組み込むための口。 |
-| FR-47 | `BarcodeEntryPage` | クラス |  |
-| FR-48 | `BarcodeEntryPaths` | クラス | バーコード実績登録のパス。文字列はこのファイルだけに書く。 |
-| FR-49 | `BarcodeCode` | 列挙型 | バーコードのコード(メニューの種類を表す接頭辞 2 文字)。 |
-| FR-50 | `ParsedBarcode` | クラス | [BarcodeCode.parse] の結果。 |
-| FR-51 | `BarcodeEntryDestination` | クラス | バーコード実績登録のリーディングトップへ。 |
+| FR-22 | `ReplacedWork` | クラス | 変更・取消で無くなった作業指示(論理削除された作業指示)。作業指示書を印刷したあとに、作業指示が変わったことを警告する。 |
+| FR-23 | `WorkOrderTarget` | クラス | 製造/委託品の作業指示(工程)。 |
+| FR-24 | `OperatorTarget` | クラス | 担当者(読み取り対象。作業の担当として記録する人。画面案 6.4)。 |
+| FR-25 | `ShelfTarget` | クラス | 棚。 |
+| FR-26 | `HeldItem` | クラス | 棚が持っているアイテム 1 件(品目・数量)。 |
+| FR-27 | `ShelfRecommendation` | クラス | 入庫先のおすすめ 1 件と、その根拠。根拠は状態の enum ではなく、値で持つ |
+| FR-28 | `ShelfContents` | クラス | 棚(コンテナ)の中身。持っているアイテムと、入れ子の子の棚(再帰)。 |
+| FR-29 | `PurchaseTarget` | クラス | 購入品(発注明細)。 |
+| FR-30 | `ItemTarget` | クラス | 製品/購入品(棚移動で棚へ入れるもの)。 |
+| FR-31 | `EquipmentTarget` | クラス | 設備。点検項目ごとに結果を記録する。 |
+| FR-32 | `SupplyTarget` | クラス | 支給(顧客支給の受け入れ・検品の対象)。支給明細の symbol。 |
+| FR-33 | `InspectionResult` | 列挙型 | 点検の結果。 |
+| FR-34 | `RejectReason` | 列挙型 | 不合格の理由。 |
+| FR-35 | `ReturnReason` | 列挙型 | 作業の終了で、完了が取り出しより少ない差(コンテナへ返す)の理由。選ぶ値(DB の状態ではない)。 |
+| FR-36 | `StockSource` | クラス | 数量を入れる元(入庫の元)。 |
+| FR-37 | `WorkSource` | クラス | 作業指示の完了数量。 |
+| FR-38 | `PurchaseSource` | クラス | 購入品の受入数量。 |
+| FR-39 | `ItemSource` | クラス | 棚へ入れる製品/購入品。 |
+| FR-40 | `scanGatewayProvider` | Riverpod プロバイダ | 読み込んだ symbol の照会と登録の取得元。既定はメモリ上のサンプル(暫定)。 |
+| FR-41 | `scanFlowProvider` | Riverpod プロバイダ | 読み込みの流れ(状態と操作)。 |
+| FR-42 | `openWorkRegisterLinkProvider` | Riverpod プロバイダ | 作業指示から、実績登録の画面(作業実績 › 実績登録)を開くリンクを出すか。既定は出す。 |
+| FR-43 | `batchQueueProvider` | Riverpod プロバイダ | 入出庫をその場で登録せず、処理待ち(キュー)にためて「まとめて登録」するか(画面案 6.4)。既定はその場で登録する(false)。 |
+| FR-44 | `requireOperatorProvider` | Riverpod プロバイダ | 最初に担当者のバーコードを読み取らせるか(画面案 6.4)。既定は不要。 |
+| FR-45 | `idleTimeoutProvider` | Riverpod プロバイダ | 操作なしが続いたとき、処理待ちを消してリーディングトップへ戻るまでの時間(画面案 6.4。既定 30 秒)。 |
+| FR-46 | `idleWarningProvider` | Riverpod プロバイダ | 操作なしで戻る前に、残りの秒数を案内し始める時間(既定 10 秒前)。 |
+| FR-47 | `BarcodeEntryModule` | クラス | バーコード実績登録をアプリへ組み込むための口。 |
+| FR-48 | `BarcodeEntryPage` | クラス |  |
+| FR-49 | `BarcodeEntryPaths` | クラス | バーコード実績登録のパス。文字列はこのファイルだけに書く。 |
+| FR-50 | `BarcodeCode` | 列挙型 | バーコードのコード(メニューの種類を表す接頭辞 2 文字)。 |
+| FR-51 | `ParsedBarcode` | クラス | [BarcodeCode.parse] の結果。 |
+| FR-52 | `BarcodeEntryDestination` | クラス | バーコード実績登録のリーディングトップへ。 |
 
 ### 3.1 仕様の要点(`CLAUDE.md` より)
 
@@ -100,6 +101,7 @@ barcode_entry: バーコード実績登録。バーコードリーダー・ス�
 - **コード体系(バーコードの文字列)**: バーコードの文字列は `<コード 2 文字><symbol>`。コード = メニューの種類、symbol = DB の対象(`リニアシンボル`。0-9 と A-Z の 33進数で、O・L・I は含まない。`tools/database/仕様/バーコードNo仕様.md`)。ルートの `CLAUDE.md` の「バーコードの体系」の実装。
 - **構成(画面とビジネスロジックの分離)**: ビジネスロジックは新しいパッケージにせず、このプロジェクトの `lib/src/logic` に分ける(画面は `lib/src/page`)。登録・照会の実体は取得元の窓口に閉じるので、別のプロジェクトへ切り出すときはここをそのまま移せる。
 - **支給の受け入れ・検品(`SP`)**: 1つの画面(`supplyChoice`)で、ラジオボタンから「受け入れ(仮止めにする)」「検品に合格(仮止めを外す)」「検品で不合格(異常を登録。仮止めのまま)」を選び、数量を入れて登録する。選択肢は画面だけの値で、`ScanFlow.registerSupply` へは boolean(`receive`・`hold`)で渡す(受け入れ = `recei…
+- **作業指示の変更の警告(変更で無くなった工程)**: 作業指示書を印刷したあとに作業指示が差し替わると、印刷した工程のバーコード(`WR` + 作業指示の symbol)は、論理削除された行を指す。読み込んで見つからないとき、取得元の `findReplacedWork`(論理削除された作業指示を symbol で引く)で調べ、見つかれば、通知 `NoticeKind.workReplaced` で警告する(間…
 - **実績登録の画面へのリンク**: 作業指示を読み込むと、概要の下に「実績登録の画面を開く」(キー `openWorkRegister`)を出す。押すと、その生産計画を先頭にして実績登録(`work_record` の `WorkRegisterDestination(planId:)`。契約 `work_record_api.dart` だけに依存)を CommandBus で開く。生産計画…
 - **処理待ち(キュー)**: 入出庫(作業の開始の棚出庫・入庫。`QueuedIssue`・`QueuedPut`)をその場で登録せず、処理待ちにためて「まとめて登録(N件)」できる(画面案 6.4)。`batchQueueProvider`(既定 false)が true のときだけ。目的は、ハンディ端末で 1 件ごとに通信せず連続して読み取ること。有効にするのは、担当者を引ける取得元…
 - **開始と終了・受入(1 回の登録)**: **開始**: 作業指示を読み、「はい」→ 材料を出す棚を読む → 開始数量を入れる(`issueQty`。上限は計画の残り)→ `startWork(order, shelf, quantity)`。取得元(GraphQL 版)は、DB 関数 `work_record_start` を、**コンテナを渡して** 1 回呼ぶ(実績の登録と払出は 1 つの処理…
@@ -114,13 +116,13 @@ barcode_entry: バーコード実績登録。バーコードリーダー・ス�
 | NFR-02 | 多言語: 表示する文字列は言語ファイル(slang)に置き、`localeProvider` で選ぶ | `slang.yaml` あり(`lib/src/i18n`) |
 | NFR-03 | バレルファイル: 使う側は 1 行の import で解決できる | `lib/barcode_entry.dart` ほか |
 | NFR-04 | JSON 化: 公開するクラスのインスタンスを、エラー追跡のために JSON にできる(復元の目的では使わない) | 必要な型だけ(各型の `toJson`) |
-| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 69 件(5 節) |
+| NFR-05 | テスト: 通常のテストを持つ。サーバーを使うテストは `--exclude-tags server` で除外できる | 74 件(5 節) |
 | NFR-06 | 依存の向き: 上から下への一方向だけ | 2.2 のとおり |
 | NFR-07 | 生成物は手で編集しない | 生成の入口(`gql/*.yaml`・`tools/entity_gen`・`dart run slang`)から再生成する |
 
 ## 5. 検証(テストが確かめている要求)
 
-テストファイル 9 件、テストケース 69 件。
+テストファイル 11 件、テストケース 74 件。
 
 - `test/barcode_entry_test.dart`
   - 空・未登録の入力は通知(やり直し)で、段階は変わらない
@@ -151,9 +153,12 @@ barcode_entry: バーコード実績登録。バーコードリーダー・ス�
   - 停止中の発注明細・全部キャンセル済みの発注明細は、受入の段階へ進まない
   - 止まっていない対象は、これまでどおり進む
 - `test/graphql_scan_gateway_connection_test.dart`
+  - 論理削除された作業指示(変更・取消で無くなった工程)を symbol で引ける。無い symbol は null
   - 担当者を symbol で引ける(ST のコードあり・なし)
   - 棚の中身(品目ごと)・入れ子・おすすめ(同じ品目・異常のある棚)を引ける
   - 開始・終了の DB 関数への配線: 存在しない対象は OPR01 で失敗し、何も登録されない
+- `test/graphql_scan_gateway_kind_test.dart`
+  - 種類を渡すと、同じ symbol の作業指示ではなく発注明細を引く
 - `test/graphql_scan_gateway_test.dart`
   - 照会した結果を機能の型に変換する
   - 作業の終了は、合格・不合格・差を 1 回の関数で登録する(不合格の理由・差の理由は自由な文)
@@ -195,6 +200,10 @@ barcode_entry: バーコード実績登録。バーコードリーダー・ス�
   - 開始: 棚を読み取ると、開始数量の入力(最大つき)が出て、入れると登録する
   - 終了: 差があると、差の理由の選択(理由・登録ボタン)が出る
   - 終了: 不合格の有無の質問に、「不合格なし(登録へ)」「不合格あり」を出す
+- `test/replaced_work_test.dart`
+  - 変更で無くなった工程は、変更の警告(いまの工程の一覧つき)で、登録の段階へ進まない
+  - コード付き(WR)でも同じ。生産ごと取り消された工程は、取消の警告
+  - 無い symbol は、これまでどおり「登録のない symbol」(変更の警告ではない)
 - `test/supply_flow_test.dart`
   - コード SP の分解
   - SP 付きの支給は、受け入れ・検品を選ぶ段階へ進む

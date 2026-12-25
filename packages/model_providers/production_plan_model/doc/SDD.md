@@ -14,8 +14,8 @@ production_plan_model: production_plan 機能の GraphQL モデル(gql/*.yaml �
 | 項目 | 内容 |
 |---|---|
 | 場所 | `packages/model_providers/production_plan_model` |
-| Dart ファイル(生成物を除く) | 17 |
-| `lib/src` の分け方 | `contents(16)`、`graphql(0)` |
+| Dart ファイル(生成物を除く) | 18 |
+| `lib/src` の分け方 | `contents(17)`、`graphql(0)` |
 | 多言語(slang) | なし |
 | example(単体で画面を確認するアプリ) | なし |
 | 使い方・画面イメージ(`doc/contents`) | なし |
@@ -35,13 +35,20 @@ production_plan_model: production_plan 機能の GraphQL モデル(gql/*.yaml �
 | `MrpMasterIssuePage` | 読み込み | `v_mrp_master_issue` | `gql/mrp.yaml` |
 | `ResourcePlanCoveragePage` | 読み込み | `v_resource_plan_coverage` | `gql/mrp.yaml` |
 | `OrderDetailPlanningPage` | 読み込み | `v_order_detail_planning` | `gql/mrp.yaml` |
+| `OperationsPlanUnreservedPage` | 読み込み | `v_operations_plan_unreserved` | `gql/operations_plan_unreserved.yaml` |
 | `ResourcePlanPageEdit` | 更新 | `trans_resource_plan` | `gql/plan.yaml` |
 | `OperationsPlanPageEdit` | 更新 | `trans_operations_plan` | `gql/plan.yaml` |
 | `WorkPlanPageEdit` | 更新 | `trans_work_plan` | `gql/plan.yaml` |
 | `ProductRezPageEdit` | 更新 | `trans_product_rez` | `gql/plan.yaml` |
 | `PurchaseRezPageEdit` | 更新 | `trans_purchase_rez` | `gql/plan.yaml` |
+| `ProductRezLedgerPage` | 読み込み | `trans_product_rez` | `gql/plan.yaml` |
+| `PurchaseRezLedgerPage` | 読み込み | `trans_purchase_rez` | `gql/plan.yaml` |
 | `OperationsPlanSetStopPageCall` | DB 関数の呼び出し | `operationsPlanSetStop` | `gql/plan.yaml` |
 | `OperationsPlanDiscontinuePageCall` | DB 関数の呼び出し | `operationsPlanDiscontinue` | `gql/plan.yaml` |
+| `WorkPlanReorderPageCall` | DB 関数の呼び出し | `workPlanReorder` | `gql/plan.yaml` |
+| `WorkPlanReplacePageCall` | DB 関数の呼び出し | `workPlanReplace` | `gql/plan.yaml` |
+| `WorkPlanAddPageCall` | DB 関数の呼び出し | `workPlanAdd` | `gql/plan.yaml` |
+| `ProductionOrderRegisterPageCall` | DB 関数の呼び出し | `productionOrderRegister` | `gql/plan.yaml` |
 | `ResourcePlanPageCreate` | 登録 | `trans_resource_plan` | `gql/plan.yaml` |
 | `OperationsPlanPageCreate` | 登録 | `trans_operations_plan` | `gql/plan.yaml` |
 | `WorkPlanDeliveryCompliancePage` | 読み込み | `v_work_plan_delivery_compliance` | `gql/work_plan_delivery_compliance.yaml` |
@@ -60,6 +67,7 @@ production_plan_model: production_plan 機能の GraphQL モデル(gql/*.yaml �
 | `MrpSuggestionPageFilterSpec` | 抽象クラス |  | `lib/src/contents/mrp_suggestion_page_filter_spec.dart` |
 | `MrpSuggestionTaskPageFilterSpec` | 抽象クラス |  | `lib/src/contents/mrp_suggestion_task_page_filter_spec.dart` |
 | `OperationsPlanPageFilterSpec` | 抽象クラス |  | `lib/src/contents/operations_plan_page_filter_spec.dart` |
+| `OperationsPlanUnreservedPageFilterSpec` | 抽象クラス |  | `lib/src/contents/operations_plan_unreserved_page_filter_spec.dart` |
 | `OrderDetailPlanningPageFilterSpec` | 抽象クラス |  | `lib/src/contents/order_detail_planning_page_filter_spec.dart` |
 | `ProductRezPageFilterSpec` | 抽象クラス |  | `lib/src/contents/product_rez_page_filter_spec.dart` |
 | `PurchaseRezPageFilterSpec` | 抽象クラス |  | `lib/src/contents/purchase_rez_page_filter_spec.dart` |
@@ -91,7 +99,7 @@ production_plan_model: production_plan 機能の GraphQL モデル(gql/*.yaml �
 
 ## 8. テスト方針
 
-テストファイル: `test/filter_spec_roundtrip_test.dart`(0)、`test/operation_call_test.dart`(2)、`test/server_read_test.dart`(21)
+テストファイル: `test/filter_spec_roundtrip_test.dart`(0)、`test/graph_filter_server_test.dart`(1)、`test/operation_call_test.dart`(2)、`test/server_read_test.dart`(22)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 

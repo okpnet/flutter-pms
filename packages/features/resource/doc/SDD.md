@@ -14,8 +14,8 @@ resource: 資源 機能の実装(画面・ルート・ハンドラ)。アプリ�
 | 項目 | 内容 |
 |---|---|
 | 場所 | `packages/features/resource` |
-| Dart ファイル(生成物を除く) | 15 |
-| `lib/src` の分け方 | `calendar(2)`、`dashboard(1)`、`entities(3)`、`graphql(5)`、`i18n(1)` |
+| Dart ファイル(生成物を除く) | 16 |
+| `lib/src` の分け方 | `calendar(2)`、`dashboard(1)`、`entities(3)`、`graphql(6)`、`i18n(1)` |
 | 多言語(slang) | あり |
 | example(単体で画面を確認するアプリ) | あり |
 | 使い方・画面イメージ(`doc/contents`) | 1 件 |
@@ -36,6 +36,7 @@ resource: 資源 機能の実装(画面・ルート・ハンドラ)。アプリ�
 | 型 | パターン(コメントの記述) | 定義 |
 |---|---|---|
 | `CapabilityRepository` | Adapter(生成された読み込みの結果と、画面の [EntityRecord] を変換する) | `lib/src/graphql/capability_repository.dart` |
+|  | Adapter | `lib/src/graphql/display_values.dart` |
 | `EquipmentTagRepository` | Adapter(生成された読み込み・登録の型と、画面の [EntityRecord] を変換する) | `lib/src/graphql/equipment_tag_repository.dart` |
 |  | Adapter(生成された読み込みの結果と、画面の [EntityRecord] を変換する) | `lib/src/graphql/inspection_repositories.dart` |
 | `InspectionFileRepository` | Adapter(生成された読み込み・登録の型と、画面の [EntityRecord] を変換する) | `lib/src/graphql/inspection_repositories.dart` |

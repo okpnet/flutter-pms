@@ -14,8 +14,8 @@ sales_model: sales 機能の GraphQL モデル(gql/*.yaml から生成。手で�
 | 項目 | 内容 |
 |---|---|
 | 場所 | `packages/model_providers/sales_model` |
-| Dart ファイル(生成物を除く) | 13 |
-| `lib/src` の分け方 | `contents(12)`、`graphql(0)` |
+| Dart ファイル(生成物を除く) | 17 |
+| `lib/src` の分け方 | `contents(16)`、`graphql(0)` |
 | 多言語(slang) | なし |
 | example(単体で画面を確認するアプリ) | なし |
 | 使い方・画面イメージ(`doc/contents`) | なし |
@@ -36,16 +36,21 @@ sales_model: sales 機能の GraphQL モデル(gql/*.yaml から生成。手で�
 | `CustomerPage` | 読み込み |  | `gql/customer.yaml` |
 | `CustomerPageEdit` | 更新 |  | `gql/customer.yaml` |
 | `OrderPageEdit` | 更新 | `trans_order` | `gql/order.yaml` |
+| `OrderDetailLedgerPage` | 読み込み | `trans_order_detail` | `gql/order.yaml` |
 | `OrderDetailPageEdit` | 更新 | `trans_order_detail` | `gql/order.yaml` |
 | `OrderPageCreate` | 登録 | `trans_order` | `gql/order.yaml` |
 | `OrderDetailPageCreate` | 登録 | `trans_order_detail` | `gql/order.yaml` |
+| `OrderAmountGraphPage` | 読み込み | `v_order_detail_amount` | `gql/order_amount.yaml` |
 | `SalesRecordPage` | 読み込み | `v_sales_record` | `gql/sales_record.yaml` |
+| `ShippingAmountGraphPage` | 読み込み | `v_shipping_record_amount` | `gql/shipping_amount.yaml` |
+| `ShippingRecordLedgerPage` | 読み込み | `v_shipping_record_amount` | `gql/shipping_amount.yaml` |
 | `ShippingDeliveryCompliancePage` | 読み込み | `v_shipping_delivery_compliance` | `gql/shipping_delivery_compliance.yaml` |
 | `ShippingOrderPageEdit` | 更新 | `trans_shipping_order` | `gql/shipping_order.yaml` |
 | `ShippingOrderDetailPageEdit` | 更新 | `trans_shipping_order_detail` | `gql/shipping_order.yaml` |
 | `ShippingOrderDetailRecordPageEdit` | 更新 | `trans_shipping_order_detail_record` | `gql/shipping_order.yaml` |
 | `ShippingOrderPageCreate` | 登録 | `trans_shipping_order` | `gql/shipping_order.yaml` |
 | `ShippingOrderDetailPageCreate` | 登録 | `trans_shipping_order_detail` | `gql/shipping_order.yaml` |
+| `ShippingRecordRegisterPageCall` | DB 関数の呼び出し | `shippingRecordRegister` | `gql/shipping_order.yaml` |
 | `ShippingOrderStatusPage` | 読み込み | `v_shipping_order_status` | `gql/shipping_order_status.yaml` |
 
 生成の流れ: `gql/*.yaml` → `.graphql`(`tools/gql_yaml2graphql`)→ 画面用 `schema.graphql`(`tools/gql_schema_pruner`)→ `*.graphql.dart`(build_runner)。生成物の型は、対応する機能の外へ出さない。
@@ -55,16 +60,20 @@ sales_model: sales 機能の GraphQL モデル(gql/*.yaml から生成。手で�
 | 名前 | 種類 | 責務 | 定義 |
 |---|---|---|---|
 | `CustomerPageFilterSpec` | 抽象クラス |  | `lib/src/contents/customer_page_filter_spec.dart` |
+| `OrderAmountGraphPageFilterSpec` | 抽象クラス |  | `lib/src/contents/order_amount_graph_page_filter_spec.dart` |
 | `OrderDetailBalancePageFilterSpec` | 抽象クラス |  | `lib/src/contents/order_detail_balance_page_filter_spec.dart` |
+| `OrderDetailLedgerPageFilterSpec` | 抽象クラス |  | `lib/src/contents/order_detail_ledger_page_filter_spec.dart` |
 | `OrderDetailPageFilterSpec` | 抽象クラス |  | `lib/src/contents/order_detail_page_filter_spec.dart` |
 | `OrderDetailSettlementPageFilterSpec` | 抽象クラス |  | `lib/src/contents/order_detail_settlement_page_filter_spec.dart` |
 | `OrderPageFilterSpec` | 抽象クラス |  | `lib/src/contents/order_page_filter_spec.dart` |
 | `SalesRecordPageFilterSpec` | 抽象クラス |  | `lib/src/contents/sales_record_page_filter_spec.dart` |
+| `ShippingAmountGraphPageFilterSpec` | 抽象クラス |  | `lib/src/contents/shipping_amount_graph_page_filter_spec.dart` |
 | `ShippingDeliveryCompliancePageFilterSpec` | 抽象クラス |  | `lib/src/contents/shipping_delivery_compliance_page_filter_spec.dart` |
 | `ShippingOrderDetailPageFilterSpec` | 抽象クラス |  | `lib/src/contents/shipping_order_detail_page_filter_spec.dart` |
 | `ShippingOrderDetailRecordPageFilterSpec` | 抽象クラス |  | `lib/src/contents/shipping_order_detail_record_page_filter_spec.dart` |
 | `ShippingOrderPageFilterSpec` | 抽象クラス |  | `lib/src/contents/shipping_order_page_filter_spec.dart` |
 | `ShippingOrderStatusPageFilterSpec` | 抽象クラス |  | `lib/src/contents/shipping_order_status_page_filter_spec.dart` |
+| `ShippingRecordLedgerPageFilterSpec` | 抽象クラス |  | `lib/src/contents/shipping_record_ledger_page_filter_spec.dart` |
 | `ShippingTodayPageFilterSpec` | 抽象クラス |  | `lib/src/contents/shipping_today_page_filter_spec.dart` |
 
 ## 4. デザインパターン
@@ -75,7 +84,7 @@ sales_model: sales 機能の GraphQL モデル(gql/*.yaml から生成。手で�
 
 - 依存先(ワークスペース内): `pms_graphql`
 - テスト用: `data_test_harness`
-- 利用元: `sales`(パッケージ)、`jwt_verification_test`(パッケージ・テスト用)
+- 利用元: `sales`(パッケージ)、`trade_shipping`(パッケージ)、`jwt_verification_test`(パッケージ・テスト用)
 - 外部パッケージ: `graphql`、`gql`
 
 ## 6. 設計上の決定(`CLAUDE.md` より)
@@ -89,7 +98,7 @@ sales_model: sales 機能の GraphQL モデル(gql/*.yaml から生成。手で�
 
 ## 8. テスト方針
 
-テストファイル: `test/customer_model_test.dart`(2)、`test/filter_spec_roundtrip_test.dart`(0)、`test/operation_call_test.dart`(5)、`test/server_read_test.dart`(17)
+テストファイル: `test/customer_model_test.dart`(2)、`test/filter_spec_roundtrip_test.dart`(0)、`test/graph_filter_server_test.dart`(4)、`test/operation_call_test.dart`(5)、`test/server_read_test.dart`(19)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 

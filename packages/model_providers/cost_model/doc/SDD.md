@@ -50,7 +50,7 @@ cost_model: 「原価・在庫評価額」機能の GraphQL モデル(gql/*.yaml
 
 - 依存先(ワークスペース内): `pms_graphql`
 - テスト用: `data_test_harness`
-- 利用元: `cost`(パッケージ)
+- 利用元: `cost`(パッケージ)、`lot_picker`(パッケージ)
 - 外部パッケージ: `graphql`、`gql`
 
 ## 6. 設計上の決定(`CLAUDE.md` より)

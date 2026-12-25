@@ -14,8 +14,8 @@ shared_master_model: shared_master 機能の GraphQL モデル(gql/*.yaml から
 | 項目 | 内容 |
 |---|---|
 | 場所 | `packages/model_providers/shared_master_model` |
-| Dart ファイル(生成物を除く) | 2 |
-| `lib/src` の分け方 | `contents(1)`、`graphql(0)` |
+| Dart ファイル(生成物を除く) | 4 |
+| `lib/src` の分け方 | `contents(3)`、`graphql(0)` |
 | 多言語(slang) | なし |
 | example(単体で画面を確認するアプリ) | なし |
 | 使い方・画面イメージ(`doc/contents`) | なし |
@@ -27,9 +27,13 @@ shared_master_model: shared_master 機能の GraphQL モデル(gql/*.yaml から
 | 名前 | 種類 | 対象(テーブル・ビュー・関数) | 定義 |
 |---|---|---|---|
 | `StakeholderPage` | 読み込み |  | `gql/stakeholder_page.yaml` |
+| `StakeholderContactSummaryPage` | 読み込み |  | `gql/stakeholder_page.yaml` |
 | `StakeholderPageEdit` | 更新 | `mstr_stakeholder` | `gql/stakeholder_page.yaml` |
 | `StakeholderPageCreate` | 登録 | `mstr_stakeholder` | `gql/stakeholder_page.yaml` |
 | `StakeholderAppellationSavePageCall` | DB 関数の呼び出し | `sharedAppellationSave` | `gql/stakeholder_page.yaml` |
+| `StakeholderProvisionPage` | 読み込み | `mstr_stakeholder_provision` | `gql/stakeholder_provision.yaml` |
+| `StakeholderProvisionPageEdit` | 更新 | `mstr_stakeholder_provision` | `gql/stakeholder_provision.yaml` |
+| `StakeholderProvisionPageCreate` | 登録 | `mstr_stakeholder_provision` | `gql/stakeholder_provision.yaml` |
 
 生成の流れ: `gql/*.yaml` → `.graphql`(`tools/gql_yaml2graphql`)→ 画面用 `schema.graphql`(`tools/gql_schema_pruner`)→ `*.graphql.dart`(build_runner)。生成物の型は、対応する機能の外へ出さない。
 
@@ -37,7 +41,9 @@ shared_master_model: shared_master 機能の GraphQL モデル(gql/*.yaml から
 
 | 名前 | 種類 | 責務 | 定義 |
 |---|---|---|---|
+| `StakeholderContactSummaryPageFilterSpec` | 抽象クラス |  | `lib/src/contents/stakeholder_contact_summary_page_filter_spec.dart` |
 | `StakeholderPageFilterSpec` | 抽象クラス |  | `lib/src/contents/stakeholder_page_filter_spec.dart` |
+| `StakeholderProvisionPageFilterSpec` | 抽象クラス |  | `lib/src/contents/stakeholder_provision_page_filter_spec.dart` |
 
 ## 4. デザインパターン
 
@@ -61,7 +67,7 @@ shared_master_model: shared_master 機能の GraphQL モデル(gql/*.yaml から
 
 ## 8. テスト方針
 
-テストファイル: `test/server_read_test.dart`(6)
+テストファイル: `test/server_read_test.dart`(8)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 

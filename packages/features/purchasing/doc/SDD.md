@@ -14,8 +14,8 @@ purchasing: 購買 機能の実装(画面・ルート・ハンドラ)。アプ�
 | 項目 | 内容 |
 |---|---|
 | 場所 | `packages/features/purchasing` |
-| Dart ファイル(生成物を除く) | 9 |
-| `lib/src` の分け方 | `dashboard(1)`、`entities(3)`、`graphql(1)`、`i18n(1)` |
+| Dart ファイル(生成物を除く) | 10 |
+| `lib/src` の分け方 | `dashboard(2)`、`entities(3)`、`graphql(1)`、`i18n(1)` |
 | 多言語(slang) | あり |
 | example(単体で画面を確認するアプリ) | あり |
 | 使い方・画面イメージ(`doc/contents`) | 1 件 |
@@ -31,6 +31,11 @@ purchasing: 購買 機能の実装(画面・ルート・ハンドラ)。アプ�
 | `PurchaseAmountMetricSource` | クラス | 発注金額。主値は発注金額の合計(円)、内訳は入荷金額と発注・入荷の数量。 | `lib/src/dashboard/purchasing_metric_sources.dart` |
 | `PurchaseComplianceMetricSource` | クラス | 発注納期遵守状況。主値は遵守率(%。完了した分のうちの遵守)、内訳は遵守・遅延・期限超過・未完了の件数。 | `lib/src/dashboard/purchasing_metric_sources.dart` |
 | `purchasingMetricSources` | 関数 | アプリが`metricSourcesProvider`へ差し込む、購買の集計値の元。 | `lib/src/dashboard/purchasing_metric_sources.dart` |
+| `PurchaseAmountGraphRow` | クラス | 発注金額の 1 行。グラフ用(日付つき)。 | `lib/src/dashboard/purchasing_graph_sources.dart` |
+| `PurchaseComplianceGraphRow` | クラス | 発注納期遵守状況の 1 行。グラフ用(日付つき)。 | `lib/src/dashboard/purchasing_graph_sources.dart` |
+| `purchaseAmountContent` | 関数 | 発注のグラフ(バー+ライン)。棒は入荷済み・未入荷の積み上げ、折れ線は発注金額の合計(同じ軸)。 | `lib/src/dashboard/purchasing_graph_sources.dart` |
+| `purchaseComplianceContent` | 関数 | 発注納期遵守率のグラフ(箱ひげ+ライン)。 | `lib/src/dashboard/purchasing_graph_sources.dart` |
+| `purchasingGraphSources` | 関数 | アプリが `graphSourcesProvider` へ差し込む、購買のグラフの元(発注・発注納期遵守率・受入金額(基準通貨))。 | `lib/src/dashboard/purchasing_graph_sources.dart` |
 
 ## 4. デザインパターン
 
@@ -40,7 +45,7 @@ purchasing: 購買 機能の実装(画面・ルート・ハンドラ)。アプ�
 
 ## 5. 依存関係
 
-- 依存先(ワークスペース内): `quality`、`dashboard_container`、`data_strategist`、`pms_graphql`、`purchasing_model`、`feature_shared`、`entity_screens`
+- 依存先(ワークスペース内): `quality`、`dashboard_container`、`graph_provider`、`data_strategist`、`pms_graphql`、`purchasing_model`、`feature_shared`、`entity_screens`
 - テスト用: `data_test_harness`
 - 利用元: `pms_app`(アプリ)、`production_plan/example`(example)、`quality/example`(example)
 - 外部パッケージ: `graphql`、`flutter_riverpod`、`go_router`、`slang`
@@ -62,7 +67,7 @@ purchasing: 購買 機能の実装(画面・ルート・ハンドラ)。アプ�
 
 ## 8. テスト方針
 
-テストファイル: `test/complaint_action_test.dart`(2)、`test/purchase_detail_currency_test.dart`(2)、`test/purchasing_connection_test.dart`(5)、`test/purchasing_entities_test.dart`(4)、`test/purchasing_metric_sources_test.dart`(2)、`test/record_report_action_test.dart`(2)
+テストファイル: `test/complaint_action_test.dart`(2)、`test/purchase_detail_actions_test.dart`(2)、`test/purchase_detail_currency_test.dart`(2)、`test/purchasing_connection_test.dart`(6)、`test/purchasing_detail_query_test.dart`(3)、`test/purchasing_entities_test.dart`(4)、`test/purchasing_graph_sources_test.dart`(2)、`test/purchasing_metric_sources_test.dart`(2)、`test/purchasing_repository_definition_test.dart`(1)、`test/record_report_action_test.dart`(2)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 

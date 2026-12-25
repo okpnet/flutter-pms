@@ -201,7 +201,7 @@
 
 <!-- doc_gen:index:begin -->
 
-ライブラリ 81 件(使われていないライブラリ 3 件は、文書を作らず、`issue/202611.md#20261128_0001` に削除の対象として記録した)。
+ライブラリ 93 件(使われていないライブラリ 1 件は、文書を作らず、`issue/202611.md#20261128_0001` に削除の対象として記録した)。
 
 ### core
 
@@ -209,7 +209,8 @@
 |---|---|---|---|---|
 | `baton_lib` | このライブラリ`baton_lib`は、パッケージGoRouterと画面ページをもつ機能毎のライブラリをコマンドでつなぎ、責務を分離します。機能が分離された別のページへの遷移や、同… | 18 | [SRS](../packages/core/baton_lib/doc/SRS.md) | [SDD](../packages/core/baton_lib/doc/SDD.md) |
 | `current_user` | ログイン中のユーザー(担当者)の状態管理。認証(PocketBase)とデータ(GraphQL)の間をつなぐインターフェイスと、一度引いた担当者の履歴・言語を保持する。 | 1 | [SRS](../packages/core/current_user/doc/SRS.md) | [SDD](../packages/core/current_user/doc/SDD.md) |
-| `feature_shared` | 機能パッケージとアプリの共通の口(CommandBus の Provider、FeatureModule)。 | 58 | [SRS](../packages/core/feature_shared/doc/SRS.md) | [SDD](../packages/core/feature_shared/doc/SDD.md) |
+| `entity_operation` | 追記のみの操作(DB の関数を呼ぶ操作)を、実体の入力画面として出す共通の部品。受注側・発注側(TradeSide)の違いと、操作の失敗の変換を持つ。 | 3 | [SRS](../packages/core/entity_operation/doc/SRS.md) | [SDD](../packages/core/entity_operation/doc/SDD.md) |
+| `feature_shared` | 機能パッケージとアプリの共通の口(CommandBus の Provider、FeatureModule)。 | 64 | [SRS](../packages/core/feature_shared/doc/SRS.md) | [SDD](../packages/core/feature_shared/doc/SDD.md) |
 | `page_mediator_extension` | ページ用の拡張(Mediator)。データ取得(data_strategist)・設定の保存(settings_keeper)・セッション確認を、インターフェイス経由でページへ提供… | 6 | [SRS](../packages/core/page_mediator_extension/doc/SRS.md) | [SDD](../packages/core/page_mediator_extension/doc/SDD.md) |
 | `selection_result` | 選択画面が呼び出し元へ返す選択の結果(対象の種類・一意な id・任意の値)。JSON にもできる。 | 2 | [SRS](../packages/core/selection_result/doc/SRS.md) | [SDD](../packages/core/selection_result/doc/SDD.md) |
 | `settings_keeper` | ローカル設定の保存と復元(Memento)。保存の手段はアプリ側で差し替えられる(Strategy)。 | 9 | [SRS](../packages/core/settings_keeper/doc/SRS.md) | [SDD](../packages/core/settings_keeper/doc/SDD.md) |
@@ -218,41 +219,44 @@
 
 | ライブラリ | 説明 | 利用元 | SRS | SDD |
 |---|---|---|---|---|
-| `app_shell` | アプリ全体の枠(タイトルバー・サイドバー・ハンバーガーメニュー・ログインユーザー)の見た目の部品。機能・認証の実体は知らない。 | 23 | [SRS](../packages/ui/app_shell/doc/SRS.md) | [SDD](../packages/ui/app_shell/doc/SDD.md) |
+| `app_shell` | アプリ全体の枠(タイトルバー・サイドバー・ハンバーガーメニュー・ログインユーザー)の見た目の部品。機能・認証の実体は知らない。 | 25 | [SRS](../packages/ui/app_shell/doc/SRS.md) | [SDD](../packages/ui/app_shell/doc/SDD.md) |
 | `approval_stamp_view` | 承認スタンプの画面の部品(スタンプ・用紙のプレビュー)。様式は approval_stamp。 | 2 | [SRS](../packages/ui/approval_stamp_view/doc/SRS.md) | [SDD](../packages/ui/approval_stamp_view/doc/SDD.md) |
 | `calendar_lib` | 月のカレンダー表示。日付ごとの値を抽象化した窓口で読み書きし、1 日・範囲の選択、開始曜日・表示する曜日・休日の色をテーマと設定で変えられる。 | 1 | [SRS](../packages/ui/calendar_lib/doc/SRS.md) | [SDD](../packages/ui/calendar_lib/doc/SDD.md) |
-| `entity_screens` | 実体の定義(項目・種類・親子)から、台帳(テーブル/ツリー)と編集の画面を作る共通部品。 | 18 | [SRS](../packages/ui/entity_screens/doc/SRS.md) | [SDD](../packages/ui/entity_screens/doc/SDD.md) |
-| `flgtable_lib` | `table_lib`ライブラリは、データを列と行のテーブル表示を行うFlutterライブラリです。既存のテーマをそのまま使用でき、多言語、ドラッグドロップに対応しています。ドラッ… | 6 | [SRS](../packages/ui/flgtable_lib/doc/SRS.md) | [SDD](../packages/ui/flgtable_lib/doc/SDD.md) |
+| `entity_screens` | 実体の定義(項目・種類・親子)から、台帳(テーブル/ツリー)と編集の画面を作る共通部品。 | 23 | [SRS](../packages/ui/entity_screens/doc/SRS.md) | [SDD](../packages/ui/entity_screens/doc/SDD.md) |
+| `flgtable_lib` | `table_lib`ライブラリは、データを列と行のテーブル表示を行うFlutterライブラリです。既存のテーマをそのまま使用でき、多言語、ドラッグドロップに対応しています。ドラッ… | 10 | [SRS](../packages/ui/flgtable_lib/doc/SRS.md) | [SDD](../packages/ui/flgtable_lib/doc/SDD.md) |
+| `graph_provider` | ダッシュボードなどに置くグラフ(レーダー・累積バー+ライン・箱ひげ+ライン)の部品。fl_chart を使い、見た目は ThemeExtension(GraphTheme)で差し替… | 10 | [SRS](../packages/ui/graph_provider/doc/SRS.md) | [SDD](../packages/ui/graph_provider/doc/SDD.md) |
 | `loadux_lib` | 読み込み中の表示(円・バー)の部品。見た目は ThemeExtension(LoadingTheme)で差し替える。theme_lib には依存しない。 | 13 | [SRS](../packages/ui/loadux_lib/doc/SRS.md) | [SDD](../packages/ui/loadux_lib/doc/SDD.md) |
+| `report_designer` | 帳票のデザイナー(GUI)。用紙・文字・ラベル・値・線・枠・表・バーコードをデザインし、多言語の固定ラベルとデータを差し込んで PDF にする。単体のアプリ(tools/repor… | 1 | [SRS](../packages/ui/report_designer/doc/SRS.md) | [SDD](../packages/ui/report_designer/doc/SDD.md) |
 | `report_print` | 帳票(PDF)の印刷・印刷プレビュー・ダイレクト印刷(printing ライブラリ)と、ダイレクト印刷のプリンタの決め方(アプリの指定 > 帳票の共通部 > 既定)。 | 1 | [SRS](../packages/ui/report_print/doc/SRS.md) | [SDD](../packages/ui/report_print/doc/SDD.md) |
 | `report_view` | 帳票(report_template の定義)の画面表示。用紙・要素(文字・ラベル・値・四角・線・表・バーコード)を、PDF と同じ文字・位置・大きさで描く。 | 2 | [SRS](../packages/ui/report_view/doc/SRS.md) | [SDD](../packages/ui/report_view/doc/SDD.md) |
-| `screen_mvvm` | 画面(View)と機能(ViewModel)を分け、テーマからデザインを適用し、固定ラベルを注入して多言語にする MVVM の基盤。 | 3 | [SRS](../packages/ui/screen_mvvm/doc/SRS.md) | [SDD](../packages/ui/screen_mvvm/doc/SDD.md) |
-| `theme_lib` | 機能共通のテーマ管理(システム/ライト/ダーク切替、JSONの取り込み・書き出し)。 | 50 | [SRS](../packages/ui/theme_lib/doc/SRS.md) | [SDD](../packages/ui/theme_lib/doc/SDD.md) |
+| `screen_mvvm` | 画面(View)と機能(ViewModel)を分け、テーマからデザインを適用し、固定ラベルを注入して多言語にする MVVM の基盤。 | 4 | [SRS](../packages/ui/screen_mvvm/doc/SRS.md) | [SDD](../packages/ui/screen_mvvm/doc/SDD.md) |
+| `theme_lib` | 機能共通のテーマ管理(システム/ライト/ダーク切替、JSONの取り込み・書き出し)。 | 52 | [SRS](../packages/ui/theme_lib/doc/SRS.md) | [SDD](../packages/ui/theme_lib/doc/SDD.md) |
 | `view_responsiveness` | レスポンシブデザインの部品。画面幅の区分(モバイル・タブレット・PC)・グリッド・セルの配置と、区分の通知(ResponsiveScope)。 | 9 | [SRS](../packages/ui/view_responsiveness/doc/SRS.md) | [SDD](../packages/ui/view_responsiveness/doc/SDD.md) |
 
 ### infra
 
 | ライブラリ | 説明 | 利用元 | SRS | SDD |
 |---|---|---|---|---|
-| `data_test_harness` | テスト専用。GraphQLのテスト接続先・取得元の代役を一か所にまとめる。dev_dependenciesにだけ書く。 | 42 | [SRS](../packages/infra/data_test_harness/doc/SRS.md) | [SDD](../packages/infra/data_test_harness/doc/SDD.md) |
+| `data_test_harness` | テスト専用。GraphQLのテスト接続先・取得元の代役を一か所にまとめる。dev_dependenciesにだけ書く。 | 43 | [SRS](../packages/infra/data_test_harness/doc/SRS.md) | [SDD](../packages/infra/data_test_harness/doc/SDD.md) |
 | `jwt_verification_test` | テスト専用。PocketBase が発行した JWT を PostGraphile とモデルで検証する結合テスト。 | 0 | [SRS](../packages/infra/jwt_verification_test/doc/SRS.md) | [SDD](../packages/infra/jwt_verification_test/doc/SDD.md) |
-| `logger_provider` | This file provides guidance to Claude Code (claude.ai/code) when working with code in this… | 56 | [SRS](../packages/infra/logger_provider/doc/SRS.md) | [SDD](../packages/infra/logger_provider/doc/SDD.md) |
+| `logger_provider` | This file provides guidance to Claude Code (claude.ai/code) when working with code in this… | 58 | [SRS](../packages/infra/logger_provider/doc/SRS.md) | [SDD](../packages/infra/logger_provider/doc/SDD.md) |
 | `pbapi` | PocketBaseのJWT認証・セッション・ファイル共有のクライアント。 | 7 | [SRS](../packages/infra/pbapi/doc/SRS.md) | [SDD](../packages/infra/pbapi/doc/SDD.md) |
-| `pms_graphql` | このファイルは、このリポジトリでコードを扱う際に Claude Code (claude.ai/code) へ向けたガイダンスを提供します。 | 43 | [SRS](../packages/infra/pms_graphql/doc/SRS.md) | [SDD](../packages/infra/pms_graphql/doc/SDD.md) |
+| `pms_graphql` | このファイルは、このリポジトリでコードを扱う際に Claude Code (claude.ai/code) へ向けたガイダンスを提供します。 | 45 | [SRS](../packages/infra/pms_graphql/doc/SRS.md) | [SDD](../packages/infra/pms_graphql/doc/SDD.md) |
 
 ### foundation
 
 | ライブラリ | 説明 | 利用元 | SRS | SDD |
 |---|---|---|---|---|
 | `approval_stamp` | 承認スタンプの様式・PDF のテーマ・ヘッダ/フッタの書式(変数の展開)・配置の計算(画面を持たない純 Dart)。 | 7 | [SRS](../packages/foundation/approval_stamp/doc/SRS.md) | [SDD](../packages/foundation/approval_stamp/doc/SDD.md) |
-| `data_strategist` | この`data_strategistライブラリ`は、データを要求する側と受け取る側の間を取り持つメディエーターとして振る舞うライブラリです。どちらも手段を気にすること無くデータ交換… | 23 | [SRS](../packages/foundation/data_strategist/doc/SRS.md) | [SDD](../packages/foundation/data_strategist/doc/SDD.md) |
-| `localized_values` | 言語別の値(呼称・文章・ラベル)の表示の代替と、保存で送る差分。純 Dart。 | 15 | [SRS](../packages/foundation/localized_values/doc/SRS.md) | [SDD](../packages/foundation/localized_values/doc/SDD.md) |
+| `data_strategist` | この`data_strategistライブラリ`は、データを要求する側と受け取る側の間を取り持つメディエーターとして振る舞うライブラリです。どちらも手段を気にすること無くデータ交換… | 28 | [SRS](../packages/foundation/data_strategist/doc/SRS.md) | [SDD](../packages/foundation/data_strategist/doc/SDD.md) |
+| `factory_sim` | 工場の生産シミュレーター(決定的。入力は simulation_snapshot の JSON だけ。画面を持たない純 Dart)。 | 1 | [SRS](../packages/foundation/factory_sim/doc/SRS.md) | [SDD](../packages/foundation/factory_sim/doc/SDD.md) |
+| `localized_values` | 言語別の値(呼称・文章・ラベル)の表示の代替と、保存で送る差分。純 Dart。 | 17 | [SRS](../packages/foundation/localized_values/doc/SRS.md) | [SDD](../packages/foundation/localized_values/doc/SDD.md) |
 | `markdown_ast` | Markdown の構文木・読み取り(パーサー)と、WYSIWYG の文書の型(画面を持たない純 Dart)。 | 7 | [SRS](../packages/foundation/markdown_ast/doc/SRS.md) | [SDD](../packages/foundation/markdown_ast/doc/SDD.md) |
-| `markdown_pdf` | Markdown(構文木・読み取り)と、PDF の出力(テーマ・ヘッダ/フッタ・承認スタンプ・日本語フォント)。 | 4 | [SRS](../packages/foundation/markdown_pdf/doc/SRS.md) | [SDD](../packages/foundation/markdown_pdf/doc/SDD.md) |
+| `markdown_pdf` | Markdown(構文木・読み取り)と、PDF の出力(テーマ・ヘッダ/フッタ・承認スタンプ・日本語フォント)。 | 5 | [SRS](../packages/foundation/markdown_pdf/doc/SRS.md) | [SDD](../packages/foundation/markdown_pdf/doc/SDD.md) |
 | `markdown_to_wysiwyg` | Markdown を WYSIWYG の文書(ブロックの並び)に変換する(画面を持たない純 Dart)。 | 2 | [SRS](../packages/foundation/markdown_to_wysiwyg/doc/SRS.md) | [SDD](../packages/foundation/markdown_to_wysiwyg/doc/SDD.md) |
 | `markdown_view` | Markdown(構文木)をテーマに沿った画面の部品にして出す(閲覧)。 | 3 | [SRS](../packages/foundation/markdown_view/doc/SRS.md) | [SDD](../packages/foundation/markdown_view/doc/SDD.md) |
 | `query_builder` | A starting point for Dart libraries or applications. | 3 | [SRS](../packages/foundation/query_builder/doc/SRS.md) | [SDD](../packages/foundation/query_builder/doc/SDD.md) |
-| `report_template` | 帳票の定義(用紙・要素・固定ラベルの多言語・表)と、データを差し込んだ PDF の出力。画面を持たない純 Dart。 | 3 | [SRS](../packages/foundation/report_template/doc/SRS.md) | [SDD](../packages/foundation/report_template/doc/SDD.md) |
+| `report_template` | 帳票の定義(用紙・要素・固定ラベルの多言語・表)と、データを差し込んだ PDF の出力。画面を持たない純 Dart。 | 4 | [SRS](../packages/foundation/report_template/doc/SRS.md) | [SDD](../packages/foundation/report_template/doc/SDD.md) |
 | `undo_redo` | 元に戻す・やり直す(Undo/Redo)。コマンドと、コマンド・値・対象を保持するスタック(Command パターン)。 | 2 | [SRS](../packages/foundation/undo_redo/doc/SRS.md) | [SDD](../packages/foundation/undo_redo/doc/SDD.md) |
 | `wysiwyg_editor` | WYSIWYG(ビジュアル)と Markdown を切り替えて本文を編集する画面の部品。 | 2 | [SRS](../packages/foundation/wysiwyg_editor/doc/SRS.md) | [SDD](../packages/foundation/wysiwyg_editor/doc/SDD.md) |
 | `wysiwyg_to_markdown` | WYSIWYG の文書(ブロックの並び)を Markdown にする(画面を持たない純 Dart)。 | 1 | [SRS](../packages/foundation/wysiwyg_to_markdown/doc/SRS.md) | [SDD](../packages/foundation/wysiwyg_to_markdown/doc/SDD.md) |
@@ -263,8 +267,8 @@
 |---|---|---|---|---|
 | `access_control_model` | access_control(ページアクセス管理)機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 3 | [SRS](../packages/model_providers/access_control_model/doc/SRS.md) | [SDD](../packages/model_providers/access_control_model/doc/SDD.md) |
 | `announcement_model` | 「通知」機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 1 | [SRS](../packages/model_providers/announcement_model/doc/SRS.md) | [SDD](../packages/model_providers/announcement_model/doc/SDD.md) |
-| `barcode_entry_model` | barcode_entry 機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 3 | [SRS](../packages/model_providers/barcode_entry_model/doc/SRS.md) | [SDD](../packages/model_providers/barcode_entry_model/doc/SDD.md) |
-| `cost_model` | 「原価・在庫評価額」機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 1 | [SRS](../packages/model_providers/cost_model/doc/SRS.md) | [SDD](../packages/model_providers/cost_model/doc/SDD.md) |
+| `barcode_entry_model` | barcode_entry 機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 4 | [SRS](../packages/model_providers/barcode_entry_model/doc/SRS.md) | [SDD](../packages/model_providers/barcode_entry_model/doc/SDD.md) |
+| `cost_model` | 「原価・在庫評価額」機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 2 | [SRS](../packages/model_providers/cost_model/doc/SRS.md) | [SDD](../packages/model_providers/cost_model/doc/SDD.md) |
 | `document_approval_model` | 「文書の承認・公開・スタンプの設定」機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 2 | [SRS](../packages/model_providers/document_approval_model/doc/SRS.md) | [SDD](../packages/model_providers/document_approval_model/doc/SDD.md) |
 | `item_model` | item 機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 3 | [SRS](../packages/model_providers/item_model/doc/SRS.md) | [SDD](../packages/model_providers/item_model/doc/SDD.md) |
 | `manual_model` | manual 機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 1 | [SRS](../packages/model_providers/manual_model/doc/SRS.md) | [SDD](../packages/model_providers/manual_model/doc/SDD.md) |
@@ -276,8 +280,11 @@
 | `quality_model` | quality 機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 4 | [SRS](../packages/model_providers/quality_model/doc/SRS.md) | [SDD](../packages/model_providers/quality_model/doc/SDD.md) |
 | `report_model` | 「帳票(レポートマスタ)」機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 2 | [SRS](../packages/model_providers/report_model/doc/SRS.md) | [SDD](../packages/model_providers/report_model/doc/SDD.md) |
 | `resource_model` | resource 機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 3 | [SRS](../packages/model_providers/resource_model/doc/SRS.md) | [SDD](../packages/model_providers/resource_model/doc/SDD.md) |
-| `sales_model` | sales 機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 2 | [SRS](../packages/model_providers/sales_model/doc/SRS.md) | [SDD](../packages/model_providers/sales_model/doc/SDD.md) |
+| `return_model` | 「返品」機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 1 | [SRS](../packages/model_providers/return_model/doc/SRS.md) | [SDD](../packages/model_providers/return_model/doc/SDD.md) |
+| `sales_model` | sales 機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 3 | [SRS](../packages/model_providers/sales_model/doc/SRS.md) | [SDD](../packages/model_providers/sales_model/doc/SDD.md) |
 | `shared_master_model` | shared_master 機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 1 | [SRS](../packages/model_providers/shared_master_model/doc/SRS.md) | [SDD](../packages/model_providers/shared_master_model/doc/SDD.md) |
+| `simulation_model` | 「シミュレーション(納期の調整・MRP の検証・見積)」機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 1 | [SRS](../packages/model_providers/simulation_model/doc/SRS.md) | [SDD](../packages/model_providers/simulation_model/doc/SDD.md) |
+| `supply_model` | 「支給」機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 1 | [SRS](../packages/model_providers/supply_model/doc/SRS.md) | [SDD](../packages/model_providers/supply_model/doc/SDD.md) |
 | `system_model` | system 機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 2 | [SRS](../packages/model_providers/system_model/doc/SRS.md) | [SDD](../packages/model_providers/system_model/doc/SDD.md) |
 | `work_record_model` | work_record 機能の GraphQL モデル(gql/*.yaml から生成。手で編集しない)。 | 3 | [SRS](../packages/model_providers/work_record_model/doc/SRS.md) | [SDD](../packages/model_providers/work_record_model/doc/SDD.md) |
 
@@ -293,9 +300,10 @@
 | `backstage` | アプリケーションの裏設定。システム制作者だけが入れる設定のページと、設定の保存・既定値・優先順位の解決を持つ。 | 3 | [SRS](../packages/features/backstage/doc/SRS.md) | [SDD](../packages/features/backstage/doc/SDD.md) |
 | `barcode_entry` | バーコード実績登録。バーコードリーダー・スマートフォン・タブレットから symbol を読み込み、作業実績・受入検品・棚移動・設備点検を進める。 | 2 | [SRS](../packages/features/barcode_entry/doc/SRS.md) | [SDD](../packages/features/barcode_entry/doc/SDD.md) |
 | `cost` | 原価 機能の実装(標準原価の一覧・在庫評価額の一覧・ロットの評価額。読み取りだけ。画面・ルート)。アプリだけがこのパッケージに依存する。 | 1 | [SRS](../packages/features/cost/doc/SRS.md) | [SDD](../packages/features/cost/doc/SDD.md) |
-| `dashboard_container` | ダッシュボードに置く件数のコンテナ。レコード数の合計を、幅(Full・1/2・1/4)に応じた数だけ表示し、配置は設定として保存・復元する。 | 8 | [SRS](../packages/features/dashboard_container/doc/SRS.md) | [SDD](../packages/features/dashboard_container/doc/SDD.md) |
+| `dashboard_container` | ダッシュボードに置く件数のコンテナ。レコード数の合計を、幅(Full・1/2・1/4)に応じた数だけ表示し、配置は設定として保存・復元する。 | 10 | [SRS](../packages/features/dashboard_container/doc/SRS.md) | [SDD](../packages/features/dashboard_container/doc/SDD.md) |
 | `document_settings` | 承認スタンプ・PDF の設定(info_app.settings の stamp・pdf)の編集画面(プレビューつき)。 | 1 | [SRS](../packages/features/document_settings/doc/SRS.md) | [SDD](../packages/features/document_settings/doc/SDD.md) |
 | `item` | 品目 機能の実装(画面・ルート・ハンドラ)。アプリだけがこのパッケージに依存する。 | 9 | [SRS](../packages/features/item/doc/SRS.md) | [SDD](../packages/features/item/doc/SDD.md) |
+| `lot_picker` | ロットの選択(在庫のあるロットを選ぶ選択画面専用の台帳)。支給・返品など、ロットを選ぶ機能が、実体のキー(lotvalpick)だけで使う。アプリだけがこのパッケージに依存する。 | 1 | [SRS](../packages/features/lot_picker/doc/SRS.md) | [SDD](../packages/features/lot_picker/doc/SDD.md) |
 | `maintenance` | メンテナンス中のページ。サーバーの応答がメンテナンス中のときに表示し、他のページへはリンクしない。 | 3 | [SRS](../packages/features/maintenance/doc/SRS.md) | [SDD](../packages/features/maintenance/doc/SDD.md) |
 | `manual` | マニュアル(Wiki)。品質管理文書のページを、Markdown を正本に、閲覧・編集(Markdown / ビジュアル)・履歴・書き出しで育てる。 | 2 | [SRS](../packages/features/manual/doc/SRS.md) | [SDD](../packages/features/manual/doc/SDD.md) |
 | `organization` | `packages/features/CLAUDE.md` の「organization」(単位・会社・事業所・部門部署・作業者・承認)を実装する機能プロジェクト。`package… | 7 | [SRS](../packages/features/organization/doc/SRS.md) | [SDD](../packages/features/organization/doc/SDD.md) |
@@ -310,7 +318,11 @@
 | `resource` | 資源 機能の実装(画面・ルート・ハンドラ)。アプリだけがこのパッケージに依存する。 | 6 | [SRS](../packages/features/resource/doc/SRS.md) | [SDD](../packages/features/resource/doc/SDD.md) |
 | `sales` | 営業 機能の実装(画面・ルート・ハンドラ)。アプリだけがこのパッケージに依存する。 | 4 | [SRS](../packages/features/sales/doc/SRS.md) | [SDD](../packages/features/sales/doc/SDD.md) |
 | `shared_master` | 共有マスタ(配送区分など複数のメニューにまたがるマスタ)の実装。 | 7 | [SRS](../packages/features/shared_master/doc/SRS.md) | [SDD](../packages/features/shared_master/doc/SDD.md) |
+| `simulation` | 生産シミュレーション(納期の調整・MRP の事前検証)。計算は factory_sim(決定的)、画面は MVVM(screen_mvvm)。 | 1 | [SRS](../packages/features/simulation/doc/SRS.md) | [SDD](../packages/features/simulation/doc/SDD.md) |
 | `system` | システム 機能の実装(画面・ルート・ハンドラ)。アプリだけがこのパッケージに依存する。 | 3 | [SRS](../packages/features/system/doc/SRS.md) | [SDD](../packages/features/system/doc/SDD.md) |
+| `trade_return` | 返品 機能の実装(受注明細・発注明細の行の操作「返品」。顧客からの返品・仕入先への返品)。アプリだけがこのパッケージに依存する。入っていなければ、受注・発注の台帳に操作は出ない。 | 1 | [SRS](../packages/features/trade_return/doc/SRS.md) | [SDD](../packages/features/trade_return/doc/SDD.md) |
+| `trade_shipping` | 出荷実績 機能の実装(出荷オーダー明細の行の操作「出荷実績を登録」)。アプリだけがこのパッケージに依存する。入っていなければ、出荷オーダーの台帳に操作は出ない。 | 1 | [SRS](../packages/features/trade_shipping/doc/SRS.md) | [SDD](../packages/features/trade_shipping/doc/SDD.md) |
+| `trade_supply` | 支給 機能の実装(受注明細・発注明細の行の操作「支給」。顧客からの支給予定・発注先への支給予定)。アプリだけがこのパッケージに依存する。入っていなければ、受注・発注の台帳に操作は出… | 1 | [SRS](../packages/features/trade_supply/doc/SRS.md) | [SDD](../packages/features/trade_supply/doc/SDD.md) |
 | `user_profile` | ログインユーザーの情報(顔写真)の表示と、自分のイメージの変更。画像は PocketBase の user_avatars。 | 1 | [SRS](../packages/features/user_profile/doc/SRS.md) | [SDD](../packages/features/user_profile/doc/SDD.md) |
 | `work_record` | 作業実績 機能の実装(画面・ルート・ハンドラ)。アプリだけがこのパッケージに依存する。 | 6 | [SRS](../packages/features/work_record/doc/SRS.md) | [SDD](../packages/features/work_record/doc/SDD.md) |
 

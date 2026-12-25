@@ -14,8 +14,8 @@ organization: `packages/features/CLAUDE.md` の「organization」(単位・会�
 | 項目 | 内容 |
 |---|---|
 | 場所 | `packages/features/organization` |
-| Dart ファイル(生成物を除く) | 30 |
-| `lib/src` の分け方 | `approval_defaults(1)`、`approval_steps(1)`、`dashboard(1)`、`entities(3)`、`graphql(11)`、`i18n(1)`、`page(7)` |
+| Dart ファイル(生成物を除く) | 31 |
+| `lib/src` の分け方 | `approval_defaults(1)`、`approval_steps(1)`、`dashboard(2)`、`entities(3)`、`graphql(11)`、`i18n(1)`、`page(7)` |
 | 多言語(slang) | あり |
 | example(単体で画面を確認するアプリ) | あり |
 | 使い方・画面イメージ(`doc/contents`) | 1 件 |
@@ -49,6 +49,9 @@ organization: `packages/features/CLAUDE.md` の「organization」(単位・会�
 | `staffCountMetricSource` | 関数 | アプリが`metricSourcesProvider`へ差し込む、従業員数の元。 | `lib/src/dashboard/staff_count_metric_source.dart` |
 | `ApprovalDefaultsDestination` | クラス | 標準の承認パターンの画面へ(会社情報の「承認」から開く。対象ごとに、登録が申請になる承認パターンを選ぶ)。 | `lib/src/page/approval_defaults_destination.dart` |
 | `ApprovalStepsDestination` | クラス | 承認の段の画面へ(承認パターンの台帳の行の操作「承認の段」から開く)。 | `lib/src/page/approval_steps_destination.dart` |
+| `staffCapabilityPanels` | 関数 | 担当者の力量のレーダーを作る(純粋な関数)。 | `lib/src/dashboard/organization_graph_sources.dart` |
+| `StaffCapabilityGraphSource` | クラス | 担当者の力量のレーダー(元)。日付で絞らない(範囲は使わない)。名称は使用言語 [locale] で引く。 | `lib/src/dashboard/organization_graph_sources.dart` |
+| `organizationGraphSources` | 関数 | アプリが `graphSourcesProvider` へ差し込む、組織のグラフの元(担当者の力量)。 | `lib/src/dashboard/organization_graph_sources.dart` |
 | `OrganizationPaths` | 抽象クラス |  | `lib/organization_paths.dart` |
 
 ## 4. デザインパターン
@@ -70,7 +73,7 @@ organization: `packages/features/CLAUDE.md` の「organization」(単位・会�
 
 ## 5. 依存関係
 
-- 依存先(ワークスペース内): `localized_values`、`view_responsiveness`、`feature_shared`、`access_control`、`baton_lib`、`dashboard_container`、`data_strategist`、`organization_model`、`pms_graphql`、`entity_screens`、`app_shell`、`loadux_lib`、`flgtable_lib`、`auth_files`
+- 依存先(ワークスペース内): `localized_values`、`view_responsiveness`、`feature_shared`、`access_control`、`baton_lib`、`dashboard_container`、`graph_provider`、`data_strategist`、`organization_model`、`pms_graphql`、`entity_screens`、`app_shell`、`loadux_lib`、`flgtable_lib`、`auth_files`
 - テスト用: `data_test_harness`、`logger_provider`、`theme_lib`
 - 利用元: `pms_app`(アプリ)、`access_control/example`(example)、`production_process/example`(example)、`quality/example`(example)、`quality_common/example`(example)、`resource/example`(example)、`work_record/example`(example)
 - 外部パッケージ: `flutter_riverpod`、`go_router`、`slang`、`gql`、`graphql`
@@ -100,7 +103,7 @@ organization: `packages/features/CLAUDE.md` の「organization」(単位・会�
 
 ## 8. テスト方針
 
-テストファイル: `test/approval_defaults_server_test.dart`(2)、`test/approval_defaults_test.dart`(7)、`test/approval_pattern_graphql_test.dart`(9)、`test/approval_pattern_server_test.dart`(2)、`test/approval_scope_graphql_test.dart`(8)、`test/approval_steps_test.dart`(11)、`test/company_home_test.dart`(4)、`test/organization_connection_test.dart`(3)、`test/organization_entities_test.dart`(4)、`test/site_test.dart`(2)、`test/staff_count_connection_test.dart`(6)、`test/staff_count_metric_source_test.dart`(2)、`test/staff_history_lookup_test.dart`(3)、`test/staff_icon_test.dart`(1)、`test/staff_repository_test.dart`(6)、`test/staff_user_action_test.dart`(2)、`test/user_display_lookup_test.dart`(5)
+テストファイル: `test/approval_defaults_server_test.dart`(2)、`test/approval_defaults_test.dart`(7)、`test/approval_pattern_graphql_test.dart`(9)、`test/approval_pattern_server_test.dart`(2)、`test/approval_scope_graphql_test.dart`(8)、`test/approval_steps_test.dart`(11)、`test/company_home_test.dart`(4)、`test/organization_connection_test.dart`(3)、`test/organization_entities_test.dart`(4)、`test/organization_graph_sources_test.dart`(1)、`test/site_test.dart`(2)、`test/staff_count_connection_test.dart`(6)、`test/staff_count_metric_source_test.dart`(2)、`test/staff_history_lookup_test.dart`(3)、`test/staff_icon_test.dart`(1)、`test/staff_repository_test.dart`(6)、`test/staff_user_action_test.dart`(2)、`test/user_display_lookup_test.dart`(5)
 
 データの取得元は `IDataRepository`(`data_strategist`)で受け、テストは `data_test_harness`(`dev_dependencies` だけ)の代役を使う。サーバーを使うテストは `serverTest`(接続できなければ中止)で、サーバーのデータは変えない。
 
