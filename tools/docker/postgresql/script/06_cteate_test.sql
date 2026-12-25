@@ -18341,6 +18341,20 @@ WITH og AS (
     WHERE NOT EXISTS (SELECT 1 FROM tests.trans_work_plan AS w
                       WHERE w.trans_purchase_detail_id = pd.trans_purchase_detail_id AND w.remove IS FALSE)
     UNION ALL
+    -- 外注工程の受入 (作業計画に結び付く発注明細)。品目は、作業計画 → 生産計画 → 資材計画の品目。最後の工程なら完成品
+    SELECT lg.trans_visiter_id, lg.depth, rp.item_id,
+           COALESCE(wp.sequence, 1) >= (SELECT MAX(COALESCE(w2.sequence, 1)) FROM tests.trans_work_plan AS w2
+                                        WHERE w2.trans_operations_plan_id = wp.trans_operations_plan_id AND w2.remove IS FALSE)
+    FROM tests.v_visiter_lineage AS lg
+    INNER JOIN tests.trans_purchase_rec_visiter AS prv
+        ON prv.trans_visiter_id = lg.ancestor_visiter_id AND prv.remove IS FALSE
+    INNER JOIN tests.trans_purchase_rec AS r
+        ON r.trans_purchase_rec_id = prv.trans_purchase_rec_id AND r.remove IS FALSE
+    INNER JOIN tests.trans_work_plan AS wp
+        ON wp.trans_purchase_detail_id = r.trans_purchase_detail_id AND wp.remove IS FALSE
+    INNER JOIN tests.trans_operations_plan AS op ON op.trans_operations_plan_id = wp.trans_operations_plan_id
+    INNER JOIN tests.trans_resource_plan AS rp ON rp.trans_resource_plan_id = op.trans_resource_plan_id
+    UNION ALL
     SELECT lg.trans_visiter_id, lg.depth, rp.item_id,
            COALESCE(wp.sequence, 1) >= (SELECT MAX(COALESCE(w2.sequence, 1)) FROM tests.trans_work_plan AS w2
                                         WHERE w2.trans_operations_plan_id = wp.trans_operations_plan_id AND w2.remove IS FALSE)
