@@ -338,6 +338,14 @@ DB のビュー(`06_cteate_test.sql`)が計算し、アプリ(`packages/features
 1.  更新者(`update_user_id`・`update_user_history_id`)は、ログイン中のユーザーの ID を保持している状態(認証のセッション。`pbapi` の `SessionService.current.appUserId` = アプリの DB の担当者の ID)から貰う。履歴の ID は、その担当者の最新の履歴を、`organization_model` の生成モデル(`StaffHistoryLatestPage`。`organization` 機能の `staffHistoryLookup` が包む)で引く。アプリの `currentUserHolderProvider`(`CurrentUserHolder`。言語コードは `localeProvider` から呼ぶたびに取り直す)を、`auditUserProvider` が取得元の `auditUser` の形にして渡す(`pms_graphql` の `AuditUserResolver` は、テストの道具(`data_test_harness`)だけが使う)。ミューテーションの Edit・Remove に更新者を含めるには、YAML の定義に `withUpdater: true` を付ける(生成器。既定では監査列を含めない)。DB のトリガーで埋める方式は採らない。 ログイン中のユーザーの状態は `packages/core/current_user`(`CurrentUserHolder`。認証側は `IUserIdentitySource`、データ側は履歴の ID を引く関数。アプリが `pbapi`・GraphQL をつなぐ。権限は保持しない)。
 1.  詳細(マスタごとの本体の列、取得元の取り込み手順、DB への依頼)は `tools/docker/postgresql/issue/20261115_0001.md`。
 
+## DB への適用(DDL)
+
+DB の定義を変える DDL(`tools/docker/postgresql/test/YYYYMMDD_NNNN_xxx_ddl.sql` と、SQL のテスト `_test.sql`)を DB へ適用するときは、次の 3 つを必ず一緒に行う。DDL だけを流して終わらせない。
+
+1.  **PERO へ適用する**: 同じ内容を ER ツールのデータ `tools/database/ER/pms_test.pero` に入れ、`tools/docker/postgresql/script/06_cteate_test.sql` へ出力する(ER ツールが使えないときは、PERO の JSON へ文字列の挿入で入れ、06 へは同じ本文を同じ位置に入れる。JSON を読み直して書き出さない。書式が変わる)。関数は `dependsOnTableIds`(使う表・ビューの ID。戻り値の表を含む。空だと表より前に出力されて作成に失敗する)・`args`(署名。空だとコメントが付かない)・`comment` を入れ、新しい ID は `nextId` から採り、`nextId` を進める。ビューの本文(`viewType: sql`)は `SELECT` から始め、列のコメントは `postQuery` に書く。
+1.  **PERO のデータが適切かを調べる**(結果は `doc/log` に残す): ①PERO の関数の本文・コメントが、DDL と 06 の本文と一致する(空白を除いて比べる)。②列の型・精度・NULL 可・既定値が PERO・DDL・06 で同じ。③ID が重複せず、`nextId` が最大の ID より大きい。④関数の `dependsOnTableIds` が空でなく、使うビュー・表を含む。⑤**空のクラスタ**(別のポートで `initdb`。ロールはクラスタ全体のものなので、同じクラスタに別の DB を作らない)に `script` の SQL(01 → 09。CI の `server-tests.yml` と同じ環境変数)を流して作った DB と、DDL を当てた DB を、`tools/docker/postgresql/schema_fingerprint.sql` の出力の diff で比べ、差が無い(権限の差は、DDL を当てた側が 09 を流していないだけ。下の 3)。ビューの本文の md5 は、PostgreSQL の出力の違い(列の別名 `AS text` など)だけで変わることがあるため、差が出たら本文を見て判断する。
+1.  **ほかの環境(検証用・本番)へ**: DDL を番号順に流し、最後に `09_grant_test.sql` を流す(冪等。新しいオブジェクトの所有者を `APP_OWNER_ID` へ付け替え、一般ユーザー・管理者へ権限を付ける。DDL は実行したユーザーが所有者になり、権限が付かないため、09 を流さないと一般ユーザーがビューを読めない)。流したあと、PostGraphile を再起動し(新しい関数・ビューを出すため)、`melos run gql:schema` → `melos run gql` で画面用スキーマを更新して差分をコミットする(CI の「コミット済みの .graphql・スキーマとのずれ」で止まる)。接続先の資格情報はソース・Git・ログに書かない。
+
 ## 文書の公開・承認スタンプ・アプリの設定
 
 文書(`mstr_document`)の公開の判定・承認の登録・承認スタンプ・PDF の設定の決定事項。経緯は `issue/202611.md#20261121_0001`。DB の正は `06_cteate_test.sql`。
