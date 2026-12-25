@@ -6,14 +6,14 @@ import 'package:return_model/return_model.dart';
 import '../entities/return_history_definition.dart';
 import 'return_operation_repositories.dart';
 
-/// 返品の履歴の台帳の取得元(GraphQL 版。読み取り専用)。
+/// 返品の履歴の台帳の取得元(GraphQL 版。読み取り専用。DB のビュー `v_return_history`)。
 ///
-/// 返品明細(`ReturnDetailPage`)を、伝票(`ReturnPage`)の返品日・相手先・区分とつないで 1 行にする。
-/// 区分の名称と向き(`receive`)は、返品区分の選択肢の取得元(`ReturnKindRepository`)から引く。
-/// 返品日の新しい順(DB で並べ、伝票を 50 件ずつ読んで、ページ分けする。抽出条件・並び順は無視する)。
+/// 1 行 = 返品明細。伝票の返品日・相手先・区分の向き(`receive`)は、ビューが DB でつなぐ。
+/// 返品日の新しい順の並べ替え・ページ分け・絞り込み(品目・相手先・向き)も DB で行う。
+/// 区分の名称だけ、返品区分の選択肢の取得元(`ReturnKindRepository`)から引く。検索・並べ替えの条件は無視する。
 ///
-/// パターン: Adapter(明細と伝票の行 → 画面の [EntityRecord])
-class ReturnHistoryRepository implements IEntityRepository {
+/// パターン: Adapter(ビューの行 → 画面の [EntityRecord])
+class ReturnHistoryRepository implements IFilterableEntityRepository {
   ReturnHistoryRepository(this._client, this._kinds);
 
   final GraphQLClient _client;
@@ -24,87 +24,49 @@ class ReturnHistoryRepository implements IEntityRepository {
   @override
   EntityDefinition get definition => returnHistoryDefinition;
 
-  /// 伝票を返品日の新しい順に [_headerPage] 件ずつ DB から取り、その伝票の明細だけを引いて、
-  /// [skip] 行を飛ばして [take] 行そろうまで続ける(全件を読まない)。
-  Future<List<EntityRecord>> _read({required int take, int skip = 0, String? detailId}) async {
+  Future<List<EntityRecord>> _read(int first, int offset, {Input$VReturnHistoryFilter? filter}) async {
+    final result = await _client.query$ReturnHistoryPageRead(
+      Options$Query$ReturnHistoryPageRead(
+        variables: Variables$Query$ReturnHistoryPageRead(
+          first: first,
+          offset: offset,
+          filter: filter,
+          orderBy: [Enum$VReturnHistoriesOrderBy.RETURN_AT_DESC, Enum$VReturnHistoriesOrderBy.TRANS_RETURN_DETAIL_ID_DESC],
+        ),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    final nodes = (result.parsedData?.allVReturnHistories?.nodes ?? const <Query$ReturnHistoryPageRead$allVReturnHistories$nodes?>[])
+        .whereType<Query$ReturnHistoryPageRead$allVReturnHistories$nodes>()
+        .toList();
+    if (nodes.isEmpty) return const [];
+    // 区分の名称
     final kindName = <String, String>{};
-    final kindReceive = <String, bool>{};
     for (final k in _kinds) {
       for (final r in await k.find(take: 200)) {
         kindName[r.id] = r.valueOf('name');
-        kindReceive[r.id] = k.receive;
       }
     }
-    final out = <EntityRecord>[];
-    var seen = 0;
-    var offset = 0;
-    while (out.length < take) {
-      final heads = await _client.query$ReturnPageRead(
-        Options$Query$ReturnPageRead(
-          variables: Variables$Query$ReturnPageRead(
-            first: _headerPage,
-            offset: offset,
-            orderBy: [Enum$TransReturnsOrderBy.RETURN_AT_DESC, Enum$TransReturnsOrderBy.PRIMARY_KEY_DESC],
-          ),
-          fetchPolicy: FetchPolicy.noCache,
+    return [
+      for (final n in nodes)
+        EntityRecord(
+          id: n.transReturnDetailId,
+          values: {
+            'return_at': _date(n.returnAt),
+            'code': n.code ?? '',
+            'receive': n.receive == true ? flagOn : '',
+            'return_kind': kindName[n.returnKindId] ?? '',
+            'stakeholder': n.stakeholderId ?? '',
+            'item': n.itemId ?? '',
+            'quantity': _number(n.quantity),
+            'replacement': n.replacement == true ? flagOn : '',
+            'reason': n.reason ?? '',
+          },
         ),
-      );
-      final he = heads.exception;
-      if (he != null) throw he;
-      final headNodes = (heads.parsedData?.allTransReturns?.nodes ?? const <Query$ReturnPageRead$allTransReturns$nodes?>[])
-          .whereType<Query$ReturnPageRead$allTransReturns$nodes>()
-          .toList();
-      if (headNodes.isEmpty) break;
-      final byId = {for (final h in headNodes) h.transReturnId: h};
-      final details = await _client.query$ReturnDetailPageRead(
-        Options$Query$ReturnDetailPageRead(
-          variables: Variables$Query$ReturnDetailPageRead(
-            first: 100000,
-            filter: Input$TransReturnDetailFilter(
-              transReturnId: Input$UUIDFilter($in: byId.keys.toList()),
-              transReturnDetailId: detailId == null ? null : Input$UUIDFilter(equalTo: detailId),
-            ),
-          ),
-          fetchPolicy: FetchPolicy.noCache,
-        ),
-      );
-      final de = details.exception;
-      if (de != null) throw de;
-      final detailNodes = (details.parsedData?.allTransReturnDetails?.nodes ?? const [])
-          .whereType<Query$ReturnDetailPageRead$allTransReturnDetails$nodes>()
-          .toList();
-      // 伝票の順(返品日の新しい順)に明細をならべる
-      final order = {for (var i = 0; i < headNodes.length; i++) headNodes[i].transReturnId: i};
-      detailNodes.sort((x, y) => (order[x.transReturnId] ?? 0).compareTo(order[y.transReturnId] ?? 0));
-      for (final d in detailNodes) {
-        final h = byId[d.transReturnId];
-        if (h == null) continue;
-        if (seen++ < skip) continue;
-        if (out.length >= take) break;
-        out.add(
-          EntityRecord(
-            id: d.transReturnDetailId,
-            values: {
-              'return_at': _date(h.returnAt),
-              'code': h.code ?? '',
-              'receive': kindReceive[h.returnKindId] == true ? flagOn : '',
-              'return_kind': kindName[h.returnKindId] ?? '',
-              'stakeholder': h.stakeholderId,
-              'item': d.itemId,
-              'quantity': _number(d.quantity),
-              'replacement': d.replacement == true ? flagOn : '',
-              'reason': h.reason ?? '',
-            },
-          ),
-        );
-      }
-      if (headNodes.length < _headerPage) break;
-      offset += _headerPage;
-    }
-    return out;
+    ];
   }
-
-  static const _headerPage = 50;
 
   static String _date(Object? v) {
     final s = v == null ? '' : '$v';
@@ -124,12 +86,40 @@ class ReturnHistoryRepository implements IEntityRepository {
     int skip = 0,
     Expression? predicate,
     SortExpression? orders,
-  }) async {
-    return _read(take: take, skip: skip);
+  }) => _read(take, skip);
+
+  /// 品目(`item`)・相手先(`stakeholder`)・向き(`receive`)の絞り込みを DB へ渡す。ほかの項目は取得後に画面が絞る。
+  @override
+  Future<List<EntityRecord>> findFiltered(Map<String, String> filter, {required int take}) async {
+    String? id(String key) {
+      final v = filter[key];
+      return v == null || v.isEmpty ? null : v;
+    }
+
+    final item = id('item');
+    final stakeholder = id('stakeholder');
+    final receive = filter['receive'];
+    final rows = await _read(
+      take,
+      0,
+      filter: Input$VReturnHistoryFilter(
+        itemId: item == null ? null : Input$UUIDFilter(equalTo: item),
+        stakeholderId: stakeholder == null ? null : Input$UUIDFilter(equalTo: stakeholder),
+        receive: receive == null ? null : Input$BooleanFilter(equalTo: receive == flagOn),
+      ),
+    );
+    return [
+      for (final r in rows)
+        if (filter.entries.every((e) => r.valueOf(e.key) == e.value)) r,
+    ];
   }
 
   @override
-  Future<EntityRecord?> findById(String id) async => (await _read(take: 1, detailId: id)).firstOrNull;
+  Future<EntityRecord?> findById(String id) async => (await _read(
+    1,
+    0,
+    filter: Input$VReturnHistoryFilter(transReturnDetailId: Input$UUIDFilter(equalTo: id)),
+  )).firstOrNull;
 
   @override
   Future<List<EntityRecord>> findByParent(String? parentId) async => const [];

@@ -334,6 +334,40 @@ enum TransReturnsOrderBy {
   PRIMARY_KEY_DESC
 }
 
+enum VReturnHistoriesOrderBy {
+  NATURAL
+  TRANS_RETURN_DETAIL_ID_ASC
+  TRANS_RETURN_DETAIL_ID_DESC
+  TRANS_RETURN_ID_ASC
+  TRANS_RETURN_ID_DESC
+  CODE_ASC
+  CODE_DESC
+  RETURN_AT_ASC
+  RETURN_AT_DESC
+  RETURN_KIND_ID_ASC
+  RETURN_KIND_ID_DESC
+  RECEIVE_ASC
+  RECEIVE_DESC
+  STAKEHOLDER_ID_ASC
+  STAKEHOLDER_ID_DESC
+  TRANS_ORDER_ID_ASC
+  TRANS_ORDER_ID_DESC
+  TRANS_PURCHASE_ID_ASC
+  TRANS_PURCHASE_ID_DESC
+  ITEM_ID_ASC
+  ITEM_ID_DESC
+  QUANTITY_ASC
+  QUANTITY_DESC
+  REPLACEMENT_ASC
+  REPLACEMENT_DESC
+  REASON_ASC
+  REASON_DESC
+  SYMBOL_ASC
+  SYMBOL_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
 type CreateTransReturnDetailPayload {
   transReturnDetail: TransReturnDetail
 }
@@ -387,6 +421,7 @@ type Query {
   allTransReturns(first: Int, offset: Int, orderBy: [TransReturnsOrderBy!] = [PRIMARY_KEY_ASC], filter: TransReturnFilter): TransReturnsConnection
   allTransReturnDetails(first: Int, offset: Int, orderBy: [TransReturnDetailsOrderBy!] = [PRIMARY_KEY_ASC], filter: TransReturnDetailFilter): TransReturnDetailsConnection
   allTransReturnVisiters(first: Int, offset: Int, orderBy: [TransReturnVisitersOrderBy!] = [PRIMARY_KEY_ASC], filter: TransReturnVisiterFilter): TransReturnVisitersConnection
+  allVReturnHistories(first: Int, offset: Int, orderBy: [VReturnHistoriesOrderBy!] = [PRIMARY_KEY_ASC], filter: VReturnHistoryFilter): VReturnHistoriesConnection
 }
 
 type ReturnRegisterPayload {
@@ -538,6 +573,29 @@ type UpdateTransReturnVisiterPayload {
   transReturnVisiter: TransReturnVisiter
 }
 
+type VReturnHistoriesConnection {
+  nodes: [VReturnHistory]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type VReturnHistory {
+  transReturnDetailId: UUID!
+  transReturnId: UUID
+  code: String
+  returnAt: Datetime
+  returnKindId: UUID
+  receive: Boolean
+  stakeholderId: UUID
+  transOrderId: UUID
+  transPurchaseId: UUID
+  itemId: UUID
+  quantity: BigFloat
+  replacement: Boolean
+  reason: String
+  symbol: String
+}
+
 input BigFloatFilter {
   isNull: Boolean
   equalTo: BigFloat
@@ -619,6 +677,7 @@ input MstrReturnKindFilter {
   updateUserHistoryId: UUIDFilter
   remove: BooleanFilter
   historyMstrReturnKindsByMstrReturnKindIdExist: Boolean
+  vReturnHistoriesByReturnKindIdExist: Boolean
   sharedAppellationByNames: SharedAppellationFilter
   historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
   and: [MstrReturnKindFilter!]
@@ -1016,6 +1075,7 @@ input TransReturnDetailFilter {
   updateUserHistoryId: UUIDFilter
   remove: BooleanFilter
   transReturnVisitersByTransReturnDetailIdExist: Boolean
+  vReturnHistoryByTransReturnDetailIdExists: Boolean
   transOrderDetailByTransOrderDetailIdExists: Boolean
   transShippingOrderDetailRecordByTransShippingOrderDetailRecordIdExists: Boolean
   transPurchaseDetailByTransPurchaseDetailIdExists: Boolean
@@ -1069,6 +1129,7 @@ input TransReturnFilter {
   updateUserHistoryId: UUIDFilter
   remove: BooleanFilter
   transReturnDetailsByTransReturnIdExist: Boolean
+  vReturnHistoriesByTransReturnIdExist: Boolean
   transOrderByTransOrderIdExists: Boolean
   transPurchaseByTransPurchaseIdExists: Boolean
   transPlanChangeByTransPlanChangeIdExists: Boolean
@@ -1157,4 +1218,29 @@ input UpdateTransReturnDetailByTransReturnDetailIdInput {
 input UpdateTransReturnVisiterByTransReturnVisiterIdInput {
   transReturnVisiterPatch: TransReturnVisiterPatch!
   transReturnVisiterId: UUID!
+}
+
+input VReturnHistoryFilter {
+  transReturnDetailId: UUIDFilter
+  transReturnId: UUIDFilter
+  code: StringFilter
+  returnAt: DatetimeFilter
+  returnKindId: UUIDFilter
+  receive: BooleanFilter
+  stakeholderId: UUIDFilter
+  transOrderId: UUIDFilter
+  transPurchaseId: UUIDFilter
+  itemId: UUIDFilter
+  quantity: BigFloatFilter
+  replacement: BooleanFilter
+  reason: StringFilter
+  symbol: StringFilter
+  transReturnDetailByTransReturnDetailIdExists: Boolean
+  transReturnByTransReturnIdExists: Boolean
+  mstrReturnKindByReturnKindIdExists: Boolean
+  mstrStakeholderByStakeholderIdExists: Boolean
+  mstrItemByItemIdExists: Boolean
+  and: [VReturnHistoryFilter!]
+  or: [VReturnHistoryFilter!]
+  not: VReturnHistoryFilter
 }

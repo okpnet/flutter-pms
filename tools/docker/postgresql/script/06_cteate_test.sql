@@ -25734,6 +25734,37 @@ COMMENT ON VIEW tests.v_supply_inspectable IS '@primaryKey trans_visiter_id
 @foreignKey (trans_order_detail_id) references trans_order_detail (trans_order_detail_id)
 検品待ちのロット(顧客支給の受入のあと、仮止めのまま、支給異常にまだつながっていない)。1 行 = ロット。検品は supply_inspect。';
 
+CREATE VIEW tests.v_return_history AS
+SELECT
+    d.trans_return_detail_id
+    , d.trans_return_id
+    , r.code
+    , r.return_at
+    , r.return_kind_id
+    , k.receive
+    , r.stakeholder_id
+    , r.trans_order_id
+    , r.trans_purchase_id
+    , d.item_id
+    , d.quantity
+    , d.replacement
+    , r.reason
+    , d.symbol
+FROM tests.trans_return_detail AS d
+INNER JOIN tests.trans_return AS r
+    ON r.trans_return_id = d.trans_return_id AND r.remove IS FALSE
+INNER JOIN tests.mstr_return_kind AS k
+    ON k.mstr_return_kind_id = r.return_kind_id
+WHERE d.remove IS FALSE;
+
+COMMENT ON VIEW tests.v_return_history IS '@primaryKey trans_return_detail_id
+@foreignKey (trans_return_detail_id) references trans_return_detail (trans_return_detail_id)
+@foreignKey (trans_return_id) references trans_return (trans_return_id)
+@foreignKey (return_kind_id) references mstr_return_kind (mstr_return_kind_id)
+@foreignKey (stakeholder_id) references mstr_stakeholder (mstr_stakeholder_id)
+@foreignKey (item_id) references mstr_item (mstr_item_id)
+返品の履歴。1 行 = 返品明細(取り消していない伝票・明細だけ)。receive は返品区分の向き(true = 顧客からの返品、false = 仕入先・外注先への返品)。';
+
 CREATE VIEW tests.v_item_valuation AS
 SELECT
     v.item_id

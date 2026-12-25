@@ -808,6 +808,7 @@ input MstrItemFilter {
   vPurchaseRecAmountsByItemIdExist: Boolean
   vRegisterTargetsByItemIdExist: Boolean
   vResourcePlanCoveragesByItemIdExist: Boolean
+  vReturnHistoriesByItemIdExist: Boolean
   vSalesRecordsByMstrItemIdExist: Boolean
   vShippingDeliveryCompliancesByMstrItemIdExist: Boolean
   vShippingOrderStatusesByMstrItemIdExist: Boolean

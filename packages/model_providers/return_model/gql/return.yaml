@@ -173,3 +173,25 @@ ReturnPurchaseContextPage:
   columns:
     - trans_purchase_id
     - stakeholder_id
+
+# 返品の履歴の台帳(DB のビュー v_return_history。1 行 = 返品明細。伝票の返品日・相手先・区分の向き(receive)をつないだもの)。
+# 返品日の並べ替え・ページ分け・絞り込みを DB で行う。取り消した伝票・明細は含まれない。
+ReturnHistoryPage:
+  kind: read
+  from: v_return_history
+  filter: true
+  columns:
+    - trans_return_detail_id
+    - trans_return_id
+    - code
+    - return_at
+    - return_kind_id
+    - receive
+    - stakeholder_id
+    - trans_order_id
+    - trans_purchase_id
+    - item_id
+    - quantity
+    - replacement
+    - reason
+    - symbol

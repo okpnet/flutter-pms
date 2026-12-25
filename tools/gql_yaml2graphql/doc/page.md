@@ -589,6 +589,7 @@
         +   Return 台帳[ReturnPage]
         +   ReturnDetail 台帳[ReturnDetailPage]
         +   ReturnVisiter 台帳[ReturnVisiterPage]
+        +   ReturnHistory 台帳[ReturnHistoryPage]
         +   Return 情報[ReturnPageEdit]
         +   ReturnDetail 情報[ReturnDetailPageEdit]
         +   ReturnVisiter 情報[ReturnVisiterPageEdit]

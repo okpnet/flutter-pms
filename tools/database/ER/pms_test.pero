@@ -2,7 +2,7 @@
   "formatVersion": 3,
   "appVersion": "0.1.0",
   "id": 538067658,
-  "nextId": 6426,
+  "nextId": 6427,
   "properties": {
     "outputFileName": "pms_test",
     "outputFolder": "",
@@ -68664,6 +68664,30 @@
       },
       "sql": {
         "sql": "SELECT\n    vv.trans_visiter_id\n    , vv.symbol\n    , vv.item_id\n    , vv.item_code\n    , vv.quantity\n    , sd.trans_supply_detail_id\n    , sd.trans_order_detail_id\n    , sd.trans_purchase_detail_id\nFROM tests.v_visiter_valuation AS vv\nINNER JOIN tests.trans_supply_visiter AS sv\n    ON sv.trans_visiter_id = vv.trans_visiter_id AND sv.remove IS FALSE\nINNER JOIN tests.trans_supply_detail AS sd\n    ON sd.trans_supply_detail_id = sv.trans_supply_detail_id AND sd.remove IS FALSE\nINNER JOIN tests.trans_supply AS sp\n    ON sp.trans_supply_id = sd.trans_supply_id AND sp.remove IS FALSE AND sp.receive IS TRUE\nWHERE vv.held\n  AND NOT EXISTS (SELECT 1 FROM tests.trans_complaint_visiter AS cv\n                  WHERE cv.trans_visiter_id = vv.trans_visiter_id AND cv.remove IS FALSE)"
+      },
+      "preQuery": "",
+      "postQuery": ""
+    },
+    {
+      "id": 6426,
+      "kind": "view",
+      "logicalName": "",
+      "physicalName": "v_return_history",
+      "comment": "@primaryKey trans_return_detail_id\n@foreignKey (trans_return_detail_id) references trans_return_detail (trans_return_detail_id)\n@foreignKey (trans_return_id) references trans_return (trans_return_id)\n@foreignKey (return_kind_id) references mstr_return_kind (mstr_return_kind_id)\n@foreignKey (stakeholder_id) references mstr_stakeholder (mstr_stakeholder_id)\n@foreignKey (item_id) references mstr_item (mstr_item_id)\n返品の履歴。1 行 = 返品明細(取り消していない伝票・明細だけ)。receive は返品区分の向き(true = 顧客からの返品、false = 仕入先・外注先への返品)。",
+      "locked": false,
+      "viewType": "sql",
+      "join": {
+        "sources": [],
+        "columns": [],
+        "where": ""
+      },
+      "function": {
+        "methodId": null,
+        "args": [],
+        "columns": []
+      },
+      "sql": {
+        "sql": "SELECT\n    d.trans_return_detail_id\n    , d.trans_return_id\n    , r.code\n    , r.return_at\n    , r.return_kind_id\n    , k.receive\n    , r.stakeholder_id\n    , r.trans_order_id\n    , r.trans_purchase_id\n    , d.item_id\n    , d.quantity\n    , d.replacement\n    , r.reason\n    , d.symbol\nFROM tests.trans_return_detail AS d\nINNER JOIN tests.trans_return AS r\n    ON r.trans_return_id = d.trans_return_id AND r.remove IS FALSE\nINNER JOIN tests.mstr_return_kind AS k\n    ON k.mstr_return_kind_id = r.return_kind_id\nWHERE d.remove IS FALSE"
       },
       "preQuery": "",
       "postQuery": ""

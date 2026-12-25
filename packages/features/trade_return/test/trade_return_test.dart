@@ -243,25 +243,16 @@ void main() {
 
 
   group('返品の履歴の台帳', () {
-    test('明細に、伝票の返品日・相手先と、区分の名称・向き(boolean)をつなぐ。新しい返品日が先。書き込みは無い', () async {
+    test('ビューの行を 1 行ずつ出す。返品日の新しい順・ページ分け・絞り込みは DB へ渡す。書き込みは無い', () async {
       final base = _link();
       final link = _FakeLink({
         ...base.responses,
-        'ReturnDetailPageRead': (_) => {
-          'allTransReturnDetails': {
+        // DB が返品日の新しい順に並べて返す
+        'ReturnHistoryPageRead': (_) => {
+          'allVReturnHistories': {
             'nodes': [
-              {'transReturnDetailId': 'd-1', 'transReturnId': 'h-1', 'itemId': 'i-1', 'quantity': '2.00', 'replacement': true},
-              {'transReturnDetailId': 'd-2', 'transReturnId': 'h-2', 'itemId': 'i-2', 'quantity': '5', 'replacement': false},
-              {'transReturnDetailId': 'd-3', 'transReturnId': 'none', 'itemId': 'i-3', 'quantity': '1'},
-            ],
-          },
-        },
-        'ReturnPageRead': (_) => {
-          'allTransReturns': {
-            'nodes': [
-              // DB が返品日の新しい順に並べて返す
-              {'transReturnId': 'h-2', 'code': 'R-2', 'returnKindId': 'kind-1', 'returnAt': '2026-12-10T00:00:00', 'stakeholderId': 'c-2', 'staffId': 's-1'},
-              {'transReturnId': 'h-1', 'code': 'R-1', 'returnKindId': 'kind-1', 'returnAt': '2026-12-01T00:00:00', 'stakeholderId': 'c-1', 'reason': '不良', 'staffId': 's-1'},
+              {'transReturnDetailId': 'd-2', 'transReturnId': 'h-2', 'code': 'R-2', 'returnAt': '2026-12-10T00:00:00', 'returnKindId': 'kind-1', 'receive': false, 'stakeholderId': 'c-2', 'itemId': 'i-2', 'quantity': '5', 'replacement': false},
+              {'transReturnDetailId': 'd-1', 'transReturnId': 'h-1', 'code': 'R-1', 'returnAt': '2026-12-01T00:00:00', 'returnKindId': 'kind-1', 'receive': true, 'stakeholderId': 'c-1', 'itemId': 'i-1', 'quantity': '2.00', 'replacement': true, 'reason': '不良'},
             ],
           },
         },
@@ -273,22 +264,26 @@ void main() {
         ReturnKindRepository(returnKindDefinition(returnKindSendKey), client, language, receive: false),
       ];
       final repo = ReturnHistoryRepository(client, kinds);
-      final rows = await repo.find(take: 10);
-      expect(rows.map((r) => r.id), ['d-2', 'd-1']); // 伝票の無い明細は出さない
-      // 並べ替えとページ分けは DB へ渡す
-      final headCall = link.calls.firstWhere((c) => c.name == 'ReturnPageRead');
-      expect(headCall.variables['orderBy'], ['RETURN_AT_DESC', 'PRIMARY_KEY_DESC']);
-      expect(headCall.variables['offset'], 0);
-      final skipped = await repo.find(take: 10, skip: 1);
-      expect(skipped.map((r) => r.id), ['d-1']);
-      final one = await repo.find(take: 1);
-      expect(one.map((r) => r.id), ['d-2']);
+      final rows = await repo.find(take: 10, skip: 20);
+      expect(rows.map((r) => r.id), ['d-2', 'd-1']);
+      final call = link.calls.firstWhere((c) => c.name == 'ReturnHistoryPageRead');
+      expect(call.variables['orderBy'], ['RETURN_AT_DESC', 'TRANS_RETURN_DETAIL_ID_DESC']);
+      expect(call.variables['first'], 10);
+      expect(call.variables['offset'], 20);
       expect(rows.last.values['return_at'], '2026-12-01');
+      expect(rows.last.values['receive'], flagOn);
+      expect(rows.first.values['receive'], '');
       expect(rows.last.values['return_kind'], '不良返品');
       expect(rows.last.values['quantity'], '2');
       expect(rows.last.values['replacement'], flagOn);
       expect(rows.last.values['stakeholder'], 'c-1');
       expect(rows.last.values['reason'], '不良');
+      // 絞り込み(品目・相手先・向き)は DB へ渡す
+      await repo.findFiltered({'item': 'i-1', 'stakeholder': 'c-1', 'receive': flagOn}, take: 50);
+      final filtered = link.calls.lastWhere((c) => c.name == 'ReturnHistoryPageRead').variables['filter'] as Map;
+      expect(filtered['itemId'], {'equalTo': 'i-1'});
+      expect(filtered['stakeholderId'], {'equalTo': 'c-1'});
+      expect(filtered['receive'], {'equalTo': true});
       expect(returnHistoryDefinition.viewOnly, isTrue);
       expect(const TradeReturnModule().menuGroupId, 'trade_return');
       expect(() => repo.save(rows.first), throwsUnsupportedError);

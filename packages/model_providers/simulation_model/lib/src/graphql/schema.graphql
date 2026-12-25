@@ -714,6 +714,7 @@ input MstrStakeholderFilter {
   vPurchaseDeliveryCompliancesBySupplierIdExist: Boolean
   vPurchaseDetailAmountsBySupplierIdExist: Boolean
   vPurchaseRecAmountsBySupplierIdExist: Boolean
+  vReturnHistoriesByStakeholderIdExist: Boolean
   vSalesRecordsByCustomerIdExist: Boolean
   vShippingDeliveryCompliancesByCustomerIdExist: Boolean
   vShippingOrderStatusesByCustomerIdExist: Boolean
