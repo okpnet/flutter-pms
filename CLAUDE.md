@@ -340,7 +340,7 @@ DB のビュー(`06_cteate_test.sql`)が計算し、アプリ(`packages/features
 
 ## DB への適用(DDL)
 
-DB の定義を変える DDL(`tools/docker/postgresql/test/YYYYMMDD_NNNN_xxx_ddl.sql` と、SQL のテスト `_test.sql`)を DB へ適用するときは、次の 3 つを必ず一緒に行う。DDL だけを流して終わらせない。
+DB の定義を変える DDL(`tools/docker/postgresql/test/YYYYMMDD_NNNN_xxx_ddl.sql` と、SQL のテスト `_test.sql`)を DB へ適用するときは、次の 3 つを必ず一緒に行う。DDL だけを流して終わらせない。**PERO に適用できない形式の DDL は作らない**(PERO のデータから `06_cteate_test.sql` を作り直したとき、同じ DB が再現できなくなるため。表・列・制約・索引・関数・トリガー・ビューのいずれも、PERO に入れられる形で書く)。
 
 1.  **PERO へ適用する**: 同じ内容を ER ツールのデータ `tools/database/ER/pms_test.pero` に入れ、`tools/docker/postgresql/script/06_cteate_test.sql` へ出力する(ER ツールが使えないときは、PERO の JSON へ文字列の挿入で入れ、06 へは同じ本文を同じ位置に入れる。JSON を読み直して書き出さない。書式が変わる)。関数は `dependsOnTableIds`(使う表・ビューの ID。戻り値の表を含む。空だと表より前に出力されて作成に失敗する)・`args`(署名。空だとコメントが付かない)・`comment` を入れ、新しい ID は `nextId` から採り、`nextId` を進める。ビューの本文(`viewType: sql`)は `SELECT` から始め、列のコメントは `postQuery` に書く。
 1.  **PERO のデータが適切かを調べる**(結果は `doc/log` に残す): ①PERO の関数の本文・コメントが、DDL と 06 の本文と一致する(空白を除いて比べる)。②列の型・精度・NULL 可・既定値が PERO・DDL・06 で同じ。③ID が重複せず、`nextId` が最大の ID より大きい。④関数の `dependsOnTableIds` が空でなく、使うビュー・表を含む。⑤**空のクラスタ**(別のポートで `initdb`。ロールはクラスタ全体のものなので、同じクラスタに別の DB を作らない)に `script` の SQL(01 → 09。CI の `server-tests.yml` と同じ環境変数)を流して作った DB と、DDL を当てた DB を、`tools/docker/postgresql/schema_fingerprint.sql` の出力の diff で比べ、差が無い(権限の差は、DDL を当てた側が 09 を流していないだけ。下の 3)。ビューの本文の md5 は、PostgreSQL の出力の違い(列の別名 `AS text` など)だけで変わることがあるため、差が出たら本文を見て判断する。

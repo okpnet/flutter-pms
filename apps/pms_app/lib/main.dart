@@ -43,22 +43,10 @@ Future<void> main() async {
         ...dashboardOverrides(),
         //ログインユーザーの表示(名前・所属・顔写真)
         ...userSummaryOverrides(),
-        //マニュアル(Wiki)の編集権限(管理者だけ)
-        ...manualOverrides(),
-        ...approvalOverrides(),
-        ...announcementOverrides(),
-        //金額の通貨の表示(設定の currency。無ければ日本円)
-        ...moneyOverrides(),
-        ...exchangeOverrides(),
-        //帳票(レポートマスタ)の管理(画面の標準にする)は管理者だけ
-        ...reportOverrides(),
-        ...simulationOverrides(),
-        ...mrpOverrides(),
-        ...barcodeOverrides(),
         //ファイルの項目の出し入れ(PocketBase の共有ファイル)
         entityFileTransferProvider.overrideWith(PocketBaseEntityFileTransfer.new),
-        //画面の取得元(GRAPHQL_URL を指定したときだけ GraphQL 版)
-        ...graphqlOverrides(),
+        //機能ごとの上書き・画面の取得元(GRAPHQL_URL を指定したときだけ GraphQL 版)。機能の追加・削除は app_features.dart の 1 か所
+        ...appFeatureOverrides(),
         //PocketBase への接続(POCKETBASE_URL を指定したときだけ)
         ...pocketbase,
         //使用言語は実行環境(OS)に従う。設定画面で変更できる

@@ -10,7 +10,7 @@ void main() {
   pocketbaseTests();
 
   test('GRAPHQL_URL が未指定のときは、取得元を差し替えない(サンプルのまま)', () {
-    final container = ProviderContainer(overrides: graphqlOverrides());
+    final container = ProviderContainer(overrides: appFeatureOverrides());
     addTearDown(container.dispose);
     expect(graphqlUrl, isEmpty);
     expect(container.read(graphqlClientProvider), isNull);
