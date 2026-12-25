@@ -2,7 +2,7 @@
   "formatVersion": 3,
   "appVersion": "0.1.0",
   "id": 538067658,
-  "nextId": 6427,
+  "nextId": 6428,
   "properties": {
     "outputFileName": "pms_test",
     "outputFolder": "",
@@ -10472,6 +10472,32 @@
         2924,
         3904,
         6423
+      ],
+      "schema": "tests"
+    },
+    {
+      "id": 6427,
+      "kind": "function",
+      "name": "item_search_text",
+      "external": false,
+      "call": {
+        "postgresql": "",
+        "mysql": "",
+        "sqlserver": "",
+        "sqlite": ""
+      },
+      "bodies": {
+        "postgresql": "CREATE OR REPLACE FUNCTION tests.item_search_text(p_item_id uuid) RETURNS text AS $$\nBEGIN\n    RETURN (\n        SELECT concat_ws(' ', i.code,\n            (SELECT string_agg(dv.dictionary_value, ' ' ORDER BY dv.dictionary_value)\n               FROM tests.shared_appellations AS a\n               INNER JOIN tests.shared_dictionary_value AS dv\n                   ON dv.shared_dictionary_id IN (a.shared_dictionary_name_id, a.shared_dictionary_pronunciation_id) AND dv.remove IS FALSE\n              WHERE a.shared_appellations_id = i.names))\n          FROM tests.mstr_item AS i\n         WHERE i.mstr_item_id = p_item_id\n    );\nEND\n$$ LANGUAGE plpgsql STABLE",
+        "mysql": "",
+        "sqlserver": "",
+        "sqlite": ""
+      },
+      "comment": "@omit\n品目の検索用の文字(品目コード・全言語の名称・読みを空白でつないだもの)。ビューの item_search_text 列に使う",
+      "args": "uuid",
+      "dependsOnTableIds": [
+        3281,
+        906,
+        651
       ],
       "schema": "tests"
     },
@@ -62661,11 +62687,11 @@
         "columns": []
       },
       "sql": {
-        "sql": "-- 支給明細の残  claude/131\r\n-- remaining_quantity : receive = true (受ける支給) は 予定 − 受け入れたロットの数量 (MRP の支給予定)\r\n--                      receive = false (渡す・返す・譲渡) は 予定 − つないだ数量\r\n-- current_quantity   : つないだロット(+ の行)の今の数量\r\n--                      受ける支給 → 自社にまだある顧客支給材 / 発注先へ渡した支給 → 発注先にまだある数量\r\n-- paid_supply        : 有償支給 (発注先の所有にする支給)。false は無償\r\n-- paid_by_switch     : 無償から切り替えた有償 (発注先の責任による再生産。起因の異常あり)\r\n-- paid_amount        : 有償支給の請求額 = 数量 × 単価 (支給明細1件 = 請求書1行)\r\nSELECT\r\n    sd.trans_supply_detail_id\r\n    , sd.symbol\r\n    , sd.trans_supply_id\r\n    , s.stakeholder_id\r\n    , s.receive\r\n    , s.counterpart_owns\r\n    , s.company_owns\r\n    , (s.counterpart_owns AND s.trans_purchase_id IS NOT NULL) AS paid_supply\r\n    , (s.counterpart_owns AND s.trans_purchase_id IS NOT NULL AND s.trans_complaint_id IS NOT NULL) AS paid_by_switch\r\n    , sd.unit_price\r\n    , CASE WHEN s.counterpart_owns AND s.trans_purchase_id IS NOT NULL\r\n           THEN ROUND(sd.quantity * COALESCE(sd.unit_price, 0), 2) END AS paid_amount\r\n    , sd.item_id\r\n    , sd.trans_order_detail_id\r\n    , sd.trans_purchase_detail_id\r\n    , sd.trans_resource_plan_id\r\n    , sd.scheduled_at\r\n    , sd.quantity\r\n    , COALESCE(x.lot_quantity, 0) AS linked_lot_quantity\r\n    , COALESCE(x.issue_quantity, 0) AS linked_issue_quantity\r\n    , GREATEST(sd.quantity - CASE WHEN s.receive THEN COALESCE(x.lot_quantity, 0)\r\n                                  ELSE COALESCE(x.lot_quantity, 0) + COALESCE(x.issue_quantity, 0) END, 0) AS remaining_quantity\r\n    , COALESCE(x.current_quantity, 0) AS current_quantity\r\nFROM tests.trans_supply_detail AS sd\r\nINNER JOIN tests.trans_supply AS s ON s.trans_supply_id = sd.trans_supply_id AND s.remove IS FALSE\r\nLEFT JOIN LATERAL (\r\n    SELECT\r\n        SUM(v.quantity) FILTER (WHERE v.quantity > 0 AND v.adjustment IS NOT TRUE) AS lot_quantity\r\n        , SUM(-v.quantity) FILTER (WHERE v.quantity < 0) AS issue_quantity\r\n        , SUM(l.quantity) AS current_quantity\r\n    FROM tests.trans_supply_visiter AS sv\r\n    INNER JOIN tests.trans_visiter AS v ON v.trans_visiter_id = sv.trans_visiter_id AND v.remove IS FALSE\r\n    LEFT JOIN tests.v_visiter_lot AS l ON l.trans_visiter_id = v.trans_visiter_id\r\n    WHERE sv.trans_supply_detail_id = sd.trans_supply_detail_id AND sv.remove IS FALSE\r\n) AS x ON TRUE\r\nWHERE sd.remove IS FALSE",
+        "sql": "-- 支給明細の残  claude/131\r\n-- remaining_quantity : receive = true (受ける支給) は 予定 − 受け入れたロットの数量 (MRP の支給予定)\r\n--                      receive = false (渡す・返す・譲渡) は 予定 − つないだ数量\r\n-- current_quantity   : つないだロット(+ の行)の今の数量\r\n--                      受ける支給 → 自社にまだある顧客支給材 / 発注先へ渡した支給 → 発注先にまだある数量\r\n-- paid_supply        : 有償支給 (発注先の所有にする支給)。false は無償\r\n-- paid_by_switch     : 無償から切り替えた有償 (発注先の責任による再生産。起因の異常あり)\r\n-- paid_amount        : 有償支給の請求額 = 数量 × 単価 (支給明細1件 = 請求書1行)\r\nSELECT\r\n    sd.trans_supply_detail_id\r\n    , sd.symbol\r\n    , sd.trans_supply_id\r\n    , s.stakeholder_id\r\n    , s.receive\r\n    , s.counterpart_owns\r\n    , s.company_owns\r\n    , (s.counterpart_owns AND s.trans_purchase_id IS NOT NULL) AS paid_supply\r\n    , (s.counterpart_owns AND s.trans_purchase_id IS NOT NULL AND s.trans_complaint_id IS NOT NULL) AS paid_by_switch\r\n    , sd.unit_price\r\n    , CASE WHEN s.counterpart_owns AND s.trans_purchase_id IS NOT NULL\r\n           THEN ROUND(sd.quantity * COALESCE(sd.unit_price, 0), 2) END AS paid_amount\r\n    , sd.item_id\r\n    , sd.trans_order_detail_id\r\n    , sd.trans_purchase_detail_id\r\n    , sd.trans_resource_plan_id\r\n    , sd.scheduled_at\r\n    , sd.quantity\r\n    , COALESCE(x.lot_quantity, 0) AS linked_lot_quantity\r\n    , COALESCE(x.issue_quantity, 0) AS linked_issue_quantity\r\n    , GREATEST(sd.quantity - CASE WHEN s.receive THEN COALESCE(x.lot_quantity, 0)\r\n                                  ELSE COALESCE(x.lot_quantity, 0) + COALESCE(x.issue_quantity, 0) END, 0) AS remaining_quantity\r\n    , COALESCE(x.current_quantity, 0) AS current_quantity\r\n    , tests.item_search_text(sd.item_id) AS item_search_text\r\nFROM tests.trans_supply_detail AS sd\r\nINNER JOIN tests.trans_supply AS s ON s.trans_supply_id = sd.trans_supply_id AND s.remove IS FALSE\r\nLEFT JOIN LATERAL (\r\n    SELECT\r\n        SUM(v.quantity) FILTER (WHERE v.quantity > 0 AND v.adjustment IS NOT TRUE) AS lot_quantity\r\n        , SUM(-v.quantity) FILTER (WHERE v.quantity < 0) AS issue_quantity\r\n        , SUM(l.quantity) AS current_quantity\r\n    FROM tests.trans_supply_visiter AS sv\r\n    INNER JOIN tests.trans_visiter AS v ON v.trans_visiter_id = sv.trans_visiter_id AND v.remove IS FALSE\r\n    LEFT JOIN tests.v_visiter_lot AS l ON l.trans_visiter_id = v.trans_visiter_id\r\n    WHERE sv.trans_supply_detail_id = sd.trans_supply_detail_id AND sv.remove IS FALSE\r\n) AS x ON TRUE\r\nWHERE sd.remove IS FALSE",
         "columns": []
       },
       "preQuery": "",
-      "postQuery": ""
+      "postQuery": "COMMENT ON COLUMN tests.v_supply_detail_balance.item_search_text IS '品目の検索用の文字(品目コード・全言語の名称・読み。部分一致の検索だけに使う)';"
     },
     {
       "id": 3905,
@@ -68639,10 +68665,10 @@
         "columns": []
       },
       "sql": {
-        "sql": "SELECT\n    vi.trans_visiter_id\n    , vi.symbol\n    , vi.item_id\n    , uc.item_code\n    , vi.quantity\n    , vi.held\n    , (ow.owner_stakeholder_id IS NOT NULL) AS external_owned\n    , (ow.owner_stakeholder_id IS NULL AND COALESCE(sp.company_owns, FALSE)) AS transferred\n    , (ow.owner_stakeholder_id IS NULL) AS evaluated\n    , uc.unit_cost\n    , CASE\n        WHEN ow.owner_stakeholder_id IS NOT NULL THEN NULL\n        WHEN COALESCE(sp.company_owns, FALSE) THEN 0\n        ELSE uc.unit_cost\n      END::numeric(14,2) AS unit_value\n    , (vi.quantity * CASE\n        WHEN ow.owner_stakeholder_id IS NOT NULL THEN 0\n        WHEN COALESCE(sp.company_owns, FALSE) THEN 0\n        ELSE COALESCE(uc.unit_cost, 0)\n      END)::numeric(14,2) AS amount\nFROM tests.v_mrp_visiter_item AS vi\nLEFT JOIN tests.v_item_unit_cost AS uc ON uc.item_id = vi.item_id\nLEFT JOIN tests.trans_visiter_owner AS ow\n    ON ow.trans_visiter_id = vi.trans_visiter_id AND ow.remove IS FALSE\nLEFT JOIN tests.trans_supply_detail AS sd\n    ON sd.trans_supply_detail_id = ow.trans_supply_detail_id\nLEFT JOIN tests.trans_supply AS sp\n    ON sp.trans_supply_id = sd.trans_supply_id\nWHERE vi.finished AND vi.item_count = 1 AND vi.item_id IS NOT NULL AND vi.quantity > 0"
+        "sql": "SELECT\n    vi.trans_visiter_id\n    , vi.symbol\n    , vi.item_id\n    , uc.item_code\n    , vi.quantity\n    , vi.held\n    , (ow.owner_stakeholder_id IS NOT NULL) AS external_owned\n    , (ow.owner_stakeholder_id IS NULL AND COALESCE(sp.company_owns, FALSE)) AS transferred\n    , (ow.owner_stakeholder_id IS NULL) AS evaluated\n    , uc.unit_cost\n    , CASE\n        WHEN ow.owner_stakeholder_id IS NOT NULL THEN NULL\n        WHEN COALESCE(sp.company_owns, FALSE) THEN 0\n        ELSE uc.unit_cost\n      END::numeric(14,2) AS unit_value\n    , (vi.quantity * CASE\n        WHEN ow.owner_stakeholder_id IS NOT NULL THEN 0\n        WHEN COALESCE(sp.company_owns, FALSE) THEN 0\n        ELSE COALESCE(uc.unit_cost, 0)\n      END)::numeric(14,2) AS amount\n    , tests.item_search_text(vi.item_id) AS item_search_text\nFROM tests.v_mrp_visiter_item AS vi\nLEFT JOIN tests.v_item_unit_cost AS uc ON uc.item_id = vi.item_id\nLEFT JOIN tests.trans_visiter_owner AS ow\n    ON ow.trans_visiter_id = vi.trans_visiter_id AND ow.remove IS FALSE\nLEFT JOIN tests.trans_supply_detail AS sd\n    ON sd.trans_supply_detail_id = ow.trans_supply_detail_id\nLEFT JOIN tests.trans_supply AS sp\n    ON sp.trans_supply_id = sd.trans_supply_id\nWHERE vi.finished AND vi.item_count = 1 AND vi.item_id IS NOT NULL AND vi.quantity > 0"
       },
       "preQuery": "",
-      "postQuery": "COMMENT ON COLUMN tests.v_visiter_valuation.trans_visiter_id IS '棚ビジターID';\nCOMMENT ON COLUMN tests.v_visiter_valuation.symbol IS 'リニアシンボル';\nCOMMENT ON COLUMN tests.v_visiter_valuation.item_id IS '品目ID';\nCOMMENT ON COLUMN tests.v_visiter_valuation.item_code IS '品目コード';\nCOMMENT ON COLUMN tests.v_visiter_valuation.quantity IS '数量';\nCOMMENT ON COLUMN tests.v_visiter_valuation.held IS '仮止め中(出庫許可なし・未完了の異常あり)';\nCOMMENT ON COLUMN tests.v_visiter_valuation.external_owned IS '社外の所有物(顧客・発注先の物。評価しない)';\nCOMMENT ON COLUMN tests.v_visiter_valuation.transferred IS '譲渡で自社の物になった(支給の company_owns。0 円)';\nCOMMENT ON COLUMN tests.v_visiter_valuation.evaluated IS '評価の対象(社外の所有物でない)';\nCOMMENT ON COLUMN tests.v_visiter_valuation.unit_cost IS '品目の標準原価';\nCOMMENT ON COLUMN tests.v_visiter_valuation.unit_value IS 'ロットの単価(評価しないときは NULL)';\nCOMMENT ON COLUMN tests.v_visiter_valuation.amount IS '評価額(数量 × 単価。評価しないときは 0)';"
+      "postQuery": "COMMENT ON COLUMN tests.v_visiter_valuation.trans_visiter_id IS '棚ビジターID';\nCOMMENT ON COLUMN tests.v_visiter_valuation.symbol IS 'リニアシンボル';\nCOMMENT ON COLUMN tests.v_visiter_valuation.item_id IS '品目ID';\nCOMMENT ON COLUMN tests.v_visiter_valuation.item_code IS '品目コード';\nCOMMENT ON COLUMN tests.v_visiter_valuation.quantity IS '数量';\nCOMMENT ON COLUMN tests.v_visiter_valuation.held IS '仮止め中(出庫許可なし・未完了の異常あり)';\nCOMMENT ON COLUMN tests.v_visiter_valuation.external_owned IS '社外の所有物(顧客・発注先の物。評価しない)';\nCOMMENT ON COLUMN tests.v_visiter_valuation.transferred IS '譲渡で自社の物になった(支給の company_owns。0 円)';\nCOMMENT ON COLUMN tests.v_visiter_valuation.evaluated IS '評価の対象(社外の所有物でない)';\nCOMMENT ON COLUMN tests.v_visiter_valuation.unit_cost IS '品目の標準原価';\nCOMMENT ON COLUMN tests.v_visiter_valuation.unit_value IS 'ロットの単価(評価しないときは NULL)';\nCOMMENT ON COLUMN tests.v_visiter_valuation.amount IS '評価額(数量 × 単価。評価しないときは 0)';\nCOMMENT ON COLUMN tests.v_visiter_valuation.item_search_text IS '品目の検索用の文字(品目コード・全言語の名称・読み。部分一致の検索だけに使う)';"
     },
     {
       "id": 6423,
@@ -68687,10 +68713,10 @@
         "columns": []
       },
       "sql": {
-        "sql": "SELECT\n    d.trans_return_detail_id\n    , d.trans_return_id\n    , r.code\n    , r.return_at\n    , r.return_kind_id\n    , k.receive\n    , r.stakeholder_id\n    , r.trans_order_id\n    , r.trans_purchase_id\n    , d.item_id\n    , d.quantity\n    , d.replacement\n    , r.reason\n    , d.symbol\nFROM tests.trans_return_detail AS d\nINNER JOIN tests.trans_return AS r\n    ON r.trans_return_id = d.trans_return_id AND r.remove IS FALSE\nINNER JOIN tests.mstr_return_kind AS k\n    ON k.mstr_return_kind_id = r.return_kind_id\nWHERE d.remove IS FALSE"
+        "sql": "SELECT\n    d.trans_return_detail_id\n    , d.trans_return_id\n    , r.code\n    , r.return_at\n    , r.return_kind_id\n    , k.receive\n    , r.stakeholder_id\n    , r.trans_order_id\n    , r.trans_purchase_id\n    , d.item_id\n    , d.quantity\n    , d.replacement\n    , r.reason\n    , d.symbol\n    , tests.item_search_text(d.item_id) AS item_search_text\nFROM tests.trans_return_detail AS d\nINNER JOIN tests.trans_return AS r\n    ON r.trans_return_id = d.trans_return_id AND r.remove IS FALSE\nINNER JOIN tests.mstr_return_kind AS k\n    ON k.mstr_return_kind_id = r.return_kind_id\nWHERE d.remove IS FALSE"
       },
       "preQuery": "",
-      "postQuery": ""
+      "postQuery": "COMMENT ON COLUMN tests.v_return_history.item_search_text IS '品目の検索用の文字(品目コード・全言語の名称・読み。部分一致の検索だけに使う)';"
     },
     {
       "id": 6193,
@@ -69438,10 +69464,10 @@
         "columns": []
       },
       "sql": {
-        "sql": "SELECT\n    r.trans_shipping_order_detail_record_id\n    , o.stakeholder_id AS customer_id\n    , od.trans_order_detail_id\n    , od.item_id\n    , r.shipping_date\n    , r.shipping_quantity\n    , h.mstr_currency_id\n    , cu.code AS currency_code\n    , cu.currency_symbol\n    , tests.acceptance_date(h.acceptance_day, r.shipping_date::date) AS rate_date\n    , ROUND(COALESCE(r.shipping_quantity, 0) * COALESCE(od.fixed_price, od.unit_price, 0) + COALESCE(od.price_adjustment, 0) * COALESCE(COALESCE(r.shipping_quantity, 0) / NULLIF(od.quantity, 0), 0), 2) AS amount\n    , tests.currency_rate_at(h.mstr_currency_id, tests.acceptance_date(h.acceptance_day, r.shipping_date::date)) AS rate\n    , tests.currency_rate_provisional(h.mstr_currency_id, tests.acceptance_date(h.acceptance_day, r.shipping_date::date)) AS provisional\n    , tests.currency_to_base(ROUND(COALESCE(r.shipping_quantity, 0) * COALESCE(od.fixed_price, od.unit_price, 0) + COALESCE(od.price_adjustment, 0) * COALESCE(COALESCE(r.shipping_quantity, 0) / NULLIF(od.quantity, 0), 0), 2), h.mstr_currency_id, tests.acceptance_date(h.acceptance_day, r.shipping_date::date)) AS amount_base\n    , r.symbol\nFROM tests.trans_shipping_order_detail_record AS r\nINNER JOIN tests.trans_shipping_order_detail AS sd ON sd.trans_shipping_order_detail_id = r.trans_shipping_order_detail_id\nINNER JOIN tests.trans_order_detail AS od ON od.trans_order_detail_id = sd.trans_order_detail_id\nINNER JOIN tests.trans_order AS o ON o.trans_order_id = od.trans_order_id\nINNER JOIN tests.history_mstr_stakeholder AS h ON h.history_id = o.stakeholder_history_id AND h.mstr_stakeholder_id = o.stakeholder_id\nINNER JOIN tests.mstr_currency AS cu ON cu.mstr_currency_id = h.mstr_currency_id\nWHERE r.remove IS FALSE"
+        "sql": "SELECT\n    r.trans_shipping_order_detail_record_id\n    , o.stakeholder_id AS customer_id\n    , od.trans_order_detail_id\n    , od.item_id\n    , r.shipping_date\n    , r.shipping_quantity\n    , h.mstr_currency_id\n    , cu.code AS currency_code\n    , cu.currency_symbol\n    , tests.acceptance_date(h.acceptance_day, r.shipping_date::date) AS rate_date\n    , ROUND(COALESCE(r.shipping_quantity, 0) * COALESCE(od.fixed_price, od.unit_price, 0) + COALESCE(od.price_adjustment, 0) * COALESCE(COALESCE(r.shipping_quantity, 0) / NULLIF(od.quantity, 0), 0), 2) AS amount\n    , tests.currency_rate_at(h.mstr_currency_id, tests.acceptance_date(h.acceptance_day, r.shipping_date::date)) AS rate\n    , tests.currency_rate_provisional(h.mstr_currency_id, tests.acceptance_date(h.acceptance_day, r.shipping_date::date)) AS provisional\n    , tests.currency_to_base(ROUND(COALESCE(r.shipping_quantity, 0) * COALESCE(od.fixed_price, od.unit_price, 0) + COALESCE(od.price_adjustment, 0) * COALESCE(COALESCE(r.shipping_quantity, 0) / NULLIF(od.quantity, 0), 0), 2), h.mstr_currency_id, tests.acceptance_date(h.acceptance_day, r.shipping_date::date)) AS amount_base\n    , r.symbol\n    , tests.item_search_text(od.item_id) AS item_search_text\nFROM tests.trans_shipping_order_detail_record AS r\nINNER JOIN tests.trans_shipping_order_detail AS sd ON sd.trans_shipping_order_detail_id = r.trans_shipping_order_detail_id\nINNER JOIN tests.trans_order_detail AS od ON od.trans_order_detail_id = sd.trans_order_detail_id\nINNER JOIN tests.trans_order AS o ON o.trans_order_id = od.trans_order_id\nINNER JOIN tests.history_mstr_stakeholder AS h ON h.history_id = o.stakeholder_history_id AND h.mstr_stakeholder_id = o.stakeholder_id\nINNER JOIN tests.mstr_currency AS cu ON cu.mstr_currency_id = h.mstr_currency_id\nWHERE r.remove IS FALSE"
       },
       "preQuery": "",
-      "postQuery": "COMMENT ON COLUMN tests.v_shipping_record_amount.mstr_currency_id IS '取引の通貨ID';\nCOMMENT ON COLUMN tests.v_shipping_record_amount.currency_code IS '通貨コード';\nCOMMENT ON COLUMN tests.v_shipping_record_amount.currency_symbol IS '通貨記号';\nCOMMENT ON COLUMN tests.v_shipping_record_amount.amount IS '金額(取引の通貨のまま)';\nCOMMENT ON COLUMN tests.v_shipping_record_amount.rate IS '換算のレート(1 単位 = 基準通貨いくら。無ければ NULL)';\nCOMMENT ON COLUMN tests.v_shipping_record_amount.provisional IS '仮(その月のレートが無く、別の月のレートで代用している)';\nCOMMENT ON COLUMN tests.v_shipping_record_amount.amount_base IS '基準通貨の金額(レートが無ければ NULL)';\nCOMMENT ON COLUMN tests.v_shipping_record_amount.rate_date IS '換算の基準日(顧客の検収日を考慮)';\nCOMMENT ON COLUMN tests.v_shipping_record_amount.customer_id IS '顧客ID';\nCOMMENT ON COLUMN tests.v_shipping_record_amount.shipping_date IS '出荷日時';\nCOMMENT ON COLUMN tests.v_shipping_record_amount.shipping_quantity IS '出荷数量';"
+      "postQuery": "COMMENT ON COLUMN tests.v_shipping_record_amount.mstr_currency_id IS '取引の通貨ID';\nCOMMENT ON COLUMN tests.v_shipping_record_amount.currency_code IS '通貨コード';\nCOMMENT ON COLUMN tests.v_shipping_record_amount.currency_symbol IS '通貨記号';\nCOMMENT ON COLUMN tests.v_shipping_record_amount.amount IS '金額(取引の通貨のまま)';\nCOMMENT ON COLUMN tests.v_shipping_record_amount.rate IS '換算のレート(1 単位 = 基準通貨いくら。無ければ NULL)';\nCOMMENT ON COLUMN tests.v_shipping_record_amount.provisional IS '仮(その月のレートが無く、別の月のレートで代用している)';\nCOMMENT ON COLUMN tests.v_shipping_record_amount.amount_base IS '基準通貨の金額(レートが無ければ NULL)';\nCOMMENT ON COLUMN tests.v_shipping_record_amount.rate_date IS '換算の基準日(顧客の検収日を考慮)';\nCOMMENT ON COLUMN tests.v_shipping_record_amount.customer_id IS '顧客ID';\nCOMMENT ON COLUMN tests.v_shipping_record_amount.shipping_date IS '出荷日時';\nCOMMENT ON COLUMN tests.v_shipping_record_amount.shipping_quantity IS '出荷数量';\nCOMMENT ON COLUMN tests.v_shipping_record_amount.item_search_text IS '品目の検索用の文字(品目コード・全言語の名称・読み。部分一致の検索だけに使う)';"
     },
     {
       "id": 6268,

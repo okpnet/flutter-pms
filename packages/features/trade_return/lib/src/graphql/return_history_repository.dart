@@ -10,7 +10,7 @@ import 'return_operation_repositories.dart';
 ///
 /// 1 行 = 返品明細。伝票の返品日・相手先・区分の向き(`receive`)は、ビューが DB でつなぐ。
 /// 返品日の新しい順の並べ替え・ページ分け・絞り込み(品目・相手先・向き)も DB で行う。
-/// 検索窓の文字(コード・理由・シンボルの部分一致)と列の並べ替えも DB へ渡す(`query`。台帳が全件に満たないときだけ使われる)。
+/// 検索窓の文字(コード・理由・シンボル・品目コード・品目の名称と読みの部分一致)と列の並べ替えも DB へ渡す(`query`。台帳が全件に満たないときだけ使われる)。
 /// 区分の名称だけ、返品区分の選択肢の取得元(`ReturnKindRepository`)から引く。
 ///
 /// パターン: Adapter(ビューの行 → 画面の [EntityRecord])
@@ -141,6 +141,7 @@ class ReturnHistoryRepository implements IQueryableEntityRepository {
                 Input$VReturnHistoryFilter(code: Input$StringFilter(includesInsensitive: word)),
                 Input$VReturnHistoryFilter(reason: Input$StringFilter(includesInsensitive: word)),
                 Input$VReturnHistoryFilter(symbol: Input$StringFilter(includesInsensitive: word)),
+                Input$VReturnHistoryFilter(itemSearchText: Input$StringFilter(includesInsensitive: word)),
               ],
       ),
       orderBy: _orderFor(query.sortKey, query.ascending),

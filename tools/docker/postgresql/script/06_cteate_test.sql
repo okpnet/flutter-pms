@@ -4421,6 +4421,24 @@ $$ LANGUAGE plpgsql VOLATILE;
 
 COMMENT ON FUNCTION tests.supply_inspect(uuid, numeric, varchar, uuid, varchar) IS '顧客支給の検品(1トランザクション)。検品待ちのロット(v_supply_inspectable)に対し、合格の数量(p_pass_qty)だけ仮止めを外す。残りは不合格として支給異常(理由 p_reason)を登録し、仮止めのまま残す(一部だけ不合格のときは、同じ棚の中で不合格の分を別のロットに分けて、そのロットにつなぐ)。errcode: OPR00 担当者 / OPR01 ロットが無い / OPR02 数量・理由 / OPR03 検品待ちのロットでない。';
 
+CREATE OR REPLACE FUNCTION tests.item_search_text(p_item_id uuid) RETURNS text AS $$
+BEGIN
+    RETURN (
+        SELECT concat_ws(' ', i.code,
+            (SELECT string_agg(dv.dictionary_value, ' ' ORDER BY dv.dictionary_value)
+               FROM tests.shared_appellations AS a
+               INNER JOIN tests.shared_dictionary_value AS dv
+                   ON dv.shared_dictionary_id IN (a.shared_dictionary_name_id, a.shared_dictionary_pronunciation_id) AND dv.remove IS FALSE
+              WHERE a.shared_appellations_id = i.names))
+          FROM tests.mstr_item AS i
+         WHERE i.mstr_item_id = p_item_id
+    );
+END
+$$ LANGUAGE plpgsql STABLE;
+
+COMMENT ON FUNCTION tests.item_search_text(uuid) IS '@omit
+品目の検索用の文字(品目コード・全言語の名称・読みを空白でつないだもの)。ビューの item_search_text 列に使う';
+
 CREATE TABLE tests.mstr_return_kind (
   mstr_return_kind_id uuid DEFAULT gen_random_uuid() NOT NULL,
   code varchar(255) NOT NULL,
@@ -20223,6 +20241,7 @@ SELECT
     , GREATEST(sd.quantity - CASE WHEN s.receive THEN COALESCE(x.lot_quantity, 0)
                                   ELSE COALESCE(x.lot_quantity, 0) + COALESCE(x.issue_quantity, 0) END, 0) AS remaining_quantity
     , COALESCE(x.current_quantity, 0) AS current_quantity
+    , tests.item_search_text(sd.item_id) AS item_search_text
 FROM tests.trans_supply_detail AS sd
 INNER JOIN tests.trans_supply AS s ON s.trans_supply_id = sd.trans_supply_id AND s.remove IS FALSE
 LEFT JOIN LATERAL (
@@ -20247,6 +20266,7 @@ COMMENT ON VIEW tests.v_supply_detail_balance IS '@primaryKey trans_supply_detai
 @foreignKey (trans_purchase_detail_id) references trans_purchase_detail (trans_purchase_detail_id)
 @foreignKey (trans_resource_plan_id) references trans_resource_plan (trans_resource_plan_id)
 支給明細の残';
+COMMENT ON COLUMN tests.v_supply_detail_balance.item_search_text IS '品目の検索用の文字(品目コード・全言語の名称・読み。部分一致の検索だけに使う)';
 
 CREATE VIEW tests.v_access_path_staff_access_permission_count AS
 SELECT
@@ -25678,6 +25698,7 @@ SELECT
         WHEN COALESCE(sp.company_owns, FALSE) THEN 0
         ELSE COALESCE(uc.unit_cost, 0)
       END)::numeric(14,2) AS amount
+    , tests.item_search_text(vi.item_id) AS item_search_text
 FROM tests.v_mrp_visiter_item AS vi
 LEFT JOIN tests.v_item_unit_cost AS uc ON uc.item_id = vi.item_id
 LEFT JOIN tests.trans_visiter_owner AS ow
@@ -25692,6 +25713,7 @@ COMMENT ON VIEW tests.v_visiter_valuation IS '@primaryKey trans_visiter_id
 @foreignKey (trans_visiter_id) references trans_visiter (trans_visiter_id)
 @foreignKey (item_id) references mstr_item (mstr_item_id)
 ロット(棚ビジター)の評価額(社外の所有物は評価しない・譲渡で自社の物になった材料は 0 円・発注先へ無償で渡している材料は元の評価額)';
+COMMENT ON COLUMN tests.v_visiter_valuation.item_search_text IS '品目の検索用の文字(品目コード・全言語の名称・読み。部分一致の検索だけに使う)';
 
 COMMENT ON COLUMN tests.v_visiter_valuation.trans_visiter_id IS '棚ビジターID';
 COMMENT ON COLUMN tests.v_visiter_valuation.symbol IS 'リニアシンボル';
@@ -25750,6 +25772,7 @@ SELECT
     , d.replacement
     , r.reason
     , d.symbol
+    , tests.item_search_text(d.item_id) AS item_search_text
 FROM tests.trans_return_detail AS d
 INNER JOIN tests.trans_return AS r
     ON r.trans_return_id = d.trans_return_id AND r.remove IS FALSE
@@ -25764,6 +25787,7 @@ COMMENT ON VIEW tests.v_return_history IS '@primaryKey trans_return_detail_id
 @foreignKey (stakeholder_id) references mstr_stakeholder (mstr_stakeholder_id)
 @foreignKey (item_id) references mstr_item (mstr_item_id)
 返品の履歴。1 行 = 返品明細(取り消していない伝票・明細だけ)。receive は返品区分の向き(true = 顧客からの返品、false = 仕入先・外注先への返品)。';
+COMMENT ON COLUMN tests.v_return_history.item_search_text IS '品目の検索用の文字(品目コード・全言語の名称・読み。部分一致の検索だけに使う)';
 
 CREATE VIEW tests.v_item_valuation AS
 SELECT
@@ -25999,6 +26023,7 @@ SELECT
     , tests.currency_rate_provisional(h.mstr_currency_id, tests.acceptance_date(h.acceptance_day, r.shipping_date::date)) AS provisional
     , tests.currency_to_base(ROUND(COALESCE(r.shipping_quantity, 0) * COALESCE(od.fixed_price, od.unit_price, 0) + COALESCE(od.price_adjustment, 0) * COALESCE(COALESCE(r.shipping_quantity, 0) / NULLIF(od.quantity, 0), 0), 2), h.mstr_currency_id, tests.acceptance_date(h.acceptance_day, r.shipping_date::date)) AS amount_base
     , r.symbol
+    , tests.item_search_text(od.item_id) AS item_search_text
 FROM tests.trans_shipping_order_detail_record AS r
 INNER JOIN tests.trans_shipping_order_detail AS sd ON sd.trans_shipping_order_detail_id = r.trans_shipping_order_detail_id
 INNER JOIN tests.trans_order_detail AS od ON od.trans_order_detail_id = sd.trans_order_detail_id
@@ -26013,6 +26038,7 @@ COMMENT ON VIEW tests.v_shipping_record_amount IS '@primaryKey trans_shipping_or
 @foreignKey (item_id) references mstr_item (mstr_item_id)
 @foreignKey (mstr_currency_id) references mstr_currency (mstr_currency_id)
 出荷実績の金額(顧客の通貨のまま)と、検収日のレートで換算した基準通貨の金額。provisional は、その月に適用するレートが無く前の月以前で代用したとき true。レートが無いときは amount_base が NULL';
+COMMENT ON COLUMN tests.v_shipping_record_amount.item_search_text IS '品目の検索用の文字(品目コード・全言語の名称・読み。部分一致の検索だけに使う)';
 
 COMMENT ON COLUMN tests.v_shipping_record_amount.mstr_currency_id IS '取引の通貨ID';
 COMMENT ON COLUMN tests.v_shipping_record_amount.currency_code IS '通貨コード';

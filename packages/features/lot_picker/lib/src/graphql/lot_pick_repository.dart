@@ -14,7 +14,7 @@ List<IEntityRepository> lotPickerRepositories(GraphQLClient client) => [
 /// 在庫のあるロットの取得元(DB のビュー `v_visiter_valuation`)。
 ///
 /// 品目・数量・仮止め・社外の所有・譲渡は DB の列(boolean)をそのまま写す。
-/// 品目の絞り込み・検索窓の文字(シンボルの部分一致)・列の並べ替えは DB へ渡す(`query`。台帳が全件に満たないときだけ使われる)。
+/// 品目の絞り込み・検索窓の文字(シンボル・品目コード・品目の名称と読みの部分一致)・列の並べ替えは DB へ渡す(`query`。台帳が全件に満たないときだけ使われる)。
 ///
 /// パターン: Adapter(ビューの行 → 画面の [EntityRecord])
 class LotPickRepository implements IQueryableEntityRepository {
@@ -103,7 +103,7 @@ class LotPickRepository implements IQueryableEntityRepository {
   Future<List<EntityRecord>> findFiltered(Map<String, String> filter, {required int take}) async =>
       (await query(EntityQuery(filter: filter, take: take))).records;
 
-  /// 品目(`item`)の絞り込みと、検索窓の文字(シンボル)・列の並べ替えを DB へ渡す。ほかの絞り込みの項目は取得後に絞る。
+  /// 品目(`item`)の絞り込みと、検索窓の文字(シンボル・品目コード・品目の名称と読み)・列の並べ替えを DB へ渡す。ほかの絞り込みの項目は取得後に絞る。
   @override
   Future<EntityPage> query(EntityQuery query) async {
     final item = query.filter['item'];
@@ -113,7 +113,12 @@ class LotPickRepository implements IQueryableEntityRepository {
       query.skip,
       filter: Input$VVisiterValuationFilter(
         itemId: item == null || item.isEmpty ? null : Input$UUIDFilter(equalTo: item),
-        symbol: word.isEmpty ? null : Input$StringFilter(includesInsensitive: word),
+        or: word.isEmpty
+            ? null
+            : [
+                Input$VVisiterValuationFilter(symbol: Input$StringFilter(includesInsensitive: word)),
+                Input$VVisiterValuationFilter(itemSearchText: Input$StringFilter(includesInsensitive: word)),
+              ],
       ),
       orderBy: _orderFor(query.sortKey, query.ascending),
     );

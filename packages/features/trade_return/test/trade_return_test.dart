@@ -294,6 +294,7 @@ void main() {
         {'code': {'includesInsensitive': '不良'}},
         {'reason': {'includesInsensitive': '不良'}},
         {'symbol': {'includesInsensitive': '不良'}},
+        {'itemSearchText': {'includesInsensitive': '不良'}},
       ]);
       expect(page.total, 2);
       await repo.query(const EntityQuery(skip: 500, take: 500));

@@ -6,7 +6,7 @@
 ## 役割
 1.  他の機能(`trade_supply`・`trade_return` など)は、この機能に依存せず、実体のキー `'lotvalpick'` の文字列で選択画面を開く(`FieldDefinition(reference: 'lotvalpick', picker: true)`)。この機能が無いアプリでは、ロットの選択ボタンの先が無い(機能の有無はアプリの購入で決める)。
 1.  台帳の列: 記号・品目・数量・仮止め・社外の所有・譲渡。DB のビュー `v_visiter_valuation` の列をそのまま写す(`cost_model` の `CostVisiterValuationPage`)。書き込みは無い。
-1.  使う側は `FieldDefinition.pickFilter`(例 `{'item': 'item'}`)で、画面の品目のロットだけに絞る。品目の絞り込みは DB へ渡す(`IFilterableEntityRepository.findFiltered` → `itemId`)。ほかの項目は取得後に画面が絞る。台帳が 500 件を超えるときは、検索窓(シンボルの部分一致)・列の並べ替え・続きの読み込みも DB へ渡す(`IQueryableEntityRepository`。`packages/ui/entity_screens/CLAUDE.md`)。
+1.  使う側は `FieldDefinition.pickFilter`(例 `{'item': 'item'}`)で、画面の品目のロットだけに絞る。品目の絞り込みは DB へ渡す(`IFilterableEntityRepository.findFiltered` → `itemId`)。ほかの項目は取得後に画面が絞る。台帳が 500 件を超えるときは、検索窓(シンボル・品目コード・品目の名称と読みの部分一致。ビューの `item_search_text`)・列の並べ替え・続きの読み込みも DB へ渡す(`IQueryableEntityRepository`。`packages/ui/entity_screens/CLAUDE.md`)。
 
 ## 入れる・外す
 `pms_app` の `featureModules` に `LotPickerModule()`、`graphql_overrides.dart` に `...lotPickerRepositories(client)` の各 1 行。

@@ -364,6 +364,8 @@ enum VReturnHistoriesOrderBy {
   REASON_DESC
   SYMBOL_ASC
   SYMBOL_DESC
+  ITEM_SEARCH_TEXT_ASC
+  ITEM_SEARCH_TEXT_DESC
   PRIMARY_KEY_ASC
   PRIMARY_KEY_DESC
 }
@@ -1235,6 +1237,7 @@ input VReturnHistoryFilter {
   replacement: BooleanFilter
   reason: StringFilter
   symbol: StringFilter
+  itemSearchText: StringFilter
   transReturnDetailByTransReturnDetailIdExists: Boolean
   transReturnByTransReturnIdExists: Boolean
   mstrReturnKindByReturnKindIdExists: Boolean

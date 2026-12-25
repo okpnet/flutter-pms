@@ -83,6 +83,8 @@ enum VVisiterValuationsOrderBy {
   UNIT_VALUE_DESC
   AMOUNT_ASC
   AMOUNT_DESC
+  ITEM_SEARCH_TEXT_ASC
+  ITEM_SEARCH_TEXT_DESC
   PRIMARY_KEY_ASC
   PRIMARY_KEY_DESC
 }
@@ -346,6 +348,7 @@ input VVisiterValuationFilter {
   unitCost: BigFloatFilter
   unitValue: BigFloatFilter
   amount: BigFloatFilter
+  itemSearchText: StringFilter
   transVisiterByTransVisiterIdExists: Boolean
   mstrItemByItemIdExists: Boolean
   and: [VVisiterValuationFilter!]

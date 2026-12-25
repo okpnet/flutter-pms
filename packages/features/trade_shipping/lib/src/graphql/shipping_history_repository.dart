@@ -8,7 +8,7 @@ import '../entities/shipping_history_definition.dart';
 /// 出荷実績の履歴の台帳の取得元(GraphQL 版。読み取り専用。DB のビュー `v_shipping_record_amount`)。
 ///
 /// 通貨・レート・換算は DB の列をそのまま写す。出荷日の新しい順。
-/// 検索窓の文字(シンボルの部分一致)・列の並べ替え・絞り込み(顧客・品目)も DB へ渡す(`query`。台帳が全件に満たないときだけ使われる)。
+/// 検索窓の文字(シンボル・品目コード・品目の名称と読みの部分一致)・列の並べ替え・絞り込み(顧客・品目)も DB へ渡す(`query`。台帳が全件に満たないときだけ使われる)。
 ///
 /// パターン: Adapter(ビューの行 → 画面の [EntityRecord])
 class ShippingHistoryRepository implements IQueryableEntityRepository {
@@ -97,7 +97,7 @@ class ShippingHistoryRepository implements IQueryableEntityRepository {
   Future<List<EntityRecord>> findFiltered(Map<String, String> filter, {required int take}) async =>
       (await query(EntityQuery(filter: filter, take: take))).records;
 
-  /// 顧客(`customer`)・品目(`item`)の絞り込みと、検索窓の文字(シンボル)・列の並べ替えを DB へ渡す。ほかの絞り込みの項目は取得後に絞る。
+  /// 顧客(`customer`)・品目(`item`)の絞り込みと、検索窓の文字(シンボル・品目コード・品目の名称と読み)・列の並べ替えを DB へ渡す。ほかの絞り込みの項目は取得後に絞る。
   @override
   Future<EntityPage> query(EntityQuery query) async {
     String? id(String key) {
@@ -114,7 +114,12 @@ class ShippingHistoryRepository implements IQueryableEntityRepository {
       filter: Input$VShippingRecordAmountFilter(
         customerId: customer == null ? null : Input$UUIDFilter(equalTo: customer),
         itemId: item == null ? null : Input$UUIDFilter(equalTo: item),
-        symbol: word.isEmpty ? null : Input$StringFilter(includesInsensitive: word),
+        or: word.isEmpty
+            ? null
+            : [
+                Input$VShippingRecordAmountFilter(symbol: Input$StringFilter(includesInsensitive: word)),
+                Input$VShippingRecordAmountFilter(itemSearchText: Input$StringFilter(includesInsensitive: word)),
+              ],
       ),
       orderBy: _orderFor(query.sortKey, query.ascending),
     );

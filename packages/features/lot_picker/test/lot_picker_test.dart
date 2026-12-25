@@ -87,7 +87,10 @@ void main() {
     expect(v['first'], 500);
     expect(v['offset'], 500);
     expect(v['orderBy'], ['QUANTITY_DESC', 'TRANS_VISITER_ID_ASC']);
-    expect((v['filter'] as Map)['symbol'], {'includesInsensitive': 'S-'});
+    expect((v['filter'] as Map)['or'], [
+      {'symbol': {'includesInsensitive': 'S-'}},
+      {'itemSearchText': {'includesInsensitive': 'S-'}},
+    ]);
     // DB に無い列の並べ替えは既定(シンボル順)のまま
     await repo.query(const EntityQuery(sortKey: 'item'));
     expect(link.calls.last['orderBy'], ['SYMBOL_ASC', 'TRANS_VISITER_ID_ASC']);

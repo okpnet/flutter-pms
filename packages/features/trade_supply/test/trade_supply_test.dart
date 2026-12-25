@@ -251,7 +251,10 @@ void main() {
     final v = link.calls.last.variables;
     expect(v['offset'], 500);
     expect(v['orderBy'], ['REMAINING_QUANTITY_ASC', 'TRANS_SUPPLY_DETAIL_ID_DESC']);
-    expect((v['filter'] as Map)['symbol'], {'includesInsensitive': 'SP'});
+    expect((v['filter'] as Map)['or'], [
+      {'symbol': {'includesInsensitive': 'SP'}},
+      {'itemSearchText': {'includesInsensitive': 'SP'}},
+    ]);
     expect((v['filter'] as Map)['itemId'], {'equalTo': 'i-1'});
   });
 

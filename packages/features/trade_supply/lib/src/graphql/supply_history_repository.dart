@@ -10,7 +10,7 @@ import 'supply_receive_repositories.dart' show numberText;
 /// 支給の履歴の台帳の取得元(GraphQL 版。読み取り専用。DB のビュー `v_supply_detail_balance`)。
 ///
 /// 予定・つないだ数量・未受入・今の数量・有償は、ビューの列をそのまま写す。
-/// 予定日の新しい順。検索窓の文字(シンボルの部分一致)・列の並べ替え・絞り込み(相手先・品目)も DB へ渡す(`query`。台帳が全件に満たないときだけ使われる)。
+/// 予定日の新しい順。検索窓の文字(シンボル・品目コード・品目の名称と読みの部分一致)・列の並べ替え・絞り込み(相手先・品目)も DB へ渡す(`query`。台帳が全件に満たないときだけ使われる)。
 ///
 /// パターン: Adapter(ビューの行 → 画面の [EntityRecord])
 class SupplyHistoryRepository implements IQueryableEntityRepository {
@@ -108,7 +108,7 @@ class SupplyHistoryRepository implements IQueryableEntityRepository {
   Future<List<EntityRecord>> findFiltered(Map<String, String> filter, {required int take}) async =>
       (await query(EntityQuery(filter: filter, take: take))).records;
 
-  /// 相手先(`stakeholder`)・品目(`item`)の絞り込みと、検索窓の文字(シンボル)・列の並べ替えを DB へ渡す。ほかの絞り込みの項目は取得後に絞る。
+  /// 相手先(`stakeholder`)・品目(`item`)の絞り込みと、検索窓の文字(シンボル・品目コード・品目の名称と読み)・列の並べ替えを DB へ渡す。ほかの絞り込みの項目は取得後に絞る。
   @override
   Future<EntityPage> query(EntityQuery query) async {
     String? id(String key) {
@@ -125,7 +125,12 @@ class SupplyHistoryRepository implements IQueryableEntityRepository {
       filter: Input$VSupplyDetailBalanceFilter(
         stakeholderId: stakeholder == null ? null : Input$UUIDFilter(equalTo: stakeholder),
         itemId: item == null ? null : Input$UUIDFilter(equalTo: item),
-        symbol: word.isEmpty ? null : Input$StringFilter(includesInsensitive: word),
+        or: word.isEmpty
+            ? null
+            : [
+                Input$VSupplyDetailBalanceFilter(symbol: Input$StringFilter(includesInsensitive: word)),
+                Input$VSupplyDetailBalanceFilter(itemSearchText: Input$StringFilter(includesInsensitive: word)),
+              ],
       ),
       orderBy: _orderFor(query.sortKey, query.ascending),
     );

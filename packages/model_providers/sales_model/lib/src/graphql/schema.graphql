@@ -480,6 +480,8 @@ enum VShippingRecordAmountsOrderBy {
   AMOUNT_BASE_DESC
   SYMBOL_ASC
   SYMBOL_DESC
+  ITEM_SEARCH_TEXT_ASC
+  ITEM_SEARCH_TEXT_DESC
   PRIMARY_KEY_ASC
   PRIMARY_KEY_DESC
 }
@@ -2649,6 +2651,7 @@ input VShippingRecordAmountFilter {
   provisional: BooleanFilter
   amountBase: BigFloatFilter
   symbol: StringFilter
+  itemSearchText: StringFilter
   mstrStakeholderByCustomerIdExists: Boolean
   transOrderDetailByTransOrderDetailIdExists: Boolean
   mstrItemByItemIdExists: Boolean

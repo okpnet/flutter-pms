@@ -350,6 +350,8 @@ enum VSupplyDetailBalancesOrderBy {
   REMAINING_QUANTITY_DESC
   CURRENT_QUANTITY_ASC
   CURRENT_QUANTITY_DESC
+  ITEM_SEARCH_TEXT_ASC
+  ITEM_SEARCH_TEXT_DESC
   PRIMARY_KEY_ASC
   PRIMARY_KEY_DESC
 }
@@ -402,6 +404,8 @@ enum VVisiterValuationsOrderBy {
   UNIT_VALUE_DESC
   AMOUNT_ASC
   AMOUNT_DESC
+  ITEM_SEARCH_TEXT_ASC
+  ITEM_SEARCH_TEXT_DESC
   PRIMARY_KEY_ASC
   PRIMARY_KEY_DESC
 }
@@ -1204,6 +1208,7 @@ input VSupplyDetailBalanceFilter {
   linkedIssueQuantity: BigFloatFilter
   remainingQuantity: BigFloatFilter
   currentQuantity: BigFloatFilter
+  itemSearchText: StringFilter
   transSupplyDetailByTransSupplyDetailIdExists: Boolean
   transSupplyByTransSupplyIdExists: Boolean
   mstrStakeholderByStakeholderIdExists: Boolean
@@ -1247,6 +1252,7 @@ input VVisiterValuationFilter {
   unitCost: BigFloatFilter
   unitValue: BigFloatFilter
   amount: BigFloatFilter
+  itemSearchText: StringFilter
   transVisiterByTransVisiterIdExists: Boolean
   mstrItemByItemIdExists: Boolean
   and: [VVisiterValuationFilter!]
