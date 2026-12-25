@@ -354,6 +354,28 @@ enum VSupplyDetailBalancesOrderBy {
   PRIMARY_KEY_DESC
 }
 
+enum VSupplyInspectablesOrderBy {
+  NATURAL
+  TRANS_VISITER_ID_ASC
+  TRANS_VISITER_ID_DESC
+  SYMBOL_ASC
+  SYMBOL_DESC
+  ITEM_ID_ASC
+  ITEM_ID_DESC
+  ITEM_CODE_ASC
+  ITEM_CODE_DESC
+  QUANTITY_ASC
+  QUANTITY_DESC
+  TRANS_SUPPLY_DETAIL_ID_ASC
+  TRANS_SUPPLY_DETAIL_ID_DESC
+  TRANS_ORDER_DETAIL_ID_ASC
+  TRANS_ORDER_DETAIL_ID_DESC
+  TRANS_PURCHASE_DETAIL_ID_ASC
+  TRANS_PURCHASE_DETAIL_ID_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
 enum VVisiterValuationsOrderBy {
   NATURAL
   TRANS_VISITER_ID_ASC
@@ -403,7 +425,9 @@ type Mutation {
   updateTransSupplyByTransSupplyId(input: UpdateTransSupplyByTransSupplyIdInput!): UpdateTransSupplyPayload
   updateTransSupplyDetailByTransSupplyDetailId(input: UpdateTransSupplyDetailByTransSupplyDetailIdInput!): UpdateTransSupplyDetailPayload
   updateTransSupplyVisiterByTransSupplyVisiterId(input: UpdateTransSupplyVisiterByTransSupplyVisiterIdInput!): UpdateTransSupplyVisiterPayload
+  supplyInspect(input: SupplyInspectInput!): SupplyInspectPayload
   supplyReceive(input: SupplyReceiveInput!): SupplyReceivePayload
+  supplyReceiveHold(input: SupplyReceiveHoldInput!): SupplyReceiveHoldPayload
   supplyRegister(input: SupplyRegisterInput!): SupplyRegisterPayload
 }
 
@@ -421,7 +445,22 @@ type Query {
   allTransSupplyDetails(first: Int, offset: Int, orderBy: [TransSupplyDetailsOrderBy!] = [PRIMARY_KEY_ASC], filter: TransSupplyDetailFilter): TransSupplyDetailsConnection
   allTransSupplyVisiters(first: Int, offset: Int, orderBy: [TransSupplyVisitersOrderBy!] = [PRIMARY_KEY_ASC], filter: TransSupplyVisiterFilter): TransSupplyVisitersConnection
   allVSupplyDetailBalances(first: Int, offset: Int, orderBy: [VSupplyDetailBalancesOrderBy!] = [PRIMARY_KEY_ASC], filter: VSupplyDetailBalanceFilter): VSupplyDetailBalancesConnection
+  allVSupplyInspectables(first: Int, offset: Int, orderBy: [VSupplyInspectablesOrderBy!] = [PRIMARY_KEY_ASC], filter: VSupplyInspectableFilter): VSupplyInspectablesConnection
   allVVisiterValuations(first: Int, offset: Int, orderBy: [VVisiterValuationsOrderBy!] = [PRIMARY_KEY_ASC], filter: VVisiterValuationFilter): VVisiterValuationsConnection
+}
+
+type SupplyInspectPayload {
+  results: [SupplyInspectRecord]
+}
+
+type SupplyInspectRecord {
+  passVisiterId: UUID
+  failVisiterId: UUID
+  complaintId: UUID
+}
+
+type SupplyReceiveHoldPayload {
+  transVisiter: TransVisiter
 }
 
 type SupplyReceivePayload {
@@ -551,6 +590,11 @@ type TransSupplyVisitersConnection {
   totalCount: Int!
 }
 
+type TransVisiter {
+  transVisiterId: UUID!
+  symbol: String
+}
+
 type UpdateTransSupplyDetailPayload {
   transSupplyDetail: TransSupplyDetail
 }
@@ -589,6 +633,23 @@ type VSupplyDetailBalance {
 
 type VSupplyDetailBalancesConnection {
   nodes: [VSupplyDetailBalance]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type VSupplyInspectable {
+  transVisiterId: UUID!
+  symbol: String
+  itemId: UUID
+  itemCode: String
+  quantity: BigFloat
+  transSupplyDetailId: UUID
+  transOrderDetailId: UUID
+  transPurchaseDetailId: UUID
+}
+
+type VSupplyInspectablesConnection {
+  nodes: [VSupplyInspectable]!
   pageInfo: PageInfo!
   totalCount: Int!
 }
@@ -719,6 +780,23 @@ input StringFilter {
   greaterThanOrEqualToInsensitive: String
 }
 
+input SupplyInspectInput {
+  pVisiterId: UUID
+  pPassQty: BigFloat
+  pReason: String
+  pStaffId: UUID
+  pRemarks: String
+}
+
+input SupplyReceiveHoldInput {
+  pSupplyDetailId: UUID
+  pQty: BigFloat
+  pContainerId: UUID
+  pStaffId: UUID
+  pLocationId: UUID
+  pRemarks: String
+}
+
 input SupplyReceiveInput {
   pSupplyDetailId: UUID
   pPassQty: BigFloat
@@ -796,6 +874,7 @@ input TransOrderDetailFilter {
   vShippingRecordAmountsByTransOrderDetailIdExist: Boolean
   vSimOpenOrderByTransOrderDetailIdExists: Boolean
   vSupplyDetailBalancesByTransOrderDetailIdExist: Boolean
+  vSupplyInspectablesByTransOrderDetailIdExist: Boolean
   vWorkPlanRegistrablesByTransOrderDetailIdExist: Boolean
   historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
   and: [TransOrderDetailFilter!]
@@ -959,6 +1038,7 @@ input TransSupplyDetailFilter {
   vComplaintTargetVisitersByTransSupplyDetailIdExist: Boolean
   vExternalPropertiesByTransSupplyDetailIdExist: Boolean
   vSupplyDetailBalanceByTransSupplyDetailIdExists: Boolean
+  vSupplyInspectablesByTransSupplyDetailIdExist: Boolean
   transOrderDetailByTransOrderDetailIdExists: Boolean
   transPurchaseDetailByTransPurchaseDetailIdExists: Boolean
   transResourcePlanByTransResourcePlanIdExists: Boolean
@@ -1134,6 +1214,24 @@ input VSupplyDetailBalanceFilter {
   and: [VSupplyDetailBalanceFilter!]
   or: [VSupplyDetailBalanceFilter!]
   not: VSupplyDetailBalanceFilter
+}
+
+input VSupplyInspectableFilter {
+  transVisiterId: UUIDFilter
+  symbol: StringFilter
+  itemId: UUIDFilter
+  itemCode: StringFilter
+  quantity: BigFloatFilter
+  transSupplyDetailId: UUIDFilter
+  transOrderDetailId: UUIDFilter
+  transPurchaseDetailId: UUIDFilter
+  transVisiterByTransVisiterIdExists: Boolean
+  mstrItemByItemIdExists: Boolean
+  transSupplyDetailByTransSupplyDetailIdExists: Boolean
+  transOrderDetailByTransOrderDetailIdExists: Boolean
+  and: [VSupplyInspectableFilter!]
+  or: [VSupplyInspectableFilter!]
+  not: VSupplyInspectableFilter
 }
 
 input VVisiterValuationFilter {

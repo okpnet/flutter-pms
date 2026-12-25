@@ -1,4 +1,5 @@
 import 'supply_history_definition.dart';
+import 'supply_inspect_definitions.dart';
 import 'package:entity_operation/entity_operation.dart';
 import 'package:entity_screens/entity_screens.dart';
 
@@ -240,5 +241,8 @@ final List<EntityDefinition> tradeSupplyDefinitions = [
   for (final side in TradeSide.values) supplyOperationDefinition(side),
   supplyReceiveDefinition,
   supplyReceivableDefinition,
+  supplyHoldDefinition,
+  supplyInspectDefinition,
+  supplyInspectableDefinition,
   supplyHistoryDefinition,
 ];

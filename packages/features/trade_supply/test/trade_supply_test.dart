@@ -6,9 +6,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:graphql/client.dart';
 import 'package:trade_supply/src/entities/trade_supply_definitions.dart';
 import 'package:trade_supply/src/entities/supply_history_definition.dart';
+import 'package:trade_supply/src/entities/supply_inspect_definitions.dart';
+import 'package:trade_supply/src/graphql/supply_inspect_repositories.dart';
 import 'package:trade_supply/src/graphql/supply_history_repository.dart';
 import 'package:trade_supply/src/graphql/supply_operation_repositories.dart';
-import 'package:trade_supply/src/graphql/supply_receive_repositories.dart';
 import 'package:trade_supply/trade_supply.dart';
 
 /// 操作名ごとに、決まった応答を返す代役(通信しない)。呼ばれた操作と変数を残す。
@@ -108,6 +109,101 @@ EntityRecord _input(String target, SupplyScene scene, {String price = '', String
 );
 
 void main() {
+  group('顧客支給の 2 段階の受入(通信は代役)', () {
+    _FakeLink link() => _FakeLink({
+      'SupplyReceiveHoldPageCall': (_) => {
+        'supplyReceiveHold': {'transVisiter': {'transVisiterId': 'lot-1', 'symbol': 'L1'}},
+      },
+      'SupplyInspectablePageRead': (_) => {
+        'allVSupplyInspectables': {
+          'nodes': [
+            {
+              'transVisiterId': 'lot-1',
+              'symbol': 'L1',
+              'itemId': 'item-1',
+              'quantity': '40.00',
+              'transOrderDetailId': 'od-1',
+            },
+          ],
+        },
+      },
+      'SupplyInspectPageCall': (_) => {
+        'supplyInspect': {
+          'results': [
+            {'passVisiterId': 'lot-1', 'failVisiterId': 'lot-2', 'complaintId': 'c-1'},
+          ],
+        },
+      },
+    });
+
+    EntityRecord hold({String qty = '40', String container = 'c-1', String detail = 'sd-1'}) => EntityRecord(
+      id: '',
+      values: {'target': 'od-1', 'supply_detail': detail, 'quantity': qty, 'container': container, 'remarks': ''},
+    );
+    EntityRecord inspect({String lot = 'lot-1', String pass = '30', String reason = '異物'}) => EntityRecord(
+      id: '',
+      values: {'target': 'od-1', 'lot': lot, 'pass_quantity': pass, 'reason': reason},
+    );
+    Future<void> fieldError(Future<Object?> f, String key, EntityFieldError e) => expectLater(
+      f,
+      throwsA(isA<EntityValidationException>().having((x) => x.errors[key], key, e)),
+    );
+
+    test('定義: 受注明細の行の操作に「受入(検品の前)」「検品」が足される。入力画面はメニューに出さない', () {
+      final catalog = EntityCatalog()..register(InMemoryEntityRepository(const EntityDefinition(key: 'orderdetail', fields: [])));
+      for (final e in const TradeSupplyModule().rowActionContributions.entries) {
+        catalog.contributeRowActions(e.key, e.value);
+      }
+      final keys = catalog.definition('orderdetail')!.rowActions.map((a) => a.key);
+      expect(keys, containsAll(['do_order_supplyhold', 'do_order_supplyinspect']));
+      expect([supplyHoldDefinition.inMenu, supplyInspectDefinition.inMenu, supplyInspectableDefinition.inMenu], [false, false, false]);
+      expect(supplyInspectDefinition.field('lot')!.pickFilter, {'order_detail': 'target'});
+    });
+
+    test('受入: 数量・入庫先を DB の関数へ渡す(仮止めの入庫)。不正な入力は DB へ送らない', () async {
+      final l = link();
+      final repo = SupplyReceiveHoldRepository(GraphQLClient(link: l, cache: GraphQLCache()));
+      final saved = await repo.save(hold());
+      expect(saved.id, 'lot-1');
+      final v = l.calls.singleWhere((c) => c.name == 'SupplyReceiveHoldPageCall').variables;
+      expect([v['pSupplyDetailId'], v['pQty'], v['pContainerId']], ['sd-1', '40', 'c-1']);
+      l.calls.clear();
+      await fieldError(repo.save(hold(qty: '0')), 'quantity', EntityFieldError.notAboveMinimum);
+      await fieldError(repo.save(hold(container: '')), 'container', EntityFieldError.required);
+      await fieldError(repo.save(hold(detail: '')), 'supply_detail', EntityFieldError.required);
+      expect(l.calls, isEmpty);
+    });
+
+    test('検品: ロットの数量(検品待ちのビュー)と合格の数量から、不合格の理由の要否を決める', () async {
+      final l = link();
+      final client = GraphQLClient(link: l, cache: GraphQLCache());
+      final lots = SupplyInspectableRepository(client);
+      final repo = SupplyInspectRepository(client, lots);
+      expect((await repo.save(inspect())).id, 'lot-1');
+      final v = l.calls.singleWhere((c) => c.name == 'SupplyInspectPageCall').variables;
+      expect([v['pVisiterId'], v['pPassQty'], v['pReason']], ['lot-1', '30', '異物']);
+      // 全部合格なら理由は要らない(送らない)
+      l.calls.clear();
+      await repo.save(inspect(pass: '40', reason: ''));
+      expect(l.calls.singleWhere((c) => c.name == 'SupplyInspectPageCall').variables.containsKey('pReason'), isFalse);
+      // 不正な入力は DB へ送らない
+      l.calls.clear();
+      await fieldError(repo.save(inspect(pass: '41')), 'pass_quantity', EntityFieldError.aboveMaximum);
+      await fieldError(repo.save(inspect(pass: '-1')), 'pass_quantity', EntityFieldError.belowMinimum);
+      await fieldError(repo.save(inspect(pass: '')), 'pass_quantity', EntityFieldError.required);
+      await fieldError(repo.save(inspect(pass: '10', reason: '')), 'reason', EntityFieldError.required);
+      await fieldError(repo.save(inspect(lot: '')), 'lot', EntityFieldError.required);
+      expect(l.calls.where((c) => c.name == 'SupplyInspectPageCall'), isEmpty);
+    });
+
+    test('検品待ちのロットの取得元: ビューの列を写す。書き込みは無い', () async {
+      final repo = SupplyInspectableRepository(GraphQLClient(link: link(), cache: GraphQLCache()));
+      final r = (await repo.find(take: 10)).single;
+      expect(r.values, {'symbol': 'L1', 'item': 'item-1', 'quantity': '40', 'order_detail': 'od-1'});
+      expect(() => repo.save(r), throwsUnsupportedError);
+    });
+  });
+
   test('支給の履歴の台帳: ビューの列を写す(boolean・数量・請求額)。読み取り専用でメニューに出る', () async {
     final link = _FakeLink({
       'SupplyDetailBalancePageRead': (_) => {
@@ -193,7 +289,7 @@ void main() {
 
   group('定義', () {
     test('操作の実体は側ごとに 1 つ。場面の選択肢は側ごと', () {
-      expect(tradeSupplyDefinitions.map((d) => d.key), ['actordersupply', 'actpursupply', 'actordersupplyreceive', 'supplyreceivable', 'supplyhistory']);
+      expect(tradeSupplyDefinitions.map((d) => d.key), ['actordersupply', 'actpursupply', 'actordersupplyreceive', 'supplyreceivable', 'actordersupplyhold', 'actordersupplyinspect', 'supplyinspectable', 'supplyhistory']);
       expect(supplyOperationKeyOf(TradeSide.purchase), 'actpursupply');
       final order = tradeSupplyDefinitions.first;
       expect(order.field('scene')!.options, hasLength(3));
@@ -216,9 +312,12 @@ void main() {
         catalog.contributeRowActions(e.key, e.value);
       }
       final actions = catalog.definition('orderdetail')!.rowActions;
-      expect(actions.map((a) => a.target), ['actordersupply', 'actordersupplyreceive']);
-      expect(actions.last.labelFor('ja'), '支給の受入・検品');
-      expect(actions.last.initialValues['item'], 'item_id');
+      expect(actions.map((a) => a.target), ['actordersupply', 'actordersupplyreceive', 'actordersupplyhold', 'actordersupplyinspect']);
+      final receive = actions[1];
+      expect(receive.labelFor('ja'), '支給の受入・検品');
+      expect(receive.initialValues['item'], 'item_id');
+      expect(actions[2].labelFor('ja'), '支給の受入(検品の前)');
+      expect(actions[3].labelFor('ja'), '支給の検品');
       final a = actions.first;
       expect(a.labelFor('ja'), '支給予定');
       expect(a.labelFor('en'), 'Supply plan');

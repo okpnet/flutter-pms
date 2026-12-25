@@ -1,0 +1,29 @@
+# supply_receive_hold_page画面 - Call(DBの関数の呼び出し)
+#
+# 画面仕様: gql/*.yaml #SupplyReceiveHoldPageCall
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+mutation SupplyReceiveHoldPageCall(
+  $pSupplyDetailId: UUID
+  $pQty: BigFloat
+  $pContainerId: UUID
+  $pStaffId: UUID
+  $pLocationId: UUID
+  $pRemarks: String
+) {
+  supplyReceiveHold(
+    input: {
+      pSupplyDetailId: $pSupplyDetailId
+      pQty: $pQty
+      pContainerId: $pContainerId
+      pStaffId: $pStaffId
+      pLocationId: $pLocationId
+      pRemarks: $pRemarks
+    }
+  ) {
+    transVisiter {
+      transVisiterId
+      symbol
+    }
+  }
+}

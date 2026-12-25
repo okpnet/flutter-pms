@@ -1,0 +1,28 @@
+# supply_inspect_page画面 - Call(DBの関数の呼び出し)
+#
+# 画面仕様: gql/*.yaml #SupplyInspectPageCall
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+mutation SupplyInspectPageCall(
+  $pVisiterId: UUID
+  $pPassQty: BigFloat
+  $pReason: String
+  $pStaffId: UUID
+  $pRemarks: String
+) {
+  supplyInspect(
+    input: {
+      pVisiterId: $pVisiterId
+      pPassQty: $pPassQty
+      pReason: $pReason
+      pStaffId: $pStaffId
+      pRemarks: $pRemarks
+    }
+  ) {
+    results {
+      passVisiterId
+      failVisiterId
+      complaintId
+    }
+  }
+}

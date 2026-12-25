@@ -63,6 +63,9 @@ class _TradeSupplyStrings$entity$en extends TradeSupplyStrings$entity$ja {
 	@override late final _TradeSupplyStrings$entity$actordersupply$en actordersupply = _TradeSupplyStrings$entity$actordersupply$en._(_root);
 	@override late final _TradeSupplyStrings$entity$actpursupply$en actpursupply = _TradeSupplyStrings$entity$actpursupply$en._(_root);
 	@override late final _TradeSupplyStrings$entity$actordersupplyreceive$en actordersupplyreceive = _TradeSupplyStrings$entity$actordersupplyreceive$en._(_root);
+	@override late final _TradeSupplyStrings$entity$actordersupplyhold$en actordersupplyhold = _TradeSupplyStrings$entity$actordersupplyhold$en._(_root);
+	@override late final _TradeSupplyStrings$entity$actordersupplyinspect$en actordersupplyinspect = _TradeSupplyStrings$entity$actordersupplyinspect$en._(_root);
+	@override late final _TradeSupplyStrings$entity$supplyinspectable$en supplyinspectable = _TradeSupplyStrings$entity$supplyinspectable$en._(_root);
 	@override late final _TradeSupplyStrings$entity$supplyreceivable$en supplyreceivable = _TradeSupplyStrings$entity$supplyreceivable$en._(_root);
 }
 
@@ -108,6 +111,39 @@ class _TradeSupplyStrings$entity$actordersupplyreceive$en extends TradeSupplyStr
 	// Translations
 	@override String get title => 'Receive and inspect supplied material (from customer)';
 	@override late final _TradeSupplyStrings$entity$actordersupplyreceive$fields$en fields = _TradeSupplyStrings$entity$actordersupplyreceive$fields$en._(_root);
+}
+
+// Path: entity.actordersupplyhold
+class _TradeSupplyStrings$entity$actordersupplyhold$en extends TradeSupplyStrings$entity$actordersupplyhold$ja {
+	_TradeSupplyStrings$entity$actordersupplyhold$en._(TradeSupplyStringsEn root) : this._root = root, super.internal(root);
+
+	final TradeSupplyStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Receive supplied material (before inspection)';
+	@override late final _TradeSupplyStrings$entity$actordersupplyhold$fields$en fields = _TradeSupplyStrings$entity$actordersupplyhold$fields$en._(_root);
+}
+
+// Path: entity.actordersupplyinspect
+class _TradeSupplyStrings$entity$actordersupplyinspect$en extends TradeSupplyStrings$entity$actordersupplyinspect$ja {
+	_TradeSupplyStrings$entity$actordersupplyinspect$en._(TradeSupplyStringsEn root) : this._root = root, super.internal(root);
+
+	final TradeSupplyStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Inspect supplied material';
+	@override late final _TradeSupplyStrings$entity$actordersupplyinspect$fields$en fields = _TradeSupplyStrings$entity$actordersupplyinspect$fields$en._(_root);
+}
+
+// Path: entity.supplyinspectable
+class _TradeSupplyStrings$entity$supplyinspectable$en extends TradeSupplyStrings$entity$supplyinspectable$ja {
+	_TradeSupplyStrings$entity$supplyinspectable$en._(TradeSupplyStringsEn root) : this._root = root, super.internal(root);
+
+	final TradeSupplyStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Lots awaiting inspection';
+	@override late final _TradeSupplyStrings$entity$supplyinspectable$fields$en fields = _TradeSupplyStrings$entity$supplyinspectable$fields$en._(_root);
 }
 
 // Path: entity.supplyreceivable
@@ -202,6 +238,48 @@ class _TradeSupplyStrings$entity$actordersupplyreceive$fields$en extends TradeSu
 	@override String get f_reason => 'Reason for failure';
 }
 
+// Path: entity.actordersupplyhold.fields
+class _TradeSupplyStrings$entity$actordersupplyhold$fields$en extends TradeSupplyStrings$entity$actordersupplyhold$fields$ja {
+	_TradeSupplyStrings$entity$actordersupplyhold$fields$en._(TradeSupplyStringsEn root) : this._root = root, super.internal(root);
+
+	final TradeSupplyStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get f_target => 'Target';
+	@override String get f_item => 'Item';
+	@override String get f_supply_detail => 'Supply line';
+	@override String get f_quantity => 'Quantity to receive';
+	@override String get f_container => 'Container to store (on hold)';
+	@override String get f_remarks => 'Remarks';
+}
+
+// Path: entity.actordersupplyinspect.fields
+class _TradeSupplyStrings$entity$actordersupplyinspect$fields$en extends TradeSupplyStrings$entity$actordersupplyinspect$fields$ja {
+	_TradeSupplyStrings$entity$actordersupplyinspect$fields$en._(TradeSupplyStringsEn root) : this._root = root, super.internal(root);
+
+	final TradeSupplyStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get f_target => 'Target';
+	@override String get f_item => 'Item';
+	@override String get f_lot => 'Lot to inspect';
+	@override String get f_pass_quantity => 'Passed quantity';
+	@override String get f_reason => 'Reason for rejection';
+}
+
+// Path: entity.supplyinspectable.fields
+class _TradeSupplyStrings$entity$supplyinspectable$fields$en extends TradeSupplyStrings$entity$supplyinspectable$fields$ja {
+	_TradeSupplyStrings$entity$supplyinspectable$fields$en._(TradeSupplyStringsEn root) : this._root = root, super.internal(root);
+
+	final TradeSupplyStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get f_symbol => 'Symbol';
+	@override String get f_item => 'Item';
+	@override String get f_quantity => 'Quantity';
+	@override String get f_order_detail => 'Sales order line';
+}
+
 // Path: entity.supplyreceivable.fields
 class _TradeSupplyStrings$entity$supplyreceivable$fields$en extends TradeSupplyStrings$entity$supplyreceivable$fields$ja {
 	_TradeSupplyStrings$entity$supplyreceivable$fields$en._(TradeSupplyStringsEn root) : this._root = root, super.internal(root);
@@ -276,6 +354,24 @@ extension on TradeSupplyStringsEn {
 			'entity.actordersupplyreceive.fields.f_fail_quantity' => 'Failed quantity',
 			'entity.actordersupplyreceive.fields.f_fail_container' => 'Container for failed (held)',
 			'entity.actordersupplyreceive.fields.f_reason' => 'Reason for failure',
+			'entity.actordersupplyhold.title' => 'Receive supplied material (before inspection)',
+			'entity.actordersupplyhold.fields.f_target' => 'Target',
+			'entity.actordersupplyhold.fields.f_item' => 'Item',
+			'entity.actordersupplyhold.fields.f_supply_detail' => 'Supply line',
+			'entity.actordersupplyhold.fields.f_quantity' => 'Quantity to receive',
+			'entity.actordersupplyhold.fields.f_container' => 'Container to store (on hold)',
+			'entity.actordersupplyhold.fields.f_remarks' => 'Remarks',
+			'entity.actordersupplyinspect.title' => 'Inspect supplied material',
+			'entity.actordersupplyinspect.fields.f_target' => 'Target',
+			'entity.actordersupplyinspect.fields.f_item' => 'Item',
+			'entity.actordersupplyinspect.fields.f_lot' => 'Lot to inspect',
+			'entity.actordersupplyinspect.fields.f_pass_quantity' => 'Passed quantity',
+			'entity.actordersupplyinspect.fields.f_reason' => 'Reason for rejection',
+			'entity.supplyinspectable.title' => 'Lots awaiting inspection',
+			'entity.supplyinspectable.fields.f_symbol' => 'Symbol',
+			'entity.supplyinspectable.fields.f_item' => 'Item',
+			'entity.supplyinspectable.fields.f_quantity' => 'Quantity',
+			'entity.supplyinspectable.fields.f_order_detail' => 'Sales order line',
 			'entity.supplyreceivable.title' => 'Supply line to receive',
 			'entity.supplyreceivable.fields.f_symbol' => 'Symbol',
 			'entity.supplyreceivable.fields.f_item' => 'Item',

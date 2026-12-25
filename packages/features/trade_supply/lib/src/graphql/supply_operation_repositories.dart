@@ -1,4 +1,5 @@
 import 'supply_history_repository.dart';
+import 'supply_inspect_repositories.dart';
 import 'package:entity_operation/entity_operation.dart';
 import 'package:entity_screens/entity_screens.dart';
 import 'package:graphql/client.dart';
@@ -12,6 +13,7 @@ import 'supply_receive_repositories.dart';
 /// アプリ(`pms_app` の `graphql_overrides.dart`)が `entityRepositoryOverridesProvider` に渡すと、サンプルの代わりに使われる。
 List<IEntityRepository> tradeSupplyRepositories(GraphQLClient client) {
   final context = SupplyContextReader(client);
+  final inspectable = SupplyInspectableRepository(client);
   return [
     for (final side in TradeSide.values)
       SupplyRegisterRepository(
@@ -22,6 +24,9 @@ List<IEntityRepository> tradeSupplyRepositories(GraphQLClient client) {
       ),
     SupplyReceiveRepository(client),
     SupplyReceivableRepository(client),
+    SupplyReceiveHoldRepository(client),
+    SupplyInspectRepository(client, inspectable),
+    inspectable,
     SupplyHistoryRepository(client),
   ];
 }

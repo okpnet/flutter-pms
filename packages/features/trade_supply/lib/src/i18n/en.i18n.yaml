@@ -58,6 +58,30 @@ entity:
       f_fail_quantity: "Failed quantity"
       f_fail_container: "Container for failed (held)"
       f_reason: "Reason for failure"
+  actordersupplyhold:
+    title: "Receive supplied material (before inspection)"
+    fields:
+      f_target: "Target"
+      f_item: "Item"
+      f_supply_detail: "Supply line"
+      f_quantity: "Quantity to receive"
+      f_container: "Container to store (on hold)"
+      f_remarks: "Remarks"
+  actordersupplyinspect:
+    title: "Inspect supplied material"
+    fields:
+      f_target: "Target"
+      f_item: "Item"
+      f_lot: "Lot to inspect"
+      f_pass_quantity: "Passed quantity"
+      f_reason: "Reason for rejection"
+  supplyinspectable:
+    title: "Lots awaiting inspection"
+    fields:
+      f_symbol: "Symbol"
+      f_item: "Item"
+      f_quantity: "Quantity"
+      f_order_detail: "Sales order line"
   supplyreceivable:
     title: "Supply line to receive"
     fields:

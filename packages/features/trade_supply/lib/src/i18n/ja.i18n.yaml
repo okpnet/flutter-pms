@@ -60,6 +60,30 @@ entity:
       f_fail_quantity: "不合格の数量"
       f_fail_container: "不合格の入庫先のコンテナ(仮止め)"
       f_reason: "不合格の理由"
+  actordersupplyhold:
+    title: "支給の受入(顧客から。検品の前)"
+    fields:
+      f_target: "対象"
+      f_item: "品目"
+      f_supply_detail: "支給明細"
+      f_quantity: "受け入れる数量"
+      f_container: "入庫先のコンテナ(仮止め)"
+      f_remarks: "備考"
+  actordersupplyinspect:
+    title: "支給の検品(顧客から)"
+    fields:
+      f_target: "対象"
+      f_item: "品目"
+      f_lot: "検品するロット"
+      f_pass_quantity: "合格の数量"
+      f_reason: "不合格の理由"
+  supplyinspectable:
+    title: "検品待ちのロット"
+    fields:
+      f_symbol: "シンボル"
+      f_item: "品目"
+      f_quantity: "数量"
+      f_order_detail: "受注明細"
   supplyreceivable:
     title: "受け入れる支給明細"
     fields:

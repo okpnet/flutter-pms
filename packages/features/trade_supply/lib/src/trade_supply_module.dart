@@ -51,6 +51,26 @@ class TradeSupplyModule extends EntityFeatureModule {
               'en': 'Receive supplied material',
             },
           ),
+        // 2 段階(仮止めで受け入れ → あとで検品)
+        if (side == TradeSide.order) ...[
+          side.rowAction(
+            operation: 'supplyhold',
+            actionKey: 'do_order_supplyhold',
+            whenNone: const ['cancel_closed'],
+            labels: const {
+              'ja': '支給の受入(検品の前)',
+              'en': 'Receive supplied material (before inspection)',
+            },
+          ),
+          side.rowAction(
+            operation: 'supplyinspect',
+            actionKey: 'do_order_supplyinspect',
+            labels: const {
+              'ja': '支給の検品',
+              'en': 'Inspect supplied material',
+            },
+          ),
+        ],
       ],
   };
 

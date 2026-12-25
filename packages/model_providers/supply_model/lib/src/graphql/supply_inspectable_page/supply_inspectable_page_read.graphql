@@ -1,0 +1,34 @@
+# supply_inspectable_page画面 - Read(一覧取得クエリ)
+#
+# 画面仕様: gql/*.yaml #SupplyInspectablePage
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+query SupplyInspectablePageRead(
+  $first: Int!
+  $offset: Int
+  $filter: VSupplyInspectableFilter = {and: []}
+  $orderBy: [VSupplyInspectablesOrderBy!]
+) {
+  allVSupplyInspectables(
+    first: $first
+    offset: $offset
+    orderBy: $orderBy
+    filter: { and: [$filter] }
+  ) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      transVisiterId
+      symbol
+      itemId
+      itemCode
+      quantity
+      transSupplyDetailId
+      transOrderDetailId
+      transPurchaseDetailId
+    }
+  }
+}
