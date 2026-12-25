@@ -116,6 +116,15 @@ void main() {
       });
       expect(() => repo.save(r), throwsUnsupportedError);
       expect(() => repo.remove('r-1'), throwsUnsupportedError);
+
+      // 検索窓の文字・列の並べ替え・続きの行・絞り込みは DB へ渡し、全件数を受ける
+      final page = await repo.query(const EntityQuery(keyword: 'S1', sortKey: 'amount', ascending: false, skip: 500, take: 500, filter: {'customer': 'c-1'}));
+      expect(page.total, 1);
+      final v = link.calls.last.variables;
+      expect(v['offset'], 500);
+      expect(v['orderBy'], ['AMOUNT_DESC', 'TRANS_SHIPPING_ORDER_DETAIL_RECORD_ID_DESC']);
+      expect((v['filter'] as Map)['symbol'], {'includesInsensitive': 'S1'});
+      expect((v['filter'] as Map)['customerId'], {'equalTo': 'c-1'});
     });
   });
 

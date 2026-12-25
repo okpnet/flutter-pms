@@ -34,7 +34,7 @@ class _Queryable extends InMemoryEntityRepository implements IQueryableEntityRep
       for (final r in await super.find(take: 100000))
         if (query.keyword.isEmpty || r.valueOf('symbol').contains(query.keyword)) r,
     ];
-    return EntityPage(all.take(limit).toList(), total: all.length);
+    return EntityPage(all.skip(query.skip).take(limit).toList(), total: all.length);
   }
 }
 
@@ -88,6 +88,23 @@ void main() {
     expect(_cell('L1'), findsNothing);
   });
 
+  testWidgets('全件に満たないとき「さらに読み込む」で、続きの行を足す(検索・並べ替えは保つ)', (tester) async {
+    final repo = _Queryable(_def, _records(), limit: 2);
+    await _pump(tester, repo);
+    expect(_cell('L3'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('listLoadMore')));
+    await tester.pumpAndSettle();
+    expect(repo.asked.last.skip, 2);
+    expect(_cell('L1'), findsOneWidget); // 先の行は残る
+    expect(_cell('L3'), findsOneWidget);
+    expect(_cell('L4'), findsOneWidget);
+    expect(_cell('L5'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('listLoadMore')));
+    await tester.pumpAndSettle();
+    expect(_cell('L5'), findsOneWidget);
+    expect(find.byKey(const ValueKey('listLoadMore')), findsNothing); // 全部読んだら出さない
+  });
+
   testWidgets('全件が読めているときは、検索は画面が絞る(取得元へは問い合わせ直さない)', (tester) async {
     final repo = _Queryable(_def, _records(), limit: 100);
     await _pump(tester, repo);
@@ -96,6 +113,7 @@ void main() {
     expect(repo.asked.length, 1);
     expect(_cell('L5'), findsOneWidget);
     expect(_cell('L1'), findsNothing);
+    expect(find.byKey(const ValueKey('listLoadMore')), findsNothing);
   });
 
   test('行の操作を足した包みは、元が問い合わせを受け取れなければ、全件を読んで返す', () async {

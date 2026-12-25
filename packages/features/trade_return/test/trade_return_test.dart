@@ -296,6 +296,8 @@ void main() {
         {'symbol': {'includesInsensitive': '不良'}},
       ]);
       expect(page.total, 2);
+      await repo.query(const EntityQuery(skip: 500, take: 500));
+      expect(link.calls.lastWhere((c) => c.name == 'ReturnHistoryPageRead').variables['offset'], 500);
       // DB に無い列(区分の名称など)の並べ替えは、既定のまま
       await repo.query(const EntityQuery(sortKey: 'return_kind'));
       expect(link.calls.lastWhere((c) => c.name == 'ReturnHistoryPageRead').variables['orderBy'], ['RETURN_AT_DESC', 'TRANS_RETURN_DETAIL_ID_DESC']);

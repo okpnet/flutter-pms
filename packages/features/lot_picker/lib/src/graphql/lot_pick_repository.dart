@@ -14,10 +14,10 @@ List<IEntityRepository> lotPickerRepositories(GraphQLClient client) => [
 /// 在庫のあるロットの取得元(DB のビュー `v_visiter_valuation`)。
 ///
 /// 品目・数量・仮止め・社外の所有・譲渡は DB の列(boolean)をそのまま写す。
-/// 抽出条件・並び順は無視する(絞り込み(品目など)と並べ替えは画面側)。
+/// 品目の絞り込み・検索窓の文字(シンボルの部分一致)・列の並べ替えは DB へ渡す(`query`。台帳が全件に満たないときだけ使われる)。
 ///
 /// パターン: Adapter(ビューの行 → 画面の [EntityRecord])
-class LotPickRepository implements IFilterableEntityRepository {
+class LotPickRepository implements IQueryableEntityRepository {
   LotPickRepository(this._client);
 
   final GraphQLClient _client;
@@ -25,27 +25,28 @@ class LotPickRepository implements IFilterableEntityRepository {
   @override
   EntityDefinition get definition => lotPickDefinition;
 
-  Future<List<EntityRecord>> _read(int first, int offset, {String? id, String? itemId}) async {
+  Future<EntityPage> _read(
+    int first,
+    int offset, {
+    Input$VVisiterValuationFilter? filter,
+    List<Enum$VVisiterValuationsOrderBy>? orderBy,
+  }) async {
     final result = await _client.query$CostVisiterValuationPageRead(
       Options$Query$CostVisiterValuationPageRead(
         variables: Variables$Query$CostVisiterValuationPageRead(
           first: first,
           offset: offset,
-          filter: id == null && itemId == null
-              ? null
-              : Input$VVisiterValuationFilter(
-                  transVisiterId: id == null ? null : Input$UUIDFilter(equalTo: id),
-                  itemId: itemId == null ? null : Input$UUIDFilter(equalTo: itemId),
-                ),
-          orderBy: [Enum$VVisiterValuationsOrderBy.SYMBOL_ASC],
+          filter: filter,
+          orderBy: orderBy ?? _defaultOrder,
         ),
         fetchPolicy: FetchPolicy.noCache,
       ),
     );
     final e = result.exception;
     if (e != null) throw e;
-    final nodes = result.parsedData?.allVVisiterValuations?.nodes ?? const [];
-    return [
+    final connection = result.parsedData?.allVVisiterValuations;
+    final nodes = connection?.nodes ?? const [];
+    final records = [
       for (final n in nodes)
         if (n != null)
           EntityRecord(
@@ -60,6 +61,26 @@ class LotPickRepository implements IFilterableEntityRepository {
             },
           ),
     ];
+    return EntityPage(records, total: connection?.totalCount ?? records.length);
+  }
+
+  static final _defaultOrder = [
+    Enum$VVisiterValuationsOrderBy.SYMBOL_ASC,
+    Enum$VVisiterValuationsOrderBy.TRANS_VISITER_ID_ASC,
+  ];
+
+  /// 列(項目のキー)の並べ替え。DB に無い列(品目の名称など)は、既定のまま。
+  static List<Enum$VVisiterValuationsOrderBy>? _orderFor(String? key, bool asc) {
+    final order = switch (key) {
+      'symbol' => asc ? Enum$VVisiterValuationsOrderBy.SYMBOL_ASC : Enum$VVisiterValuationsOrderBy.SYMBOL_DESC,
+      'quantity' => asc ? Enum$VVisiterValuationsOrderBy.QUANTITY_ASC : Enum$VVisiterValuationsOrderBy.QUANTITY_DESC,
+      'held' => asc ? Enum$VVisiterValuationsOrderBy.HELD_ASC : Enum$VVisiterValuationsOrderBy.HELD_DESC,
+      'external_owned' => asc ? Enum$VVisiterValuationsOrderBy.EXTERNAL_OWNED_ASC : Enum$VVisiterValuationsOrderBy.EXTERNAL_OWNED_DESC,
+      'transferred' => asc ? Enum$VVisiterValuationsOrderBy.TRANSFERRED_ASC : Enum$VVisiterValuationsOrderBy.TRANSFERRED_DESC,
+      _ => null,
+    };
+    if (order == null) return null;
+    return [order, Enum$VVisiterValuationsOrderBy.TRANS_VISITER_ID_ASC];
   }
 
   /// DB の numeric(文字列)を、画面の数値の形にする(小数の 0 は省く)。
@@ -76,22 +97,39 @@ class LotPickRepository implements IFilterableEntityRepository {
     int skip = 0,
     Expression? predicate,
     SortExpression? orders,
-  }) => _read(take, skip);
+  }) async => (await _read(take, skip)).records;
 
-  /// 品目(`item`)の絞り込みは DB へ渡す(`itemId`)。ほかの項目は取得後に画面が絞る。
   @override
-  Future<List<EntityRecord>> findFiltered(Map<String, String> filter, {required int take}) async {
-    final item = filter['item'];
-    final rows = await _read(take, 0, itemId: item == null || item.isEmpty ? null : item);
-    return [
-      for (final r in rows)
-        if (filter.entries.every((e) => r.valueOf(e.key) == e.value)) r,
-    ];
+  Future<List<EntityRecord>> findFiltered(Map<String, String> filter, {required int take}) async =>
+      (await query(EntityQuery(filter: filter, take: take))).records;
+
+  /// 品目(`item`)の絞り込みと、検索窓の文字(シンボル)・列の並べ替えを DB へ渡す。ほかの絞り込みの項目は取得後に絞る。
+  @override
+  Future<EntityPage> query(EntityQuery query) async {
+    final item = query.filter['item'];
+    final word = query.keyword.trim();
+    final page = await _read(
+      query.take,
+      query.skip,
+      filter: Input$VVisiterValuationFilter(
+        itemId: item == null || item.isEmpty ? null : Input$UUIDFilter(equalTo: item),
+        symbol: word.isEmpty ? null : Input$StringFilter(includesInsensitive: word),
+      ),
+      orderBy: _orderFor(query.sortKey, query.ascending),
+    );
+    final rest = query.filter.entries.where((e) => e.key != 'item');
+    return EntityPage([
+      for (final r in page.records)
+        if (rest.every((e) => r.valueOf(e.key) == e.value)) r,
+    ], total: page.total);
   }
 
   @override
-  Future<EntityRecord?> findById(String id) async =>
-      (await _read(1, 0, id: id)).firstOrNull;
+  Future<EntityRecord?> findById(String id) async => (await _read(
+    1,
+    0,
+    filter: Input$VVisiterValuationFilter(transVisiterId: Input$UUIDFilter(equalTo: id)),
+  )).records.firstOrNull;
 
   @override
   Future<List<EntityRecord>> findByParent(String? parentId) async => const [];

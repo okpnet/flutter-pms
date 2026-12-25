@@ -130,7 +130,7 @@ class ReturnHistoryRepository implements IQueryableEntityRepository {
     final word = query.keyword.trim();
     final page = await _read(
       query.take,
-      0,
+      query.skip,
       filter: Input$VReturnHistoryFilter(
         itemId: item == null ? null : Input$UUIDFilter(equalTo: item),
         stakeholderId: stakeholder == null ? null : Input$UUIDFilter(equalTo: stakeholder),

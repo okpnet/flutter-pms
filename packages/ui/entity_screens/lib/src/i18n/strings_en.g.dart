@@ -56,6 +56,7 @@ class EntityScreenStringsEn extends EntityScreenStrings with BaseTranslations<En
 	@override String get searchHint => 'Search';
 	@override String get chipAll => 'All';
 	@override String listCount({required Object shown, required Object total}) => 'Showing ${shown} of ${total}.';
+	@override String loadMore({required Object count}) => 'Load ${count} more';
 	@override String listTotal({required Object label, required Object value}) => 'Total (${label}): ${value}';
 	@override String get actionMenu => 'Actions';
 	@override String get actionSelected => 'Selected row';
@@ -227,6 +228,7 @@ extension on EntityScreenStringsEn {
 			'searchHint' => 'Search',
 			'chipAll' => 'All',
 			'listCount' => ({required Object shown, required Object total}) => 'Showing ${shown} of ${total}.',
+			'loadMore' => ({required Object count}) => 'Load ${count} more',
 			'listTotal' => ({required Object label, required Object value}) => 'Total (${label}): ${value}',
 			'actionMenu' => 'Actions',
 			'actionSelected' => 'Selected row',

@@ -10,10 +10,10 @@ import 'supply_receive_repositories.dart' show numberText;
 /// 支給の履歴の台帳の取得元(GraphQL 版。読み取り専用。DB のビュー `v_supply_detail_balance`)。
 ///
 /// 予定・つないだ数量・未受入・今の数量・有償は、ビューの列をそのまま写す。
-/// 抽出条件・並び順は無視する(予定日の新しい順)。
+/// 予定日の新しい順。検索窓の文字(シンボルの部分一致)・列の並べ替え・絞り込み(相手先・品目)も DB へ渡す(`query`。台帳が全件に満たないときだけ使われる)。
 ///
 /// パターン: Adapter(ビューの行 → 画面の [EntityRecord])
-class SupplyHistoryRepository implements IEntityRepository {
+class SupplyHistoryRepository implements IQueryableEntityRepository {
   SupplyHistoryRepository(this._client);
 
   final GraphQLClient _client;
@@ -21,25 +21,27 @@ class SupplyHistoryRepository implements IEntityRepository {
   @override
   EntityDefinition get definition => supplyHistoryDefinition;
 
-  Future<List<EntityRecord>> _read(int first, int offset, {String? id}) async {
+  Future<EntityPage> _read(
+    int first,
+    int offset, {
+    Input$VSupplyDetailBalanceFilter? filter,
+    List<Enum$VSupplyDetailBalancesOrderBy>? orderBy,
+  }) async {
     final result = await _client.query$SupplyDetailBalancePageRead(
       Options$Query$SupplyDetailBalancePageRead(
         variables: Variables$Query$SupplyDetailBalancePageRead(
           first: first,
           offset: offset,
-          filter: id == null
-              ? null
-              : Input$VSupplyDetailBalanceFilter(
-                  transSupplyDetailId: Input$UUIDFilter(equalTo: id),
-                ),
-          orderBy: [Enum$VSupplyDetailBalancesOrderBy.SCHEDULED_AT_DESC],
+          filter: filter,
+          orderBy: orderBy ?? _defaultOrder,
         ),
         fetchPolicy: FetchPolicy.noCache,
       ),
     );
     checkOperation(result.exception);
-    final nodes = result.parsedData?.allVSupplyDetailBalances?.nodes ?? const [];
-    return [
+    final connection = result.parsedData?.allVSupplyDetailBalances;
+    final nodes = connection?.nodes ?? const [];
+    final records = [
       for (final n in nodes)
         if (n != null)
           EntityRecord(
@@ -67,6 +69,31 @@ class SupplyHistoryRepository implements IEntityRepository {
             },
           ),
     ];
+    return EntityPage(records, total: connection?.totalCount ?? records.length);
+  }
+
+  static final _defaultOrder = [
+    Enum$VSupplyDetailBalancesOrderBy.SCHEDULED_AT_DESC,
+    Enum$VSupplyDetailBalancesOrderBy.TRANS_SUPPLY_DETAIL_ID_DESC,
+  ];
+
+  /// 列(項目のキー)の並べ替え。DB に無い列(相手先・品目の名称など)は、既定のまま。
+  static List<Enum$VSupplyDetailBalancesOrderBy>? _orderFor(String? key, bool asc) {
+    final order = switch (key) {
+      'scheduled_at' => asc ? Enum$VSupplyDetailBalancesOrderBy.SCHEDULED_AT_ASC : Enum$VSupplyDetailBalancesOrderBy.SCHEDULED_AT_DESC,
+      'symbol' => asc ? Enum$VSupplyDetailBalancesOrderBy.SYMBOL_ASC : Enum$VSupplyDetailBalancesOrderBy.SYMBOL_DESC,
+      'receive' => asc ? Enum$VSupplyDetailBalancesOrderBy.RECEIVE_ASC : Enum$VSupplyDetailBalancesOrderBy.RECEIVE_DESC,
+      'quantity' => asc ? Enum$VSupplyDetailBalancesOrderBy.QUANTITY_ASC : Enum$VSupplyDetailBalancesOrderBy.QUANTITY_DESC,
+      'linked_lot_quantity' => asc ? Enum$VSupplyDetailBalancesOrderBy.LINKED_LOT_QUANTITY_ASC : Enum$VSupplyDetailBalancesOrderBy.LINKED_LOT_QUANTITY_DESC,
+      'remaining_quantity' => asc ? Enum$VSupplyDetailBalancesOrderBy.REMAINING_QUANTITY_ASC : Enum$VSupplyDetailBalancesOrderBy.REMAINING_QUANTITY_DESC,
+      'current_quantity' => asc ? Enum$VSupplyDetailBalancesOrderBy.CURRENT_QUANTITY_ASC : Enum$VSupplyDetailBalancesOrderBy.CURRENT_QUANTITY_DESC,
+      'paid_supply' => asc ? Enum$VSupplyDetailBalancesOrderBy.PAID_SUPPLY_ASC : Enum$VSupplyDetailBalancesOrderBy.PAID_SUPPLY_DESC,
+      'unit_price' => asc ? Enum$VSupplyDetailBalancesOrderBy.UNIT_PRICE_ASC : Enum$VSupplyDetailBalancesOrderBy.UNIT_PRICE_DESC,
+      'paid_amount' => asc ? Enum$VSupplyDetailBalancesOrderBy.PAID_AMOUNT_ASC : Enum$VSupplyDetailBalancesOrderBy.PAID_AMOUNT_DESC,
+      _ => null,
+    };
+    if (order == null) return null;
+    return [order, Enum$VSupplyDetailBalancesOrderBy.TRANS_SUPPLY_DETAIL_ID_DESC];
   }
 
   @override
@@ -75,11 +102,46 @@ class SupplyHistoryRepository implements IEntityRepository {
     int skip = 0,
     Expression? predicate,
     SortExpression? orders,
-  }) => _read(take, skip);
+  }) async => (await _read(take, skip)).records;
 
   @override
-  Future<EntityRecord?> findById(String id) async =>
-      (await _read(1, 0, id: id)).firstOrNull;
+  Future<List<EntityRecord>> findFiltered(Map<String, String> filter, {required int take}) async =>
+      (await query(EntityQuery(filter: filter, take: take))).records;
+
+  /// 相手先(`stakeholder`)・品目(`item`)の絞り込みと、検索窓の文字(シンボル)・列の並べ替えを DB へ渡す。ほかの絞り込みの項目は取得後に絞る。
+  @override
+  Future<EntityPage> query(EntityQuery query) async {
+    String? id(String key) {
+      final v = query.filter[key];
+      return v == null || v.isEmpty ? null : v;
+    }
+
+    final stakeholder = id('stakeholder');
+    final item = id('item');
+    final word = query.keyword.trim();
+    final page = await _read(
+      query.take,
+      query.skip,
+      filter: Input$VSupplyDetailBalanceFilter(
+        stakeholderId: stakeholder == null ? null : Input$UUIDFilter(equalTo: stakeholder),
+        itemId: item == null ? null : Input$UUIDFilter(equalTo: item),
+        symbol: word.isEmpty ? null : Input$StringFilter(includesInsensitive: word),
+      ),
+      orderBy: _orderFor(query.sortKey, query.ascending),
+    );
+    final rest = query.filter.entries.where((e) => e.key != 'stakeholder' && e.key != 'item');
+    return EntityPage([
+      for (final r in page.records)
+        if (rest.every((e) => r.valueOf(e.key) == e.value)) r,
+    ], total: page.total);
+  }
+
+  @override
+  Future<EntityRecord?> findById(String id) async => (await _read(
+    1,
+    0,
+    filter: Input$VSupplyDetailBalanceFilter(transSupplyDetailId: Input$UUIDFilter(equalTo: id)),
+  )).records.firstOrNull;
 
   @override
   Future<List<EntityRecord>> findByParent(String? parentId) async => const [];

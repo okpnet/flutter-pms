@@ -16,6 +16,7 @@ searchTitle: Search ${name}
 searchHint: Search
 chipAll: All
 listCount: Showing ${shown} of ${total}.
+loadMore: Load ${count} more
 listTotal: "Total (${label}): ${value}"
 actionMenu: Actions
 actionSelected: Selected row

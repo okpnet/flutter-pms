@@ -7,7 +7,7 @@
 1.  出荷オーダー明細(`shipline`。出荷予定の子の台帳)の「操作」メニューに「出荷実績を登録」を足す。選んだ行の id が入力画面へ渡り、予定の数量が出荷数量の初期値になる。
 1.  入力画面(`actshiprecord`。メニューには出さない・確認つき・追記のみ): 出荷数量(0 より大きい)・出荷日(省略可)・備考。
 1.  保存は DB の関数 `shipping_record_register`(1 トランザクション。`sales_model` の `ShippingRecordRegisterPageCall`)。数量は受注明細の残(`v_order_detail_balance.remaining_quantity`)以下。残の超過・0 以下は `OPR02`(数量の項目のエラー)、停止中・全部キャンセル済み・削除済みは `OPR03`、明細が無いときは `OPR01`。残は画面で計算しない。
-1.  出荷実績の履歴の台帳(`shiphistory`。読み取り専用。メニューのグループ「出荷実績」。DB のビュー `v_shipping_record_amount` の列を写す。金額は顧客の通貨の記号つき・基準通貨は仮のレートの行に「(仮)」。換算は DB。取得元 `ShippingHistoryRepository`、モデルは `sales_model` の `ShippingRecordLedgerPage`)。
+1.  出荷実績の履歴の台帳(`shiphistory`。読み取り専用。メニューのグループ「出荷実績」。DB のビュー `v_shipping_record_amount` の列を写す。金額は顧客の通貨の記号つき・基準通貨は仮のレートの行に「(仮)」。換算は DB。取得元 `ShippingHistoryRepository`。台帳が 500 件を超えるときは、検索窓(シンボル)・列の並べ替え・顧客と品目の絞り込み・続きの読み込みを DB へ渡す。モデルは `sales_model` の `ShippingRecordLedgerPage`)。
 1.  未実装: ロットの払い出し(棚からの出庫)との連動。
 
 ## 入れる・外す(機能の追加・削除)

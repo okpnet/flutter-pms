@@ -17,6 +17,7 @@ searchTitle: ${name}を検索
 searchHint: 検索
 chipAll: すべて
 listCount: 全${total}件のうち${shown}件を表示。
+loadMore: さらに${count}件を読み込む
 listTotal: "合計(${label}): ${value}"
 actionMenu: 操作
 actionSelected: 選択中の行

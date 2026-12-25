@@ -92,6 +92,10 @@ class _EntityListPageState extends State<EntityListPage> {
   /// (全件が読めているときは、画面が絞る・並べる)。
   bool _partial = false;
 
+  /// 「さらに読み込む」の 1 回の行数(最初の読み込みと同じ)。
+  static const _pageSize = 500;
+  bool _loadingMore = false;
+
   /// 利用者が選んだ並べ替え([_partial] のとき DB へ渡す)。
   SortCondition? _sort;
   Timer? _searchTimer;
@@ -100,6 +104,35 @@ class _EntityListPageState extends State<EntityListPage> {
   void dispose() {
     _searchTimer?.cancel();
     super.dispose();
+  }
+
+  /// 続きを読む([_partial] で、まだ読んでいない行があるとき)。今の検索・並べ替えのまま、読んだ行の続きを足す。
+  Future<void> _loadMore(_Loaded loaded) async {
+    final repository = widget.scope.catalog.repository(widget.entityKey);
+    if (repository is! IQueryableEntityRepository || _loadingMore) return;
+    setState(() => _loadingMore = true);
+    try {
+      final page = await repository.query(
+        EntityQuery(
+          keyword: _query.trim(),
+          sortKey: _sort?.columnKey,
+          ascending: _sort?.ascending ?? true,
+          filter: widget.filter,
+          skip: loaded.records.length,
+          take: _pageSize,
+        ),
+      );
+      if (!mounted) return;
+      final more = [
+        for (final r in page.records)
+          if (widget.filter.entries.every((e) => r.valueOf(e.key) == e.value)) r,
+      ];
+      setState(() {
+        _future = Future.value(loaded.append(more, page.total));
+      });
+    } finally {
+      if (mounted) setState(() => _loadingMore = false);
+    }
   }
 
   /// 検索窓の文字が変わった。DB が受け持つときは、入力が止まってから問い合わせ直す。
@@ -159,6 +192,7 @@ class _EntityListPageState extends State<EntityListPage> {
           sortKey: _partial ? _sort?.columnKey : null,
           ascending: _sort?.ascending ?? true,
           filter: widget.filter,
+          take: _pageSize,
         ),
       );
       rows = page.records;
@@ -314,6 +348,13 @@ class _EntityListPageState extends State<EntityListPage> {
             icon: Icon(_editing ? Icons.check : Icons.edit_outlined, size: 18),
             label: Text(_editing ? strings.editDone : strings.editMode),
             onPressed: () => setState(() => _editing = !_editing),
+          ),
+        if (_partial && records.length < loaded.total && loaded.records.length < loaded.total)
+          OutlinedButton.icon(
+            key: const ValueKey('listLoadMore'),
+            icon: const Icon(Icons.expand_more, size: 18),
+            label: Text(strings.loadMore(count: (loaded.total - loaded.records.length).clamp(0, _pageSize))),
+            onPressed: _loadingMore ? null : () => _loadMore(loaded),
           ),
         if (widget.showCreate && _canEdit)
           FilledButton.icon(
@@ -715,6 +756,10 @@ class _Loaded {
 
   /// 木の行のタグ(親の id → タグの文字)。
   final Map<String, List<String>> tags;
+
+  /// 続きの行を足したもの(DB が検索を受け持つ台帳の「さらに読み込む」)。
+  _Loaded append(List<EntityRecord> more, int newTotal) =>
+      _Loaded(definition, [...records, ...more], names, tags, total: newTotal);
 }
 
 /// 台帳で左に固定する列のキー(名称・読みの右まで。名称の列が無い実体は固定しない)。

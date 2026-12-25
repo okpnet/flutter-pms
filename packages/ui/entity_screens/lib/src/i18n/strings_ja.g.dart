@@ -90,6 +90,9 @@ class EntityScreenStrings with BaseTranslations<EntityScreenLocale, EntityScreen
 	/// ja: '全${total}件のうち${shown}件を表示。'
 	String listCount({required Object total, required Object shown}) => '全${total}件のうち${shown}件を表示。';
 
+	/// ja: 'さらに${count}件を読み込む'
+	String loadMore({required Object count}) => 'さらに${count}件を読み込む';
+
 	/// ja: '合計(${label}): ${value}'
 	String listTotal({required Object label, required Object value}) => '合計(${label}): ${value}';
 
@@ -409,6 +412,7 @@ extension on EntityScreenStrings {
 			'searchHint' => '検索',
 			'chipAll' => 'すべて',
 			'listCount' => ({required Object total, required Object shown}) => '全${total}件のうち${shown}件を表示。',
+			'loadMore' => ({required Object count}) => 'さらに${count}件を読み込む',
 			'listTotal' => ({required Object label, required Object value}) => '合計(${label}): ${value}',
 			'actionMenu' => '操作',
 			'actionSelected' => '選択中の行',

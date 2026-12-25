@@ -25,6 +25,7 @@ class EntityQuery {
     this.sortKey,
     this.ascending = true,
     this.filter = const {},
+    this.skip = 0,
     this.take = 500,
   });
 
@@ -32,10 +33,13 @@ class EntityQuery {
   final String? sortKey;
   final bool ascending;
   final Map<String, String> filter;
+
+  /// 先頭から飛ばす行数(「さらに読み込む」の続き)。
+  final int skip;
   final int take;
 }
 
-/// 台帳の問い合わせの結果。[total] は、条件に合う行の全件数([records] は先頭から [EntityQuery.take] 件まで)。
+/// 台帳の問い合わせの結果。[total] は、条件に合う行の全件数([records] は[EntityQuery.skip] 行目から [EntityQuery.take] 件まで)。
 class EntityPage {
   const EntityPage(this.records, {required this.total});
 

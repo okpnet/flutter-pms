@@ -77,4 +77,19 @@ void main() {
     // 品目が合わない行は、取得後に外れる
     expect(await repo.findFiltered({'item': 'item-1', 'held': ''}, take: 10), isEmpty);
   });
+
+  test('検索窓の文字(シンボル)・列の並べ替え・続きの行・全件数は DB へ渡す/DB から受ける', () async {
+    final link = _FakeLink();
+    final repo = LotPickRepository(GraphQLClient(link: link, cache: GraphQLCache()));
+    final page = await repo.query(const EntityQuery(keyword: 'S-', sortKey: 'quantity', ascending: false, skip: 500, take: 500));
+    expect(page.total, 1);
+    final v = link.calls.last;
+    expect(v['first'], 500);
+    expect(v['offset'], 500);
+    expect(v['orderBy'], ['QUANTITY_DESC', 'TRANS_VISITER_ID_ASC']);
+    expect((v['filter'] as Map)['symbol'], {'includesInsensitive': 'S-'});
+    // DB に無い列の並べ替えは既定(シンボル順)のまま
+    await repo.query(const EntityQuery(sortKey: 'item'));
+    expect(link.calls.last['orderBy'], ['SYMBOL_ASC', 'TRANS_VISITER_ID_ASC']);
+  });
 }

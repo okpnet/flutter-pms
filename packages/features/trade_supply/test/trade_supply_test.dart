@@ -244,6 +244,15 @@ void main() {
     expect(const TradeSupplyModule().menuGroupId, 'trade_supply');
     expect(() => repo.save(r), throwsUnsupportedError);
     expect(() => repo.remove('sd-1'), throwsUnsupportedError);
+
+    // 検索窓の文字・列の並べ替え・続きの行・絞り込みは DB へ渡し、全件数を受ける
+    final page = await repo.query(const EntityQuery(keyword: 'SP', sortKey: 'remaining_quantity', skip: 500, take: 500, filter: {'item': 'i-1'}));
+    expect(page.total, 1);
+    final v = link.calls.last.variables;
+    expect(v['offset'], 500);
+    expect(v['orderBy'], ['REMAINING_QUANTITY_ASC', 'TRANS_SUPPLY_DETAIL_ID_DESC']);
+    expect((v['filter'] as Map)['symbol'], {'includesInsensitive': 'SP'});
+    expect((v['filter'] as Map)['itemId'], {'equalTo': 'i-1'});
   });
 
   group('場面', () {
