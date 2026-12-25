@@ -7,7 +7,7 @@ import 'repository.dart';
 /// 取得元に、別の機能が足した行の操作を、定義だけに加えて包む。読み書きは元の取得元に任せる。
 ///
 /// パターン: Decorator
-class RowActionContributedRepository implements IFilterableEntityRepository {
+class RowActionContributedRepository implements IQueryableEntityRepository {
   RowActionContributedRepository(this.inner, List<RowAction> extra)
     : definition = inner.definition.withExtraRowActions(extra);
 
@@ -34,6 +34,15 @@ class RowActionContributedRepository implements IFilterableEntityRepository {
       for (final r in await i.find(take: take))
         if (filter.entries.every((e) => r.valueOf(e.key) == e.value)) r,
     ];
+  }
+
+  /// 元の取得元が問い合わせを渡せるときは渡し、渡せないときは全件を読む(画面が絞る)。
+  @override
+  Future<EntityPage> query(EntityQuery query) async {
+    final i = inner;
+    if (i is IQueryableEntityRepository) return i.query(query);
+    final rows = await findFiltered(query.filter, take: 100000);
+    return EntityPage(rows, total: rows.length);
   }
 
   @override

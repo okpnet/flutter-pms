@@ -15,6 +15,43 @@ abstract interface class IFilterableEntityRepository implements IEntityRepositor
   Future<List<EntityRecord>> findFiltered(Map<String, String> filter, {required int take});
 }
 
+/// 台帳の問い合わせ([IQueryableEntityRepository.query] へ渡す)。
+///
+/// [keyword] は検索窓の文字、[sortKey]・[ascending] は利用者が選んだ並べ替え(項目のキー。取得元が持たない項目は無視してよい)、
+/// [filter] は [IFilterableEntityRepository] と同じ絞り込み、[take] は読む行数の上限。
+class EntityQuery {
+  const EntityQuery({
+    this.keyword = '',
+    this.sortKey,
+    this.ascending = true,
+    this.filter = const {},
+    this.take = 500,
+  });
+
+  final String keyword;
+  final String? sortKey;
+  final bool ascending;
+  final Map<String, String> filter;
+  final int take;
+}
+
+/// 台帳の問い合わせの結果。[total] は、条件に合う行の全件数([records] は先頭から [EntityQuery.take] 件まで)。
+class EntityPage {
+  const EntityPage(this.records, {required this.total});
+
+  final List<EntityRecord> records;
+  final int total;
+}
+
+/// 検索窓の文字と並べ替えも、取得元(DB)へ渡せる取得元。
+///
+/// 件数が [EntityQuery.take] を超える台帳(履歴など)が実装する。画面は、最初の読み込みで全件に満たないとき([EntityPage.total] が
+/// 行数より多いとき)だけ、検索窓・列の並べ替えのたびに問い合わせ直す(全件が読めているときは、これまでどおり画面が絞る。
+/// 参照の名称も検索できる)。問い合わせ直すときの検索は、取得元が決めた列(コード・理由など)の部分一致になる。
+abstract interface class IQueryableEntityRepository implements IFilterableEntityRepository {
+  Future<EntityPage> query(EntityQuery query);
+}
+
 /// 実体の取得元(Repository)。一覧は [IDataRepository] で取得し、1件の取得・保存・削除を足す。
 ///
 /// id は GraphQL の UUID を文字列として扱う。GraphQL 版は同じインターフェイスを実装し、

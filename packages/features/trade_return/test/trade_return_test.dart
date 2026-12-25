@@ -284,6 +284,21 @@ void main() {
       expect(filtered['itemId'], {'equalTo': 'i-1'});
       expect(filtered['stakeholderId'], {'equalTo': 'c-1'});
       expect(filtered['receive'], {'equalTo': true});
+      // 検索窓の文字と列の並べ替えも DB へ渡す(総件数は DB の totalCount)
+      final page = await repo.query(const EntityQuery(keyword: '不良', sortKey: 'quantity', ascending: false, take: 30));
+      final qv = link.calls.lastWhere((c) => c.name == 'ReturnHistoryPageRead').variables;
+      expect(qv['first'], 30);
+      expect(qv['orderBy'], ['QUANTITY_DESC', 'TRANS_RETURN_DETAIL_ID_DESC']);
+      final words = (qv['filter'] as Map)['or'] as List;
+      expect(words, [
+        {'code': {'includesInsensitive': '不良'}},
+        {'reason': {'includesInsensitive': '不良'}},
+        {'symbol': {'includesInsensitive': '不良'}},
+      ]);
+      expect(page.total, 2);
+      // DB に無い列(区分の名称など)の並べ替えは、既定のまま
+      await repo.query(const EntityQuery(sortKey: 'return_kind'));
+      expect(link.calls.lastWhere((c) => c.name == 'ReturnHistoryPageRead').variables['orderBy'], ['RETURN_AT_DESC', 'TRANS_RETURN_DETAIL_ID_DESC']);
       expect(returnHistoryDefinition.viewOnly, isTrue);
       expect(const TradeReturnModule().menuGroupId, 'trade_return');
       expect(() => repo.save(rows.first), throwsUnsupportedError);

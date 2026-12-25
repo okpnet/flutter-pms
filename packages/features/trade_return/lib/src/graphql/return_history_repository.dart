@@ -10,10 +10,11 @@ import 'return_operation_repositories.dart';
 ///
 /// 1 行 = 返品明細。伝票の返品日・相手先・区分の向き(`receive`)は、ビューが DB でつなぐ。
 /// 返品日の新しい順の並べ替え・ページ分け・絞り込み(品目・相手先・向き)も DB で行う。
-/// 区分の名称だけ、返品区分の選択肢の取得元(`ReturnKindRepository`)から引く。検索・並べ替えの条件は無視する。
+/// 検索窓の文字(コード・理由・シンボルの部分一致)と列の並べ替えも DB へ渡す(`query`。台帳が全件に満たないときだけ使われる)。
+/// 区分の名称だけ、返品区分の選択肢の取得元(`ReturnKindRepository`)から引く。
 ///
 /// パターン: Adapter(ビューの行 → 画面の [EntityRecord])
-class ReturnHistoryRepository implements IFilterableEntityRepository {
+class ReturnHistoryRepository implements IQueryableEntityRepository {
   ReturnHistoryRepository(this._client, this._kinds);
 
   final GraphQLClient _client;
@@ -24,14 +25,14 @@ class ReturnHistoryRepository implements IFilterableEntityRepository {
   @override
   EntityDefinition get definition => returnHistoryDefinition;
 
-  Future<List<EntityRecord>> _read(int first, int offset, {Input$VReturnHistoryFilter? filter}) async {
+  Future<EntityPage> _read(int first, int offset, {Input$VReturnHistoryFilter? filter, List<Enum$VReturnHistoriesOrderBy>? orderBy}) async {
     final result = await _client.query$ReturnHistoryPageRead(
       Options$Query$ReturnHistoryPageRead(
         variables: Variables$Query$ReturnHistoryPageRead(
           first: first,
           offset: offset,
           filter: filter,
-          orderBy: [Enum$VReturnHistoriesOrderBy.RETURN_AT_DESC, Enum$VReturnHistoriesOrderBy.TRANS_RETURN_DETAIL_ID_DESC],
+          orderBy: orderBy ?? _defaultOrder,
         ),
         fetchPolicy: FetchPolicy.noCache,
       ),
@@ -41,7 +42,8 @@ class ReturnHistoryRepository implements IFilterableEntityRepository {
     final nodes = (result.parsedData?.allVReturnHistories?.nodes ?? const <Query$ReturnHistoryPageRead$allVReturnHistories$nodes?>[])
         .whereType<Query$ReturnHistoryPageRead$allVReturnHistories$nodes>()
         .toList();
-    if (nodes.isEmpty) return const [];
+    final total = result.parsedData?.allVReturnHistories?.totalCount ?? nodes.length;
+    if (nodes.isEmpty) return EntityPage(const [], total: total);
     // 区分の名称
     final kindName = <String, String>{};
     for (final k in _kinds) {
@@ -49,7 +51,7 @@ class ReturnHistoryRepository implements IFilterableEntityRepository {
         kindName[r.id] = r.valueOf('name');
       }
     }
-    return [
+    final records = [
       for (final n in nodes)
         EntityRecord(
           id: n.transReturnDetailId,
@@ -66,6 +68,27 @@ class ReturnHistoryRepository implements IFilterableEntityRepository {
           },
         ),
     ];
+    return EntityPage(records, total: total);
+  }
+
+  static final _defaultOrder = [
+    Enum$VReturnHistoriesOrderBy.RETURN_AT_DESC,
+    Enum$VReturnHistoriesOrderBy.TRANS_RETURN_DETAIL_ID_DESC,
+  ];
+
+  /// 列(項目のキー)の並べ替え。DB に無い列(区分の名称・相手先・品目の名称)は、既定の並べ替えのまま。
+  static List<Enum$VReturnHistoriesOrderBy>? _orderFor(String? key, bool ascending) {
+    final order = switch (key) {
+      'return_at' => ascending ? Enum$VReturnHistoriesOrderBy.RETURN_AT_ASC : Enum$VReturnHistoriesOrderBy.RETURN_AT_DESC,
+      'code' => ascending ? Enum$VReturnHistoriesOrderBy.CODE_ASC : Enum$VReturnHistoriesOrderBy.CODE_DESC,
+      'receive' => ascending ? Enum$VReturnHistoriesOrderBy.RECEIVE_ASC : Enum$VReturnHistoriesOrderBy.RECEIVE_DESC,
+      'quantity' => ascending ? Enum$VReturnHistoriesOrderBy.QUANTITY_ASC : Enum$VReturnHistoriesOrderBy.QUANTITY_DESC,
+      'replacement' => ascending ? Enum$VReturnHistoriesOrderBy.REPLACEMENT_ASC : Enum$VReturnHistoriesOrderBy.REPLACEMENT_DESC,
+      'reason' => ascending ? Enum$VReturnHistoriesOrderBy.REASON_ASC : Enum$VReturnHistoriesOrderBy.REASON_DESC,
+      _ => null,
+    };
+    if (order == null) return null;
+    return [order, Enum$VReturnHistoriesOrderBy.TRANS_RETURN_DETAIL_ID_DESC];
   }
 
   static String _date(Object? v) {
@@ -86,32 +109,47 @@ class ReturnHistoryRepository implements IFilterableEntityRepository {
     int skip = 0,
     Expression? predicate,
     SortExpression? orders,
-  }) => _read(take, skip);
+  }) async => (await _read(take, skip)).records;
 
-  /// 品目(`item`)・相手先(`stakeholder`)・向き(`receive`)の絞り込みを DB へ渡す。ほかの項目は取得後に画面が絞る。
   @override
-  Future<List<EntityRecord>> findFiltered(Map<String, String> filter, {required int take}) async {
+  Future<List<EntityRecord>> findFiltered(Map<String, String> filter, {required int take}) async =>
+      (await query(EntityQuery(filter: filter, take: take))).records;
+
+  /// 品目(`item`)・相手先(`stakeholder`)・向き(`receive`)の絞り込みと、検索窓の文字(コード・理由・シンボルの部分一致)・
+  /// 列の並べ替えを DB へ渡す。ほかの絞り込みの項目は取得後に絞る。
+  @override
+  Future<EntityPage> query(EntityQuery query) async {
     String? id(String key) {
-      final v = filter[key];
+      final v = query.filter[key];
       return v == null || v.isEmpty ? null : v;
     }
 
     final item = id('item');
     final stakeholder = id('stakeholder');
-    final receive = filter['receive'];
-    final rows = await _read(
-      take,
+    final receive = query.filter['receive'];
+    final word = query.keyword.trim();
+    final page = await _read(
+      query.take,
       0,
       filter: Input$VReturnHistoryFilter(
         itemId: item == null ? null : Input$UUIDFilter(equalTo: item),
         stakeholderId: stakeholder == null ? null : Input$UUIDFilter(equalTo: stakeholder),
         receive: receive == null ? null : Input$BooleanFilter(equalTo: receive == flagOn),
+        or: word.isEmpty
+            ? null
+            : [
+                Input$VReturnHistoryFilter(code: Input$StringFilter(includesInsensitive: word)),
+                Input$VReturnHistoryFilter(reason: Input$StringFilter(includesInsensitive: word)),
+                Input$VReturnHistoryFilter(symbol: Input$StringFilter(includesInsensitive: word)),
+              ],
       ),
+      orderBy: _orderFor(query.sortKey, query.ascending),
     );
-    return [
-      for (final r in rows)
-        if (filter.entries.every((e) => r.valueOf(e.key) == e.value)) r,
-    ];
+    final rest = query.filter.entries.where((e) => e.key != 'item' && e.key != 'stakeholder' && e.key != 'receive');
+    return EntityPage([
+      for (final r in page.records)
+        if (rest.every((e) => r.valueOf(e.key) == e.value)) r,
+    ], total: page.total);
   }
 
   @override
@@ -119,7 +157,7 @@ class ReturnHistoryRepository implements IFilterableEntityRepository {
     1,
     0,
     filter: Input$VReturnHistoryFilter(transReturnDetailId: Input$UUIDFilter(equalTo: id)),
-  )).firstOrNull;
+  )).records.firstOrNull;
 
   @override
   Future<List<EntityRecord>> findByParent(String? parentId) async => const [];

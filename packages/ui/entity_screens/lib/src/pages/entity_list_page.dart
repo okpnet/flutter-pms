@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:loadux_lib/loadux_lib.dart';
 import 'package:app_shell/app_shell.dart';
 import 'package:flgtable_lib/tree_table_lib.dart';
@@ -86,6 +88,46 @@ class _EntityListPageState extends State<EntityListPage> {
   String _query = '';
   String? _chip;
 
+  /// 取得元(DB)が検索・並べ替えを受け持つか([IQueryableEntityRepository])。最初の読み込みで全件に満たなかったときだけ true
+  /// (全件が読めているときは、画面が絞る・並べる)。
+  bool _partial = false;
+
+  /// 利用者が選んだ並べ替え([_partial] のとき DB へ渡す)。
+  SortCondition? _sort;
+  Timer? _searchTimer;
+
+  @override
+  void dispose() {
+    _searchTimer?.cancel();
+    super.dispose();
+  }
+
+  /// 検索窓の文字が変わった。DB が受け持つときは、入力が止まってから問い合わせ直す。
+  void _searchChanged(String v) {
+    if (!_partial) {
+      setState(() => _query = v);
+      return;
+    }
+    _searchTimer?.cancel();
+    _searchTimer = Timer(const Duration(milliseconds: 350), () {
+      if (!mounted) return;
+      setState(() {
+        _query = v;
+        _selected = null;
+        _future = _load();
+      });
+    });
+  }
+
+  /// 列の並べ替えが変わった。DB が受け持つときは、その並べ替えで問い合わせ直す。
+  void _sortChanged(AfterSortEvent e) {
+    if (!_partial) return;
+    setState(() {
+      _sort = e.sort;
+      _future = _load();
+    });
+  }
+
   /// 編集モード([EntityListPage.twoModes] のとき)。
   bool _editing = false;
 
@@ -108,10 +150,28 @@ class _EntityListPageState extends State<EntityListPage> {
     if (repository == null) throw StateError('未登録の実体: ${widget.entityKey}');
     final options = await loadReferenceOptions(catalog, repository.definition);
     _layout ??= await widget.scope.columnLayouts?.load(widget.entityKey);
-    final records = [
-      for (final r in await (repository is IFilterableEntityRepository && widget.filter.isNotEmpty
+    List<EntityRecord> rows;
+    var total = 0;
+    if (repository is IQueryableEntityRepository && !repository.definition.isTree) {
+      final page = await repository.query(
+        EntityQuery(
+          keyword: _partial ? _query.trim() : '',
+          sortKey: _partial ? _sort?.columnKey : null,
+          ascending: _sort?.ascending ?? true,
+          filter: widget.filter,
+        ),
+      );
+      rows = page.records;
+      total = page.total;
+      // 最初の読み込み(検索・並べ替えなし)で、全件に満たないときだけ、DB が検索・並べ替えを受け持つ
+      if (_query.trim().isEmpty && _sort == null) _partial = page.total > page.records.length;
+    } else {
+      rows = await (repository is IFilterableEntityRepository && widget.filter.isNotEmpty
           ? repository.findFiltered(widget.filter, take: 100000)
-          : repository.find(take: 100000)))
+          : repository.find(take: 100000));
+    }
+    final records = [
+      for (final r in rows)
         if (widget.filter.entries.every((e) => r.valueOf(e.key) == e.value)) r,
     ];
     return _Loaded(
@@ -119,6 +179,7 @@ class _EntityListPageState extends State<EntityListPage> {
       records,
       namesOf(options),
       await _loadTags(catalog, repository.definition),
+      total: _partial ? total : records.length,
     );
   }
 
@@ -207,7 +268,7 @@ class _EntityListPageState extends State<EntityListPage> {
     return [
       for (final r in loaded.records)
         if ((_chip == null || chip == null || r.valueOf(chip.key) == _chip) &&
-            (keyword.isEmpty || _text(loaded, r).contains(keyword)))
+            (_partial || keyword.isEmpty || _text(loaded, r).contains(keyword)))
           r,
     ];
   }
@@ -242,7 +303,7 @@ class _EntityListPageState extends State<EntityListPage> {
         : _chipField(loaded.definition);
     return LedgerFrame(
       searchHint: loaded.definition.isTree ? null : strings.searchHint,
-      onSearchChanged: (v) => setState(() => _query = v),
+      onSearchChanged: _searchChanged,
       extraHeight: _hasTotal(loaded.definition) ? 44 : 0,
       actions: [
         if (widget.headerActions != null)
@@ -263,7 +324,7 @@ class _EntityListPageState extends State<EntityListPage> {
           ),
       ],
       countText:
-          '${strings.listCount(total: loaded.records.length, shown: records.length)}'
+          '${strings.listCount(total: loaded.total, shown: records.length)}'
           '${widget.twoModes && _editing ? ' ${strings.editHint}' : ''}',
       chips: chip == null ? null : _chipBand(chip),
       body: _table(loaded, records),
@@ -390,8 +451,10 @@ class _EntityListPageState extends State<EntityListPage> {
           : RowSelectionMode.none,
       dragEnabled: loaded.definition.isTree && widget.onReparent != null,
       frozenColumnKey: _frozenKey(loaded.definition),
+      initialSort: _sort,
     );
     final events = TableEvents<EntityRecord>(
+      onAfterSort: _sortChanged,
       onRowActivated: _canEdit ? _open : null,
       onSelectionChanged: hasActions
           ? (rows) => setState(() => _selected = rows.firstOrNull)
@@ -641,11 +704,14 @@ class _EntityListPageState extends State<EntityListPage> {
 }
 
 class _Loaded {
-  const _Loaded(this.definition, this.records, this.names, this.tags);
+  const _Loaded(this.definition, this.records, this.names, this.tags, {required this.total});
 
   final EntityDefinition definition;
   final List<EntityRecord> records;
   final ReferenceNames names;
+
+  /// 条件に合う全件数(DB が検索を受け持つとき、[records] より多いことがある)。
+  final int total;
 
   /// 木の行のタグ(親の id → タグの文字)。
   final Map<String, List<String>> tags;
