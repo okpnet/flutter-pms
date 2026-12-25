@@ -2077,6 +2077,7 @@ input MstrItemFilter {
   vSimWipsByItemIdExist: Boolean
   vStockStatusesByMstrItemIdExist: Boolean
   vSupplyDetailBalancesByItemIdExist: Boolean
+  vSupplyInspectablesByItemIdExist: Boolean
   vVisiterItemsByMstrItemIdExist: Boolean
   vVisiterValuationsByItemIdExist: Boolean
   vWorkPlanEfficienciesByItemIdExist: Boolean

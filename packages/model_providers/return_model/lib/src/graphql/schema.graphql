@@ -859,6 +859,7 @@ input TransOrderDetailFilter {
   vShippingRecordAmountsByTransOrderDetailIdExist: Boolean
   vSimOpenOrderByTransOrderDetailIdExists: Boolean
   vSupplyDetailBalancesByTransOrderDetailIdExist: Boolean
+  vSupplyInspectablesByTransOrderDetailIdExist: Boolean
   vWorkPlanRegistrablesByTransOrderDetailIdExist: Boolean
   historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
   and: [TransOrderDetailFilter!]

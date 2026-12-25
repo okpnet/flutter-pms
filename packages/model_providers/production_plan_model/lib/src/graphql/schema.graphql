@@ -2111,6 +2111,7 @@ input MstrItemFilter {
   vSimWipsByItemIdExist: Boolean
   vStockStatusesByMstrItemIdExist: Boolean
   vSupplyDetailBalancesByItemIdExist: Boolean
+  vSupplyInspectablesByItemIdExist: Boolean
   vVisiterItemsByMstrItemIdExist: Boolean
   vVisiterValuationsByItemIdExist: Boolean
   vWorkPlanEfficienciesByItemIdExist: Boolean
@@ -2742,6 +2743,7 @@ input TransOrderDetailFilter {
   vShippingRecordAmountsByTransOrderDetailIdExist: Boolean
   vSimOpenOrderByTransOrderDetailIdExists: Boolean
   vSupplyDetailBalancesByTransOrderDetailIdExist: Boolean
+  vSupplyInspectablesByTransOrderDetailIdExist: Boolean
   vWorkPlanRegistrablesByTransOrderDetailIdExist: Boolean
   historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
   and: [TransOrderDetailFilter!]

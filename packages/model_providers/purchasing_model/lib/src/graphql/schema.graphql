@@ -2365,6 +2365,7 @@ input TransVisiterFilter {
   vShelfInventoryStatusesByParentTransVisiterIdExist: Boolean
   vSimWipByTransVisiterIdExists: Boolean
   vStockStatusByTransVisiterIdExists: Boolean
+  vSupplyInspectableByTransVisiterIdExists: Boolean
   vVisiterComplaintVisiterCountByTransVisiterIdExists: Boolean
   vVisiterConveyCountByTransVisiterIdExists: Boolean
   vVisiterHoldWithoutComplaintByTransVisiterIdExists: Boolean
