@@ -628,7 +628,7 @@ class _EntityEditPageState extends State<EntityEditPage> {
   Widget _fieldGrid(EntityDefinition definition, EntityScreenStrings strings) {
     final items = <(Widget, bool)>[
       for (final f in definition.fields)
-        if (!f.hidden)
+        if (!f.hidden && f.inEdit)
           (
             _labeled(f, _field(definition, f)),
             f.kind == FieldKind.multiline || f.kind == FieldKind.file,

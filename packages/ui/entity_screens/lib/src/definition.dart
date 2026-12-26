@@ -100,6 +100,7 @@ class FieldDefinition {
     this.pickFilter = const {},
     this.readOnly = false,
     this.hidden = false,
+    this.inEdit = true,
     this.inList = true,
     this.toggle = false,
     this.disables,
@@ -165,6 +166,9 @@ class FieldDefinition {
 
   /// 編集画面に出さない(値は初期値・読み込みのまま保持して保存に渡す。行の ID など、利用者に見せない値用)。
   final bool hidden;
+
+  /// 編集画面に項目として出すか。false の項目は、台帳の列には出る(警告の行だけで見せる項目など。値は [IEntityWarningSource] が返す)。
+  final bool inEdit;
 
   /// 台帳(一覧)に列として出すか。false の項目は、編集・検索の対象のまま、一覧の列にしない
   /// (列が多いと横にあふれて読みにくいため。住所の細かい項目など)。

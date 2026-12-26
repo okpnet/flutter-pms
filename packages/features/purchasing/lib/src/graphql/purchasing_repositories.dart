@@ -204,7 +204,7 @@ final EntityDefinition _purchaseRecDefinition = _writableDefinition(
   const {'purchase_symbol'},
   [
     // スキップの警告(外注の工程で、前の工程に実績が無いまま受け入れている。値は DB のビュー v_work_plan_skip の symbol。空 = 警告なし)
-    const FieldDefinition(key: 'skipwarn', kind: FieldKind.text, required: false, readOnly: true),
+    const FieldDefinition(key: 'skipwarn', kind: FieldKind.text, required: false, readOnly: true, inEdit: false),
   ],
 );
 
