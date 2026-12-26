@@ -2,7 +2,7 @@
   "formatVersion": 3,
   "appVersion": "0.1.0",
   "id": 538067658,
-  "nextId": 6428,
+  "nextId": 6430,
   "properties": {
     "outputFileName": "pms_test",
     "outputFolder": "",
@@ -67680,6 +67680,56 @@
       },
       "preQuery": "",
       "postQuery": ""
+    },
+    {
+      "id": 6428,
+      "kind": "view",
+      "logicalName": "",
+      "physicalName": "v_work_plan_skip",
+      "comment": "@primaryKey trans_work_plan_id\n@unique symbol\n@foreignKey (trans_work_plan_id) references trans_work_plan (trans_work_plan_id)\n@foreignKey (trans_operations_plan_id) references trans_operations_plan (trans_operations_plan_id)\n@foreignKey (trans_order_detail_id) references trans_order_detail (trans_order_detail_id)\n作業指示ごとの、前の工程の実績が無いか(スキップの警告)。警告だけで、実績の登録は止めない",
+      "locked": false,
+      "viewType": "sql",
+      "join": {
+        "sources": [],
+        "columns": [],
+        "where": ""
+      },
+      "function": {
+        "methodId": null,
+        "args": [],
+        "columns": []
+      },
+      "sql": {
+        "sql": "WITH rec AS (\n    -- 実績があるか: 作業実績(有効)、外注の工程は発注明細の受入実績(有効)\n    SELECT wp.trans_work_plan_id\n         , (EXISTS (SELECT 1 FROM tests.trans_work_record AS wr\n                    WHERE wr.trans_work_plan_id = wp.trans_work_plan_id AND wr.remove IS FALSE)\n            OR (wp.trans_purchase_detail_id IS NOT NULL\n                AND EXISTS (SELECT 1 FROM tests.trans_purchase_rec AS pr\n                            WHERE pr.trans_purchase_detail_id = wp.trans_purchase_detail_id AND pr.remove IS FALSE))) AS has_record\n    FROM tests.trans_work_plan AS wp\n    WHERE wp.remove IS FALSE\n)\nSELECT\n    wp.trans_work_plan_id\n    , wp.symbol\n    , wp.trans_operations_plan_id\n    , r.trans_order_detail_id\n    , rec.has_record\n    -- 前の工程(同じ生産計画で工程順が小さい)に、実績が無いものがあるか。実績が付くまで、最後の工程まで続く\n    , (s.skipped_count > 0) AS skipped_before\n    , s.skipped_count\n    , s.skipped_symbols\n    -- スキップして実績を登録したか(この作業指示に実績があり、前の工程に実績が無い)\n    , (s.skipped_count > 0 AND rec.has_record) AS skip_registered\nFROM tests.trans_work_plan AS wp\nINNER JOIN tests.v_work_plan_registrable AS r ON r.trans_work_plan_id = wp.trans_work_plan_id\nINNER JOIN rec ON rec.trans_work_plan_id = wp.trans_work_plan_id\nCROSS JOIN LATERAL (\n    SELECT COUNT(*)::integer AS skipped_count\n         , string_agg(p.symbol, ' / ' ORDER BY COALESCE(p.sequence, 1), p.symbol) AS skipped_symbols\n    FROM tests.trans_work_plan AS p\n    INNER JOIN rec AS pr ON pr.trans_work_plan_id = p.trans_work_plan_id\n    WHERE p.trans_operations_plan_id = wp.trans_operations_plan_id\n      AND p.remove IS FALSE\n      AND p.trans_work_plan_id <> wp.trans_work_plan_id\n      AND COALESCE(p.sequence, 1) < COALESCE(wp.sequence, 1)\n      AND NOT pr.has_record\n) AS s\nWHERE wp.remove IS FALSE",
+        "columns": []
+      },
+      "preQuery": "",
+      "postQuery": "COMMENT ON COLUMN tests.v_work_plan_skip.has_record IS '実績があるか(作業実績または外注の受入実績)';\nCOMMENT ON COLUMN tests.v_work_plan_skip.skipped_before IS '前の工程に実績が無いか(スキップの警告)';\nCOMMENT ON COLUMN tests.v_work_plan_skip.skipped_count IS '実績が無い前の工程の数';\nCOMMENT ON COLUMN tests.v_work_plan_skip.skipped_symbols IS '実績が無い前の工程の作業指示のシンボル(工程順)';\nCOMMENT ON COLUMN tests.v_work_plan_skip.skip_registered IS 'スキップして実績を登録したか';"
+    },
+    {
+      "id": 6429,
+      "kind": "view",
+      "logicalName": "",
+      "physicalName": "v_order_detail_skip",
+      "comment": "@primaryKey trans_order_detail_id\n@unique symbol\n@foreignKey (trans_order_detail_id) references trans_order_detail (trans_order_detail_id)\n受注明細ごとの、スキップして実績を登録した作業指示の有無(出荷の警告)。警告だけで、出荷は止めない",
+      "locked": false,
+      "viewType": "sql",
+      "join": {
+        "sources": [],
+        "columns": [],
+        "where": ""
+      },
+      "function": {
+        "methodId": null,
+        "args": [],
+        "columns": []
+      },
+      "sql": {
+        "sql": "SELECT\n    od.trans_order_detail_id\n    , od.symbol\n    , COALESCE(a.skip_plan_count, 0) AS skip_plan_count\n    , (COALESCE(a.skip_plan_count, 0) > 0) AS has_skip\n    , a.skipped_symbols\nFROM tests.trans_order_detail AS od\nLEFT JOIN LATERAL (\n    SELECT COUNT(*)::integer AS skip_plan_count\n         , (SELECT string_agg(DISTINCT x, ' / ' ORDER BY x)\n              FROM tests.v_work_plan_skip AS k2\n              CROSS JOIN LATERAL unnest(string_to_array(k2.skipped_symbols, ' / ')) AS x\n             WHERE k2.trans_order_detail_id = od.trans_order_detail_id AND k2.skip_registered) AS skipped_symbols\n    FROM tests.v_work_plan_skip AS k\n    WHERE k.trans_order_detail_id = od.trans_order_detail_id AND k.skip_registered\n) AS a ON TRUE\nWHERE od.remove IS FALSE",
+        "columns": []
+      },
+      "preQuery": "",
+      "postQuery": "COMMENT ON COLUMN tests.v_order_detail_skip.skip_plan_count IS 'スキップして実績を登録した作業指示の数';\nCOMMENT ON COLUMN tests.v_order_detail_skip.has_skip IS 'スキップして実績を登録した作業指示があるか(出荷の警告)';\nCOMMENT ON COLUMN tests.v_order_detail_skip.skipped_symbols IS '実績が無いまま飛ばされた工程の作業指示のシンボル';"
     },
     {
       "id": 6008,
