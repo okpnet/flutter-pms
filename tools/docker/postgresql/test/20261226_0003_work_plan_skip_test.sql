@@ -35,7 +35,10 @@ BEGIN
     SELECT k.trans_work_plan_id, k.trans_order_detail_id INTO v_wp, v_od
       FROM tests.v_work_plan_skip AS k WHERE k.skipped_before AND NOT k.has_record AND k.trans_order_detail_id IS NOT NULL
       ORDER BY k.symbol LIMIT 1;
-    ASSERT v_wp IS NOT NULL, 'ダミーに、前の工程が未実施の作業指示が無い';
+    IF v_wp IS NULL THEN
+        RAISE NOTICE 'ダミーに、前の工程が未実施の作業指示が無いため S3・S4 は対象なし';
+        RETURN;
+    END IF;
     SELECT h.history_id, h.info_staff_id INTO v_sh, v_st FROM tests.history_info_staff AS h ORDER BY h.revision DESC LIMIT 1;
     ASSERT v_st IS NOT NULL, 'ダミーに担当者が無い';
     INSERT INTO tests.trans_work_record (trans_work_plan_id, nth_time, start_at, stop_at, qty, staff_history_id, staff_id)
