@@ -9,12 +9,12 @@ SET search_path TO tests, public;
 BEGIN;
 DO $$
 DECLARE
-    v_later uuid; v_op uuid; v_st uuid; v_sh uuid; v_pd uuid; v_od uuid;
+    v_n integer; v_later uuid; v_op uuid; v_st uuid; v_sh uuid; v_pd uuid; v_od uuid;
 BEGIN
     -- 0. ダミーの生産計画は受注明細につながっていないため、作業指示が 2 つ以上あり、実績が無く、最上位の資材計画に
     --    受注明細が無いものを 1 つ選び、受注明細(出荷指示のあるものを優先)へ付ける(使い捨て DB だけ)
     BEGIN
-        UPDATE tests.trans_resource_plan SET trans_order_detail_id = (
+        UPDATE tests.trans_resource_plan SET trans_unrecognized_detail_id = NULL, trans_order_detail_id = (
             SELECT d.trans_order_detail_id FROM tests.trans_order_detail AS d WHERE d.remove IS FALSE
              ORDER BY (SELECT count(*) FROM tests.trans_shipping_order_detail AS s WHERE s.trans_order_detail_id = d.trans_order_detail_id AND s.remove IS FALSE) DESC,
                       d.trans_order_detail_id LIMIT 1)
@@ -22,13 +22,15 @@ BEGIN
             SELECT rp.trans_resource_plan_id FROM tests.trans_resource_plan AS rp
              INNER JOIN tests.trans_operations_plan AS op ON op.trans_resource_plan_id = rp.trans_resource_plan_id
              WHERE rp.remove IS FALSE AND rp.parent_trans_operations_plan_id IS NULL
-               AND rp.trans_order_detail_id IS NULL AND rp.trans_unrecognized_detail_id IS NULL
+               AND rp.trans_order_detail_id IS NULL
                AND (SELECT count(*) FROM tests.trans_work_plan AS w WHERE w.trans_operations_plan_id = op.trans_operations_plan_id AND w.remove IS FALSE) >= 2
                AND NOT EXISTS (SELECT 1 FROM tests.trans_work_plan AS w INNER JOIN tests.trans_work_record AS r ON r.trans_work_plan_id = w.trans_work_plan_id AND r.remove IS FALSE
                                 WHERE w.trans_operations_plan_id = op.trans_operations_plan_id)
                AND NOT EXISTS (SELECT 1 FROM tests.v_work_plan_skip AS q WHERE q.trans_operations_plan_id <> op.trans_operations_plan_id
                                 AND q.skipped_before AND q.trans_order_detail_id IS NOT NULL)
              ORDER BY rp.trans_resource_plan_id LIMIT 1);
+        GET DIAGNOSTICS v_n = ROW_COUNT;
+        RAISE NOTICE '資材計画を受注明細へ付けた件数: %', v_n;
     EXCEPTION WHEN OTHERS THEN
         RAISE NOTICE '資材計画を受注明細へ付けられなかった: %', SQLERRM;
     END;
