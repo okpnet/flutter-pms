@@ -88,10 +88,16 @@ Future<void> _pumpEdit(
     ),
   );
   // 実際の通信(警告の問い合わせ)を待つ
-  await tester.runAsync(() => Future<void>.delayed(const Duration(seconds: 3)));
-  await tester.pump();
+  for (var i = 0; i < 40; i++) {
+    await tester.runAsync(() => Future<void>.delayed(const Duration(seconds: 1)));
+    await tester.pump();
+    if (find.byKey(const ValueKey('entityWarning')).evaluate().isNotEmpty) break;
+  }
   await tester.pump();
 }
+
+String _texts(WidgetTester tester) =>
+    tester.widgetList<Text>(find.byType(Text)).map((t) => t.data).take(40).toList().toString();
 
 void main() {
   testWidgets(
@@ -147,7 +153,7 @@ void main() {
         'purchaserec',
         {'trans_purchase_detail_id': purchaseId!},
       );
-      expect(find.byKey(const ValueKey('entityWarning')), findsOneWidget, reason: '受入実績の登録画面に警告が出ない');
+      expect(find.byKey(const ValueKey('entityWarning')), findsOneWidget, reason: '受入実績の登録画面に警告が出ない。画面の文字: ${_texts(tester)}');
       await _shot(tester, key1, 'purchase_receipt_skip_warning');
 
       // 出荷実績の登録(開いた時点)
@@ -164,7 +170,7 @@ void main() {
         'actshiprecord',
         {'target': 'shipline:${shipLineId!}', 'quantity': '1'},
       );
-      expect(find.byKey(const ValueKey('entityWarning')), findsOneWidget, reason: '出荷実績の登録画面に警告が出ない');
+      expect(find.byKey(const ValueKey('entityWarning')), findsOneWidget, reason: '出荷実績の登録画面に警告が出ない。画面の文字: ${_texts(tester)}');
       await _shot(tester, key2, 'shipping_record_skip_warning');
     },
     tags: 'server',
