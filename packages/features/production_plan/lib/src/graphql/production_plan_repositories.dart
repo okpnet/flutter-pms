@@ -1262,7 +1262,6 @@ class _ProductRezRepository extends _ViewRepository {
               : Input$TransProductRezFilter(
                   transProductRezId: Input$UUIDFilter(equalTo: id),
                 ),
-          languageCodeId: await language.id,
         ),
         fetchPolicy: FetchPolicy.noCache,
       ),
@@ -1306,7 +1305,6 @@ class _PurchaseRezRepository extends _ViewRepository {
               : Input$TransPurchaseRezFilter(
                   transPurchaseRezId: Input$UUIDFilter(equalTo: id),
                 ),
-          languageCodeId: await language.id,
         ),
         fetchPolicy: FetchPolicy.noCache,
       ),

@@ -293,8 +293,6 @@ ProductRezLedgerPage:
   kind: read
   from: trans_product_rez
   filter: true
-  requiredWhere:
-    - languageCode
   defaultWhere:
     - column: remove
       operator: =
@@ -310,8 +308,6 @@ PurchaseRezLedgerPage:
   kind: read
   from: trans_purchase_rez
   filter: true
-  requiredWhere:
-    - languageCode
   defaultWhere:
     - column: remove
       operator: =

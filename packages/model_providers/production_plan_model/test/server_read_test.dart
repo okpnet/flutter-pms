@@ -138,7 +138,7 @@ void main() {
       final result = await server.provider.query(
         QueryOptions(
           document: documentNodeQueryProductRezLedgerPageRead,
-          variables: Variables$Query$ProductRezLedgerPageRead(first: 1, languageCodeId: _zeroId).toJson(),
+          variables: Variables$Query$ProductRezLedgerPageRead(first: 1).toJson(),
         ),
       );
       expect(result, isA<Ok<Map<dynamic, dynamic>>>(), reason: '$result');
@@ -162,7 +162,7 @@ void main() {
       final result = await server.provider.query(
         QueryOptions(
           document: documentNodeQueryPurchaseRezLedgerPageRead,
-          variables: Variables$Query$PurchaseRezLedgerPageRead(first: 1, languageCodeId: _zeroId).toJson(),
+          variables: Variables$Query$PurchaseRezLedgerPageRead(first: 1).toJson(),
         ),
       );
       expect(result, isA<Ok<Map<dynamic, dynamic>>>(), reason: '$result');

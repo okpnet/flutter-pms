@@ -8,7 +8,6 @@ query ProductRezLedgerPageRead(
   $offset: Int
   $filter: TransProductRezFilter = {and: []}
   $orderBy: [TransProductRezsOrderBy!]
-  $languageCodeId: UUID!
   $removed: Boolean = false
 ) {
   allTransProductRezs(
