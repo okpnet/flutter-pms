@@ -15,6 +15,7 @@ BEGIN
     SELECT w.trans_work_plan_id, w.trans_operations_plan_id INTO v_later, v_op
       FROM tests.trans_work_plan AS w
      WHERE w.remove IS FALSE
+       AND EXISTS (SELECT 1 FROM tests.v_work_plan_skip AS q WHERE q.trans_work_plan_id = w.trans_work_plan_id AND q.trans_order_detail_id IS NOT NULL)
        AND NOT EXISTS (SELECT 1 FROM tests.trans_work_record AS r WHERE r.trans_work_plan_id = w.trans_work_plan_id AND r.remove IS FALSE)
        AND EXISTS (SELECT 1 FROM tests.trans_work_plan AS p
                     WHERE p.trans_operations_plan_id = w.trans_operations_plan_id AND p.remove IS FALSE
