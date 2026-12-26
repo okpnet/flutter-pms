@@ -471,6 +471,7 @@
     +   棚ビジター照会台帳[ScanVisiterPage]
     +   発注明細照会台帳[ScanPurchaseDetailPage]
     +   受入照会台帳[ScanPurchaseRecPage]
+    +   外注の受入のスキップ警告照会台帳[ScanPurchaseSkipPage]
     +   品目照会台帳[ScanItemPage]
     +   担当者照会台帳[ScanStaffPage]
     +   棚の中身照会台帳[ScanContentsPage]
