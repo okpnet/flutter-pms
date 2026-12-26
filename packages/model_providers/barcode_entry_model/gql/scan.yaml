@@ -212,6 +212,28 @@ ScanPurchaseDetailPage:
     - item_id
     - item_history_id
 
+# 外注の発注明細に対応する作業指示のスキップの警告(DB のビュー v_work_plan_skip。警告だけで、受入は止めない)
+ScanPurchaseSkipPage:
+  lightRead: true
+  kind: read
+  from: trans_work_plan
+  filter: true
+  requiredWhere:
+    - trans_purchase_detail_id
+  defaultWhere:
+    - column: remove
+      operator: =
+      value: false
+  columns:
+    - trans_work_plan_id
+    - trans_purchase_detail_id
+    - name: skip
+      as: skip
+      arrayType: toFirstOne
+      using: trans_work_plan_id
+      from: v_work_plan_skip
+      columns: [trans_work_plan_id, skipped_before, skipped_count, skipped_symbols]
+
 # 発注明細ごとの受入実績(受入済み数量)
 ScanPurchaseRecPage:
   # 子のレコード数(v_*_count)を読まない軽い読み込み(symbol の照会用。要件0056の対象外)

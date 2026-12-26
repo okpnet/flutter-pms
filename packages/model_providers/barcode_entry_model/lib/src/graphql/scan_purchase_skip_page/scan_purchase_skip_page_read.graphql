@@ -1,0 +1,37 @@
+# scan_purchase_skip_page画面 - Read(一覧取得クエリ)
+#
+# 画面仕様: gql/*.yaml #ScanPurchaseSkipPage
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+query ScanPurchaseSkipPageRead(
+  $first: Int!
+  $offset: Int
+  $filter: TransWorkPlanFilter = {and: []}
+  $orderBy: [TransWorkPlansOrderBy!]
+  $transPurchaseDetailId: UUID!
+  $removed: Boolean = false
+) {
+  allTransWorkPlans(
+    first: $first
+    offset: $offset
+    orderBy: $orderBy
+    filter: { and: [{ remove: { equalTo: $removed } }, { transPurchaseDetailId: { equalTo: $transPurchaseDetailId } }, $filter] }
+  ) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      transWorkPlanId
+      transPurchaseDetailId
+
+      skip: vWorkPlanSkipByTransWorkPlanId {
+        transWorkPlanId
+        skippedBefore
+        skippedCount
+        skippedSymbols
+      }
+    }
+  }
+}

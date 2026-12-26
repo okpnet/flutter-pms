@@ -171,6 +171,8 @@ class GraphqlScanGateway implements IScanGateway {
         unit: '',
         stopped: f.stopped,
         closed: f.closed,
+        skipped: f.skipped,
+        skippedSymbols: f.skippedSymbols,
       ),
       ScanFoundKind.item => ItemTarget(
         symbol: f.symbol,

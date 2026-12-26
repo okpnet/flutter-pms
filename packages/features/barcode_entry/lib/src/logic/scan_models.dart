@@ -185,6 +185,8 @@ final class PurchaseTarget extends ScanTarget {
     required this.unit,
     this.stopped = false,
     this.closed = false,
+    this.skipped = false,
+    this.skippedSymbols = '',
   });
 
   @override
@@ -197,6 +199,8 @@ final class PurchaseTarget extends ScanTarget {
   /// 停止中・全部キャンセル済み。受け入れを登録できない。
   final bool stopped;
   final bool closed;
+  final bool skipped;
+  final String skippedSymbols;
 
   bool get blocked => stopped || closed;
 

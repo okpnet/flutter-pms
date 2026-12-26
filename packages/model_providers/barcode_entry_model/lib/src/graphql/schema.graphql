@@ -957,6 +957,7 @@ type TransWorkPlan {
   transOperationsPlanId: UUID!
   mstrTaskId: UUID!
   sequence: Int
+  transPurchaseDetailId: UUID
   symbol: String
   transOperationsPlanByTransOperationsPlanId: TransOperationsPlan
   mstrTaskByMstrTaskId: MstrTask

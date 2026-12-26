@@ -238,7 +238,11 @@ class _BarcodeEntryPageState extends ConsumerState<BarcodeEntryPage> {
           children: [
             Text(t.stepTitle(s.step), style: theme.textTheme.titleLarge),
             const SizedBox(height: 8),
-            _Summary(context: s.context, skipWarning: s.context.order?.skipped == true ? t.notice.workSkipped(symbols: s.context.order!.skippedSymbols) : null),
+            _Summary(context: s.context, skipWarning: s.context.order?.skipped == true
+                  ? t.notice.workSkipped(symbols: s.context.order!.skippedSymbols)
+                  : s.context.purchase?.skipped == true
+                  ? t.notice.workSkipped(symbols: s.context.purchase!.skippedSymbols)
+                  : null),
             // 作業指示の工程から、その生産計画の実績登録の画面(作業実績 › 実績登録)を開く(画面案 6.5)
             if (ref.watch(openWorkRegisterLinkProvider))
               if (s.context.order?.operationsPlanId case final planId?)

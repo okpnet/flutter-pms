@@ -348,6 +348,11 @@ class ScanClient {
     final recs = await _nodes(scan.documentNodeQueryScanPurchaseRecPageRead, 'allTransPurchaseRecs', {
       'transPurchaseDetailId': id,
     });
+    // 外注の発注明細に対応する作業指示で、前の工程に実績が無いときの警告(受入は止めない)
+    final skips = await _nodes(scan.documentNodeQueryScanPurchaseSkipPageRead, 'allTransWorkPlans', {
+      'transPurchaseDetailId': id,
+    });
+    final skipRows = [for (final s in skips) if ((s['skip'] as Map?)?['skippedBefore'] == true) s['skip'] as Map];
     return ScanFound(
       kind: ScanFoundKind.purchaseDetail,
       id: id,
@@ -358,6 +363,8 @@ class ScanClient {
       doneQuantity: recs.fold<int>(0, (sum, x) => sum + _int(x['quantity'])),
       stopped: r['stop'] == true,
       closed: _int(r['quantity']) > 0 && _int(r['cancelQuantity']) >= _int(r['quantity']),
+      skipped: skipRows.isNotEmpty,
+      skippedSymbols: [for (final s in skipRows) if ('${s['skippedSymbols'] ?? ''}'.isNotEmpty) '${s['skippedSymbols']}'].join(' / '),
       itemId: r['itemId'] as String?,
     );
   }
