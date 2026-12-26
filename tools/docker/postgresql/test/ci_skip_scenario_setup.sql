@@ -9,7 +9,7 @@ SET search_path TO tests, public;
 BEGIN;
 DO $$
 DECLARE
-    v_n integer; v_later uuid; v_op uuid; v_st uuid; v_sh uuid; v_pd uuid; v_od uuid;
+    v_n integer; v_so uuid; v_later uuid; v_op uuid; v_st uuid; v_sh uuid; v_pd uuid; v_od uuid;
 BEGIN
     -- 0. ダミーの生産計画は受注明細につながっていないため、作業指示が 2 つ以上あり、実績が無く、最上位の資材計画に
     --    受注明細が無いものを 1 つ選び、受注明細(出荷指示のあるものを優先)へ付ける(使い捨て DB だけ)
@@ -71,14 +71,16 @@ BEGIN
 
     SELECT k.trans_order_detail_id INTO v_od FROM tests.v_work_plan_skip AS k WHERE k.trans_work_plan_id = v_later;
 
-    -- 出荷指示の警告用: スキップのある受注明細に出荷指示が無ければ、先頭の出荷指示をその受注明細へ付け替える(使い捨て DB だけ)
+    -- 出荷指示の警告用: スキップのある受注明細に出荷指示が無ければ、出荷オーダーと出荷指示を作る(使い捨て DB だけ)
     IF v_od IS NOT NULL AND NOT EXISTS (SELECT 1 FROM tests.trans_shipping_order_detail AS s WHERE s.trans_order_detail_id = v_od AND s.remove IS FALSE) THEN
         BEGIN
-            UPDATE tests.trans_shipping_order_detail SET trans_order_detail_id = v_od
-             WHERE trans_shipping_order_detail_id = (SELECT trans_shipping_order_detail_id FROM tests.trans_shipping_order_detail
-                                                      WHERE remove IS FALSE ORDER BY trans_shipping_order_detail_id LIMIT 1);
+            INSERT INTO tests.trans_shipping_order (trans_order_id, estimated_shipping_date, code, estimated_arrival_date)
+            SELECT d.trans_order_id, now() + interval '7 days', 'CI-SKIP', current_date + 8 FROM tests.trans_order_detail AS d WHERE d.trans_order_detail_id = v_od
+            RETURNING trans_shipping_order_id INTO v_so;
+            INSERT INTO tests.trans_shipping_order_detail (trans_shipping_order_id, trans_order_detail_id, shipping_quantity)
+            VALUES (v_so, v_od, 1);
         EXCEPTION WHEN OTHERS THEN
-            RAISE NOTICE '出荷指示を付け替えられなかった: %', SQLERRM;
+            RAISE NOTICE '出荷指示を作れなかった: %', SQLERRM;
         END;
     END IF;
     RAISE NOTICE 'スキップの場面: work_plan=% op=% order_detail=% purchase_detail=% has_skip=%',
