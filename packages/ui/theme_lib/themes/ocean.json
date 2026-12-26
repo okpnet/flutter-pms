@@ -56,7 +56,7 @@
     "spacing": 4,
     "formFieldPadding": 4,
     "menuFieldPadding": 8,
-    "radius": 6,
+    "radius": 4,
     "cardRadius": 10,
     "fullRadius": 32,
     "borderWidth": 1,

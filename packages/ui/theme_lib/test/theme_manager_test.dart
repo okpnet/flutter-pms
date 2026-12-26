@@ -58,7 +58,7 @@ void main() {
     manager.select('forest');
     final after = container.read(lightThemeProvider);
     expect(after.colorScheme.primary, isNot(before.colorScheme.primary));
-    expect(BorderField.of(after).radius, 12);
+    expect(BorderField.of(after).radius, 4);
     expect(SpaceField.of(after).spacing, 6);
   });
 

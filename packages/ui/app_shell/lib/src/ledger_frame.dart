@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:theme_lib/theme_lib.dart';
 
 /// 台帳の定型の外枠(Template Method のように、中身の表と見出し行の部品だけを差し込む)。
 ///
@@ -115,7 +116,7 @@ class LedgerFrame extends StatelessWidget {
                                   isDense: true,
                                 ),
                                 onChanged: onSearchChanged,
-                              ),
+                              ).toSearch(context),
                             ),
                             if (actions.isNotEmpty) const SizedBox(width: 12),
                           ],

@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -45,12 +46,12 @@ void main() {
   });
 
   test('角丸・タップ領域・線幅・フォントは画面案の値', () {
-    // ボタン・入力は 8、カード・ダイアログ・シートは 12
+    // ボタン・入力は 4(3〜5px)、カード・ダイアログ・シートは 12
     final button = light.filledButtonTheme.style!;
     expect(button.minimumSize!.resolve({}), const Size(44, 44));
     expect(
       (button.shape!.resolve({}) as RoundedRectangleBorder).borderRadius,
-      BorderRadius.circular(8),
+      BorderRadius.circular(4),
     );
     final card = light.cardTheme.shape! as RoundedRectangleBorder;
     expect(card.borderRadius, BorderRadius.circular(12));
@@ -132,5 +133,54 @@ void main() {
       ),
       throwsA(isA<ThemeFormatException>()),
     );
+  });
+
+  group('インプット・ボタンの見た目(角丸を小さく。3 種のボタン)', () {
+    test('すべてのテーマで、ボタン・入力の角は 3〜5px', () {
+      for (final d in [
+        builtInThemes.first,
+        for (final id in ['ocean', 'forest', 'rose'])
+          ThemeDefinition.parse(File('themes/$id.json').readAsStringSync()),
+      ]) {
+        expect(d.metrics.radius, inInclusiveRange(3, 5), reason: d.id);
+      }
+      final input = light.inputDecorationTheme.border! as OutlineInputBorder;
+      expect(input.borderRadius, BorderRadius.circular(4));
+    });
+
+    test('プライマリー: 主色のソリッド / セカンダリー: 主色のアウトライン', () {
+      expect(light.filledButtonTheme.style!.shape, isNotNull);
+      final outlined = light.outlinedButtonTheme.style!;
+      expect(outlined.side!.resolve({})!.color, light.colorScheme.primary);
+      expect(outlined.foregroundColor!.resolve({}), light.colorScheme.primary);
+    });
+
+    test('ターシャリー: 主色の文字に下線。フォーカスで焦点の色のアウトライン', () {
+      final text = light.textButtonTheme.style!;
+      expect(text.foregroundColor!.resolve({}), light.colorScheme.primary);
+      expect(text.textStyle!.resolve({})!.decoration, TextDecoration.underline);
+      expect(text.side!.resolve({}), isNull);
+      final focused = text.side!.resolve({WidgetState.focused})!;
+      expect(focused.color, AppColors.of(light).focus);
+    });
+
+    testWidgets('検索窓は完全な丸み(虫眼鏡つきの入力欄に toSearch を付ける)', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: light,
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: const TextField(
+                decoration: InputDecoration(prefixIcon: Icon(Icons.search)),
+              ).toSearch(context),
+            ),
+          ),
+        ),
+      );
+      final decoration = tester.widget<InputDecorator>(find.byType(InputDecorator)).decoration;
+      final border = Theme.of(tester.element(find.byType(TextField))).inputDecorationTheme.border! as OutlineInputBorder;
+      expect(border.borderRadius, BorderRadius.circular(BorderField.of(light).fullRadius));
+      expect(decoration.prefixIcon, isNotNull);
+    });
   });
 }

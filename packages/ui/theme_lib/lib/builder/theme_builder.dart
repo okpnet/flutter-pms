@@ -68,7 +68,9 @@ abstract final class ThemeBuilder {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           minimumSize: buttonSize,
-          side: BorderSide(color: colors.outline, width: metrics.borderWidth),
+          // セカンダリー: メインのテーマカラーのアウトライン(キャンセル・戻るなど)
+          foregroundColor: colors.primary,
+          side: BorderSide(color: colors.primary, width: metrics.borderWidth),
           shape: shape,
         ),
       ),
@@ -157,6 +159,16 @@ abstract final class ThemeBuilder {
       // グラフ(graph_provider)の見た目。系列の色・線や棒の太さ。色は配色から作る
       extensions: [...theme.extensions.values, GraphTheme.fromScheme(colors, text)],
       iconTheme: IconThemeData(color: colors.onSurfaceVariant),
+      // ターシャリー: メインのテーマカラーの文字(下線つきのリンク)。フォーカスは焦点の色のアウトライン
+      textButtonTheme: TextButtonThemeData(
+        style: _tertiaryStyle(
+          colors,
+          overrides['focus'] ?? colors.primary,
+          metrics,
+          shape,
+          text.labelLarge,
+        ),
+      ),
       listTileTheme: ListTileThemeData(
         iconColor: colors.onSurfaceVariant,
         textColor: colors.onSurface,
@@ -164,6 +176,27 @@ abstract final class ThemeBuilder {
       ),
     );
   }
+
+  /// ターシャリー(テキスト)ボタン: 主色の文字に下線。フォーカスしたときに、焦点の色(影の色)のアウトラインを出す。
+  static ButtonStyle _tertiaryStyle(
+    ColorScheme colors,
+    Color focus,
+    ThemeMetrics metrics,
+    OutlinedBorder shape,
+    TextStyle? label,
+  ) => TextButton.styleFrom(
+    minimumSize: Size(metrics.buttonWidth, metrics.buttonHeight),
+    foregroundColor: colors.primary,
+    // 既定のボタンの文字(inherit: false)と補間できるよう inherit を false にそろえる
+    textStyle: (label ?? const TextStyle(fontSize: 14)).copyWith(inherit: false, decoration: TextDecoration.underline),
+    shape: shape,
+  ).copyWith(
+    side: WidgetStateProperty.resolveWith(
+      (states) => states.contains(WidgetState.focused)
+          ? BorderSide(color: focus, width: metrics.activeBorderWidth)
+          : null,
+    ),
+  );
 
   /// 文字の大きさ・太さ・行の高さ(画面案の 28 / 20 / 16 / 14 / 12。本文は行高 1.6)。
   /// 色は `ColorScheme` に従うため、ここでは大きさだけを決める。

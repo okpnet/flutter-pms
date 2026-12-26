@@ -7,7 +7,8 @@ import '../tokens/border_field.dart';
 /// 通常の入力欄はテーマ全体に適用済みのため、変換は不要。
 Widget _search(BuildContext context, Widget child) {
   final theme = Theme.of(context);
-  final border = BorderField.of(theme);
+  // テーマに BorderField が無いとき(素の MaterialApp のテストなど)も使えるよう、既定値で補う
+  final border = theme.extension<BorderField>() ?? const BorderField();
   OutlineInputBorder outline(BorderSide side) => OutlineInputBorder(
     borderRadius: border.fullBorderRadius,
     borderSide: side,

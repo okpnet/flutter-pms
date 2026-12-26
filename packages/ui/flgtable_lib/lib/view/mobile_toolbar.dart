@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:theme_lib/theme_lib.dart';
 
 import '../data/conditions.dart';
 import '../label/table_labels.dart';
@@ -71,7 +72,7 @@ class _MobileToolbarState extends State<MobileToolbar> {
                       isDense: true,
                     ),
                     onSubmitted: (v) => widget.onSearch(_filterKey!, v),
-                  ),
+                  ).toSearch(context),
                 ),
               ],
             ),

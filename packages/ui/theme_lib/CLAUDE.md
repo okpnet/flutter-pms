@@ -47,7 +47,7 @@
     | (入力欄・ボタンの枠) | `outline`。罫線より濃くして背景との差を 3:1 以上にする | `#7C8B96` | `#5B7384` |
     | `--seg-2` / `--seg-3` | `secondary` / `tertiary` | `#3B78A8` / `#7B8895` | `#7DB4E0` / `#98A6B2` |
     | `--focus` | `focus`(フォーカスリング。`focusColor` と `AppColors.focus`) | `#1A5FD0` | `#8AB4FF` |
-1.  数値: 角丸 8(ボタン・入力。`radius`)、12(カード・ダイアログ・シート。`cardRadius`)、タップ領域 44x44(`buttonHeight`・`buttonWidth`・`iconButtonSize`)、罫線 1・フォーカス 2、ボタンの影なし。余白は 4 刻み。
+1.  数値: 角丸 4(ボタン・入力。`radius`。3〜5px。下の「インプット・ボタンのデザイン」)、12(カード・ダイアログ・シート。`cardRadius`)、タップ領域 44x44(`buttonHeight`・`buttonWidth`・`iconButtonSize`)、罫線 1・フォーカス 2、ボタンの影なし。余白は 4 刻み。
 1.  文字: 画面案の大きさ(headlineMedium 28/太字/行高 1.3、titleLarge 20/太字/1.4、titleMedium 16/太字、bodyLarge 16/1.6、bodyMedium 14/1.6、labelSmall 12/太字)を、すべてのテーマに適用する(`ThemeBuilder`)。色は `ColorScheme` に従う。
 1.  フォント: **OS に入っているフォントだけを使い、フォントは同梱しない。** 日本語の代替を `ThemeBuilder.fontFamilyFallback`(Hiragino Sans → Yu Gothic UI → Meiryo)として、すべてのテーマに付ける。`fontFamily` を指定した場合は、それが先。画面案の Noto Sans JP は同梱しないため使わない。同梱が必要になったときは、メイリオにする。
 1.  部品の見た目: 面は影ではなく罫線で区切る(カードは影なし+`outlineVariant` の罫線、タイトルバーは下に罫線、ダイアログ・シートは `cardRadius`)。チップ・ナビゲーションの選択中は `primaryContainer`。これらはすべてのテーマに共通(`ThemeBuilder`)。`cardRadius` を省略したテーマは、カードの角丸が `radius` と同じ。
@@ -55,6 +55,17 @@
     区分の色(`seg1/2/3`)が`primary`/`secondary`/`tertiary`と別の色になるテーマが必要になったら、色の個別上書きに足す(`AppColors`の作り方を変える)。
 1.  色の個別上書き(`light.colors`・`dark.colors`)に使える名前: `primary` `onPrimary` `primaryContainer` `onPrimaryContainer` `secondary` `onSecondary` `tertiary` `onTertiary` `error` `onError` `errorContainer` `onErrorContainer` `surface` `background` `onSurface` `surfaceContainerHighest` `onSurfaceVariant` `outline` `outlineVariant` `focus`。
 1.  コントラスト: 文字は 4.5:1 以上、枠は背景に対して 3:1 以上(`test/open_design_theme_test.dart`・`test/external_themes_test.dart` が確認する)。区分や状態は色だけで伝えない。
+
+## インプット・ボタンのデザイン
+角丸が大きいとカジュアルに見えるため、次の規則を全テーマの共通にする(`ThemeBuilder`)。
+1.  検索を除く入力欄・ボタンの角(`radius`): 3〜5px。既定のテーマと `ocean`・`forest`・`rose` は 4。カード・ダイアログ・シートの角(`cardRadius`)はこの規則の対象外。
+1.  検索の入力欄: 虫眼鏡アイコンつきで、角はフル R(`fullRadius`。枠なし・塗り)。`TextField.toSearch(context)` / `TextFormField.toSearch(context)` を付ける(`app_shell` の台帳の検索窓・`flgtable_lib` のモバイルの検索窓が使う)。`BorderField` が無いテーマ(素の `MaterialApp` のテスト)でも、既定値で動く。
+1.  ボタンは 3 種類(ウィジェットの既定のテーマで決まる。個別の指定は要らない)。
+    1.  プライマリー(`FilledButton`): メインのテーマカラーのソリッド。決定・登録など。
+    1.  セカンダリー(`OutlinedButton`): メインのテーマカラーのアウトライン(文字も主色)。キャンセル・戻るなど。
+    1.  ターシャリー(`TextButton`): メインのテーマカラーの文字に下線(リンクの形)。フォーカスしたときは、焦点の色(`focus`。影の色)のアウトライン。上の 2 つ以外のボタンに使う。文字スタイルは `inherit: false` にそろえる(既定のボタンの文字と補間できないため)。
+1.  チェックボックス・ラジオボタン: メインのテーマカラー(変更なし)。
+1.  確認: `test/open_design_theme_test.dart`(角の範囲・3 種のボタン・検索窓)。入力欄・3 種のボタン・チェック・ラジオを並べて描いて評価した(`doc/log/20261227_0001.md`)。判断と代替案は `issue/20261227_0001.md`。
 
 ##  追加のテーマ(外部のJSONファイル)
 `ocean`・`forest`・`rose` は組み込みではなく、このライブラリの外部のJSONファイル(`themes/ocean.json`・`themes/forest.json`・`themes/rose.json`、アセット)として持つ。組み込みは既定の1つだけ(削除できない)。

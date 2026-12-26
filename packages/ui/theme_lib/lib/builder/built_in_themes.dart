@@ -63,7 +63,7 @@ final ThemeDefinition openDesignTheme = ThemeDefinition(
     spacing: 4,
     formFieldPadding: 4,
     menuFieldPadding: 8,
-    radius: 8, // --radius(ボタン・入力)
+    radius: 4, // ボタン・入力の角(3〜5px。カジュアルに見えないよう小さく)
     cardRadius: 12, // --radius-lg(カード・ダイアログ・シート)
     fullRadius: 32,
     borderWidth: 1,

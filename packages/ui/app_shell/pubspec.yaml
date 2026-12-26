@@ -12,6 +12,8 @@ environment:
 dependencies:
   loadux_lib:
     path: ../loadux_lib
+  theme_lib:
+    path: ../theme_lib
   flutter:
     sdk: flutter
   view_responsiveness:
