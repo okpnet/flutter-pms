@@ -523,17 +523,26 @@ class _EntityEditPageState extends State<EntityEditPage> {
       builder: (context, snapshot) {
         final lines = [
           for (final e in (snapshot.data ?? const <String, String>{}).entries)
-            if (e.value.isNotEmpty) '⚠ ${_scope.labels.field(widget.entityKey, e.key)}: ${e.value}',
+            if (e.value.isNotEmpty) '${_scope.labels.field(widget.entityKey, e.key).replaceFirst(RegExp(r"^⚠\s*"), "")}: ${e.value}',
         ];
         if (lines.isEmpty) return const SizedBox.shrink();
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             for (final l in lines)
-              Text(
-                l,
-                key: const ValueKey('entityWarning'),
-                style: TextStyle(color: Theme.of(context).colorScheme.error, fontWeight: FontWeight.bold),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.warning_amber_rounded, size: 18, color: Theme.of(context).colorScheme.error),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      l,
+                      key: const ValueKey('entityWarning'),
+                      style: TextStyle(color: Theme.of(context).colorScheme.error, fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                ],
               ),
           ],
         );
