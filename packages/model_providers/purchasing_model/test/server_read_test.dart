@@ -62,6 +62,18 @@ void main() {
         Map<String, dynamic>.from((result as Ok<Map<dynamic, dynamic>>).value),
       );
     });
+    serverTest('PurchaseDetailLedgerPageRead', (server) async {
+      final result = await server.provider.query(
+        QueryOptions(
+          document: documentNodeQueryPurchaseDetailLedgerPageRead,
+          variables: Variables$Query$PurchaseDetailLedgerPageRead(first: 1, languageCodeId: _zeroId).toJson(),
+        ),
+      );
+      expect(result, isA<Ok<Map<dynamic, dynamic>>>(), reason: '$result');
+      Query$PurchaseDetailLedgerPageRead.fromJson(
+        Map<String, dynamic>.from((result as Ok<Map<dynamic, dynamic>>).value),
+      );
+    });
     serverTest('PurchaseDetailPageRead', (server) async {
       final result = await server.provider.query(
         QueryOptions(

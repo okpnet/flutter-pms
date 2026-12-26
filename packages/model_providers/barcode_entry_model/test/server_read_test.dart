@@ -182,6 +182,18 @@ void main() {
         Map<String, dynamic>.from((result as Ok<Map<dynamic, dynamic>>).value),
       );
     });
+    serverTest('ScanPurchaseSkipPageRead', (server) async {
+      final result = await server.provider.query(
+        QueryOptions(
+          document: documentNodeQueryScanPurchaseSkipPageRead,
+          variables: Variables$Query$ScanPurchaseSkipPageRead(first: 1, transPurchaseDetailId: _zeroId).toJson(),
+        ),
+      );
+      expect(result, isA<Ok<Map<dynamic, dynamic>>>(), reason: '$result');
+      Query$ScanPurchaseSkipPageRead.fromJson(
+        Map<String, dynamic>.from((result as Ok<Map<dynamic, dynamic>>).value),
+      );
+    });
     serverTest('ScanReplacedWorkPlanPageRead', (server) async {
       final result = await server.provider.query(
         QueryOptions(
