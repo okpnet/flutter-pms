@@ -47,7 +47,10 @@ class ProductionPlanEntityModule extends EntityFeatureModule {
 
   @override
   EntityLabels labelsOf(WidgetRef ref) =>
-      ProductionPlanLabels(ref.watch(productionPlanStringsProvider));
+      ExtraFieldLabels(
+        ProductionPlanLabels(ref.watch(productionPlanStringsProvider)),
+        {'workplan.skipwarn': ref.watch(productionPlanStringsProvider).skipWarning.workplan},
+      );
 
   @override
   String get menuGroupId => 'production_plan';

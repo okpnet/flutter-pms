@@ -144,6 +144,13 @@ WorkPlanPage: &WorkPlanPage
     - completion_at
     - symbol
     - remarks
+    # スキップの警告(前の工程に実績が無い。DB のビュー v_work_plan_skip。作業指示書・帳票に印字できる)
+    - name: skip
+      as: skip
+      arrayType: toFirstOne
+      using: trans_work_plan_id
+      from: v_work_plan_skip
+      columns: [trans_work_plan_id, skipped_before, skipped_count, skipped_symbols]
     # 子のレコード数(要件0056。DBのビュー 2本)
     - name: work_record_count
       arrayType: toFirstOne

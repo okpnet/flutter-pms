@@ -1107,6 +1107,7 @@ type TransWorkPlan {
   mstrTaskByMstrTaskId: MstrTask
   historyInfoStaffByUpdateUserHistoryIdAndUpdateUserId: HistoryInfoStaff
   vWorkPlanProductRezCountByTransWorkPlanId: VWorkPlanProductRezCount
+  vWorkPlanSkipByTransWorkPlanId: VWorkPlanSkip
   vWorkPlanWorkRecordCountByTransWorkPlanId: VWorkPlanWorkRecordCount
 }
 
@@ -1368,6 +1369,13 @@ type VWorkPlanDeliveryCompliancesConnection {
 
 type VWorkPlanProductRezCount {
   transWorkPlanId: UUID
+}
+
+type VWorkPlanSkip {
+  transWorkPlanId: UUID!
+  skippedBefore: Boolean
+  skippedCount: Int
+  skippedSymbols: String
 }
 
 type VWorkPlanWorkRecordCount {
@@ -2979,6 +2987,7 @@ input TransWorkPlanFilter {
   vWorkPlanProductRezCountByTransWorkPlanId: VWorkPlanProductRezCountFilter
   vWorkPlanProductRezCountByTransWorkPlanIdExists: Boolean
   vWorkPlanRegistrableByTransWorkPlanIdExists: Boolean
+  vWorkPlanSkipByTransWorkPlanId: VWorkPlanSkipFilter
   vWorkPlanSkipByTransWorkPlanIdExists: Boolean
   vWorkPlanWorkRecordCountByTransWorkPlanId: VWorkPlanWorkRecordCountFilter
   vWorkPlanWorkRecordCountByTransWorkPlanIdExists: Boolean
@@ -3328,6 +3337,24 @@ input VWorkPlanProductRezCountFilter {
   and: [VWorkPlanProductRezCountFilter!]
   or: [VWorkPlanProductRezCountFilter!]
   not: VWorkPlanProductRezCountFilter
+}
+
+input VWorkPlanSkipFilter {
+  transWorkPlanId: UUIDFilter
+  symbol: StringFilter
+  transOperationsPlanId: UUIDFilter
+  transOrderDetailId: UUIDFilter
+  hasRecord: BooleanFilter
+  skippedBefore: BooleanFilter
+  skippedCount: IntFilter
+  skippedSymbols: StringFilter
+  skipRegistered: BooleanFilter
+  transWorkPlanByTransWorkPlanIdExists: Boolean
+  transOperationsPlanByTransOperationsPlanIdExists: Boolean
+  transOrderDetailByTransOrderDetailIdExists: Boolean
+  and: [VWorkPlanSkipFilter!]
+  or: [VWorkPlanSkipFilter!]
+  not: VWorkPlanSkipFilter
 }
 
 input VWorkPlanWorkRecordCountFilter {

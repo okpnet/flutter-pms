@@ -258,6 +258,13 @@ query WorkPlanPageRead(
       symbol
       remarks
 
+      skip: vWorkPlanSkipByTransWorkPlanId {
+        transWorkPlanId
+        skippedBefore
+        skippedCount
+        skippedSymbols
+      }
+
       work_record_count: vWorkPlanWorkRecordCountByTransWorkPlanId {
         transWorkPlanId
         allCount

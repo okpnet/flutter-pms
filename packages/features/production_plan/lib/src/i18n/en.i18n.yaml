@@ -113,6 +113,9 @@ mrp:
     adopted: Adopted
     rejected: Rejected
     info: Info
+skipWarning:
+  workplan: "⚠ Skipped processes (no record in previous process)"
+
 productionOrder:
   title: Production plans and work orders
   hint: Drag a work order row to change the process order. Tap a row to edit the work order.

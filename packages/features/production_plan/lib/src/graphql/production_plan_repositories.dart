@@ -96,6 +96,7 @@ EntityDefinition _writableDefinition(
   String key,
   Set<String> supplied,
   Set<String> readOnlyKeys,
+  [List<FieldDefinition> extraFields = const []]
 ) {
   final d = _definition(key);
   return EntityDefinition(
@@ -111,6 +112,7 @@ EntityDefinition _writableDefinition(
       for (final f in d.fields)
         if (supplied.contains(f.key))
           readOnlyKeys.contains(f.key) ? _readOnly(f) : f,
+      ...extraFields,
     ],
   );
 }
@@ -141,6 +143,10 @@ final EntityDefinition _workPlanDefinition = _writableDefinition(
   'workplan',
   {'mstr_task_id', 'sequence', 'start_at', 'completion_at', 'remarks'},
   const {'mstr_task_id'},
+  [
+    // スキップの警告(前の工程に実績が無い。値は DB のビュー v_work_plan_skip の symbol。空 = 警告なし)
+    const FieldDefinition(key: 'skipwarn', kind: FieldKind.text, required: false, readOnly: true),
+  ],
 );
 
 /// 読み取り専用の定義(新規・保存・削除を出さない)。生産引当予約・購買引当予約は、MRP の確定が作る(DB の関数 mrp_commit)ため、画面からは書かない。
@@ -680,6 +686,7 @@ class _WorkPlanRepository extends _ReadOnlyRepository
           workPlanRecordCountKey: _ReadOnlyRepository.text(
             n.work_record_count?.enableCount,
           ),
+          'skipwarn': n.skip?.skippedBefore == true ? _ReadOnlyRepository.text(n.skip?.skippedSymbols) : '',
         },
       );
 
@@ -722,7 +729,7 @@ class _WorkPlanRepository extends _ReadOnlyRepository
     final result = await client.query(
       QueryOptions(
         document: gql(
-          'query(\$id: UUID!) { transWorkPlanByTransWorkPlanId(transWorkPlanId: \$id) { transWorkPlanId transOperationsPlanId mstrTaskId sequence startAt completionAt remarks vWorkPlanWorkRecordCountByTransWorkPlanId { enableCount } } }',
+          'query(\$id: UUID!) { transWorkPlanByTransWorkPlanId(transWorkPlanId: \$id) { transWorkPlanId transOperationsPlanId mstrTaskId sequence startAt completionAt remarks vWorkPlanWorkRecordCountByTransWorkPlanId { enableCount } vWorkPlanSkipByTransWorkPlanId { skippedBefore skippedSymbols } } }',
         ),
         variables: {'id': id},
         fetchPolicy: FetchPolicy.noCache,
@@ -745,6 +752,9 @@ class _WorkPlanRepository extends _ReadOnlyRepository
           (n['vWorkPlanWorkRecordCountByTransWorkPlanId']
               as Map?)?['enableCount'],
         ),
+        'skipwarn': (n['vWorkPlanSkipByTransWorkPlanId'] as Map?)?['skippedBefore'] == true
+            ? _ReadOnlyRepository.text((n['vWorkPlanSkipByTransWorkPlanId'] as Map?)?['skippedSymbols'])
+            : '',
       },
     );
   }

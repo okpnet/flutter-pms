@@ -36,6 +36,7 @@ class ProductionPlanStrings with BaseTranslations<ProductionPlanLocale, Producti
 
 	// Translations
 	late final ProductionPlanStrings$mrp$ja mrp = ProductionPlanStrings$mrp$ja.internal(_root);
+	late final ProductionPlanStrings$skipWarning$ja skipWarning = ProductionPlanStrings$skipWarning$ja.internal(_root);
 	late final ProductionPlanStrings$productionOrder$ja productionOrder = ProductionPlanStrings$productionOrder$ja.internal(_root);
 	late final ProductionPlanStrings$menu$ja menu = ProductionPlanStrings$menu$ja.internal(_root);
 	late final ProductionPlanStrings$entity$ja entity = ProductionPlanStrings$entity$ja.internal(_root);
@@ -86,6 +87,18 @@ class ProductionPlanStrings$mrp$ja {
 	late final ProductionPlanStrings$mrp$step$ja step = ProductionPlanStrings$mrp$step$ja.internal(_root);
 	late final ProductionPlanStrings$mrp$state$ja state = ProductionPlanStrings$mrp$state$ja.internal(_root);
 	late final ProductionPlanStrings$mrp$decision$ja decision = ProductionPlanStrings$mrp$decision$ja.internal(_root);
+}
+
+// Path: skipWarning
+class ProductionPlanStrings$skipWarning$ja {
+	ProductionPlanStrings$skipWarning$ja.internal(this._root);
+
+	final ProductionPlanStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '⚠スキップしている工程(前の工程に実績なし)'
+	String get workplan => '⚠スキップしている工程(前の工程に実績なし)';
 }
 
 // Path: productionOrder
@@ -1209,6 +1222,7 @@ extension on ProductionPlanStrings {
 			'mrp.decision.adopted' => '採用',
 			'mrp.decision.rejected' => '却下',
 			'mrp.decision.info' => '情報',
+			'skipWarning.workplan' => '⚠スキップしている工程(前の工程に実績なし)',
 			'productionOrder.title' => '生産計画と作業指示',
 			'productionOrder.hint' => '作業指示の行をドラッグすると、工程順を変えられます。行を押すと、作業指示を編集します。',
 			'productionOrder.planTitle' => ({required Object n}) => '生産計画 ${n}',

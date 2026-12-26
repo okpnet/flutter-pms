@@ -39,6 +39,7 @@ class ProductionPlanStringsEn extends ProductionPlanStrings with BaseTranslation
 
 	// Translations
 	@override late final _ProductionPlanStrings$mrp$en mrp = _ProductionPlanStrings$mrp$en._(_root);
+	@override late final _ProductionPlanStrings$skipWarning$en skipWarning = _ProductionPlanStrings$skipWarning$en._(_root);
 	@override late final _ProductionPlanStrings$productionOrder$en productionOrder = _ProductionPlanStrings$productionOrder$en._(_root);
 }
 
@@ -69,6 +70,16 @@ class _ProductionPlanStrings$mrp$en extends ProductionPlanStrings$mrp$ja {
 	@override late final _ProductionPlanStrings$mrp$step$en step = _ProductionPlanStrings$mrp$step$en._(_root);
 	@override late final _ProductionPlanStrings$mrp$state$en state = _ProductionPlanStrings$mrp$state$en._(_root);
 	@override late final _ProductionPlanStrings$mrp$decision$en decision = _ProductionPlanStrings$mrp$decision$en._(_root);
+}
+
+// Path: skipWarning
+class _ProductionPlanStrings$skipWarning$en extends ProductionPlanStrings$skipWarning$ja {
+	_ProductionPlanStrings$skipWarning$en._(ProductionPlanStringsEn root) : this._root = root, super.internal(root);
+
+	final ProductionPlanStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get workplan => '⚠ Skipped processes (no record in previous process)';
 }
 
 // Path: productionOrder
@@ -420,6 +431,7 @@ extension on ProductionPlanStringsEn {
 			'mrp.decision.adopted' => 'Adopted',
 			'mrp.decision.rejected' => 'Rejected',
 			'mrp.decision.info' => 'Info',
+			'skipWarning.workplan' => '⚠ Skipped processes (no record in previous process)',
 			'productionOrder.title' => 'Production plans and work orders',
 			'productionOrder.hint' => 'Drag a work order row to change the process order. Tap a row to edit the work order.',
 			'productionOrder.planTitle' => ({required Object n}) => 'Production plan ${n}',

@@ -701,10 +701,11 @@ abstract class EntityFeatureModule
 
   /// 台帳の一覧(リストレポート)の要求。
   EntityReportRequest? _reportRequest(WidgetRef ref, String key, Map<String, String> filter) {
-    final definition = definitions.where((d) => d.key == key).firstOrNull;
+    // 取得元(GraphQL 版)の定義を優先する(取得元だけが足した読み取り専用の項目。例: スキップの警告)
+    final catalog = ref.read(entityCatalogProvider);
+    final definition = catalog.repository(key)?.definition ?? definitions.where((d) => d.key == key).firstOrNull;
     if (definition == null) return null;
     final labels = labelsOf(ref);
-    final catalog = ref.read(entityCatalogProvider);
     final fields = _reportFields(definition, record: false);
     return EntityReportRequest(
       accessPath: '/e/$key',
@@ -724,10 +725,11 @@ abstract class EntityFeatureModule
 
   /// 選んだ 1 件(レコードレポート。所有する子の台帳・明細を含む)の要求。
   EntityReportRequest? _recordReportRequest(WidgetRef ref, String key, EntityRecord record) {
-    final definition = definitions.where((d) => d.key == key).firstOrNull;
+    // 取得元(GraphQL 版)の定義を優先する(取得元だけが足した読み取り専用の項目。例: スキップの警告)
+    final catalog = ref.read(entityCatalogProvider);
+    final definition = catalog.repository(key)?.definition ?? definitions.where((d) => d.key == key).firstOrNull;
     if (definition == null) return null;
     final labels = labelsOf(ref);
-    final catalog = ref.read(entityCatalogProvider);
     final fields = _reportFields(definition, record: true);
     final children = <EntityReportChild>[];
     for (final child in catalog.childrenOf(key)) {
