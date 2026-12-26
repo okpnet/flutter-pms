@@ -27,6 +27,32 @@ BEGIN
               w.trans_work_plan_id
      LIMIT 1;
     IF v_later IS NULL THEN
+        -- 無いときは、受注明細につながる作業指示を複製して、その後ろの工程を作る(元の作業指示は実績なしのまま = 前の工程の未実施)
+        BEGIN
+            INSERT INTO tests.trans_work_plan
+            SELECT (jsonb_populate_record(NULL::tests.trans_work_plan,
+                to_jsonb(w) || jsonb_build_object('trans_work_plan_id', gen_random_uuid(), 'sequence', COALESCE(w.sequence, 1) + 1, 'symbol', NULL))).*
+              FROM tests.trans_work_plan AS w
+             WHERE w.trans_work_plan_id = (
+                   SELECT w2.trans_work_plan_id FROM tests.trans_work_plan AS w2
+                    INNER JOIN tests.v_work_plan_skip AS q ON q.trans_work_plan_id = w2.trans_work_plan_id AND q.trans_order_detail_id IS NOT NULL
+                    WHERE w2.remove IS FALSE
+                      AND NOT EXISTS (SELECT 1 FROM tests.trans_work_record AS r WHERE r.trans_work_plan_id = w2.trans_work_plan_id AND r.remove IS FALSE)
+                    ORDER BY (SELECT count(*) FROM tests.trans_shipping_order_detail AS s WHERE s.trans_order_detail_id = q.trans_order_detail_id AND s.remove IS FALSE) DESC,
+                             w2.trans_work_plan_id
+                    LIMIT 1);
+            -- 複製したもの = 同じ生産計画で、工程順が最大で、複製の印(元と同じ作業・実績なし)のもの
+            SELECT w.trans_work_plan_id, w.trans_operations_plan_id INTO v_later, v_op
+              FROM tests.trans_work_plan AS w
+             WHERE w.remove IS FALSE
+               AND NOT EXISTS (SELECT 1 FROM tests.trans_work_record AS r WHERE r.trans_work_plan_id = w.trans_work_plan_id AND r.remove IS FALSE)
+               AND EXISTS (SELECT 1 FROM tests.v_work_plan_skip AS q WHERE q.trans_work_plan_id = w.trans_work_plan_id AND q.skipped_before AND q.trans_order_detail_id IS NOT NULL)
+             ORDER BY w.trans_work_plan_id LIMIT 1;
+        EXCEPTION WHEN OTHERS THEN
+            RAISE NOTICE '作業指示を複製できなかった: %', SQLERRM;
+        END;
+    END IF;
+    IF v_later IS NULL THEN
         RAISE NOTICE 'スキップの場面を作れる作業指示がダミーに無い';
         RETURN;
     END IF;
