@@ -10,6 +10,8 @@ import '../definition.dart';
 import '../file_transfer.dart';
 import '../i18n/strings.g.dart';
 import '../record.dart';
+import '../repository.dart';
+import '../row_action_contributed_repository.dart';
 import 'entity_scope.dart';
 import 'load_failure_log.dart';
 
@@ -76,6 +78,10 @@ class EntityEditPage extends StatefulWidget {
 class _EntityEditPageState extends State<EntityEditPage> {
   final Map<String, TextEditingController> _text = {};
   final Map<String, String> _chosen = {};
+
+  // 警告の項目(取得元が [IEntityWarningSource] のとき)。入力の値が変わったときだけ引き直す
+  String _warnKey = '';
+  Future<Map<String, String>>? _warnFuture;
   String? _treeParent;
 
   /// 削除の確認などに出す表示名(名称を参照先から借りる実体は、参照先の表示を含む)。
@@ -500,6 +506,41 @@ class _EntityEditPageState extends State<EntityEditPage> {
     );
   }
 
+  /// 保存を止めない警告(取得元が警告の項目の値を返すとき)。
+  Widget _warningLines(EntityDefinition definition) {
+    final found = _scope.catalog.repository(widget.entityKey);
+    final IEntityRepository? base = found is RowActionContributedRepository ? found.inner : found;
+    if (base is! IEntityWarningSource) return const SizedBox.shrink();
+    final source = base as IEntityWarningSource;
+    final values = _currentValues(definition);
+    final key = values.entries.map((e) => '${e.key}=${e.value}').join('&');
+    if (key != _warnKey) {
+      _warnKey = key;
+      _warnFuture = source.warningsFor(values).catchError((_) => <String, String>{});
+    }
+    return FutureBuilder<Map<String, String>>(
+      future: _warnFuture,
+      builder: (context, snapshot) {
+        final lines = [
+          for (final e in (snapshot.data ?? const <String, String>{}).entries)
+            if (e.value.isNotEmpty) '⚠ ${_scope.labels.field(widget.entityKey, e.key)}: ${e.value}',
+        ];
+        if (lines.isEmpty) return const SizedBox.shrink();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final l in lines)
+              Text(
+                l,
+                key: const ValueKey('entityWarning'),
+                style: TextStyle(color: Theme.of(context).colorScheme.error, fontWeight: FontWeight.bold),
+              ),
+          ],
+        );
+      },
+    );
+  }
+
   Widget _form() {
     final definition = _definition!;
     final scope = _scope;
@@ -526,6 +567,7 @@ class _EntityEditPageState extends State<EntityEditPage> {
                     spacing: 20,
                     children: [
                       _fieldGrid(definition, strings),
+                      _warningLines(definition),
                       if (_failure != null)
                         Text(
                           _failure!,

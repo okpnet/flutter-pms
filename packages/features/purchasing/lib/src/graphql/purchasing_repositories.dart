@@ -898,7 +898,7 @@ class _PurchaseDetailRepository
 }
 
 /// 受入実績。どの発注の受入かは、発注明細 → 発注の symbol(発注番号)を、読み込みのあとにまとめて引く。
-class _PurchaseRecRepository extends _ReadOnlyRepository {
+class _PurchaseRecRepository extends _ReadOnlyRepository implements IEntityWarningSource {
   _PurchaseRecRepository(
     super.definition,
     super.client,
@@ -929,6 +929,14 @@ class _PurchaseRecRepository extends _ReadOnlyRepository {
           (n['transPurchaseByTransPurchaseId'] as Map?)?['symbol'],
         ),
     };
+  }
+
+  /// 登録の入力中(発注明細を選んだ時点)に、スキップの警告を引く。警告のみで保存は止めない。
+  @override
+  Future<Map<String, String>> warningsFor(Map<String, String> values) async {
+    final id = values['trans_purchase_detail_id'] ?? '';
+    if (id.isEmpty) return const {};
+    return {'skipwarn': (await _skipSymbols({id}))[id] ?? ''};
   }
 
   /// 発注明細の ID → スキップしている工程の symbol(前の工程に実績が無い外注の作業指示だけ。警告のみ)。

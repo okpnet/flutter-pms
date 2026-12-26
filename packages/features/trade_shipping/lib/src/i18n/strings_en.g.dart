@@ -113,6 +113,7 @@ class _TradeShippingStrings$entity$actshiprecord$fields$en extends TradeShipping
 	@override String get f_quantity => 'Shipped quantity';
 	@override String get f_date => 'Shipping date';
 	@override String get f_remarks => 'Remarks';
+	@override String get f_skipwarn => '⚠ Skipped processes (no record in previous process)';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -138,6 +139,7 @@ extension on TradeShippingStringsEn {
 			'entity.actshiprecord.fields.f_quantity' => 'Shipped quantity',
 			'entity.actshiprecord.fields.f_date' => 'Shipping date',
 			'entity.actshiprecord.fields.f_remarks' => 'Remarks',
+			'entity.actshiprecord.fields.f_skipwarn' => '⚠ Skipped processes (no record in previous process)',
 			_ => null,
 		};
 	}

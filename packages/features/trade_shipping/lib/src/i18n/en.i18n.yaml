@@ -19,3 +19,4 @@ entity:
       f_quantity: "Shipped quantity"
       f_date: "Shipping date"
       f_remarks: "Remarks"
+      f_skipwarn: "⚠ Skipped processes (no record in previous process)"

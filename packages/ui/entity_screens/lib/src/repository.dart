@@ -304,3 +304,12 @@ class InMemoryEntityRepository implements IEntityRepository {
             value;
   }
 }
+
+/// 入力中の値から、警告の項目(読み取り専用。値は DB のビューの列)の値を引く取得元。
+///
+/// 編集画面は、参照の項目などが変わるたびに [warningsFor] を呼び、空でない値を警告として出す(保存を止めない)。
+/// 例: 受入実績で発注明細を選んだとき、外注の作業指示の前の工程に実績が無いと「スキップしている工程」を出す。
+abstract interface class IEntityWarningSource {
+  /// [values] = 画面の今の値(項目のキー → 値)。戻りは、警告の項目のキー → 値(空・無しは警告なし)。
+  Future<Map<String, String>> warningsFor(Map<String, String> values);
+}

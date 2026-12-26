@@ -142,6 +142,9 @@ class TradeShippingStrings$entity$actshiprecord$fields$ja {
 
 	/// ja: '備考'
 	String get f_remarks => '備考';
+
+	/// ja: '⚠スキップしている工程(前の工程に実績なし)'
+	String get f_skipwarn => '⚠スキップしている工程(前の工程に実績なし)';
 }
 
 /// The flat map containing all translations for locale <ja>.
@@ -167,6 +170,7 @@ extension on TradeShippingStrings {
 			'entity.actshiprecord.fields.f_quantity' => '出荷数量',
 			'entity.actshiprecord.fields.f_date' => '出荷日',
 			'entity.actshiprecord.fields.f_remarks' => '備考',
+			'entity.actshiprecord.fields.f_skipwarn' => '⚠スキップしている工程(前の工程に実績なし)',
 			_ => null,
 		};
 	}

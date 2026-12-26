@@ -21,3 +21,4 @@ entity:
       f_quantity: "出荷数量"
       f_date: "出荷日"
       f_remarks: "備考"
+      f_skipwarn: "⚠スキップしている工程(前の工程に実績なし)"
