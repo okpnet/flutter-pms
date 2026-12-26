@@ -172,6 +172,10 @@ void main() {
       );
       expect(find.byKey(const ValueKey('entityWarning')), findsOneWidget, reason: '出荷実績の登録画面に警告が出ない。画面の文字: ${_texts(tester)}');
       await _shot(tester, key2, 'shipping_record_skip_warning');
+      // 画面を外し、残ったタイマーを流す(テストの終了時の検査のため)
+      await tester.pumpWidget(const SizedBox());
+      await tester.runAsync(() => Future<void>.delayed(const Duration(seconds: 1)));
+      await tester.pump(const Duration(seconds: 30));
     },
     tags: 'server',
     timeout: const Timeout(Duration(minutes: 3)),
