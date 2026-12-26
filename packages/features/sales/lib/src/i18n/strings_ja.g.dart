@@ -36,6 +36,7 @@ class SalesStrings with BaseTranslations<SalesLocale, SalesStrings> {
 
 	// Translations
 	late final SalesStrings$complaintAction$ja complaintAction = SalesStrings$complaintAction$ja.internal(_root);
+	late final SalesStrings$skipWarning$ja skipWarning = SalesStrings$skipWarning$ja.internal(_root);
 	late final SalesStrings$menu$ja menu = SalesStrings$menu$ja.internal(_root);
 	late final SalesStrings$entity$ja entity = SalesStrings$entity$ja.internal(_root);
 }
@@ -50,6 +51,18 @@ class SalesStrings$complaintAction$ja {
 
 	/// ja: 'クレームを登録'
 	String get order => 'クレームを登録';
+}
+
+// Path: skipWarning
+class SalesStrings$skipWarning$ja {
+	SalesStrings$skipWarning$ja.internal(this._root);
+
+	final SalesStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '⚠スキップしている工程(前の工程に実績なし)'
+	String get shipline => '⚠スキップしている工程(前の工程に実績なし)';
 }
 
 // Path: menu
@@ -301,6 +314,7 @@ extension on SalesStrings {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'complaintAction.order' => 'クレームを登録',
+			'skipWarning.shipline' => '⚠スキップしている工程(前の工程に実績なし)',
 			'menu.group' => '営業',
 			'entity.order.title' => '受注',
 			'entity.order.fields.f_order_number' => '注文番号',

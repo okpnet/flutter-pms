@@ -55,8 +55,9 @@ EntityDefinition _definition(String key) =>
 EntityDefinition _writableDefinition(
   String key,
   Set<String> supplied,
-  Set<String> readOnlyKeys,
-) {
+  Set<String> readOnlyKeys, [
+  List<FieldDefinition> extraFields = const [],
+]) {
   final d = _definition(key);
   return EntityDefinition(
     key: d.key,
@@ -79,6 +80,7 @@ EntityDefinition _writableDefinition(
       for (final f in d.fields)
         if (supplied.contains(f.key))
           readOnlyKeys.contains(f.key) ? _readOnly(f) : f,
+      ...extraFields,
     ],
   );
 }
@@ -138,6 +140,10 @@ final EntityDefinition _shippingOrderDetailDefinition = _writableDefinition(
   'shipline',
   {'orderdetail', 'qty', 'date', 'arrival', 'remarks'},
   const {},
+  [
+    // スキップの警告(前の工程に実績が無いまま進んでいる受注明細。値は DB のビュー v_order_detail_skip の symbol。空 = 警告なし)
+    const FieldDefinition(key: 'skipwarn', kind: FieldKind.text, required: false, readOnly: true),
+  ],
 );
 
 FieldDefinition _readOnly(FieldDefinition f) => FieldDefinition(
@@ -982,6 +988,9 @@ class _ShippingOrderDetailRepository extends _ReadOnlyRepository {
       'qty': _ReadOnlyRepository.number(n.shippingQuantity),
       'date': _ReadOnlyRepository.date(n.estimatedShippingDate),
       'arrival': _ReadOnlyRepository.date(n.estimatedArrivalDate),
+      'skipwarn': _ReadOnlyRepository.text(
+        n.order_detail?.skip?.hasSkip == true ? n.order_detail?.skip?.skippedSymbols : null,
+      ),
       'remarks': _ReadOnlyRepository.text(n.remarks),
     },
   );

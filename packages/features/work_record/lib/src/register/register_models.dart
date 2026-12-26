@@ -62,6 +62,8 @@ class StepRow {
     required this.processName,
     required this.plannedMinutes,
     required this.completed,
+    this.skipped = false,
+    this.skippedSymbols = '',
     this.startPlan,
     this.finishPlan,
     this.equipment = '',
@@ -81,6 +83,10 @@ class StepRow {
 
   /// 完了した(DB の判定)。
   final bool completed;
+
+  /// 前の工程に実績が無いまま進めている(警告だけ。登録は止めない。DB のビュー v_work_plan_skip の列)。
+  final bool skipped;
+  final String skippedSymbols;
   final List<ResultRow> results;
 
   ResultRow? get latest => results.isEmpty ? null : results.last;

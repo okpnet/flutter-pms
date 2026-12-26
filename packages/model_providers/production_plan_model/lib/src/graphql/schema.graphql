@@ -2670,6 +2670,7 @@ input TransOperationsPlanFilter {
   vSimPlansByTransOperationsPlanIdExist: Boolean
   vWorkPlanDeliveryCompliancesByTransOperationsPlanIdExist: Boolean
   vWorkPlanRegistrablesByTransOperationsPlanIdExist: Boolean
+  vWorkPlanSkipsByTransOperationsPlanIdExist: Boolean
   historyInfoStaffByUpdateUserHistoryIdAndUpdateUserId: HistoryInfoStaffFilter
   historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
   and: [TransOperationsPlanFilter!]
@@ -2738,6 +2739,7 @@ input TransOrderDetailFilter {
   vOrderDetailPlanByTransOrderDetailIdExists: Boolean
   vOrderDetailPlanningByTransOrderDetailIdExists: Boolean
   vOrderDetailShippingOrderDetailCountByTransOrderDetailIdExists: Boolean
+  vOrderDetailSkipByTransOrderDetailIdExists: Boolean
   vPlanChangesByTransOrderDetailIdExist: Boolean
   vPlanChangesByRootTransOrderDetailIdExist: Boolean
   vPlanChangeUnreflectedsByTransOrderDetailIdExist: Boolean
@@ -2747,6 +2749,7 @@ input TransOrderDetailFilter {
   vSupplyDetailBalancesByTransOrderDetailIdExist: Boolean
   vSupplyInspectablesByTransOrderDetailIdExist: Boolean
   vWorkPlanRegistrablesByTransOrderDetailIdExist: Boolean
+  vWorkPlanSkipsByTransOrderDetailIdExist: Boolean
   historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
   and: [TransOrderDetailFilter!]
   or: [TransOrderDetailFilter!]
@@ -2976,6 +2979,7 @@ input TransWorkPlanFilter {
   vWorkPlanProductRezCountByTransWorkPlanId: VWorkPlanProductRezCountFilter
   vWorkPlanProductRezCountByTransWorkPlanIdExists: Boolean
   vWorkPlanRegistrableByTransWorkPlanIdExists: Boolean
+  vWorkPlanSkipByTransWorkPlanIdExists: Boolean
   vWorkPlanWorkRecordCountByTransWorkPlanId: VWorkPlanWorkRecordCountFilter
   vWorkPlanWorkRecordCountByTransWorkPlanIdExists: Boolean
   transOperationsPlanByTransOperationsPlanId: TransOperationsPlanFilter

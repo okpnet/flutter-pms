@@ -961,6 +961,7 @@ type TransWorkPlan {
   transOperationsPlanByTransOperationsPlanId: TransOperationsPlan
   mstrTaskByMstrTaskId: MstrTask
   vWorkPlanRegistrableByTransWorkPlanId: VWorkPlanRegistrable
+  vWorkPlanSkipByTransWorkPlanId: VWorkPlanSkip
 }
 
 type TransWorkPlansConnection {
@@ -1016,6 +1017,13 @@ type VWorkPlanRegistrable {
   stopped: Boolean
   closed: Boolean
   registrable: Boolean
+}
+
+type VWorkPlanSkip {
+  transWorkPlanId: UUID!
+  skippedBefore: Boolean
+  skippedCount: Int
+  skippedSymbols: String
 }
 
 input BigFloatFilter {
@@ -2135,6 +2143,7 @@ input TransOperationsPlanFilter {
   vSimPlansByTransOperationsPlanIdExist: Boolean
   vWorkPlanDeliveryCompliancesByTransOperationsPlanIdExist: Boolean
   vWorkPlanRegistrablesByTransOperationsPlanIdExist: Boolean
+  vWorkPlanSkipsByTransOperationsPlanIdExist: Boolean
   transResourcePlanByTransResourcePlanId: TransResourcePlanFilter
   historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
   and: [TransOperationsPlanFilter!]
@@ -2342,6 +2351,8 @@ input TransWorkPlanFilter {
   vWorkPlanProductRezCountByTransWorkPlanIdExists: Boolean
   vWorkPlanRegistrableByTransWorkPlanId: VWorkPlanRegistrableFilter
   vWorkPlanRegistrableByTransWorkPlanIdExists: Boolean
+  vWorkPlanSkipByTransWorkPlanId: VWorkPlanSkipFilter
+  vWorkPlanSkipByTransWorkPlanIdExists: Boolean
   vWorkPlanWorkRecordCountByTransWorkPlanIdExists: Boolean
   transOperationsPlanByTransOperationsPlanId: TransOperationsPlanFilter
   mstrTaskByMstrTaskId: MstrTaskFilter
@@ -2448,4 +2459,22 @@ input VWorkPlanRegistrableFilter {
   and: [VWorkPlanRegistrableFilter!]
   or: [VWorkPlanRegistrableFilter!]
   not: VWorkPlanRegistrableFilter
+}
+
+input VWorkPlanSkipFilter {
+  transWorkPlanId: UUIDFilter
+  symbol: StringFilter
+  transOperationsPlanId: UUIDFilter
+  transOrderDetailId: UUIDFilter
+  hasRecord: BooleanFilter
+  skippedBefore: BooleanFilter
+  skippedCount: IntFilter
+  skippedSymbols: StringFilter
+  skipRegistered: BooleanFilter
+  transWorkPlanByTransWorkPlanIdExists: Boolean
+  transOperationsPlanByTransOperationsPlanIdExists: Boolean
+  transOrderDetailByTransOrderDetailIdExists: Boolean
+  and: [VWorkPlanSkipFilter!]
+  or: [VWorkPlanSkipFilter!]
+  not: VWorkPlanSkipFilter
 }

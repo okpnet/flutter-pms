@@ -124,6 +124,17 @@ RegisterWorkPlanPage:
         - registrable
         - stopped
         - closed
+    # スキップの警告(前の工程に実績が無い。DB のビュー v_work_plan_skip)。警告だけで、登録は止めない
+    - name: skip
+      as: skip
+      arrayType: toFirstOne
+      using: trans_work_plan_id
+      from: v_work_plan_skip
+      columns:
+        - trans_work_plan_id
+        - skipped_before
+        - skipped_count
+        - skipped_symbols
 
 # 作業実績(回ごとの記録)。担当者の名称と、取り出した数量(払出の - の行)・不適合の数量(工程異常)・払出元のコンテナつき
 RegisterWorkRecordPage:

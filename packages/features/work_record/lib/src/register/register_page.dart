@@ -241,11 +241,15 @@ class _WorkRegisterPageState extends ConsumerState<WorkRegisterPage> {
     ];
   }
 
-  String _status(WorkRecordStrings s, StepRow r) => r.completed
-      ? s.register.status.completed
-      : r.inProgress
-      ? s.register.status.inProgress
-      : s.register.status.notStarted;
+  String _status(WorkRecordStrings s, StepRow r) {
+    final base = r.completed
+        ? s.register.status.completed
+        : r.inProgress
+        ? s.register.status.inProgress
+        : s.register.status.notStarted;
+    // スキップの警告(止めない)。前の工程に実績が無いまま進めている工程すべてに出す
+    return r.skipped ? '$base ${s.register.status.skipped}' : base;
+  }
 
   List<ColumnDefinition<StepRow>> _stepColumns(
     WorkRecordStrings s,
@@ -269,7 +273,7 @@ class _WorkRegisterPageState extends ConsumerState<WorkRegisterPage> {
       ColumnDefinition<StepRow>(
         key: 'status',
         label: c.status,
-        width: 100,
+        width: 230,
         getter: (r) => _status(s, r),
       ),
       ColumnDefinition<StepRow>(

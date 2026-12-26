@@ -1283,6 +1283,7 @@ type TransWorkPlan {
   symbol: String
   mstrTaskByMstrTaskId: MstrTask
   vRegisterTargetsByTransWorkPlanId(first: Int): VRegisterTargetsConnection!
+  vWorkPlanSkipByTransWorkPlanId: VWorkPlanSkip
 }
 
 type TransWorkPlansConnection {
@@ -1596,6 +1597,13 @@ type VVisiterPurchaseRecVisiterCount {
 
 type VVisiterWorkRecordVisiterCount {
   transVisiterId: UUID
+}
+
+type VWorkPlanSkip {
+  transWorkPlanId: UUID!
+  skippedBefore: Boolean
+  skippedCount: Int
+  skippedSymbols: String
 }
 
 type VWorkRecordWorkRecordCertificateCount {
@@ -2960,6 +2968,7 @@ input TransOperationsPlanFilter {
   vSimPlansByTransOperationsPlanIdExist: Boolean
   vWorkPlanDeliveryCompliancesByTransOperationsPlanIdExist: Boolean
   vWorkPlanRegistrablesByTransOperationsPlanIdExist: Boolean
+  vWorkPlanSkipsByTransOperationsPlanIdExist: Boolean
   transResourcePlanByTransResourcePlanId: TransResourcePlanFilter
   historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
   and: [TransOperationsPlanFilter!]
@@ -3007,6 +3016,7 @@ input TransOrderDetailFilter {
   vOrderDetailPlanByTransOrderDetailIdExists: Boolean
   vOrderDetailPlanningByTransOrderDetailIdExists: Boolean
   vOrderDetailShippingOrderDetailCountByTransOrderDetailIdExists: Boolean
+  vOrderDetailSkipByTransOrderDetailIdExists: Boolean
   vPlanChangesByTransOrderDetailIdExist: Boolean
   vPlanChangesByRootTransOrderDetailIdExist: Boolean
   vPlanChangeUnreflectedsByTransOrderDetailIdExist: Boolean
@@ -3016,6 +3026,7 @@ input TransOrderDetailFilter {
   vSupplyDetailBalancesByTransOrderDetailIdExist: Boolean
   vSupplyInspectablesByTransOrderDetailIdExist: Boolean
   vWorkPlanRegistrablesByTransOrderDetailIdExist: Boolean
+  vWorkPlanSkipsByTransOrderDetailIdExist: Boolean
   transOrderByTransOrderId: TransOrderFilter
   historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
   and: [TransOrderDetailFilter!]
@@ -3263,6 +3274,8 @@ input TransWorkPlanFilter {
   vWorkPlanEfficiencyByTransWorkPlanIdExists: Boolean
   vWorkPlanProductRezCountByTransWorkPlanIdExists: Boolean
   vWorkPlanRegistrableByTransWorkPlanIdExists: Boolean
+  vWorkPlanSkipByTransWorkPlanId: VWorkPlanSkipFilter
+  vWorkPlanSkipByTransWorkPlanIdExists: Boolean
   vWorkPlanWorkRecordCountByTransWorkPlanIdExists: Boolean
   mstrTaskByMstrTaskId: MstrTaskFilter
   historyMstrEquipmentAvailableByMstrEquipmentAvailableHistoryIdAndMstrEquipmentAvailableIdExists: Boolean
@@ -3746,6 +3759,24 @@ input VVisiterWorkRecordVisiterCountFilter {
   and: [VVisiterWorkRecordVisiterCountFilter!]
   or: [VVisiterWorkRecordVisiterCountFilter!]
   not: VVisiterWorkRecordVisiterCountFilter
+}
+
+input VWorkPlanSkipFilter {
+  transWorkPlanId: UUIDFilter
+  symbol: StringFilter
+  transOperationsPlanId: UUIDFilter
+  transOrderDetailId: UUIDFilter
+  hasRecord: BooleanFilter
+  skippedBefore: BooleanFilter
+  skippedCount: IntFilter
+  skippedSymbols: StringFilter
+  skipRegistered: BooleanFilter
+  transWorkPlanByTransWorkPlanIdExists: Boolean
+  transOperationsPlanByTransOperationsPlanIdExists: Boolean
+  transOrderDetailByTransOrderDetailIdExists: Boolean
+  and: [VWorkPlanSkipFilter!]
+  or: [VWorkPlanSkipFilter!]
+  not: VWorkPlanSkipFilter
 }
 
 input VWorkRecordWorkRecordCertificateCountFilter {

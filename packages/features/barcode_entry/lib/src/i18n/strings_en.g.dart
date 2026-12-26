@@ -216,6 +216,7 @@ class _BarcodeEntryStrings$notice$en extends BarcodeEntryStrings$notice$ja {
 	@override String get purchaseDone => 'This item has been received up to the ordered quantity. Scan the next barcode.';
 	@override String workReplacedChanged({required Object task, required Object current}) => 'This process (${task}) no longer exists because the work orders were changed. The work order sheet has been changed. Check the production order (work order sheet). Current processes: ${current}';
 	@override String workReplacedCancelled({required Object task}) => 'The production for this process (${task}) was cancelled. Check the production order (work order sheet).';
+	@override String workSkipped({required Object symbols}) => 'Skipping: no record for the previous process (${symbols}). Ask the previous process to take action.';
 	@override String get workStopped => 'This work order is stopped. Resume it before registering. Scan the next barcode.';
 	@override String get workClosed => 'This work order is closed by discontinuation or order cancellation and cannot be registered. Scan the next barcode.';
 	@override String get purchaseStopped => 'This purchase order line is stopped. Resume it before registering. Scan the next barcode.';
@@ -513,6 +514,7 @@ extension on BarcodeEntryStringsEn {
 			'notice.purchaseDone' => 'This item has been received up to the ordered quantity. Scan the next barcode.',
 			'notice.workReplacedChanged' => ({required Object task, required Object current}) => 'This process (${task}) no longer exists because the work orders were changed. The work order sheet has been changed. Check the production order (work order sheet). Current processes: ${current}',
 			'notice.workReplacedCancelled' => ({required Object task}) => 'The production for this process (${task}) was cancelled. Check the production order (work order sheet).',
+			'notice.workSkipped' => ({required Object symbols}) => 'Skipping: no record for the previous process (${symbols}). Ask the previous process to take action.',
 			'notice.workStopped' => 'This work order is stopped. Resume it before registering. Scan the next barcode.',
 			'notice.workClosed' => 'This work order is closed by discontinuation or order cancellation and cannot be registered. Scan the next barcode.',
 			'notice.purchaseStopped' => 'This purchase order line is stopped. Resume it before registering. Scan the next barcode.',

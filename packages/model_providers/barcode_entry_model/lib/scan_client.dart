@@ -56,6 +56,8 @@ class ScanFound {
     this.locationId,
     this.stopped = false,
     this.closed = false,
+    this.skipped = false,
+    this.skippedSymbols = '',
     this.operationsPlanId,
     this.itemId,
     this.takenQuantity,
@@ -89,6 +91,12 @@ class ScanFound {
 
   /// 終わっている(作業指示は、生産計画の打ち切りまたは受注明細の全部キャンセル。発注明細は全部キャンセル)。登録できない。
   final bool closed;
+
+  /// 前の工程に実績が無いまま進めている(警告だけ。登録は止めない。判定は DB のビュー v_work_plan_skip)。
+  final bool skipped;
+
+  /// 実績が無い前の工程の symbol(' / ' 区切り)。
+  final String skippedSymbols;
 
   /// 作業指示が属する生産計画の id(実績登録の画面を開くとき)。
   final String? operationsPlanId;
@@ -272,6 +280,8 @@ class ScanClient {
       // 停止・終了の判定は DB のビュー(v_work_plan_registrable)。画面側で判定を持たない
       stopped: (r['registrable'] as Map?)?['stopped'] == true,
       closed: (r['registrable'] as Map?)?['closed'] == true,
+      skipped: (r['skip'] as Map?)?['skippedBefore'] == true,
+      skippedSymbols: ((r['skip'] as Map?)?['skippedSymbols'] as String?) ?? '',
       operationsPlanId: (plan?['transOperationsPlanId'] ?? r['transOperationsPlanId']) as String?,
       itemId: resource?['itemId'] as String?,
       takenQuantity: open?.taken,

@@ -38,6 +38,7 @@ register:
   status:
     notStarted: 未着手
     inProgress: 実施中
+    skipped: ⚠スキップしています
     completed: 完了
   action:
     start: 開始

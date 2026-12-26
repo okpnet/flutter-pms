@@ -107,6 +107,7 @@ register:
   status:
     notStarted: Not started
     inProgress: In progress
+    skipped: "⚠ Skipping (previous process has no record)"
     completed: Done
   action:
     start: Start

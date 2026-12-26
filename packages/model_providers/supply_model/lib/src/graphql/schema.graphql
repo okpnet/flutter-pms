@@ -871,6 +871,7 @@ input TransOrderDetailFilter {
   vOrderDetailPlanByTransOrderDetailIdExists: Boolean
   vOrderDetailPlanningByTransOrderDetailIdExists: Boolean
   vOrderDetailShippingOrderDetailCountByTransOrderDetailIdExists: Boolean
+  vOrderDetailSkipByTransOrderDetailIdExists: Boolean
   vPlanChangesByTransOrderDetailIdExist: Boolean
   vPlanChangesByRootTransOrderDetailIdExist: Boolean
   vPlanChangeUnreflectedsByTransOrderDetailIdExist: Boolean
@@ -880,6 +881,7 @@ input TransOrderDetailFilter {
   vSupplyDetailBalancesByTransOrderDetailIdExist: Boolean
   vSupplyInspectablesByTransOrderDetailIdExist: Boolean
   vWorkPlanRegistrablesByTransOrderDetailIdExist: Boolean
+  vWorkPlanSkipsByTransOrderDetailIdExist: Boolean
   historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
   and: [TransOrderDetailFilter!]
   or: [TransOrderDetailFilter!]

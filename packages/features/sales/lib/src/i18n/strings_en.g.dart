@@ -39,6 +39,7 @@ class SalesStringsEn extends SalesStrings with BaseTranslations<SalesLocale, Sal
 
 	// Translations
 	@override late final _SalesStrings$complaintAction$en complaintAction = _SalesStrings$complaintAction$en._(_root);
+	@override late final _SalesStrings$skipWarning$en skipWarning = _SalesStrings$skipWarning$en._(_root);
 	@override late final _SalesStrings$menu$en menu = _SalesStrings$menu$en._(_root);
 	@override late final _SalesStrings$entity$en entity = _SalesStrings$entity$en._(_root);
 }
@@ -51,6 +52,16 @@ class _SalesStrings$complaintAction$en extends SalesStrings$complaintAction$ja {
 
 	// Translations
 	@override String get order => 'Register claim';
+}
+
+// Path: skipWarning
+class _SalesStrings$skipWarning$en extends SalesStrings$skipWarning$ja {
+	_SalesStrings$skipWarning$en._(SalesStringsEn root) : this._root = root, super.internal(root);
+
+	final SalesStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get shipline => '⚠ Skipped processes (no record in previous process)';
 }
 
 // Path: menu
@@ -202,6 +213,7 @@ extension on SalesStringsEn {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'complaintAction.order' => 'Register claim',
+			'skipWarning.shipline' => '⚠ Skipped processes (no record in previous process)',
 			'menu.group' => 'Sales',
 			'entity.order.title' => 'Sales orders',
 			'entity.order.fields.f_order_number' => 'Order number',

@@ -69,6 +69,8 @@ final class WorkOrderTarget extends ScanTarget {
     this.outsourced = false,
     this.stopped = false,
     this.closed = false,
+    this.skipped = false,
+    this.skippedSymbols = '',
     this.operationsPlanId,
     this.takenQuantity,
   });
@@ -86,6 +88,10 @@ final class WorkOrderTarget extends ScanTarget {
   /// 停止中・終わっている(打ち切り・キャンセル)。実績を登録できない。
   final bool stopped;
   final bool closed;
+
+  /// 前の工程に実績が無いまま進めている(警告だけ。登録は止めない)。
+  final bool skipped;
+  final String skippedSymbols;
 
   /// この作業指示が属する生産計画の id(実績登録の画面を開く)。分からないときは null。
   final String? operationsPlanId;

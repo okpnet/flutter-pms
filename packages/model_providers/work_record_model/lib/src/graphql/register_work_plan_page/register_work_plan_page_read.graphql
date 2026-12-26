@@ -60,6 +60,13 @@ query RegisterWorkPlanPageRead(
           closed
         }
       }
+
+      skip: vWorkPlanSkipByTransWorkPlanId {
+        transWorkPlanId
+        skippedBefore
+        skippedCount
+        skippedSymbols
+      }
     }
   }
 }

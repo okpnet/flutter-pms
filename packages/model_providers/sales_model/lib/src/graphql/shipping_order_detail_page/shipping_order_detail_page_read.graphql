@@ -33,6 +33,17 @@ query ShippingOrderDetailPageRead(
       symbol
       remarks
 
+      order_detail: transOrderDetailByTransOrderDetailId {
+        transOrderDetailId
+
+        skip: vOrderDetailSkipByTransOrderDetailId {
+          transOrderDetailId
+          hasSkip
+          skipPlanCount
+          skippedSymbols
+        }
+      }
+
       shipping_order_detail_record_count: vShippingOrderDetailShippingOrderDetailRecordCountByTransShippingOrderDetailId {
         transShippingOrderDetailId
       }

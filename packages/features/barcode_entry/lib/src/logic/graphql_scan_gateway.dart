@@ -149,6 +149,8 @@ class GraphqlScanGateway implements IScanGateway {
         unit: '',
         stopped: f.stopped,
         closed: f.closed,
+        skipped: f.skipped,
+        skippedSymbols: f.skippedSymbols,
         operationsPlanId: f.operationsPlanId,
         takenQuantity: f.takenQuantity,
         state: f.quantity > 0 && f.doneQuantity >= f.quantity

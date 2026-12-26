@@ -103,6 +103,20 @@ ShippingOrderDetailPage: &ShippingOrderDetailPage
     - shipping_quantity
     - symbol
     - remarks
+    # スキップの警告(前の工程に実績が無いまま進んでいる受注明細。DB のビュー v_order_detail_skip)
+    - name: order_detail
+      as: order_detail
+      arrayType: toFirstOne
+      using: trans_order_detail_id
+      from: trans_order_detail
+      columns:
+        - trans_order_detail_id
+        - name: skip
+          as: skip
+          arrayType: toFirstOne
+          using: trans_order_detail_id
+          from: v_order_detail_skip
+          columns: [trans_order_detail_id, has_skip, skip_plan_count, skipped_symbols]
     - name: shipping_order_detail_record_count
       arrayType: toFirstOne
       as: shipping_order_detail_record_count

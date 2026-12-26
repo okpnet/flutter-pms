@@ -311,6 +311,8 @@ class GraphqlWorkRegisterGateway implements IWorkRegisterGateway {
           finishPlan: finish,
           // 完了 = 計画数量ぶんの完了数量がある(DB の v_register_target の列から)
           completed: quantity > 0 && done >= quantity,
+          skipped: (w['skip'] as Map?)?['skippedBefore'] == true,
+          skippedSymbols: _s((w['skip'] as Map?)?['skippedSymbols']),
           results: resultsOf[_s(w['transWorkPlanId'])] ?? const [],
         ),
       );

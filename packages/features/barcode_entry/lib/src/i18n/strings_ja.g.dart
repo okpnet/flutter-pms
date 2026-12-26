@@ -386,6 +386,9 @@ class BarcodeEntryStrings$notice$ja {
 	/// ja: 'この工程({task})の生産は、取り消されました。生産指示(作業指示書)を確認してください。'
 	String workReplacedCancelled({required Object task}) => 'この工程(${task})の生産は、取り消されました。生産指示(作業指示書)を確認してください。';
 
+	/// ja: 'スキップしています。前の工程({symbols})に実績がありません。次の工程が前の工程へ処置を依頼してください。'
+	String workSkipped({required Object symbols}) => 'スキップしています。前の工程(${symbols})に実績がありません。次の工程が前の工程へ処置を依頼してください。';
+
 	/// ja: 'この作業指示は停止中です。停止を解除してから登録してください。次のバーコードを読み取ってください。'
 	String get workStopped => 'この作業指示は停止中です。停止を解除してから登録してください。次のバーコードを読み取ってください。';
 
@@ -826,6 +829,7 @@ extension on BarcodeEntryStrings {
 			'notice.purchaseDone' => 'この購入品は、発注数量まで受け入れ済みです。次のバーコードを読み取ってください。',
 			'notice.workReplacedChanged' => ({required Object task, required Object current}) => 'この工程(${task})は、作業指示の変更で無くなりました。作業指示書が変更されています。生産指示(作業指示書)を確認してください。いまの工程: ${current}',
 			'notice.workReplacedCancelled' => ({required Object task}) => 'この工程(${task})の生産は、取り消されました。生産指示(作業指示書)を確認してください。',
+			'notice.workSkipped' => ({required Object symbols}) => 'スキップしています。前の工程(${symbols})に実績がありません。次の工程が前の工程へ処置を依頼してください。',
 			'notice.workStopped' => 'この作業指示は停止中です。停止を解除してから登録してください。次のバーコードを読み取ってください。',
 			'notice.workClosed' => 'この作業指示は、打ち切りまたは受注のキャンセルで終了しています。登録できません。次のバーコードを読み取ってください。',
 			'notice.purchaseStopped' => 'この発注明細は停止中です。停止を解除してから登録してください。次のバーコードを読み取ってください。',

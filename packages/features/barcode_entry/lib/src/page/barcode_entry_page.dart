@@ -238,7 +238,7 @@ class _BarcodeEntryPageState extends ConsumerState<BarcodeEntryPage> {
           children: [
             Text(t.stepTitle(s.step), style: theme.textTheme.titleLarge),
             const SizedBox(height: 8),
-            _Summary(context: s.context),
+            _Summary(context: s.context, skipWarning: s.context.order?.skipped == true ? t.notice.workSkipped(symbols: s.context.order!.skippedSymbols) : null),
             // 作業指示の工程から、その生産計画の実績登録の画面(作業実績 › 実績登録)を開く(画面案 6.5)
             if (ref.watch(openWorkRegisterLinkProvider))
               if (s.context.order?.operationsPlanId case final planId?)
@@ -739,9 +739,12 @@ class _BarcodeEntryPageState extends ConsumerState<BarcodeEntryPage> {
 
 /// 読み込み中の対象の概要。
 class _Summary extends StatelessWidget {
-  const _Summary({required this.context});
+  const _Summary({required this.context, this.skipWarning});
 
   final ScanContext context;
+
+  /// 前の工程に実績が無いまま進めているときの警告(止めない)。
+  final String? skipWarning;
 
   @override
   Widget build(BuildContext context_) {
@@ -761,7 +764,18 @@ class _Summary extends StatelessWidget {
         padding: const EdgeInsets.all(12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: [for (final l in lines) Text(l)],
+          children: [
+            for (final l in lines) Text(l),
+            if (skipWarning case final w?)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  w,
+                  key: const ValueKey('skipWarning'),
+                  style: TextStyle(color: Theme.of(context_).colorScheme.error, fontWeight: FontWeight.bold),
+                ),
+              ),
+          ],
         ),
       ),
     );

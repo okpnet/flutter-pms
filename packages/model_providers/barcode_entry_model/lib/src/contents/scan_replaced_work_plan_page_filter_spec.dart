@@ -16,7 +16,7 @@ abstract class ScanReplacedWorkPlanPageFilterSpec {
     'task||labels||sharedDictionaryBySharedDictionaryNameId||sharedDictionaryId': FlatFilterPath([FilterStep('mstrTaskByMstrTaskId'), FilterStep('sharedAppellationByNames'), FilterStep('sharedDictionaryBySharedDictionaryNameId')], 'sharedDictionaryId'),
     'task||labels||sharedDictionaryBySharedDictionaryNameId||value||dictionaryValue': FlatFilterPath([FilterStep('mstrTaskByMstrTaskId'), FilterStep('sharedAppellationByNames'), FilterStep('sharedDictionaryBySharedDictionaryNameId'), FilterStep.many('sharedDictionaryValuesBySharedDictionaryId', {'sharedLanguageCodeId': 'languageCodeId'})], 'dictionaryValue'),
     'transOperationsPlanId': FlatFilterPath([], 'transOperationsPlanId'),
-    'operations_plan||transOperationsPlanId': FlatFilterPath([FilterStep('transOperationsPlanByTransOperationsPlanId')], 'transOperationsPlanId'),
-    'operations_plan||remove': FlatFilterPath([FilterStep('transOperationsPlanByTransOperationsPlanId')], 'remove'),
+    'operationsPlan||transOperationsPlanId': FlatFilterPath([FilterStep('transOperationsPlanByTransOperationsPlanId')], 'transOperationsPlanId'),
+    'operationsPlan||remove': FlatFilterPath([FilterStep('transOperationsPlanByTransOperationsPlanId')], 'remove'),
   });
 }

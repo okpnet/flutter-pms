@@ -45,7 +45,7 @@ class SalesModule extends EntityFeatureModule {
   @override
   EntityLabels labelsOf(WidgetRef ref) {
     final t = ref.watch(salesStringsProvider);
-    return ExtraFieldLabels(SalesLabels(t), {'order.complaint': t.complaintAction.order});
+    return ExtraFieldLabels(SalesLabels(t), {'order.complaint': t.complaintAction.order, 'shipline.skipwarn': t.skipWarning.shipline});
   }
 
   @override

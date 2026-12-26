@@ -246,6 +246,7 @@ class _WorkRecordStrings$register$status$en extends WorkRecordStrings$register$s
 	// Translations
 	@override String get notStarted => 'Not started';
 	@override String get inProgress => 'In progress';
+	@override String get skipped => '⚠ Skipping (previous process has no record)';
 	@override String get completed => 'Done';
 }
 
@@ -588,6 +589,7 @@ extension on WorkRecordStringsEn {
 			'register.step.actions' => 'Record',
 			'register.status.notStarted' => 'Not started',
 			'register.status.inProgress' => 'In progress',
+			'register.status.skipped' => '⚠ Skipping (previous process has no record)',
 			'register.status.completed' => 'Done',
 			'register.action.start' => 'Start',
 			'register.action.finish' => 'Finish',

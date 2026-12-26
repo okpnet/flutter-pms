@@ -25,5 +25,9 @@ abstract class RegisterWorkPlanPageFilterSpec {
     'register||registrable': FlatFilterPath([FilterStep.many('vRegisterTargetsByTransWorkPlanId')], 'registrable'),
     'register||stopped': FlatFilterPath([FilterStep.many('vRegisterTargetsByTransWorkPlanId')], 'stopped'),
     'register||closed': FlatFilterPath([FilterStep.many('vRegisterTargetsByTransWorkPlanId')], 'closed'),
+    'skip||transWorkPlanId': FlatFilterPath([FilterStep('vWorkPlanSkipByTransWorkPlanId')], 'transWorkPlanId'),
+    'skip||skippedBefore': FlatFilterPath([FilterStep('vWorkPlanSkipByTransWorkPlanId')], 'skippedBefore'),
+    'skip||skippedCount': FlatFilterPath([FilterStep('vWorkPlanSkipByTransWorkPlanId')], 'skippedCount'),
+    'skip||skippedSymbols': FlatFilterPath([FilterStep('vWorkPlanSkipByTransWorkPlanId')], 'skippedSymbols'),
   });
 }

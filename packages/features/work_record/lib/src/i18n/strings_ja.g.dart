@@ -227,6 +227,9 @@ class WorkRecordStrings$register$status$ja {
 	/// ja: '実施中'
 	String get inProgress => '実施中';
 
+	/// ja: '⚠スキップしています'
+	String get skipped => '⚠スキップしています';
+
 	/// ja: '完了'
 	String get completed => '完了';
 }
@@ -856,6 +859,7 @@ extension on WorkRecordStrings {
 			'register.step.actions' => '実績登録',
 			'register.status.notStarted' => '未着手',
 			'register.status.inProgress' => '実施中',
+			'register.status.skipped' => '⚠スキップしています',
 			'register.status.completed' => '完了',
 			'register.action.start' => '開始',
 			'register.action.finish' => '終了',

@@ -730,6 +730,7 @@ type TransOrderDetail {
   vOrderDetailBalanceByTransOrderDetailId: VOrderDetailBalance
   vOrderDetailOrderDetailRiskCountByTransOrderDetailId: VOrderDetailOrderDetailRiskCount
   vOrderDetailShippingOrderDetailCountByTransOrderDetailId: VOrderDetailShippingOrderDetailCount
+  vOrderDetailSkipByTransOrderDetailId: VOrderDetailSkip
   masterErrorCount: Int
 }
 
@@ -818,6 +819,7 @@ type TransShippingOrderDetail {
   updateUserId: UUID
   updateUserHistoryId: UUID
   remove: Boolean
+  transOrderDetailByTransOrderDetailId: TransOrderDetail
   historyInfoStaffByUpdateUserHistoryIdAndUpdateUserId: HistoryInfoStaff
   vShippingOrderDetailShippingOrderDetailRecordCountByTransShippingOrderDetailId: VShippingOrderDetailShippingOrderDetailRecordCount
 }
@@ -931,6 +933,13 @@ type VOrderDetailOrderDetailRiskCount {
 
 type VOrderDetailShippingOrderDetailCount {
   transOrderDetailId: UUID
+}
+
+type VOrderDetailSkip {
+  transOrderDetailId: UUID!
+  skipPlanCount: Int
+  hasSkip: Boolean
+  skippedSymbols: String
 }
 
 type VOrderOrderDetailCount {
@@ -2052,6 +2061,8 @@ input TransOrderDetailFilter {
   vOrderDetailPlanningByTransOrderDetailIdExists: Boolean
   vOrderDetailShippingOrderDetailCountByTransOrderDetailId: VOrderDetailShippingOrderDetailCountFilter
   vOrderDetailShippingOrderDetailCountByTransOrderDetailIdExists: Boolean
+  vOrderDetailSkipByTransOrderDetailId: VOrderDetailSkipFilter
+  vOrderDetailSkipByTransOrderDetailIdExists: Boolean
   vPlanChangesByTransOrderDetailIdExist: Boolean
   vPlanChangesByRootTransOrderDetailIdExist: Boolean
   vPlanChangeUnreflectedsByTransOrderDetailIdExist: Boolean
@@ -2061,6 +2072,7 @@ input TransOrderDetailFilter {
   vSupplyDetailBalancesByTransOrderDetailIdExist: Boolean
   vSupplyInspectablesByTransOrderDetailIdExist: Boolean
   vWorkPlanRegistrablesByTransOrderDetailIdExist: Boolean
+  vWorkPlanSkipsByTransOrderDetailIdExist: Boolean
   historyInfoStaffByUpdateUserHistoryIdAndUpdateUserId: HistoryInfoStaffFilter
   historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
   and: [TransOrderDetailFilter!]
@@ -2252,6 +2264,7 @@ input TransShippingOrderDetailFilter {
   vPlanChangesByTransShippingOrderDetailIdExist: Boolean
   vShippingOrderDetailShippingOrderDetailRecordCountByTransShippingOrderDetailId: VShippingOrderDetailShippingOrderDetailRecordCountFilter
   vShippingOrderDetailShippingOrderDetailRecordCountByTransShippingOrderDetailIdExists: Boolean
+  transOrderDetailByTransOrderDetailId: TransOrderDetailFilter
   historyInfoStaffByUpdateUserHistoryIdAndUpdateUserId: HistoryInfoStaffFilter
   historyInfoStaffByUpdateUserHistoryIdAndUpdateUserIdExists: Boolean
   and: [TransShippingOrderDetailFilter!]
@@ -2511,6 +2524,18 @@ input VOrderDetailShippingOrderDetailCountFilter {
   and: [VOrderDetailShippingOrderDetailCountFilter!]
   or: [VOrderDetailShippingOrderDetailCountFilter!]
   not: VOrderDetailShippingOrderDetailCountFilter
+}
+
+input VOrderDetailSkipFilter {
+  transOrderDetailId: UUIDFilter
+  symbol: StringFilter
+  skipPlanCount: IntFilter
+  hasSkip: BooleanFilter
+  skippedSymbols: StringFilter
+  transOrderDetailByTransOrderDetailIdExists: Boolean
+  and: [VOrderDetailSkipFilter!]
+  or: [VOrderDetailSkipFilter!]
+  not: VOrderDetailSkipFilter
 }
 
 input VOrderOrderDetailCountFilter {
