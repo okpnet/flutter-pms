@@ -39,6 +39,7 @@ class PurchasingStringsEn extends PurchasingStrings with BaseTranslations<Purcha
 
 	// Translations
 	@override late final _PurchasingStrings$complaintAction$en complaintAction = _PurchasingStrings$complaintAction$en._(_root);
+	@override late final _PurchasingStrings$skipWarning$en skipWarning = _PurchasingStrings$skipWarning$en._(_root);
 	@override late final _PurchasingStrings$menu$en menu = _PurchasingStrings$menu$en._(_root);
 	@override late final _PurchasingStrings$entity$en entity = _PurchasingStrings$entity$en._(_root);
 }
@@ -51,6 +52,16 @@ class _PurchasingStrings$complaintAction$en extends PurchasingStrings$complaintA
 
 	// Translations
 	@override String get purchaseRec => 'Register nonconformity';
+}
+
+// Path: skipWarning
+class _PurchasingStrings$skipWarning$en extends PurchasingStrings$skipWarning$ja {
+	_PurchasingStrings$skipWarning$en._(PurchasingStringsEn root) : this._root = root, super.internal(root);
+
+	final PurchasingStringsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get purchaserec => '⚠ Skipped processes (no record in previous process)';
 }
 
 // Path: menu
@@ -305,6 +316,7 @@ extension on PurchasingStringsEn {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'complaintAction.purchaseRec' => 'Register nonconformity',
+			'skipWarning.purchaserec' => '⚠ Skipped processes (no record in previous process)',
 			'menu.group' => 'Purchasing',
 			'entity.unrec.title' => 'Unrecorded orders',
 			'entity.unrec.fields.f_decision_date' => 'Decision date',

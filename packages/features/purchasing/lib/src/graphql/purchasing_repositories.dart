@@ -78,8 +78,9 @@ EntityDefinition _definition(String key) =>
 EntityDefinition _writableDefinition(
   String key,
   Set<String> supplied,
-  Set<String> readOnlyKeys,
-) {
+  Set<String> readOnlyKeys, [
+  List<FieldDefinition> extraFields = const [],
+]) {
   final d = _definition(key);
   return EntityDefinition(
     key: d.key,
@@ -102,6 +103,7 @@ EntityDefinition _writableDefinition(
       for (final f in d.fields)
         if (supplied.contains(f.key))
           readOnlyKeys.contains(f.key) ? _readOnly(f) : f,
+      ...extraFields,
     ],
   );
 }
@@ -200,6 +202,10 @@ final EntityDefinition _purchaseRecDefinition = _writableDefinition(
     'remarks',
   },
   const {'purchase_symbol'},
+  [
+    // スキップの警告(外注の工程で、前の工程に実績が無いまま受け入れている。値は DB のビュー v_work_plan_skip の symbol。空 = 警告なし)
+    const FieldDefinition(key: 'skipwarn', kind: FieldKind.text, required: false, readOnly: true),
+  ],
 );
 
 FieldDefinition _readOnly(FieldDefinition f) => FieldDefinition(
@@ -925,6 +931,31 @@ class _PurchaseRecRepository extends _ReadOnlyRepository {
     };
   }
 
+  /// 発注明細の ID → スキップしている工程の symbol(前の工程に実績が無い外注の作業指示だけ。警告のみ)。
+  Future<Map<String, String>> _skipSymbols(Set<String> detailIds) async {
+    if (detailIds.isEmpty) return const {};
+    final result = await client.query(
+      QueryOptions(
+        document: gql(
+          'query(\$ids: [UUID!]) { allTransWorkPlans(filter: {transPurchaseDetailId: {in: \$ids}, remove: {equalTo: false}}) { nodes { transPurchaseDetailId vWorkPlanSkipByTransWorkPlanId { skippedBefore skippedSymbols } } } }',
+        ),
+        variables: {'ids': detailIds.toList()},
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    final nodes = (result.data?['allTransWorkPlans'] as Map?)?['nodes'] as List? ?? const [];
+    final out = <String, String>{};
+    for (final n in nodes.cast<Map>()) {
+      final s = n['vWorkPlanSkipByTransWorkPlanId'] as Map?;
+      if (s?['skippedBefore'] != true) continue;
+      final id = n['transPurchaseDetailId'] as String;
+      out[id] = [if (out[id] != null) out[id]!, _ReadOnlyRepository.text(s!['skippedSymbols'])].join(' / ');
+    }
+    return out;
+  }
+
   Future<List<EntityRecord>> _read(
     int first,
     int offset,
@@ -954,6 +985,7 @@ class _PurchaseRecRepository extends _ReadOnlyRepository {
     final symbols = await _purchaseSymbols({
       for (final n in nodes) n.transPurchaseDetailId,
     });
+    final skips = await _skipSymbols({for (final n in nodes) n.transPurchaseDetailId});
     return [
       for (final n in nodes)
         EntityRecord(
@@ -962,6 +994,7 @@ class _PurchaseRecRepository extends _ReadOnlyRepository {
           values: {
             ...entityUpdaterValue(n),
             'purchase_symbol': symbols[n.transPurchaseDetailId] ?? '',
+            'skipwarn': skips[n.transPurchaseDetailId] ?? '',
             'trans_purchase_detail_id': _ReadOnlyRepository.text(
               n.transPurchaseDetailId,
             ),

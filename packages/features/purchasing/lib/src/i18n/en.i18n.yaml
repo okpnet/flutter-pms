@@ -1,6 +1,8 @@
 # Row action name (hand-written)
 complaintAction:
   purchaseRec: Register nonconformity
+skipWarning:
+  purchaserec: "⚠ Skipped processes (no record in previous process)"
 # Purchasing strings (English). Keys missing here fall back to the base language (ja).
 menu:
   group: "Purchasing"

@@ -36,6 +36,7 @@ class PurchasingStrings with BaseTranslations<PurchasingLocale, PurchasingString
 
 	// Translations
 	late final PurchasingStrings$complaintAction$ja complaintAction = PurchasingStrings$complaintAction$ja.internal(_root);
+	late final PurchasingStrings$skipWarning$ja skipWarning = PurchasingStrings$skipWarning$ja.internal(_root);
 	late final PurchasingStrings$menu$ja menu = PurchasingStrings$menu$ja.internal(_root);
 	late final PurchasingStrings$entity$ja entity = PurchasingStrings$entity$ja.internal(_root);
 }
@@ -50,6 +51,18 @@ class PurchasingStrings$complaintAction$ja {
 
 	/// ja: '異常を登録'
 	String get purchaseRec => '異常を登録';
+}
+
+// Path: skipWarning
+class PurchasingStrings$skipWarning$ja {
+	PurchasingStrings$skipWarning$ja.internal(this._root);
+
+	final PurchasingStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '⚠スキップしている工程(前の工程に実績なし)'
+	String get purchaserec => '⚠スキップしている工程(前の工程に実績なし)';
 }
 
 // Path: menu
@@ -466,6 +479,7 @@ extension on PurchasingStrings {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
 			'complaintAction.purchaseRec' => '異常を登録',
+			'skipWarning.purchaserec' => '⚠スキップしている工程(前の工程に実績なし)',
 			'menu.group' => '購買',
 			'entity.unrec.title' => '非計上',
 			'entity.unrec.fields.f_symbol' => '非計上番号',

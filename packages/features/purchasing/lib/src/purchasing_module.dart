@@ -52,7 +52,7 @@ class PurchasingModule extends EntityFeatureModule {
   @override
   EntityLabels labelsOf(WidgetRef ref) {
     final t = ref.watch(purchasingStringsProvider);
-    return ExtraFieldLabels(PurchasingLabels(t), {'purchaserec.complaint': t.complaintAction.purchaseRec});
+    return ExtraFieldLabels(PurchasingLabels(t), {'purchaserec.complaint': t.complaintAction.purchaseRec, 'purchaserec.skipwarn': t.skipWarning.purchaserec});
   }
 
   @override
