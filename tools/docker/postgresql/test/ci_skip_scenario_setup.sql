@@ -1,0 +1,62 @@
+-- CI 用の使い捨て DB に、工程スキップの場面を 1 つ作る(警告の画面の確認用。COMMIT する)。
+-- *_test.sql ではない(SQL テストは ROLLBACK するため、通信テストが使えるデータを残す別の用意)。
+-- 実行: psql -v ON_ERROR_STOP=1 --no-psqlrc -d postgres -f ci_skip_scenario_setup.sql(DB_TEST_SVR を環境変数で渡す)
+-- 場面: 生産計画に 2 つ以上の作業指示があり、前の工程に実績が無いまま、後の工程に実績を登録する。
+--   出荷指示(出荷オーダー明細)がある受注明細の生産計画を優先する。後の工程には外注の発注明細をつなぐ(あれば)。
+\getenv db_test_svr DB_TEST_SVR
+\connect :"db_test_svr"
+SET search_path TO tests, public;
+BEGIN;
+DO $$
+DECLARE
+    v_later uuid; v_op uuid; v_st uuid; v_sh uuid; v_pd uuid; v_od uuid;
+BEGIN
+    -- 前の工程に実績が無く、自分にも実績が無い作業指示(出荷指示のある受注明細を優先)
+    SELECT w.trans_work_plan_id, w.trans_operations_plan_id INTO v_later, v_op
+      FROM tests.trans_work_plan AS w
+     WHERE w.remove IS FALSE
+       AND NOT EXISTS (SELECT 1 FROM tests.trans_work_record AS r WHERE r.trans_work_plan_id = w.trans_work_plan_id AND r.remove IS FALSE)
+       AND EXISTS (SELECT 1 FROM tests.trans_work_plan AS p
+                    WHERE p.trans_operations_plan_id = w.trans_operations_plan_id AND p.remove IS FALSE
+                      AND COALESCE(p.sequence, 1) < COALESCE(w.sequence, 1)
+                      AND NOT EXISTS (SELECT 1 FROM tests.trans_work_record AS r WHERE r.trans_work_plan_id = p.trans_work_plan_id AND r.remove IS FALSE))
+     ORDER BY (SELECT count(*) FROM tests.v_work_plan_skip AS k
+                INNER JOIN tests.trans_shipping_order_detail AS s ON s.trans_order_detail_id = k.trans_order_detail_id AND s.remove IS FALSE
+                WHERE k.trans_work_plan_id = w.trans_work_plan_id) DESC,
+              w.trans_work_plan_id
+     LIMIT 1;
+    IF v_later IS NULL THEN
+        RAISE NOTICE 'スキップの場面を作れる作業指示がダミーに無い';
+        RETURN;
+    END IF;
+
+    SELECT h.history_id, h.info_staff_id INTO v_sh, v_st FROM tests.history_info_staff AS h ORDER BY h.revision DESC LIMIT 1;
+    INSERT INTO tests.trans_work_record (trans_work_plan_id, nth_time, start_at, stop_at, qty, staff_history_id, staff_id)
+    VALUES (v_later, 1, now(), now(), 1, v_sh, v_st);
+
+    -- 外注の受入の警告用に、後の工程へ発注明細をつなぐ(つなげないときは作業指示のまま)
+    BEGIN
+        SELECT d.trans_purchase_detail_id INTO v_pd FROM tests.trans_purchase_detail AS d WHERE d.remove IS FALSE ORDER BY d.trans_purchase_detail_id LIMIT 1;
+        IF v_pd IS NOT NULL THEN
+            UPDATE tests.trans_work_plan SET trans_purchase_detail_id = v_pd WHERE trans_work_plan_id = v_later;
+        END IF;
+    EXCEPTION WHEN OTHERS THEN
+        RAISE NOTICE '発注明細をつなげなかった: %', SQLERRM;
+    END;
+
+    SELECT k.trans_order_detail_id INTO v_od FROM tests.v_work_plan_skip AS k WHERE k.trans_work_plan_id = v_later;
+
+    -- 出荷指示の警告用: スキップのある受注明細に出荷指示が無ければ、先頭の出荷指示をその受注明細へ付け替える(使い捨て DB だけ)
+    IF v_od IS NOT NULL AND NOT EXISTS (SELECT 1 FROM tests.trans_shipping_order_detail AS s WHERE s.trans_order_detail_id = v_od AND s.remove IS FALSE) THEN
+        BEGIN
+            UPDATE tests.trans_shipping_order_detail SET trans_order_detail_id = v_od
+             WHERE trans_shipping_order_detail_id = (SELECT trans_shipping_order_detail_id FROM tests.trans_shipping_order_detail
+                                                      WHERE remove IS FALSE ORDER BY trans_shipping_order_detail_id LIMIT 1);
+        EXCEPTION WHEN OTHERS THEN
+            RAISE NOTICE '出荷指示を付け替えられなかった: %', SQLERRM;
+        END;
+    END IF;
+    RAISE NOTICE 'スキップの場面: work_plan=% op=% order_detail=% purchase_detail=% has_skip=%',
+        v_later, v_op, v_od, v_pd, (SELECT has_skip FROM tests.v_order_detail_skip WHERE trans_order_detail_id = v_od);
+END $$;
+COMMIT;

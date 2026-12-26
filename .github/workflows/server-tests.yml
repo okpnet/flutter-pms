@@ -48,6 +48,8 @@ on:
       - "tools/docker/postgresql/script/**"     # DB の定義(06 など)
       - "tools/docker/postgresql/test/*_test.sql" # DB の関数の SQL テスト
       - "tools/docker/postgraphile/**"          # PostGraphile の設定
+      - "tools/docker/postgresql/test/ci_skip_scenario_setup.sql" # 警告の画面の確認用の場面
+      - "apps/pms_app/test/skip_warning_screens_server_test.dart" # 警告の画面の通信テスト
       - "packages/model_providers/**"           # GraphQL のモデル
       - "packages/infra/data_test_harness/**"   # テストの道具(接続・JWT)
       - "packages/infra/pms_graphql/**"         # GraphQL のクライアント
@@ -279,6 +281,32 @@ jobs:
         run: |
           melos exec --scope="*_model" --dir-exists=test -- \
             flutter test --dart-define=PMS_TEST_GRAPHQL_URL="$GRAPHQL_URL"
+
+      # ---------------------------------------------------------------
+      # 9-2. 工程スキップの警告の画面を、実データで確かめる(読み取りだけ)
+      #      使い捨て DB に、スキップの場面を 1 つ作ってから(ci_skip_scenario_setup.sql)、
+      #      受入実績・出荷実績の登録画面を描いて、警告が出ることを確かめる。
+      #      画面の画像(PNG)は成果物として保存する(テスト内の描画で、実機の見た目の近似)。
+      # ---------------------------------------------------------------
+      - name: スキップの場面を用意
+        run: psql -v ON_ERROR_STOP=1 --no-psqlrc -d postgres -f tools/docker/postgresql/test/ci_skip_scenario_setup.sql
+
+      - name: スキップの警告の画面(実データ)
+        working-directory: apps/pms_app
+        run: |
+          mkdir -p "$RUNNER_TEMP/skip-screens"
+          flutter test test/skip_warning_screens_server_test.dart \
+            --dart-define=PMS_TEST_GRAPHQL_URL="$GRAPHQL_URL" \
+            --dart-define=SKIP_SCREENSHOT_DIR="$RUNNER_TEMP/skip-screens"
+
+      - name: 警告の画面の画像を保存
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: skip-warning-screens
+          path: ${{ runner.temp }}/skip-screens
+          if-no-files-found: warn
+          retention-days: 14
 
       # ---------------------------------------------------------------
       # 10. 記録した応答を「成果物(artifact)」として保存する
