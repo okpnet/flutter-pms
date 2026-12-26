@@ -30,6 +30,11 @@
 			- registrable [定義:無 必要:無]
 			- stopped [定義:無 必要:無]
 			- closed [定義:無 必要:無]
+	- skip [定義:無 必要:無]
+		- transWorkPlanId [定義:無 必要:無]
+		- skippedBefore / 前の工程に実績が無いか(スキップの警告) [定義:無 必要:無]
+		- skippedCount / 実績が無い前の工程の数 [定義:無 必要:無]
+		- skippedSymbols / 実績が無い前の工程の作業指示のシンボル(工程順) [定義:無 必要:無]
 - packages/model_providers/work_record_model/lib/src/graphql/register_work_record_page/register_work_record_page_read.graphql(パスの先頭: register_work_record)
 	- transWorkRecordId / 作業実績ID [定義:無 必要:無]
 	- transWorkPlanId / 生産計画詳細ID [定義:無 必要:無]

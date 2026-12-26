@@ -103,6 +103,73 @@
             "needed": true
           },
           {
+            "property": "order_detail",
+            "field": "transOrderDetailByTransOrderDetailId",
+            "type": "TransOrderDetail",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "transOrderDetailId",
+                "field": "transOrderDetailId",
+                "type": "UUID",
+                "logical": "受注明細ID",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "skip",
+                "field": "vOrderDetailSkipByTransOrderDetailId",
+                "type": "VOrderDetailSkip",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false,
+                "children": [
+                  {
+                    "property": "transOrderDetailId",
+                    "field": "transOrderDetailId",
+                    "type": "UUID",
+                    "logical": "",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "hasSkip",
+                    "field": "hasSkip",
+                    "type": "Boolean",
+                    "logical": "スキップして実績を登録した作業指示があるか(出荷の警告)",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "skipPlanCount",
+                    "field": "skipPlanCount",
+                    "type": "Int",
+                    "logical": "スキップして実績を登録した作業指示の数",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  },
+                  {
+                    "property": "skippedSymbols",
+                    "field": "skippedSymbols",
+                    "type": "String",
+                    "logical": "実績が無いまま飛ばされた工程の作業指示のシンボル",
+                    "common": false,
+                    "onScreen": false,
+                    "needed": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "property": "shipping_order_detail_record_count",
             "field": "vShippingOrderDetailShippingOrderDetailRecordCountByTransShippingOrderDetailId",
             "type": "VShippingOrderDetailShippingOrderDetailRecordCount",

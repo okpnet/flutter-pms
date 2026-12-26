@@ -13,6 +13,13 @@
 	- shippingQuantity / 出荷数量 [定義:無 必要:無]
 	- symbol / リニアシンボル [定義:無 必要:有] (共通列)
 	- remarks / 備考 [定義:有 必要:有] (共通列)
+	- order_detail [定義:無 必要:無]
+		- transOrderDetailId / 受注明細ID [定義:無 必要:無]
+		- skip [定義:無 必要:無]
+			- transOrderDetailId [定義:無 必要:無]
+			- hasSkip / スキップして実績を登録した作業指示があるか(出荷の警告) [定義:無 必要:無]
+			- skipPlanCount / スキップして実績を登録した作業指示の数 [定義:無 必要:無]
+			- skippedSymbols / 実績が無いまま飛ばされた工程の作業指示のシンボル [定義:無 必要:無]
 	- shipping_order_detail_record_count [定義:無 必要:無]
 		- transShippingOrderDetailId [定義:無 必要:無]
 	- updateAt / 更新日時 [定義:有 必要:有] (共通列)

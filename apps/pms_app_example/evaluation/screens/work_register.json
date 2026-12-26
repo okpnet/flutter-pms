@@ -269,6 +269,53 @@
                 ]
               }
             ]
+          },
+          {
+            "property": "skip",
+            "field": "vWorkPlanSkipByTransWorkPlanId",
+            "type": "VWorkPlanSkip",
+            "logical": "",
+            "common": false,
+            "onScreen": false,
+            "needed": false,
+            "children": [
+              {
+                "property": "transWorkPlanId",
+                "field": "transWorkPlanId",
+                "type": "UUID",
+                "logical": "",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "skippedBefore",
+                "field": "skippedBefore",
+                "type": "Boolean",
+                "logical": "前の工程に実績が無いか(スキップの警告)",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "skippedCount",
+                "field": "skippedCount",
+                "type": "Int",
+                "logical": "実績が無い前の工程の数",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              },
+              {
+                "property": "skippedSymbols",
+                "field": "skippedSymbols",
+                "type": "String",
+                "logical": "実績が無い前の工程の作業指示のシンボル(工程順)",
+                "common": false,
+                "onScreen": false,
+                "needed": false
+              }
+            ]
           }
         ]
       },
