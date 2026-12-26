@@ -122,6 +122,8 @@ ReturnRegisterPageCall:
 
 # 受注明細(明細の id から、受注・品目を引く)
 ReturnOrderDetailContextPage:
+  # 名称などの照会だけの軽い読み込み(子のレコード数 v_*_count を読まない。要件0056の対象外)
+  lightRead: true
   kind: read
   from: trans_order_detail
   filter: true
@@ -136,6 +138,8 @@ ReturnOrderDetailContextPage:
 
 # 受注(受注の id から、顧客を引く)
 ReturnOrderContextPage:
+  # 名称などの照会だけの軽い読み込み(子のレコード数 v_*_count を読まない。要件0056の対象外)
+  lightRead: true
   kind: read
   from: trans_order
   filter: true
@@ -149,6 +153,8 @@ ReturnOrderContextPage:
 
 # 発注明細(明細の id から、発注・品目を引く)
 ReturnPurchaseDetailContextPage:
+  # 名称などの照会だけの軽い読み込み(子のレコード数 v_*_count を読まない。要件0056の対象外)
+  lightRead: true
   kind: read
   from: trans_purchase_detail
   filter: true
@@ -163,6 +169,8 @@ ReturnPurchaseDetailContextPage:
 
 # 発注(発注の id から、仕入先・外注先を引く)
 ReturnPurchaseContextPage:
+  # 名称などの照会だけの軽い読み込み(子のレコード数 v_*_count を読まない。要件0056の対象外)
+  lightRead: true
   kind: read
   from: trans_purchase
   filter: true
