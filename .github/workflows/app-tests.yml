@@ -75,7 +75,7 @@ jobs:
       # Flutter のパッケージ。サーバーを使うテスト(タグ server)・*_model・infra は除く。
       - name: Flutter のテスト
         run: |
-          melos exec -c 1 --flutter --dir-exists=test \
+          melos exec -c 3 --flutter --dir-exists=test \
             --ignore="*_model" --ignore="data_test_harness" --ignore="jwt_verification_test" -- \
             flutter test --exclude-tags server
 
