@@ -1,5 +1,6 @@
 import 'package:app_shell/app_shell.dart';
 import 'package:flutter/material.dart';
+import 'package:theme_lib/theme_lib.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -370,9 +371,8 @@ class _Toc extends ConsumerWidget {
             isDense: true,
             prefixIcon: const Icon(Icons.search),
             hintText: s.view.searchHint,
-            border: const OutlineInputBorder(),
           ),
-        ),
+        ).toSearch(context),
         const SizedBox(height: 8),
         ...list,
         if (admin) ...[
