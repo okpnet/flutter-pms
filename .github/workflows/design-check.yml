@@ -13,15 +13,28 @@
 #   - 使うアクションはコミットのハッシュで固定している。
 #
 # ■ いつ動かすか
-#   手動だけ(Actions タブの「Run workflow」)。push では動かさない。
-#   画面案(tools/open-design)は原案で、正は apps/pms_app_example と各機能(packages/features)。
-#   生成物には、生成のツールが動かなかった間に手で足した内容があり、いま再生成すると消える(33 ファイルでずれる)。
-#   そのため、生成元を正に合わせ直すまで、push のたびの検査は止めている。合わせ直したら push の条件(paths)を戻す。
+#   手動(Actions タブの「Run workflow」)と、生成元・生成物を変える push / pull request。
+#   生成物(定義・サンプル・言語ファイル)は生成のツールが作る。手で足す実体は、各ファイルの
+#   「手書きの実体(…この行より下を上書きしない)」の印より下に置く。モジュール・テスト・example は、
+#   無いときだけ作る(作ったあとは手書き)。印より上を手で直すと、このチェックが失敗する。
 
 name: design-check
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'tools/entity_gen/**'
+      - 'tools/open-design/**'
+      - 'packages/features/*/lib/src/entities/**'
+      - 'packages/features/*/lib/src/i18n/ja.i18n.yaml'
+      - '.github/workflows/design-check.yml'
+  pull_request:
+    paths:
+      - 'tools/entity_gen/**'
+      - 'tools/open-design/**'
+      - 'packages/features/*/lib/src/entities/**'
+      - 'packages/features/*/lib/src/i18n/ja.i18n.yaml'
 
 permissions:
   contents: read

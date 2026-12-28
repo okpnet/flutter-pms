@@ -761,6 +761,33 @@ const List<EntityDefinition> planChangeDefinitions = [
     ],
   ),
   EntityDefinition(
+    key: 'actpurstop',
+    inMenu: false,
+    confirmSave: true,
+    fields: [
+      FieldDefinition(
+        key: 'target',
+        required: false,
+        readOnly: true,
+        hidden: true,
+      ),
+      FieldDefinition(
+        key: 'item',
+        kind: FieldKind.reference,
+        required: false,
+        reference: 'item',
+        readOnly: true,
+      ),
+      FieldDefinition(
+        key: 'change_reason',
+        kind: FieldKind.reference,
+        required: false,
+        reference: 'changereason',
+      ),
+      FieldDefinition(key: 'reason', required: false),
+    ],
+  ),
+  EntityDefinition(
     key: 'actpurchange',
     inMenu: false,
     confirmSave: true,
@@ -807,33 +834,6 @@ const List<EntityDefinition> planChangeDefinitions = [
         readOnly: true,
       ),
       FieldDefinition(key: 'new_date', kind: FieldKind.date),
-      FieldDefinition(
-        key: 'change_reason',
-        kind: FieldKind.reference,
-        required: false,
-        reference: 'changereason',
-      ),
-      FieldDefinition(key: 'reason', required: false),
-    ],
-  ),
-  EntityDefinition(
-    key: 'actpurstop',
-    inMenu: false,
-    confirmSave: true,
-    fields: [
-      FieldDefinition(
-        key: 'target',
-        required: false,
-        readOnly: true,
-        hidden: true,
-      ),
-      FieldDefinition(
-        key: 'item',
-        kind: FieldKind.reference,
-        required: false,
-        reference: 'item',
-        readOnly: true,
-      ),
       FieldDefinition(
         key: 'change_reason',
         kind: FieldKind.reference,
@@ -954,6 +954,7 @@ const List<EntityDefinition> planChangeDefinitions = [
       FieldDefinition(key: 'reason', required: false),
     ],
   ),
+  // --- 手書きの実体(tools/entity_gen/gen.js は、この行より下を上書きしない) ---
   EntityDefinition(
     key: 'changereason',
     viewOnly: true,

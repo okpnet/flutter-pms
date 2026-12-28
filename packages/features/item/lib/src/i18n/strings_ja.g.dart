@@ -416,11 +416,11 @@ class ItemStrings$entity$item$reverse$ja {
 	/// ja: '適用する品目の工程計画'
 	String get opapply => '適用する品目の工程計画';
 
-	/// ja: '受入明細'
-	String get purchaseline => '受入明細';
-
 	/// ja: '設備'
 	String get equipment => '設備';
+
+	/// ja: '受入明細'
+	String get purchaseline => '受入明細';
 }
 
 // Path: entity.itemhs.fields
@@ -714,8 +714,8 @@ extension on ItemStrings {
 			'entity.item.fields.f_remarks' => '備考',
 			'entity.item.reverse.itemoptask' => '品目工程運用明細',
 			'entity.item.reverse.opapply' => '適用する品目の工程計画',
-			'entity.item.reverse.purchaseline' => '受入明細',
 			'entity.item.reverse.equipment' => '設備',
+			'entity.item.reverse.purchaseline' => '受入明細',
 			'entity.itemhs.title' => 'HSコード',
 			'entity.itemhs.fields.f_hs' => 'HSコード',
 			'entity.itemsizekind.title' => '品目大きさ区分',

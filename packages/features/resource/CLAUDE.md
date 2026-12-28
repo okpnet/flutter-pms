@@ -35,21 +35,22 @@
 |---|---|---|---|---|
 | 力量 | `capability` | テーブル構造 | 9 |  |
 | 資格 | `license` | テーブル構造 | 8 |  |
-| 場所 | `location` | ツリー構造 | 6 |  |
+| 場所 | `location` | ツリー構造 | 9 |  |
 | 設備分類 | `equipmentcategory` | テーブル構造 | 6 |  |
-| 設備 | `equipment` | テーブル構造 | 6 | `item`, `equipmentcategory`, `location` |
+| 設備 | `equipment` | テーブル構造 | 9 | `item`, `equipmentcategory`, `location` |
 | 点検整備区分 | `inspectionkind` | テーブル構造 | 5 |  |
 | 点検整備項目 | `inspectionitem` | テーブル構造 | 4 | `inspectionkind` |
 | 点検整備算式 | `inspectionformula` | 子の台帳(親: 点検整備項目) | 1 |  |
-| 設備点検整備運用 | `inspectionoperation` | テーブル構造 | 4 | `equipment`, `inspectionkind` |
+| 設備点検整備運用 | `inspectionoperation` | テーブル構造 | 8 | `equipment`, `inspectionkind` |
 | 運用明細 | `operationline` | 子の台帳(親: 設備点検整備運用) | 3 | `inspectionitem` |
-| 点検予定 | `inspectionschedule` | テーブル構造 | 3 | `inspectionoperation` |
+| 点検予定 | `inspectionschedule` | テーブル構造 | 10 | `inspectionoperation` |
 | 予定明細 | `scheduledetail` | 子の台帳(親: 点検予定) | 4 | `inspectionitem`, `staff` |
 | 点検実施 | `inspectionresult` | 子の台帳(親: 予定明細) | 5 | `staff` |
 | ファイル | `inspectionfile` | 子の台帳(親: 点検実施) | 2 |  |
 | 設備タグ | `equiptag` | テーブル構造 | 3 |  |
 | 稼働カレンダー | `workcalendar` | テーブル構造 | 6 | `equipment` |
 <!-- entity_gen:end -->
+
 
 
 

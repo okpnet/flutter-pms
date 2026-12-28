@@ -65,7 +65,6 @@ entity:
       f_currency_symbol: "通貨記号"
       f_amount_base: "基準通貨の金額(目安)"
       f_rate_provisional: "レートが仮"
-      f_reserve: "引当予約"
       f_do_purchase_cancel: "キャンセル"
       f_do_purchase_stop: "停止"
       f_do_purchase_resume: "再開"
@@ -84,6 +83,12 @@ entity:
       f_visiter_symbol: "棚ビジター"
       f_quantity: "受入数量"
       f_remarks: "備考"
+  purcert:
+    title: "発注品目成績書"
+    fields:
+      f_trans_certificate_id: "成績書"
+      f_remarks: "備考"
+  # --- 手書きの実体(tools/entity_gen/gen.js は、この行より下を上書きしない) ---
   purchaseunreserved:
     title: "未引当の発注明細"
     fields:
@@ -92,8 +97,3 @@ entity:
       f_quantity: "発注数量"
       f_reserved: "引当済み"
       f_unreserved: "未引当"
-  purcert:
-    title: "発注品目成績書"
-    fields:
-      f_trans_certificate_id: "成績書"
-      f_remarks: "備考"

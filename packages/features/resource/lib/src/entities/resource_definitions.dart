@@ -365,6 +365,7 @@ const List<EntityDefinition> resourceDefinitions = [
       ),
     ],
   ),
+  // --- 手書きの実体(tools/entity_gen/gen.js は、この行より下を上書きしない) ---
   EntityDefinition(
     key: 'equipmentlent',
     viewOnly: true,
@@ -444,11 +445,38 @@ const List<EntityDefinition> resourceDefinitions = [
     viewOnly: true,
     fields: [
       FieldDefinition(key: 'symbol', required: false, readOnly: true),
-      FieldDefinition(key: 'provision', required: false, readOnly: true, kind: FieldKind.reference, reference: 'provision'),
-      FieldDefinition(key: 'equipment', required: false, readOnly: true, kind: FieldKind.reference, reference: 'equipment'),
-      FieldDefinition(key: 'start_at', required: false, readOnly: true, kind: FieldKind.date),
-      FieldDefinition(key: 'stop_at', required: false, readOnly: true, kind: FieldKind.date),
-      FieldDefinition(key: 'remarks', required: false, readOnly: true, kind: FieldKind.multiline),
+      FieldDefinition(
+        key: 'provision',
+        required: false,
+        readOnly: true,
+        kind: FieldKind.reference,
+        reference: 'provision',
+      ),
+      FieldDefinition(
+        key: 'equipment',
+        required: false,
+        readOnly: true,
+        kind: FieldKind.reference,
+        reference: 'equipment',
+      ),
+      FieldDefinition(
+        key: 'start_at',
+        required: false,
+        readOnly: true,
+        kind: FieldKind.date,
+      ),
+      FieldDefinition(
+        key: 'stop_at',
+        required: false,
+        readOnly: true,
+        kind: FieldKind.date,
+      ),
+      FieldDefinition(
+        key: 'remarks',
+        required: false,
+        readOnly: true,
+        kind: FieldKind.multiline,
+      ),
     ],
   ),
 ];

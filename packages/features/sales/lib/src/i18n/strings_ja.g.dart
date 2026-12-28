@@ -190,18 +190,6 @@ class SalesStrings$entity$orderdetail$fields$ja {
 	/// ja: '数量'
 	String get f_quantity => '数量';
 
-	/// ja: '単価'
-	String get f_unit_price => '単価';
-
-	/// ja: '価格調整'
-	String get f_price_adjustment => '価格調整';
-
-	/// ja: '確定単価'
-	String get f_fixed_price => '確定単価';
-
-	/// ja: 'マスタ不備件数'
-	String get f_master_error_count => 'マスタ不備件数';
-
 	/// ja: 'キャンセル数量'
 	String get f_cancel_quantity => 'キャンセル数量';
 
@@ -216,6 +204,18 @@ class SalesStrings$entity$orderdetail$fields$ja {
 
 	/// ja: '全部キャンセル済み'
 	String get f_cancel_closed => '全部キャンセル済み';
+
+	/// ja: '単価'
+	String get f_unit_price => '単価';
+
+	/// ja: '価格調整'
+	String get f_price_adjustment => '価格調整';
+
+	/// ja: '確定単価'
+	String get f_fixed_price => '確定単価';
+
+	/// ja: 'マスタ不備件数'
+	String get f_master_error_count => 'マスタ不備件数';
 
 	/// ja: '精算額'
 	String get f_settlement_amount => '精算額';
@@ -327,15 +327,15 @@ extension on SalesStrings {
 			'entity.orderdetail.title' => '受注明細',
 			'entity.orderdetail.fields.f_item_id' => '品目',
 			'entity.orderdetail.fields.f_quantity' => '数量',
-			'entity.orderdetail.fields.f_unit_price' => '単価',
-			'entity.orderdetail.fields.f_price_adjustment' => '価格調整',
-			'entity.orderdetail.fields.f_fixed_price' => '確定単価',
-			'entity.orderdetail.fields.f_master_error_count' => 'マスタ不備件数',
 			'entity.orderdetail.fields.f_cancel_quantity' => 'キャンセル数量',
 			'entity.orderdetail.fields.f_stop' => '停止',
 			'entity.orderdetail.fields.f_remaining_quantity' => '残',
 			'entity.orderdetail.fields.f_open_quantity' => '受注残(停止中は0)',
 			'entity.orderdetail.fields.f_cancel_closed' => '全部キャンセル済み',
+			'entity.orderdetail.fields.f_unit_price' => '単価',
+			'entity.orderdetail.fields.f_price_adjustment' => '価格調整',
+			'entity.orderdetail.fields.f_fixed_price' => '確定単価',
+			'entity.orderdetail.fields.f_master_error_count' => 'マスタ不備件数',
 			'entity.orderdetail.fields.f_settlement_amount' => '精算額',
 			'entity.orderdetail.fields.f_currency_symbol' => '通貨記号',
 			'entity.orderdetail.fields.f_amount_base' => '基準通貨の金額(目安)',

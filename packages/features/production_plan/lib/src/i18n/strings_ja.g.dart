@@ -36,10 +36,10 @@ class ProductionPlanStrings with BaseTranslations<ProductionPlanLocale, Producti
 
 	// Translations
 	late final ProductionPlanStrings$mrp$ja mrp = ProductionPlanStrings$mrp$ja.internal(_root);
-	late final ProductionPlanStrings$skipWarning$ja skipWarning = ProductionPlanStrings$skipWarning$ja.internal(_root);
-	late final ProductionPlanStrings$productionOrder$ja productionOrder = ProductionPlanStrings$productionOrder$ja.internal(_root);
 	late final ProductionPlanStrings$menu$ja menu = ProductionPlanStrings$menu$ja.internal(_root);
 	late final ProductionPlanStrings$entity$ja entity = ProductionPlanStrings$entity$ja.internal(_root);
+	late final ProductionPlanStrings$skipWarning$ja skipWarning = ProductionPlanStrings$skipWarning$ja.internal(_root);
+	late final ProductionPlanStrings$productionOrder$ja productionOrder = ProductionPlanStrings$productionOrder$ja.internal(_root);
 }
 
 // Path: mrp
@@ -87,6 +87,38 @@ class ProductionPlanStrings$mrp$ja {
 	late final ProductionPlanStrings$mrp$step$ja step = ProductionPlanStrings$mrp$step$ja.internal(_root);
 	late final ProductionPlanStrings$mrp$state$ja state = ProductionPlanStrings$mrp$state$ja.internal(_root);
 	late final ProductionPlanStrings$mrp$decision$ja decision = ProductionPlanStrings$mrp$decision$ja.internal(_root);
+}
+
+// Path: menu
+class ProductionPlanStrings$menu$ja {
+	ProductionPlanStrings$menu$ja.internal(this._root);
+
+	final ProductionPlanStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '生産計画'
+	String get group => '生産計画';
+}
+
+// Path: entity
+class ProductionPlanStrings$entity$ja {
+	ProductionPlanStrings$entity$ja.internal(this._root);
+
+	final ProductionPlanStrings _root; // ignore: unused_field
+
+	// Translations
+	late final ProductionPlanStrings$entity$resplan$ja resplan = ProductionPlanStrings$entity$resplan$ja.internal(_root);
+	late final ProductionPlanStrings$entity$opsplan$ja opsplan = ProductionPlanStrings$entity$opsplan$ja.internal(_root);
+	late final ProductionPlanStrings$entity$workplan$ja workplan = ProductionPlanStrings$entity$workplan$ja.internal(_root);
+	late final ProductionPlanStrings$entity$prodrez$ja prodrez = ProductionPlanStrings$entity$prodrez$ja.internal(_root);
+	late final ProductionPlanStrings$entity$purrez$ja purrez = ProductionPlanStrings$entity$purrez$ja.internal(_root);
+	late final ProductionPlanStrings$entity$mrppending$ja mrppending = ProductionPlanStrings$entity$mrppending$ja.internal(_root);
+	late final ProductionPlanStrings$entity$mrppurchase$ja mrppurchase = ProductionPlanStrings$entity$mrppurchase$ja.internal(_root);
+	late final ProductionPlanStrings$entity$mrpissue$ja mrpissue = ProductionPlanStrings$entity$mrpissue$ja.internal(_root);
+	late final ProductionPlanStrings$entity$mrpcoverage$ja mrpcoverage = ProductionPlanStrings$entity$mrpcoverage$ja.internal(_root);
+	late final ProductionPlanStrings$entity$stockrez$ja stockrez = ProductionPlanStrings$entity$stockrez$ja.internal(_root);
+	late final ProductionPlanStrings$entity$planunreserved$ja planunreserved = ProductionPlanStrings$entity$planunreserved$ja.internal(_root);
 }
 
 // Path: skipWarning
@@ -192,38 +224,6 @@ class ProductionPlanStrings$productionOrder$ja {
 
 	/// ja: 'キャンセル'
 	String get cancel => 'キャンセル';
-}
-
-// Path: menu
-class ProductionPlanStrings$menu$ja {
-	ProductionPlanStrings$menu$ja.internal(this._root);
-
-	final ProductionPlanStrings _root; // ignore: unused_field
-
-	// Translations
-
-	/// ja: '生産計画'
-	String get group => '生産計画';
-}
-
-// Path: entity
-class ProductionPlanStrings$entity$ja {
-	ProductionPlanStrings$entity$ja.internal(this._root);
-
-	final ProductionPlanStrings _root; // ignore: unused_field
-
-	// Translations
-	late final ProductionPlanStrings$entity$resplan$ja resplan = ProductionPlanStrings$entity$resplan$ja.internal(_root);
-	late final ProductionPlanStrings$entity$opsplan$ja opsplan = ProductionPlanStrings$entity$opsplan$ja.internal(_root);
-	late final ProductionPlanStrings$entity$workplan$ja workplan = ProductionPlanStrings$entity$workplan$ja.internal(_root);
-	late final ProductionPlanStrings$entity$prodrez$ja prodrez = ProductionPlanStrings$entity$prodrez$ja.internal(_root);
-	late final ProductionPlanStrings$entity$purrez$ja purrez = ProductionPlanStrings$entity$purrez$ja.internal(_root);
-	late final ProductionPlanStrings$entity$planunreserved$ja planunreserved = ProductionPlanStrings$entity$planunreserved$ja.internal(_root);
-	late final ProductionPlanStrings$entity$mrppending$ja mrppending = ProductionPlanStrings$entity$mrppending$ja.internal(_root);
-	late final ProductionPlanStrings$entity$mrppurchase$ja mrppurchase = ProductionPlanStrings$entity$mrppurchase$ja.internal(_root);
-	late final ProductionPlanStrings$entity$mrpissue$ja mrpissue = ProductionPlanStrings$entity$mrpissue$ja.internal(_root);
-	late final ProductionPlanStrings$entity$mrpcoverage$ja mrpcoverage = ProductionPlanStrings$entity$mrpcoverage$ja.internal(_root);
-	late final ProductionPlanStrings$entity$stockrez$ja stockrez = ProductionPlanStrings$entity$stockrez$ja.internal(_root);
 }
 
 // Path: mrp.redo
@@ -698,20 +698,6 @@ class ProductionPlanStrings$entity$purrez$ja {
 	late final ProductionPlanStrings$entity$purrez$fields$ja fields = ProductionPlanStrings$entity$purrez$fields$ja.internal(_root);
 }
 
-// Path: entity.planunreserved
-class ProductionPlanStrings$entity$planunreserved$ja {
-	ProductionPlanStrings$entity$planunreserved$ja.internal(this._root);
-
-	final ProductionPlanStrings _root; // ignore: unused_field
-
-	// Translations
-
-	/// ja: '未引当の生産計画'
-	String get title => '未引当の生産計画';
-
-	late final ProductionPlanStrings$entity$planunreserved$fields$ja fields = ProductionPlanStrings$entity$planunreserved$fields$ja.internal(_root);
-}
-
 // Path: entity.mrppending
 class ProductionPlanStrings$entity$mrppending$ja {
 	ProductionPlanStrings$entity$mrppending$ja.internal(this._root);
@@ -782,6 +768,20 @@ class ProductionPlanStrings$entity$stockrez$ja {
 	late final ProductionPlanStrings$entity$stockrez$fields$ja fields = ProductionPlanStrings$entity$stockrez$fields$ja.internal(_root);
 }
 
+// Path: entity.planunreserved
+class ProductionPlanStrings$entity$planunreserved$ja {
+	ProductionPlanStrings$entity$planunreserved$ja.internal(this._root);
+
+	final ProductionPlanStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '未引当の生産計画'
+	String get title => '未引当の生産計画';
+
+	late final ProductionPlanStrings$entity$planunreserved$fields$ja fields = ProductionPlanStrings$entity$planunreserved$fields$ja.internal(_root);
+}
+
 // Path: entity.resplan.fields
 class ProductionPlanStrings$entity$resplan$fields$ja {
 	ProductionPlanStrings$entity$resplan$fields$ja.internal(this._root);
@@ -846,9 +846,6 @@ class ProductionPlanStrings$entity$opsplan$fields$ja {
 
 	/// ja: '備考'
 	String get f_remarks => '備考';
-
-	/// ja: '引当予約'
-	String get f_reserve => '引当予約';
 
 	/// ja: '停止'
 	String get f_do_plan_stop => '停止';
@@ -918,30 +915,6 @@ class ProductionPlanStrings$entity$purrez$fields$ja {
 
 	/// ja: '備考'
 	String get f_remarks => '備考';
-}
-
-// Path: entity.planunreserved.fields
-class ProductionPlanStrings$entity$planunreserved$fields$ja {
-	ProductionPlanStrings$entity$planunreserved$fields$ja.internal(this._root);
-
-	final ProductionPlanStrings _root; // ignore: unused_field
-
-	// Translations
-
-	/// ja: '生産計画番号'
-	String get f_symbol => '生産計画番号';
-
-	/// ja: '品目'
-	String get f_mstr_item_id => '品目';
-
-	/// ja: '計画数量'
-	String get f_quantity => '計画数量';
-
-	/// ja: '引当済み'
-	String get f_reserved => '引当済み';
-
-	/// ja: '未引当'
-	String get f_unreserved => '未引当';
 }
 
 // Path: entity.mrppending.fields
@@ -1139,6 +1112,30 @@ class ProductionPlanStrings$entity$stockrez$fields$ja {
 	String get f_remarks => '備考';
 }
 
+// Path: entity.planunreserved.fields
+class ProductionPlanStrings$entity$planunreserved$fields$ja {
+	ProductionPlanStrings$entity$planunreserved$fields$ja.internal(this._root);
+
+	final ProductionPlanStrings _root; // ignore: unused_field
+
+	// Translations
+
+	/// ja: '生産計画番号'
+	String get f_symbol => '生産計画番号';
+
+	/// ja: '品目'
+	String get f_mstr_item_id => '品目';
+
+	/// ja: '計画数量'
+	String get f_quantity => '計画数量';
+
+	/// ja: '引当済み'
+	String get f_reserved => '引当済み';
+
+	/// ja: '未引当'
+	String get f_unreserved => '未引当';
+}
+
 /// The flat map containing all translations for locale <ja>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -1253,35 +1250,6 @@ extension on ProductionPlanStrings {
 			'mrp.decision.adopted' => '採用',
 			'mrp.decision.rejected' => '却下',
 			'mrp.decision.info' => '情報',
-			'skipWarning.workplan' => '⚠スキップしている工程(前の工程に実績なし)',
-			'productionOrder.title' => '生産計画と作業指示',
-			'productionOrder.hint' => '作業指示の行をドラッグすると、工程順を変えられます。行を押すと、作業指示を編集します。',
-			'productionOrder.planTitle' => ({required Object n}) => '生産計画 ${n}',
-			'productionOrder.planSummary' => ({required Object quantity, required Object deadline}) => '数量 ${quantity} / 期限 ${deadline}',
-			'productionOrder.stopped' => '停止中',
-			'productionOrder.discontinued' => '打ち切り',
-			'productionOrder.planActions' => '操作',
-			'productionOrder.stopPlan' => '停止',
-			'productionOrder.resumePlan' => '再開',
-			'productionOrder.discontinuePlan' => '打ち切り',
-			'productionOrder.addWork' => '作業指示を追加',
-			'productionOrder.noWorks' => '作業指示はありません。',
-			'productionOrder.empty' => 'この生産品目の生産計画はありません。',
-			'productionOrder.loadFailed' => '生産計画・作業指示を読み込めませんでした。',
-			'productionOrder.actionFailed' => '変更できませんでした。表示を読み直しました。',
-			'productionOrder.locked' => '作業実績があるため変更できません',
-			'productionOrder.close' => '閉じる',
-			'productionOrder.revision' => ({required Object n}) => '作業指示書 第${n}版',
-			'productionOrder.invalid' => '作業指示の並びが、いまの作業指示と一致しません(別の画面で変更された可能性があります)。表示を読み直しました。',
-			'productionOrder.notAllowed' => '変更できません。作業実績がある・外注発注済み・打ち切り済みのいずれかです。',
-			'productionOrder.notFound' => '対象の作業指示が見つかりません。表示を読み直しました。',
-			'productionOrder.replace' => '作業を差し替え',
-			'productionOrder.replaceTitle' => '作業指示の差し替え',
-			'productionOrder.replaceNote' => '新しい作業指示(新しい symbol)に差し替えます。変更前の作業指示は残り、作業指示書の版が上がります。',
-			'productionOrder.replaceApply' => '差し替える',
-			'productionOrder.task' => '作業',
-			'productionOrder.remarks' => '備考',
-			'productionOrder.cancel' => 'キャンセル',
 			'menu.group' => '生産計画',
 			'entity.resplan.title' => '生産指示',
 			'entity.resplan.fields.f_trans_order_detail_id' => '受注明細',
@@ -1301,7 +1269,6 @@ extension on ProductionPlanStrings {
 			'entity.opsplan.fields.f_revision' => '作業指示書の版',
 			'entity.opsplan.fields.f_deadline' => '完了期限',
 			'entity.opsplan.fields.f_remarks' => '備考',
-			'entity.opsplan.fields.f_reserve' => '引当予約',
 			'entity.opsplan.fields.f_do_plan_stop' => '停止',
 			'entity.opsplan.fields.f_do_plan_resume' => '再開',
 			'entity.opsplan.fields.f_do_plan_discontinue' => '打ち切り',
@@ -1319,12 +1286,6 @@ extension on ProductionPlanStrings {
 			'entity.purrez.title' => '購買引き当て予約',
 			'entity.purrez.fields.f_trans_purchase_detail_id' => '発注明細',
 			'entity.purrez.fields.f_remarks' => '備考',
-			'entity.planunreserved.title' => '未引当の生産計画',
-			'entity.planunreserved.fields.f_symbol' => '生産計画番号',
-			'entity.planunreserved.fields.f_mstr_item_id' => '品目',
-			'entity.planunreserved.fields.f_quantity' => '計画数量',
-			'entity.planunreserved.fields.f_reserved' => '引当済み',
-			'entity.planunreserved.fields.f_unreserved' => '未引当',
 			'entity.mrppending.title' => '要判断の提案照会',
 			'entity.mrppending.fields.f_item' => '品目',
 			'entity.mrppending.fields.f_is_purchase' => '発注',
@@ -1380,6 +1341,41 @@ extension on ProductionPlanStrings {
 			'entity.stockrez.fields.f_applied' => '引当済み',
 			'entity.stockrez.fields.f_symbol' => 'シンボル',
 			'entity.stockrez.fields.f_remarks' => '備考',
+			'entity.planunreserved.title' => '未引当の生産計画',
+			'entity.planunreserved.fields.f_symbol' => '生産計画番号',
+			'entity.planunreserved.fields.f_mstr_item_id' => '品目',
+			'entity.planunreserved.fields.f_quantity' => '計画数量',
+			'entity.planunreserved.fields.f_reserved' => '引当済み',
+			'entity.planunreserved.fields.f_unreserved' => '未引当',
+			'skipWarning.workplan' => '⚠スキップしている工程(前の工程に実績なし)',
+			'productionOrder.title' => '生産計画と作業指示',
+			'productionOrder.hint' => '作業指示の行をドラッグすると、工程順を変えられます。行を押すと、作業指示を編集します。',
+			'productionOrder.planTitle' => ({required Object n}) => '生産計画 ${n}',
+			'productionOrder.planSummary' => ({required Object quantity, required Object deadline}) => '数量 ${quantity} / 期限 ${deadline}',
+			'productionOrder.stopped' => '停止中',
+			'productionOrder.discontinued' => '打ち切り',
+			'productionOrder.planActions' => '操作',
+			'productionOrder.stopPlan' => '停止',
+			'productionOrder.resumePlan' => '再開',
+			'productionOrder.discontinuePlan' => '打ち切り',
+			'productionOrder.addWork' => '作業指示を追加',
+			'productionOrder.noWorks' => '作業指示はありません。',
+			'productionOrder.empty' => 'この生産品目の生産計画はありません。',
+			'productionOrder.loadFailed' => '生産計画・作業指示を読み込めませんでした。',
+			'productionOrder.actionFailed' => '変更できませんでした。表示を読み直しました。',
+			'productionOrder.locked' => '作業実績があるため変更できません',
+			'productionOrder.close' => '閉じる',
+			'productionOrder.revision' => ({required Object n}) => '作業指示書 第${n}版',
+			'productionOrder.invalid' => '作業指示の並びが、いまの作業指示と一致しません(別の画面で変更された可能性があります)。表示を読み直しました。',
+			'productionOrder.notAllowed' => '変更できません。作業実績がある・外注発注済み・打ち切り済みのいずれかです。',
+			'productionOrder.notFound' => '対象の作業指示が見つかりません。表示を読み直しました。',
+			'productionOrder.replace' => '作業を差し替え',
+			'productionOrder.replaceTitle' => '作業指示の差し替え',
+			'productionOrder.replaceNote' => '新しい作業指示(新しい symbol)に差し替えます。変更前の作業指示は残り、作業指示書の版が上がります。',
+			'productionOrder.replaceApply' => '差し替える',
+			'productionOrder.task' => '作業',
+			'productionOrder.remarks' => '備考',
+			'productionOrder.cancel' => 'キャンセル',
 			_ => null,
 		};
 	}

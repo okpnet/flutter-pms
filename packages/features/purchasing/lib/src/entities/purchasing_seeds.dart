@@ -7,12 +7,12 @@ const Map<String, List<EntityRecord>> purchasingSeeds = {
     EntityRecord(
       id: '0a6aac0c-0000-4000-8000-000000000001',
       values: {
-        'symbol': 'UR000001',
         'decision_date': '2026-10-05',
         'deadline': '2026-10-10',
         'expected_completion_date': '2026-10-10',
         'planned_shipping_date': '2026-10-10',
         'remarks': '',
+        'symbol': '',
       },
     ),
   ],
@@ -37,12 +37,12 @@ const Map<String, List<EntityRecord>> purchasingSeeds = {
     EntityRecord(
       id: '95d58f62-0000-4000-8000-000000000001',
       values: {
-        'symbol': 'PO000001',
         'stakeholder_id': '9c2cec53-0000-4000-8000-000000000004',
         'register_at': '2026-10-06',
         'purchase_order_date': '2026-10-20',
         'deadline': '2026-10-10',
         'remarks': '',
+        'symbol': '',
         'purchase_amount': '24000',
         'received_amount': '120',
       },
@@ -50,12 +50,12 @@ const Map<String, List<EntityRecord>> purchasingSeeds = {
     EntityRecord(
       id: '95d58f62-0000-4000-8000-000000000002',
       values: {
-        'symbol': 'PO000002',
         'stakeholder_id': '9c2cec53-0000-4000-8000-000000000005',
         'register_at': '2026-10-09',
         'purchase_order_date': '2026-10-28',
         'deadline': '2026-10-11',
         'remarks': '',
+        'symbol': '',
         'purchase_amount': '144000',
         'received_amount': '0',
       },
@@ -65,7 +65,6 @@ const Map<String, List<EntityRecord>> purchasingSeeds = {
     EntityRecord(
       id: 'e66a7505-0000-4000-8000-000000000001',
       values: {
-        'symbol': 'PD000001',
         'trans_resource_plan_id': '5518c986-0000-4000-8000-000000000001',
         'restocking_purchase': 'はい',
         'quantity': '2000',
@@ -77,6 +76,7 @@ const Map<String, List<EntityRecord>> purchasingSeeds = {
         'period': '2026-10-10',
         'item_id': '9f3833e6-0000-4000-8000-000000000005',
         'remarks': '',
+        'symbol': '',
         'cancel_quantity': '0',
         'stop': '',
         'received_quantity': '',
@@ -103,6 +103,7 @@ const Map<String, List<EntityRecord>> purchasingSeeds = {
         'period': '2026-10-11',
         'item_id': '9f3833e6-0000-4000-8000-000000000004',
         'remarks': '',
+        'symbol': '',
         'cancel_quantity': '0',
         'stop': '',
         'received_quantity': '',
@@ -120,22 +121,18 @@ const Map<String, List<EntityRecord>> purchasingSeeds = {
     EntityRecord(
       id: 'fc5493c4-0000-4000-8000-000000000001',
       values: {
-        'purchase_symbol': 'PO000001',
         'trans_purchase_detail_id': 'e66a7505-0000-4000-8000-000000000001',
         'receive_at': '2026-10-19',
         'quantity': '10',
         'remarks': '',
+        'purchase_symbol': '',
       },
     ),
   ],
   'purchaseline': [
     EntityRecord(
       id: 'a4ab9450-0000-4000-8000-000000000001',
-      values: {
-        'visiter_symbol': 'V000001',
-        'quantity': '2000',
-        'remarks': '',
-      },
+      values: {'visiter_symbol': 'V000001', 'quantity': '2000', 'remarks': ''},
       parentId: 'fc5493c4-0000-4000-8000-000000000001',
     ),
   ],
@@ -149,4 +146,5 @@ const Map<String, List<EntityRecord>> purchasingSeeds = {
       parentId: 'fc5493c4-0000-4000-8000-000000000001',
     ),
   ],
+  // --- 手書きの実体(tools/entity_gen/gen.js は、この行より下を上書きしない) ---
 };

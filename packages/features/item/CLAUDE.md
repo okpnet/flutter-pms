@@ -50,10 +50,11 @@
 | 品目工程運用 | `itemop` | 子の台帳(親: 品目) | 7 | `operation` |
 | 製造元 | `itemmaker` | 子の台帳(親: 品目) | 2 |  |
 | 品目工程運用明細 | `itemoptask` | 子の台帳(親: 品目工程運用) | 4 | `item` |
-| 品目仕入先 | `itemsupplier` | 子の台帳(親: 品目) | 5 | `supplier` |
+| 品目仕入先 | `itemsupplier` | 子の台帳(親: 品目) | 8 | `supplier` |
 | 品目の作業単価 | `itemtaskcost` | 子の台帳(親: 品目) | 3 | `taskres` |
-| 品目の在庫 | `itemonhand` | テーブル構造 | 3 | `item` |
+| 品目の在庫照会 | `itemonhand` | テーブル構造 | 4 | `item`, `unit` |
 <!-- entity_gen:end -->
+
 
 
 

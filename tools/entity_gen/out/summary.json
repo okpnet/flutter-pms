@@ -6,6 +6,18 @@
         "label": "単位",
         "first": "キログラム",
         "noMenu": false
+      },
+      {
+        "key": "currency",
+        "label": "通貨",
+        "first": "JPY",
+        "noMenu": false
+      },
+      {
+        "key": "exchangerate",
+        "label": "為替レート",
+        "first": "150",
+        "noMenu": false
       }
     ],
     "item": [
@@ -41,7 +53,7 @@
       },
       {
         "key": "itemonhand",
-        "label": "品目の在庫",
+        "label": "品目の在庫照会",
         "first": "120",
         "noMenu": false
       }
@@ -74,6 +86,12 @@
         "noMenu": false
       },
       {
+        "key": "orderdetail",
+        "label": "受注明細",
+        "first": "",
+        "noMenu": false
+      },
+      {
         "key": "shipplan",
         "label": "出荷予定",
         "first": "SP-001",
@@ -81,6 +99,11 @@
       }
     ],
     "shared_master": [
+      {
+        "key": "shipkind",
+        "label": "配送区分台帳",
+        "first": "S01"
+      },
       {
         "key": "stakeholder",
         "label": "利害関係者",
@@ -96,15 +119,33 @@
         "noMenu": false
       },
       {
+        "key": "unrecdetail",
+        "label": "非計上明細",
+        "first": "",
+        "noMenu": false
+      },
+      {
         "key": "purchase",
         "label": "発注",
-        "first": "24000",
+        "first": "",
+        "noMenu": false
+      },
+      {
+        "key": "purdetail",
+        "label": "発注明細",
+        "first": "",
         "noMenu": false
       },
       {
         "key": "purchaserec",
         "label": "受入実績",
-        "first": "10",
+        "first": "",
+        "noMenu": false
+      },
+      {
+        "key": "purchaseline",
+        "label": "受入明細",
+        "first": "",
         "noMenu": false
       }
     ],
@@ -129,32 +170,32 @@
       },
       {
         "key": "mrppending",
-        "label": "要判断の提案",
+        "label": "要判断の提案照会",
         "first": "100",
         "noMenu": false
       },
       {
         "key": "mrppurchase",
-        "label": "発注予定",
+        "label": "発注予定照会",
         "first": "PURCHASE_NEW",
         "noMenu": false
       },
       {
         "key": "mrpissue",
-        "label": "マスタ不備",
+        "label": "マスタ不備照会",
         "first": "NO_SUPPLIER",
         "noMenu": false
       },
       {
         "key": "mrpcoverage",
-        "label": "資材計画の充足状況",
+        "label": "資材計画の充足照会",
         "first": "PURCHASE",
         "noMenu": false
       },
       {
         "key": "stockrez",
         "label": "引当予約",
-        "first": "20",
+        "first": "LOT-0001",
         "noMenu": false
       }
     ],
@@ -167,7 +208,7 @@
       },
       {
         "key": "cancelopen",
-        "label": "未処置一覧",
+        "label": "未処置照会",
         "first": "CO-0001",
         "noMenu": false
       },
@@ -224,6 +265,66 @@
         "label": "外注発注のキャンセル",
         "first": "",
         "noMenu": true
+      },
+      {
+        "key": "actordercancel",
+        "label": "受注明細のキャンセル",
+        "first": "",
+        "noMenu": true
+      },
+      {
+        "key": "actorderstop",
+        "label": "受注明細の停止",
+        "first": "",
+        "noMenu": true
+      },
+      {
+        "key": "actorderresume",
+        "label": "受注明細の再開",
+        "first": "",
+        "noMenu": true
+      },
+      {
+        "key": "actpurstop",
+        "label": "発注明細の停止",
+        "first": "",
+        "noMenu": true
+      },
+      {
+        "key": "actpurchange",
+        "label": "発注明細の納期の変更",
+        "first": "",
+        "noMenu": true
+      },
+      {
+        "key": "actorderchange",
+        "label": "受注明細の納期の変更",
+        "first": "",
+        "noMenu": true
+      },
+      {
+        "key": "actpurresume",
+        "label": "発注明細の再開",
+        "first": "",
+        "noMenu": true
+      },
+      {
+        "key": "actopsstop",
+        "label": "生産計画の停止",
+        "first": "",
+        "noMenu": true
+      },
+      {
+        "key": "actopsresume",
+        "label": "生産計画の再開",
+        "first": "",
+        "noMenu": true
+      },
+      {
+        "key": "actopsdiscontinue",
+        "label": "生産計画の打ち切り",
+        "first": "",
+        "noMenu": true
       }
     ],
     "work_record": [
@@ -259,13 +360,13 @@
       },
       {
         "key": "mrpvisiter",
-        "label": "ビジター品目",
+        "label": "ビジター品目照会",
         "first": "2",
         "noMenu": false
       },
       {
         "key": "stockstatus",
-        "label": "在庫状況",
+        "label": "在庫状況照会",
         "first": "120",
         "noMenu": false
       }
@@ -338,24 +439,6 @@
         "key": "complaint",
         "label": "異常",
         "first": "寸法公差の外れ",
-        "noMenu": false
-      },
-      {
-        "key": "corder",
-        "label": "注文苦情",
-        "first": "",
-        "noMenu": false
-      },
-      {
-        "key": "cproc",
-        "label": "工程苦情",
-        "first": "",
-        "noMenu": false
-      },
-      {
-        "key": "cequip",
-        "label": "設備苦情",
-        "first": "",
         "noMenu": false
       },
       {
@@ -533,12 +616,13 @@
       "item",
       "shared_master"
     ],
-    "shared_master": [],
+    "shared_master": [
+      "system"
+    ],
     "purchasing": [
       "item",
       "production_plan",
       "shared_master",
-      "system",
       "work_record"
     ],
     "production_plan": [
@@ -546,8 +630,7 @@
       "production_process",
       "purchasing",
       "sales",
-      "shared_master",
-      "work_record"
+      "shared_master"
     ],
     "plan_change": [
       "item",

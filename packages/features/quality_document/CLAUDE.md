@@ -34,6 +34,7 @@
 | レポート | `report` | テーブル構造 | 7 |  |
 <!-- entity_gen:end -->
 
+
 ## 本文の画面(文書コンテンツ)
 文書コンテンツの本文(Markdown)の閲覧・編集。パスは `/quality-document/body?id=<文書コンテンツの ID>`(編集の状態で開くときは `edit=1`)。遷移先は契約 `quality_document_api.dart` の `DocumentBodyDestination`。機能コード `G`・画面コード `B`。
 1.  入口: 文書コンテンツの台帳で行を選び、「操作」メニューの「本文を編集」(`QualityDocumentModule` が生成された定義に操作 `edit_body` を足す。生成物は直接編集しない)。

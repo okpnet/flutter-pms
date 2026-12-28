@@ -983,4 +983,5 @@ const Map<String, List<EntityRecord>> organizationSeeds = {
       parentId: 'c1404734-0000-4000-8000-000000000002',
     ),
   ],
+  // --- 手書きの実体(tools/entity_gen/gen.js は、この行より下を上書きしない) ---
 };

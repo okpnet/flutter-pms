@@ -58,6 +58,7 @@ entity:
       f_dept: "部署"
       f_tel: "電話番号"
       f_mail: "メール"
+  # --- 手書きの実体(tools/entity_gen/gen.js は、この行より下を上書きしない) ---
   stakeholderprovision:
     title: "利害関係者の提供項目"
     fields:

@@ -60,16 +60,17 @@
 | 実体 | キー | 構造 | 項目数 | 参照先 |
 |---|---|---|---|---|
 | 資材計画 | `resplan` | テーブル構造 | 10 | `orderdetail`, `unrecdetail`, `item`, `opsplan` |
-| 生産計画 | `opsplan` | 子の台帳(親: 資材計画) | 5 |  |
+| 生産計画 | `opsplan` | 子の台帳(親: 資材計画) | 6 |  |
 | 生産計画明細 | `workplan` | 子の台帳(親: 生産計画) | 7 | `task`, `purdetail` |
 | 生産引き当て予約 | `prodrez` | テーブル構造 | 2 | `workplan` |
 | 購買引き当て予約 | `purrez` | テーブル構造 | 2 | `purdetail` |
-| 要判断の提案 | `mrppending` | テーブル構造 | 18 | `item` |
-| 発注予定 | `mrppurchase` | テーブル構造 | 8 | `supplier` |
-| マスタ不備 | `mrpissue` | テーブル構造 | 5 | `item` |
-| 資材計画の充足状況 | `mrpcoverage` | テーブル構造 | 8 | `item` |
-| 引当予約 | `stockrez` | テーブル構造(読み取り専用) | 11 | `item`, `purdetail`, `workplan` |
+| 要判断の提案照会 | `mrppending` | テーブル構造 | 18 | `item` |
+| 発注予定照会 | `mrppurchase` | テーブル構造 | 8 | `supplier` |
+| マスタ不備照会 | `mrpissue` | テーブル構造 | 5 | `item` |
+| 資材計画の充足照会 | `mrpcoverage` | テーブル構造 | 8 | `item` |
+| 引当予約 | `stockrez` | テーブル構造 | 11 | `item`, `purdetail`, `workplan` |
 <!-- entity_gen:end -->
+
 
 
 

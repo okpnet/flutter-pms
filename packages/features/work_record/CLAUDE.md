@@ -54,9 +54,10 @@ MRP のビジター品目(`mrpvisiter`、`v_mrp_visiter_item`)は、読み取り
 | 成績書 | `certificate` | テーブル構造 | 5 |  |
 | 作業実績 | `workrec` | テーブル構造 | 7 | `workplan`, `staff` |
 | 作業成績書 | `wrcert` | 子の台帳(親: 作業実績) | 2 | `certificate` |
-| ビジター品目 | `mrpvisiter` | テーブル構造 | 4 | `item` |
-| 在庫状況 | `stockstatus` | テーブル構造 | 7 | `location`, `container`, `item` |
+| ビジター品目照会 | `mrpvisiter` | テーブル構造 | 4 | `item` |
+| 在庫状況照会 | `stockstatus` | テーブル構造 | 7 | `location`, `container`, `item` |
 <!-- entity_gen:end -->
+
 
 
 

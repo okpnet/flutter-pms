@@ -274,4 +274,5 @@ const Map<String, List<EntityRecord>> qualitySeeds = {
       parentId: 'f5615aa8-0000-4000-8000-000000000001',
     ),
   ],
+  // --- 手書きの実体(tools/entity_gen/gen.js は、この行より下を上書きしない) ---
 };

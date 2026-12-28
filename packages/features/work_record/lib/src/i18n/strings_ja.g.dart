@@ -812,9 +812,6 @@ class WorkRecordStrings$entity$stockstatus$fields$ja {
 
 	/// ja: '引当予約済'
 	String get f_reserved => '引当予約済';
-
-	/// ja: '引当予約'
-	String get f_reserve => '引当予約';
 }
 
 /// The flat map containing all translations for locale <ja>.
@@ -981,7 +978,6 @@ extension on WorkRecordStrings {
 			'entity.stockstatus.fields.f_safety' => '安全在庫',
 			'entity.stockstatus.fields.f_avail' => '出庫可能数',
 			'entity.stockstatus.fields.f_reserved' => '引当予約済',
-			'entity.stockstatus.fields.f_reserve' => '引当予約',
 			_ => null,
 		};
 	}

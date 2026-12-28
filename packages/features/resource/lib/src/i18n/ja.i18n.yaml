@@ -173,6 +173,7 @@ entity:
       f_work_interval: "稼働時間（HH:MM）"
       f_holiday: "休業日"
       f_remarks: "備考"
+  # --- 手書きの実体(tools/entity_gen/gen.js は、この行より下を上書きしない) ---
   equipmentlent:
     title: "設備の貸出"
     fields:

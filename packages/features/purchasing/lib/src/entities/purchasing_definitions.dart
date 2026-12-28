@@ -34,9 +34,9 @@ const List<EntityDefinition> purchasingDefinitions = [
     key: 'unrecdetail',
     owner: 'unrec',
     nest: NestedList(
-      parent: "unrec",
+      parent: 'unrec',
       where: {},
-      menuGroup: "purchasing",
+      menuGroup: 'purchasing',
       replacesParent: true,
     ),
     fields: [
@@ -124,12 +124,12 @@ const List<EntityDefinition> purchasingDefinitions = [
     key: 'purdetail',
     owner: 'purchase',
     nest: NestedList(
-      parent: "purchase",
+      parent: 'purchase',
       where: {},
-      menuGroup: "purchasing",
+      menuGroup: 'purchasing',
       replacesParent: true,
     ),
-    dimWhen: ["cancel_closed", "stop"],
+    dimWhen: ['cancel_closed', 'stop'],
     rowActions: [
       RowAction(
         key: 'do_purchase_cancel',
@@ -337,6 +337,7 @@ const List<EntityDefinition> purchasingDefinitions = [
       ),
     ],
   ),
+  // --- 手書きの実体(tools/entity_gen/gen.js は、この行より下を上書きしない) ---
   EntityDefinition(
     key: 'purchaseunreserved',
     viewOnly: true,

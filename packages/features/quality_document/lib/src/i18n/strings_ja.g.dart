@@ -340,23 +340,17 @@ class QualityDocumentStrings$entity$report$fields$ja {
 
 	// Translations
 
-	/// ja: '画面(アクセスパス)'
-	String get f_accesspath => '画面(アクセスパス)';
-
 	/// ja: 'コード'
 	String get f_code => 'コード';
 
 	/// ja: '名前'
 	String get f_name => '名前';
 
-	/// ja: 'レコードレポート(1 件 + 子)'
-	String get f_is_record => 'レコードレポート(1 件 + 子)';
+	/// ja: '読み'
+	String get f_pronunciation => '読み';
 
-	/// ja: '版'
-	String get f_revision => '版';
-
-	/// ja: 'この画面の標準にする'
-	String get f_set_default => 'この画面の標準にする';
+	/// ja: '略称'
+	String get f_nickname => '略称';
 
 	/// ja: 'デフォルト'
 	String get f_is_default => 'デフォルト';
@@ -366,6 +360,18 @@ class QualityDocumentStrings$entity$report$fields$ja {
 
 	/// ja: '備考'
 	String get f_remarks => '備考';
+
+	/// ja: '画面(アクセスパス)'
+	String get f_accesspath => '画面(アクセスパス)';
+
+	/// ja: 'レコードレポート(1 件 + 子)'
+	String get f_is_record => 'レコードレポート(1 件 + 子)';
+
+	/// ja: '版'
+	String get f_revision => '版';
+
+	/// ja: 'この画面の標準にする'
+	String get f_set_default => 'この画面の標準にする';
 }
 
 /// The flat map containing all translations for locale <ja>.
@@ -436,15 +442,17 @@ extension on QualityDocumentStrings {
 			'entity.doccontent.fields.f_file' => 'ファイル',
 			'entity.doccontent.fields.f_remarks' => '備考',
 			'entity.report.title' => 'レポート',
-			'entity.report.fields.f_accesspath' => '画面(アクセスパス)',
 			'entity.report.fields.f_code' => 'コード',
 			'entity.report.fields.f_name' => '名前',
-			'entity.report.fields.f_is_record' => 'レコードレポート(1 件 + 子)',
-			'entity.report.fields.f_revision' => '版',
-			'entity.report.fields.f_set_default' => 'この画面の標準にする',
+			'entity.report.fields.f_pronunciation' => '読み',
+			'entity.report.fields.f_nickname' => '略称',
 			'entity.report.fields.f_is_default' => 'デフォルト',
 			'entity.report.fields.f_file' => 'ファイル',
 			'entity.report.fields.f_remarks' => '備考',
+			'entity.report.fields.f_accesspath' => '画面(アクセスパス)',
+			'entity.report.fields.f_is_record' => 'レコードレポート(1 件 + 子)',
+			'entity.report.fields.f_revision' => '版',
+			'entity.report.fields.f_set_default' => 'この画面の標準にする',
 			_ => null,
 		};
 	}

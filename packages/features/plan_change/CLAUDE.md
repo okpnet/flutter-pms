@@ -69,25 +69,26 @@
 | 計画変更の履歴 | `planchange` | テーブル構造 | 36 | `item` |
 | 未処置照会 | `cancelopen` | テーブル構造 | 15 | `item` |
 | 精算区分 | `settlementkind` | テーブル構造 | 3 |  |
-| 引当予約の解除 | `actreqrelease` | テーブル構造 | 3 | `item` |
-| 引当予約の保管 | `actreqhold` | テーブル構造 | 5 | `item`, `container`, `location` |
-| 在庫にする | `actlotrelease` | テーブル構造 | 3 | `item` |
-| 品物を押さえる | `actlothold` | テーブル構造 | 6 | `item`, `container`, `location` |
-| 品物の廃棄 | `actlotscrap` | テーブル構造 | 5 | `item`, `location` |
-| 顧客への引き渡し | `actlotdeliver` | テーブル構造 | 8 | `item`, `location`, `settlementkind` |
-| 出荷オーダーの取り消し | `actshipcancel` | テーブル構造 | 3 | `item` |
-| 外注発注のキャンセル | `actpurcancel` | テーブル構造 | 4 | `item` |
-| 受注明細のキャンセル | `actordercancel` | テーブル構造 | 4 | `item` |
-| 受注明細の停止 | `actorderstop` | テーブル構造 | 3 | `item` |
-| 受注明細の再開 | `actorderresume` | テーブル構造 | 3 | `item` |
-| 発注明細の納期の変更 | `actpurchange` | テーブル構造 | 4 | `item`, `changereason` |
-| 受注明細の納期の変更 | `actorderchange` | テーブル構造 | 4 | `item`, `changereason` |
-| 発注明細の停止 | `actpurstop` | テーブル構造 | 3 | `item` |
-| 発注明細の再開 | `actpurresume` | テーブル構造 | 3 | `item` |
-| 生産計画の停止 | `actopsstop` | テーブル構造 | 3 | `item` |
-| 生産計画の再開 | `actopsresume` | テーブル構造 | 3 | `item` |
-| 生産計画の打ち切り | `actopsdiscontinue` | テーブル構造 | 3 | `item` |
+| 引当予約の解除 | `actreqrelease` | テーブル構造 | 4 | `item`, `changereason` |
+| 引当予約の保管 | `actreqhold` | テーブル構造 | 6 | `item`, `container`, `location`, `changereason` |
+| 在庫にする | `actlotrelease` | テーブル構造 | 4 | `item`, `changereason` |
+| 品物を押さえる | `actlothold` | テーブル構造 | 7 | `item`, `container`, `location`, `changereason` |
+| 品物の廃棄 | `actlotscrap` | テーブル構造 | 6 | `item`, `location`, `changereason` |
+| 顧客への引き渡し | `actlotdeliver` | テーブル構造 | 9 | `item`, `location`, `settlementkind`, `changereason` |
+| 出荷オーダーの取り消し | `actshipcancel` | テーブル構造 | 4 | `item`, `changereason` |
+| 外注発注のキャンセル | `actpurcancel` | テーブル構造 | 5 | `item`, `changereason` |
+| 受注明細のキャンセル | `actordercancel` | テーブル構造 | 5 | `item`, `changereason` |
+| 受注明細の停止 | `actorderstop` | テーブル構造 | 4 | `item`, `changereason` |
+| 受注明細の再開 | `actorderresume` | テーブル構造 | 4 | `item`, `changereason` |
+| 発注明細の停止 | `actpurstop` | テーブル構造 | 4 | `item`, `changereason` |
+| 発注明細の納期の変更 | `actpurchange` | テーブル構造 | 5 | `item`, `changereason` |
+| 受注明細の納期の変更 | `actorderchange` | テーブル構造 | 5 | `item`, `changereason` |
+| 発注明細の再開 | `actpurresume` | テーブル構造 | 4 | `item`, `changereason` |
+| 生産計画の停止 | `actopsstop` | テーブル構造 | 4 | `item`, `changereason` |
+| 生産計画の再開 | `actopsresume` | テーブル構造 | 4 | `item`, `changereason` |
+| 生産計画の打ち切り | `actopsdiscontinue` | テーブル構造 | 4 | `item`, `changereason` |
 <!-- entity_gen:end -->
+
 
 
 

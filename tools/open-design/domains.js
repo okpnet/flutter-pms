@@ -365,6 +365,8 @@
       ["target", "対象", "t", { req: false, readOnly: true, hidden: true }],
       ["item", "品目", "r", { ref: "item", req: false, readOnly: true }],
       ...extra,
+      // 変更理由(マスタ mstr_change_reason。計画変更の理由の選択。理由の文は自由記述)
+      ["change_reason", "変更理由", "r", { ref: "changereason", req: false }],
       ["reason", "理由", "t", { req: false }],
     ],
   });
@@ -429,8 +431,6 @@
   const pdp = { target: "id", item: "item_id" };
   pdE.actions = [
     ...(pdE.actions ?? []),
-    // 引当予約(`action` と `actions` は両立しないため、ここへ移す)
-    ...(pdE.action ? [{ key: "reserve", label: pdE.action.label, target: "stockrez", params: { [pdE.action.param]: "id" } }] : []),
     { key: "do_purchase_cancel", label: "キャンセル", target: "actpurcancel", params: { ...pdp, quantity: "quantity" }, whenNone: ["cancel_closed"] },
     { key: "do_purchase_stop", label: "停止", target: "actpurstop", params: pdp, whenNone: ["stop", "cancel_closed"] },
     { key: "do_purchase_resume", label: "再開", target: "actpurresume", params: pdp, whenAny: ["stop"] },
@@ -440,7 +440,6 @@
   const opp = { target: "id" };
   opE.actions = [
     ...(opE.actions ?? []),
-    ...(opE.action ? [{ key: "reserve", label: opE.action.label, target: "stockrez", params: { [opE.action.param]: "id" } }] : []),
     { key: "do_plan_stop", label: "停止", target: "actopsstop", params: opp, whenNone: ["stop", "discontinue"] },
     { key: "do_plan_resume", label: "再開", target: "actopsresume", params: opp, whenAny: ["stop"], whenNone: ["discontinue"] },
     { key: "do_plan_discontinue", label: "打ち切り", target: "actopsdiscontinue", params: opp, whenNone: ["discontinue"] },

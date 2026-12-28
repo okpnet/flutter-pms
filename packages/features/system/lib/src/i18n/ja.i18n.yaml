@@ -59,3 +59,4 @@ entity:
       f_auto_fetched: "自動取得"
       f_source: "取得元"
       f_remarks: "備考"
+  # --- 手書きの実体(tools/entity_gen/gen.js は、この行より下を上書きしない) ---

@@ -74,12 +74,15 @@ entity:
   report:
     title: "レポート"
     fields:
-      f_accesspath: "画面(アクセスパス)"
       f_code: "コード"
       f_name: "名前"
-      f_is_record: "レコードレポート(1 件 + 子)"
-      f_revision: "版"
-      f_set_default: "この画面の標準にする"
+      f_pronunciation: "読み"
+      f_nickname: "略称"
       f_is_default: "デフォルト"
       f_file: "ファイル"
       f_remarks: "備考"
+      f_accesspath: "画面(アクセスパス)"
+      f_is_record: "レコードレポート(1 件 + 子)"
+      f_revision: "版"
+      f_set_default: "この画面の標準にする"
+  # --- 手書きの実体(tools/entity_gen/gen.js は、この行より下を上書きしない) ---

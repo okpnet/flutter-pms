@@ -109,7 +109,7 @@ const REVERSE = {
   location: [{ entity: 'equipment', field: 'location', label: '設備' }],
   task: [
     { entity: 'optask', field: 'task', label: '工程の選択' },
-    { entity: 'workplan', field: 'mstr_task_id', label: '生産計画明細' },
+    { entity: 'workplan', field: 'mstr_task_id', label: '作業指示' },
     { entity: 'taskrisk', field: 'mstr_task_id', label: '工程リスク' },
   ],
 };
@@ -159,14 +159,11 @@ function fromHtml(e) {
     const target = extra.setsLe && fields.find((x) => x.key === extra.setsLe);
     if (target) target.maxFrom = [{ source: key, field: extra.limitField }];
   });
-  // 行のボタン(action): 引当予約の新規登録を、この行(param の項目)を初期値にして開く
   // 行のボタン(actions): 別の実体の新規登録を、行の値(params: 開く先の項目 → この行の項目。id はこの行の id)を初期値にして開く。
   // whenAny を指定すると、そのどれかの真偽の項目がオンの行にだけ出す(行の種類を真偽の列で見分ける台帳用)
   const rowActions = e.actions
     ? e.actions.map((x) => ({ key: x.key, label: x.label, target: x.target, params: x.params, whenAny: x.whenAny, whenNone: x.whenNone }))
-    : e.action && e.action.to !== 'complaint' // 異常の登録への遷移は、各機能が手書きで足す(引当予約の遷移ではない)
-      ? [{ key: 'reserve', label: e.action.label, target: 'stockrez', params: { [e.action.param]: 'id' } }]
-      : undefined;
+    : undefined; // 異常の登録への遷移(e.action)は、各機能が手書きで足す
   if (e.parent && e.tree) {
     // 所有する親とツリーの親の両方を持つ実体: 所有する親は参照の項目にし、ツリーの親だけを親子にする
     fields.unshift({ key: e.parent.key, label: byLabel(e.parent.ent), kind: 'reference', required: true, ref: e.parent.ent });
@@ -232,6 +229,9 @@ for (const e of htmlEntities) {
 }
 const empty = () => '';
 const FIELD_ADDITIONS = {
+  /* シンボル(トリガーが採番する読み取り専用の番号。一覧・検索・バーコードのキー)。先頭に出す */
+  unrec: [{ after: '^', field: { key: 'symbol', label: '非計上番号', kind: 'text', required: false, readOnly: true }, sample: empty }],
+  purchaserec: [{ after: '^', field: { key: 'purchase_symbol', label: '発注番号', kind: 'text', required: false, readOnly: true }, sample: empty }],
   /* 利害関係者の台帳に出す住所・電話・担当者(読み取り専用。住所は info_address、担当者は mstr_stakeholder_contact から取得元が組み立てる) */
   stakeholder: [
     { after: 'mail', field: { key: 'address', label: '住所', kind: 'text', required: false, readOnly: true }, sample: empty },
@@ -299,6 +299,7 @@ const FIELD_ADDITIONS = {
   ],
   /* 発注明細: キャンセル・停止は操作の DB 関数(purchase_detail_cancel・purchase_detail_set_stop)。残は v_purchase_detail_balance の列 */
   purdetail: [
+    { after: '^', field: { key: 'symbol', label: '発注明細番号', kind: 'text', required: false, readOnly: true }, sample: empty },
     { after: 'remarks', field: { key: 'cancel_quantity', label: 'キャンセル数量', kind: 'number', required: false, readOnly: true }, sample: () => '0' },
     { after: 'cancel_quantity', field: { key: 'stop', label: '停止', kind: 'flag', required: false, readOnly: true }, sample: empty },
     { after: 'stop', field: { key: 'received_quantity', label: '受入済み', kind: 'number', required: false, readOnly: true }, sample: empty },
@@ -318,6 +319,7 @@ const FIELD_ADDITIONS = {
   ],
   /* v_purchase_amount の集計列。読み取り専用(編集画面は表示だけ、台帳は読み取り専用の列) */
   purchase: [
+    { after: '^', field: { key: 'symbol', label: '発注番号', kind: 'text', required: false, readOnly: true }, sample: empty },
     { after: 'deadline', field: { key: 'purchase_amount', label: '発注金額', kind: 'number', required: false, readOnly: true }, sample: (i, e, all) => String(amountOf(all, e.rows[i].legacy, false)) },
     { after: 'purchase_amount', field: { key: 'received_amount', label: '入荷金額', kind: 'number', required: false, readOnly: true }, sample: (i, e, all) => String(amountOf(all, e.rows[i].legacy, true)) },
   ],
@@ -355,8 +357,8 @@ for (const [key, additions] of Object.entries(FIELD_ADDITIONS)) {
   if (!e) continue;
   for (const a of additions) {
     if (e.fields.some((x) => x.key === a.field.key)) continue; // 画面案に追加済み
-    const at = e.fields.findIndex((x) => x.key === a.after);
-    e.fields.splice(at < 0 ? e.fields.length : at + 1, 0, a.field);
+    const at = a.after === '^' ? -1 : e.fields.findIndex((x) => x.key === a.after);
+    e.fields.splice(a.after === '^' ? 0 : at < 0 ? e.fields.length : at + 1, 0, a.field);
     e.rows.forEach((r, i) => {
       r.values[a.field.key] = a.sample(i, e, additionsByKey);
     });
@@ -410,6 +412,19 @@ const stakeholder = (() => {
   const contact = fromHtml({ ...DOM.entities.find((e) => e.key === 'custcontact'), key: 'contact', label: '担当者', parent: { ent: 'stakeholder', key: 'stakeholder' }, rows: [] });
   return { entities: [{ ...base, rows, project: 'shared_master' }, { ...contact, project: 'shared_master' }], aliases };
 })();
+
+{
+  const r = additionsByKey.get('purchaseline')?.fields.find((f) => f.key === 'remarks');
+  if (r) r.kind = 'multiline';
+}
+// 利害関係者は上でまとめて作るため、項目の追加(住所・電話・担当者)もここで足す
+for (const x of FIELD_ADDITIONS.stakeholder ?? []) {
+  const e = stakeholder.entities[0];
+  if (e.fields.some((f) => f.key === x.field.key)) continue;
+  const at = e.fields.findIndex((f) => f.key === x.after);
+  e.fields.splice(x.after === '^' ? 0 : at < 0 ? e.fields.length : at + 1, 0, x.field);
+  e.rows.forEach((r, i) => { r.values[x.field.key] = x.sample(i, e, additionsByKey); });
+}
 
 const unassigned = htmlEntities.filter((e) => !e.project);
 if (unassigned.length) console.warn('プロジェクト未割当:', unassigned.map((e) => e.key).join(' '));
@@ -494,12 +509,26 @@ const dq = (s) => `'${String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'").repl
 const camel = (pkg) => pkg.replace(/_([a-z])/g, (_, c) => c.toUpperCase());
 // 手書きに変えたファイル(先頭付近に下の印がある)は、上書きしない。生成物でないものを手で直したときは、ファイルの先頭に印を書く。
 /** 項目名の手直し(DB のコメント・画面案の名称を、画面では別の名前にするもの。キー = `<実体のキー>.<項目のキー>`)。 */
+/** 機能が実行時に定義へ足す項目(レポートマスタの取得元が足す画面・版など)の表示名 */
+const EXTRA_LABELS = {
+  report: { accesspath: '画面(アクセスパス)', is_record: 'レコードレポート(1 件 + 子)', revision: '版', set_default: 'この画面の標準にする' },
+};
+/** 逆引きの一覧の見出しのうち、定義の reverseLists に無いもの(機能が足す一覧) */
+const EXTRA_REVERSE_LABELS = { item: { purchaseline: '受入明細' } };
 const LABEL_FIX = {
   // 異常の日付は、発生ではなく発見の日(再発防止の「発生年月日」は変えない)
   'complaint.occurent_at': '発見日',
   // 文書階層(マスタ)は、利用者の言葉では「文書レベル」(画面案の呼び名。マニュアル・手順書・様式の段)
   'doctier': '文書レベル',
   'doc.mstr_document_tier_id': '文書レベル',
+  // 実体の名称(画面案の名称と、利用者の言葉が違うもの)
+  effectiveaccesspath: '担当者の実効アクセスパス照会',
+  item: '取扱品目',
+  task: '作業工程',
+  resplan: '生産指示',
+  workplan: '作業指示',
+  mrpissue: '計画準備の不備照会',
+  mrpvisiter: 'ロットの品目経路照会',
 };
 
 const HAND_MARK = '手書き(tools/entity_gen/gen.js は上書きしない)';
@@ -508,8 +537,24 @@ const written = [];
 const CHECK = process.argv.includes('--check'); // 書き出さず、コミット済みの内容と違うファイルだけ数える(ずれの検出)
 const drift = [];
 const { ONLY, skips } = require('./only');
-const write = (file, text) => {
+// 雛形(モジュール・テスト・example)は、無いときだけ作る。作ったあとは各機能の手書き(手直しを上書きしない。生成と乖離しない)
+const scaffold = (file) => fs.existsSync(file);
+// 手書きの実体(定義・サンプル・言語ファイルの、生成されない実体)は、この印より下に置く。印より下は、再生成で上書きしない
+const TAIL_MARK = '手書きの実体(tools/entity_gen/gen.js は、この行より下を上書きしない)';
+const withTail = (file, text) => {
+  if (!fs.existsSync(file)) return text;
+  const old = fs.readFileSync(file, 'utf8');
+  const oi = old.indexOf(TAIL_MARK);
+  const ni = text.indexOf(TAIL_MARK);
+  if (oi < 0 || ni < 0) return text;
+  const oe = old.lastIndexOf('\n', oi) + 1;
+  const ne = text.lastIndexOf('\n', ni) + 1;
+  return text.slice(0, ne) + old.slice(oe);
+};
+const write = (file, text, opts = {}) => {
   if (skips(file)) return;
+  if (opts.tail) text = withTail(file, text);
+  if (opts.once && scaffold(file)) return;
   if (CHECK) {
     // 整形(改行・空白・末尾のカンマ)の違いは、差に数えない(コミット済みは整形済み、生成直後は未整形のため)
     const norm = (t) => t.replace(/\s+/g, "").replace(/,(?=[)\]}])/g, "");
@@ -584,7 +629,7 @@ function defsDart(pkg, list) {
       return `    EntityDefinition(\n      ${a.join(', ')},\n      fields: [\n${fields}\n      ],\n    ),`;
     })
     .join('\n');
-  return `// 生成物(tools/entity_gen/gen.js)。直接編集しない。\nimport 'package:entity_screens/entity_screens.dart';\n\n/// ${PROJECTS[pkg].title}の実体の定義。キーは graphql_provider_lib のビュー(DB の列)に合わせる。\nconst List<EntityDefinition> ${camel(pkg)}Definitions = [\n${body}\n];\n`;
+  return `// 生成物(tools/entity_gen/gen.js)。直接編集しない。\nimport 'package:entity_screens/entity_screens.dart';\n\n/// ${PROJECTS[pkg].title}の実体の定義。キーは graphql_provider_lib のビュー(DB の列)に合わせる。\nconst List<EntityDefinition> ${camel(pkg)}Definitions = [\n${body}\n  // --- ${TAIL_MARK} ---\n];\n`;
 }
 
 function seedsDart(pkg, list) {
@@ -600,7 +645,7 @@ function seedsDart(pkg, list) {
       return `    ${dq(e.key)}: [\n${rows}\n    ],`;
     })
     .join('\n');
-  return `// 生成物(tools/entity_gen/gen.js)。直接編集しない。\nimport 'package:entity_screens/entity_screens.dart';\n\n/// ${PROJECTS[pkg].title}のサンプルデータ(架空の値)。参照は参照先の id(UUID の文字列)。\nconst Map<String, List<EntityRecord>> ${camel(pkg)}Seeds = {\n${body}\n};\n`;
+  return `// 生成物(tools/entity_gen/gen.js)。直接編集しない。\nimport 'package:entity_screens/entity_screens.dart';\n\n/// ${PROJECTS[pkg].title}のサンプルデータ(架空の値)。参照は参照先の id(UUID の文字列)。\nconst Map<String, List<EntityRecord>> ${camel(pkg)}Seeds = {\n${body}\n  // --- ${TAIL_MARK} ---\n};\n`;
 }
 
 function labelsDart(pkg) {
@@ -632,11 +677,15 @@ function yamlJa(pkg, list, file) {
       if (flag) lines.push(`      f_${fl.key}__off: ${y(flag.label.replace(/区分$/, '') + '（都度確認）')}`);
     }
     for (const r of e.rowActions ?? []) lines.push(`      f_${r.key}: ${y(r.label)}`);
-    if (REVERSE[e.key]) {
+    // 定義の項目ではないが、機能が実行時に足す項目の表示名
+    for (const [k, l] of Object.entries(EXTRA_LABELS[e.key] ?? {})) lines.push(`      f_${k}: ${y(l)}`);
+    if (REVERSE[e.key] || EXTRA_REVERSE_LABELS[e.key]) {
       lines.push('    reverse:');
-      for (const r of REVERSE[e.key]) lines.push(`      ${r.entity}: ${y(r.label)}`);
+      for (const r of REVERSE[e.key] ?? []) lines.push(`      ${r.entity}: ${y(r.label)}`);
+      for (const [k, l] of Object.entries(EXTRA_REVERSE_LABELS[e.key] ?? {})) lines.push(`      ${k}: ${y(l)}`);
     }
   }
+  lines.push(`  # --- ${TAIL_MARK} ---`);
   return (hand ? hand.replace(/\s*$/, '\n') : '') + lines.join('\n') + '\n';
 }
 
@@ -747,16 +796,16 @@ for (const pkg of Object.keys(PROJECTS)) {
   if (!list.length) continue;
   const dir = path.join(features, pkg);
   const entityOnly = pkg === 'shared_master' || pkg === 'production_plan'; // 手書きの画面と束ねる
-  write(path.join(dir, 'lib', 'src', 'entities', `${pkg}_definitions.dart`), defsDart(pkg, list));
-  write(path.join(dir, 'lib', 'src', 'entities', `${pkg}_seeds.dart`), seedsDart(pkg, list));
+  write(path.join(dir, 'lib', 'src', 'entities', `${pkg}_definitions.dart`), defsDart(pkg, list), { tail: true });
+  write(path.join(dir, 'lib', 'src', 'entities', `${pkg}_seeds.dart`), seedsDart(pkg, list), { tail: true });
   write(path.join(dir, 'lib', 'src', 'entities', `${pkg}_labels.dart`), labelsDart(pkg));
   const jaFile = path.join(dir, 'lib', 'src', 'i18n', 'ja.i18n.yaml');
-  write(jaFile, yamlJa(pkg, list, jaFile));
+  write(jaFile, yamlJa(pkg, list, jaFile), { tail: true });
   write(path.join(dir, 'slang.yaml'), slangYaml(pkg));
   write(path.join(dir, 'lib', 'src', 'i18n', 'strings_provider.dart'), stringsProviderDart(pkg));
   const m = moduleDart(pkg, entityOnly);
-  write(path.join(dir, 'lib', 'src', m.file), m.text);
-  write(path.join(dir, 'test', `${pkg}_entities_test.dart`), testDart(pkg, list, entityOnly));
+  write(path.join(dir, 'lib', 'src', m.file), m.text, { once: true });
+  write(path.join(dir, 'test', `${pkg}_entities_test.dart`), testDart(pkg, list, entityOnly), { once: true });
   rootsOf[pkg] = list.filter((e) => !e.owner || e.nest).map((e) => ({ key: e.key, label: e.label, first: firstText(e), noMenu: e.noMenu }));
   const deps = new Set();
   for (const e of list) {
@@ -783,7 +832,7 @@ if (warnings.length) {
 }
 
 
-require('./examples.js')({ PROJECTS, rootsOf, dependsOn, features, write, dq });
+require('./examples.js')({ PROJECTS, rootsOf, dependsOn, features, write: (f, t) => write(f, t, { once: true }), dq });
 
 
 require('./claude.js')({ PROJECTS, entities, features });

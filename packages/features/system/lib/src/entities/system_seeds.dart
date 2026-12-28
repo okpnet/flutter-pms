@@ -134,4 +134,5 @@ const Map<String, List<EntityRecord>> systemSeeds = {
       },
     ),
   ],
+  // --- 手書きの実体(tools/entity_gen/gen.js は、この行より下を上書きしない) ---
 };

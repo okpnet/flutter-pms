@@ -157,4 +157,5 @@ const Map<String, List<EntityRecord>> planChangeSeeds = {
   'actopsstop': [],
   'actopsresume': [],
   'actopsdiscontinue': [],
+  // --- 手書きの実体(tools/entity_gen/gen.js は、この行より下を上書きしない) ---
 };

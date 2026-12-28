@@ -300,4 +300,5 @@ const List<EntityDefinition> organizationDefinitions = [
       ),
     ],
   ),
+  // --- 手書きの実体(tools/entity_gen/gen.js は、この行より下を上書きしない) ---
 ];
