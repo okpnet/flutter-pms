@@ -2205,6 +2205,7 @@ input MstrItemFilter {
   vComplaintKindCostsByItemIdExist: Boolean
   vComplaintRateItemsByItemIdExist: Boolean
   vExternalPropertiesByItemIdExist: Boolean
+  vInventoryRequestsByItemIdExist: Boolean
   vItemDescendantByAncestorMstrItemIdExists: Boolean
   vItemEquipmentCountByMstrItemIdExists: Boolean
   vItemInspectionCountByMstrItemIdExists: Boolean
@@ -2828,6 +2829,7 @@ input TransInventoryRequestFilter {
   transPlanChangesByTransInventoryRequestIdExist: Boolean
   transInventoryAppliesByTransInventoryRequestIdExist: Boolean
   vCancelOpenItemsByTransInventoryRequestIdExist: Boolean
+  vInventoryRequestByTransInventoryRequestIdExists: Boolean
   vPlanChangesByTransInventoryRequestIdExist: Boolean
   transVisiterByTransVisiterIdExists: Boolean
   transPurchaseRezByTransPurchaseRezIdExists: Boolean
@@ -3126,6 +3128,7 @@ input TransResourcePlanFilter {
   transInventoryRequestsByTransResourcePlanIdExist: Boolean
   transMrpSuggestionsByTransResourcePlanIdExist: Boolean
   transSupplyDetailsByTransResourcePlanIdExist: Boolean
+  vInventoryRequestsByTransResourcePlanIdExist: Boolean
   vMrpPendingSuggestionsByTransResourcePlanIdExist: Boolean
   vMrpSuggestionsByTransResourcePlanIdExist: Boolean
   vOrderDetailPlansByTransResourcePlanIdExist: Boolean
@@ -3170,6 +3173,7 @@ input TransVisiterFilter {
   vComplaintKindsByTransVisiterIdExist: Boolean
   vComplaintTargetVisitersByTransVisiterIdExist: Boolean
   vExternalPropertyByTransVisiterIdExists: Boolean
+  vInventoryRequestsByTransVisiterIdExist: Boolean
   vMrpVisiterItemByTransVisiterIdExists: Boolean
   vPlanChangesByTransVisiterIdExist: Boolean
   vShelfInventoryStatusByTransVisiterIdExists: Boolean
@@ -3267,6 +3271,7 @@ input TransWorkPlanFilter {
   transProductRezsByTransWorkPlanIdExist: Boolean
   transMrpSuggestionTasksByTransWorkPlanIdExist: Boolean
   transWorkRecordsByTransWorkPlanIdExist: Boolean
+  vInventoryRequestsByTransWorkPlanIdExist: Boolean
   vRegisterTargetsByTransWorkPlanId: TransWorkPlanToManyVRegisterTargetFilter
   vRegisterTargetsByTransWorkPlanIdExist: Boolean
   vSimPlanByTransWorkPlanIdExists: Boolean

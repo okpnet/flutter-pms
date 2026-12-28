@@ -2025,6 +2025,7 @@ input MstrItemFilter {
   vComplaintKindCostsByItemIdExist: Boolean
   vComplaintRateItemsByItemIdExist: Boolean
   vExternalPropertiesByItemIdExist: Boolean
+  vInventoryRequestsByItemIdExist: Boolean
   vItemDescendantByAncestorMstrItemId: VItemDescendantFilter
   vItemDescendantByAncestorMstrItemIdExists: Boolean
   vItemEquipmentCountByMstrItemId: VItemEquipmentCountFilter

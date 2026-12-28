@@ -265,9 +265,14 @@ entity:
   stockrez:
     title: "引当予約"
     fields:
+      f_item: "品目"
+      f_visiter_symbol: "引当元のロット"
+      f_from_purchase: "購買引当"
+      f_from_production: "生産引当"
       f_purdetail: "購買注文明細"
-      f_opsplan: "生産計画"
-      f_stock: "引当元の在庫"
-      f_date: "予約日"
+      f_workplan: "作業指示"
+      f_plan_date: "引当予定日"
       f_qty: "引当数量"
+      f_applied: "引当済み"
+      f_symbol: "シンボル"
       f_remarks: "備考"

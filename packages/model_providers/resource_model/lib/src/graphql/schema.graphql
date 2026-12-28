@@ -3195,6 +3195,7 @@ input MstrItemFilter {
   vComplaintKindCostsByItemIdExist: Boolean
   vComplaintRateItemsByItemIdExist: Boolean
   vExternalPropertiesByItemIdExist: Boolean
+  vInventoryRequestsByItemIdExist: Boolean
   vItemDescendantByAncestorMstrItemIdExists: Boolean
   vItemEquipmentCountByMstrItemIdExists: Boolean
   vItemInspectionCountByMstrItemIdExists: Boolean

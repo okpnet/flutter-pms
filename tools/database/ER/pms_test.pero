@@ -2,7 +2,7 @@
   "formatVersion": 3,
   "appVersion": "0.1.0",
   "id": 538067658,
-  "nextId": 6430,
+  "nextId": 6431,
   "properties": {
     "outputFileName": "pms_test",
     "outputFolder": "",
@@ -71287,6 +71287,30 @@
           "updateColumnIds": []
         }
       ]
+    },
+    {
+      "id": 6430,
+      "kind": "view",
+      "logicalName": "",
+      "physicalName": "v_inventory_request",
+      "comment": "@primaryKey trans_inventory_request_id\n@unique symbol\n@foreignKey (trans_inventory_request_id) references trans_inventory_request (trans_inventory_request_id)\n@foreignKey (trans_visiter_id) references trans_visiter (trans_visiter_id)\n@foreignKey (trans_resource_plan_id) references trans_resource_plan (trans_resource_plan_id)\n@foreignKey (item_id) references mstr_item (mstr_item_id)\n@foreignKey (trans_purchase_detail_id) references trans_purchase_detail (trans_purchase_detail_id)\n@foreignKey (trans_work_plan_id) references trans_work_plan (trans_work_plan_id)\n引当予約(読み取り専用)",
+      "locked": false,
+      "viewType": "sql",
+      "join": {
+        "sources": [],
+        "columns": [],
+        "where": ""
+      },
+      "function": {
+        "methodId": null,
+        "args": [],
+        "columns": []
+      },
+      "sql": {
+        "sql": "SELECT\n    rq.trans_inventory_request_id\n    , rq.symbol\n    , rq.register_at\n    , rq.register_plan_at\n    , rq.quantity\n    , rq.remarks\n    , rq.trans_visiter_id\n    , v.symbol AS visiter_symbol\n    , rq.trans_resource_plan_id\n    , rp.item_id\n    , pr.trans_purchase_detail_id\n    , wr.trans_work_plan_id\n    , (rq.trans_purchase_rez_id IS NOT NULL) AS from_purchase\n    , (rq.trans_product_rez_id IS NOT NULL) AS from_production\n    , EXISTS (SELECT 1 FROM tests.trans_inventory_apply AS ap\n              WHERE ap.trans_inventory_request_id = rq.trans_inventory_request_id AND ap.remove IS FALSE) AS applied\nFROM tests.trans_inventory_request AS rq\nLEFT JOIN tests.trans_visiter AS v ON v.trans_visiter_id = rq.trans_visiter_id\nLEFT JOIN tests.trans_resource_plan AS rp ON rp.trans_resource_plan_id = rq.trans_resource_plan_id\nLEFT JOIN tests.trans_purchase_rez AS pr ON pr.trans_purchase_rez_id = rq.trans_purchase_rez_id\nLEFT JOIN tests.trans_product_rez AS wr ON wr.trans_product_rez_id = rq.trans_product_rez_id\nWHERE rq.remove IS FALSE"
+      },
+      "preQuery": "",
+      "postQuery": "COMMENT ON COLUMN tests.v_inventory_request.symbol IS '引当予約のシンボル';\n\nCOMMENT ON COLUMN tests.v_inventory_request.visiter_symbol IS '引当元のロット(棚ビジター)のシンボル';\n\nCOMMENT ON COLUMN tests.v_inventory_request.item_id IS '引当先の資材計画の品目ID';\n\nCOMMENT ON COLUMN tests.v_inventory_request.trans_purchase_detail_id IS '購買引当の発注明細ID';\n\nCOMMENT ON COLUMN tests.v_inventory_request.trans_work_plan_id IS '生産引当の作業指示ID';\n\nCOMMENT ON COLUMN tests.v_inventory_request.from_purchase IS '購買引当か';\n\nCOMMENT ON COLUMN tests.v_inventory_request.from_production IS '生産引当か';\n\nCOMMENT ON COLUMN tests.v_inventory_request.applied IS '引当済みか(引当実績あり)';"
     }
   ],
   "relationships": [
@@ -91551,6 +91575,12 @@
         {
           "entityId": 3865,
           "x": 40.0,
+          "y": 40.0,
+          "collapsed": false
+        },
+        {
+          "entityId": 6430,
+          "x": 560.0,
           "y": 40.0,
           "collapsed": false
         }

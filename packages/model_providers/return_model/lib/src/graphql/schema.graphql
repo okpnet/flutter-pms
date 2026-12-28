@@ -1008,6 +1008,7 @@ input TransPurchaseDetailFilter {
   transInspectSchDetailsByTransPurchaseDetailIdExist: Boolean
   transMrpPeggingsByTransPurchaseDetailIdExist: Boolean
   vCancelOpenItemsByTransPurchaseDetailIdExist: Boolean
+  vInventoryRequestsByTransPurchaseDetailIdExist: Boolean
   vMrpPendingSuggestionsByTransPurchaseDetailIdExist: Boolean
   vMrpSuggestionsByTransPurchaseDetailIdExist: Boolean
   vPlanChangesByTransPurchaseDetailIdExist: Boolean

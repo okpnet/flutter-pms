@@ -68,7 +68,7 @@
 | 発注予定 | `mrppurchase` | テーブル構造 | 8 | `supplier` |
 | マスタ不備 | `mrpissue` | テーブル構造 | 5 | `item` |
 | 資材計画の充足状況 | `mrpcoverage` | テーブル構造 | 8 | `item` |
-| 引当予約 | `stockrez` | テーブル構造 | 6 | `purdetail`, `opsplan`, `stockstatus` |
+| 引当予約 | `stockrez` | テーブル構造(読み取り専用) | 11 | `item`, `purdetail`, `workplan` |
 <!-- entity_gen:end -->
 
 
@@ -85,7 +85,7 @@
 
 
 ## 取得元(GraphQL 版)
-要判断の提案(`mrppending`)・発注予定(`mrppurchase`。最新の MRP の実行の分)・マスタ不備(`mrpissue`)・資材計画の充足状況(`mrpcoverage`)は、実際の取得元(読み取り専用)と、生産引当予約(`prodrez`)・購買引当予約(`purrez`)の読み込み(親なしの `ProductRezLedgerPage`・`PurchaseRezLedgerPage`)を持つ。この 2 つは読み取り専用の定義(`viewOnly`。新規・保存・削除を出さない): 引当予約の親(購買引当・生産引当)は、MRP の確定(DB の関数 `mrp_commit`)が作るため、画面からは書かない。引当予約(`stockrez`)は、手で作らない(MRP が作る)。GraphQL 版の生産計画の行の操作に「予約」(`reserve`)を出さない(取得元の定義が外す)。`stockrez` の台帳は、読み取り専用の取得元(DB のビュー)ができるまで、サンプルのデータが出る(`issue/202612.md#20261226_0001`)。
+要判断の提案(`mrppending`)・発注予定(`mrppurchase`。最新の MRP の実行の分)・マスタ不備(`mrpissue`)・資材計画の充足状況(`mrpcoverage`)は、実際の取得元(読み取り専用)と、生産引当予約(`prodrez`)・購買引当予約(`purrez`)の読み込み(親なしの `ProductRezLedgerPage`・`PurchaseRezLedgerPage`)を持つ。この 2 つは読み取り専用の定義(`viewOnly`。新規・保存・削除を出さない): 引当予約の親(購買引当・生産引当)は、MRP の確定(DB の関数 `mrp_commit`)が作るため、画面からは書かない。引当予約(`stockrez`)は、手で作らない(MRP が作る)読み取り専用の台帳(`viewOnly`)で、取得元は DB のビュー `v_inventory_request`(`InventoryReservePage`。1 行 = 引当予約。引当元は boolean の列 `from_purchase`・`from_production`、引当済みは `applied`。品目・発注明細・作業指示・ロットの symbol を持つ)。手動の予約の操作(`reserve`)は、生産計画・発注明細・在庫状況のどの行の操作にも無い。
 `lib/src/graphql/production_plan_repositories.dart` の `productionPlanRepositories(GraphQLClient, {AuditUserSource? auditUser})` が、資材計画(`resplan`)・生産計画(`opsplan`)の取得元を作る。アプリ(`pms_app` の `graphql_overrides.dart`)が `entityRepositoryOverridesProvider` に渡すと、サンプルの代わりに使われる(`GRAPHQL_URL` を指定したときだけ)。
 1.  書き込み: 資材計画・生産計画は、登録・更新・削除(論理削除。`remove = true`)ができる。履歴ID+IDの参照(品目)は、画面の ID から最新の履歴(`revision` が最大)を引いて送る。更新者(`update_user_id`・`update_user_history_id`)は、ログイン中の担当者(アプリの認証のセッションの担当者の ID と、その最新の履歴の ID。`pms_graphql` の `AuditUserResolver`)を、アプリが `auditUser` として渡し、登録・更新・論理削除で送る(渡されていない・ログインしていないときは送らない)。必須・数値・日付の検証は取得元が行い、`EntityValidationException` で返す。キャンセル・停止・打ち切り・残など操作の DB 関数やビューで決まる項目は読み取り専用で、ここから書かない。
 1.  生産計画は、停止・打ち切りを読み取り専用の項目で持つ。停止・打ち切りの操作は、DB の関数(`operations_plan_set_stop`・`operations_plan_discontinue`)で行い、画面は別に作る。

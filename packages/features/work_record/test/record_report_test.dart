@@ -14,8 +14,8 @@ void main() {
     expect(withAction, {'workrec', 'container', 'stockstatus'});
   });
 
-  test('ロットの在庫は、元の行の操作(引当予約)を持ったまま、レコード帳票を足している', () {
+  test('ロットの在庫は、レコード帳票を足している(手動の引当予約は無い)', () {
     final d = module.definitions.firstWhere((d) => d.key == 'stockstatus');
-    expect(d.rowActions.map((a) => a.key), containsAll(['reserve', recordReportActionKey]));
+    expect(d.rowActions.map((a) => a.key), [recordReportActionKey]);
   });
 }

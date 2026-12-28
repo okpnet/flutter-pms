@@ -132,11 +132,6 @@ const List<EntityDefinition> purchasingDefinitions = [
     dimWhen: ["cancel_closed", "stop"],
     rowActions: [
       RowAction(
-        key: 'reserve',
-        target: 'stockrez',
-        initialValues: {'purdetail': RowAction.idSource},
-      ),
-      RowAction(
         key: 'do_purchase_cancel',
         target: 'actpurcancel',
         initialValues: {

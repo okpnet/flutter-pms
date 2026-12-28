@@ -8,8 +8,8 @@ void main() {
   final byKey = {for (final a in d.rowActions) a.key: a};
   EntityRecord row(Map<String, String> v) => EntityRecord(id: 'x', values: v);
 
-  test('発注明細の行の操作: 操作の実体を開く。引当予約は残る', () {
-    expect(byKey['reserve']?.target, 'stockrez');
+  test('発注明細の行の操作: 操作の実体を開く。手動の引当予約は無い', () {
+    expect(byKey['reserve'], isNull);
     expect(byKey['do_purchase_cancel']?.target, 'actpurcancel');
     expect(byKey['do_purchase_stop']?.target, 'actpurstop');
     expect(byKey['do_purchase_resume']?.target, 'actpurresume');

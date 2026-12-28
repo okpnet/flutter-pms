@@ -158,7 +158,6 @@
     ["reserved", "引当予約済", "n"],
   ], [["l5", "container1", "item1", "120", "40", "30", "50"], ["l5", "container1", "item2", "30", "20", "10", "0"]]);
   screen("stockstatus", "在庫状況照会", "box", "result");
-  D.entities.find((x) => x.key === "stockstatus").action = { label: "引当予約", param: "stock" };
 })();
 
 /* 手書きの追加（20261031_0001 の採択）。工程場所(taskres)が所有する、使える設備(mstr_equipment_available)と
@@ -271,20 +270,17 @@
         ["arrival", "個別の到着日", "d", { req: false, after: "date" }], ["remarks", "備考", "x", { req: false }]],
       rows: [["shipplan1", "orderdetail1", "100", "2026-11-08", "2026-11-09", ""], ["shipplan1", "orderdetail2", "50", "2026-11-08", "2026-11-10", ""],
         ["shipplan2", "orderdetail3", "30", "2026-11-12", "2026-11-14", ""]] },
-    { key: "stockrez", label: "引当予約",
-      fields: [["purdetail", "購買注文明細", "r", { ref: "@srcPur:id:label", req: false, xor: "opsplan" }], ["opsplan", "生産計画", "r", { ref: "@srcOps:id:label", req: false, xor: "purdetail" }],
-        ["stock", "引当元の在庫", "r", { ref: "@stock:id:label", setsLe: "qty", limitField: "avail",
-          filterBy: [{ source: "purdetail", sourceField: "item", targetField: "item" }, { source: "opsplan", sourceField: "parent.item", targetField: "item" }] }], ["date", "予約日", "d"], ["qty", "引当数量", "n", { gt: 0, limit: true }], ["remarks", "備考", "x", { req: false }]],
-      rows: [["purdetail1", "", "stockstatus1", "2026-11-05", "20", ""]] },
+    // 引当予約は MRP の確定(mrp_commit)が作る。画面からは書かない(読み取り専用。DB のビュー v_inventory_request)。引当元は boolean の列で出す
+    { key: "stockrez", label: "引当予約", viewOnly: true,
+      fields: [["item", "品目", "r", { ref: "item" }], ["visiter_symbol", "引当元のロット", "t"], ["from_purchase", "購買引当", "b"], ["from_production", "生産引当", "b"],
+        ["purdetail", "購買注文明細", "r", { ref: "purdetail", req: false }], ["workplan", "作業指示", "r", { ref: "workplan", req: false }],
+        ["plan_date", "引当予定日", "d"], ["qty", "引当数量", "n"], ["applied", "引当済み", "b"], ["symbol", "シンボル", "t"], ["remarks", "備考", "x", { req: false }]],
+      rows: [["item1", "LOT-0001", "1", "", "purdetail1", "", "2026-11-05", "20", "", "RQ-0001", ""]] },
   );
   D.screens.push({ id: "shipplan", label: "出荷予定台帳", icon: "truck", tabs: [["main", "出荷予定台帳", "shipplan"]] });
   const sales = D.groups.findIndex((g) => g.id === "sales");
   D.groups.splice(sales + 1, 0, { id: "ship", label: "出荷管理", icon: "truck", screens: ["shipplan"] });
   D.screens.find((s) => s.id === "rez")?.tabs.push(["stockrez", "引当予約", "stockrez"]);
-  const pd = D.entities.find((e) => e.key === "purdetail");
-  if (pd) pd.action = { label: "引当予約", param: "purdetail" };
-  const op = D.entities.find((e) => e.key === "opsplan");
-  if (op) op.action = { label: "引当予約", param: "opsplan" };
 })();
 
 /* 計画変更の履歴と未処置一覧(読み取り専用。DB のビュー v_plan_change・v_cancel_open_item)。

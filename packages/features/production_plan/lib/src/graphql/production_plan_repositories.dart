@@ -79,6 +79,12 @@ List<IEntityRepository> productionPlanRepositories(
       language,
       auditUser: auditUser,
     ),
+    _InventoryReserveRepository(
+      productionPlanDefinitions.firstWhere((d) => d.key == 'stockrez'),
+      client,
+      language,
+      auditUser: auditUser,
+    ),
     _PlanUnreservedRepository(
       productionPlanDefinitions.firstWhere((d) => d.key == 'planunreserved'),
       client,
@@ -888,6 +894,59 @@ class _WorkPlanRepository extends _ReadOnlyRepository
     if (id == null)
       throw const WorkPlanOrderException(WorkPlanOrderError.failed);
     return (await findById(id)) ?? EntityRecord(id: id, values: const {});
+  }
+}
+
+/// 引当予約(DB のビュー `v_inventory_request`)。引当元(購買引当・生産引当)・引当済みはビューの boolean の列。読み取り専用
+/// (引当予約は MRP の確定(DB の関数 mrp_commit)が作る)。
+class _InventoryReserveRepository extends _ViewRepository {
+  _InventoryReserveRepository(
+    super.definition,
+    super.client,
+    super.language, {
+    super.auditUser,
+  });
+
+  @override
+  Future<List<EntityRecord>> read(int first, int offset, {String? id}) async {
+    final result = await client.query$InventoryReservePageRead(
+      Options$Query$InventoryReservePageRead(
+        variables: Variables$Query$InventoryReservePageRead(
+          first: first,
+          offset: offset == 0 ? null : offset,
+          filter: id == null
+              ? null
+              : Input$VInventoryRequestFilter(
+                  transInventoryRequestId: Input$UUIDFilter(equalTo: id),
+                ),
+        ),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    return [
+      for (final n
+          in result.parsedData?.allVInventoryRequests?.nodes ??
+              const <Query$InventoryReservePageRead$allVInventoryRequests$nodes?>[])
+        if (n != null)
+          EntityRecord(
+            id: _ReadOnlyRepository.text(n.transInventoryRequestId),
+            values: {
+              'item': _ReadOnlyRepository.text(n.itemId),
+              'visiter_symbol': _ReadOnlyRepository.text(n.visiterSymbol),
+              'from_purchase': _ReadOnlyRepository.flag(n.fromPurchase),
+              'from_production': _ReadOnlyRepository.flag(n.fromProduction),
+              'purdetail': _ReadOnlyRepository.text(n.transPurchaseDetailId),
+              'workplan': _ReadOnlyRepository.text(n.transWorkPlanId),
+              'plan_date': _ReadOnlyRepository.date(n.registerPlanAt),
+              'qty': _ReadOnlyRepository.number(n.quantity),
+              'applied': _ReadOnlyRepository.flag(n.applied),
+              'symbol': _ReadOnlyRepository.text(n.symbol),
+              'remarks': _ReadOnlyRepository.text(n.remarks),
+            },
+          ),
+    ];
   }
 }
 

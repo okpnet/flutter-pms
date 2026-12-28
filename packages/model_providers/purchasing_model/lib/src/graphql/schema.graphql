@@ -2022,6 +2022,7 @@ input TransPurchaseDetailFilter {
   transInspectSchDetailsByTransPurchaseDetailIdExist: Boolean
   transMrpPeggingsByTransPurchaseDetailIdExist: Boolean
   vCancelOpenItemsByTransPurchaseDetailIdExist: Boolean
+  vInventoryRequestsByTransPurchaseDetailIdExist: Boolean
   vMrpPendingSuggestionsByTransPurchaseDetailIdExist: Boolean
   vMrpSuggestionsByTransPurchaseDetailIdExist: Boolean
   vPlanChangesByTransPurchaseDetailIdExist: Boolean
@@ -2363,6 +2364,7 @@ input TransVisiterFilter {
   vComplaintKindsByTransVisiterIdExist: Boolean
   vComplaintTargetVisitersByTransVisiterIdExist: Boolean
   vExternalPropertyByTransVisiterIdExists: Boolean
+  vInventoryRequestsByTransVisiterIdExist: Boolean
   vMrpVisiterItemByTransVisiterIdExists: Boolean
   vPlanChangesByTransVisiterIdExist: Boolean
   vShelfInventoryStatusByTransVisiterIdExists: Boolean

@@ -1602,6 +1602,7 @@ input MstrItemFilter {
   vComplaintKindCostsByItemIdExist: Boolean
   vComplaintRateItemsByItemIdExist: Boolean
   vExternalPropertiesByItemIdExist: Boolean
+  vInventoryRequestsByItemIdExist: Boolean
   vItemDescendantByAncestorMstrItemIdExists: Boolean
   vItemEquipmentCountByMstrItemIdExists: Boolean
   vItemInspectionCountByMstrItemIdExists: Boolean
@@ -2184,6 +2185,7 @@ input TransPurchaseDetailFilter {
   transInspectSchDetailsByTransPurchaseDetailIdExist: Boolean
   transMrpPeggingsByTransPurchaseDetailIdExist: Boolean
   vCancelOpenItemsByTransPurchaseDetailIdExist: Boolean
+  vInventoryRequestsByTransPurchaseDetailIdExist: Boolean
   vMrpPendingSuggestionsByTransPurchaseDetailIdExist: Boolean
   vMrpSuggestionsByTransPurchaseDetailIdExist: Boolean
   vPlanChangesByTransPurchaseDetailIdExist: Boolean
@@ -2252,6 +2254,7 @@ input TransResourcePlanFilter {
   transInventoryRequestsByTransResourcePlanIdExist: Boolean
   transMrpSuggestionsByTransResourcePlanIdExist: Boolean
   transSupplyDetailsByTransResourcePlanIdExist: Boolean
+  vInventoryRequestsByTransResourcePlanIdExist: Boolean
   vMrpPendingSuggestionsByTransResourcePlanIdExist: Boolean
   vMrpSuggestionsByTransResourcePlanIdExist: Boolean
   vOrderDetailPlansByTransResourcePlanIdExist: Boolean
@@ -2295,6 +2298,7 @@ input TransVisiterFilter {
   vComplaintKindsByTransVisiterIdExist: Boolean
   vComplaintTargetVisitersByTransVisiterIdExist: Boolean
   vExternalPropertyByTransVisiterIdExists: Boolean
+  vInventoryRequestsByTransVisiterIdExist: Boolean
   vMrpVisiterItemByTransVisiterIdExists: Boolean
   vPlanChangesByTransVisiterIdExist: Boolean
   vShelfInventoryStatusByTransVisiterIdExists: Boolean
@@ -2345,6 +2349,7 @@ input TransWorkPlanFilter {
   transProductRezsByTransWorkPlanIdExist: Boolean
   transMrpSuggestionTasksByTransWorkPlanIdExist: Boolean
   transWorkRecordsByTransWorkPlanIdExist: Boolean
+  vInventoryRequestsByTransWorkPlanIdExist: Boolean
   vRegisterTargetsByTransWorkPlanIdExist: Boolean
   vSimPlanByTransWorkPlanIdExists: Boolean
   vWorkPlanDeliveryComplianceByTransWorkPlanIdExists: Boolean

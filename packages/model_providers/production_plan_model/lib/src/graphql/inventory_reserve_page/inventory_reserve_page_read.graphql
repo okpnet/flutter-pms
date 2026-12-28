@@ -1,0 +1,41 @@
+# inventory_reserve_page画面 - Read(一覧取得クエリ)
+#
+# 画面仕様: gql/*.yaml #InventoryReservePage
+# このファイルはtool/view_graphql(build_runner)が生成した。直接編集しない。
+
+query InventoryReservePageRead(
+  $first: Int!
+  $offset: Int
+  $filter: VInventoryRequestFilter = {and: []}
+  $orderBy: [VInventoryRequestsOrderBy!]
+) {
+  allVInventoryRequests(
+    first: $first
+    offset: $offset
+    orderBy: $orderBy
+    filter: { and: [$filter] }
+  ) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      transInventoryRequestId
+      symbol
+      registerAt
+      registerPlanAt
+      quantity
+      remarks
+      transVisiterId
+      visiterSymbol
+      transResourcePlanId
+      itemId
+      transPurchaseDetailId
+      transWorkPlanId
+      fromPurchase
+      fromProduction
+      applied
+    }
+  }
+}

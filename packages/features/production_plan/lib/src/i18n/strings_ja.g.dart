@@ -1105,20 +1105,35 @@ class ProductionPlanStrings$entity$stockrez$fields$ja {
 
 	// Translations
 
+	/// ja: '品目'
+	String get f_item => '品目';
+
+	/// ja: '引当元のロット'
+	String get f_visiter_symbol => '引当元のロット';
+
+	/// ja: '購買引当'
+	String get f_from_purchase => '購買引当';
+
+	/// ja: '生産引当'
+	String get f_from_production => '生産引当';
+
 	/// ja: '購買注文明細'
 	String get f_purdetail => '購買注文明細';
 
-	/// ja: '生産計画'
-	String get f_opsplan => '生産計画';
+	/// ja: '作業指示'
+	String get f_workplan => '作業指示';
 
-	/// ja: '引当元の在庫'
-	String get f_stock => '引当元の在庫';
-
-	/// ja: '予約日'
-	String get f_date => '予約日';
+	/// ja: '引当予定日'
+	String get f_plan_date => '引当予定日';
 
 	/// ja: '引当数量'
 	String get f_qty => '引当数量';
+
+	/// ja: '引当済み'
+	String get f_applied => '引当済み';
+
+	/// ja: 'シンボル'
+	String get f_symbol => 'シンボル';
 
 	/// ja: '備考'
 	String get f_remarks => '備考';
@@ -1354,11 +1369,16 @@ extension on ProductionPlanStrings {
 			'entity.mrpcoverage.fields.f_reserved_production' => '生産引当',
 			'entity.mrpcoverage.fields.f_shortage' => '不足',
 			'entity.stockrez.title' => '引当予約',
+			'entity.stockrez.fields.f_item' => '品目',
+			'entity.stockrez.fields.f_visiter_symbol' => '引当元のロット',
+			'entity.stockrez.fields.f_from_purchase' => '購買引当',
+			'entity.stockrez.fields.f_from_production' => '生産引当',
 			'entity.stockrez.fields.f_purdetail' => '購買注文明細',
-			'entity.stockrez.fields.f_opsplan' => '生産計画',
-			'entity.stockrez.fields.f_stock' => '引当元の在庫',
-			'entity.stockrez.fields.f_date' => '予約日',
+			'entity.stockrez.fields.f_workplan' => '作業指示',
+			'entity.stockrez.fields.f_plan_date' => '引当予定日',
 			'entity.stockrez.fields.f_qty' => '引当数量',
+			'entity.stockrez.fields.f_applied' => '引当済み',
+			'entity.stockrez.fields.f_symbol' => 'シンボル',
 			'entity.stockrez.fields.f_remarks' => '備考',
 			_ => null,
 		};

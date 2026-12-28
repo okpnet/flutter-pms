@@ -296,6 +296,42 @@ enum TransWorkPlansOrderBy {
   PRIMARY_KEY_DESC
 }
 
+enum VInventoryRequestsOrderBy {
+  NATURAL
+  TRANS_INVENTORY_REQUEST_ID_ASC
+  TRANS_INVENTORY_REQUEST_ID_DESC
+  SYMBOL_ASC
+  SYMBOL_DESC
+  REGISTER_AT_ASC
+  REGISTER_AT_DESC
+  REGISTER_PLAN_AT_ASC
+  REGISTER_PLAN_AT_DESC
+  QUANTITY_ASC
+  QUANTITY_DESC
+  REMARKS_ASC
+  REMARKS_DESC
+  TRANS_VISITER_ID_ASC
+  TRANS_VISITER_ID_DESC
+  VISITER_SYMBOL_ASC
+  VISITER_SYMBOL_DESC
+  TRANS_RESOURCE_PLAN_ID_ASC
+  TRANS_RESOURCE_PLAN_ID_DESC
+  ITEM_ID_ASC
+  ITEM_ID_DESC
+  TRANS_PURCHASE_DETAIL_ID_ASC
+  TRANS_PURCHASE_DETAIL_ID_DESC
+  TRANS_WORK_PLAN_ID_ASC
+  TRANS_WORK_PLAN_ID_DESC
+  FROM_PURCHASE_ASC
+  FROM_PURCHASE_DESC
+  FROM_PRODUCTION_ASC
+  FROM_PRODUCTION_DESC
+  APPLIED_ASC
+  APPLIED_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
 enum VMrpMasterIssuesOrderBy {
   NATURAL
   ISSUE_KEY_ASC
@@ -833,6 +869,7 @@ type Query {
   allTransPurchaseRezs(first: Int, offset: Int, orderBy: [TransPurchaseRezsOrderBy!] = [PRIMARY_KEY_ASC], filter: TransPurchaseRezFilter): TransPurchaseRezsConnection
   allTransResourcePlans(first: Int, offset: Int, orderBy: [TransResourcePlansOrderBy!] = [PRIMARY_KEY_ASC], filter: TransResourcePlanFilter): TransResourcePlansConnection
   allTransWorkPlans(first: Int, offset: Int, orderBy: [TransWorkPlansOrderBy!] = [PRIMARY_KEY_ASC], filter: TransWorkPlanFilter): TransWorkPlansConnection
+  allVInventoryRequests(first: Int, offset: Int, orderBy: [VInventoryRequestsOrderBy!] = [PRIMARY_KEY_ASC], filter: VInventoryRequestFilter): VInventoryRequestsConnection
   allVMrpMasterIssues(first: Int, offset: Int, orderBy: [VMrpMasterIssuesOrderBy!] = [PRIMARY_KEY_ASC], filter: VMrpMasterIssueFilter): VMrpMasterIssuesConnection
   allVMrpPurchasePlans(first: Int, offset: Int, orderBy: [VMrpPurchasePlansOrderBy!] = [PRIMARY_KEY_ASC], filter: VMrpPurchasePlanFilter): VMrpPurchasePlansConnection
   allVMrpRuns(first: Int, offset: Int, orderBy: [VMrpRunsOrderBy!] = [PRIMARY_KEY_ASC], filter: VMrpRunFilter): VMrpRunsConnection
@@ -1160,6 +1197,30 @@ type UpdateTransResourcePlanPayload {
 
 type UpdateTransWorkPlanPayload {
   transWorkPlan: TransWorkPlan
+}
+
+type VInventoryRequest {
+  transInventoryRequestId: UUID!
+  symbol: String
+  registerAt: Datetime
+  registerPlanAt: Datetime
+  quantity: BigFloat
+  remarks: String
+  transVisiterId: UUID
+  visiterSymbol: String
+  transResourcePlanId: UUID
+  itemId: UUID
+  transPurchaseDetailId: UUID
+  transWorkPlanId: UUID
+  fromPurchase: Boolean
+  fromProduction: Boolean
+  applied: Boolean
+}
+
+type VInventoryRequestsConnection {
+  nodes: [VInventoryRequest]!
+  pageInfo: PageInfo!
+  totalCount: Int!
 }
 
 type VMrpMasterIssue {
@@ -2113,6 +2174,7 @@ input MstrItemFilter {
   vComplaintKindCostsByItemIdExist: Boolean
   vComplaintRateItemsByItemIdExist: Boolean
   vExternalPropertiesByItemIdExist: Boolean
+  vInventoryRequestsByItemIdExist: Boolean
   vItemDescendantByAncestorMstrItemIdExists: Boolean
   vItemEquipmentCountByMstrItemIdExists: Boolean
   vItemInspectionCountByMstrItemIdExists: Boolean
@@ -2857,6 +2919,7 @@ input TransPurchaseDetailFilter {
   transInspectSchDetailsByTransPurchaseDetailIdExist: Boolean
   transMrpPeggingsByTransPurchaseDetailIdExist: Boolean
   vCancelOpenItemsByTransPurchaseDetailIdExist: Boolean
+  vInventoryRequestsByTransPurchaseDetailIdExist: Boolean
   vMrpPendingSuggestionsByTransPurchaseDetailIdExist: Boolean
   vMrpSuggestionsByTransPurchaseDetailIdExist: Boolean
   vPlanChangesByTransPurchaseDetailIdExist: Boolean
@@ -2921,6 +2984,7 @@ input TransResourcePlanFilter {
   transInventoryRequestsByTransResourcePlanIdExist: Boolean
   transMrpSuggestionsByTransResourcePlanIdExist: Boolean
   transSupplyDetailsByTransResourcePlanIdExist: Boolean
+  vInventoryRequestsByTransResourcePlanIdExist: Boolean
   vMrpPendingSuggestionsByTransResourcePlanIdExist: Boolean
   vMrpSuggestionsByTransResourcePlanIdExist: Boolean
   vOrderDetailPlansByTransResourcePlanIdExist: Boolean
@@ -3018,6 +3082,7 @@ input TransWorkPlanFilter {
   transProductRezsByTransWorkPlanIdExist: Boolean
   transMrpSuggestionTasksByTransWorkPlanIdExist: Boolean
   transWorkRecordsByTransWorkPlanIdExist: Boolean
+  vInventoryRequestsByTransWorkPlanIdExist: Boolean
   vRegisterTargetsByTransWorkPlanIdExist: Boolean
   vSimPlanByTransWorkPlanIdExists: Boolean
   vWorkPlanDeliveryComplianceByTransWorkPlanIdExists: Boolean
@@ -3115,6 +3180,33 @@ input UpdateTransResourcePlanByTransResourcePlanIdInput {
 input UpdateTransWorkPlanByTransWorkPlanIdInput {
   transWorkPlanPatch: TransWorkPlanPatch!
   transWorkPlanId: UUID!
+}
+
+input VInventoryRequestFilter {
+  transInventoryRequestId: UUIDFilter
+  symbol: StringFilter
+  registerAt: DatetimeFilter
+  registerPlanAt: DatetimeFilter
+  quantity: BigFloatFilter
+  remarks: StringFilter
+  transVisiterId: UUIDFilter
+  visiterSymbol: StringFilter
+  transResourcePlanId: UUIDFilter
+  itemId: UUIDFilter
+  transPurchaseDetailId: UUIDFilter
+  transWorkPlanId: UUIDFilter
+  fromPurchase: BooleanFilter
+  fromProduction: BooleanFilter
+  applied: BooleanFilter
+  transInventoryRequestByTransInventoryRequestIdExists: Boolean
+  transVisiterByTransVisiterIdExists: Boolean
+  transResourcePlanByTransResourcePlanIdExists: Boolean
+  mstrItemByItemIdExists: Boolean
+  transPurchaseDetailByTransPurchaseDetailIdExists: Boolean
+  transWorkPlanByTransWorkPlanIdExists: Boolean
+  and: [VInventoryRequestFilter!]
+  or: [VInventoryRequestFilter!]
+  not: VInventoryRequestFilter
 }
 
 input VMrpMasterIssueFilter {

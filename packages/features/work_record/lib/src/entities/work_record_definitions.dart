@@ -72,7 +72,7 @@ const List<EntityDefinition> workRecordDefinitions = [
       ],
     ),
     EntityDefinition(
-      key: 'stockstatus', viewOnly: true, rowActions: [RowAction(key: 'reserve', target: 'stockrez', initialValues: {'stock': RowAction.idSource})],
+      key: 'stockstatus', viewOnly: true,
       fields: [
         FieldDefinition(key: 'location', kind: FieldKind.reference, required: false, reference: 'location', readOnly: true),
         FieldDefinition(key: 'container', kind: FieldKind.reference, required: false, reference: 'container', readOnly: true),
