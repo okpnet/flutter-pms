@@ -17678,6 +17678,22 @@ BEGIN
             WHERE trans_operations_plan_id = r.trans_operations_plan_id;
             UPDATE tests.trans_mrp_suggestion SET applied_at = now() WHERE trans_mrp_suggestion_id = r.trans_mrp_suggestion_id;
 
+        WHEN 'PRODUCTION_UPDATE' THEN
+            -- 生産数量の変更: 未着手の生産計画だけ。着手済みは変えない。計画変更に旧・新の数量を記録する
+            IF NOT EXISTS (SELECT 1 FROM tests.trans_work_record AS wr
+                           INNER JOIN tests.trans_work_plan AS wp ON wp.trans_work_plan_id = wr.trans_work_plan_id
+                           WHERE wp.trans_operations_plan_id = r.trans_operations_plan_id AND wr.remove IS FALSE) THEN
+                UPDATE tests.trans_operations_plan AS op
+                SET quantity = r.quantity, update_user_id = v_staff, update_user_history_id = v_staff_hist
+                WHERE op.trans_operations_plan_id = r.trans_operations_plan_id AND op.remove IS FALSE;
+                INSERT INTO tests.trans_plan_change (trans_operations_plan_id, old_quantity, new_quantity, reason,
+                                                     staff_history_id, staff_id, trans_mrp_suggestion_id, reflected_trans_mrp_run_id,
+                                                     update_user_id, update_user_history_id)
+                VALUES (r.trans_operations_plan_id, r.old_quantity, r.quantity, 'MRP: 需要が減った未着手の生産の数量の変更',
+                        v_staff_hist, v_staff, r.trans_mrp_suggestion_id, p_run_id, v_staff, v_staff_hist);
+                UPDATE tests.trans_mrp_suggestion SET applied_at = now() WHERE trans_mrp_suggestion_id = r.trans_mrp_suggestion_id;
+            END IF;
+
         WHEN 'PRODUCTION_CANCEL' THEN
             IF EXISTS (SELECT 1 FROM tests.trans_work_record AS wr
                        INNER JOIN tests.trans_work_plan AS wp ON wp.trans_work_plan_id = wr.trans_work_plan_id
@@ -22590,6 +22606,7 @@ DECLARE
     v_kind varchar(32); v_msg varchar(1024);
     v_target timestamp; v_started boolean;
     v_rp_id uuid; v_rp_qty numeric; v_rp_deadline timestamp; v_rp_alloc numeric; v_issued numeric;
+    v_upd_qty numeric;
 BEGIN
     IF p_mode NOT IN (1, 2) THEN
         RAISE EXCEPTION 'mrp_run: p_mode は 1(受注MRP) または 2(再MRP) を指定してください' USING ERRCODE = 'MRP00';
@@ -23695,6 +23712,29 @@ BEGIN
                 END IF;
             END IF;
 
+            -- 生産数量の変更(PRODUCTION_UPDATE): 需要が減った未着手の生産計画は、必要数(ロットでまとめた数量)へ減らす。
+            --   下位の需要も、減らした数量で展開する。着手済みは数量を変えない(材料は払い出し済みのため)  issue/202612.md#20261227_0001
+            v_upd_qty := NULL;
+            IF s.kind = 3 AND p_mode = 2 AND s.in_scope AND s.used > 0 AND NOT s.started THEN
+                SELECT lot_size INTO v_lot FROM _mrp_item WHERE item_id = s.item_id;
+                v_qty := s.used;
+                IF COALESCE(v_lot, 0) > 0 THEN v_qty := CEIL(v_qty / v_lot) * v_lot; END IF;
+                IF v_qty < s.prod_qty - 0.005 THEN
+                    v_upd_qty := v_qty;
+                    v_seq := v_seq + 1;
+                    INSERT INTO tests.trans_mrp_suggestion (
+                        trans_mrp_run_id, seq, kind, decision, need_user,
+                        item_history_id, item_id, bom_level, quantity, old_quantity,
+                        trans_operations_plan_id, message, update_user_id, update_user_history_id)
+                    VALUES (
+                        v_run_id, v_seq, 'PRODUCTION_UPDATE', 1, FALSE,
+                        tests.mrp_hist_item(s.item_id), s.item_id, v_llc, v_upd_qty, s.prod_qty,
+                        s.op_id,
+                        '需要が減ったため、未着手の生産数量を ' || s.prod_qty::text || ' → ' || v_upd_qty::text || ' に減らします(下位の資材計画も減ります)',
+                        v_staff, v_staff_hist);
+                END IF;
+            END IF;
+
             -- 従属需要の展開 (既存の生産残は再MRPのみ。新規生産は常に)
             IF s.kind IN (3, 5) AND s.used > 0 AND NOT s.children_done THEN
                 FOR c IN
@@ -23721,8 +23761,8 @@ BEGIN
                     VALUES (
                         c.child,
                         COALESCE((SELECT i.llc FROM _mrp_item AS i WHERE i.item_id = c.child), v_llc + 1),
-                        ROUND(c.per * s.prod_qty, 2),
-                        GREATEST(ROUND(c.per * s.prod_qty, 2) - v_issued, 0),
+                        ROUND(c.per * COALESCE(v_upd_qty, s.prod_qty), 2),
+                        GREATEST(ROUND(c.per * COALESCE(v_upd_qty, s.prod_qty), 2) - v_issued, 0),
                         COALESCE(s.first_start, s.avail_at),
                         4, v_rp_id,
                         CASE WHEN s.kind = 3 THEN s.op_id END,
@@ -24618,14 +24658,14 @@ SELECT
     , s.symbol
     -- 対象
     , (s.kind IN ('PURCHASE_NEW', 'PURCHASE_RESCHEDULE', 'PURCHASE_CANCEL')) AS is_purchase
-    , (s.kind IN ('PRODUCTION_NEW', 'PRODUCTION_RESCHEDULE', 'PRODUCTION_CANCEL')) AS is_production
+    , (s.kind IN ('PRODUCTION_NEW', 'PRODUCTION_RESCHEDULE', 'PRODUCTION_UPDATE', 'PRODUCTION_CANCEL')) AS is_production
     , (s.kind IN ('OUTSOURCE_NEW', 'OUTSOURCE_CANCEL', 'OUTSOURCE_OPTION')) AS is_outsource
     , (s.kind IN ('PLAN_NEW', 'PLAN_UPDATE', 'PLAN_KEEP', 'PLAN_CANCEL')) AS is_plan
     , (s.kind IN ('EXC_OVERLOAD', 'EXC_EXCESS', 'EXC_MASTER')) AS is_exception
     , (s.kind = 'SUPPLY_REQUEST') AS is_supply_request
     -- 動き
     , (s.kind IN ('PURCHASE_NEW', 'PRODUCTION_NEW', 'OUTSOURCE_NEW', 'PLAN_NEW', 'SUPPLY_REQUEST')) AS is_new
-    , (s.kind IN ('PURCHASE_RESCHEDULE', 'PRODUCTION_RESCHEDULE', 'PLAN_UPDATE')) AS is_change
+    , (s.kind IN ('PURCHASE_RESCHEDULE', 'PRODUCTION_RESCHEDULE', 'PRODUCTION_UPDATE', 'PLAN_UPDATE')) AS is_change
     , (s.kind IN ('PURCHASE_CANCEL', 'PRODUCTION_CANCEL', 'OUTSOURCE_CANCEL', 'PLAN_CANCEL')) AS is_cancel
     , (s.kind = 'PLAN_KEEP') AS is_keep
     , (s.kind = 'OUTSOURCE_OPTION') AS is_option
