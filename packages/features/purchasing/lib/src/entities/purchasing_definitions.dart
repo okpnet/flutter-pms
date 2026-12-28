@@ -130,36 +130,6 @@ const List<EntityDefinition> purchasingDefinitions = [
       replacesParent: true,
     ),
     dimWhen: ['cancel_closed', 'stop'],
-    rowActions: [
-      RowAction(
-        key: 'do_purchase_cancel',
-        target: 'actpurcancel',
-        initialValues: {
-          'target': RowAction.idSource,
-          'item': 'item_id',
-          'quantity': 'quantity',
-        },
-        whenNone: ['cancel_closed'],
-      ),
-      RowAction(
-        key: 'do_purchase_stop',
-        target: 'actpurstop',
-        initialValues: {'target': RowAction.idSource, 'item': 'item_id'},
-        whenNone: ['stop', 'cancel_closed'],
-      ),
-      RowAction(
-        key: 'do_purchase_resume',
-        target: 'actpurresume',
-        initialValues: {'target': RowAction.idSource, 'item': 'item_id'},
-        whenAny: ['stop'],
-      ),
-      RowAction(
-        key: 'do_purchase_change',
-        target: 'actpurchange',
-        initialValues: {'target': RowAction.idSource, 'item': 'item_id'},
-        whenNone: ['cancel_closed'],
-      ),
-    ],
     fields: [
       FieldDefinition(key: 'symbol', required: false, readOnly: true),
       FieldDefinition(

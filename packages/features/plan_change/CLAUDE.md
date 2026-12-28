@@ -33,10 +33,10 @@
 `example/`(Windows 向けのビジュアルテスト。`flutter run -d windows`。サンプルの取得元で、履歴・未処置一覧を開き、行を選んで、上部のメニューから操作の入力画面を確認できる。`flutter test` は起動と画面遷移を確認する)。
 
 ## 受注明細の操作(キャンセル・停止・再開)
-受注明細の台帳(`sales` の `orderdetail`)の上部の「操作」メニューに、「キャンセル」「停止」「再開」を出す(`sales` の行の操作。開く先の実体 `actordercancel`・`actorderstop`・`actorderresume` は、この機能が持つ。機能同士はコンパイル時に依存しない)。保存は DB の関数 `order_detail_cancel`(数量 0 より大きく残以下)・`order_detail_set_stop`(`p_stop` = true で停止、false で再開)で、計画変更が追記される(`CancelOpenActions.cancelOrderDetail`・`setOrderDetailStop`。モデルは `PlanChangeOrderDetailCancelPageCall`・`PlanChangeOrderDetailSetStopPageCall`)。「再開」は停止中の行(`stop` の列)だけに出す。ほかは行の状態を画面で判定せず、すでに停止・全部キャンセル済み・残を超える数量などは DB が止める(`OPR02`・`OPR03`)。**生産計画の処置(打ち切り・停止・続ける)と品物の処置は、キャンセルの保存と同じ流れにせず、キャンセルのあとに未処置一覧から別の操作で行う**。
+受注明細の台帳(`sales` の `orderdetail`)の上部の「操作」メニューに、「キャンセル」「停止」「再開」を出す(この機能が `rowActionContributions`(`lib/src/plan_change_row_actions.dart`)で足す。`sales` はこの操作を知らない。開く先の実体 `actordercancel`・`actorderstop`・`actorderresume` は、この機能が持つ。機能同士はコンパイル時に依存しない)。保存は DB の関数 `order_detail_cancel`(数量 0 より大きく残以下)・`order_detail_set_stop`(`p_stop` = true で停止、false で再開)で、計画変更が追記される(`CancelOpenActions.cancelOrderDetail`・`setOrderDetailStop`。モデルは `PlanChangeOrderDetailCancelPageCall`・`PlanChangeOrderDetailSetStopPageCall`)。「再開」は停止中の行(`stop` の列)だけに出す。ほかは行の状態を画面で判定せず、すでに停止・全部キャンセル済み・残を超える数量などは DB が止める(`OPR02`・`OPR03`)。**生産計画の処置(打ち切り・停止・続ける)と品物の処置は、キャンセルの保存と同じ流れにせず、キャンセルのあとに未処置一覧から別の操作で行う**。
 
 ## 発注明細・生産計画の操作
-受注明細と同じ作りで、発注明細(`purchasing` の `purdetail`)の「キャンセル」「停止」「再開」と、生産計画(`production_plan` の `opsplan`)の「停止」「再開」「打ち切り」を、台帳の上部の「操作」メニューに出す(それぞれの機能の行の操作。開く先の実体はこの機能が持つ。機能同士はコンパイル時に依存しない)。
+受注明細と同じ作りで、発注明細(`purchasing` の `purdetail`)の「キャンセル」「停止」「再開」と、生産計画(`production_plan` の `opsplan`)の「停止」「再開」「打ち切り」を、台帳の上部の「操作」メニューに出す(この機能が `rowActionContributions` で足す。足す先の機能は、この機能を知らない。アプリに入れる・外すで有効・無効が決まる。開く先の実体もこの機能が持つ。機能同士はコンパイル時に依存しない)。出し分けは、状態の真偽の列(`stop`・`cancel_closed`・`discontinue`)だけで決める。
 | 対象 | 操作 | 開く先 | DB の関数 | 出す行 |
 |---|---|---|---|---|
 | 発注明細 | キャンセル | `actpurcancel` | `purchase_detail_cancel` | 全部キャンセル済み(`cancel_closed`)でない |

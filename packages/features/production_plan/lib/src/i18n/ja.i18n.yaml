@@ -146,9 +146,6 @@ entity:
       f_revision: "作業指示書の版"
       f_deadline: "完了期限"
       f_remarks: "備考"
-      f_do_plan_stop: "停止"
-      f_do_plan_resume: "再開"
-      f_do_plan_discontinue: "打ち切り"
   workplan:
     title: "作業指示"
     fields:

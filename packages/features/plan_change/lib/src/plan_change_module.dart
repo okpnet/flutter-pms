@@ -8,6 +8,7 @@ import 'entities/plan_change_definitions.dart';
 import 'entities/plan_change_labels.dart';
 import 'entities/plan_change_seeds.dart';
 import 'i18n/strings_provider.dart';
+import 'plan_change_row_actions.dart';
 
 /// 計画変更をアプリへ組み込むための口。
 ///
@@ -25,6 +26,11 @@ class PlanChangeModule extends EntityFeatureModule {
   @override
   EntityLabels labelsOf(WidgetRef ref) =>
       PlanChangeLabels(ref.watch(planChangeStringsProvider));
+
+  /// 受注明細・発注明細・生産計画の台帳に足す行の操作。この機能がアプリに入っているときだけ出る(相手の機能は知らない)。
+  @override
+  Map<String, List<RowAction>> get rowActionContributions =>
+      planChangeRowActionContributions;
 
   /// 履歴の「未反映」の行(台帳の上部のメニューで選ぶ「再MRPへ」)は、その行の最上位の受注明細を対象にして、
   /// 資材所要計算(再MRP)の画面へ進む(`production_plan` の契約の遷移先)。最上位の受注明細が無い行は、何もしない。

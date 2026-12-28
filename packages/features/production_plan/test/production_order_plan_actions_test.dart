@@ -20,6 +20,12 @@ void main() {
     for (final r in module.repositories()) {
       catalog.register(r);
     }
+    // 停止・再開・打ち切りは、plan_change が足す操作(機能同士は依存しないため、ここでは同じ形の操作を足す)
+    catalog.contributeRowActions('opsplan', const [
+      RowAction(key: 'do_plan_stop', target: 'actopsstop', initialValues: {'target': RowAction.idSource}, whenNone: ['stop', 'discontinue']),
+      RowAction(key: 'do_plan_resume', target: 'actopsresume', initialValues: {'target': RowAction.idSource}, whenAny: ['stop'], whenNone: ['discontinue']),
+      RowAction(key: 'do_plan_discontinue', target: 'actopsdiscontinue', initialValues: {'target': RowAction.idSource}, whenNone: ['discontinue']),
+    ]);
     String? resId;
     EntityRecord? plan;
     for (final p in await catalog.repository('resplan')!.find(take: 100)) {

@@ -403,15 +403,7 @@
   op("actordercancel", "受注明細のキャンセル", [qty]);
   op("actorderstop", "受注明細の停止", []);
   op("actorderresume", "受注明細の再開", []);
-  const od = D.entities.find((e) => e.key === "orderdetail");
-  const odp = { target: "id", item: "item_id" };
-  od.actions = [
-    ...(od.actions ?? []),
-    { key: "do_order_cancel", label: "キャンセル", target: "actordercancel", params: { ...odp, quantity: "quantity" }, whenNone: ["cancel_closed"] },
-    { key: "do_order_stop", label: "停止", target: "actorderstop", params: odp, whenNone: ["stop", "cancel_closed"] },
-    { key: "do_order_resume", label: "再開", target: "actorderresume", params: odp, whenAny: ["stop"] },
-    { key: "do_order_change", label: "納期の変更", target: "actorderchange", params: odp, whenNone: ["cancel_closed"] },
-  ];
+  // 受注明細・発注明細・生産計画の行の操作(キャンセル・停止・再開・打ち切り)は、画面案の実体には持たせない。plan_change の機能が、アプリに入っているときだけ足す(rowActionContributions)。
   // 発注明細の操作(キャンセル・停止・再開。DB の関数 purchase_detail_cancel・purchase_detail_set_stop)と、
   // 生産計画の操作(停止・再開・打ち切り。operations_plan_set_stop・operations_plan_discontinue)。台帳の上部の「操作」メニューから開く。
   // 打ち切りは戻せない。仕掛品の処置は、続けて未処置一覧から行う。出し分けは受注明細と同じ(状態の boolean の列で決める)。
@@ -427,23 +419,6 @@
     const f = D.entities.find((e) => e.key === k).fields.find((x) => x[0] === "item");
     f[3] = { ...f[3], hidden: true };
   });
-  const pdE = D.entities.find((e) => e.key === "purdetail");
-  const pdp = { target: "id", item: "item_id" };
-  pdE.actions = [
-    ...(pdE.actions ?? []),
-    { key: "do_purchase_cancel", label: "キャンセル", target: "actpurcancel", params: { ...pdp, quantity: "quantity" }, whenNone: ["cancel_closed"] },
-    { key: "do_purchase_stop", label: "停止", target: "actpurstop", params: pdp, whenNone: ["stop", "cancel_closed"] },
-    { key: "do_purchase_resume", label: "再開", target: "actpurresume", params: pdp, whenAny: ["stop"] },
-    { key: "do_purchase_change", label: "納期の変更", target: "actpurchange", params: pdp, whenNone: ["cancel_closed"] },
-  ];
-  const opE = D.entities.find((e) => e.key === "opsplan");
-  const opp = { target: "id" };
-  opE.actions = [
-    ...(opE.actions ?? []),
-    { key: "do_plan_stop", label: "停止", target: "actopsstop", params: opp, whenNone: ["stop", "discontinue"] },
-    { key: "do_plan_resume", label: "再開", target: "actopsresume", params: opp, whenAny: ["stop"], whenNone: ["discontinue"] },
-    { key: "do_plan_discontinue", label: "打ち切り", target: "actopsdiscontinue", params: opp, whenNone: ["discontinue"] },
-  ];
   const co = D.entities.find((e) => e.key === "cancelopen");
   // 列が多いため、真偽の列はオンのときだけ印を出す(行への操作は、台帳の上部のメニュー)
   co.compactFlags = true;

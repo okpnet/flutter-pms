@@ -846,15 +846,6 @@ class ProductionPlanStrings$entity$opsplan$fields$ja {
 
 	/// ja: '備考'
 	String get f_remarks => '備考';
-
-	/// ja: '停止'
-	String get f_do_plan_stop => '停止';
-
-	/// ja: '再開'
-	String get f_do_plan_resume => '再開';
-
-	/// ja: '打ち切り'
-	String get f_do_plan_discontinue => '打ち切り';
 }
 
 // Path: entity.workplan.fields
@@ -1269,9 +1260,6 @@ extension on ProductionPlanStrings {
 			'entity.opsplan.fields.f_revision' => '作業指示書の版',
 			'entity.opsplan.fields.f_deadline' => '完了期限',
 			'entity.opsplan.fields.f_remarks' => '備考',
-			'entity.opsplan.fields.f_do_plan_stop' => '停止',
-			'entity.opsplan.fields.f_do_plan_resume' => '再開',
-			'entity.opsplan.fields.f_do_plan_discontinue' => '打ち切り',
 			'entity.workplan.title' => '作業指示',
 			'entity.workplan.fields.f_mstr_task_id' => '工程',
 			'entity.workplan.fields.f_sequence' => '工程順',

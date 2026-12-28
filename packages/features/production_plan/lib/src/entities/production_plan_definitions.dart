@@ -57,27 +57,6 @@ const List<EntityDefinition> productionPlanDefinitions = [
   EntityDefinition(
     key: 'opsplan',
     owner: 'resplan',
-    rowActions: [
-      RowAction(
-        key: 'do_plan_stop',
-        target: 'actopsstop',
-        initialValues: {'target': RowAction.idSource},
-        whenNone: ['stop', 'discontinue'],
-      ),
-      RowAction(
-        key: 'do_plan_resume',
-        target: 'actopsresume',
-        initialValues: {'target': RowAction.idSource},
-        whenAny: ['stop'],
-        whenNone: ['discontinue'],
-      ),
-      RowAction(
-        key: 'do_plan_discontinue',
-        target: 'actopsdiscontinue',
-        initialValues: {'target': RowAction.idSource},
-        whenNone: ['discontinue'],
-      ),
-    ],
     fields: [
       FieldDefinition(key: 'quantity', kind: FieldKind.number, required: false),
       FieldDefinition(

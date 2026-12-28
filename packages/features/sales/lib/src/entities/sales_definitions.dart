@@ -42,36 +42,6 @@ const List<EntityDefinition> salesDefinitions = [
       replacesParent: true,
     ),
     dimWhen: ['cancel_closed', 'stop'],
-    rowActions: [
-      RowAction(
-        key: 'do_order_cancel',
-        target: 'actordercancel',
-        initialValues: {
-          'target': RowAction.idSource,
-          'item': 'item_id',
-          'quantity': 'quantity',
-        },
-        whenNone: ['cancel_closed'],
-      ),
-      RowAction(
-        key: 'do_order_stop',
-        target: 'actorderstop',
-        initialValues: {'target': RowAction.idSource, 'item': 'item_id'},
-        whenNone: ['stop', 'cancel_closed'],
-      ),
-      RowAction(
-        key: 'do_order_resume',
-        target: 'actorderresume',
-        initialValues: {'target': RowAction.idSource, 'item': 'item_id'},
-        whenAny: ['stop'],
-      ),
-      RowAction(
-        key: 'do_order_change',
-        target: 'actorderchange',
-        initialValues: {'target': RowAction.idSource, 'item': 'item_id'},
-        whenNone: ['cancel_closed'],
-      ),
-    ],
     fields: [
       FieldDefinition(
         key: 'item_id',
