@@ -199,6 +199,32 @@ class GraphqlMrpGateway implements IMrpGateway {
     return _resultOf(node.transMrpRunId, fallbackMode: MrpMode.order);
   }
 
+  @override
+  Future<List<MrpTarget>> unreflectedTargets() async {
+    final result = await client.query$MrpUnreflectedRootPageRead(
+      Options$Query$MrpUnreflectedRootPageRead(
+        variables: Variables$Query$MrpUnreflectedRootPageRead(first: pageSize),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final failure = failureOf(result.exception);
+    if (failure != null) throw failure;
+    try {
+      final nodes =
+          result.parsedData?.allVPlanChangeUnreflecteds?.nodes ?? const [];
+      final seen = <String>{};
+      final targets = <MrpTarget>[];
+      for (final n in nodes) {
+        final id = n?.rootTransOrderDetailId;
+        if (id == null || !seen.add(id)) continue;
+        targets.add((id: id, label: n?.rootSymbol ?? ''));
+      }
+      return targets;
+    } on Object catch (e) {
+      throw MrpFailure('MRP_PARSE', '$e');
+    }
+  }
+
   /// 検査(`mrp_check_items`)を読み込む最大件数。
   static const checkLimit = 500;
 

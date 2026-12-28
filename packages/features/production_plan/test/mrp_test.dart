@@ -488,6 +488,28 @@ void main() {
       expect(gateway.calls.single['orderDetailIds'], isEmpty);
     });
 
+    testWidgets('再MRPで、未反映の変更の対象を足す。重複は 1 件。無ければ無いと出す', (tester) async {
+      final gateway = DemoMrpGateway(duration: const Duration(milliseconds: 10))
+        ..unreflected = [(id: 'od-1', label: 'SO-1'), (id: 'od-9', label: 'SO-9')];
+      await pumpRedo(
+        tester,
+        gateway,
+        const MrpDestination(redo: true, orderDetailIds: ['od-1']),
+      );
+      await tapKey(tester, 'mrpPickUnreflected');
+      expect(gateway.operations, contains('unreflected'));
+      expect(find.byKey(const ValueKey('mrpTarget:od-1')), findsOneWidget);
+      expect(find.byKey(const ValueKey('mrpTarget:od-9')), findsOneWidget);
+    });
+
+    testWidgets('再MRPで、未反映の変更が無いときは、無いと出す', (tester) async {
+      final empty = DemoMrpGateway(duration: const Duration(milliseconds: 10));
+      await pumpRedo(tester, empty, const MrpDestination(redo: true));
+      await tapKey(tester, 'mrpPickUnreflected');
+      expect(find.byKey(const ValueKey('mrpTargetsAll')), findsOneWidget);
+      expect(find.byType(SnackBar), findsOneWidget);
+    });
+
     testWidgets('再MRPで、対象を指定しないときは、すべての需要と出す', (tester) async {
       final gateway = DemoMrpGateway(duration: const Duration(milliseconds: 10));
       await pumpRedo(tester, gateway, const MrpDestination(redo: true));

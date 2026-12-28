@@ -146,6 +146,10 @@ enum VPlanChangeUnreflectedsOrderBy {
   TRANS_OPERATIONS_PLAN_ID_DESC
   STAFF_ID_ASC
   STAFF_ID_DESC
+  ROOT_TRANS_ORDER_DETAIL_ID_ASC
+  ROOT_TRANS_ORDER_DETAIL_ID_DESC
+  ROOT_SYMBOL_ASC
+  ROOT_SYMBOL_DESC
   PRIMARY_KEY_ASC
   PRIMARY_KEY_DESC
 }
@@ -1363,6 +1367,8 @@ input VPlanChangeUnreflectedFilter {
   transPurchaseDetailId: UUIDFilter
   transOperationsPlanId: UUIDFilter
   staffId: UUIDFilter
+  rootTransOrderDetailId: UUIDFilter
+  rootSymbol: StringFilter
   transPlanChangeByTransPlanChangeIdExists: Boolean
   transOrderDetailByTransOrderDetailIdExists: Boolean
   transPurchaseDetailByTransPurchaseDetailIdExists: Boolean

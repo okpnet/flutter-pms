@@ -12,6 +12,9 @@ enum MrpMode {
   final int code;
 }
 
+/// 再MRP の対象にする受注明細1件(ID と、画面に出す名前)。
+typedef MrpTarget = ({String id, String label});
+
 /// MRP の提案1件(DB のビュー `v_mrp_suggestion`)。
 ///
 /// 提案の種類・判断は、コード値(文字列・整数)でなく、boolean の列で持つ。画面は、列の名前(チェック・シグナル)で

@@ -10,6 +10,10 @@ mrp:
     targetsNote: 指定すると、その受注明細と、その下位の資材計画だけを作り直します。指定しないときは、すべての需要が対象です。
     targetsAll: 指定なし（すべての需要）
     pick: 受注明細を選ぶ
+    pickUnreflected: 未反映の変更を対象にする
+    pickUnreflectedNote: MRP にまだ反映していない計画変更(キャンセル・停止・納期の変更など)がある受注明細を、対象に足します。
+    unreflectedNone: 未反映の計画変更はありません。
+    unreflectedFailed: 未反映の計画変更を読み込めませんでした。
   run: MRPを実行
   running: 計算中
   elapsed: 経過時間

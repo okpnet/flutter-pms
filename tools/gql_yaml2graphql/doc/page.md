@@ -410,6 +410,7 @@
         +   購買計画台帳[MrpPurchasePlanPage]
         +   マスタ不備台帳[MrpMasterIssuePage]
         +   資材計画充足台帳[ResourcePlanCoveragePage]
+        +   未反映の計画変更の最上位の受注明細[MrpUnreflectedRootPage]
 1.  MRPの参照部品<!--MRP の読み込みが結合に使う共通定義。画面は持たない-->
     +   MRP品目項目[MrpItemFields]
     +   MRP品目履歴項目[MrpItemHistoryFields]

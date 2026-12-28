@@ -17333,12 +17333,22 @@ SELECT
     , pc.trans_purchase_detail_id
     , pc.trans_operations_plan_id
     , pc.staff_id
+    -- 再 MRP の範囲(受注明細)に使う、いちばん上の受注明細(発注明細・生産計画の変更は、資材計画の親をたどる)
+    , root.trans_order_detail_id AS root_trans_order_detail_id
+    , root.symbol AS root_symbol
 FROM tests.trans_plan_change AS pc
 LEFT JOIN LATERAL (
     SELECT rp.trans_order_detail_id FROM tests.trans_operations_plan AS op
     INNER JOIN tests.trans_resource_plan AS rp ON rp.trans_resource_plan_id = op.trans_resource_plan_id
     WHERE op.trans_operations_plan_id = pc.trans_operations_plan_id
 ) AS op_od ON TRUE
+LEFT JOIN LATERAL (
+    SELECT od.trans_order_detail_id, od.symbol FROM tests.trans_order_detail AS od
+    WHERE od.trans_order_detail_id = COALESCE(pc.trans_order_detail_id, tests.mrp_root_order_detail(COALESCE(
+          (SELECT pd.trans_resource_plan_id FROM tests.trans_purchase_detail AS pd WHERE pd.trans_purchase_detail_id = pc.trans_purchase_detail_id),
+          (SELECT op2.trans_resource_plan_id FROM tests.trans_operations_plan AS op2 WHERE op2.trans_operations_plan_id = pc.trans_operations_plan_id)
+      )))
+) AS root ON TRUE
 WHERE pc.remove IS FALSE
   AND pc.reflected_trans_mrp_run_id IS NULL
   AND pc.trans_mrp_suggestion_id IS NULL
@@ -17351,6 +17361,9 @@ COMMENT ON VIEW tests.v_plan_change_unreflected IS '@primaryKey trans_plan_chang
 @foreignKey (trans_purchase_detail_id) references trans_purchase_detail (trans_purchase_detail_id)
 @foreignKey (trans_operations_plan_id) references trans_operations_plan (trans_operations_plan_id)
 MRP未反映の計画変更';
+
+COMMENT ON COLUMN tests.v_plan_change_unreflected.root_trans_order_detail_id IS '最上位の受注明細(再MRPの範囲に使う。発注明細・生産計画の変更は、資材計画の親をたどる。たどれないときは NULL)';
+COMMENT ON COLUMN tests.v_plan_change_unreflected.root_symbol IS '最上位の受注明細のシンボル(画面の表示用)';
 
 CREATE VIEW tests.v_purchase_detail_balance AS
 -- 発注明細の残 (MRP の供給の数え方)  claude/131
@@ -17907,7 +17920,7 @@ BEGIN
         SET reflected_trans_mrp_run_id = p_run_id, update_user_id = v_staff, update_user_history_id = v_staff_hist
         FROM tests.v_plan_change_unreflected AS u
         WHERE u.trans_plan_change_id = pc.trans_plan_change_id AND u.change_at <= v_run.run_at
-          AND (v_ids IS NULL OR u.trans_order_detail_id = ANY (v_ids));
+          AND (v_ids IS NULL OR u.root_trans_order_detail_id = ANY (v_ids));
     END IF;
 
     UPDATE tests.trans_mrp_run

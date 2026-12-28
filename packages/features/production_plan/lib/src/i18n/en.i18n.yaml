@@ -9,6 +9,10 @@ mrp:
     targetsNote: "When you choose order lines, only those lines and the material plans below them are rebuilt. When none are chosen, all demand is the target."
     targetsAll: None chosen (all demand)
     pick: Choose order lines
+    pickUnreflected: Add lines with unreflected changes
+    pickUnreflectedNote: Adds the order lines that have plan changes (cancel, stop, due date change, ...) not yet reflected in MRP.
+    unreflectedNone: There are no unreflected plan changes.
+    unreflectedFailed: Could not load the unreflected plan changes.
   run: Run MRP
   running: Calculating
   elapsed: Elapsed

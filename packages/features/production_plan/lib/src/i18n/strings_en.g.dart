@@ -130,6 +130,10 @@ class _ProductionPlanStrings$mrp$redo$en extends ProductionPlanStrings$mrp$redo$
 	@override String get targetsNote => 'When you choose order lines, only those lines and the material plans below them are rebuilt. When none are chosen, all demand is the target.';
 	@override String get targetsAll => 'None chosen (all demand)';
 	@override String get pick => 'Choose order lines';
+	@override String get pickUnreflected => 'Add lines with unreflected changes';
+	@override String get pickUnreflectedNote => 'Adds the order lines that have plan changes (cancel, stop, due date change, ...) not yet reflected in MRP.';
+	@override String get unreflectedNone => 'There are no unreflected plan changes.';
+	@override String get unreflectedFailed => 'Could not load the unreflected plan changes.';
 }
 
 // Path: mrp.empty
@@ -338,6 +342,10 @@ extension on ProductionPlanStringsEn {
 			'mrp.redo.targetsNote' => 'When you choose order lines, only those lines and the material plans below them are rebuilt. When none are chosen, all demand is the target.',
 			'mrp.redo.targetsAll' => 'None chosen (all demand)',
 			'mrp.redo.pick' => 'Choose order lines',
+			'mrp.redo.pickUnreflected' => 'Add lines with unreflected changes',
+			'mrp.redo.pickUnreflectedNote' => 'Adds the order lines that have plan changes (cancel, stop, due date change, ...) not yet reflected in MRP.',
+			'mrp.redo.unreflectedNone' => 'There are no unreflected plan changes.',
+			'mrp.redo.unreflectedFailed' => 'Could not load the unreflected plan changes.',
 			'mrp.run' => 'Run MRP',
 			'mrp.running' => 'Calculating',
 			'mrp.elapsed' => 'Elapsed',

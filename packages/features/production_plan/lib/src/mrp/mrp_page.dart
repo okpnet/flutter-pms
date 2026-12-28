@@ -238,6 +238,38 @@ class _MrpPageState extends ConsumerState<MrpPage> {
     setState(() => _targets = [..._targets, (id: sel!.id, label: sel.label)]);
   }
 
+  /// MRP に未反映の計画変更の最上位の受注明細を、対象に足す。
+  Future<void> _pickUnreflected() async {
+    final t = ref.read(productionPlanStringsProvider).mrp;
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final found = await ref.read(mrpGatewayProvider).unreflectedTargets();
+      if (!mounted) return;
+      if (found.isEmpty) {
+        messenger.showSnackBar(
+          SnackBar(content: Text(t.redo.unreflectedNone)),
+        );
+        return;
+      }
+      setState(() {
+        final ids = {for (final x in _targets) x.id};
+        _targets = [
+          ..._targets,
+          for (final x in found)
+            if (ids.add(x.id)) x,
+        ];
+      });
+    } on Object catch (e, st) {
+      ref
+          .read(loggerProvider)
+          .error('[production_plan] 未反映の変更の対象を読めませんでした', ex: e, trace: st);
+      if (!mounted) return;
+      messenger.showSnackBar(
+        SnackBar(content: Text(t.redo.unreflectedFailed)),
+      );
+    }
+  }
+
   /// [execute] が true のとき、MRP を実行する(要判断が無ければ、そのまま確定する)。
   /// false のとき、計算だけして確定待ちにする(判断・確定は結果の画面から)。
   Future<void> _run({bool execute = true}) async {
@@ -511,14 +543,26 @@ class _MrpPageState extends ConsumerState<MrpPage> {
                 ),
             ],
           ),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: OutlinedButton.icon(
-            key: const ValueKey('mrpPickOrderDetail'),
-            icon: const Icon(Icons.add),
-            label: Text(t.redo.pick as String),
-            onPressed: busy ? null : _pickOrderDetail,
-          ),
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          children: [
+            OutlinedButton.icon(
+              key: const ValueKey('mrpPickOrderDetail'),
+              icon: const Icon(Icons.add),
+              label: Text(t.redo.pick as String),
+              onPressed: busy ? null : _pickOrderDetail,
+            ),
+            Tooltip(
+              message: t.redo.pickUnreflectedNote as String,
+              child: OutlinedButton.icon(
+                key: const ValueKey('mrpPickUnreflected'),
+                icon: const Icon(Icons.update),
+                label: Text(t.redo.pickUnreflected as String),
+                onPressed: busy ? null : _pickUnreflected,
+              ),
+            ),
+          ],
         ),
       ],
     );

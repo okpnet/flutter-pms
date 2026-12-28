@@ -52,6 +52,11 @@ abstract interface class IMrpGateway {
 
   /// 確定待ちの実行(前回の計算で、確定も破棄もしていないもの)。無ければ null。
   Future<MrpRunResult?> openRun();
+
+  /// MRP に未反映の計画変更(キャンセル・停止・納期の変更など)の、最上位の受注明細(DB のビュー
+  /// `v_plan_change_unreflected` の `root_trans_order_detail_id`)。再MRP の範囲にする。
+  /// 重複は 1 件にまとめる。無ければ空。
+  Future<List<MrpTarget>> unreflectedTargets();
 }
 
 /// 実体が差し込まれていないときの窓口。実行すると失敗にする(確かめていない結果を出さないため)。
@@ -105,6 +110,9 @@ class UnavailableMrpGateway implements IMrpGateway {
 
   @override
   Future<MrpRunResult?> openRun() async => throw _failure;
+
+  @override
+  Future<List<MrpTarget>> unreflectedTargets() async => throw _failure;
 }
 
 /// 確認用の窓口(example・テスト用)。決めた時間だけ待ち、決めた結果または失敗を返す。
@@ -295,6 +303,15 @@ class DemoMrpGateway implements IMrpGateway {
 
   @override
   Future<MrpRunResult?> openRun() async => _open;
+
+  /// 確認用の、未反映の計画変更の最上位の受注明細。既定は空。
+  List<MrpTarget> unreflected = const [];
+
+  @override
+  Future<List<MrpTarget>> unreflectedTargets() async {
+    operations.add('unreflected');
+    return unreflected;
+  }
 
   static final demoSuggestions = <MrpSuggestion>[
     MrpSuggestion(

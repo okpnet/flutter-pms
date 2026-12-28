@@ -245,6 +245,18 @@ class ProductionPlanStrings$mrp$redo$ja {
 
 	/// ja: '受注明細を選ぶ'
 	String get pick => '受注明細を選ぶ';
+
+	/// ja: '未反映の変更を対象にする'
+	String get pickUnreflected => '未反映の変更を対象にする';
+
+	/// ja: 'MRP にまだ反映していない計画変更(キャンセル・停止・納期の変更など)がある受注明細を、対象に足します。'
+	String get pickUnreflectedNote => 'MRP にまだ反映していない計画変更(キャンセル・停止・納期の変更など)がある受注明細を、対象に足します。';
+
+	/// ja: '未反映の計画変更はありません。'
+	String get unreflectedNone => '未反映の計画変更はありません。';
+
+	/// ja: '未反映の計画変更を読み込めませんでした。'
+	String get unreflectedFailed => '未反映の計画変更を読み込めませんでした。';
 }
 
 // Path: mrp.empty
@@ -1129,6 +1141,10 @@ extension on ProductionPlanStrings {
 			'mrp.redo.targetsNote' => '指定すると、その受注明細と、その下位の資材計画だけを作り直します。指定しないときは、すべての需要が対象です。',
 			'mrp.redo.targetsAll' => '指定なし（すべての需要）',
 			'mrp.redo.pick' => '受注明細を選ぶ',
+			'mrp.redo.pickUnreflected' => '未反映の変更を対象にする',
+			'mrp.redo.pickUnreflectedNote' => 'MRP にまだ反映していない計画変更(キャンセル・停止・納期の変更など)がある受注明細を、対象に足します。',
+			'mrp.redo.unreflectedNone' => '未反映の計画変更はありません。',
+			'mrp.redo.unreflectedFailed' => '未反映の計画変更を読み込めませんでした。',
 			'mrp.run' => 'MRPを実行',
 			'mrp.running' => '計算中',
 			'mrp.elapsed' => '経過時間',

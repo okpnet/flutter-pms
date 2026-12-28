@@ -487,3 +487,16 @@ OrderDetailPlanningPage:
     - has_demand
     - stopped
     - to_plan
+
+# MRP に未反映の計画変更の、最上位の受注明細(v_plan_change_unreflected)。
+# MRP 画面の「未反映の変更を対象にする」が、再MRPの範囲(p_order_detail_ids)にする受注明細を引く。
+# 発注明細・生産計画の変更も、資材計画の親をたどった最上位の受注明細になる(たどれないものは NULL)。
+MrpUnreflectedRootPage:
+  kind: read
+  from: v_plan_change_unreflected
+  filter: true
+  columns:
+    - trans_plan_change_id
+    - change_at
+    - root_trans_order_detail_id
+    - root_symbol

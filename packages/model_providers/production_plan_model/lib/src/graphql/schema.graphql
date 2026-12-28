@@ -560,6 +560,30 @@ enum VOrderDetailPlanningsOrderBy {
   PRIMARY_KEY_DESC
 }
 
+enum VPlanChangeUnreflectedsOrderBy {
+  NATURAL
+  TRANS_PLAN_CHANGE_ID_ASC
+  TRANS_PLAN_CHANGE_ID_DESC
+  SYMBOL_ASC
+  SYMBOL_DESC
+  CHANGE_AT_ASC
+  CHANGE_AT_DESC
+  TRANS_ORDER_DETAIL_ID_ASC
+  TRANS_ORDER_DETAIL_ID_DESC
+  TRANS_PURCHASE_DETAIL_ID_ASC
+  TRANS_PURCHASE_DETAIL_ID_DESC
+  TRANS_OPERATIONS_PLAN_ID_ASC
+  TRANS_OPERATIONS_PLAN_ID_DESC
+  STAFF_ID_ASC
+  STAFF_ID_DESC
+  ROOT_TRANS_ORDER_DETAIL_ID_ASC
+  ROOT_TRANS_ORDER_DETAIL_ID_DESC
+  ROOT_SYMBOL_ASC
+  ROOT_SYMBOL_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
 enum VResourcePlanCoveragesOrderBy {
   NATURAL
   TRANS_RESOURCE_PLAN_ID_ASC
@@ -815,6 +839,7 @@ type Query {
   allVMrpSuggestions(first: Int, offset: Int, orderBy: [VMrpSuggestionsOrderBy!] = [PRIMARY_KEY_ASC], filter: VMrpSuggestionFilter): VMrpSuggestionsConnection
   allVOperationsPlanUnreserveds(first: Int, offset: Int, orderBy: [VOperationsPlanUnreservedsOrderBy!] = [PRIMARY_KEY_ASC], filter: VOperationsPlanUnreservedFilter): VOperationsPlanUnreservedsConnection
   allVOrderDetailPlannings(first: Int, offset: Int, orderBy: [VOrderDetailPlanningsOrderBy!] = [PRIMARY_KEY_ASC], filter: VOrderDetailPlanningFilter): VOrderDetailPlanningsConnection
+  allVPlanChangeUnreflecteds(first: Int, offset: Int, orderBy: [VPlanChangeUnreflectedsOrderBy!] = [PRIMARY_KEY_ASC], filter: VPlanChangeUnreflectedFilter): VPlanChangeUnreflectedsConnection
   allVResourcePlanCoverages(first: Int, offset: Int, orderBy: [VResourcePlanCoveragesOrderBy!] = [PRIMARY_KEY_ASC], filter: VResourcePlanCoverageFilter): VResourcePlanCoveragesConnection
   allVWorkPlanDeliveryCompliances(first: Int, offset: Int, orderBy: [VWorkPlanDeliveryCompliancesOrderBy!] = [PRIMARY_KEY_ASC], filter: VWorkPlanDeliveryComplianceFilter): VWorkPlanDeliveryCompliancesConnection
   transOperationsPlanByTransOperationsPlanId(transOperationsPlanId: UUID!): TransOperationsPlan
@@ -1315,6 +1340,19 @@ type VOrderDetailPlanning {
 
 type VOrderDetailPlanningsConnection {
   nodes: [VOrderDetailPlanning]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type VPlanChangeUnreflected {
+  transPlanChangeId: UUID!
+  changeAt: Datetime
+  rootTransOrderDetailId: UUID
+  rootSymbol: String
+}
+
+type VPlanChangeUnreflectedsConnection {
+  nodes: [VPlanChangeUnreflected]!
   pageInfo: PageInfo!
   totalCount: Int!
 }
@@ -3278,6 +3316,25 @@ input VOrderDetailPlanningFilter {
   and: [VOrderDetailPlanningFilter!]
   or: [VOrderDetailPlanningFilter!]
   not: VOrderDetailPlanningFilter
+}
+
+input VPlanChangeUnreflectedFilter {
+  transPlanChangeId: UUIDFilter
+  symbol: StringFilter
+  changeAt: DatetimeFilter
+  transOrderDetailId: UUIDFilter
+  transPurchaseDetailId: UUIDFilter
+  transOperationsPlanId: UUIDFilter
+  staffId: UUIDFilter
+  rootTransOrderDetailId: UUIDFilter
+  rootSymbol: StringFilter
+  transPlanChangeByTransPlanChangeIdExists: Boolean
+  transOrderDetailByTransOrderDetailIdExists: Boolean
+  transPurchaseDetailByTransPurchaseDetailIdExists: Boolean
+  transOperationsPlanByTransOperationsPlanIdExists: Boolean
+  and: [VPlanChangeUnreflectedFilter!]
+  or: [VPlanChangeUnreflectedFilter!]
+  not: VPlanChangeUnreflectedFilter
 }
 
 input VResourcePlanCoverageFilter {
