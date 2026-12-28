@@ -1039,6 +1039,8 @@ class _EntityEditPageState extends State<EntityEditPage> {
     return DropdownButtonFormField<String>(
       key: ValueKey('${f.key}:${options.length}'),
       initialValue: value,
+      // 選択肢の名称が長くても、項目の幅に収める(はみ出さない)
+      isExpanded: true,
       items: items,
       decoration: InputDecoration(errorText: _error(f.key)),
       onChanged: enabled ? (v) => _onReferenceChanged(f, v ?? '') : null,

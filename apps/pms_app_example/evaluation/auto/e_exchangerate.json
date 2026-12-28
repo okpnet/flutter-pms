@@ -6,22 +6,18 @@
       "width": 390.0,
       "height": 800.0,
       "findings": {
-        "list": "A RenderFlex overflowed by 901 pixels on the right."
+        "list": "A RenderFlex overflowed by 90 pixels on the right."
       }
     },
     "tablet": {
       "width": 820.0,
       "height": 1180.0,
-      "findings": {
-        "list": "A RenderFlex overflowed by 493 pixels on the right."
-      }
+      "findings": {}
     },
     "pc": {
       "width": 1280.0,
       "height": 800.0,
-      "findings": {
-        "list": "A RenderFlex overflowed by 56 pixels on the right."
-      }
+      "findings": {}
     }
   }
 }

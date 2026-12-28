@@ -6,8 +6,7 @@
       "width": 390.0,
       "height": 800.0,
       "findings": {
-        "list": "A RenderFlex overflowed by 127 pixels on the right.",
-        "new": "Multiple exceptions (65) were detected during the running of the current test, and at least one was unexpected."
+        "new": "A RenderFlex overflowed by 60 pixels on the right."
       }
     },
     "tablet": {

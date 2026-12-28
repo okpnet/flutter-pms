@@ -5,17 +5,12 @@
     "mobile": {
       "width": 390.0,
       "height": 800.0,
-      "findings": {
-        "list": "A RenderFlex overflowed by 459 pixels on the right.",
-        "new": "A RenderFlex overflowed by 108 pixels on the right."
-      }
+      "findings": {}
     },
     "tablet": {
       "width": 820.0,
       "height": 1180.0,
-      "findings": {
-        "list": "A RenderFlex overflowed by 50 pixels on the right."
-      }
+      "findings": {}
     },
     "pc": {
       "width": 1280.0,

@@ -101,16 +101,23 @@ class _ConditionEditorState extends State<ConditionEditor> {
             ),
           ),
           if (_operator == ConditionOperator.yesNo)
-            SegmentedButton<bool>(
-              segments: [
-                ButtonSegment(value: true, label: Text(t.yes)),
-                ButtonSegment(value: false, label: Text(t.no)),
-              ],
-              selected: {_yes},
-              onSelectionChanged: (s) {
-                setState(() => _yes = s.first);
-                _write();
-              },
+            // 幅が足りないとき(狭い項目)は、はみ出さずに縮める
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: SegmentedButton<bool>(
+                  segments: [
+                    ButtonSegment(value: true, label: Text(t.yes)),
+                    ButtonSegment(value: false, label: Text(t.no)),
+                  ],
+                  selected: {_yes},
+                  onSelectionChanged: (s) {
+                    setState(() => _yes = s.first);
+                    _write();
+                  },
+                ),
+              ),
             )
           else ...[
             Expanded(

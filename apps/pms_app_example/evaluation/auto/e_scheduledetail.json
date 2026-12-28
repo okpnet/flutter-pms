@@ -5,9 +5,7 @@
     "mobile": {
       "width": 390.0,
       "height": 800.0,
-      "findings": {
-        "new": "Multiple exceptions (53) were detected during the running of the current test, and at least one was unexpected."
-      }
+      "findings": {}
     },
     "tablet": {
       "width": 820.0,

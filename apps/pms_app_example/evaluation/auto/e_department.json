@@ -6,7 +6,6 @@
       "width": 390.0,
       "height": 800.0,
       "findings": {
-        "list": "A RenderFlex overflowed by 127 pixels on the right.",
         "new": "A RenderFlex overflowed by 60 pixels on the right."
       }
     },

@@ -99,12 +99,14 @@ class LedgerFrame extends StatelessWidget {
                   children: [
                     Padding(
                       padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
-                      child: Row(
+                      // 操作が多く 1 行に収まらないときは、折り返す(はみ出さない)
+                      child: Wrap(
+                        alignment: WrapAlignment.end,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        runSpacing: 8,
                         children: [
                           // 画面の見出しと重ねないため、カードには見出しを付けない(検索・操作を右に寄せる余白だけ)
-                          const Expanded(
-                            child: SizedBox.shrink(key: ValueKey('listHeader')),
-                          ),
+                          const SizedBox.shrink(key: ValueKey('listHeader')),
                           if (searchHint != null) ...[
                             SizedBox(
                               width: searchWidth,
