@@ -23522,8 +23522,17 @@ BEGIN
                         v_target - make_interval(secs => (COALESCE(s.insp_h, 0) * 3600)::double precision),
                         s.avail_at - make_interval(secs => (COALESCE(s.insp_h, 0) * 3600)::double precision),
                         s.pd_id,
-                        CASE WHEN s.avail_at::date > v_target::date THEN '納期の前倒しが必要です。仕入先と調整のうえ採用してください'
-                             ELSE '納期を後ろへずらせます' END,
+                        CONCAT_WS(' / ',
+                            -- 手で変えた納期(計画変更に、今の納期と同じ new_date の記録がある)は、上書きになることを示す
+                            (SELECT '手で変更した納期です(' || to_char(pc.new_date, 'YYYY-MM-DD HH24:MI') || '。'
+                                    || to_char(pc.change_at, 'YYYY-MM-DD') || ' に変更)。採用すると、その変更を上書きします'
+                             FROM tests.trans_plan_change AS pc
+                             INNER JOIN tests.trans_purchase_detail AS cur ON cur.trans_purchase_detail_id = pc.trans_purchase_detail_id
+                             WHERE pc.trans_purchase_detail_id = s.pd_id AND pc.new_date IS NOT NULL AND pc.remove IS FALSE
+                               AND pc.new_date = cur.period
+                             ORDER BY pc.change_at DESC LIMIT 1),
+                            CASE WHEN s.avail_at::date > v_target::date THEN '納期の前倒しが必要です。仕入先と調整のうえ採用してください'
+                                 ELSE '納期を後ろへずらせます' END),
                         v_staff, v_staff_hist);
 
                 ELSIF s.kind = 3 AND (v_resched OR v_switch OR v_broken) THEN
