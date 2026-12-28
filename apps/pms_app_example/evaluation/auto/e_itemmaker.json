@@ -1,0 +1,21 @@
+{
+  "id": "e_itemmaker",
+  "path": "/e/itemmaker",
+  "sizes": {
+    "mobile": {
+      "width": 390.0,
+      "height": 800.0,
+      "findings": {}
+    },
+    "tablet": {
+      "width": 820.0,
+      "height": 1180.0,
+      "findings": {}
+    },
+    "pc": {
+      "width": 1280.0,
+      "height": 800.0,
+      "findings": {}
+    }
+  }
+}

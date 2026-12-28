@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:loadux_lib/loadux_lib.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/manual_approval.dart';
@@ -103,7 +104,7 @@ class _PdfDialogState extends ConsumerState<_PdfDialog> {
               const SizedBox(height: 12),
               Row(
                 children: [
-                  const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)),
+                  const LoadingIndicator(size: 16, strokeWidth: 2),
                   const SizedBox(width: 8),
                   Text(s.pdf.building),
                 ],

@@ -1,4 +1,5 @@
 import 'package:entity_screens/entity_screens.dart';
+import 'package:loadux_lib/loadux_lib.dart';
 import 'package:feature_shared/feature_shared.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -298,7 +299,7 @@ class _ProductionOrderSectionState
                 ),
               const SizedBox(height: 12),
               if (!_loaded)
-                const Center(child: CircularProgressIndicator())
+                const LoadingIndicator.centered()
               else if (_failed)
                 Text(
                   s.loadFailed,

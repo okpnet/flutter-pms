@@ -1,0 +1,26 @@
+{
+  "id": "e_audit",
+  "path": "/e/audit",
+  "sizes": {
+    "mobile": {
+      "width": 390.0,
+      "height": 800.0,
+      "findings": {
+        "list": "A RenderFlex overflowed by 459 pixels on the right.",
+        "new": "Multiple exceptions (47) were detected during the running of the current test, and at least one was unexpected."
+      }
+    },
+    "tablet": {
+      "width": 820.0,
+      "height": 1180.0,
+      "findings": {
+        "list": "A RenderFlex overflowed by 50 pixels on the right."
+      }
+    },
+    "pc": {
+      "width": 1280.0,
+      "height": 800.0,
+      "findings": {}
+    }
+  }
+}

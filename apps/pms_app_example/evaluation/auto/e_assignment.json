@@ -1,0 +1,23 @@
+{
+  "id": "e_assignment",
+  "path": "/e/assignment",
+  "sizes": {
+    "mobile": {
+      "width": 390.0,
+      "height": 800.0,
+      "findings": {
+        "new": "Multiple exceptions (52) were detected during the running of the current test, and at least one was unexpected."
+      }
+    },
+    "tablet": {
+      "width": 820.0,
+      "height": 1180.0,
+      "findings": {}
+    },
+    "pc": {
+      "width": 1280.0,
+      "height": 800.0,
+      "findings": {}
+    }
+  }
+}

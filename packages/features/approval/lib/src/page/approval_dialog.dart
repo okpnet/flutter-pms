@@ -1,4 +1,5 @@
 import 'package:flgtable_lib/flgtable_lib.dart';
+import 'package:loadux_lib/loadux_lib.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -173,7 +174,7 @@ class _ApprovalDialogState extends ConsumerState<_ApprovalDialog> {
             ),
             if (_busy) ...[
               const SizedBox(height: 10),
-              Row(children: [const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)), const SizedBox(width: 8), Text(s.dialog.busy)]),
+              Row(children: [const LoadingIndicator(size: 16, strokeWidth: 2), const SizedBox(width: 8), Text(s.dialog.busy)]),
             ],
           ],
         ),

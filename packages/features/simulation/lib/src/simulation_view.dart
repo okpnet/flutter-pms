@@ -1,4 +1,5 @@
 import 'package:app_shell/app_shell.dart' show ScreenScaffold;
+import 'package:loadux_lib/loadux_lib.dart';
 import 'package:factory_sim/factory_sim.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -54,7 +55,7 @@ class SimulationView extends ScreenView<SimulationViewModel> {
                 Tab(text: context.label('sim.tab.settings')),
               ],
             ),
-            if (vm.isBusy) const LinearProgressIndicator(),
+            if (vm.isBusy) const LoadingBar(),
             _ErrorLine(vm: vm),
             Expanded(
               child: TabBarView(

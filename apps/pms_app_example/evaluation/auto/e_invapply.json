@@ -1,0 +1,26 @@
+{
+  "id": "e_invapply",
+  "path": "/e/invapply",
+  "sizes": {
+    "mobile": {
+      "width": 390.0,
+      "height": 800.0,
+      "findings": {
+        "list": "A RenderFlex overflowed by 459 pixels on the right.",
+        "new": "A RenderFlex overflowed by 60 pixels on the right."
+      }
+    },
+    "tablet": {
+      "width": 820.0,
+      "height": 1180.0,
+      "findings": {
+        "list": "A RenderFlex overflowed by 50 pixels on the right."
+      }
+    },
+    "pc": {
+      "width": 1280.0,
+      "height": 800.0,
+      "findings": {}
+    }
+  }
+}

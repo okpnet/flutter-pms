@@ -1,0 +1,3 @@
+tags:
+  # 評価の観点の総当たり(test/viewpoints_test.dart)。時間がかかるため、環境変数 PMS_VIEWPOINTS=1 のときだけ実行する
+  viewpoints:

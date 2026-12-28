@@ -45,6 +45,9 @@ cd apps\pms_app_example; flutter run -d windows
 ## テスト(評価)
 `flutter test`(サーバーに接続しない)。`test/navigation_session_test.dart`(遷移・セッション切れ・接続断・メンテナンス)、`test/shell_evaluation_test.dart`(テーマ・ログインユーザー・ファイル・権限・メニュー)、`test/evaluation_files_test.dart`(評価の方式のテスト: モデルのツリー・評価の記録の規則・追記だけのファイルの読み書き・実際の画面のファイルがいまのモデルと実体の定義に一致すること)、`test/evaluation_panel_test.dart`(評価パネル)。評価の結果と指摘は `doc/contents/evaluation.md`(Issue は `issue/202611.md#D_20261117_0002`)。画面の見た目の確認は利用者が行う。
 
+### 評価の観点の検査(見切れの総当たり)
+`test/viewpoints_test.dart`(タグ `viewpoints`)は、評価の対象の画面を 3 つの大きさ(モバイル 390×800・タブレット 820×1180・PC 1280×800)で開き、描画の溢れ・例外を集める。通常の `flutter test` では動かさず、環境変数 `PMS_VIEWPOINTS=1` のときだけ実行する(`PMS_VIEWPOINTS_WRITE=1` で、結果を `evaluation/auto/<id>.json` に書く)。機械の結果は参考で、評価の記録(C / NC)には混ぜない。読み込みの円・バーの直接使用の検出は `loadux_lib` のテスト。決定の経緯は `issue/20261228_0001.md`、結果は `doc/log/20261228_0002.md`。
+
 ## 規則: プロジェクト間をまたぐ指示
 指示や実装が、プロジェクト(アプリ・ライブラリ)をまたいで行われるときの`issue`・`doc/log`の扱い。
 1.  指示をしたプロジェクト

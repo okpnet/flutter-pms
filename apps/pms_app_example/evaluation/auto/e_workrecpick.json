@@ -1,0 +1,23 @@
+{
+  "id": "e_workrecpick",
+  "path": "/e/workrecpick",
+  "sizes": {
+    "mobile": {
+      "width": 390.0,
+      "height": 800.0,
+      "findings": {
+        "list": "A RenderFlex overflowed by 357 pixels on the right."
+      }
+    },
+    "tablet": {
+      "width": 820.0,
+      "height": 1180.0,
+      "findings": {}
+    },
+    "pc": {
+      "width": 1280.0,
+      "height": 800.0,
+      "findings": {}
+    }
+  }
+}
