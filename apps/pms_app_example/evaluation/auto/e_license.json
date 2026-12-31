@@ -47,5 +47,16 @@
   "saving": {
     "reached": false,
     "problems": []
+  },
+  "dialogs": {
+    "mobile": {
+      "delete": []
+    },
+    "tablet": {
+      "delete": []
+    },
+    "pc": {
+      "delete": []
+    }
   }
 }

@@ -47,5 +47,16 @@
   "saving": {
     "reached": false,
     "problems": []
+  },
+  "dialogs": {
+    "mobile": {
+      "confirmSave": []
+    },
+    "tablet": {
+      "confirmSave": []
+    },
+    "pc": {
+      "confirmSave": []
+    }
   }
 }

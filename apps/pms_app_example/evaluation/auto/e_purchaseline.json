@@ -42,5 +42,10 @@
   "saving": {
     "reached": false,
     "problems": []
+  },
+  "dialogs": {
+    "mobile": {},
+    "tablet": {},
+    "pc": {}
   }
 }

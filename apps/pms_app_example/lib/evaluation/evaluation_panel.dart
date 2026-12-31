@@ -430,6 +430,17 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
       final p = (saving['problems'] as List).cast<String>();
       lines.add('保存の実行中: ${p.isEmpty ? '問題なし' : p.join('・')}');
     }
+    final dialogs = (a['dialogs'] as Map?)?.cast<String, dynamic>() ?? const {};
+    for (final e in dialogs.entries) {
+      final f = (e.value as Map).cast<String, dynamic>();
+      if (f.isEmpty) continue;
+      final bad = [
+        for (final x in f.entries)
+          if ((x.value as List).isNotEmpty)
+            '${x.key == 'delete' ? '削除の確認' : '実行の確認'}: ${(x.value as List).join('・')}',
+      ];
+      lines.add('ダイアログ ${e.key}: ${bad.isEmpty ? '問題なし' : bad.join(' / ')}');
+    }
     if (lines.isEmpty) return const SizedBox.shrink();
     return ExpansionTile(
       key: ValueKey('auto:$id'),
