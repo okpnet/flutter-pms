@@ -17,5 +17,19 @@
       "height": 800.0,
       "findings": {}
     }
+  },
+  "loadingOpen": {
+    "mobile": {
+      "seenLoading": true,
+      "problems": []
+    },
+    "tablet": {
+      "seenLoading": true,
+      "problems": []
+    },
+    "pc": {
+      "seenLoading": true,
+      "problems": []
+    }
   }
 }

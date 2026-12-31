@@ -416,6 +416,15 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
       ];
       lines.add('読み込み中 ${e.key}: ${bad.isEmpty ? '問題なし' : bad.join(' / ')}');
     }
+    final open =
+        (a['loadingOpen'] as Map?)?.cast<String, dynamic>() ?? const {};
+    for (final e in open.entries) {
+      final v = (e.value as Map).cast<String, dynamic>();
+      final p = (v['problems'] as List).cast<String>();
+      lines.add(
+        '読み込み中(開いた直後) ${e.key}: ${p.isEmpty ? (v['seenLoading'] == true ? '問題なし' : '読み込み中は出なかった') : p.join('・')}',
+      );
+    }
     if (lines.isEmpty) return const SizedBox.shrink();
     return ExpansionTile(
       key: ValueKey('auto:$id'),
