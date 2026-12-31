@@ -48,6 +48,8 @@ dev_dependencies:
   flutter_lints: ^6.0.0 # Managed by Melos, change it in the bootstrap config of the root pubspec.yaml
   entity_screens:
     path: ../../packages/ui/entity_screens
+  flgtable_lib:
+    path: ../../packages/ui/flgtable_lib
   data_strategist:
     path: ../../packages/foundation/data_strategist
   loadux_lib:

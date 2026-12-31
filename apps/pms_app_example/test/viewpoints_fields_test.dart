@@ -13,6 +13,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:entity_screens/entity_screens.dart';
+import 'package:flgtable_lib/flgtable_lib.dart' show FlgTable;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -39,6 +40,18 @@ Set<String> _rendered(WidgetTester tester) {
   }
   return out;
 }
+
+/// 入力欄のラベル(必須の * は除く)。
+List<String> _decoratorLabels(WidgetTester tester) => [
+  for (final w in tester.widgetList<InputDecorator>(
+    find.byType(InputDecorator),
+  ))
+    if (w.decoration.labelText != null && w.decoration.labelText!.isNotEmpty)
+      w.decoration.labelText!.replaceAll(RegExp(r'\s*\*$'), '').trim(),
+];
+
+/// 台帳に出る共通の列(更新日時・更新者。定義の項目ではなく、台帳が足す)。
+const commonColumns = <String>{entityUpdateAtKey, entityUpdaterKey};
 
 bool _shown(Set<String> rendered, String label) =>
     rendered.contains(label) ||
@@ -82,7 +95,19 @@ void main() {
                     !_shown(rendered, scope.labels.field(key, f.key)))
                   f.key,
             ];
+            // 不要: 描かれた列のうち、定義に無い項目(更新日時・更新者・ID などの共通の列は除く)
+            final known = {for (final f in def.fields) f.key, ...commonColumns};
+            final tables = find.byType(FlgTable<EntityRecord>);
+            final extra = [
+              if (tables.evaluate().isNotEmpty)
+                for (final c
+                    in tester
+                        .widget<FlgTable<EntityRecord>>(tables.first)
+                        .columns)
+                  if (c.visible && !known.contains(c.key)) c.key,
+            ];
             found['list'] = {
+              'extra': extra,
               'checked': def.fields.where((f) => f.inList && !f.hidden).length,
               'missing': missing,
             };
@@ -104,7 +129,16 @@ void main() {
                     !_shown(rendered, scope.labels.field(key, f.key)))
                   f.key,
             ];
+            // 不要: 入力欄のラベルのうち、定義のどの項目の名称にも当たらないもの
+            final names = [
+              for (final f in def.fields) scope.labels.field(key, f.key),
+            ];
+            final extra = [
+              for (final l in _decoratorLabels(tester))
+                if (!names.any((n) => l.contains(n) || n.contains(l))) l,
+            ];
             found['edit'] = {
+              'extra': extra,
               'checked': def.fields.where((f) => f.inEdit && !f.hidden).length,
               'missing': missing,
             };
@@ -128,7 +162,9 @@ void main() {
       final bad = {
         for (final r in results.entries)
           if ((r.value['fields']! as Map).values.any(
-            (v) => ((v! as Map)['missing']! as List).isNotEmpty,
+            (v) =>
+                ((v! as Map)['missing']! as List).isNotEmpty ||
+                ((v)['extra']! as List).isNotEmpty,
           ))
             r.key: r.value['fields'],
       };

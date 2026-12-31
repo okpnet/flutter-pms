@@ -20,10 +20,12 @@
   },
   "fields": {
     "list": {
+      "extra": [],
       "checked": 10,
       "missing": []
     },
     "edit": {
+      "extra": [],
       "checked": 10,
       "missing": []
     }

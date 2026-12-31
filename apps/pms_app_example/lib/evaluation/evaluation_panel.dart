@@ -399,8 +399,11 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
     for (final e in fields.entries) {
       final m = ((e.value as Map)['missing'] as List).cast<String>();
       final n = (e.value as Map)['checked'];
+      final x =
+          ((e.value as Map)['extra'] as List?)?.cast<String>() ??
+          const <String>[];
       lines.add(
-        '項目 ${e.key == 'list' ? '台帳' : '編集'}: ${m.isEmpty ? 'モレなし($n 件を突き合わせ)' : 'モレ ${m.join('・')}'}',
+        '項目 ${e.key == 'list' ? '台帳' : '編集'}: ${m.isEmpty ? 'モレなし($n 件を突き合わせ)' : 'モレ ${m.join('・')}'}${x.isEmpty ? '' : ' / 不要 ${x.join('・')}'}',
       );
     }
     final loading = (a['loading'] as Map?)?.cast<String, dynamic>() ?? const {};
