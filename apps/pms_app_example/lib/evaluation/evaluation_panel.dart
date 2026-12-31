@@ -403,6 +403,16 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
         '項目 ${e.key == 'list' ? '台帳' : '編集'}: ${m.isEmpty ? 'モレなし($n 件を突き合わせ)' : 'モレ ${m.join('・')}'}',
       );
     }
+    final loading = (a['loading'] as Map?)?.cast<String, dynamic>() ?? const {};
+    for (final e in loading.entries) {
+      final f = (e.value as Map).cast<String, dynamic>();
+      final bad = [
+        for (final x in f.entries)
+          if ((x.value as List).isNotEmpty)
+            '${x.key == 'list' ? '台帳' : '新規'}: ${(x.value as List).join('・')}',
+      ];
+      lines.add('読み込み中 ${e.key}: ${bad.isEmpty ? '問題なし' : bad.join(' / ')}');
+    }
     if (lines.isEmpty) return const SizedBox.shrink();
     return ExpansionTile(
       key: ValueKey('auto:$id'),

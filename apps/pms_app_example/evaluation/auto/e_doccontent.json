@@ -23,5 +23,19 @@
       "checked": 10,
       "missing": []
     }
+  },
+  "loading": {
+    "mobile": {
+      "list": [],
+      "new": []
+    },
+    "tablet": {
+      "list": [],
+      "new": []
+    },
+    "pc": {
+      "list": [],
+      "new": []
+    }
   }
 }
