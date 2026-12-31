@@ -371,36 +371,49 @@ class _CalendarViewState<T> extends State<CalendarView<T>> {
     );
   }
 
-  Widget _header(ThemeData theme) => Row(
-    children: [
-      IconButton(
-        key: const ValueKey('calendarPrev'),
-        tooltip: widget.labels.previousMonth,
-        icon: const Icon(Icons.chevron_left),
-        onPressed: () => _move(-1),
-      ),
-      Text(
-        widget.labels.monthTitle(_month),
-        key: const ValueKey('calendarTitle'),
-        style: theme.textTheme.titleLarge?.copyWith(
-          fontWeight: FontWeight.w700,
+  Widget _header(ThemeData theme) => LayoutBuilder(
+    builder: (context, box) {
+      final left = <Widget>[
+        IconButton(
+          key: const ValueKey('calendarPrev'),
+          tooltip: widget.labels.previousMonth,
+          icon: const Icon(Icons.chevron_left),
+          onPressed: () => _move(-1),
         ),
-      ),
-      IconButton(
-        key: const ValueKey('calendarNext'),
-        tooltip: widget.labels.nextMonth,
-        icon: const Icon(Icons.chevron_right),
-        onPressed: () => _move(1),
-      ),
-      TextButton(
-        key: const ValueKey('calendarToday'),
-        onPressed: _goToday,
-        child: Text(widget.labels.today),
-      ),
-      const Spacer(),
-      // 幅が足りないときは縮む(はみ出さない)
-      if (widget.header != null) Flexible(child: widget.header!),
-    ],
+        Text(
+          widget.labels.monthTitle(_month),
+          key: const ValueKey('calendarTitle'),
+          style: theme.textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        IconButton(
+          key: const ValueKey('calendarNext'),
+          tooltip: widget.labels.nextMonth,
+          icon: const Icon(Icons.chevron_right),
+          onPressed: () => _move(1),
+        ),
+        TextButton(
+          key: const ValueKey('calendarToday'),
+          onPressed: _goToday,
+          child: Text(widget.labels.today),
+        ),
+      ];
+      // 狭い幅では折り返す(はみ出さない)。広い幅は左に操作・右に追加の見出し
+      if (box.maxWidth < 640) {
+        return Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [...left, if (widget.header != null) widget.header!],
+        );
+      }
+      return Row(
+        children: [
+          ...left,
+          const Spacer(),
+          if (widget.header != null) Flexible(child: widget.header!),
+        ],
+      );
+    },
   );
 
   Color _weekdayColor(CalendarTheme t, int weekday, ThemeData theme) =>
@@ -554,11 +567,15 @@ class _CalendarViewState<T> extends State<CalendarView<T>> {
             children: [
               Row(
                 children: [
-                  Text(
-                    '${date.day}',
-                    style: theme.textTheme.labelLarge?.copyWith(
-                      color: numberColor,
-                      fontWeight: FontWeight.w700,
+                  Flexible(
+                    child: Text(
+                      '${date.day}',
+                      softWrap: false,
+                      overflow: TextOverflow.clip,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: numberColor,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
                   if (day.label.isNotEmpty && day.holiday) ...[

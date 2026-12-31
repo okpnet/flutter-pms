@@ -76,84 +76,115 @@ class LedgerFrame extends StatelessWidget {
     final theme = Theme.of(context);
     final hasHeader = searchHint != null || actions.isNotEmpty;
     return LayoutBuilder(
-      builder: (context, constraints) => Align(
-        alignment: Alignment.topCenter,
-        child: SizedBox(
-          // 内容の幅は、見出しの枠(ScreenScaffold)が決める
-          width: constraints.maxWidth,
-          child: Padding(
-            padding: padding,
-            child: SizedBox(
-              height:
-                  height ??
-                  cardHeight(
-                    constraints.maxHeight,
-                    _unknownRows,
-                    extra: extraHeight,
-                  ),
-              child: Card(
-                margin: EdgeInsets.zero,
-                clipBehavior: Clip.antiAlias,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
-                      // 操作が多く 1 行に収まらないときは、折り返す(はみ出さない)
-                      child: Wrap(
-                        alignment: WrapAlignment.end,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        runSpacing: 8,
-                        children: [
-                          // 画面の見出しと重ねないため、カードには見出しを付けない(検索・操作を右に寄せる余白だけ)
-                          const SizedBox.shrink(key: ValueKey('listHeader')),
-                          if (searchHint != null) ...[
-                            SizedBox(
-                              width: searchWidth,
-                              child: TextField(
-                                key: searchKey ?? const ValueKey('listSearch'),
-                                decoration: InputDecoration(
-                                  prefixIcon: const Icon(Icons.search),
-                                  hintText: searchHint,
-                                  isDense: true,
+      builder: (context, constraints) {
+        final cardH =
+            height ??
+            cardHeight(constraints.maxHeight, _unknownRows, extra: extraHeight);
+        return Align(
+          alignment: Alignment.topCenter,
+          child: SizedBox(
+            // 内容の幅は、見出しの枠(ScreenScaffold)が決める
+            width: constraints.maxWidth,
+            child: Padding(
+              padding: padding,
+              child: SizedBox(
+                height: cardH,
+                child: Card(
+                  margin: EdgeInsets.zero,
+                  clipBehavior: Clip.antiAlias,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      // 見出し・件数・チップが多い(狭い幅で折り返す)ときも、表の高さを残す(上は半分まで。超えたらスクロール)
+                      ConstrainedBox(
+                        constraints: BoxConstraints(maxHeight: cardH / 2),
+                        child: SingleChildScrollView(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.fromLTRB(
+                                  20,
+                                  16,
+                                  20,
+                                  4,
                                 ),
-                                onChanged: onSearchChanged,
-                              ).toSearch(context),
-                            ),
-                            if (actions.isNotEmpty) const SizedBox(width: 12),
-                          ],
-                          for (var i = 0; i < actions.length; i++) ...[
-                            if (i > 0) const SizedBox(width: 8),
-                            actions[i],
-                          ],
-                        ],
-                      ),
-                    ),
-                    if (countText != null)
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-                        child: Text(
-                          countText!,
-                          key: const ValueKey('listCount'),
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant,
+                                // 操作が多く 1 行に収まらないときは、折り返す(はみ出さない)
+                                child: Wrap(
+                                  alignment: WrapAlignment.end,
+                                  crossAxisAlignment: WrapCrossAlignment.center,
+                                  runSpacing: 8,
+                                  children: [
+                                    // 画面の見出しと重ねないため、カードには見出しを付けない(検索・操作を右に寄せる余白だけ)
+                                    const SizedBox.shrink(
+                                      key: ValueKey('listHeader'),
+                                    ),
+                                    if (searchHint != null) ...[
+                                      SizedBox(
+                                        width: searchWidth,
+                                        child: TextField(
+                                          key:
+                                              searchKey ??
+                                              const ValueKey('listSearch'),
+                                          decoration: InputDecoration(
+                                            prefixIcon: const Icon(
+                                              Icons.search,
+                                            ),
+                                            hintText: searchHint,
+                                            isDense: true,
+                                          ),
+                                          onChanged: onSearchChanged,
+                                        ).toSearch(context),
+                                      ),
+                                      if (actions.isNotEmpty)
+                                        const SizedBox(width: 12),
+                                    ],
+                                    for (
+                                      var i = 0;
+                                      i < actions.length;
+                                      i++
+                                    ) ...[
+                                      if (i > 0) const SizedBox(width: 8),
+                                      actions[i],
+                                    ],
+                                  ],
+                                ),
+                              ),
+                              if (countText != null)
+                                Padding(
+                                  padding: const EdgeInsets.fromLTRB(
+                                    20,
+                                    0,
+                                    20,
+                                    12,
+                                  ),
+                                  child: Text(
+                                    countText!,
+                                    key: const ValueKey('listCount'),
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      color: theme.colorScheme.onSurfaceVariant,
+                                    ),
+                                  ),
+                                )
+                              else if (hasHeader)
+                                const SizedBox(height: 12),
+                              ?chips,
+                            ],
                           ),
                         ),
-                      )
-                    else if (hasHeader)
-                      const SizedBox(height: 12),
-                    ?chips,
-                    const Divider(height: 1),
-                    ?actionBar,
-                    Expanded(child: body),
-                    ?footer,
-                  ],
+                      ),
+                      const Divider(height: 1),
+                      ?actionBar,
+                      Expanded(child: body),
+                      ?footer,
+                    ],
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }

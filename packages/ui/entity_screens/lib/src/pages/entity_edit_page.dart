@@ -1053,6 +1053,7 @@ class _EntityEditPageState extends State<EntityEditPage> {
     return DropdownButtonFormField<String>(
       key: ValueKey('parent:${_parentOptions.length}'),
       initialValue: value,
+      isExpanded: true,
       items: [
         DropdownMenuItem(value: '', child: Text(strings.noParent)),
         for (final o in _parentOptions)

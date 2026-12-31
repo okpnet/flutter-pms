@@ -163,6 +163,7 @@ class _ComplaintRegisterPageState extends ConsumerState<ComplaintRegisterPage> {
                 const SizedBox(height: 16),
                 DropdownButtonFormField<ComplaintTarget>(
                   key: const Key('cr-kind'),
+                  isExpanded: true,
                   initialValue: _target,
                   decoration: InputDecoration(
                     labelText: s.kind,

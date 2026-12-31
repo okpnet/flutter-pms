@@ -113,7 +113,8 @@ class ScreenTitle extends StatelessWidget {
     final canPop = Navigator.of(context).canPop();
     final trail = ScreenTrail.maybeOf(context);
     // 上の文字(overline)を指定した画面は、そのまま(枠のパンくずを足さない)
-    final crumbs = overline != null && overline!.isNotEmpty && breadcrumbs.isEmpty
+    final crumbs =
+        overline != null && overline!.isNotEmpty && breadcrumbs.isEmpty
         ? const <BreadcrumbItem>[]
         : composeBreadcrumbs(
             title: title,
@@ -143,16 +144,27 @@ class ScreenTitle extends StatelessWidget {
                     muted: muted,
                   ),
                 ),
-                if (asOf != null && asOf!.isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsets.only(left: 16, bottom: 4),
-                    child: Text(
-                      asOf!,
-                      key: const ValueKey('screenAsOf'),
-                      style: muted,
-                    ),
+                // 狭い幅では、基準日・操作を折り返す(はみ出さない)
+                Flexible(
+                  child: Wrap(
+                    alignment: WrapAlignment.end,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 8,
+                    runSpacing: 4,
+                    children: [
+                      if (asOf != null && asOf!.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(left: 8, bottom: 4),
+                          child: Text(
+                            asOf!,
+                            key: const ValueKey('screenAsOf'),
+                            style: muted,
+                          ),
+                        ),
+                      ...actions,
+                    ],
                   ),
-                ...actions,
+                ),
               ],
             ),
             if (canPop)

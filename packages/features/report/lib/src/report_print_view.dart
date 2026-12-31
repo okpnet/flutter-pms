@@ -6,7 +6,13 @@ import 'package:go_router/go_router.dart';
 import 'package:report_view/report_view.dart';
 import 'package:screen_mvvm/screen_mvvm.dart';
 
-import '../report_api.dart' show reportActionPrint, reportActionQuery, reportKindQuery, reportKindRecord, reportParamPrefix;
+import '../report_api.dart'
+    show
+        reportActionPrint,
+        reportActionQuery,
+        reportKindQuery,
+        reportKindRecord,
+        reportParamPrefix;
 import 'report_print_view_model.dart';
 import 'report_services.dart';
 
@@ -27,31 +33,41 @@ class ReportScreen extends ConsumerWidget {
     final path = (query['path'] ?? '').isEmpty ? null : query['path'];
     final record = query[reportKindQuery] == reportKindRecord;
     // 利用者の選択の記憶・標準の探索は、画面と種類ごと
-    final memoryKey = path == null ? null : entityReportStoreKey(path, record: record);
+    final memoryKey = path == null
+        ? null
+        : entityReportStoreKey(path, record: record);
     final params = {
       for (final e in query.entries)
-        if (e.key.startsWith(reportParamPrefix)) e.key.substring(reportParamPrefix.length): e.value,
+        if (e.key.startsWith(reportParamPrefix))
+          e.key.substring(reportParamPrefix.length): e.value,
     };
     return ScreenBinder<ReportPrintViewModel>(
-      create: () => ReportPrintViewModel(
-        source: ref.read(reportSourceFactoryProvider)(path, params, record: record),
-        accessPath: path,
-        memoryKey: memoryKey,
-        initialReportId: query['id'],
-        printAfterLoad: query[reportActionQuery] == reportActionPrint,
-        rememberedId: memoryKey == null ? null : ref.read(reportSelectionProvider)[memoryKey],
-        onChosen: ref.read(reportSelectionProvider.notifier).select,
-        gateway: ref.read(reportMasterGatewayProvider),
-        canManage: ref.read(reportCanManageProvider),
-        saver: ref.read(reportPdfSaverProvider),
-        printer: ref.read(reportPrinterProvider),
-        loadFonts: ref.read(reportFontsProvider),
-        // アプリの指定は、使うたびに最新の値を読む(設定の復元・画面での選択)
-        appPrinter: () => ref.read(reportAppPrinterProvider),
-        language: language,
-      )
-        ..reload()
-        ..refreshPrinters(),
+      create: () =>
+          ReportPrintViewModel(
+              source: ref.read(reportSourceFactoryProvider)(
+                path,
+                params,
+                record: record,
+              ),
+              accessPath: path,
+              memoryKey: memoryKey,
+              initialReportId: query['id'],
+              printAfterLoad: query[reportActionQuery] == reportActionPrint,
+              rememberedId: memoryKey == null
+                  ? null
+                  : ref.read(reportSelectionProvider)[memoryKey],
+              onChosen: ref.read(reportSelectionProvider.notifier).select,
+              gateway: ref.read(reportMasterGatewayProvider),
+              canManage: ref.read(reportCanManageProvider),
+              saver: ref.read(reportPdfSaverProvider),
+              printer: ref.read(reportPrinterProvider),
+              loadFonts: ref.read(reportFontsProvider),
+              // アプリの指定は、使うたびに最新の値を読む(設定の復元・画面での選択)
+              appPrinter: () => ref.read(reportAppPrinterProvider),
+              language: language,
+            )
+            ..reload()
+            ..refreshPrinters(),
       // 単体の確認(example)でも、アプリの枠の中でも動くよう、Material を持つ(透明)
       builder: (context, vm, d) => Material(
         type: MaterialType.transparency,
@@ -90,50 +106,66 @@ class ReportPrintView extends ScreenView<ReportPrintViewModel> {
     return ScreenScaffold(
       title: context.label('report.title'),
       body: Padding(
-      padding: EdgeInsets.all(d.gapL),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                SizedBox(
-                  width: 280,
-                  child: ListView(
+        padding: EdgeInsets.all(d.gapL),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              // 狭い幅では、一覧を上・プレビューを下に並べる(はみ出さない)
+              child: LayoutBuilder(
+                builder: (context, box) {
+                  final narrow = box.maxWidth < 560;
+                  return Flex(
+                    direction: narrow ? Axis.vertical : Axis.horizontal,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      ScreenPanel(
-                        titleKey: 'report.list',
-                        actions: [
-                          ActionButton(
-                            action: vm.actReload,
-                            labelKey: 'report.reload',
-                            icon: Icons.refresh,
-                          ),
-                        ],
-                        child: _List(vm: vm, d: d, uiLanguage: uiLanguage),
+                      SizedBox(
+                        width: narrow ? null : 280,
+                        height: narrow ? 260 : null,
+                        child: ListView(
+                          children: [
+                            ScreenPanel(
+                              titleKey: 'report.list',
+                              actions: [
+                                ActionButton(
+                                  action: vm.actReload,
+                                  labelKey: 'report.reload',
+                                  icon: Icons.refresh,
+                                ),
+                              ],
+                              child: _List(
+                                vm: vm,
+                                d: d,
+                                uiLanguage: uiLanguage,
+                              ),
+                            ),
+                            SizedBox(height: d.gap),
+                            _PrintSettings(
+                              vm: vm,
+                              d: d,
+                              appPrinter: appPrinter,
+                              onChanged: onAppPrinterChanged,
+                            ),
+                          ],
+                        ),
                       ),
-                      SizedBox(height: d.gap),
-                      _PrintSettings(
-                        vm: vm,
-                        d: d,
-                        appPrinter: appPrinter,
-                        onChanged: onAppPrinterChanged,
+                      SizedBox(width: d.gap, height: d.gap),
+                      Expanded(
+                        child: _Preview(
+                          vm: vm,
+                          d: d,
+                          previewBuilder: previewBuilder,
+                        ),
                       ),
                     ],
-                  ),
-                ),
-                SizedBox(width: d.gap),
-                Expanded(
-                  child: _Preview(vm: vm, d: d, previewBuilder: previewBuilder),
-                ),
-              ],
+                  );
+                },
+              ),
             ),
-          ),
-          if (vm.notice != null) _Notice(vm: vm, d: d),
-        ],
+            if (vm.notice != null) _Notice(vm: vm, d: d),
+          ],
+        ),
       ),
-    ),
     );
   }
 }
@@ -176,7 +208,10 @@ class _List extends StatelessWidget {
             title: Text(r.name.resolve(uiLanguage.split('-').first)),
             trailing: r.isStandard
                 ? Chip(
-                    label: Text(context.label('report.standard'), style: d.caption),
+                    label: Text(
+                      context.label('report.standard'),
+                      style: d.caption,
+                    ),
                     visualDensity: VisualDensity.compact,
                     backgroundColor: d.accentSoft,
                   )
@@ -419,7 +454,9 @@ class _Preview extends StatelessWidget {
                   child: LayoutBuilder(
                     builder: (context, box) {
                       final inner = box.maxWidth - d.gapL * 2;
-                      final fit = inner > 0 ? inner / template.page.widthMm : 1.0;
+                      final fit = inner > 0
+                          ? inner / template.page.widthMm
+                          : 1.0;
                       return SingleChildScrollView(
                         child: SingleChildScrollView(
                           scrollDirection: Axis.horizontal,
@@ -468,7 +505,8 @@ class _ZoomFieldState extends State<_ZoomField> {
 
   /// スライダーなどで値が変わったら、入力中でなければ表示を合わせる。
   void _sync() {
-    if (!_focus.hasFocus && _controller.text != _percent) _controller.text = _percent;
+    if (!_focus.hasFocus && _controller.text != _percent)
+      _controller.text = _percent;
   }
 
   void _onFocus() {
@@ -496,7 +534,11 @@ class _ZoomFieldState extends State<_ZoomField> {
     focusNode: _focus,
     keyboardType: TextInputType.number,
     textAlign: TextAlign.end,
-    decoration: const InputDecoration(suffixText: '%', isDense: true, border: OutlineInputBorder()),
+    decoration: const InputDecoration(
+      suffixText: '%',
+      isDense: true,
+      border: OutlineInputBorder(),
+    ),
     onSubmitted: (_) => _commit(),
   );
 }

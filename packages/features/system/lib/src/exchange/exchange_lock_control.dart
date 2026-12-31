@@ -97,8 +97,9 @@ class _ExchangeLockControlState extends ConsumerState<ExchangeLockControl> {
     final canLock =
         ref.watch(exchangeFetchAllowedProvider) &&
         ref.watch(exchangeLockSaverProvider) != null;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
+    // 狭い幅では折り返す(はみ出さない)
+    return Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         Text(
           locked == null

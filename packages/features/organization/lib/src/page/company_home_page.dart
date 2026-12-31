@@ -1,4 +1,5 @@
-import 'package:access_control/access_control_api.dart' show AccessBulkDestination;
+import 'package:access_control/access_control_api.dart'
+    show AccessBulkDestination;
 import 'package:app_shell/app_shell.dart';
 import 'package:entity_screens/entity_screens.dart';
 import 'package:feature_shared/feature_shared.dart';
@@ -213,49 +214,54 @@ class _CompanyHomePageState extends ConsumerState<CompanyHomePage> {
           ),
         ),
         const SizedBox(height: 12),
-        LayoutBuilder(builder: (context, c) {
-          // 広いときは 4 列、狭いときは 2 列(スマートフォンの幅)
-          final cols = MediaBreakPoint.of(c.maxWidth) == MediaBreakPoint.mobile ? 2 : 4;
-          final tileWidth = (c.maxWidth - 16 * (cols - 1)) / cols;
-          return Wrap(
-          spacing: 16,
-          runSpacing: 16,
-          children: [
-            _Tile(
-              key: const ValueKey('homeStaffCount'),
-              icon: Icons.people_outline,
-              title: t.staff as String,
-              value: '${d.staffCount}',
-              unit: t.unitPerson as String,
-              onTap: () => _open(const EntityListDestination('staff')),
-            ),
-            _Tile(
-              key: const ValueKey('homeSiteCount'),
-              icon: Icons.business_outlined,
-              title: t.sites as String,
-              value: '${d.sites.length}',
-              unit: t.unitSite as String,
-              onTap: () => _open(const EntityListDestination('site')),
-            ),
-            _Tile(
-              key: const ValueKey('homeDepartmentCount'),
-              icon: Icons.account_tree_outlined,
-              title: t.departments as String,
-              value: '${d.departments.length}',
-              unit: t.unitDepartment as String,
-              onTap: () => _open(const EntityListDestination('department')),
-            ),
-            _Tile(
-              key: const ValueKey('homePositionCount'),
-              icon: Icons.badge_outlined,
-              title: t.positions as String,
-              value: '${d.positions.length}',
-              unit: t.unitPosition as String,
-              onTap: () => _open(const EntityListDestination('position')),
-            ),
-          ].map((t) => SizedBox(width: tileWidth, child: t)).toList(),
-          );
-        }),
+        LayoutBuilder(
+          builder: (context, c) {
+            // 広いときは 4 列、狭いときは 2 列(スマートフォンの幅)
+            final cols =
+                MediaBreakPoint.of(c.maxWidth) == MediaBreakPoint.mobile
+                ? 2
+                : 4;
+            final tileWidth = (c.maxWidth - 16 * (cols - 1)) / cols;
+            return Wrap(
+              spacing: 16,
+              runSpacing: 16,
+              children: [
+                _Tile(
+                  key: const ValueKey('homeStaffCount'),
+                  icon: Icons.people_outline,
+                  title: t.staff as String,
+                  value: '${d.staffCount}',
+                  unit: t.unitPerson as String,
+                  onTap: () => _open(const EntityListDestination('staff')),
+                ),
+                _Tile(
+                  key: const ValueKey('homeSiteCount'),
+                  icon: Icons.business_outlined,
+                  title: t.sites as String,
+                  value: '${d.sites.length}',
+                  unit: t.unitSite as String,
+                  onTap: () => _open(const EntityListDestination('site')),
+                ),
+                _Tile(
+                  key: const ValueKey('homeDepartmentCount'),
+                  icon: Icons.account_tree_outlined,
+                  title: t.departments as String,
+                  value: '${d.departments.length}',
+                  unit: t.unitDepartment as String,
+                  onTap: () => _open(const EntityListDestination('department')),
+                ),
+                _Tile(
+                  key: const ValueKey('homePositionCount'),
+                  icon: Icons.badge_outlined,
+                  title: t.positions as String,
+                  value: '${d.positions.length}',
+                  unit: t.unitPosition as String,
+                  onTap: () => _open(const EntityListDestination('position')),
+                ),
+              ].map((t) => SizedBox(width: tileWidth, child: t)).toList(),
+            );
+          },
+        ),
         const SizedBox(height: 24),
         // --- 事業所 ---
         _Section(
@@ -367,7 +373,10 @@ class _CompanyHomePageState extends ConsumerState<CompanyHomePage> {
             children: [
               _EditButton(
                 key: const ValueKey('homeApprovalDefaults'),
-                label: ref.watch(organizationStringsProvider).approvalDefaults.open,
+                label: ref
+                    .watch(organizationStringsProvider)
+                    .approvalDefaults
+                    .open,
                 onPressed: () => _open(const ApprovalDefaultsDestination()),
               ),
               _EditButton(
@@ -394,18 +403,30 @@ class _CompanyHomePageState extends ConsumerState<CompanyHomePage> {
               ),
               _EditButton(
                 key: const ValueKey('homeStaffAccess'),
-                label: ref.watch(organizationStringsProvider).accessRights.staff,
-                onPressed: () => _open(const EntityListDestination('staffaccesspermission')),
+                label: ref
+                    .watch(organizationStringsProvider)
+                    .accessRights
+                    .staff,
+                onPressed: () =>
+                    _open(const EntityListDestination('staffaccesspermission')),
               ),
               _EditButton(
                 key: const ValueKey('homeDeptAccess'),
-                label: ref.watch(organizationStringsProvider).accessRights.department,
-                onPressed: () => _open(const EntityListDestination('deptaccesspath')),
+                label: ref
+                    .watch(organizationStringsProvider)
+                    .accessRights
+                    .department,
+                onPressed: () =>
+                    _open(const EntityListDestination('deptaccesspath')),
               ),
               _EditButton(
                 key: const ValueKey('homeEffectiveAccess'),
-                label: ref.watch(organizationStringsProvider).accessRights.effective,
-                onPressed: () => _open(const EntityListDestination('effectiveaccesspath')),
+                label: ref
+                    .watch(organizationStringsProvider)
+                    .accessRights
+                    .effective,
+                onPressed: () =>
+                    _open(const EntityListDestination('effectiveaccesspath')),
               ),
             ],
           ),
@@ -658,19 +679,23 @@ class _Tile extends StatelessWidget {
                     ),
                   ],
                 ),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.baseline,
-                  textBaseline: TextBaseline.alphabetic,
-                  spacing: 4,
-                  children: [
-                    Text(
-                      value,
-                      style: theme.textTheme.headlineMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.baseline,
+                    textBaseline: TextBaseline.alphabetic,
+                    spacing: 4,
+                    children: [
+                      Text(
+                        value,
+                        style: theme.textTheme.headlineMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
-                    ),
-                    Text(unit, style: theme.textTheme.bodyMedium),
-                  ],
+                      Text(unit, style: theme.textTheme.bodyMedium),
+                    ],
+                  ),
                 ),
               ],
             ),

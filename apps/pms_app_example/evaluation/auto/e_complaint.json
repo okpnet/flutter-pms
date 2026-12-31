@@ -5,10 +5,7 @@
     "mobile": {
       "width": 390.0,
       "height": 800.0,
-      "findings": {
-        "list": "A RenderFlex overflowed by 91 pixels on the bottom.",
-        "new": "A RenderFlex overflowed by 51 pixels on the bottom."
-      }
+      "findings": {}
     },
     "tablet": {
       "width": 820.0,
