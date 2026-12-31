@@ -23,12 +23,18 @@ const commonTestNames = [
   'その他',
 ];
 
-String snakeOf(String camel) =>
-    camel.replaceAllMapped(RegExp(r'[A-Z]'), (m) => '_${m.group(0)!.toLowerCase()}');
+String snakeOf(String camel) => camel.replaceAllMapped(
+  RegExp(r'[A-Z]'),
+  (m) => '_${m.group(0)!.toLowerCase()}',
+);
 
 /// 画面のパスから、ファイル名(識別子)を作る(`/e/currency` → `e_currency`)。
 String screenIdOf(String path) {
-  final s = path.split('?').first.replaceAll(RegExp(r'^/+|/+$'), '').replaceAll(RegExp(r'[^A-Za-z0-9]+'), '_');
+  final s = path
+      .split('?')
+      .first
+      .replaceAll(RegExp(r'^/+|/+$'), '')
+      .replaceAll(RegExp(r'[^A-Za-z0-9]+'), '_');
   return s.isEmpty ? 'root' : s;
 }
 
@@ -65,7 +71,11 @@ Map<String, Object?> _nodeJson(
   final path = parentPath.isEmpty ? n.property : '$parentPath.${n.property}';
   final explicit = bind[path];
   // 既定の結び付けは、最上位のプロパティだけ(同じ名前が入れ子にもあるため)。入れ子は manifest の bind で指定する
-  final keys = explicit ?? (n.isLeaf && parentPath.isEmpty ? [snakeOf(n.property)] : const <String>[]);
+  final keys =
+      explicit ??
+      (n.isLeaf && parentPath.isEmpty
+          ? [snakeOf(n.property)]
+          : const <String>[]);
   var bound = false; // この節が、画面の項目に結び付いて出ている
   if (n.property != 'symbol') {
     for (final k in keys) {
@@ -79,7 +89,16 @@ Map<String, Object?> _nodeJson(
   final below = inherited || (bound && explicit != null);
   final children = [
     for (final c in n.children)
-      _nodeJson(c, path, displayed, bind, neededBefore, boundKeys, boundTwice, inherited: below),
+      _nodeJson(
+        c,
+        path,
+        displayed,
+        bind,
+        neededBefore,
+        boundKeys,
+        boundTwice,
+        inherited: below,
+      ),
   ];
   var on = false;
   if (n.property == 'symbol') {
@@ -98,14 +117,18 @@ Map<String, Object?> _nodeJson(
     'logical': n.logical,
     'common': n.common,
     'onScreen': on,
-    'needed': neededBefore[path] ?? (on || n.property == 'symbol' || _isUpdaterNameValue(path)),
+    'needed':
+        neededBefore[path] ??
+        (on || n.property == 'symbol' || _isUpdaterNameValue(path)),
     if (children.isNotEmpty) 'children': children,
   };
 }
 
 void _collectNeeded(List<dynamic> nodes, String parent, Map<String, bool> out) {
   for (final n in nodes.cast<Map<String, dynamic>>()) {
-    final p = parent.isEmpty ? n['property'] as String : '$parent.${n['property']}';
+    final p = parent.isEmpty
+        ? n['property'] as String
+        : '$parent.${n['property']}';
     if (n['needed'] is bool) out[p] = n['needed'] as bool;
     _collectNeeded((n['children'] as List?) ?? const [], p, out);
   }
@@ -113,7 +136,12 @@ void _collectNeeded(List<dynamic> nodes, String parent, Map<String, bool> out) {
 
 /// 1 画面が使う、2 つ目以降のモデルの読み込み([prefix] はパス・テスト項目の先頭に付ける名前)。
 class ExtraQuery {
-  const ExtraQuery({required this.file, required this.prefix, required this.queryText, required this.schema});
+  const ExtraQuery({
+    required this.file,
+    required this.prefix,
+    required this.queryText,
+    required this.schema,
+  });
 
   final String file;
   final String prefix;
@@ -138,19 +166,35 @@ Map<String, Object?> buildScreenDoc({
   };
   final neededBefore = <String, bool>{};
   for (final q in (existing?['model']?['queries'] as List?) ?? const []) {
-    _collectNeeded((q as Map)['tree'] as List, (q['prefix'] as String?) ?? '', neededBefore);
+    _collectNeeded(
+      (q as Map)['tree'] as List,
+      (q['prefix'] as String?) ?? '',
+      neededBefore,
+    );
   }
   final boundKeys = <String>{};
   final boundTwice = <String>[];
   Map<String, Object?>? model;
   final propertyPaths = <String>[];
   // 1 画面が複数のモデルの読み込みを使うとき、2 つ目以降は [extra](パスの先頭に [ExtraQuery.prefix] を付ける)
-  final specs = <({String file, String prefix, String queryText, SchemaIndex schema})>[
-    if (queryText != null && schema != null)
-      (file: entry['query'] as String, prefix: '', queryText: queryText, schema: schema),
-    if (queryText != null && schema != null)
-      for (final x in extra) (file: x.file, prefix: x.prefix, queryText: x.queryText, schema: x.schema),
-  ];
+  final specs =
+      <({String file, String prefix, String queryText, SchemaIndex schema})>[
+        if (queryText != null && schema != null)
+          (
+            file: entry['query'] as String,
+            prefix: '',
+            queryText: queryText,
+            schema: schema,
+          ),
+        if (queryText != null && schema != null)
+          for (final x in extra)
+            (
+              file: x.file,
+              prefix: x.prefix,
+              queryText: x.queryText,
+              schema: x.schema,
+            ),
+      ];
   if (specs.isNotEmpty) {
     final queries = <Map<String, Object?>>[];
     String? firstRowType;
@@ -158,12 +202,24 @@ Map<String, Object?> buildScreenDoc({
     for (final spec in specs) {
       final r = buildModelTree(query: spec.queryText, schema: spec.schema);
       final tree = [
-        for (final n in r.tree) _nodeJson(n, spec.prefix, displayed, bind, neededBefore, boundKeys, boundTwice),
+        for (final n in r.tree)
+          _nodeJson(
+            n,
+            spec.prefix,
+            displayed,
+            bind,
+            neededBefore,
+            boundKeys,
+            boundTwice,
+          ),
       ];
       void walk(List<dynamic> ns, String parent) {
         for (final n in ns.cast<Map<String, dynamic>>()) {
-          final p = parent.isEmpty ? n['property'] as String : '$parent.${n['property']}';
-          if ((n['children'] as List?) == null && (n['onScreen'] == true || n['needed'] == true)) {
+          final p = parent.isEmpty
+              ? n['property'] as String
+              : '$parent.${n['property']}';
+          if ((n['children'] as List?) == null &&
+              (n['onScreen'] == true || n['needed'] == true)) {
             propertyPaths.add(p);
           }
           walk((n['children'] as List?) ?? const [], p);
@@ -183,8 +239,14 @@ Map<String, Object?> buildScreenDoc({
       }
       final common = <String, Object?>{
         'required': required,
-        'present': [for (final f in required) if (has(f)) f],
-        'missing': [for (final f in required) if (!has(f)) f],
+        'present': [
+          for (final f in required)
+            if (has(f)) f,
+        ],
+        'missing': [
+          for (final f in required)
+            if (!has(f)) f,
+        ],
         'duplicated': dup.toList()..sort(),
       };
       firstRowType ??= r.rowType;
@@ -197,9 +259,16 @@ Map<String, Object?> buildScreenDoc({
         'tree': tree,
       });
     }
-    model = {'rowType': firstRowType, 'queries': queries, 'common': firstCommon};
+    model = {
+      'rowType': firstRowType,
+      'queries': queries,
+      'common': firstCommon,
+    };
   }
-  final unbound = [for (final k in displayed.toList()..sort()) if (!boundKeys.contains(k)) k];
+  final unbound = [
+    for (final k in displayed.toList()..sort())
+      if (!boundKeys.contains(k)) k,
+  ];
   final tests = <Map<String, Object?>>[
     for (final p in propertyPaths) {'name': 'プロパティ/$p', 'history': <Object?>[]},
     if (model != null) ...[
@@ -242,7 +311,15 @@ Map<String, Object?> buildScreenDoc({
 /// 画面のファイルの内容の検査(形式・評価の記録の規則)。問題の文の一覧(空なら正しい)。
 List<String> validateScreenDoc(Map<String, dynamic> d) {
   final e = <String>[];
-  for (final k in ['version', 'id', 'path', 'name', 'feature', 'screenCode', 'tests']) {
+  for (final k in [
+    'version',
+    'id',
+    'path',
+    'name',
+    'feature',
+    'screenCode',
+    'tests',
+  ]) {
     if (!d.containsKey(k)) e.add('$k がありません');
   }
   if (d['model'] == null && ((d['classes'] as List?) ?? const []).isEmpty) {
@@ -256,9 +333,12 @@ List<String> validateScreenDoc(Map<String, dynamic> d) {
     if (!names.add(name)) e.add('テスト項目の名前が重複しています: $name');
     final at = <String>[];
     for (final r in (m['history'] as List?) ?? const []) {
-      e.addAll(validateRecord(r as Map<String, dynamic>).map((x) => '$name: $x'));
+      e.addAll(
+        validateRecord(r as Map<String, dynamic>).map((x) => '$name: $x'),
+      );
       final a = r['at'] as String? ?? '';
-      if (at.isNotEmpty && a.compareTo(at.last) < 0) e.add('$name: 履歴の日時が前後しています');
+      if (at.isNotEmpty && a.compareTo(at.last) < 0)
+        e.add('$name: 履歴の日時が前後しています');
       at.add(a);
     }
   }
@@ -268,7 +348,14 @@ List<String> validateScreenDoc(Map<String, dynamic> d) {
       final prop = n['property'] as String? ?? '';
       if (prop.isEmpty) e.add('$p: プロパティ名が空です');
       if (!seen.add(prop)) e.add('$p.$prop: プロパティが重複しています');
-      for (final k in ['field', 'type', 'logical', 'common', 'onScreen', 'needed']) {
+      for (final k in [
+        'field',
+        'type',
+        'logical',
+        'common',
+        'onScreen',
+        'needed',
+      ]) {
         if (!n.containsKey(k)) e.add('$p.$prop: $k がありません');
       }
       walk((n['children'] as List?) ?? const [], '$p.$prop');
@@ -287,8 +374,10 @@ List<String> validateRecord(Map<String, dynamic> r) {
   final grade = r['grade'];
   final nc = ((r['nc'] as List?) ?? const []).cast<String>();
   final comment = (r['comment'] as String? ?? '').trim();
-  if (grade != gradeC && grade != gradeNc) e.add('区分は C か NC です(${r['grade']})');
-  if (grade == gradeC && (nc.isNotEmpty || comment.isNotEmpty)) e.add('C には NC 区分・コメントを記録しません');
+  if (grade != gradeC && grade != gradeNc)
+    e.add('区分は C か NC です(${r['grade']})');
+  if (grade == gradeC && (nc.isNotEmpty || comment.isNotEmpty))
+    e.add('C には NC 区分・コメントを記録しません');
   if (grade == gradeNc) {
     if (nc.isEmpty) e.add('NC には NC 区分が 1 つ以上要ります');
     if (comment.isEmpty) e.add('NC にはコメントが要ります');
@@ -317,7 +406,9 @@ String screenToMarkdown(Map<String, dynamic> d) {
     void walk(List<dynamic> ns, int depth) {
       for (final n in ns.cast<Map<String, dynamic>>()) {
         final tabs = '\t' * depth;
-        final logical = (n['logical'] as String).isEmpty ? '' : ' / ${n['logical']}';
+        final logical = (n['logical'] as String).isEmpty
+            ? ''
+            : ' / ${n['logical']}';
         b.writeln(
           '$tabs- ${n['property']}$logical [定義:${n['onScreen'] == true ? '有' : '無'}'
           ' 必要:${n['needed'] == true ? '有' : '無'}]${n['common'] == true ? ' (共通列)' : ''}',
@@ -327,7 +418,9 @@ String screenToMarkdown(Map<String, dynamic> d) {
     }
 
     for (final q in model['queries'] as List) {
-      b.writeln('- ${(q as Map)['file']}${q['prefix'] == null ? '' : '(パスの先頭: ${q['prefix']})'}');
+      b.writeln(
+        '- ${(q as Map)['file']}${q['prefix'] == null ? '' : '(パスの先頭: ${q['prefix']})'}',
+      );
       walk(q['tree'] as List, 1);
     }
     final c = model['common'] as Map<String, dynamic>;
@@ -357,7 +450,9 @@ String screenToMarkdown(Map<String, dynamic> d) {
     for (final r in hist) {
       final nc = ((r['nc'] as List?) ?? const []).join('・');
       final c = (r['comment'] as String? ?? '').replaceAll('\n', ' ');
-      b.writeln('\t- ${r['at']} ${r['grade']}${nc.isEmpty ? '' : ' [$nc]'}${c.isEmpty ? '' : ' $c'}');
+      b.writeln(
+        '\t- ${r['at']} ${r['grade']}${nc.isEmpty ? '' : ' [$nc]'}${c.isEmpty ? '' : ' $c'}',
+      );
     }
   }
   return b.toString();
@@ -391,6 +486,14 @@ class ScreensStore {
 
   File fileOf(String id) => File('${dir.path}/$id.json');
 
+  /// 機械の検査の結果(`evaluation/auto/<id>.json`。`viewpoints` のテストが書く)。無ければ null。
+  /// 参考であり、評価の記録(C / NC)には混ぜない。
+  Map<String, dynamic>? loadAuto(String id) {
+    final f = File('${dir.parent.path}/auto/$id.json');
+    if (!f.existsSync()) return null;
+    return jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
+  }
+
   Map<String, dynamic>? load(String id) {
     final f = fileOf(id);
     if (!f.existsSync()) return null;
@@ -398,24 +501,33 @@ class ScreensStore {
   }
 
   List<Map<String, dynamic>> list() => [
-    for (final f in dir.listSync().whereType<File>().where((f) => f.path.endsWith('.json')))
+    for (final f in dir.listSync().whereType<File>().where(
+      (f) => f.path.endsWith('.json'),
+    ))
       jsonDecode(f.readAsStringSync()) as Map<String, dynamic>,
   ]..sort((a, b) => (a['path'] as String).compareTo(b['path'] as String));
 
   /// いまの画面のパスに合うファイル(パスの一致、または、その下)。いちばん長く合うものを先頭にする。
   List<Map<String, dynamic>> forLocation(String location) {
     final path = location.split('?').first;
-    final hit = [
-      for (final d in list())
-        if (path == d['path'] || path.startsWith('${d['path']}/')) d,
-    ]..sort((a, b) => (b['path'] as String).length.compareTo((a['path'] as String).length));
+    final hit =
+        [
+          for (final d in list())
+            if (path == d['path'] || path.startsWith('${d['path']}/')) d,
+        ]..sort(
+          (a, b) => (b['path'] as String).length.compareTo(
+            (a['path'] as String).length,
+          ),
+        );
     return hit;
   }
 
   /// ファイル(JSON と MD)を書く。
   void write(Map<String, dynamic> doc) {
     final id = doc['id'] as String;
-    fileOf(id).writeAsStringSync('${const JsonEncoder.withIndent('  ').convert(doc)}\n');
+    fileOf(
+      id,
+    ).writeAsStringSync('${const JsonEncoder.withIndent('  ').convert(doc)}\n');
     File('${dir.path}/$id.md').writeAsStringSync(screenToMarkdown(doc));
   }
 
@@ -428,9 +540,14 @@ class ScreensStore {
       Map<String, dynamic>? cur;
       final prefix = (q['prefix'] as String?) ?? '';
       if (prefix.isNotEmpty && !nodePath.startsWith('$prefix.')) continue;
-      final inner = prefix.isEmpty ? nodePath : nodePath.substring(prefix.length + 1);
+      final inner = prefix.isEmpty
+          ? nodePath
+          : nodePath.substring(prefix.length + 1);
       for (final p in inner.split('.')) {
-        cur = level.cast<Map<String, dynamic>>().where((n) => n['property'] == p).firstOrNull;
+        cur = level
+            .cast<Map<String, dynamic>>()
+            .where((n) => n['property'] == p)
+            .firstOrNull;
         if (cur == null) break;
         level = (cur['children'] as List?) ?? const [];
       }
@@ -455,7 +572,11 @@ class ScreensStore {
     DateTime? now,
   }) {
     final doc = load(id) ?? (throw ArgumentError('画面のファイルがありません: $id'));
-    final test = (doc['tests'] as List).cast<Map<String, dynamic>>().where((t) => t['name'] == testName).firstOrNull ??
+    final test =
+        (doc['tests'] as List)
+            .cast<Map<String, dynamic>>()
+            .where((t) => t['name'] == testName)
+            .firstOrNull ??
         (throw ArgumentError('テスト項目がありません: $testName'));
     final record = <String, dynamic>{
       'at': (now ?? DateTime.now()).toIso8601String(),
@@ -467,8 +588,14 @@ class ScreensStore {
     final problems = validateRecord(record);
     if (problems.isNotEmpty) throw ArgumentError(problems.join(' / '));
     if (screenshot != null) {
-      final img = Directory('${dir.parent.path}/img')..createSync(recursive: true);
-      final n = img.listSync().where((e) => e.uri.pathSegments.last.startsWith('${id}_')).length + 1;
+      final img = Directory('${dir.parent.path}/img')
+        ..createSync(recursive: true);
+      final n =
+          img
+              .listSync()
+              .where((e) => e.uri.pathSegments.last.startsWith('${id}_'))
+              .length +
+          1;
       final name = '${id}_$n.png';
       File('${img.path}/$name').writeAsBytesSync(screenshot);
       record['image'] = 'img/$name';

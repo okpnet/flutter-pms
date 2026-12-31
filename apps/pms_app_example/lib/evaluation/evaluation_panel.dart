@@ -16,7 +16,11 @@ import 'screen_eval.dart';
 /// 履歴へ**追記**する。保存ボタンで利用者が決めたときだけ記録する。アプリの画面・ルーターには手を入れない。
 /// パターン: Observer(ルーターの変化を見て、いまの画面のパスを更新する)。
 class EvaluationPanel extends ConsumerStatefulWidget {
-  const EvaluationPanel({super.key, required this.store, required this.captureKey});
+  const EvaluationPanel({
+    super.key,
+    required this.store,
+    required this.captureKey,
+  });
 
   /// 保存先。null のとき(`evaluation/screens` が見つからない)は、保存できない旨を出す。
   final ScreensStore? store;
@@ -43,7 +47,8 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
   Uint8List? _shot;
   String? _message;
 
-  Map<String, dynamic>? get _screen => _screens.where((d) => d['id'] == _screenId).firstOrNull;
+  Map<String, dynamic>? get _screen =>
+      _screens.where((d) => d['id'] == _screenId).firstOrNull;
 
   @override
   void initState() {
@@ -102,7 +107,8 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
   void _reload({bool keepSelection = true}) {
     final store = widget.store;
     final all = store?.list() ?? const <Map<String, dynamic>>[];
-    final matched = store?.forLocation(_location) ?? const <Map<String, dynamic>>[];
+    final matched =
+        store?.forLocation(_location) ?? const <Map<String, dynamic>>[];
     String? id = keepSelection ? _screenId : null;
     if (id != null && !matched.any((d) => d['id'] == id)) id = null;
     id ??= matched.firstOrNull?['id'] as String?;
@@ -145,7 +151,8 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
         id,
         test,
         grade: _grade,
-        nc: _nc.toList()..sort((a, b) => ncKinds.indexOf(a).compareTo(ncKinds.indexOf(b))),
+        nc: _nc.toList()
+          ..sort((a, b) => ncKinds.indexOf(a).compareTo(ncKinds.indexOf(b))),
         comment: _comment.text,
         location: _location,
         screenshot: _shot,
@@ -205,7 +212,10 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
   /// プロパティのテスト項目の、最新の結果(未実施 = ・、C = ○、NC = ×)。
   String _mark(String path) {
     final d = _screen;
-    final t = (d?['tests'] as List?)?.cast<Map<String, dynamic>>().where((t) => t['name'] == 'プロパティ/$path').firstOrNull;
+    final t = (d?['tests'] as List?)
+        ?.cast<Map<String, dynamic>>()
+        .where((t) => t['name'] == 'プロパティ/$path')
+        .firstOrNull;
     if (t == null) return ' ';
     final h = (t['history'] as List);
     if (h.isEmpty) return '・';
@@ -213,9 +223,14 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
   }
 
   Widget _treeNode(Map<String, dynamic> n, String parent, int depth) {
-    final path = parent.isEmpty ? n['property'] as String : '$parent.${n['property']}';
-    final kids = ((n['children'] as List?) ?? const []).cast<Map<String, dynamic>>();
-    final logical = (n['logical'] as String).isEmpty ? '' : ' / ${n['logical']}';
+    final path = parent.isEmpty
+        ? n['property'] as String
+        : '$parent.${n['property']}';
+    final kids = ((n['children'] as List?) ?? const [])
+        .cast<Map<String, dynamic>>();
+    final logical = (n['logical'] as String).isEmpty
+        ? ''
+        : ' / ${n['logical']}';
     final selected = _test == 'プロパティ/$path';
     final label = InkWell(
       onTap: () => setState(() => _test = 'プロパティ/$path'),
@@ -225,11 +240,17 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(width: 16, child: Text(_mark(path), style: const TextStyle(fontSize: 12))),
+            SizedBox(
+              width: 16,
+              child: Text(_mark(path), style: const TextStyle(fontSize: 12)),
+            ),
             Expanded(
               child: Text(
                 '${n['property']}$logical${n['common'] == true ? '  (共通列)' : ''}',
-                style: TextStyle(fontSize: 12, color: n['onScreen'] == true ? null : Colors.grey.shade700),
+                style: TextStyle(
+                  fontSize: 12,
+                  color: n['onScreen'] == true ? null : Colors.grey.shade700,
+                ),
                 softWrap: true,
               ),
             ),
@@ -244,7 +265,9 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
         Tooltip(
           message: '画面に定義されている',
           child: Icon(
-            n['onScreen'] == true ? Icons.check_box_outlined : Icons.check_box_outline_blank,
+            n['onScreen'] == true
+                ? Icons.check_box_outlined
+                : Icons.check_box_outline_blank,
             size: 16,
             color: Colors.grey,
           ),
@@ -266,7 +289,12 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
     if (kids.isEmpty) {
       return Padding(
         padding: EdgeInsets.only(left: 12.0 * depth),
-        child: Row(children: [Expanded(child: label), flags]),
+        child: Row(
+          children: [
+            Expanded(child: label),
+            flags,
+          ],
+        ),
       );
     }
     return Padding(
@@ -275,7 +303,12 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
         dense: true,
         tilePadding: EdgeInsets.zero,
         childrenPadding: EdgeInsets.zero,
-        title: Row(children: [Expanded(child: label), flags]),
+        title: Row(
+          children: [
+            Expanded(child: label),
+            flags,
+          ],
+        ),
         children: [for (final c in kids) _treeNode(c, path, 1)],
       ),
     );
@@ -288,15 +321,30 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('画面のコード: ${d['screenCode']}   パス: ${d['path']}', style: theme.textTheme.bodySmall),
+        Text(
+          '画面のコード: ${d['screenCode']}   パス: ${d['path']}',
+          style: theme.textTheme.bodySmall,
+        ),
         if (common != null) ...[
-          Text('共通列 モレ: ${(common['missing'] as List).join(', ')}', style: theme.textTheme.bodySmall),
-          Text('共通列 ダブリ: ${(common['duplicated'] as List).join(', ')}', style: theme.textTheme.bodySmall),
+          Text(
+            '共通列 モレ: ${(common['missing'] as List).join(', ')}',
+            style: theme.textTheme.bodySmall,
+          ),
+          Text(
+            '共通列 ダブリ: ${(common['duplicated'] as List).join(', ')}',
+            style: theme.textTheme.bodySmall,
+          ),
         ],
         if ((sf['unbound'] as List).isNotEmpty)
-          Text('画面の項目でモデルに無い(モレ): ${(sf['unbound'] as List).join(', ')}', style: theme.textTheme.bodySmall),
+          Text(
+            '画面の項目でモデルに無い(モレ): ${(sf['unbound'] as List).join(', ')}',
+            style: theme.textTheme.bodySmall,
+          ),
         if ((sf['boundTwice'] as List).isNotEmpty)
-          Text('画面の項目の重複(ダブリ): ${(sf['boundTwice'] as List).join(', ')}', style: theme.textTheme.bodySmall),
+          Text(
+            '画面の項目の重複(ダブリ): ${(sf['boundTwice'] as List).join(', ')}',
+            style: theme.textTheme.bodySmall,
+          ),
         const SizedBox(height: 8),
         Text('モデルクラスとプロパティのチェック項目付ツリー', style: theme.textTheme.titleSmall),
         Text(
@@ -315,23 +363,70 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
                       style: theme.textTheme.labelMedium,
                     ),
                   ),
-                  _CopyButton(text: '${q['rowType'] ?? model['rowType']}', tooltip: 'モデルクラス名をコピー(${q['rowType'] ?? model['rowType']})'),
+                  _CopyButton(
+                    text: '${q['rowType'] ?? model['rowType']}',
+                    tooltip: 'モデルクラス名をコピー(${q['rowType'] ?? model['rowType']})',
+                  ),
                 ],
               ),
             ),
-            for (final n in (q['tree'] as List).cast<Map<String, dynamic>>()) _treeNode(n, (q['prefix'] as String?) ?? '', 0),
+            for (final n in (q['tree'] as List).cast<Map<String, dynamic>>())
+              _treeNode(n, (q['prefix'] as String?) ?? '', 0),
           ]
         else
-          for (final c in (d['classes'] as List)) Text('対応するクラス(モデルなし): $c', style: theme.textTheme.bodySmall),
+          for (final c in (d['classes'] as List))
+            Text('対応するクラス(モデルなし): $c', style: theme.textTheme.bodySmall),
+      ],
+    );
+  }
+
+  /// 機械の検査の結果(参考)。見切れ(3 つの大きさ)と、項目の過不足(台帳の列・編集の項目のモレ)。
+  /// C / NC は利用者が決める。ここからは記録しない。
+  Widget _autoResult(ThemeData theme, String id) {
+    final a = widget.store?.loadAuto(id);
+    if (a == null) return const SizedBox.shrink();
+    final lines = <String>[];
+    final sizes = (a['sizes'] as Map?)?.cast<String, dynamic>() ?? const {};
+    for (final e in sizes.entries) {
+      final f = ((e.value as Map)['findings'] as Map).cast<String, dynamic>();
+      lines.add(
+        f.isEmpty
+            ? '見切れ ${e.key}: なし'
+            : '見切れ ${e.key}: ${f.entries.map((x) => '${x.key} ${x.value}').join(' / ')}',
+      );
+    }
+    final fields = (a['fields'] as Map?)?.cast<String, dynamic>() ?? const {};
+    for (final e in fields.entries) {
+      final m = ((e.value as Map)['missing'] as List).cast<String>();
+      final n = (e.value as Map)['checked'];
+      lines.add(
+        '項目 ${e.key == 'list' ? '台帳' : '編集'}: ${m.isEmpty ? 'モレなし($n 件を突き合わせ)' : 'モレ ${m.join('・')}'}',
+      );
+    }
+    if (lines.isEmpty) return const SizedBox.shrink();
+    return ExpansionTile(
+      key: ValueKey('auto:$id'),
+      tilePadding: EdgeInsets.zero,
+      title: Text('機械の検査(参考)', style: theme.textTheme.bodyMedium),
+      children: [
+        for (final l in lines)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Text(l, style: theme.textTheme.bodySmall),
+          ),
       ],
     );
   }
 
   Widget _testHistory(ThemeData theme, Map<String, dynamic> d) {
-    final t = (d['tests'] as List).cast<Map<String, dynamic>>().where((t) => t['name'] == _test).firstOrNull;
+    final t = (d['tests'] as List)
+        .cast<Map<String, dynamic>>()
+        .where((t) => t['name'] == _test)
+        .firstOrNull;
     if (t == null) return const SizedBox.shrink();
     final hist = (t['history'] as List).cast<Map<String, dynamic>>();
-    if (hist.isEmpty) return Text('履歴: まだありません', style: theme.textTheme.bodySmall);
+    if (hist.isEmpty)
+      return Text('履歴: まだありません', style: theme.textTheme.bodySmall);
     return ExpansionTile(
       tilePadding: EdgeInsets.zero,
       title: Text('履歴(${hist.length} 件。最新: ${hist.last['grade']})'),
@@ -353,7 +448,10 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
   Widget _panel(BuildContext context) {
     final theme = Theme.of(context);
     final d = _screen;
-    final tests = [for (final t in (d?['tests'] as List?) ?? const []) (t as Map<String, dynamic>)['name'] as String];
+    final tests = [
+      for (final t in (d?['tests'] as List?) ?? const [])
+        (t as Map<String, dynamic>)['name'] as String,
+    ];
     return Material(
       elevation: 8,
       color: theme.colorScheme.surface,
@@ -365,7 +463,9 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
             children: [
               Row(
                 children: [
-                  Expanded(child: Text('画面の評価', style: theme.textTheme.titleMedium)),
+                  Expanded(
+                    child: Text('画面の評価', style: theme.textTheme.titleMedium),
+                  ),
                   IconButton(
                     tooltip: '閉じる(Ctrl+Shift+E)',
                     icon: const Icon(Icons.close),
@@ -378,7 +478,10 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
                   '保存先(evaluation/screens)が見つかりません。--dart-define=EVAL_DIR=… で指定してください。',
                   style: TextStyle(color: theme.colorScheme.error),
                 ),
-              SelectableText('いまの画面: $_location', style: theme.textTheme.bodySmall),
+              SelectableText(
+                'いまの画面: $_location',
+                style: theme.textTheme.bodySmall,
+              ),
               const SizedBox(height: 8),
               Expanded(
                 child: SingleChildScrollView(
@@ -386,29 +489,49 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       if (_screens.isEmpty) ...[
-                        Text('この画面の評価ファイルは、まだありません。', style: theme.textTheme.titleSmall),
+                        Text(
+                          'この画面の評価ファイルは、まだありません。',
+                          style: theme.textTheme.titleSmall,
+                        ),
                         const SizedBox(height: 4),
-                        Text('評価ファイルがある画面(押すと開く):', style: theme.textTheme.bodySmall),
+                        Text(
+                          '評価ファイルがある画面(押すと開く):',
+                          style: theme.textTheme.bodySmall,
+                        ),
                         for (final s in _all)
                           Align(
                             alignment: Alignment.centerLeft,
                             child: TextButton(
-                              onPressed: () => ref.read(rootRouterProvider).go(s['path'] as String),
+                              onPressed: () => ref
+                                  .read(rootRouterProvider)
+                                  .go(s['path'] as String),
                               child: Text('${s['name']}  ${s['path']}'),
                             ),
                           ),
                       ] else if (_screens.length == 1)
-                        Text('${_screens.first['name']}', style: theme.textTheme.titleSmall)
+                        Text(
+                          '${_screens.first['name']}',
+                          style: theme.textTheme.titleSmall,
+                        )
                       else
                         DropdownButtonFormField<String>(
                           isExpanded: true,
-                          initialValue: _screens.any((s) => s['id'] == _screenId) ? _screenId : null,
-                          decoration: const InputDecoration(labelText: '画面', isDense: true),
+                          initialValue:
+                              _screens.any((s) => s['id'] == _screenId)
+                              ? _screenId
+                              : null,
+                          decoration: const InputDecoration(
+                            labelText: '画面',
+                            isDense: true,
+                          ),
                           items: [
                             for (final s in _screens)
                               DropdownMenuItem(
                                 value: s['id'] as String,
-                                child: Text('${s['name']}  ${s['path']}', overflow: TextOverflow.ellipsis),
+                                child: Text(
+                                  '${s['name']}  ${s['path']}',
+                                  overflow: TextOverflow.ellipsis,
+                                ),
                               ),
                           ],
                           onChanged: (v) => setState(() {
@@ -417,13 +540,23 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
                           }),
                         ),
                       if (d != null) _screenInfo(theme, d),
+                      if (d != null) _autoResult(theme, d['id'] as String),
                       const Divider(),
                       if (d != null)
                         DropdownButtonFormField<String>(
                           isExpanded: true,
                           initialValue: tests.contains(_test) ? _test : null,
-                          decoration: const InputDecoration(labelText: 'テスト項目(名前)', isDense: true),
-                          items: [for (final t in tests) DropdownMenuItem(value: t, child: Text(t, overflow: TextOverflow.ellipsis))],
+                          decoration: const InputDecoration(
+                            labelText: 'テスト項目(名前)',
+                            isDense: true,
+                          ),
+                          items: [
+                            for (final t in tests)
+                              DropdownMenuItem(
+                                value: t,
+                                child: Text(t, overflow: TextOverflow.ellipsis),
+                              ),
+                          ],
                           onChanged: (v) => setState(() => _test = v),
                         ),
                       if (d != null && _test != null) _testHistory(theme, d),
@@ -434,7 +567,8 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
                           ButtonSegment(value: gradeNc, label: Text('NC 問題あり')),
                         ],
                         selected: {_grade},
-                        onSelectionChanged: (s) => setState(() => _grade = s.first),
+                        onSelectionChanged: (s) =>
+                            setState(() => _grade = s.first),
                       ),
                       if (_grade == gradeNc) ...[
                         const SizedBox(height: 8),
@@ -445,7 +579,9 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
                               FilterChip(
                                 label: Text(k),
                                 selected: _nc.contains(k),
-                                onSelected: (v) => setState(() => v ? _nc.add(k) : _nc.remove(k)),
+                                onSelected: (v) => setState(
+                                  () => v ? _nc.add(k) : _nc.remove(k),
+                                ),
                               ),
                           ],
                         ),
@@ -466,17 +602,27 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
                         children: [
                           OutlinedButton.icon(
                             onPressed: _capture,
-                            icon: const Icon(Icons.photo_camera_outlined, size: 18),
+                            icon: const Icon(
+                              Icons.photo_camera_outlined,
+                              size: 18,
+                            ),
                             label: Text(_shot == null ? '画面を撮る' : '撮り直す'),
                           ),
                           if (_shot != null)
-                            TextButton(onPressed: () => setState(() => _shot = null), child: const Text('添付しない')),
+                            TextButton(
+                              onPressed: () => setState(() => _shot = null),
+                              child: const Text('添付しない'),
+                            ),
                         ],
                       ),
                       if (_shot != null)
                         Padding(
                           padding: const EdgeInsets.only(top: 8),
-                          child: Image.memory(_shot!, height: 90, fit: BoxFit.contain),
+                          child: Image.memory(
+                            _shot!,
+                            height: 90,
+                            fit: BoxFit.contain,
+                          ),
                         ),
                     ],
                   ),

@@ -17,5 +17,11 @@
       "height": 800.0,
       "findings": {}
     }
+  },
+  "fields": {
+    "edit": {
+      "checked": 9,
+      "missing": []
+    }
   }
 }

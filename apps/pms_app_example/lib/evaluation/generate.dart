@@ -14,8 +14,12 @@ Map<String, Map<String, Object?>> generateScreenDocs({
   required Set<String> Function(String entityKey) displayedOf,
   bool useFullSchema = true,
 }) {
-  final manifest = jsonDecode(File('${evalDir.path}/manifest.json').readAsStringSync()) as Map<String, dynamic>;
-  final codes = File('${repoRoot.path}/packages/features/doc/page_code_list.yml').readAsStringSync();
+  final manifest =
+      jsonDecode(File('${evalDir.path}/manifest.json').readAsStringSync())
+          as Map<String, dynamic>;
+  final codes = File(
+    '${repoRoot.path}/packages/features/doc/page_code_list.yml',
+  ).readAsStringSync();
   // 論理名(ja。DB の列コメント)は、本家のスキーマにだけある(画面用に抜き出したものには説明文が無い)。
   // 本家のスキーマ(`.schema/schema.graphql`。Git に入れない)があれば、それを使う。
   final full = File('${repoRoot.path}/.schema/schema.graphql');
@@ -37,34 +41,55 @@ Map<String, Map<String, Object?>> generateScreenDocs({
               // 台帳の「更新者」の列(名前・読み)。取得元が更新者の名前と読みを渡している画面
               'bind': {
                 ...((e['bind'] as Map?) ?? const {}),
-                'update_user.name.sharedDictionaryBySharedDictionaryNameId': ['update_user_name'],
-                'update_user.name.sharedDictionaryBySharedDictionaryPronunciationId': ['update_user_pronunciation'],
+                'update_user.name.sharedDictionaryBySharedDictionaryNameId': [
+                  'update_user_name',
+                ],
+                'update_user.name.sharedDictionaryBySharedDictionaryPronunciationId':
+                    ['update_user_pronunciation'],
               },
             }
           : e,
-      queryText: q == null ? null : File('${repoRoot.path}/$q').readAsStringSync(),
+      queryText: q == null
+          ? null
+          : File('${repoRoot.path}/$q').readAsStringSync(),
       schema: s == null
           ? null
           : (full.existsSync() && useFullSchema
                 ? (fullIndex ??= SchemaIndex(full.readAsStringSync()))
-                : schemas.putIfAbsent(s, () => SchemaIndex(File('${repoRoot.path}/$s').readAsStringSync()))),
+                : schemas.putIfAbsent(
+                    s,
+                    () => SchemaIndex(
+                      File('${repoRoot.path}/$s').readAsStringSync(),
+                    ),
+                  )),
       extra: [
-        for (final x in ((e['extra'] as List?) ?? const []).cast<Map<String, dynamic>>())
+        for (final x
+            in ((e['extra'] as List?) ?? const []).cast<Map<String, dynamic>>())
           ExtraQuery(
             file: x['query'] as String,
             prefix: x['prefix'] as String,
-            queryText: File('${repoRoot.path}/${x['query']}').readAsStringSync(),
+            queryText: File(
+              '${repoRoot.path}/${x['query']}',
+            ).readAsStringSync(),
             schema: full.existsSync() && useFullSchema
                 ? (fullIndex ??= SchemaIndex(full.readAsStringSync()))
                 : schemas.putIfAbsent(
                     x['schema'] as String,
-                    () => SchemaIndex(File('${repoRoot.path}/${x['schema']}').readAsStringSync()),
+                    () => SchemaIndex(
+                      File(
+                        '${repoRoot.path}/${x['schema']}',
+                      ).readAsStringSync(),
+                    ),
                   ),
           ),
       ],
       displayed: {
         if (e['entity'] != null) ...displayedOf(e['entity'] as String),
-        if (_hasAuditColumns(e)) ...['update_at', 'update_user_name', 'update_user_pronunciation'],
+        if (_hasAuditColumns(e)) ...[
+          'update_at',
+          'update_user_name',
+          'update_user_pronunciation',
+        ],
       },
       screenCode: screenCodeOf(codes, e['screen'] as String? ?? ''),
       existing: existing,
@@ -74,4 +99,5 @@ Map<String, Map<String, Object?>> generateScreenDocs({
 }
 
 /// 台帳の表に、更新日時・更新者(名前・読み)の列がある画面(実体の台帳。`entity_screens` の `columnsOf`)。
-bool _hasAuditColumns(Map<String, dynamic> e) => e['entity'] != null || e['updater'] == true;
+bool _hasAuditColumns(Map<String, dynamic> e) =>
+    e['entity'] != null || e['updater'] == true;
