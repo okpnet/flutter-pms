@@ -6,10 +6,18 @@ import 'package:auth_files/auth_files.dart';
 import 'package:backstage/backstage.dart';
 import 'package:barcode_entry/barcode_entry.dart';
 import 'package:cost/cost.dart';
+import 'package:dashboard_container/dashboard_container_api.dart'
+    show
+        GraphLocale,
+        IGraphSource,
+        IMetricSource,
+        graphSourcesProvider,
+        metricSourcesProvider;
 import 'package:document_settings/document_settings.dart';
 import 'package:entity_screens/entity_screens.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:item/item.dart';
+import 'package:logger_provider/logger_provider.dart' show loggerProvider;
 import 'package:lot_picker/lot_picker.dart';
 import 'package:maintenance/maintenance.dart';
 import 'package:manual/manual.dart';
@@ -34,6 +42,13 @@ import 'package:trade_supply/trade_supply.dart';
 import 'package:user_profile/user_profile.dart';
 import 'package:work_record/work_record.dart';
 import 'package:graphql/client.dart' show GraphQLClient;
+import 'package:organization/organization_api.dart';
+import 'package:plan_change/plan_change_api.dart';
+import 'package:production_plan/production_plan_api.dart';
+import 'package:purchasing/purchasing_api.dart';
+import 'package:quality/quality_api.dart';
+import 'package:resource/resource_api.dart';
+import 'package:sales/sales_api.dart';
 
 import '../../imports.dart';
 import '../announcement/announcement_overrides.dart';
@@ -79,6 +94,8 @@ class AppFeature {
     this.standalone = false,
     this.repositories,
     this.overrides = const [],
+    this.metricSources,
+    this.graphSources,
   });
 
   /// 機能の識別子(パッケージ名。外す指定に使う)。
@@ -93,10 +110,18 @@ class AppFeature {
   final bool standalone;
 
   /// 取得元(GraphQL 版)。接続先(`GRAPHQL_URL`)があるときだけ使う。
-  final List<IEntityRepository> Function(RepositoryContext context)? repositories;
+  final List<IEntityRepository> Function(RepositoryContext context)?
+  repositories;
 
   /// この機能のためにアプリが差し込む Riverpod の上書き。
   final List<Override> overrides;
+
+  /// ダッシュボードの集計値の元(GraphQL に接続するときだけ。外すと、その元は出なくなる)。
+  final List<IMetricSource> Function(GraphQLClient client)? metricSources;
+
+  /// ダッシュボードのグラフの元(GraphQL に接続するときだけ。文字は使用言語に合わせる)。
+  final List<IGraphSource> Function(GraphQLClient client, GraphLocale locale)?
+  graphSources;
 }
 
 /// ビルド時に外す機能の識別子(`--dart-define=PMS_EXCLUDE_FEATURES=a,b`)。
@@ -148,6 +173,24 @@ List<Override> appFeatureOverrides({List<AppFeature>? features}) {
   final enabled = features ?? enabledAppFeatures;
   return [
     for (final f in enabled) ...f.overrides,
+    // ダッシュボードの集計値・グラフの元は、組み込まれている機能が出したものを集める
+    metricSourcesProvider.overrideWith((ref) {
+      final client = ref.watch(graphqlClientProvider);
+      if (client == null) return const [];
+      return [
+        for (final f in enabled)
+          if (f.metricSources != null) ...f.metricSources!(client),
+      ];
+    }),
+    graphSourcesProvider.overrideWith((ref) {
+      final client = ref.watch(graphqlClientProvider);
+      if (client == null) return const [];
+      final locale = GraphLocale(ref.watch(localeProvider).languageCode);
+      return [
+        for (final f in enabled)
+          if (f.graphSources != null) ...f.graphSources!(client, locale),
+      ];
+    }),
     // 取得元を GraphQL 版にする(接続先が無いときは、サンプルのまま)
     entityRepositoryOverridesProvider.overrideWith((ref) {
       final client = ref.watch(graphqlClientProvider);
@@ -167,9 +210,19 @@ List<Override> appFeatureOverrides({List<AppFeature>? features}) {
 /// ログインできるアプリ全体の機能。並び順がサイドバーのグループの並び順になる(枠の外の機能は別の並び)。
 final List<AppFeature> allAppFeatures = [
   // ---- 枠(ShellRoute)の外 ----
-  const AppFeature('maintenance', MaintenanceModule(), required: true, standalone: true),
+  const AppFeature(
+    'maintenance',
+    MaintenanceModule(),
+    required: true,
+    standalone: true,
+  ),
   // 裏設定(ログインページの特定の入口からだけ入れる)
-  const AppFeature('backstage', BackstageModule(), required: true, standalone: true),
+  const AppFeature(
+    'backstage',
+    BackstageModule(),
+    required: true,
+    standalone: true,
+  ),
   // ログイン前の画面(ログイン・登録申請・再設定・コード入力)
   const AppFeature(
     'auth_files_entry',
@@ -188,17 +241,49 @@ final List<AppFeature> allAppFeatures = [
       auditUser: c.auditUser,
       fileTransfer: c.fileTransfer,
     ),
+    metricSources: (client) => [staffCountMetricSource(client)],
+    graphSources: organizationGraphSources,
     overrides: [
+      // ログインユーザーの名前と所属: ログインの直後に、担当者のモデル(userDisplayLookup。GraphQL)から引く。
+      // GraphQL に接続しないとき・引けないとき(通信の失敗など)は、認証サーバーの氏名(無ければユーザーID)だけにする
+      userSummaryResolverProvider.overrideWith((ref) {
+        final client = ref.watch(graphqlClientProvider);
+        final lookup = client == null ? null : userDisplayLookup(client);
+        return (request) async {
+          final base = request.name.isNotEmpty
+              ? request.name
+              : request.username;
+          if (lookup == null) return UserSummary(name: base);
+          try {
+            final d = await lookup(request.staffId);
+            return UserSummary(
+              name: d.name.isNotEmpty ? d.name : base,
+              role: d.department,
+            );
+          } catch (e, st) {
+            ref
+                .read(loggerProvider)
+                .warn('[pms_app] 担当者の氏名・所属を引けませんでした', ex: e, trace: st);
+            return UserSummary(name: base);
+          }
+        };
+      }),
       // 標準の承認パターン(会社情報の「承認」)と承認の段。接続先が無いときはメモリ上
       approvalDefaultsGatewayProvider.overrideWith((ref) {
         final client = ref.watch(graphqlClientProvider);
         if (client == null) return InMemoryApprovalDefaultsGateway();
-        return GraphqlApprovalDefaultsGateway(client, auditUser: ref.watch(auditUserProvider));
+        return GraphqlApprovalDefaultsGateway(
+          client,
+          auditUser: ref.watch(auditUserProvider),
+        );
       }),
       approvalStepsGatewayProvider.overrideWith((ref) {
         final client = ref.watch(graphqlClientProvider);
         if (client == null) return InMemoryApprovalStepsGateway();
-        return GraphqlApprovalStepsGateway(client, auditUser: ref.watch(auditUserProvider));
+        return GraphqlApprovalStepsGateway(
+          client,
+          auditUser: ref.watch(auditUserProvider),
+        );
       }),
     ],
   ),
@@ -215,27 +300,37 @@ final List<AppFeature> allAppFeatures = [
       auditUser: c.auditUser,
       fileTransfer: c.fileTransfer,
     ),
+    metricSources: resourceMetricSources,
   ),
   AppFeature(
     'sales',
     const SalesModule(),
     repositories: (c) => salesRepositories(c.client, auditUser: c.auditUser),
+    metricSources: salesMetricSources,
+    graphSources: salesGraphSources,
   ),
   AppFeature(
     'purchasing',
     const PurchasingModule(),
-    repositories: (c) => purchasingRepositories(c.client, auditUser: c.auditUser),
+    repositories: (c) =>
+        purchasingRepositories(c.client, auditUser: c.auditUser),
+    metricSources: purchasingMetricSources,
+    graphSources: purchasingGraphSources,
   ),
   AppFeature(
     'production_plan',
     const ProductionPlanModule(),
-    repositories: (c) => productionPlanRepositories(c.client, auditUser: c.auditUser),
+    repositories: (c) =>
+        productionPlanRepositories(c.client, auditUser: c.auditUser),
+    metricSources: productionPlanMetricSources,
+    graphSources: productionPlanGraphSources,
     overrides: mrpOverrides(),
   ),
   AppFeature(
     'plan_change',
     const PlanChangeModule(),
     repositories: (c) => planChangeRepositories(c.client),
+    graphSources: planChangeGraphSources,
   ),
   // 返品・出荷実績・支給(受注明細・発注明細などの行の操作。外すと、操作は出なくなる)
   AppFeature(
@@ -278,11 +373,18 @@ final List<AppFeature> allAppFeatures = [
       workRegisterGatewayProvider.overrideWith((ref) {
         final client = ref.watch(graphqlClientProvider);
         if (client == null) return InMemoryWorkRegisterGateway();
-        return GraphqlWorkRegisterGateway(client, auditUser: ref.watch(auditUserProvider));
+        return GraphqlWorkRegisterGateway(
+          client,
+          auditUser: ref.watch(auditUserProvider),
+        );
       }),
     ],
   ),
-  AppFeature('barcode_entry', const BarcodeEntryModule(), overrides: barcodeOverrides()),
+  AppFeature(
+    'barcode_entry',
+    const BarcodeEntryModule(),
+    overrides: barcodeOverrides(),
+  ),
   AppFeature(
     'quality',
     const QualityModule(),
@@ -291,34 +393,51 @@ final List<AppFeature> allAppFeatures = [
       auditUser: c.auditUser,
       fileTransfer: c.fileTransfer,
     ),
+    graphSources: (client, locale) => [
+      ...complaintGraphSources(client, locale),
+      ...rateGraphSources(client, locale),
+    ],
     overrides: [
       // 監査計画・異常の登録・監査の通知・監査の実施。接続先が無いときはメモリ上
       auditPlanGatewayProvider.overrideWith((ref) {
         final client = ref.watch(graphqlClientProvider);
         if (client == null) return sampleAuditPlanGateway();
-        return GraphqlAuditPlanGateway(client, auditUser: ref.watch(auditUserProvider));
+        return GraphqlAuditPlanGateway(
+          client,
+          auditUser: ref.watch(auditUserProvider),
+        );
       }),
       complaintRegisterGatewayProvider.overrideWith((ref) {
         final client = ref.watch(graphqlClientProvider);
         if (client == null) return InMemoryComplaintRegisterGateway();
-        return GraphqlComplaintRegisterGateway(client, auditUser: ref.watch(auditUserProvider));
+        return GraphqlComplaintRegisterGateway(
+          client,
+          auditUser: ref.watch(auditUserProvider),
+        );
       }),
       auditNoticeSourceProvider.overrideWith((ref) {
         final client = ref.watch(graphqlClientProvider);
         if (client == null) return InMemoryAuditNoticeSource();
-        return GraphqlAuditNoticeSource(client, auditUser: ref.watch(auditUserProvider));
+        return GraphqlAuditNoticeSource(
+          client,
+          auditUser: ref.watch(auditUserProvider),
+        );
       }),
       auditRunGatewayProvider.overrideWith((ref) {
         final client = ref.watch(graphqlClientProvider);
         if (client == null) return sampleAuditRunGateway();
-        return GraphqlAuditRunGateway(client, auditUser: ref.watch(auditUserProvider));
+        return GraphqlAuditRunGateway(
+          client,
+          auditUser: ref.watch(auditUserProvider),
+        );
       }),
     ],
   ),
   AppFeature(
     'quality_common',
     const QualityCommonModule(),
-    repositories: (c) => qualityCommonRepositories(c.client, auditUser: c.auditUser),
+    repositories: (c) =>
+        qualityCommonRepositories(c.client, auditUser: c.auditUser),
   ),
   AppFeature('manual', const ManualModule(), overrides: manualOverrides()),
   AppFeature(
@@ -334,7 +453,8 @@ final List<AppFeature> allAppFeatures = [
   AppFeature(
     'shared_master',
     const SharedMasterModule(),
-    repositories: (c) => sharedMasterRepositories(c.client, auditUser: c.auditUser),
+    repositories: (c) =>
+        sharedMasterRepositories(c.client, auditUser: c.auditUser),
   ),
   AppFeature(
     'system',
@@ -360,17 +480,42 @@ final List<AppFeature> allAppFeatures = [
     repositories: (c) => accessControlRepositories(c.client),
   ),
   // 共有ファイル・管理者の画面(ログイン前の画面は 'auth_files_entry')
-  const AppFeature('auth_files', AuthFilesModule(includeEntry: false), required: true),
+  const AppFeature(
+    'auth_files',
+    AuthFilesModule(includeEntry: false),
+    required: true,
+  ),
   // ユーザー情報の表示(自分のイメージ)
-  const AppFeature('user_profile', UserProfileModule()),
+  AppFeature(
+    'user_profile',
+    const UserProfileModule(),
+    // ログインユーザーの顔写真(取得中・取得できないときは写真なし)
+    overrides: [
+      userPhotoProvider.overrideWith(
+        (ref) => ref.watch(userAvatarProvider).value?.image,
+      ),
+    ],
+  ),
   // 通知(入口はダッシュボードの未読通知)
-  AppFeature('announcement', const AnnouncementModule(), overrides: announcementOverrides()),
+  AppFeature(
+    'announcement',
+    const AnnouncementModule(),
+    overrides: announcementOverrides(),
+  ),
   // 帳票の出力(MVVM の機能。メニューは「帳票」のグループ)
   AppFeature('report', const ReportModule(), overrides: reportOverrides()),
   // 生産シミュレーション(納期の調整・MRP の事前検証。MVVM の機能)
-  AppFeature('simulation', const SimulationModule(), overrides: simulationOverrides()),
+  AppFeature(
+    'simulation',
+    const SimulationModule(),
+    overrides: simulationOverrides(),
+  ),
   // 承認一覧(各メニューのグループの末尾に並ぶよう、最後に置く)
-  AppFeature('approval', const ApprovalModule(), overrides: approvalOverrides()),
+  AppFeature(
+    'approval',
+    const ApprovalModule(),
+    overrides: approvalOverrides(),
+  ),
   // 照会(閲覧のみの台帳を、メニューのグループごとにタブで 1 画面にまとめる)
   const AppFeature('inquiry', InquiryFeatureModule(), required: true),
 ];

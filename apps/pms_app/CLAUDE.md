@@ -71,7 +71,7 @@ PMS のシェルアプリ。GoRouter を構築済みのモックアップ(旧 `l
 1.  アプリに組み込む機能は、`lib/services/features/app_features.dart` の `allAppFeatures`(`AppFeature`)の 1 か所で決める。機能ごとに、画面のモジュール・取得元(GraphQL 版)・アプリが差し込む Riverpod の上書き(`overrides`)をここに集め、アプリの別の場所(`main.dart`・`graphql_overrides.dart` など)に機能の名前を書かない。並び順がサイドバーのグループの並び順になる。`featureModules`・`standaloneFeatureModules`(`feature_modules.dart`)・`appFeatureOverrides()`(`main.dart` が差し込む)は、ここから作る。
 1.  機能を外す手段は、**ビルド時の指定だけ**: `--dart-define=PMS_EXCLUDE_FEATURES=report,simulation`(識別子はカンマ区切り。識別子は `AppFeature.id` = パッケージ名)。画面・DB・設定のどこにも出さないため、アプリを使うユーザー・管理者には見えない。起動(`app_core`)・ログイン前(`auth_files`)・メンテナンス・裏設定・照会は `required` で、指定しても外れない。知らない識別子は無視する。
 1.  テスト `test/feature_removal_test.dart`: 識別子の重複・外せない機能・指定の解決と、機能を 1 つずつ外した組み立て(ルート・命令の窓口・メニュー・取得元・上書き)が成り立つこと。画面を開く確認ではない。
-1.  まだ `app_features.dart` の外に機能を知っている所: `dashboardOverrides`(ダッシュボードの件数・グラフが、営業・購買・生産計画などのモデルを直接使う)・`userSummaryOverrides`・`pocketbase`・`session`。
+1.  ダッシュボードの集計値・グラフの元(`AppFeature.metricSources`・`graphSources`。GraphQL に接続するときだけ)と、ログインユーザーの表示(名前・所属は `organization` の、顔写真は `user_profile` の `overrides`)も、機能ごとに `app_features.dart` へ置く(`appFeatureOverrides` が、組み込まれている機能のものを集める)。`dashboardOverrides` は件数の元(暫定のモック)だけ。機能を外すと、その元・表示は出ない。`pocketbase`・`session` は機能を知らない(確認済み)。
 
 ## 規則: プロジェクト間をまたぐ指示
 指示や実装が、プロジェクト(アプリ・ライブラリ)をまたいで行われるときの`issue`・`doc/log`の扱い。

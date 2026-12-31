@@ -119,7 +119,6 @@ Future<List<Override>> exampleOverrides(
       ),
     ),
     ...dashboardOverrides(),
-    ...userSummaryOverrides(),
     // 実物と同じ差し込み(管理者の判定: マニュアルの編集・承認スタンプ・PDF の設定、承認一覧、ダッシュボードの通知)
     // 文書の見本: 品質マニュアル(m1)は承認待ち、安全衛生マニュアル(m90)は承認済み(公開・承認スタンプつき)
     ...manualOverrides(
@@ -181,7 +180,6 @@ Future<List<Override>> _liveOverrides(ILoggerProvider logger) async {
     ...backstageOverrides(boot),
     ...sessionOverrides(url: maintenanceUrl),
     ...dashboardOverrides(),
-    ...userSummaryOverrides(),
     entityFileTransferProvider.overrideWith(PocketBaseEntityFileTransfer.new),
     // 機能ごとの上書き・取得元は実物と同じ(app_features.dart)
     ...appFeatureOverrides(),

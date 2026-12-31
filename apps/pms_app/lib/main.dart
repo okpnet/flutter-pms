@@ -42,7 +42,6 @@ Future<void> main() async {
         ...sessionOverrides(url: values.maintenanceUrl ?? ''),
         ...dashboardOverrides(),
         //ログインユーザーの表示(名前・所属・顔写真)
-        ...userSummaryOverrides(),
         //ファイルの項目の出し入れ(PocketBase の共有ファイル)
         entityFileTransferProvider.overrideWith(PocketBaseEntityFileTransfer.new),
         //機能ごとの上書き・画面の取得元(GRAPHQL_URL を指定したときだけ GraphQL 版)。機能の追加・削除は app_features.dart の 1 か所

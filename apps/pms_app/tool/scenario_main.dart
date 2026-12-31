@@ -58,7 +58,6 @@ Future<void> main() async {
         signInDestinationProvider.overrideWithValue(const LoginDestination()),
         ...dashboardOverrides(),
         //ログインユーザーの表示(名前・所属・顔写真)
-        ...userSummaryOverrides(),
         //マニュアル(Wiki)の編集権限(管理者だけ)
         ...manualOverrides(),
         ...approvalOverrides(),
