@@ -299,7 +299,38 @@ class _EntityEditPageState extends State<EntityEditPage> {
           : (_text[f.key]?.text ?? ''),
   };
 
-  Future<void> _save() async {
+  /// 保存・削除の取得元を呼んでいる間(読み込み中を出し、ボタンを押せなくする)。確認のダイアログの間は含めない。
+  bool _busy = false;
+
+  /// 保存・削除の操作の実行中(確認・検査を含む。二重の実行を防ぐ)。
+  bool _running = false;
+
+  /// [action] を実行している間は、同じ操作をもう一度始めない。
+  Future<void> _runBusy(Future<void> Function() action) async {
+    if (_running) return;
+    _running = true;
+    try {
+      await action();
+    } finally {
+      _running = false;
+    }
+  }
+
+  /// 取得元を呼んでいる間だけ [_busy] にする。
+  Future<T> _withBusy<T>(Future<T> Function() call) async {
+    setState(() => _busy = true);
+    try {
+      return await call();
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _save() => _runBusy(_saveNow);
+
+  Future<void> _delete() => _runBusy(_deleteNow);
+
+  Future<void> _saveNow() async {
     final definition = _definition!;
     final repository = _scope.catalog.repository(widget.entityKey)!;
     final locked = await _lockedFlags(definition);
@@ -321,15 +352,17 @@ class _EntityEditPageState extends State<EntityEditPage> {
     }
     if (definition.confirmSave && !await _confirmSave()) return;
     try {
-      await repository.save(
-        EntityRecord(
-          id: widget.id ?? '',
-          values: _currentValues(definition),
-          parentId: definition.isTree
-              ? (_treeParent == null || _treeParent!.isEmpty
-                    ? null
-                    : _treeParent)
-              : (_original?.parentId ?? widget.parentId),
+      await _withBusy(
+        () => repository.save(
+          EntityRecord(
+            id: widget.id ?? '',
+            values: _currentValues(definition),
+            parentId: definition.isTree
+                ? (_treeParent == null || _treeParent!.isEmpty
+                      ? null
+                      : _treeParent)
+                : (_original?.parentId ?? widget.parentId),
+          ),
         ),
       );
     } on EntityValidationException catch (e) {
@@ -398,7 +431,7 @@ class _EntityEditPageState extends State<EntityEditPage> {
     return errors;
   }
 
-  Future<void> _delete() async {
+  Future<void> _deleteNow() async {
     final id = widget.id;
     if (id == null) return;
     final strings = _scope.strings;
@@ -413,7 +446,7 @@ class _EntityEditPageState extends State<EntityEditPage> {
     );
     if (!ok) return;
     try {
-      await _scope.catalog.delete(widget.entityKey, id);
+      await _withBusy(() => _scope.catalog.delete(widget.entityKey, id));
     } on EntityInUseException catch (e) {
       // 使用中は想定内の拒否なので、画面に出すだけ(ログには残さない)
       setState(() {
@@ -595,14 +628,16 @@ class _EntityEditPageState extends State<EntityEditPage> {
                           style: TextStyle(color: theme.colorScheme.error),
                         ),
                       // 画面案: 保存は右、削除は左(危険な操作を保存から離す)。新規の「追加」は、既存のテストと操作の文言を保つため、「保存」のまま
+                      // 保存・削除の実行中は、読み込み中を出し、ボタンを押せなくする(二重の保存を防ぐ)
+                      if (_busy) const LoadingBar(),
                       if (!definition.viewOnly)
                         ActionButtons(
                           primaryLabel: strings.save,
-                          onPrimary: _save,
+                          onPrimary: _busy ? null : _save,
                           dangerLabel: _isNew || definition.fixedRows
                               ? null
                               : strings.delete,
-                          onDanger: _delete,
+                          onDanger: _busy ? null : _delete,
                         ),
                     ],
                   ),

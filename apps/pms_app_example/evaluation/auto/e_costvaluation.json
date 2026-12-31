@@ -43,5 +43,9 @@
       "list": [],
       "new": []
     }
+  },
+  "saving": {
+    "reached": false,
+    "problems": []
   }
 }

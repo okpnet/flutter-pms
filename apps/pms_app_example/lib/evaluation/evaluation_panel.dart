@@ -425,6 +425,11 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
         '読み込み中(開いた直後) ${e.key}: ${p.isEmpty ? (v['seenLoading'] == true ? '問題なし' : '読み込み中は出なかった') : p.join('・')}',
       );
     }
+    final saving = (a['saving'] as Map?)?.cast<String, dynamic>();
+    if (saving != null && saving['reached'] == true) {
+      final p = (saving['problems'] as List).cast<String>();
+      lines.add('保存の実行中: ${p.isEmpty ? '問題なし' : p.join('・')}');
+    }
     if (lines.isEmpty) return const SizedBox.shrink();
     return ExpansionTile(
       key: ValueKey('auto:$id'),
