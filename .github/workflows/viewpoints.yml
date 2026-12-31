@@ -1,0 +1,72 @@
+# =====================================================================
+#  viewpoints.yml  評価の観点の検査(見切れ・項目のモレ・読み込み中・ダイアログ)を行う
+# =====================================================================
+#
+# ■ やること
+#   apps/pms_app_example の、タグ viewpoints のテストを実行する(PMS_VIEWPOINTS=1)。
+#     - viewpoints_test.dart         見切れの総当たり(153 画面 × モバイル・タブレット・PC)
+#     - viewpoints_fields_test.dart  台帳の列・編集の項目と、実体の定義の突き合わせ(モレ)
+#     - viewpoints_loading_test.dart 読み込み中の表示(loadux_lib・画面に収まる・動く)と確認のダイアログ
+#   指摘があると失敗(赤)になる。機械の結果は参考で、評価の記録(C / NC)は利用者が決める。
+#   経緯・設計は apps/pms_app_example/issue/20261228_0001.md。
+#
+# ■ いつ動かすか(通常のテスト app-tests.yml には入れない。時間がかかるため)
+#   (a) 手動(workflow_dispatch)。
+#   (b) main への push で、画面の共通部品(packages/ui)・example・このファイルを変えたとき(paths)。
+#       個別の機能の画面を変えたときは動かさない(手動で動かす)。
+#
+# ■ セキュリティの方針(app-tests.yml と同じ)
+#   秘密情報は使わない。GITHUB_TOKEN は読み取りだけ。pull_request_target は使わない。
+#   使うアクションはコミットのハッシュで固定する。
+# =====================================================================
+
+name: viewpoints
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages/ui/**"
+      - "apps/pms_app_example/**"
+      - ".github/workflows/viewpoints.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: viewpoints-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  viewpoints:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+
+    steps:
+      - name: ソースコードを取得
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Flutter を用意
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: 依存を解決して melos を用意
+        run: |
+          flutter pub get
+          dart pub global activate melos
+          echo "$HOME/.pub-cache/bin" >> "$GITHUB_PATH"
+          melos bootstrap
+
+      - name: モデルを生成(*.graphql.dart)
+        run: melos run gql:build
+
+      - name: 評価の観点の検査
+        working-directory: apps/pms_app_example
+        env:
+          PMS_VIEWPOINTS: "1"
+        run: flutter test --tags viewpoints
