@@ -32,6 +32,7 @@ class _SlowSaveRepository implements IQueryableEntityRepository {
   final IEntityRepository inner;
   final Completer<void> gate;
   int saves = 0;
+  int removes = 0;
 
   @override
   EntityDefinition get definition => inner.definition;
@@ -79,7 +80,11 @@ class _SlowSaveRepository implements IQueryableEntityRepository {
   }
 
   @override
-  Future<void> remove(String id) => inner.remove(id);
+  Future<void> remove(String id) async {
+    removes++;
+    await gate.future;
+    return inner.remove(id);
+  }
 }
 
 void main() {
@@ -101,6 +106,7 @@ void main() {
       final catalog = h.container.read(entityCatalogProvider);
       final results = <String, Map<String, Object?>>{};
       var reached = 0;
+      var deleteCount = 0;
       for (final s in screens) {
         final id = s['id']! as String;
         final key = s['entity']! as String;
@@ -131,7 +137,48 @@ void main() {
         gate.complete();
         await h.settle();
         while (tester.takeException() != null) {}
+
+        // 削除の実行中(既存の行がある実体)。確認で「実行」を押したあと、削除を待たせる
+        final deleteProblems = <String>[];
+        var deleteReached = false;
+        final gate2 = Completer<void>();
+        final slow2 = _SlowSaveRepository(original, gate2);
+        catalog.register(slow2);
+        final rows = await tester.runAsync(() => original.find(take: 1));
+        if (rows != null && rows.isNotEmpty) {
+          await h.go('/e/$key/${rows.first.id}');
+          tester.takeException();
+          final danger = find.byKey(const ValueKey('actionDanger'));
+          if (danger.evaluate().isNotEmpty) {
+            await tester.ensureVisible(danger.first);
+            await tester.tap(danger.first, warnIfMissed: false);
+            await tester.pump(const Duration(milliseconds: 400));
+            final ok = find.byKey(const ValueKey('confirmOk'));
+            if (ok.evaluate().isNotEmpty) {
+              await tester.tap(ok.first, warnIfMissed: false);
+              await tester.pump(const Duration(milliseconds: 400));
+              if (slow2.removes > 0) {
+                deleteReached = true;
+                if (find.byType(LoadingBar).evaluate().isEmpty) {
+                  deleteProblems.add('削除の実行中に読み込み中が出ない');
+                }
+                final d = tester.widget<OutlinedButton>(danger.first);
+                if (d.onPressed != null) deleteProblems.add('削除の実行中もボタンが押せる');
+              }
+            }
+          }
+        }
+        // 削除は失敗で終わらせる(成功すると、直接開いた画面の最後のページを閉じてしまうため)
+        if (deleteReached) {
+          gate2.completeError(StateError('検査のための失敗'));
+        } else {
+          gate2.complete();
+        }
+        await h.settle();
+        while (tester.takeException() != null) {}
         catalog.register(original);
+        problems.addAll(deleteProblems);
+        if (deleteReached) deleteCount++;
         results[id] = {
           'path': s['path'],
           'reached': slow.saves > 0,
@@ -160,7 +207,7 @@ void main() {
       };
       // ignore: avoid_print
       print(
-        '保存の実行中: 指摘 ${bad.length} / ${results.length} 画面(保存まで届いた $reached 画面)',
+        '保存の実行中: 指摘 ${bad.length} / ${results.length} 画面(保存まで届いた $reached 画面・削除まで届いた $deleteCount 画面)',
       );
       expect(
         bad,
