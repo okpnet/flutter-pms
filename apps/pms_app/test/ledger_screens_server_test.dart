@@ -27,18 +27,31 @@ const _shotDir = String.fromEnvironment('LEDGER_SCREENSHOT_DIR');
 const _sizes = {'pc': Size(1280, 800), 'mobile': Size(390, 800)};
 
 Future<void> _loadFonts() async {
-  final jp = File('../../packages/foundation/markdown_pdf/assets/fonts/BIZUDPMincho-Regular.ttf');
+  final jp = File(
+    '../../packages/foundation/markdown_pdf/assets/fonts/BIZUDPMincho-Regular.ttf',
+  );
   if (jp.existsSync()) {
     final bytes = ByteData.sublistView(jp.readAsBytesSync());
-    for (final f in ['SkipShotJp', 'Meiryo', 'Yu Gothic UI', 'Hiragino Sans', 'Roboto']) {
+    for (final f in [
+      'SkipShotJp',
+      'Meiryo',
+      'Yu Gothic UI',
+      'Hiragino Sans',
+      'Roboto',
+    ]) {
       final loader = FontLoader(f)..addFont(Future.value(bytes));
       await loader.load();
     }
   }
   final root = Platform.environment['FLUTTER_ROOT'];
-  final icons = root == null ? null : File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+  final icons = root == null
+      ? null
+      : File(
+          '$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+        );
   if (icons != null && icons.existsSync()) {
-    final loader = FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(icons.readAsBytesSync())));
+    final loader = FontLoader('MaterialIcons')
+      ..addFont(Future.value(ByteData.sublistView(icons.readAsBytesSync())));
     await loader.load();
   }
 }
@@ -46,7 +59,8 @@ Future<void> _loadFonts() async {
 Future<void> _shot(WidgetTester tester, GlobalKey key, String name) async {
   if (_shotDir.isEmpty) return;
   await tester.runAsync(() async {
-    final boundary = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final boundary =
+        key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
     final image = await boundary.toImage(pixelRatio: 1);
     final bytes = (await image.toByteData(format: ui.ImageByteFormat.png))!;
     Directory(_shotDir).createSync(recursive: true);
@@ -72,9 +86,13 @@ bool _scrollRight(WidgetTester tester) {
 /// 実際の通信を待って、描き直す(読み込み中の表示が消えるまで。最長 30 秒)。
 Future<void> _settleLoading(WidgetTester tester) async {
   for (var i = 0; i < 30; i++) {
-    await tester.runAsync(() => Future<void>.delayed(const Duration(seconds: 1)));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(seconds: 1)),
+    );
     await tester.pump(const Duration(milliseconds: 100));
-    if (i >= 2 && find.byType(LinearProgressIndicator).evaluate().isEmpty) break;
+    if (i >= 2 && find.byType(LinearProgressIndicator).evaluate().isEmpty) {
+      break;
+    }
   }
   await tester.pump(const Duration(milliseconds: 300));
 }
@@ -94,6 +112,13 @@ void main() {
         link: HttpLink(server.url, defaultHeaders: server.provider.headers),
         cache: GraphQLCache(),
       );
+      // 失敗の調べのため、例外の完全なスタックをログに出す(CI のログで、どの画面・どの段階かを見る)
+      final original = FlutterError.onError;
+      FlutterError.onError = (details) {
+        debugPrint('FlutterError: ${details.exception}\n${details.stack}');
+        original?.call(details);
+      };
+      addTearDown(() => FlutterError.onError = original);
       final catalog = EntityCatalog();
       for (final r in [
         ...purchasingRepositories(client),
@@ -112,17 +137,17 @@ void main() {
         addTearDown(tester.view.reset);
         final screens = <String, Widget Function(EntityScope)>{
           'purchase_ledger': (scope) => EntityNestedPage(
-                entityKey: 'purdetail',
-                scope: scope,
-                onAdd: (_) async {},
-                onEdit: (_) async {},
-              ),
+            entityKey: 'purdetail',
+            scope: scope,
+            onAdd: (_) async {},
+            onEdit: (_) async {},
+          ),
           'work_record_ledger': (scope) => EntityListPage(
-                entityKey: 'workrec',
-                scope: scope,
-                onOpen: (_) async {},
-                onCreate: () async {},
-              ),
+            entityKey: 'workrec',
+            scope: scope,
+            onOpen: (_) async {},
+            onCreate: () async {},
+          ),
         };
         final labelsOf = <String, EntityLabels Function(WidgetRef)>{
           'purchase_ledger': (ref) => const PurchasingModule().labelsOf(ref),
@@ -130,6 +155,7 @@ void main() {
         };
         for (final e in screens.entries) {
           final key = GlobalKey();
+          debugPrint('段階: ${e.key} ${s.key} 開く');
           await tester.pumpWidget(
             ProviderScope(
               child: Consumer(
@@ -152,7 +178,12 @@ void main() {
             ),
           );
           await _settleLoading(tester);
-          expect(tester.takeException(), isNull, reason: '${e.key}(${s.key})で例外');
+          debugPrint('段階: ${e.key} ${s.key} 読み込み済み');
+          expect(
+            tester.takeException(),
+            isNull,
+            reason: '${e.key}(${s.key})で例外',
+          );
           await _shot(tester, key, '${e.key}_${s.key}');
           if (_scrollRight(tester)) {
             await tester.pump(const Duration(milliseconds: 200));
