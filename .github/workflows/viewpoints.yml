@@ -69,4 +69,15 @@ jobs:
         working-directory: apps/pms_app_example
         env:
           PMS_VIEWPOINTS: "1"
+          # 目視で確かめる画面の画像(viewpoints_shots_test.dart)の出力先
+          PMS_VIEWPOINTS_SHOT_DIR: ${{ runner.temp }}/viewpoint-screens
         run: flutter test --tags viewpoints
+
+      - name: 画面の画像を保存
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: viewpoint-screens
+          path: ${{ runner.temp }}/viewpoint-screens
+          if-no-files-found: warn
+          retention-days: 14
