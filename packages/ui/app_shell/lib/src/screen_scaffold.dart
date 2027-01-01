@@ -133,10 +133,12 @@ class ScreenTitle extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // 広い幅では見出し側を広く取る(同じ比率だと、見出しが半分の幅で切れる)
             Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Expanded(
+                  flex: MediaQuery.sizeOf(context).width >= 700 ? 2 : 1,
                   child: _TitleBlock(
                     title: title,
                     overline: overline,
