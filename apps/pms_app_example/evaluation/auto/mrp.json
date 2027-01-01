@@ -31,5 +31,22 @@
       "seenLoading": false,
       "problems": []
     }
+  },
+  "dialogsOpen": {
+    "mobile": {
+      "buttons": 3,
+      "dialogs": 2,
+      "problems": []
+    },
+    "tablet": {
+      "buttons": 3,
+      "dialogs": 2,
+      "problems": []
+    },
+    "pc": {
+      "buttons": 3,
+      "dialogs": 2,
+      "problems": []
+    }
   }
 }

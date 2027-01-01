@@ -441,6 +441,16 @@ class _EvaluationPanelState extends ConsumerState<EvaluationPanel> {
       ];
       lines.add('ダイアログ ${e.key}: ${bad.isEmpty ? '問題なし' : bad.join(' / ')}');
     }
+    final dOpen =
+        (a['dialogsOpen'] as Map?)?.cast<String, dynamic>() ?? const {};
+    for (final e in dOpen.entries) {
+      final v = (e.value as Map).cast<String, dynamic>();
+      final p = (v['problems'] as List).cast<String>();
+      if (v['dialogs'] == 0 && p.isEmpty) continue;
+      lines.add(
+        '画面内のダイアログ ${e.key}: ${p.isEmpty ? '問題なし(${v['dialogs']} 件)' : p.join('・')}',
+      );
+    }
     if (lines.isEmpty) return const SizedBox.shrink();
     return ExpansionTile(
       key: ValueKey('auto:$id'),
