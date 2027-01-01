@@ -126,6 +126,8 @@ abstract final class ThemeBuilder {
       chipTheme: ChipThemeData(
         backgroundColor: colors.primaryContainer,
         labelStyle: TextStyle(
+          fontFamily: definition.fontFamily,
+          fontFamilyFallback: fontFamilyFallback,
           fontSize: 12,
           fontWeight: FontWeight.w700,
           color: colors.onPrimaryContainer,
