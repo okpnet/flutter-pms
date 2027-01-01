@@ -142,6 +142,23 @@ void main() {
       }
 
       final problems = <String>[];
+      // 失敗の調べ: 取得元を直接呼び、例外の中身をログに出す(画面は「読み込めません」としか出さない)
+      await tester.runAsync(() async {
+        for (final key in ['workrec', 'purdetail']) {
+          try {
+            final r = catalog.repository(key);
+            if (r is IQueryableEntityRepository) {
+              final page = await r.query(const EntityQuery());
+              debugPrint('直接の取得: $key ${page.records.length} 件');
+            } else {
+              final rows = await r?.findByParent(null);
+              debugPrint('直接の取得: $key ${rows?.length} 件');
+            }
+          } catch (e, st) {
+            debugPrint('直接の取得の失敗: $key $e\n$st');
+          }
+        }
+      });
       for (final s in _sizes.entries) {
         tester.view.physicalSize = s.value;
         tester.view.devicePixelRatio = 1;
