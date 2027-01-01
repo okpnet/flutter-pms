@@ -130,7 +130,13 @@ void main() {
       };
       addTearDown(() => FlutterError.onError = original);
       final catalog = EntityCatalog();
+      // アプリと同じ順: 各機能のサンプルの取得元を先に登録し、GraphQL 版が同じキーを上書きする
+      // (GraphQL 版が無い実体(作業実績の台帳など)は、サンプルのまま)
       for (final r in [
+        ...const PurchasingModule().repositories(),
+        ...const WorkRecordModule().repositories(),
+        ...const ItemModule().repositories(),
+        ...const OrganizationModule().repositories(),
         ...purchasingRepositories(client),
         ...workRecordRepositories(client),
         ...itemRepositories(client),
