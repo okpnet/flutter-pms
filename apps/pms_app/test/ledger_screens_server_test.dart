@@ -234,6 +234,8 @@ void main() {
           );
         }
       }
+      // 通信はすべて終わっているので、ここで仮想の時間を進めて、残ったタイマー(通信の制限時間)を流す
+      await tester.pump(const Duration(seconds: 30));
       expect(problems, isEmpty);
     },
     tags: 'server',
