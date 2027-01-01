@@ -1,0 +1,170 @@
+// 台帳の画面(発注の表の中の表・作業実績)を、検証用サーバーの実データで描いて、画像にする。
+//
+// 読み取りだけ(データを変更しない)。サーバーに接続できないときは中止(skip)。
+// 画像は、`--dart-define=LEDGER_SCREENSHOT_DIR=<フォルダ>` を渡したときだけ PNG に書く
+// (日本語は同梱の BIZ UD 明朝)。画像は目安(テストの描画。実機と書体・アイコンが違う)。
+// 目的: 見本のデータでは確かめられない、番号の列・状態の列・件数の見出しの実データでの見た目を、目で確かめる。
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:data_test_harness/data_test_harness.dart';
+import 'package:entity_screens/entity_screens.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:graphql/client.dart';
+import 'package:item/item.dart';
+import 'package:organization/organization.dart';
+import 'package:production_plan/production_plan.dart';
+import 'package:purchasing/purchasing.dart';
+import 'package:shared_master/shared_master.dart';
+import 'package:work_record/work_record.dart';
+
+const _shotDir = String.fromEnvironment('LEDGER_SCREENSHOT_DIR');
+
+const _sizes = {'pc': Size(1280, 800), 'mobile': Size(390, 800)};
+
+Future<void> _loadFonts() async {
+  final jp = File('../../packages/foundation/markdown_pdf/assets/fonts/BIZUDPMincho-Regular.ttf');
+  if (jp.existsSync()) {
+    final bytes = ByteData.sublistView(jp.readAsBytesSync());
+    for (final f in ['SkipShotJp', 'Meiryo', 'Yu Gothic UI', 'Hiragino Sans', 'Roboto']) {
+      final loader = FontLoader(f)..addFont(Future.value(bytes));
+      await loader.load();
+    }
+  }
+  final root = Platform.environment['FLUTTER_ROOT'];
+  final icons = root == null ? null : File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+  if (icons != null && icons.existsSync()) {
+    final loader = FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(icons.readAsBytesSync())));
+    await loader.load();
+  }
+}
+
+Future<void> _shot(WidgetTester tester, GlobalKey key, String name) async {
+  if (_shotDir.isEmpty) return;
+  await tester.runAsync(() async {
+    final boundary = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final image = await boundary.toImage(pixelRatio: 1);
+    final bytes = (await image.toByteData(format: ui.ImageByteFormat.png))!;
+    Directory(_shotDir).createSync(recursive: true);
+    File('$_shotDir/$name.png').writeAsBytesSync(bytes.buffer.asUint8List());
+  });
+}
+
+/// 横にスクロールできるものを、すべて右端へ送る。送れたものがあれば true。
+bool _scrollRight(WidgetTester tester) {
+  var moved = false;
+  for (final e in find.byType(Scrollable).evaluate()) {
+    final st = (e as StatefulElement).state as ScrollableState;
+    if (st.axisDirection != AxisDirection.right) continue;
+    final pos = st.position;
+    if (pos.maxScrollExtent > 0 && pos.pixels < pos.maxScrollExtent) {
+      pos.jumpTo(pos.maxScrollExtent);
+      moved = true;
+    }
+  }
+  return moved;
+}
+
+/// 実際の通信を待って、描き直す(読み込み中の表示が消えるまで。最長 30 秒)。
+Future<void> _settleLoading(WidgetTester tester) async {
+  for (var i = 0; i < 30; i++) {
+    await tester.runAsync(() => Future<void>.delayed(const Duration(seconds: 1)));
+    await tester.pump(const Duration(milliseconds: 100));
+    if (i >= 2 && find.byType(LinearProgressIndicator).evaluate().isEmpty) break;
+  }
+  await tester.pump(const Duration(milliseconds: 300));
+}
+
+void main() {
+  testWidgets(
+    '台帳の画面(発注・作業実績)を実データで画像にする',
+    (tester) async {
+      HttpOverrides.global = null; // flutter test は通信を止めるため、実サーバーへつなぐ
+      await tester.runAsync(_loadFonts);
+      final server = await tester.runAsync(TestServer.connect);
+      if (server == null) {
+        markTestSkipped('検証用サーバーに接続できないためテストを中止した');
+        return;
+      }
+      final client = GraphQLClient(
+        link: HttpLink(server.url, defaultHeaders: server.provider.headers),
+        cache: GraphQLCache(),
+      );
+      final catalog = EntityCatalog();
+      for (final r in [
+        ...purchasingRepositories(client),
+        ...workRecordRepositories(client),
+        ...itemRepositories(client),
+        ...sharedMasterRepositories(client),
+        ...productionPlanRepositories(client),
+        ...organizationRepositories(client),
+      ]) {
+        catalog.register(r);
+      }
+
+      for (final s in _sizes.entries) {
+        tester.view.physicalSize = s.value;
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        final screens = <String, Widget Function(EntityScope)>{
+          'purchase_ledger': (scope) => EntityNestedPage(
+                entityKey: 'purdetail',
+                scope: scope,
+                onAdd: (_) async {},
+                onEdit: (_) async {},
+              ),
+          'work_record_ledger': (scope) => EntityListPage(
+                entityKey: 'workrec',
+                scope: scope,
+                onOpen: (_) async {},
+                onCreate: () async {},
+              ),
+        };
+        final labelsOf = <String, EntityLabels Function(WidgetRef)>{
+          'purchase_ledger': (ref) => const PurchasingModule().labelsOf(ref),
+          'work_record_ledger': (ref) => const WorkRecordModule().labelsOf(ref),
+        };
+        for (final e in screens.entries) {
+          final key = GlobalKey();
+          await tester.pumpWidget(
+            ProviderScope(
+              child: Consumer(
+                builder: (context, ref, _) => MaterialApp(
+                  theme: ThemeData(fontFamily: 'SkipShotJp'),
+                  home: RepaintBoundary(
+                    key: key,
+                    child: Scaffold(
+                      body: e.value(
+                        EntityScope(
+                          catalog: catalog,
+                          labels: labelsOf[e.key]!(ref),
+                          strings: EntityScreenLocale.ja.buildSync(),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+          await _settleLoading(tester);
+          expect(tester.takeException(), isNull, reason: '${e.key}(${s.key})で例外');
+          await _shot(tester, key, '${e.key}_${s.key}');
+          if (_scrollRight(tester)) {
+            await tester.pump(const Duration(milliseconds: 200));
+            await _shot(tester, key, '${e.key}_${s.key}_right');
+          }
+          // 画面を外し、残ったタイマーを流す
+          await tester.pumpWidget(const SizedBox());
+          await tester.pump(const Duration(seconds: 30));
+        }
+      }
+    },
+    tags: 'server',
+    timeout: const Timeout(Duration(minutes: 5)),
+  );
+}

@@ -50,6 +50,7 @@ on:
       - "tools/docker/postgraphile/**"          # PostGraphile の設定
       - "tools/docker/postgresql/test/ci_skip_scenario_setup.sql" # 警告の画面の確認用の場面
       - "apps/pms_app/test/skip_warning_screens_server_test.dart" # 警告の画面の通信テスト
+      - "apps/pms_app/test/ledger_screens_server_test.dart" # 台帳の画面(実データ)の画像
       - "packages/model_providers/**"           # GraphQL のモデル
       - "packages/infra/data_test_harness/**"   # テストの道具(接続・JWT)
       - "packages/infra/pms_graphql/**"         # GraphQL のクライアント
@@ -305,6 +306,28 @@ jobs:
         with:
           name: skip-warning-screens
           path: ${{ runner.temp }}/skip-screens
+          if-no-files-found: warn
+          retention-days: 14
+
+      # ---------------------------------------------------------------
+      # 9-3. 台帳の画面(発注の表の中の表・作業実績)を、実データで画像にする(読み取りだけ)
+      #      見本のデータでは確かめられない、番号の列・状態の列・件数の見出しを目で確かめる。
+      #      画像は成果物 ledger-screens として保存する(テスト内の描画。実機の見た目の近似)。
+      # ---------------------------------------------------------------
+      - name: 台帳の画面(実データ)
+        working-directory: apps/pms_app
+        run: |
+          mkdir -p "$RUNNER_TEMP/ledger-screens"
+          flutter test test/ledger_screens_server_test.dart \
+            --dart-define=PMS_TEST_GRAPHQL_URL="$GRAPHQL_URL" \
+            --dart-define=LEDGER_SCREENSHOT_DIR="$RUNNER_TEMP/ledger-screens"
+
+      - name: 台帳の画面の画像を保存
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ledger-screens
+          path: ${{ runner.temp }}/ledger-screens
           if-no-files-found: warn
           retention-days: 14
 
