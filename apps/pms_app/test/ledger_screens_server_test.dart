@@ -16,6 +16,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:graphql/client.dart';
 import 'package:item/item.dart';
+import 'package:loadux_lib/loadux_lib.dart';
 import 'package:organization/organization.dart';
 import 'package:production_plan/production_plan.dart';
 import 'package:purchasing/purchasing.dart';
@@ -83,14 +84,17 @@ bool _scrollRight(WidgetTester tester) {
   return moved;
 }
 
-/// 実際の通信を待って、描き直す(読み込み中の表示が消えるまで。最長 30 秒)。
+/// 実際の通信を待って、描き直す(読み込み中の表示(loadux_lib)が消えるまで。最長 40 秒)。
 Future<void> _settleLoading(WidgetTester tester) async {
-  for (var i = 0; i < 30; i++) {
+  final loading = find.byWidgetPredicate(
+    (w) => w is LoadingIndicator || w is LoadingBar,
+  );
+  for (var i = 0; i < 40; i++) {
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(seconds: 1)),
     );
     await tester.pump(const Duration(milliseconds: 100));
-    if (i >= 2 && find.byType(LinearProgressIndicator).evaluate().isEmpty) {
+    if (i >= 1 && loading.evaluate().isEmpty) {
       break;
     }
   }
@@ -137,6 +141,7 @@ void main() {
         catalog.register(r);
       }
 
+      final problems = <String>[];
       for (final s in _sizes.entries) {
         tester.view.physicalSize = s.value;
         tester.view.devicePixelRatio = 1;
@@ -191,15 +196,22 @@ void main() {
             reason: '${e.key}(${s.key})で例外',
           );
           await _shot(tester, key, '${e.key}_${s.key}');
+          // 読み込みの失敗の表示が出ていたら、画像を残したうえで、最後に失敗にする
+          if (find.text('読み込めません').evaluate().isNotEmpty) {
+            problems.add('${e.key}(${s.key}): 読み込めません');
+          }
           if (_scrollRight(tester)) {
             await tester.pump(const Duration(milliseconds: 200));
             await _shot(tester, key, '${e.key}_${s.key}_right');
           }
-          // 画面を外し、残ったタイマーを流す
+          // 画面を外す(仮想の時間は進めない。未完了の通信のタイムアウトが発火して、あとから届く応答と重なるため)
           await tester.pumpWidget(const SizedBox());
-          await tester.pump(const Duration(seconds: 30));
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(seconds: 1)),
+          );
         }
       }
+      expect(problems, isEmpty);
     },
     tags: 'server',
     timeout: const Timeout(Duration(minutes: 5)),
