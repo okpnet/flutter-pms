@@ -9,6 +9,7 @@ library;
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -73,6 +74,22 @@ Future<void> _shot(WidgetTester tester, String name) async {
   });
 }
 
+/// 横にスクロールできるものを、すべて右端へ送る。送れたものがあれば true。
+Future<bool> _scrollRight(WidgetTester tester) async {
+  var moved = false;
+  for (final e in find.byType(Scrollable).evaluate()) {
+    final st = (e as StatefulElement).state as ScrollableState;
+    if (st.axisDirection != AxisDirection.right) continue;
+    final pos = st.position;
+    if (pos.maxScrollExtent > 0 && pos.pixels < pos.maxScrollExtent) {
+      pos.jumpTo(pos.maxScrollExtent);
+      moved = true;
+    }
+  }
+  if (moved) await tester.pump(const Duration(milliseconds: 100));
+  return moved;
+}
+
 void main() {
   for (final s in _sizes.entries) {
     testWidgets(
@@ -87,6 +104,10 @@ void main() {
           await h.settle();
           tester.takeException(); // 画面の例外(カメラのプラグインなど)は、画像に残る表示で確かめる
           await _shot(tester, '${t.key}_${s.key}');
+          // 表が横に長いときは、右端へ送った画像も残す(右の列が見える)
+          if (await _scrollRight(tester)) {
+            await _shot(tester, '${t.key}_${s.key}_right');
+          }
         }
       },
     );

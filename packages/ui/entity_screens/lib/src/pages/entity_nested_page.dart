@@ -310,15 +310,20 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
       ...columns,
       ColumnDefinition<EntityRecord>(
         key: '_childCount',
-        label:
-            '${scope.labels.reverse(parentKey, widget.entityKey)}'
-            '${s.nested.countSuffix}',
+        label: '${_childCountName(parentKey)}${s.nested.countSuffix}',
         type: ColumnType.number,
         sortable: false,
         filterable: false,
         getter: (r) => '${loaded.children[r.id]?.length ?? 0}',
       ),
     ];
+  }
+
+  /// 子の件数の列の名前。逆引きの表示名があればそれ、無い(内部名のまま返る)ときは子の実体の名称。
+  String _childCountName(String parentKey) {
+    final labels = widget.scope.labels;
+    final reverse = labels.reverse(parentKey, widget.entityKey);
+    return reverse == widget.entityKey ? labels.entity(widget.entityKey) : reverse;
   }
 
   @override
