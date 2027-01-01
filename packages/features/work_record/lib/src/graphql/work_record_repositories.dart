@@ -23,6 +23,7 @@ List<IEntityRepository> workRecordRepositories(GraphQLClient client) {
   return [
     _ContainerRepository(_readOnly('container'), client, language),
     _CertificateRepository(_readOnly('certificate'), client, language),
+    _WorkRecordRepository(_readOnly('workrec'), client, language),
     _StockStatusRepository(_readOnly('stockstatus'), client, language),
     // 選択用(異常の登録などで、対象の作業実績・ロットを選ぶ)
     ...workRecordPickRepositories(client),
@@ -239,6 +240,78 @@ class _CertificateRepository extends _ReadOnlyRepository {
   Future<EntityRecord?> findById(String id) async {
     final rows = await _read(1, 0, {
       'transCertificateId': {'equalTo': id},
+    });
+    return rows.isEmpty ? null : rows.first;
+  }
+
+  @override
+  Future<List<EntityRecord>> findByParent(String? parentId) async => const [];
+}
+
+/// 作業実績の台帳(`trans_work_record`。全件。作業指示を必須にしない読み込み `WorkRecordLedgerPage`)。
+/// 作業指示・作業者は ID のまま持ち、名称は画面が参照先の台帳(`workplan`・`staff`)から引く。
+class _WorkRecordRepository extends _ReadOnlyRepository {
+  _WorkRecordRepository(super.definition, super.client, super.language);
+
+  static String _date(Object? v) {
+    final t = _ReadOnlyRepository.text(v);
+    return t.length >= 10 ? t.substring(0, 10) : t;
+  }
+
+  EntityRecord _record(
+    Query$WorkRecordLedgerPageRead$allTransWorkRecords$nodes n,
+  ) => EntityRecord(
+    id: n.transWorkRecordId,
+    values: {
+      ...entityUpdaterValue(n),
+      'trans_work_plan_id': _ReadOnlyRepository.text(n.transWorkPlanId),
+      'nth_time': _ReadOnlyRepository.text(n.nthTime),
+      'start_at': _date(n.startAt),
+      'stop_at': _date(n.stopAt),
+      'qty': _ReadOnlyRepository.text(n.qty),
+      'staff_id': _ReadOnlyRepository.text(n.staffId),
+      'remarks': _ReadOnlyRepository.text(n.remarks),
+    },
+  );
+
+  Future<List<EntityRecord>> _read(
+    int first,
+    int offset,
+    Map<String, dynamic> filter,
+  ) async {
+    final result = await client.query$WorkRecordLedgerPageRead(
+      Options$Query$WorkRecordLedgerPageRead(
+        variables: Variables$Query$WorkRecordLedgerPageRead.fromJson({
+          'first': first,
+          'offset': offset,
+          'languageCodeId': await language.id,
+          if (filter.isNotEmpty) 'filter': filter,
+        }),
+        fetchPolicy: FetchPolicy.noCache,
+      ),
+    );
+    final e = result.exception;
+    if (e != null) throw e;
+    return [
+      for (final n
+          in result.parsedData?.allTransWorkRecords?.nodes ??
+              const <Query$WorkRecordLedgerPageRead$allTransWorkRecords$nodes?>[])
+        if (n != null) _record(n),
+    ];
+  }
+
+  @override
+  Future<List<EntityRecord>> find({
+    required int take,
+    int skip = 0,
+    Expression? predicate,
+    SortExpression? orders,
+  }) => _read(take, skip, const {});
+
+  @override
+  Future<EntityRecord?> findById(String id) async {
+    final rows = await _read(1, 0, {
+      'transWorkRecordId': {'equalTo': id},
     });
     return rows.isEmpty ? null : rows.first;
   }

@@ -300,6 +300,7 @@
     +   投入台帳[InventoryApplyPage]<!--購入受入と共有-->
 1.  作業実績
     +   作業実績台帳[WorkRecordPage]
+    +   作業実績台帳(全件): 作業指示を必須にしない読み込み[WorkRecordLedgerPage]
     +   実績登録: 作業の開始[RegisterWorkRecordStartPageCall]<!--DB 関数 work_record_start-->
     +   実績登録: 作業の終了・受入検品[RegisterInspectionPageCall]<!--DB 関数 inspection_register-->
     +   実績登録: 生産計画[RegisterPlanPage]
