@@ -26,19 +26,29 @@ class SideBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return Material(
-      color: scheme.surfaceContainerLow,
-      child: SizedBox(
-        width: iconOnly ? iconOnlyWidth : width,
-        child: ListView(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          children: [
-            ?header,
-            for (final item in menu.topItems) _item(context, item),
-            for (final group in menu.groups)
-              iconOnly ? _groupPopup(context, group) : _group(context, group),
-            for (final item in menu.bottomItems) _item(context, item),
-          ],
+    // サイドバーは 1 つのまとまりとして、上から順にフォーカスを回す(画面の位置で並べると、スクロールで内容の部品と入り混じる)
+    return FocusTraversalGroup(
+      policy: WidgetOrderTraversalPolicy(),
+      child: Material(
+        color: scheme.surfaceContainerLow,
+        child: SizedBox(
+          width: iconOnly ? iconOnlyWidth : width,
+          // 項目は少ないため、すべてを作る(ListView は画面の外を作らず、Tab でフォーカスが届かない項目ができる)
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ?header,
+                for (final item in menu.topItems) _item(context, item),
+                for (final group in menu.groups)
+                  iconOnly
+                      ? _groupPopup(context, group)
+                      : _group(context, group),
+                for (final item in menu.bottomItems) _item(context, item),
+              ],
+            ),
+          ),
         ),
       ),
     );
@@ -56,14 +66,16 @@ class SideBar extends StatelessWidget {
         ),
       );
     }
-    return ListTile(
-      dense: true,
-      contentPadding: EdgeInsets.only(left: child ? 32 : 16, right: 8),
-      leading: item.icon == null ? null : Icon(item.icon, size: 20),
-      title: Text(item.label),
-      selected: item.selected,
-      selectedTileColor: scheme.secondaryContainer,
-      onTap: item.onSelected,
+    return _Reveal(
+      child: ListTile(
+        dense: true,
+        contentPadding: EdgeInsets.only(left: child ? 32 : 16, right: 8),
+        leading: item.icon == null ? null : Icon(item.icon, size: 20),
+        title: Text(item.label),
+        selected: item.selected,
+        selectedTileColor: scheme.secondaryContainer,
+        onTap: item.onSelected,
+      ),
     );
   }
 
@@ -98,4 +110,33 @@ class SideBar extends StatelessWidget {
       ),
     );
   }
+}
+
+/// キーボード(Tab)でフォーカスが入った項目を、サイドバーの見える範囲へ寄せる(Decorator)。
+/// 一周して先頭へ戻るとき、Flutter の標準の寄せは、上へ隠れた項目を見える範囲へ寄せないため。
+class _Reveal extends StatelessWidget {
+  const _Reveal({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Focus(
+    canRequestFocus: false,
+    skipTraversal: true,
+    onFocusChange: (has) {
+      if (!has) return;
+      // 標準の寄せのあと(次のフレーム)に、見える範囲の外なら寄せる
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!context.mounted) return;
+        Scrollable.ensureVisible(
+          context,
+          duration: const Duration(milliseconds: 100),
+          alignment: 0.1,
+          alignmentPolicy: ScrollPositionAlignmentPolicy.explicit,
+        );
+      });
+      WidgetsBinding.instance.scheduleFrame();
+    },
+    child: child,
+  );
 }
