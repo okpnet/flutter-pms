@@ -212,7 +212,7 @@ class _EntityListPageState extends State<EntityListPage> {
     return _Loaded(
       repository.definition,
       records,
-      namesOf(options),
+      await namesWithMissing(catalog, repository.definition, options, records),
       await _loadTags(catalog, repository.definition),
       total: _partial ? total : records.length,
     );

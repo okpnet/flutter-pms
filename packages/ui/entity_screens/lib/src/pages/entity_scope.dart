@@ -84,6 +84,34 @@ ReferenceNames namesOf(Map<String, List<EntityOption>> options) => {
     e.key: {for (final o in e.value) o.id: o.label},
 };
 
+/// 選択肢に無い参照の id(参照先の取得元が全件を返さない実体。例: 親ごとにしか読めない作業指示)の表示名を、
+/// 参照先の 1 件([EntityCatalog.recordOf])から足す。引けない id は足さない(画面は値のまま出す)。
+Future<ReferenceNames> namesWithMissing(
+  EntityCatalog catalog,
+  EntityDefinition definition,
+  Map<String, List<EntityOption>> options,
+  Iterable<EntityRecord> rows,
+) async {
+  final names = namesOf(options);
+  for (final f in definition.fields) {
+    if (f.kind != FieldKind.reference) continue;
+    final known = names[f.key] ??= {};
+    final target = catalog.definition(f.reference!);
+    if (target == null) continue;
+    final ids = {
+      for (final r in rows)
+        if (r.valueOf(f.key).isNotEmpty && !known.containsKey(r.valueOf(f.key)))
+          r.valueOf(f.key),
+    };
+    for (final id in ids) {
+      final record = await catalog.recordOf(f.reference!, id);
+      if (record == null) continue;
+      known[id] = await catalog.labelOf(target, record);
+    }
+  }
+  return names;
+}
+
 /// 台帳の列。参照は表示名、それ以外は値のまま。
 List<ColumnDefinition<EntityRecord>> columnsOf(
   EntityDefinition definition,
