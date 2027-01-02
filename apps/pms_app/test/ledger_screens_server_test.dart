@@ -9,6 +9,7 @@ import 'dart:ui' as ui;
 
 import 'package:data_test_harness/data_test_harness.dart';
 import 'package:entity_screens/entity_screens.dart';
+import 'package:feature_shared/feature_shared.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -129,42 +130,31 @@ void main() {
         original?.call(details);
       };
       addTearDown(() => FlutterError.onError = original);
-      final catalog = EntityCatalog();
-      // アプリと同じ順: 各機能のサンプルの取得元を先に登録し、GraphQL 版が同じキーを上書きする
-      // (GraphQL 版が無い実体(作業実績の台帳など)は、サンプルのまま)
-      for (final r in [
-        ...const PurchasingModule().repositories(),
-        ...const WorkRecordModule().repositories(),
-        ...const ItemModule().repositories(),
-        ...const OrganizationModule().repositories(),
+      // アプリと同じ仕組みで登録簿を作る: 各機能の registerHandlers が、サンプルの取得元と、アプリが差し込む
+      // GraphQL 版(entityRepositoryOverridesProvider)を登録し、参照の選択肢(別名など)も登録する。
+      final overrides = [
         ...purchasingRepositories(client),
         ...workRecordRepositories(client),
         ...itemRepositories(client),
         ...sharedMasterRepositories(client),
         ...productionPlanRepositories(client),
         ...organizationRepositories(client),
-      ]) {
-        catalog.register(r);
-      }
-
-      final problems = <String>[];
-      // 失敗の調べ: 取得元を直接呼び、例外の中身をログに出す(画面は「読み込めません」としか出さない)
-      await tester.runAsync(() async {
-        for (final key in ['workrec', 'purdetail']) {
-          try {
-            final r = catalog.repository(key);
-            if (r is IQueryableEntityRepository) {
-              final page = await r.query(const EntityQuery());
-              debugPrint('直接の取得: $key ${page.records.length} 件');
-            } else {
-              final rows = await r?.findByParent(null);
-              debugPrint('直接の取得: $key ${rows?.length} 件');
-            }
-          } catch (e, st) {
-            debugPrint('直接の取得の失敗: $key $e\n$st');
-          }
+      ];
+      final wired = Provider<EntityCatalog>((ref) {
+        final registry = CommandHandlerRegistry();
+        for (final m in <FeatureModule>[
+          const PurchasingModule(),
+          const WorkRecordModule(),
+          const ItemModule(),
+          const SharedMasterModule(),
+          const ProductionPlanModule(),
+          const OrganizationModule(),
+        ]) {
+          m.registerHandlers(registry, ref);
         }
+        return ref.read(entityCatalogProvider);
       });
+      final problems = <String>[];
       for (final s in _sizes.entries) {
         tester.view.physicalSize = s.value;
         tester.view.devicePixelRatio = 1;
@@ -192,6 +182,9 @@ void main() {
           debugPrint('段階: ${e.key} ${s.key} 開く');
           await tester.pumpWidget(
             ProviderScope(
+              overrides: [
+                entityRepositoryOverridesProvider.overrideWithValue(overrides),
+              ],
               child: Consumer(
                 builder: (context, ref, _) => MaterialApp(
                   theme: ThemeData(fontFamily: 'SkipShotJp'),
@@ -200,7 +193,7 @@ void main() {
                     child: Scaffold(
                       body: e.value(
                         EntityScope(
-                          catalog: catalog,
+                          catalog: ref.read(wired),
                           labels: labelsOf[e.key]!(ref),
                           strings: EntityScreenLocale.ja.buildSync(),
                         ),
