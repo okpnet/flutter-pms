@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:loadux_lib/loadux_lib.dart';
 import 'package:printing/printing.dart';
 
 /// 印刷プレビュー(PDF のページ表示・印刷のボタン)。`printing` の `PdfPreview` を使う。
@@ -28,5 +29,6 @@ class ReportPdfPreview extends StatelessWidget {
     canChangeOrientation: false,
     canDebug: canDebug,
     allowSharing: false,
+    loadingWidget: const LoadingIndicator.centered(),
   );
 }

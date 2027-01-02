@@ -23,13 +23,17 @@ enum PrinterProblem {
 
 /// [PrinterResolver.resolve] の結果。決まったとき [printer]、決まらないとき [problem]。
 class PrinterResolution {
-  const PrinterResolution.chosen(PrinterInfo this.printer, PrinterSource this.source)
-    : problem = null,
+  const PrinterResolution.chosen(
+    PrinterInfo this.printer,
+    PrinterSource this.source,
+  ) : problem = null,
       specifiedName = '';
 
-  const PrinterResolution.failed(PrinterProblem this.problem, {this.specifiedName = ''})
-    : printer = null,
-      source = null;
+  const PrinterResolution.failed(
+    PrinterProblem this.problem, {
+    this.specifiedName = '',
+  }) : printer = null,
+       source = null;
 
   final PrinterInfo? printer;
   final PrinterSource? source;
@@ -55,12 +59,16 @@ class PrinterResolver {
     String reportPrinter = '',
     required List<PrinterInfo> printers,
   }) {
-    final usable = [for (final p in printers) if (p.isAvailable) p];
+    final usable = [
+      for (final p in printers)
+        if (p.isAvailable) p,
+    ];
     PrinterResolution? byName(String name, PrinterSource source) {
       final n = name.trim().toLowerCase();
       if (n.isEmpty) return null;
       for (final p in usable) {
-        if (p.name.trim().toLowerCase() == n || p.url.trim().toLowerCase() == n) {
+        if (p.name.trim().toLowerCase() == n ||
+            p.url.trim().toLowerCase() == n) {
           return PrinterResolution.chosen(p, source);
         }
       }
@@ -75,7 +83,8 @@ class PrinterResolver {
     final report = byName(reportPrinter, PrinterSource.report);
     if (report != null) return report;
     for (final p in usable) {
-      if (p.isDefault) return PrinterResolution.chosen(p, PrinterSource.defaultPrinter);
+      if (p.isDefault)
+        return PrinterResolution.chosen(p, PrinterSource.defaultPrinter);
     }
     return const PrinterResolution.failed(PrinterProblem.noPrinterAvailable);
   }

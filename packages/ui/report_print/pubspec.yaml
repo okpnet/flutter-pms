@@ -13,6 +13,8 @@ dependencies:
   flutter:
     sdk: flutter
   printing: ^5.14.2
+  loadux_lib:
+    path: ../loadux_lib
 
 dev_dependencies:
   flutter_test:

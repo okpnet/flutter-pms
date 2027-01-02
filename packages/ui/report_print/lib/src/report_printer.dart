@@ -76,7 +76,10 @@ class PrintingReportPrinter implements IReportPrinter {
     PrinterInfo printer, {
     String name = 'Document',
   }) async => await Printing.directPrintPdf(
-    printer: Printer(url: printer.url.isEmpty ? printer.name : printer.url, name: printer.name),
+    printer: Printer(
+      url: printer.url.isEmpty ? printer.name : printer.url,
+      name: printer.name,
+    ),
     onLayout: (_) async => pdf,
     name: name,
   );
