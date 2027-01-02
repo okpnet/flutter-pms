@@ -1209,6 +1209,7 @@ SELECT set_config('init.admin_code', :'admin_code', false) \gset
 DO $$
 DECLARE
     adm uuid;
+    adm_h uuid;
     wp record;
     cont uuid;
     od record;
@@ -1230,17 +1231,20 @@ BEGIN
       FROM tests.trans_order_detail AS d
       INNER JOIN tests.trans_order AS o ON o.trans_order_id = d.trans_order_id
      WHERE d.remove IS FALSE AND o.stakeholder_id IS NOT NULL ORDER BY d.symbol LIMIT 1;
+    -- 更新者・作業担当者は、履歴 ID + ID の組で参照する(最新の履歴)
+    SELECT h.history_id INTO adm_h FROM tests.history_info_staff AS h
+     WHERE h.info_staff_id = adm ORDER BY h.revision DESC LIMIT 1;
     IF adm IS NULL OR wp.trans_work_plan_id IS NULL OR cont IS NULL OR od.trans_order_detail_id IS NULL THEN RETURN; END IF;
 
     -- WR-1: 10 を作る
-    INSERT INTO tests.trans_work_record (trans_work_plan_id, nth_time, start_at, stop_at, qty, update_user_id)
-    VALUES (wp.trans_work_plan_id, 1, now() - interval '3 days', now() - interval '3 days' + interval '2 hours', 10, adm)
+    INSERT INTO tests.trans_work_record (trans_work_plan_id, nth_time, start_at, stop_at, qty, update_user_id, update_user_history_id, staff_id, staff_history_id)
+    VALUES (wp.trans_work_plan_id, 1, now() - interval '3 days', now() - interval '3 days' + interval '2 hours', 10, adm, adm_h, adm, adm_h)
     RETURNING trans_work_record_id INTO wr1;
     lot1 := tests.visiter_receive(cont, 10, false, wr1, NULL, NULL, adm);
 
     -- WR-2: WR-1 のロットから 4 を投入して 3 を作る
-    INSERT INTO tests.trans_work_record (trans_work_plan_id, nth_time, start_at, stop_at, qty, update_user_id)
-    VALUES (wp.trans_work_plan_id, 2, now() - interval '2 days', now() - interval '2 days' + interval '2 hours', 3, adm)
+    INSERT INTO tests.trans_work_record (trans_work_plan_id, nth_time, start_at, stop_at, qty, update_user_id, update_user_history_id, staff_id, staff_history_id)
+    VALUES (wp.trans_work_plan_id, 2, now() - interval '2 days', now() - interval '2 days' + interval '2 hours', 3, adm, adm_h, adm, adm_h)
     RETURNING trans_work_record_id INTO wr2;
     junk := tests.visiter_issue(lot1.trans_visiter_id, 4, wr2, adm);
     junk := tests.visiter_receive(cont, 3, false, wr2, NULL, NULL, adm);
