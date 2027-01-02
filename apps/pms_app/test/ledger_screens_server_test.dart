@@ -25,6 +25,7 @@ import 'package:purchasing/purchasing.dart';
 import 'package:shared_master/shared_master.dart';
 import 'package:work_record/work_record.dart';
 
+const _expectDummy = bool.fromEnvironment('LEDGER_EXPECT_DUMMY');
 const _shotDir = String.fromEnvironment('LEDGER_SCREENSHOT_DIR');
 
 const _sizes = {'pc': Size(1280, 800), 'mobile': Size(390, 800)};
@@ -227,6 +228,53 @@ void main() {
           await tester.pumpWidget(const SizedBox());
           await tester.runAsync(
             () => Future<void>.delayed(const Duration(seconds: 1)),
+          );
+        }
+      }
+      // ダミーデータの作業実績(担当者・更新者の履歴 ID を入れてある)が、名称つきで読めること。
+      // 空の DB から作った環境(CI)だけ検査する(LEDGER_EXPECT_DUMMY=true)。ほかの環境は件数を出すだけ。
+      {
+        final container = ProviderContainer(
+          overrides: [
+            entityRepositoryOverridesProvider.overrideWithValue(overrides),
+          ],
+        );
+        addTearDown(container.dispose);
+        final catalog = container.read(wired);
+        final rows = await tester.runAsync(
+          () => catalog.repository('workrec')!.find(take: 1000),
+        );
+        final withStaff = [
+          for (final r in rows!)
+            if (r.valueOf('staff_id').isNotEmpty) r,
+        ];
+        final withUpdater = [
+          for (final r in rows)
+            if (r.valueOf(entityUpdaterKey).isNotEmpty) r,
+        ];
+        debugPrint(
+          '作業実績: 全 ${rows.length} 件、担当者あり ${withStaff.length} 件、更新者の名前あり ${withUpdater.length} 件',
+        );
+        if (_expectDummy) {
+          expect(
+            withStaff.length,
+            greaterThanOrEqualTo(2),
+            reason: '担当者のある作業実績',
+          );
+          expect(
+            withUpdater.length,
+            greaterThanOrEqualTo(2),
+            reason: '更新者の名前のある作業実績',
+          );
+          final label = await tester.runAsync(() => catalog.options('staff'));
+          expect(
+            label!.any(
+              (o) =>
+                  o.id == withStaff.first.valueOf('staff_id') &&
+                  o.label.isNotEmpty,
+            ),
+            isTrue,
+            reason: '担当者の名称が選択肢から引ける',
           );
         }
       }

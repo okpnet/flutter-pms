@@ -320,7 +320,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/ledger-screens"
           flutter test test/ledger_screens_server_test.dart \
             --dart-define=PMS_TEST_GRAPHQL_URL="$GRAPHQL_URL" \
-            --dart-define=LEDGER_SCREENSHOT_DIR="$RUNNER_TEMP/ledger-screens"
+            --dart-define=LEDGER_SCREENSHOT_DIR="$RUNNER_TEMP/ledger-screens" \
+            --dart-define=LEDGER_EXPECT_DUMMY=true
 
       - name: 台帳の画面の画像を保存
         if: always()
