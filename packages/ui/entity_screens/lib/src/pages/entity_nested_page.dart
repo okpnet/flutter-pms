@@ -250,11 +250,17 @@ class _EntityNestedPageState extends State<EntityNestedPage> {
       childDefinition: childRepo.definition,
       parents: parents,
       children: children,
-      parentNames: namesOf(
+      parentNames: await namesWithMissing(
+        catalog,
+        parentRepo.definition,
         await loadReferenceOptions(catalog, parentRepo.definition),
+        parents,
       ),
-      childNames: namesOf(
+      childNames: await namesWithMissing(
+        catalog,
+        childRepo.definition,
         await loadReferenceOptions(catalog, childRepo.definition),
+        [for (final l in children.values) ...l],
       ),
     );
   }
