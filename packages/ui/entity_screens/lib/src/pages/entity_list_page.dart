@@ -291,7 +291,23 @@ class _EntityListPageState extends State<EntityListPage> {
           if (loaded == null) {
             return const LoadingIndicator.centered();
           }
-          return _page(loaded);
+          // 検索・並べ替え・再読み込み・続きの読み込みの間は、前の表を残したまま、上端に読み込み中のバーを出す
+          final busy =
+              snapshot.connectionState == ConnectionState.waiting ||
+              _loadingMore;
+          return Stack(
+            fit: StackFit.expand,
+            children: [
+              _page(loaded),
+              if (busy)
+                const Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  child: LoadingBar(),
+                ),
+            ],
+          );
         },
       ),
     );
