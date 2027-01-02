@@ -407,12 +407,17 @@ extension _EntityEditFields on _EntityEditPageState {
 
   Future<void> _pickDate(String key) async {
     final controller = _text[key]!;
-    final current = DateTime.tryParse(controller.text) ?? DateTime.now();
+    final first = DateTime(1900);
+    final last = DateTime(2200);
+    var current = DateTime.tryParse(controller.text) ?? DateTime.now();
+    // 範囲の外(古い値・打ち間違い)でも開けるように、範囲に収める(収めないとカレンダーが開かない)
+    if (current.isBefore(first)) current = first;
+    if (current.isAfter(last)) current = last;
     final picked = await showDatePicker(
       context: context,
       initialDate: current,
-      firstDate: DateTime(1900),
-      lastDate: DateTime(2200),
+      firstDate: first,
+      lastDate: last,
     );
     if (picked == null) return;
     controller.text =

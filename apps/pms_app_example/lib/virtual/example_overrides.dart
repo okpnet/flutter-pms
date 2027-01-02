@@ -57,8 +57,14 @@ class VirtualFilePicker implements IFilePickerGateway {
     mimeType: 'text/plain',
   );
 
+  /// 入れると、選ぶときにこの例外を投げる(選択の失敗の再現)。
+  Object? error;
+
   @override
-  Future<PickedFile?> pick() async => next;
+  Future<PickedFile?> pick() async {
+    if (error != null) throw error!;
+    return next;
+  }
 }
 
 /// 仮想のファイル保存(OS のダイアログを開かない)。保存した内容を記録する。
