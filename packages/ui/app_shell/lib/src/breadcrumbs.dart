@@ -23,6 +23,9 @@ class Breadcrumbs extends StatelessWidget {
     this.trailingSeparator = false,
   });
 
+  /// 見出しがあるときの、項目 1 つの最大の幅(これより長い項目は省略する)。
+  static const _crumbMaxWidth = 160.0;
+
   final List<BreadcrumbItem> items;
 
   /// 見出し(大きな文字)。
@@ -45,7 +48,15 @@ class Breadcrumbs extends StatelessWidget {
       children: [
         for (var i = 0; i < items.length; i++) ...[
           if (i > 0) _separator(theme),
-          Flexible(child: _crumb(context, i, items[i], muted)),
+          // 見出しがあるときは、項目を自然な幅(長すぎるときだけ省略)にして、残りを見出しへ渡す
+          // (全部が Flexible だと、幅を同じ比率で分け合い、見出しが余白があるのに切れる)
+          if (title != null)
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: _crumbMaxWidth),
+              child: _crumb(context, i, items[i], muted),
+            )
+          else
+            Flexible(child: _crumb(context, i, items[i], muted)),
         ],
         if (title != null) ...[
           if (items.isNotEmpty) _separator(theme),

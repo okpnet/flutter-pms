@@ -35,8 +35,12 @@ class ExampleHarness {
     WidgetTester tester, {
     Size size = const Size(1400, 1000),
   }) async {
-    await tester.binding.setSurfaceSize(size);
-    addTearDown(() => tester.binding.setSurfaceSize(null));
+    // 画面の大きさは、ビューの物理サイズと倍率で決める(MediaQuery も、この大きさになる)。
+    // setSurfaceSize だけだと、描画の領域だけが変わり、MediaQuery は既定の 800×600 のままで、
+    // モバイル・PC の配置の切り替え(MediaBreakPoint)が効かない。
+    tester.view.physicalSize = size;
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
     final server = VirtualServer();
     final picker = VirtualFilePicker();
     final saver = VirtualFileSaver();

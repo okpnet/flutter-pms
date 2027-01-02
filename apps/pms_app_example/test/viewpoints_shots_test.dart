@@ -9,10 +9,12 @@ library;
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:flutter/material.dart' show ThemeMode;
 import 'package:flutter/widgets.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:theme_lib/theme_lib.dart' show themeManagerProvider;
 
 import 'support/example_harness.dart';
 
@@ -90,26 +92,48 @@ Future<bool> _scrollRight(WidgetTester tester) async {
   return moved;
 }
 
+/// ダークテーマで見る画面(台帳・編集・ダッシュボード・設定・バーコードほか)。
+const _darkTargets = {
+  ..._targets,
+  'dashboard': '/dashboard',
+  'settings': '/settings',
+  'item': '/e/item',
+  'item_new': '/e/item/new',
+};
+
 void main() {
+  // ダークテーマ(色の直書きで、ダークで見えなくなる部分が無いかを、目で確かめる)。PC とモバイルだけ
+  for (final s in _sizes.entries.where((e) => e.key != 'tablet')) {
+    testWidgets('ダークテーマの画像(${s.key})', skip: !_enabled, (tester) async {
+      await tester.runAsync(_loadFonts);
+      final h = await ExampleHarness.start(tester, size: s.value);
+      await h.login('admin', 'admin-pass');
+      h.container.read(themeManagerProvider.notifier).setMode(ThemeMode.dark);
+      await h.settle();
+      for (final t in _darkTargets.entries) {
+        await h.go(t.value);
+        await h.settle();
+        tester.takeException();
+        await _shot(tester, 'dark_${t.key}_${s.key}');
+      }
+    });
+  }
+
   for (final s in _sizes.entries) {
-    testWidgets(
-      '画面の画像(${s.key})',
-      skip: !_enabled,
-      (tester) async {
-        await tester.runAsync(_loadFonts);
-        final h = await ExampleHarness.start(tester, size: s.value);
-        await h.login('admin', 'admin-pass');
-        for (final t in _targets.entries) {
-          await h.go(t.value);
-          await h.settle();
-          tester.takeException(); // 画面の例外(カメラのプラグインなど)は、画像に残る表示で確かめる
-          await _shot(tester, '${t.key}_${s.key}');
-          // 表が横に長いときは、右端へ送った画像も残す(右の列が見える)
-          if (await _scrollRight(tester)) {
-            await _shot(tester, '${t.key}_${s.key}_right');
-          }
+    testWidgets('画面の画像(${s.key})', skip: !_enabled, (tester) async {
+      await tester.runAsync(_loadFonts);
+      final h = await ExampleHarness.start(tester, size: s.value);
+      await h.login('admin', 'admin-pass');
+      for (final t in _targets.entries) {
+        await h.go(t.value);
+        await h.settle();
+        tester.takeException(); // 画面の例外(カメラのプラグインなど)は、画像に残る表示で確かめる
+        await _shot(tester, '${t.key}_${s.key}');
+        // 表が横に長いときは、右端へ送った画像も残す(右の列が見える)
+        if (await _scrollRight(tester)) {
+          await _shot(tester, '${t.key}_${s.key}_right');
         }
-      },
-    );
+      }
+    });
   }
 }
